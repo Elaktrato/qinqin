@@ -158,5 +158,485 @@
 		"stem": "{请|qǐng}{说|shuō}（màn）{一点儿|yìdiǎnr}。",
 		"accept": ["慢"],
 		"explanation": {"en": "慢 màn: slow."}
+	},
+	{
+		"id": "hsk2-write-character-0021",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{妈妈|māma}{今天|jīntiān}{做|zuò}{了|le}{四|sì}{个|gè}（cài），{都|dōu}{很|hěn}{好吃|hǎochī}。",
+		"accept": ["菜"],
+		"explanation": {"en": "\"做了四个菜\": Mum cooked four dishes, so the word is 菜 (dish)."}
+	},
+	{
+		"id": "hsk2-write-character-0022",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{外面|wàimiàn}{很|hěn}{冷|lěng}，{快|kuài}（jìn）{来|lái}{吧|ba}，{别|bié}{在|zài}{门口|ménkǒu}{站|zhàn}{着|zhe}{了|le}。",
+		"accept": ["进"],
+		"explanation": {"en": "\"快进来吧\" – come in quickly; 进 means to enter."}
+	},
+	{
+		"id": "hsk2-write-character-0023",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{奶奶|nǎinai}{早上|zǎoshang}{喜欢|xǐhuan}（hē）{热|rè}{茶|chá}。",
+		"accept": ["喝"],
+		"explanation": {"en": "\"热茶\" is something you drink, so the verb is 喝."}
+	},
+	{
+		"id": "hsk2-write-character-0024",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{医生|yīshēng}{说|shuō}{爸爸|bàba}{要|yào}{少|shǎo}{吃|chī}（ròu），{多|duō}{吃|chī}{水果|shuǐguǒ}。",
+		"accept": ["肉"],
+		"explanation": {"en": "\"少吃肉，多吃水果\": eat less meat (肉), more fruit."}
+	},
+	{
+		"id": "hsk2-write-character-0025",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{孩子|háizi}{们|men}{九|jiǔ}{点|diǎn}{就|jiù}{上|shàng}（chuáng）{睡觉|shuìjiào}{了|le}。",
+		"accept": ["床"],
+		"explanation": {"en": "\"上床睡觉\" means going to bed, so the word is 床 (bed)."}
+	},
+	{
+		"id": "hsk2-write-character-0026",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{吃|chī}{饭|fàn}{前|qián}{要|yào}（xǐ）{手|shǒu}。",
+		"accept": ["洗"],
+		"explanation": {"en": "Before eating you wash (洗) your hands: \"洗手\"."}
+	},
+	{
+		"id": "hsk2-write-character-0027",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{这|zhè}{个|gè}（bāo）{是|shì}{我|wǒ}{生日|shēngrì}{的|de}{时候|shíhou}{姐姐|jiějie}{送|sòng}{给|gěi}{我|wǒ}{的|de}。",
+		"accept": ["包"],
+		"explanation": {"en": "\"这个……是……送给我的\": a gift, here a bag (包); 这个 + bāo can only be 包."}
+	},
+	{
+		"id": "hsk2-write-character-0028",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{我|wǒ}{开车|kāichē}{的|de}{时候|shíhou}{喜欢|xǐhuan}（tīng）{歌|gē}。",
+		"accept": ["听"],
+		"explanation": {"en": "\"喜欢听歌\" – likes listening to songs while driving."}
+	},
+	{
+		"id": "hsk2-write-character-0029",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{我们|wǒmen}{学校|xuéxiào}{有|yǒu}{八|bā}（bǎi）{个|gè}{学生|xuéshēng}。",
+		"accept": ["百"],
+		"explanation": {"en": "\"八百个学生\": eight hundred (百) students."}
+	},
+	{
+		"id": "hsk2-write-character-0030",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{我|wǒ}{每|měi}{个|gè}{月|yuè}{给|gěi}{妈妈|māma}{两|liǎng}（qiān）{块|kuài}{钱|qián}。",
+		"accept": ["千"],
+		"explanation": {"en": "\"两千块钱\": two thousand (千) kuai."}
+	},
+	{
+		"id": "hsk2-write-character-0031",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{现在|xiànzài}{是|shì}{七|qī}{点|diǎn}（líng）{五|wǔ}{分|fēn}，{我们|wǒmen}{要|yào}{吃|chī}{早饭|zǎofàn}{了|le}。",
+		"accept": ["零"],
+		"explanation": {"en": "\"七点零五分\" is 7:05; the zero is written 零."}
+	},
+	{
+		"id": "hsk2-write-character-0032",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{住|zhù}{在|zài}{我们|wǒmen}{家|jiā}{旁边|pángbiān}{的|de}{那|nà}{位|wèi}{先生|xiānsheng}（xìng）{高|gāo}。",
+		"accept": ["姓"],
+		"explanation": {"en": "\"姓高\": his surname (姓) is Gao."}
+	},
+	{
+		"id": "hsk2-write-character-0033",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{我|wǒ}{女儿|nǚ'ér}{很|hěn}{喜欢|xǐhuan}{唱|chàng}（gē），{每|měi}{天|tiān}{都|dōu}{在|zài}{家|jiā}{唱|chàng}。",
+		"accept": ["歌"],
+		"explanation": {"en": "\"唱歌\" means singing songs, so the word is 歌 (song)."}
+	},
+	{
+		"id": "hsk2-write-character-0034",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{我|wǒ}{的|de}{手|shǒu}{很|hěn}（téng），{你|nǐ}{帮|bāng}{我|wǒ}{拿|ná}{一下|yíxià}{吧|ba}。",
+		"accept": ["疼"],
+		"explanation": {"en": "\"手很疼\": my hand hurts (疼), so please carry it for me."}
+	},
+	{
+		"id": "hsk2-write-character-0035",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{我|wǒ}（bìng）{了|le}{三|sān}{天|tiān}，{今天|jīntiān}{好|hǎo}{多|duō}{了|le}。",
+		"accept": ["病"],
+		"explanation": {"en": "\"病了三天……好多了\": I was ill (病) for three days."}
+	},
+	{
+		"id": "hsk2-write-character-0036",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{我|wǒ}{要|yào}{写|xiě}{东西|dōngxi}，{你|nǐ}{有|yǒu}（bǐ）{吗|ma}？",
+		"accept": ["笔"],
+		"explanation": {"en": "To write something you need a pen (笔)."}
+	},
+	{
+		"id": "hsk2-write-character-0037",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{妈妈|māma}{在|zài}（zhǎo）{她|tā}{的|de}{手机|shǒujī}，{你|nǐ}{看见|kànjiàn}{了|le}{吗|ma}？",
+		"accept": ["找"],
+		"explanation": {"en": "\"你看见了吗\" shows Mum is looking for (找) her phone."}
+	},
+	{
+		"id": "hsk2-write-character-0038",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{那|nà}{个|gè}{商店|shāngdiàn}{很|hěn}（yuǎn），{我们|wǒmen}{坐|zuò}{车|chē}{去|qù}{吧|ba}。",
+		"accept": ["远"],
+		"explanation": {"en": "\"坐车去\": the shop is far (远), so they go by car."}
+	},
+	{
+		"id": "hsk2-write-character-0039",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "（lí）{考试|kǎoshì}{还|hái}{有|yǒu}{三|sān}{天|tiān}，{我|wǒ}{每|měi}{天|tiān}{晚上|wǎnshang}{都|dōu}{在|zài}{家|jiā}{学习|xuéxí}。",
+		"accept": ["离"],
+		"explanation": {"en": "\"离考试还有三天\": three days left until (离) the exam."}
+	},
+	{
+		"id": "hsk2-write-character-0040",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{书|shū}{在|zài}{我|wǒ}（yòu）{手|shǒu}{里|lǐ}，{杯子|bēizi}{在|zài}{左|zuǒ}{手|shǒu}{里|lǐ}。",
+		"accept": ["右"],
+		"explanation": {"en": "\"右手……左手\": the book is in my right (右) hand."}
+	},
+	{
+		"id": "hsk2-write-character-0041",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{我|wǒ}（wàng）{了|le}{买|mǎi}{牛奶|niúnǎi}，{明天|míngtiān}{再|zài}{去|qù}{买|mǎi}{吧|ba}。",
+		"accept": ["忘"],
+		"explanation": {"en": "\"明天再去买\" shows I forgot (忘了) to buy milk."}
+	},
+	{
+		"id": "hsk2-write-character-0042",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{你|nǐ}{拿|ná}（cuò）{了|le}，{这|zhè}{是|shì}{我|wǒ}{的|de}{杯子|bēizi}。",
+		"accept": ["错"],
+		"explanation": {"en": "\"这是我的杯子\": you took the wrong one (拿错了)."}
+	},
+	{
+		"id": "hsk2-write-character-0043",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{奶奶|nǎinai}{说话|shuōhuà}{很|hěn}{快|kuài}，{我|wǒ}{有时|yǒushí}{听|tīng}{不|bù}（dǒng）。",
+		"accept": ["懂"],
+		"explanation": {"en": "\"听不懂\": Grandma speaks fast, so I sometimes can't understand (懂)."}
+	},
+	{
+		"id": "hsk2-write-character-0044",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{我|wǒ}{儿子|érzi}（huà）{的|de}{小|xiǎo}{猫|māo}{很|hěn}{好看|hǎokàn}。",
+		"accept": ["画"],
+		"explanation": {"en": "\"画的小猫\": the kitten my son drew (画)."}
+	},
+	{
+		"id": "hsk2-write-character-0045",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{你|nǐ}{的|de}（zì）{写|xiě}{得|de}{真|zhēn}{好看|hǎokàn}，{是|shì}{谁|shéi}{教|jiāo}{你|nǐ}{的|de}？",
+		"accept": ["字"],
+		"explanation": {"en": "\"写得真好看\": your handwriting (字) is beautiful."}
+	},
+	{
+		"id": "hsk2-write-character-0046",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{这|zhè}{个|gè}{菜|cài}{怎么|zěnme}{做|zuò}？{我|wǒ}{去|qù}（wèn）{一下|yíxià}{妈妈|māma}。",
+		"accept": ["问"],
+		"explanation": {"en": "Not knowing how to cook it, I go to ask (问) Mum."}
+	},
+	{
+		"id": "hsk2-write-character-0047",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{你|nǐ}（wǎng）{前|qián}{走|zǒu}{五|wǔ}{分钟|fēnzhōng}，{就|jiù}{能|néng}{看见|kànjiàn}{医院|yīyuàn}{了|le}。",
+		"accept": ["往"],
+		"explanation": {"en": "\"往前走\" – walk forward; 往 means towards."}
+	},
+	{
+		"id": "hsk2-write-character-0048",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{他|tā}{的|de}{新|xīn}{车|chē}{花|huā}{了|le}{十|shí}（wàn）{块|kuài}{钱|qián}。",
+		"accept": ["万"],
+		"explanation": {"en": "\"十万块钱\" – a hundred thousand yuan; 万 is ten thousand."}
+	},
+	{
+		"id": "hsk2-write-character-0049",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{外面|wàimiàn}{有|yǒu}{一|yì}{只|zhī}（niǎo），{你|nǐ}{听|tīng}，{它|tā}{在|zài}{叫|jiào}。",
+		"accept": ["鸟"],
+		"explanation": {"en": "\"一只……在叫\": a bird (鸟) is singing outside."}
+	},
+	{
+		"id": "hsk2-write-character-0050",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{王|Wáng}{奶奶|nǎinai}，{你|nǐ}{做|zuò}{的|de}{饺子|jiǎozi}（zhēn）{好吃|hǎochī}！",
+		"accept": ["真"],
+		"explanation": {"en": "\"真好吃\": your dumplings are really (真) tasty."}
+	},
+	{
+		"id": "hsk2-write-character-0051",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{今天|jīntiān}{是|shì}（yīn）{天|tiān}，{晚上|wǎnshang}{可能|kěnéng}{会|huì}{下雨|xià yǔ}。",
+		"accept": ["阴"],
+		"explanation": {"en": "\"阴天\" – an overcast day; rain may come in the evening."}
+	},
+	{
+		"id": "hsk2-write-character-0052",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{这|zhè}{个|gè}{星期|xīngqī}{五|wǔ}{下午|xiàwǔ}{没有|méiyǒu}（kè），{我们|wǒmen}{去|qù}{看|kàn}{电影|diànyǐng}{吧|ba}。",
+		"accept": ["课"],
+		"explanation": {"en": "\"没有课\": there is no class on Friday afternoon."}
+	},
+	{
+		"id": "hsk2-write-character-0053",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{你|nǐ}{这|zhè}{次|cì}（kǎo）{得|de}{怎么样|zěnmeyàng}？",
+		"accept": ["考"],
+		"explanation": {"en": "\"考得怎么样\" asks how you did in the exam."}
+	},
+	{
+		"id": "hsk2-write-character-0054",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{我|wǒ}{姐姐|jiějie}{是|shì}{老师|lǎoshī}，{在|zài}{大学|dàxué}（jiāo）{汉语|Hànyǔ}。",
+		"accept": ["教"],
+		"explanation": {"en": "\"在大学教汉语\": she teaches Chinese at a university."}
+	},
+	{
+		"id": "hsk2-write-character-0055",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{车|chē}{上|shàng}{人|rén}{太|tài}{多|duō}{了|le}，{我|wǒ}{只|zhǐ}{能|néng}（zhàn）{着|zhe}。",
+		"accept": ["站"],
+		"explanation": {"en": "With no seat, \"只能站着\" means one can only stand."}
+	},
+	{
+		"id": "hsk2-write-character-0056",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{快|kuài}{上课|shàngkè}{了|le}，{他|tā}（pǎo）{着|zhe}{去|qù}{教室|jiàoshì}。",
+		"accept": ["跑"],
+		"explanation": {"en": "\"跑着去教室\" means he ran to the classroom."}
+	},
+	{
+		"id": "hsk2-write-character-0057",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{今天|jīntiān}{在|zài}{公司|gōngsī}{工作|gōngzuò}{了|le}{十|shí}{个|gè}{小时|xiǎoshí}，{我|wǒ}{很|hěn}（lèi）。",
+		"accept": ["累"],
+		"explanation": {"en": "After working ten hours, \"我很累\" means I am tired."}
+	},
+	{
+		"id": "hsk2-write-character-0058",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{我|wǒ}（tóu）{疼|téng}，{今天|jīntiān}{不|bù}{想|xiǎng}{去|qù}{上班|shàngbān}{了|le}。",
+		"accept": ["头"],
+		"explanation": {"en": "\"头疼\" – to have a headache."}
+	},
+	{
+		"id": "hsk2-write-character-0059",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{我们|wǒmen}{公司|gōngsī}{在|zài}{那|nà}{个|gè}{大|dà}（lóu）{里|lǐ}。",
+		"accept": ["楼"],
+		"explanation": {"en": "\"大楼\" is a big building."}
+	},
+	{
+		"id": "hsk2-write-character-0060",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{他|tā}（zuǒ）{手|shǒu}{拿|ná}{着|zhe}{一|yì}{本|běn}{书|shū}。",
+		"accept": ["左"],
+		"explanation": {"en": "\"左手拿着一本书\": he holds a book in his left hand."}
+	},
+	{
+		"id": "hsk2-write-character-0061",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{我们|wǒmen}{找|zhǎo}{一|yí}{个|gè}{离|lí}{车站|chēzhàn}（jìn）{一点儿|yìdiǎnr}{的|de}{酒店|jiǔdiàn}{吧|ba}，{明天|míngtiān}{要|yào}{坐|zuò}{早上|zǎoshang}{六|liù}{点|diǎn}{的|de}{火车|huǒchē}。",
+		"accept": ["近"],
+		"explanation": {"en": "\"离车站近一点儿\": a hotel closer to the station."}
+	},
+	{
+		"id": "hsk2-write-character-0062",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{考试|kǎoshì}{的|de}{时候|shíhou}（bié）{说话|shuōhuà}。",
+		"accept": ["别"],
+		"explanation": {"en": "\"别说话\" means don't talk."}
+	},
+	{
+		"id": "hsk2-write-character-0063",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{公交车|gōngjiāochē}{还|hái}{没有|méiyǒu}{来|lái}，{我们|wǒmen}{再|zài}（děng）{一会儿|yíhuìr}{吧|ba}。",
+		"accept": ["等"],
+		"explanation": {"en": "\"再等一会儿\" means wait a little longer."}
+	},
+	{
+		"id": "hsk2-write-character-0064",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{这|zhè}{个|gè}{面包|miànbāo}{八|bā}（yuán），{我|wǒ}{买|mǎi}{两|liǎng}{个|gè}。",
+		"accept": ["元"],
+		"explanation": {"en": "\"八元\" – eight yuan; 元 is the money unit."}
+	},
+	{
+		"id": "hsk2-write-character-0065",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{去|qù}{上班|shàngbān}{的|de}{时候|shíhou}，{我|wǒ}{忘|wàng}{了|le}（ná）{手机|shǒujī}。",
+		"accept": ["拿"],
+		"explanation": {"en": "\"忘了拿手机\": I forgot to take my phone."}
+	},
+	{
+		"id": "hsk2-write-character-0066",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{你|nǐ}{能|néng}（bāng）{我|wǒ}{买|mǎi}{明天|míngtiān}{去|qù}{上海|Shànghǎi}{的|de}{机票|jīpiào}{吗|ma}？",
+		"accept": ["帮"],
+		"explanation": {"en": "\"帮我买机票\": can you buy a plane ticket for me?"}
+	},
+	{
+		"id": "hsk2-write-character-0067",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{这|zhè}{次|cì}{旅游|lǚyóu}，{我|wǒ}{想|xiǎng}（gēn）{同学|tóngxué}{一起|yìqǐ}{去|qù}。",
+		"accept": ["跟"],
+		"explanation": {"en": "\"跟同学一起去\" means go together with classmates."}
+	},
+	{
+		"id": "hsk2-write-character-0068",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{我|wǒ}{是|shì}（cóng）{南京|Nánjīng}{坐|zuò}{火车|huǒchē}{来|lái}{的|de}。",
+		"accept": ["从"],
+		"explanation": {"en": "\"从南京来\" means came from Nanjing."}
+	},
+	{
+		"id": "hsk2-write-character-0069",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "（wèi），{你好|nǐ hǎo}！{请问|qǐngwèn}{张|Zhāng}{医生|yīshēng}{在|zài}{吗|ma}？",
+		"accept": ["喂"],
+		"explanation": {"en": "\"喂，你好\" – hello, said when answering or making a phone call."}
+	},
+	{
+		"id": "hsk2-write-character-0070",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{老师|lǎoshī}，{这|zhè}{个|gè}（cí）{是|shì}{什么|shénme}{意思|yìsi}？",
+		"accept": ["词"],
+		"explanation": {"en": "\"这个词\" means this word."}
+	},
+	{
+		"id": "hsk2-write-character-0071",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{大家|dàjiā}{好|hǎo}，{这|zhè}（wèi）{是|shì}{我们|wǒmen}{的|de}{新|xīn}{老师|lǎoshī}。",
+		"accept": ["位"],
+		"explanation": {"en": "\"这位\" is a polite measure word for a person."}
+	},
+	{
+		"id": "hsk2-write-character-0072",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{这|zhè}{本|běn}{书|shū}{我|wǒ}{已经|yǐjīng}{看|kàn}（wán）{了|le}，{明天|míngtiān}{还|huán}{给|gěi}{你|nǐ}。",
+		"accept": ["完"],
+		"explanation": {"en": "\"看完了\" means finished reading."}
+	},
+	{
+		"id": "hsk2-write-character-0073",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{下|xià}{个|gè}{星期|xīngqī}{不|bú}{上课|shàngkè}，{我们|wǒmen}{去|qù}{外面|wàimiàn}（wán）{几|jǐ}{天|tiān}{吧|ba}。",
+		"accept": ["玩"],
+		"explanation": {"en": "\"去外面玩几天\" means go out and have fun for a few days."}
+	},
+	{
+		"id": "hsk2-write-character-0074",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{这|zhè}{次|cì}{考试|kǎoshì}{她|tā}{是|shì}{我们|wǒmen}{班|bān}{第|dì}{一|yì}（míng）。",
+		"accept": ["名"],
+		"explanation": {"en": "\"第一名\" – first place in the class."}
+	},
+	{
+		"id": "hsk2-write-character-0075",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{我|wǒ}{的|de}{手表|shǒubiǎo}（huài）{了|le}，{不|bù}{知道|zhīdào}{现在|xiànzài}{几|jǐ}{点|diǎn}。",
+		"accept": ["坏"],
+		"explanation": {"en": "\"手表坏了\" means the watch is broken."}
+	},
+	{
+		"id": "hsk2-write-character-0076",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{机场|jīchǎng}{的|de}{咖啡|kāfēi}{太|tài}（guì）{了|le}，{我们|wǒmen}{别|bié}{买|mǎi}{了|le}。",
+		"accept": ["贵"],
+		"explanation": {"en": "\"太贵了\": the airport coffee is too expensive."}
+	},
+	{
+		"id": "hsk2-write-character-0077",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{从|cóng}{这儿|zhèr}{坐|zuò}{出租车|chūzūchē}{到|dào}{车站|chēzhàn}{要|yào}{十|shí}（kuài）{钱|qián}。",
+		"accept": ["块"],
+		"explanation": {"en": "\"十块钱\" means ten yuan."}
+	},
+	{
+		"id": "hsk2-write-character-0078",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{我|wǒ}{下|xià}{个|gè}{月|yuè}{十|shí}（hào）{去|qù}{北京|Běijīng}{工作|gōngzuò}。",
+		"accept": ["号"],
+		"explanation": {"en": "\"十号\" means the tenth (of the month)."}
+	},
+	{
+		"id": "hsk2-write-character-0079",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{他|tā}{每|měi}{天|tiān}{都|dōu}{是|shì}（dì）{一|yí}{个|gè}{到|dào}{公司|gōngsī}{的|de}。",
+		"accept": ["第"],
+		"explanation": {"en": "\"第一个到\": he is the first to arrive at the office."}
+	},
+	{
+		"id": "hsk2-write-character-0080",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "{老师|lǎoshī}（ràng）{我们|wǒmen}{明天|míngtiān}{早上|zǎoshang}{八|bā}{点|diǎn}{到|dào}{学校|xuéxiào}。",
+		"accept": ["让"],
+		"explanation": {"en": "\"老师让我们……\" means the teacher tells us to..."}
 	}
 ]

@@ -1,32 +1,642 @@
 [
-	{"id": "hsk3-write-character-0001", "section": "writing", "type": "write-character", "stem": "我们下个月要（bān）家了，新家离公司很近。", "accept": ["搬"], "explanation": {"en": "搬 \"to move\": 搬家 \"to move house\"."}},
-	{"id": "hsk3-write-character-0002", "section": "writing", "type": "write-character", "stem": "我从早上到现在什么都没吃，太（è）了。", "accept": ["饿"], "explanation": {"en": "饿 \"hungry\": nothing eaten since morning."}},
-	{"id": "hsk3-write-character-0003", "section": "writing", "type": "write-character", "stem": "这双（xié）有点儿小，能换一双大的吗？", "accept": ["鞋"], "explanation": {"en": "鞋 \"shoe\": 一双鞋 \"a pair of shoes\"."}},
-	{"id": "hsk3-write-character-0004", "section": "writing", "type": "write-character", "stem": "听了他的话，大家都（xiào）了。", "accept": ["笑"], "explanation": {"en": "笑 \"to laugh\": everyone laughed at what he said."}},
-	{"id": "hsk3-write-character-0005", "section": "writing", "type": "write-character", "stem": "外面下雪了，你多（chuān）一件衣服吧。", "accept": ["穿"], "explanation": {"en": "穿 \"to wear\": 穿衣服 \"put on clothes\"."}},
-	{"id": "hsk3-write-character-0006", "section": "writing", "type": "write-character", "stem": "我跑了一个小时步，现在很（kě），想喝水。", "accept": ["渴"], "explanation": {"en": "渴 \"thirsty\": after running he wants water."}},
-	{"id": "hsk3-write-character-0007", "section": "writing", "type": "write-character", "stem": "这把（yǐ）子坏了，你坐那把吧。", "accept": ["椅"], "explanation": {"en": "椅 in 椅子 \"chair\": 一把椅子."}},
-	{"id": "hsk3-write-character-0008", "section": "writing", "type": "write-character", "stem": "这个西瓜很（tián），你也吃一块吧。", "accept": ["甜"], "explanation": {"en": "甜 \"sweet\": a sweet watermelon."}},
-	{"id": "hsk3-write-character-0009", "section": "writing", "type": "write-character", "stem": "去那个地方可以坐飞机，也可以坐（chuán）。", "accept": ["船"], "explanation": {"en": "船 \"boat\": 坐船 \"go by boat\"."}},
-	{"id": "hsk3-write-character-0010", "section": "writing", "type": "write-character", "stem": "他最近吃得太多，比以前（pàng）了。", "accept": ["胖"], "explanation": {"en": "胖 \"fat\": eating too much."}},
-	{"id": "hsk3-write-character-0011", "section": "writing", "type": "write-character", "stem": "她生病以后（shòu）了很多，要多吃点儿东西。", "accept": ["瘦"], "explanation": {"en": "瘦 \"thin\": she lost weight when ill."}},
-	{"id": "hsk3-write-character-0012", "section": "writing", "type": "write-character", "stem": "她歌（chàng）得非常好听。", "accept": ["唱"], "explanation": {"en": "唱 \"to sing\": 唱歌."}},
-	{"id": "hsk3-write-character-0013", "section": "writing", "type": "write-character", "stem": "大家一起（tiào）舞吧。", "accept": ["跳"], "explanation": {"en": "跳 in 跳舞 \"to dance\"."}},
-	{"id": "hsk3-write-character-0014", "section": "writing", "type": "write-character", "stem": "一只小（niǎo）从外面飞进了我的房间。", "accept": ["鸟"], "explanation": {"en": "鸟 \"bird\": 一只小鸟 flew in."}},
-	{"id": "hsk3-write-character-0015", "section": "writing", "type": "write-character", "stem": "你会用（kuài）子吃饭吗？", "accept": ["筷"], "explanation": {"en": "筷 in 筷子 \"chopsticks\"."}},
-	{"id": "hsk3-write-character-0016", "section": "writing", "type": "write-character", "stem": "吃完饭，我来（shuā）碗。", "accept": ["刷"], "explanation": {"en": "刷 \"to scrub\": 刷碗 \"wash the dishes\"."}},
-	{"id": "hsk3-write-character-0017", "section": "writing", "type": "write-character", "stem": "房间里太黑了，请把（dēng）打开。", "accept": ["灯"], "explanation": {"en": "灯 \"light, lamp\": 把灯打开."}},
-	{"id": "hsk3-write-character-0018", "section": "writing", "type": "write-character", "stem": "外面下雨了，别忘了带（sǎn）。", "accept": ["伞"], "explanation": {"en": "伞 \"umbrella\": take one when it rains."}},
-	{"id": "hsk3-write-character-0019", "section": "writing", "type": "write-character", "stem": "这条（kù）子太长了，有没有短一点儿的？", "accept": ["裤"], "explanation": {"en": "裤 in 裤子 \"trousers\": 一条裤子."}},
-	{"id": "hsk3-write-character-0020", "section": "writing", "type": "write-character", "stem": "学校门口有很多大（shù）。", "accept": ["树"], "explanation": {"en": "树 \"tree\": 大树 \"big trees\"."}},
-	{"id": "hsk3-write-character-0021", "section": "writing", "type": "write-character", "stem": "我家旁边有一条小（hé），夏天我们常去那儿游泳。", "accept": ["河"], "explanation": {"en": "河 \"river\": 一条小河."}},
-	{"id": "hsk3-write-character-0022", "section": "writing", "type": "write-character", "stem": "想说好汉语，就要每天多（liàn）习。", "accept": ["练"], "explanation": {"en": "练 in 练习 \"to practise\"."}},
-	{"id": "hsk3-write-character-0023", "section": "writing", "type": "write-character", "stem": "爷爷常常给我（jiǎng）以前的故事。", "accept": ["讲"], "explanation": {"en": "讲 \"to tell\": 讲故事."}},
-	{"id": "hsk3-write-character-0024", "section": "writing", "type": "write-character", "stem": "医生让我每天吃三次（yào）。", "accept": ["药"], "explanation": {"en": "药 \"medicine\": 吃药."}},
-	{"id": "hsk3-write-character-0025", "section": "writing", "type": "write-character", "stem": "我（yá）疼，今天下午要去医院。", "accept": ["牙"], "explanation": {"en": "牙 \"tooth\": 牙疼 \"toothache\"."}},
-	{"id": "hsk3-write-character-0026", "section": "writing", "type": "write-character", "stem": "走了一天的路，我的（tuǐ）很累。", "accept": ["腿"], "explanation": {"en": "腿 \"leg\": legs tired after walking all day."}},
-	{"id": "hsk3-write-character-0027", "section": "writing", "type": "write-character", "stem": "他一听这句话，（liǎn）就红了。", "accept": ["脸"], "explanation": {"en": "脸 \"face\": 脸红 \"to blush\"."}},
-	{"id": "hsk3-write-character-0028", "section": "writing", "type": "write-character", "stem": "咖啡里你要放（táng）吗？", "accept": ["糖"], "explanation": {"en": "糖 \"sugar\": sugar in coffee."}},
-	{"id": "hsk3-write-character-0029", "section": "writing", "type": "write-character", "stem": "我最喜欢吃妈妈做的（jī）蛋。", "accept": ["鸡"], "explanation": {"en": "鸡 in 鸡蛋 \"egg\"."}},
-	{"id": "hsk3-write-character-0030", "section": "writing", "type": "write-character", "stem": "这些花真（xiāng）啊。", "accept": ["香"], "explanation": {"en": "香 \"fragrant\": flowers that smell good."}}
+	{
+		"id": "hsk3-write-character-0001",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "我们下个月要（bān）家了，新家离公司很近。",
+		"accept": ["搬"],
+		"explanation": {"en": "搬 \"to move\": 搬家 \"to move house\"."}
+	},
+	{
+		"id": "hsk3-write-character-0002",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "我从早上到现在什么都没吃，太（è）了。",
+		"accept": ["饿"],
+		"explanation": {"en": "饿 \"hungry\": nothing eaten since morning."}
+	},
+	{
+		"id": "hsk3-write-character-0003",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "这双（xié）有点儿小，能换一双大的吗？",
+		"accept": ["鞋"],
+		"explanation": {"en": "鞋 \"shoe\": 一双鞋 \"a pair of shoes\"."}
+	},
+	{
+		"id": "hsk3-write-character-0004",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "听了他的话，大家都（xiào）了。",
+		"accept": ["笑"],
+		"explanation": {"en": "笑 \"to laugh\": everyone laughed at what he said."}
+	},
+	{
+		"id": "hsk3-write-character-0005",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "外面下雪了，你多（chuān）一件衣服吧。",
+		"accept": ["穿"],
+		"explanation": {"en": "穿 \"to wear\": 穿衣服 \"put on clothes\"."}
+	},
+	{
+		"id": "hsk3-write-character-0006",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "我跑了一个小时步，现在很（kě），想喝水。",
+		"accept": ["渴"],
+		"explanation": {"en": "渴 \"thirsty\": after running he wants water."}
+	},
+	{
+		"id": "hsk3-write-character-0007",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "这把（yǐ）子坏了，你坐那把吧。",
+		"accept": ["椅"],
+		"explanation": {"en": "椅 in 椅子 \"chair\": 一把椅子."}
+	},
+	{
+		"id": "hsk3-write-character-0008",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "这个西瓜很（tián），你也吃一块吧。",
+		"accept": ["甜"],
+		"explanation": {"en": "甜 \"sweet\": a sweet watermelon."}
+	},
+	{
+		"id": "hsk3-write-character-0009",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "去那个地方可以坐飞机，也可以坐（chuán）。",
+		"accept": ["船"],
+		"explanation": {"en": "船 \"boat\": 坐船 \"go by boat\"."}
+	},
+	{
+		"id": "hsk3-write-character-0010",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "他最近吃得太多，比以前（pàng）了。",
+		"accept": ["胖"],
+		"explanation": {"en": "胖 \"fat\": eating too much."}
+	},
+	{
+		"id": "hsk3-write-character-0011",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "她生病以后（shòu）了很多，要多吃点儿东西。",
+		"accept": ["瘦"],
+		"explanation": {"en": "瘦 \"thin\": she lost weight when ill."}
+	},
+	{
+		"id": "hsk3-write-character-0012",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "她歌（chàng）得非常好听。",
+		"accept": ["唱"],
+		"explanation": {"en": "唱 \"to sing\": 唱歌."}
+	},
+	{
+		"id": "hsk3-write-character-0013",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "大家一起（tiào）舞吧。",
+		"accept": ["跳"],
+		"explanation": {"en": "跳 in 跳舞 \"to dance\"."}
+	},
+	{
+		"id": "hsk3-write-character-0014",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "一只小（niǎo）从外面飞进了我的房间。",
+		"accept": ["鸟"],
+		"explanation": {"en": "鸟 \"bird\": 一只小鸟 flew in."}
+	},
+	{
+		"id": "hsk3-write-character-0015",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "你会用（kuài）子吃饭吗？",
+		"accept": ["筷"],
+		"explanation": {"en": "筷 in 筷子 \"chopsticks\"."}
+	},
+	{
+		"id": "hsk3-write-character-0016",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "吃完饭，我来（shuā）碗。",
+		"accept": ["刷"],
+		"explanation": {"en": "刷 \"to scrub\": 刷碗 \"wash the dishes\"."}
+	},
+	{
+		"id": "hsk3-write-character-0017",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "房间里太黑了，请把（dēng）打开。",
+		"accept": ["灯"],
+		"explanation": {"en": "灯 \"light, lamp\": 把灯打开."}
+	},
+	{
+		"id": "hsk3-write-character-0018",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "外面下雨了，别忘了带（sǎn）。",
+		"accept": ["伞"],
+		"explanation": {"en": "伞 \"umbrella\": take one when it rains."}
+	},
+	{
+		"id": "hsk3-write-character-0019",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "这条（kù）子太长了，有没有短一点儿的？",
+		"accept": ["裤"],
+		"explanation": {"en": "裤 in 裤子 \"trousers\": 一条裤子."}
+	},
+	{
+		"id": "hsk3-write-character-0020",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "学校门口有很多大（shù）。",
+		"accept": ["树"],
+		"explanation": {"en": "树 \"tree\": 大树 \"big trees\"."}
+	},
+	{
+		"id": "hsk3-write-character-0021",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "我家旁边有一条小（hé），夏天我们常去那儿游泳。",
+		"accept": ["河"],
+		"explanation": {"en": "河 \"river\": 一条小河."}
+	},
+	{
+		"id": "hsk3-write-character-0022",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "想说好汉语，就要每天多（liàn）习。",
+		"accept": ["练"],
+		"explanation": {"en": "练 in 练习 \"to practise\"."}
+	},
+	{
+		"id": "hsk3-write-character-0023",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "爷爷常常给我（jiǎng）以前的故事。",
+		"accept": ["讲"],
+		"explanation": {"en": "讲 \"to tell\": 讲故事."}
+	},
+	{
+		"id": "hsk3-write-character-0024",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "医生让我每天吃三次（yào）。",
+		"accept": ["药"],
+		"explanation": {"en": "药 \"medicine\": 吃药."}
+	},
+	{
+		"id": "hsk3-write-character-0025",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "我（yá）疼，今天下午要去医院。",
+		"accept": ["牙"],
+		"explanation": {"en": "牙 \"tooth\": 牙疼 \"toothache\"."}
+	},
+	{
+		"id": "hsk3-write-character-0026",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "走了一天的路，我的（tuǐ）很累。",
+		"accept": ["腿"],
+		"explanation": {"en": "腿 \"leg\": legs tired after walking all day."}
+	},
+	{
+		"id": "hsk3-write-character-0027",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "他一听这句话，（liǎn）就红了。",
+		"accept": ["脸"],
+		"explanation": {"en": "脸 \"face\": 脸红 \"to blush\"."}
+	},
+	{
+		"id": "hsk3-write-character-0028",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "咖啡里你要放（táng）吗？",
+		"accept": ["糖"],
+		"explanation": {"en": "糖 \"sugar\": sugar in coffee."}
+	},
+	{
+		"id": "hsk3-write-character-0029",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "我最喜欢吃妈妈做的（jī）蛋。",
+		"accept": ["鸡"],
+		"explanation": {"en": "鸡 in 鸡蛋 \"egg\"."}
+	},
+	{
+		"id": "hsk3-write-character-0030",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "这些花真（xiāng）啊。",
+		"accept": ["香"],
+		"explanation": {"en": "香 \"fragrant\": flowers that smell good."}
+	},
+	{
+		"id": "hsk3-write-character-0031",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "我弟弟今年十岁，比我（ǎi）一点儿，但是比我胖。",
+		"accept": ["矮"],
+		"explanation": {"en": "\"比我矮一点儿\": the younger brother is a little shorter than me."}
+	},
+	{
+		"id": "hsk3-write-character-0032",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "天太热了，我从（bīng）箱里拿出了一个西瓜。",
+		"accept": ["冰"],
+		"explanation": {"en": "\"冰箱\" means fridge, where the watermelon is kept."}
+	},
+	{
+		"id": "hsk3-write-character-0033",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "今天是奶奶的生日，我们给她买了一个大蛋（gāo）。",
+		"accept": ["糕"],
+		"explanation": {"en": "\"蛋糕\" is the birthday cake."}
+	},
+	{
+		"id": "hsk3-write-character-0034",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "我们的（lín）居是一位老医生，就住在我家楼下。",
+		"accept": ["邻"],
+		"explanation": {"en": "\"邻居\" means neighbour, the doctor living downstairs."}
+	},
+	{
+		"id": "hsk3-write-character-0035",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "我还没吃饱，想再吃一（wǎn）米饭。",
+		"accept": ["碗"],
+		"explanation": {"en": "\"一碗米饭\" is a bowl of rice."}
+	},
+	{
+		"id": "hsk3-write-character-0036",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "妈妈洗好了水果，放在桌子上的（pán）子里。",
+		"accept": ["盘"],
+		"explanation": {"en": "\"盘子\" is the plate the fruit is put on."}
+	},
+	{
+		"id": "hsk3-write-character-0037",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "这家超市的鱼都是今天早上刚送来的，非常新（xiān）。",
+		"accept": ["鲜"],
+		"explanation": {"en": "\"新鲜\" means fresh: the fish came in this morning."}
+	},
+	{
+		"id": "hsk3-write-character-0038",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "姐姐在商店里试了一条红色的（qún）子，觉得很漂亮。",
+		"accept": ["裙"],
+		"explanation": {"en": "\"裙子\" is the skirt she tried on."}
+	},
+	{
+		"id": "hsk3-write-character-0039",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "爸爸明天要见客人，所以妈妈帮他洗了那件白（chèn）衫。",
+		"accept": ["衬"],
+		"explanation": {"en": "\"衬衫\" is the white shirt."}
+	},
+	{
+		"id": "hsk3-write-character-0040",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "我在超市买了两（jīn）肉，花了六十块钱。",
+		"accept": ["斤"],
+		"explanation": {"en": "\"两斤肉\" uses the weight measure \"斤\" (jin)."}
+	},
+	{
+		"id": "hsk3-write-character-0041",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "我家住在十八层，上楼下楼都坐电（tī）。",
+		"accept": ["梯"],
+		"explanation": {"en": "\"电梯\" is the lift used to go up and down."}
+	},
+	{
+		"id": "hsk3-write-character-0042",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "吃饭以前，孩子们要先把手洗干（jìng）。",
+		"accept": ["净"],
+		"explanation": {"en": "\"洗干净\" means to wash clean."}
+	},
+	{
+		"id": "hsk3-write-character-0043",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "孩子正在睡觉，请大家安（jìng）一点儿。",
+		"accept": ["静"],
+		"explanation": {"en": "\"安静\" means quiet, because the child is sleeping."}
+	},
+	{
+		"id": "hsk3-write-character-0044",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "我爷爷有一个好习（guàn），每天吃完晚饭都去楼下走走。",
+		"accept": ["惯"],
+		"explanation": {"en": "\"习惯\" is the habit of walking after dinner."}
+	},
+	{
+		"id": "hsk3-write-character-0045",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "新年到了，希望爷爷奶奶身体健（kāng）！",
+		"accept": ["康"],
+		"explanation": {"en": "\"身体健康\" wishes good health."}
+	},
+	{
+		"id": "hsk3-write-character-0046",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "外面风太大了，你们快进（wū）子里来坐吧。",
+		"accept": ["屋"],
+		"explanation": {"en": "\"进屋子里来\" means come into the room."}
+	},
+	{
+		"id": "hsk3-write-character-0047",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "周末这条（jiē）上人特别多，大家都来买东西。",
+		"accept": ["街"],
+		"explanation": {"en": "\"这条街上\" means on this street."}
+	},
+	{
+		"id": "hsk3-write-character-0048",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "我身上没钱了，得先去（yín）行拿一点儿。",
+		"accept": ["银"],
+		"explanation": {"en": "\"银行\" is the bank where money is taken out."}
+	},
+	{
+		"id": "hsk3-write-character-0049",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "小雨下个星期过生日，你想好送她什么（lǐ）物了吗？",
+		"accept": ["礼"],
+		"explanation": {"en": "\"礼物\" is the birthday present."}
+	},
+	{
+		"id": "hsk3-write-character-0050",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "我家的小猫很喜欢（pá）到桌子上睡觉。",
+		"accept": ["爬"],
+		"explanation": {"en": "\"爬到桌子上\" means climb up onto the table."}
+	},
+	{
+		"id": "hsk3-write-character-0051",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "孩子饿了，一直在（kū），妈妈马上给他做了点儿吃的。",
+		"accept": ["哭"],
+		"explanation": {"en": "\"一直在哭\" means the hungry child keeps crying."}
+	},
+	{
+		"id": "hsk3-write-character-0052",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "家里没有鸡蛋了，（zán）们一起去超市买一些吧。",
+		"accept": ["咱"],
+		"explanation": {"en": "\"咱们\" means we (including the listener)."}
+	},
+	{
+		"id": "hsk3-write-character-0053",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "欢（yíng）你们来我家玩儿，快请进！",
+		"accept": ["迎"],
+		"explanation": {"en": "\"欢迎\" means welcome."}
+	},
+	{
+		"id": "hsk3-write-character-0054",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "这些香蕉已经变成（huáng）色了，可以吃了。",
+		"accept": ["黄"],
+		"explanation": {"en": "\"变成黄色\": the bananas have turned yellow, so they are ripe."}
+	},
+	{
+		"id": "hsk3-write-character-0055",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "我们家的车太小了，爸爸想换一（liàng）大一点儿的。",
+		"accept": ["辆"],
+		"explanation": {"en": "\"一辆\" is the measure word for cars."}
+	},
+	{
+		"id": "hsk3-write-character-0056",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "我的行李（xiāng）太重了，你能帮我拿一下吗？",
+		"accept": ["箱"],
+		"explanation": {"en": "\"行李箱\" means suitcase: it is too heavy to carry alone."}
+	},
+	{
+		"id": "hsk3-write-character-0057",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "到了上海以后，我们先去（bīn）馆放东西，然后再去公司开会。",
+		"accept": ["宾"],
+		"explanation": {"en": "\"宾馆\" means hotel, where they drop their things first."}
+	},
+	{
+		"id": "hsk3-write-character-0058",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "下午没有课，我想去（tú）书馆看书。",
+		"accept": ["图"],
+		"explanation": {"en": "\"图书馆\" means library, where one goes to read."}
+	},
+	{
+		"id": "hsk3-write-character-0059",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "我哥哥上大学四年（jí），明年就要去公司工作了。",
+		"accept": ["级"],
+		"explanation": {"en": "\"四年级\" means fourth year (of university)."}
+	},
+	{
+		"id": "hsk3-write-character-0060",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "明天上午公司有一个会议，经理让我也去（cān）加。",
+		"accept": ["参"],
+		"explanation": {"en": "\"参加\" means to take part in the meeting."}
+	},
+	{
+		"id": "hsk3-write-character-0061",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "我每天到办公室以后，先打开电脑看（yóu）件。",
+		"accept": ["邮"],
+		"explanation": {"en": "\"看邮件\" means to read e-mails on the computer."}
+	},
+	{
+		"id": "hsk3-write-character-0062",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "爸爸每天开（qì）车去上班，路上要四十分钟。",
+		"accept": ["汽"],
+		"explanation": {"en": "\"开汽车\" means to drive a car to work."}
+	},
+	{
+		"id": "hsk3-write-character-0063",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "明天早上八点上课，别（chí）到，老师会生气的。",
+		"accept": ["迟"],
+		"explanation": {"en": "\"别迟到\" – don't be late for class."}
+	},
+	{
+		"id": "hsk3-write-character-0064",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "这本书我还没看完，能再（jiè）我几天吗？",
+		"accept": ["借"],
+		"explanation": {"en": "\"借\" means to lend: the speaker wants to keep the book a few more days."}
+	},
+	{
+		"id": "hsk3-write-character-0065",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "老师，我没听清楚，您能再说一（biàn）吗？",
+		"accept": ["遍"],
+		"explanation": {"en": "\"再说一遍\" means to say it once more."}
+	},
+	{
+		"id": "hsk3-write-character-0066",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "现在七点三（kè），我们得马上去学校了。",
+		"accept": ["刻"],
+		"explanation": {"en": "\"七点三刻\" means a quarter to eight."}
+	},
+	{
+		"id": "hsk3-write-character-0067",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "孩子在外面玩了一个下午，衣服都（zāng）了，快去洗一洗。",
+		"accept": ["脏"],
+		"explanation": {"en": "\"衣服都脏了\" – the clothes got dirty after playing outside all afternoon."}
+	},
+	{
+		"id": "hsk3-write-character-0068",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "这次坐的火车又快又干净，车上的服（wù）也很好。",
+		"accept": ["务"],
+		"explanation": {"en": "\"服务\" means service: the service on the train is good."}
+	},
+	{
+		"id": "hsk3-write-character-0069",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "这个问题有点儿难，谁能来回（dá）一下？",
+		"accept": ["答"],
+		"explanation": {"en": "\"回答\" means to answer the question."}
+	},
+	{
+		"id": "hsk3-write-character-0070",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "飞机十点起飞，我们（yīng）该早点儿出发去机场。",
+		"accept": ["应"],
+		"explanation": {"en": "\"应该\" means should: they should leave early."}
+	},
+	{
+		"id": "hsk3-write-character-0071",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "请问，这层楼的（wèi）生间在哪儿？",
+		"accept": ["卫"],
+		"explanation": {"en": "\"卫生间\" means toilet/restroom."}
+	},
+	{
+		"id": "hsk3-write-character-0072",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "下班以后，我常常和同事一边喝咖啡一边（liáo）天儿。",
+		"accept": ["聊"],
+		"explanation": {"en": "\"聊天儿\" means to chat with colleagues."}
+	},
+	{
+		"id": "hsk3-write-character-0073",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "老师在黑（bǎn）上写了几个新词，让我们记下来。",
+		"accept": ["板"],
+		"explanation": {"en": "\"黑板\" means blackboard, where the teacher writes."}
+	},
+	{
+		"id": "hsk3-write-character-0074",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "星期三下午是体（yù）课，我们要去外面跑步。",
+		"accept": ["育"],
+		"explanation": {"en": "\"体育课\" means PE class."}
+	},
+	{
+		"id": "hsk3-write-character-0075",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "我朋友今天晚上到北京，我要开车去机场（jiē）他。",
+		"accept": ["接"],
+		"explanation": {"en": "\"接\" means to pick someone up at the airport."}
+	},
+	{
+		"id": "hsk3-write-character-0076",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "马丽会说四种语（yán），所以公司常常让她去别的国家开会。",
+		"accept": ["言"],
+		"explanation": {"en": "\"语言\" means language: she speaks four."}
+	},
+	{
+		"id": "hsk3-write-character-0077",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "上班的时候路上车很多，坐地铁比（jiào）快。",
+		"accept": ["较"],
+		"explanation": {"en": "\"比较快\" means relatively fast."}
+	},
+	{
+		"id": "hsk3-write-character-0078",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "下个星期六有学校的篮球比（sài），我们班也参加。",
+		"accept": ["赛"],
+		"explanation": {"en": "\"比赛\" means the school basketball match."}
+	},
+	{
+		"id": "hsk3-write-character-0079",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "这次的作业不难，我一个小时就完（chéng）了。",
+		"accept": ["成"],
+		"explanation": {"en": "\"完成\" means to finish: the homework took only an hour."}
+	},
+	{
+		"id": "hsk3-write-character-0080",
+		"section": "writing",
+		"type": "write-character",
+		"stem": "考试开始以前，请先把你的名字写在这张（zhǐ）上。",
+		"accept": ["纸"],
+		"explanation": {"en": "\"这张纸\" means this sheet of paper."}
+	}
 ]

@@ -128,5 +128,291 @@
 			{"id": "hsk3-word-bank-0010-4", "stem": "我（　　）不喜欢吃鱼，现在很喜欢。", "answer": 5, "explanation": {"en": "以前 \"before\": once disliked, now liked."}, "tests": {"word": {"form": "以前", "reading": "yǐqián"}}},
 			{"id": "hsk3-word-bank-0010-5", "stem": "他来这儿（　　）是为了工作。", "answer": 3, "explanation": {"en": "主要 \"mainly\": he came mainly for work."}, "tests": {"word": {"form": "主要", "reading": "zhǔyào"}}}
 		]
+	},
+	{
+		"id": "hsk3-word-bank-0011",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["新鲜", "搬", "总是", "邻居", "照片", "双"],
+		"questions": [
+			{"id": "hsk3-word-bank-0011-1", "stem": "A：你认识楼上那家人吗？\nB：认识，我们做了十年（　　）了，两家人常常一起过节。", "answer": 3, "explanation": {"en": "邻居 'neighbours': the family across the way, 做了十年邻居."}, "tests": {"word": {"form": "邻居", "reading": "línjū"}}},
+			{"id": "hsk3-word-bank-0011-2", "stem": "A：这些菜是今天买的吗？\nB：对，我早上六点就去买了，所以特别（　　）。", "answer": 0, "explanation": {"en": "新鲜 'fresh': bought at six this morning."}, "tests": {"word": {"form": "新鲜", "reading": "xīnxiān"}}},
+			{"id": "hsk3-word-bank-0011-3", "stem": "家里来了两位客人，妈妈让我再拿两（　　）筷子。", "answer": 5, "explanation": {"en": "双 is the measure word for a pair of 筷子."}, "tests": {"word": {"form": "双", "reading": "shuāng"}}},
+			{"id": "hsk3-word-bank-0011-4", "stem": "这个箱子里都是书，我一个人（　　）不动，你来帮我一下吧。", "answer": 1, "explanation": {"en": "搬不动 'cannot carry/move' the 箱子 full of books."}, "tests": {"word": {"form": "搬", "reading": "bān"}}},
+			{"id": "hsk3-word-bank-0011-5", "stem": "A：你弟弟早上起得早吗？\nB：不早，他（　　）是最后一个起床的。", "answer": 2, "explanation": {"en": "总是 'always': he is always the last to get up."}, "tests": {"word": {"form": "总是", "reading": "zǒngshì"}}}
+		]
+	},
+	{
+		"id": "hsk3-word-bank-0012",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["请客", "冰激凌", "碗", "先", "菜单", "或者"],
+		"questions": [
+			{"id": "hsk3-word-bank-0012-1", "stem": "A：服务员，请拿一下（　　）。\nB：好的，您先看看，想好了点什么再叫我。", "answer": 4, "explanation": {"en": "菜单 'menu': the customer looks at it before ordering (点)."}, "tests": {"word": {"form": "菜单", "reading": "càidān"}}},
+			{"id": "hsk3-word-bank-0012-2", "stem": "这家饭馆的面很好吃，我一个人吃了两大（　　）。", "answer": 2, "explanation": {"en": "碗 'bowl' measures 面."}, "tests": {"word": {"form": "碗", "reading": "wǎn"}}},
+			{"id": "hsk3-word-bank-0012-3", "stem": "A：周末你想吃什么？\nB：饺子（　　）面条都可以，你决定吧。", "answer": 5, "explanation": {"en": "或者 'or': either 饺子 or 面条 is fine."}, "tests": {"word": {"form": "或者", "reading": "huòzhě"}}},
+			{"id": "hsk3-word-bank-0012-4", "stem": "A：饭做好了，快来吃吧！\nB：你们（　　）吃，我打完这个电话就来。", "answer": 3, "explanation": {"en": "先 'first': you eat first, I come after the call."}, "tests": {"word": {"form": "先", "reading": "xiān"}}},
+			{"id": "hsk3-word-bank-0012-5", "stem": "今天是我的生日，晚饭我（　　），大家想吃什么就点什么。", "answer": 0, "explanation": {"en": "请客 'treat (pay for) everyone' on 'my birthday'."}, "tests": {"word": {"form": "请客", "reading": "qǐngkè"}}}
+		]
+	},
+	{
+		"id": "hsk3-word-bank-0013",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["发烧", "锻炼", "最好", "病人", "住院", "年轻"],
+		"questions": [
+			{"id": "hsk3-word-bank-0013-1", "stem": "A：你身体真好，很少生病。\nB：因为我每天早上都去公园（　　）一个小时。", "answer": 1, "explanation": {"en": "锻炼 'exercise' explains why he rarely gets sick."}, "tests": {"word": {"form": "锻炼", "reading": "duànliàn"}}},
+			{"id": "hsk3-word-bank-0013-2", "stem": "爷爷病了，医生说他得（　　），我们每天都去医院看他。", "answer": 4, "explanation": {"en": "住院 'stay in hospital': the family visits him 去医院."}, "tests": {"word": {"form": "住院", "reading": "zhùyuàn"}}},
+			{"id": "hsk3-word-bank-0013-3", "stem": "A：我感冒了，今天还能去游泳吗？\nB：你（　　）在家休息，别去了。", "answer": 2, "explanation": {"en": "最好 'had better' gives advice: rest at home."}, "tests": {"word": {"form": "最好", "reading": "zuìhǎo"}}},
+			{"id": "hsk3-word-bank-0013-4", "stem": "医院里（　　）很多，我们说话要小声一点儿。", "answer": 3, "explanation": {"en": "病人 'patients' are many in 医院里."}, "tests": {"word": {"form": "病人", "reading": "bìngrén"}}},
+			{"id": "hsk3-word-bank-0013-5", "stem": "A：你今天怎么没来上课？\nB：我早上起来有点儿（　　），医生让我在家休息。", "answer": 0, "explanation": {"en": "发烧 'have a fever': the doctor told him to stay home."}, "tests": {"word": {"form": "发烧", "reading": "fāshāo"}}}
+		]
+	},
+	{
+		"id": "hsk3-word-bank-0014",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["羽毛球", "球场", "更", "运动会", "坚持", "难听"],
+		"questions": [
+			{"id": "hsk3-word-bank-0014-1", "stem": "A：学校的（　　）一共有几天？\nB：两天，星期五和星期六，那两天都不上课。", "answer": 3, "explanation": {"en": "运动会 'sports meeting' lasting two days with no classes."}, "tests": {"word": {"form": "运动会", "reading": "yùndònghuì"}}},
+			{"id": "hsk3-word-bank-0014-2", "stem": "我和妹妹都喜欢打（　　），每个周末都打。", "answer": 0, "explanation": {"en": "打羽毛球 'play badminton'."}, "tests": {"word": {"form": "羽毛球", "reading": "yǔmáoqiú"}}},
+			{"id": "hsk3-word-bank-0014-3", "stem": "他跑得很快，可是他哥哥跑得（　　）快。", "answer": 2, "explanation": {"en": "更 'even more': the brother runs even faster."}, "tests": {"word": {"form": "更", "reading": "gèng"}}},
+			{"id": "hsk3-word-bank-0014-4", "stem": "A：今天下午我们去哪儿踢足球？\nB：去学校的（　　）吧，那儿人少。", "answer": 1, "explanation": {"en": "球场 'sports field' is the place to 踢足球."}, "tests": {"word": {"form": "球场", "reading": "qiúchǎng"}}},
+			{"id": "hsk3-word-bank-0014-5", "stem": "A：你跑步跑了多久了？\nB：三年了，下雨天我也（　　）每天跑。", "answer": 4, "explanation": {"en": "坚持 'keep on' running even 下雨天."}, "tests": {"word": {"form": "坚持", "reading": "jiānchí"}}}
+		]
+	},
+	{
+		"id": "hsk3-word-bank-0015",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["太阳", "黄色", "大衣", "春天", "到处", "开花"],
+		"questions": [
+			{"id": "hsk3-word-bank-0015-1", "stem": "A：今天怎么这么冷？\nB：一天都没出（　　），当然冷了。", "answer": 0, "explanation": {"en": "没出太阳 'the sun didn't come out', so it is cold."}, "tests": {"word": {"form": "太阳", "reading": "tàiyáng"}}},
+			{"id": "hsk3-word-bank-0015-2", "stem": "A：你家门前的那些树什么时候（　　）？\nB：每年三月，花是白色的，很好看。", "answer": 5, "explanation": {"en": "开花 'bloom': the trees have white flowers in March."}, "tests": {"word": {"form": "开花", "reading": "kāihuā"}}},
+			{"id": "hsk3-word-bank-0015-3", "stem": "北京的（　　）风很大，可是天气不那么冷了，树也慢慢绿了。", "answer": 3, "explanation": {"en": "春天 'spring': it is no longer so cold and the trees turn green."}, "tests": {"word": {"form": "春天", "reading": "chūntiān"}}},
+			{"id": "hsk3-word-bank-0015-4", "stem": "下了一天的雪，外面（　　）都是白色的。", "answer": 4, "explanation": {"en": "到处 'everywhere' is white after the snow."}, "tests": {"word": {"form": "到处", "reading": "dàochù"}}},
+			{"id": "hsk3-word-bank-0015-5", "stem": "A：外面下雪了，冷不冷？\nB：很冷，你最好穿上（　　）再出去。", "answer": 2, "explanation": {"en": "大衣 'overcoat' for snowy, cold weather."}, "tests": {"word": {"form": "大衣", "reading": "dàyī"}}}
+		]
+	},
+	{
+		"id": "hsk3-word-bank-0016",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["差不多", "旧", "选择", "公斤", "衬衫", "信用卡"],
+		"questions": [
+			{"id": "hsk3-word-bank-0016-1", "stem": "这件（　　）洗了一次就小了，我不想再穿了。", "answer": 4, "explanation": {"en": "衬衫 'shirt' is a piece of clothing (件) that shrank."}, "tests": {"word": {"form": "衬衫", "reading": "chènshān"}}},
+			{"id": "hsk3-word-bank-0016-2", "stem": "西瓜三块钱一（　　），我买了一个，一共十二块。", "answer": 3, "explanation": {"en": "公斤 'kilogram' is the unit for the watermelon's price."}, "tests": {"word": {"form": "公斤", "reading": "gōngjīn"}}},
+			{"id": "hsk3-word-bank-0016-3", "stem": "这两个手机（　　）大，颜色也一样，你买哪个都行。", "answer": 0, "explanation": {"en": "差不多大 'about the same size'."}, "tests": {"word": {"form": "差不多", "reading": "chàbuduō"}}},
+			{"id": "hsk3-word-bank-0016-4", "stem": "A：您好，一共三百五。\nB：我用（　　）吧，手机没电了。", "answer": 5, "explanation": {"en": "信用卡 'credit card' is used because the phone is dead."}, "tests": {"word": {"form": "信用卡", "reading": "xìnyòngkǎ"}}},
+			{"id": "hsk3-word-bank-0016-5", "stem": "这家店的蛋糕有十几种，每次来我都不知道该（　　）哪一种。", "answer": 2, "explanation": {"en": "选择 'choose' among more than ten kinds."}, "tests": {"word": {"form": "选择", "reading": "xuǎnzé"}}}
+		]
+	},
+	{
+		"id": "hsk3-word-bank-0017",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["帮助", "关", "电梯", "洗衣机", "收到", "阿姨"],
+		"questions": [
+			{"id": "hsk3-word-bank-0017-1", "stem": "楼下的王（　　）每天早上都去公园跳舞，她已经六十多岁了。", "answer": 5, "explanation": {"en": "王阿姨 'Auntie Wang': a woman in her sixties."}, "tests": {"word": {"form": "阿姨", "reading": "āyí"}}},
+			{"id": "hsk3-word-bank-0017-2", "stem": "我们楼的（　　）早上人很多，常常要等好几分钟。", "answer": 2, "explanation": {"en": "电梯 'lift': people wait several minutes for it in the morning."}, "tests": {"word": {"form": "电梯", "reading": "diàntī"}}},
+			{"id": "hsk3-word-bank-0017-3", "stem": "出门的时候别忘了（　　）灯。", "answer": 1, "explanation": {"en": "关灯 'turn off the light' when going out."}, "tests": {"word": {"form": "关", "reading": "guān"}}},
+			{"id": "hsk3-word-bank-0017-4", "stem": "我家的（　　）坏了，衣服只能用手洗。", "answer": 3, "explanation": {"en": "洗衣机 'washing machine' is broken, so clothes are washed by hand."}, "tests": {"word": {"form": "洗衣机", "reading": "xǐyījī"}}},
+			{"id": "hsk3-word-bank-0017-5", "stem": "A：这次太谢谢你了！\nB：不用谢，你以前也（　　）过我很多次。", "answer": 0, "explanation": {"en": "帮助 'help': you helped me many times before."}, "tests": {"word": {"form": "帮助", "reading": "bāngzhù"}}}
+		]
+	},
+	{
+		"id": "hsk3-word-bank-0018",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["叔叔", "爱人", "照", "聪明", "生气", "哭"],
+		"questions": [
+			{"id": "hsk3-word-bank-0018-1", "stem": "我（　　）是我爸爸的弟弟，他在上海开了一家小饭馆。", "answer": 0, "explanation": {"en": "叔叔 'uncle' is 爸爸的弟弟."}, "tests": {"word": {"form": "叔叔", "reading": "shūshu"}}},
+			{"id": "hsk3-word-bank-0018-2", "stem": "这个孩子很（　　），老师讲一遍他就会了。", "answer": 3, "explanation": {"en": "聪明 'clever': he understands after hearing it once."}, "tests": {"word": {"form": "聪明", "reading": "cōngmíng"}}},
+			{"id": "hsk3-word-bank-0018-3", "stem": "A：这是你（　　）吗？\nB：对，我们结婚三年了。", "answer": 1, "explanation": {"en": "爱人 'spouse': 我们结婚三年了."}, "tests": {"word": {"form": "爱人", "reading": "àiren"}}},
+			{"id": "hsk3-word-bank-0018-4", "stem": "A：你怎么不跟弟弟说话了？\nB：他没问我就穿了我的新衣服，我很（　　）。", "answer": 4, "explanation": {"en": "生气 'angry' because the brother took his clothes without asking."}, "tests": {"word": {"form": "生气", "reading": "shēngqì"}}},
+			{"id": "hsk3-word-bank-0018-5", "stem": "A：来，大家站好，我给你们（　　）一张。\nB：等一下，奶奶还没来呢。", "answer": 2, "explanation": {"en": "照一张 'take a photo' of everyone."}, "tests": {"word": {"form": "照", "reading": "zhào"}}}
+		]
+	},
+	{
+		"id": "hsk3-word-bank-0019",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["重要", "地图", "大概", "经过", "红绿灯", "城市"],
+		"questions": [
+			{"id": "hsk3-word-bank-0019-1", "stem": "这个城市的地铁有十几条，我每次坐都要先看一下（　　）。", "answer": 1, "explanation": {"en": "地图 'map' of the many subway lines."}, "tests": {"word": {"form": "地图", "reading": "dìtú"}}},
+			{"id": "hsk3-word-bank-0019-2", "stem": "上海是一个很大的（　　），有两千多万人。", "answer": 5, "explanation": {"en": "城市 'city' with over twenty million people."}, "tests": {"word": {"form": "城市", "reading": "chéngshì"}}},
+			{"id": "hsk3-word-bank-0019-3", "stem": "每天上班我都要（　　）一个公园，有时候会进去走走。", "answer": 3, "explanation": {"en": "经过 'pass by' a park on the way to work."}, "tests": {"word": {"form": "经过", "reading": "jīngguò"}}},
+			{"id": "hsk3-word-bank-0019-4", "stem": "这条路上车很多，过马路的时候一定要看（　　）。", "answer": 4, "explanation": {"en": "红绿灯 'traffic lights' to check when crossing the road."}, "tests": {"word": {"form": "红绿灯", "reading": "hóng-lǜdēng"}}},
+			{"id": "hsk3-word-bank-0019-5", "stem": "A：今天的会要开多长时间？\nB：（　　）两个小时，中午以前能结束。", "answer": 2, "explanation": {"en": "大概 'about' gives an approximate time."}, "tests": {"word": {"form": "大概", "reading": "dàgài"}}}
+		]
+	},
+	{
+		"id": "hsk3-word-bank-0020",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["声音", "一边", "感兴趣", "相机", "音乐", "聊天儿"],
+		"questions": [
+			{"id": "hsk3-word-bank-0020-1", "stem": "他常常（　　）听音乐一边做饭。", "answer": 1, "explanation": {"en": "一边……一边 'while' doing two things."}, "tests": {"word": {"form": "一边", "reading": "yìbiān"}}},
+			{"id": "hsk3-word-bank-0020-2", "stem": "我对画画儿很（　　），每个星期都去上课。", "answer": 2, "explanation": {"en": "对……感兴趣 'be interested in' painting."}, "tests": {"word": {"form": "感兴趣", "reading": "gǎn xìngqù"}}},
+			{"id": "hsk3-word-bank-0020-3", "stem": "A：你周末喜欢做什么？\nB：我喜欢听（　　），特别是中国的老歌。", "answer": 4, "explanation": {"en": "听音乐 'listen to music', e.g. 老歌."}, "tests": {"word": {"form": "音乐", "reading": "yīnyuè"}}},
+			{"id": "hsk3-word-bank-0020-4", "stem": "A：你出去旅游带（　　）了吗？\nB：没带，现在用手机照就很好了。", "answer": 3, "explanation": {"en": "相机 'camera': the phone takes good enough photos."}, "tests": {"word": {"form": "相机", "reading": "xiàngjī"}}},
+			{"id": "hsk3-word-bank-0020-5", "stem": "A：你爷爷每天下午做什么？\nB：他常常跟老朋友在公园里喝茶、（　　）。", "answer": 5, "explanation": {"en": "聊天儿 'chat' with old friends over tea."}, "tests": {"word": {"form": "聊天儿", "reading": "liáotiānr"}}}
+		]
+	},
+	{
+		"id": "hsk3-word-bank-0021",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["借", "加", "蛋糕", "只要", "礼物", "要求"],
+		"questions": [
+			{"id": "hsk3-word-bank-0021-1", "stem": "这家店的东西很便宜，（　　）花十块钱就能吃饱。", "answer": 3, "explanation": {"en": "只要……就 'as long as': ten yuan is enough to eat one's fill."}, "tests": {"word": {"form": "只要", "reading": "zhǐyào"}}},
+			{"id": "hsk3-word-bank-0021-2", "stem": "我们四个人，两个菜太少了，再（　　）一个菜吧。", "answer": 1, "explanation": {"en": "加 'add' one more dish because two are too few."}, "tests": {"word": {"form": "加", "reading": "jiā"}}},
+			{"id": "hsk3-word-bank-0021-3", "stem": "这家店的（　　）不太甜，我奶奶也很喜欢吃。", "answer": 2, "explanation": {"en": "蛋糕 'cake' that is not too sweet."}, "tests": {"word": {"form": "蛋糕", "reading": "dàngāo"}}},
+			{"id": "hsk3-word-bank-0021-4", "stem": "A：这个杯子真好看，在哪儿买的？\nB：不是买的，是同事送我的（　　）。", "answer": 4, "explanation": {"en": "礼物 'gift': the cup was given by a colleague, not bought."}, "tests": {"word": {"form": "礼物", "reading": "lǐwù"}}},
+			{"id": "hsk3-word-bank-0021-5", "stem": "A：我今天忘带钱了，能（　　）我二十块吗？\nB：没问题，给你。", "answer": 0, "explanation": {"en": "借 'lend': can you lend me twenty yuan."}, "tests": {"word": {"form": "借", "reading": "jiè"}}}
+		]
+	},
+	{
+		"id": "hsk3-word-bank-0022",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["经理", "请假", "笔记", "名单", "迟到", "开会"],
+		"questions": [
+			{"id": "hsk3-word-bank-0022-1", "stem": "A：林老师在办公室吗？\nB：不在，他去楼上（　　）了，一个小时以后回来。", "answer": 5, "explanation": {"en": "\"去楼上开会\": he went upstairs to a meeting."}, "tests": {"word": {"form": "开会", "reading": "kāihuì"}}},
+			{"id": "hsk3-word-bank-0022-2", "stem": "路上车太多，我到公司的时候已经九点二十了，（　　）了二十分钟。", "answer": 4, "explanation": {"en": "Arriving at 9:20 means being \"迟到\" (late) by twenty minutes."}, "tests": {"word": {"form": "迟到", "reading": "chídào"}}},
+			{"id": "hsk3-word-bank-0022-3", "stem": "上课的时候他记了很多（　　），考试前就看这些。", "answer": 2, "explanation": {"en": "\"记了很多笔记\": took many notes in class."}, "tests": {"word": {"form": "笔记", "reading": "bǐjì"}}},
+			{"id": "hsk3-word-bank-0022-4", "stem": "我们公司新来的（　　）对大家都很好。", "answer": 0, "explanation": {"en": "\"新来的经理\": the new manager is kind to everyone."}, "tests": {"word": {"form": "经理", "reading": "jīnglǐ"}}},
+			{"id": "hsk3-word-bank-0022-5", "stem": "A：你明天怎么不来上班？\nB：我妈妈生病了，我已经给公司打电话（　　）了。", "answer": 1, "explanation": {"en": "Not coming to work because of a sick mother: phone in to \"请假\" (ask for leave)."}, "tests": {"word": {"form": "请假", "reading": "qǐngjià"}}}
+		]
+	},
+	{
+		"id": "hsk3-word-bank-0023",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["自行车", "船", "马路", "方向", "检票", "路口"],
+		"questions": [
+			{"id": "hsk3-word-bank-0023-1", "stem": "A：火车站在哪个（　　）？\nB：在东边，往前走五分钟就到了。", "answer": 3, "explanation": {"en": "The answer \"在东边\" gives a \"方向\" (direction)."}, "tests": {"word": {"form": "方向", "reading": "fāngxiàng"}}},
+			{"id": "hsk3-word-bank-0023-2", "stem": "放学以后我在学校东门外面的那个（　　）等你，你到了给我打电话。", "answer": 5, "explanation": {"en": "\"那个路口\": wait at the crossing outside the east gate."}, "tests": {"word": {"form": "路口", "reading": "lùkǒu"}}},
+			{"id": "hsk3-word-bank-0023-3", "stem": "A：你每天怎么去学校？\nB：骑（　　），十五分钟就到了。", "answer": 0, "explanation": {"en": "\"骑\" takes \"自行车\" (bicycle)."}, "tests": {"word": {"form": "自行车", "reading": "zìxíngchē"}}},
+			{"id": "hsk3-word-bank-0023-4", "stem": "这是我第一次坐（　　），在海上三个小时，我一直不太舒服。", "answer": 1, "explanation": {"en": "Hours \"在海上\" means travelling by \"船\" (boat)."}, "tests": {"word": {"form": "船", "reading": "chuán"}}},
+			{"id": "hsk3-word-bank-0023-5", "stem": "A：火车几点开始（　　）？\nB：还有十分钟，我们先去那边坐一会儿吧。", "answer": 4, "explanation": {"en": "Before boarding a train passengers wait for \"检票\" (ticket check)."}, "tests": {"word": {"form": "检票", "reading": "jiǎnpiào"}}}
+		]
+	},
+	{
+		"id": "hsk3-word-bank-0024",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["电子书", "关机", "新闻", "邮箱", "游戏", "机会"],
+		"questions": [
+			{"id": "hsk3-word-bank-0024-1", "stem": "我现在出去旅游都只带（　　），一个手机里就能放几百本书，很方便。", "answer": 0, "explanation": {"en": "Hundreds of books in one phone are \"电子书\" (e-books)."}, "tests": {"word": {"form": "电子书", "reading": "diànzǐshū"}}},
+			{"id": "hsk3-word-bank-0024-2", "stem": "A：我给你发的东西你收到了吗？\nB：还没看，我一会儿打开我的（　　）看看。", "answer": 3, "explanation": {"en": "Checking something that was sent means opening one's \"邮箱\" (mailbox)."}, "tests": {"word": {"form": "邮箱", "reading": "yóuxiāng"}}},
+			{"id": "hsk3-word-bank-0024-3", "stem": "孩子每天玩儿两个小时电脑（　　），妈妈很不高兴。", "answer": 4, "explanation": {"en": "\"电脑游戏\": computer games."}, "tests": {"word": {"form": "游戏", "reading": "yóuxì"}}},
+			{"id": "hsk3-word-bank-0024-4", "stem": "电影马上就要开始了，请大家把手机（　　）。", "answer": 1, "explanation": {"en": "\"把手机关机\": switch off phones before the film."}, "tests": {"word": {"form": "关机", "reading": "guānjī"}}},
+			{"id": "hsk3-word-bank-0024-5", "stem": "我爸爸每天早上都在手机上看（　　），了解世界上发生了什么事。", "answer": 2, "explanation": {"en": "Learning what happened in the world means reading \"新闻\" (news)."}, "tests": {"word": {"form": "新闻", "reading": "xīnwén"}}}
+		]
+	},
+	{
+		"id": "hsk3-word-bank-0025",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["校长", "作业", "黑板", "留学", "年级", "成绩"],
+		"questions": [
+			{"id": "hsk3-word-bank-0025-1", "stem": "A：你怎么还不睡觉？\nB：明天要给老师的（　　）我还没写完呢。", "answer": 1, "explanation": {"en": "Something to write and hand to the teacher is \"作业\" (homework)."}, "tests": {"word": {"form": "作业", "reading": "zuòyè"}}},
+			{"id": "hsk3-word-bank-0025-2", "stem": "A：这次考试你考得怎么样？\nB：（　　）还没出来，下个星期才知道。", "answer": 5, "explanation": {"en": "Exam \"成绩\" (results) are not out yet."}, "tests": {"word": {"form": "成绩", "reading": "chéngjì"}}},
+			{"id": "hsk3-word-bank-0025-3", "stem": "我姐姐学了三年英语，明年要去英国（　　）。", "answer": 3, "explanation": {"en": "Going abroad after studying English: \"去英国留学\" (study abroad)."}, "tests": {"word": {"form": "留学", "reading": "liúxué"}}},
+			{"id": "hsk3-word-bank-0025-4", "stem": "我弟弟今年八岁，上小学三（　　）。", "answer": 4, "explanation": {"en": "\"小学三年级\": third grade."}, "tests": {"word": {"form": "年级", "reading": "niánjí"}}},
+			{"id": "hsk3-word-bank-0025-5", "stem": "A：站在门口的那位是谁？\nB：那是我们学校的（　　），他每天早上都在门口跟学生们问好。", "answer": 0, "explanation": {"en": "The man greeting students at the school gate every morning is the \"校长\" (headmaster)."}, "tests": {"word": {"form": "校长", "reading": "xiàozhǎng"}}}
+		]
+	},
+	{
+		"id": "hsk3-word-bank-0026",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["难过", "离开", "一直", "欢迎", "不久", "安全"],
+		"questions": [
+			{"id": "hsk3-word-bank-0026-1", "stem": "他（　　）北京已经三年了，可是还常常想起那里的朋友。", "answer": 1, "explanation": {"en": "\"离开北京三年\": left Beijing three years ago."}, "tests": {"word": {"form": "离开", "reading": "líkāi"}}},
+			{"id": "hsk3-word-bank-0026-2", "stem": "他们认识（　　）就结婚了，朋友们都没想到。", "answer": 4, "explanation": {"en": "\"认识不久就结婚\": married soon after meeting."}, "tests": {"word": {"form": "不久", "reading": "bùjiǔ"}}},
+			{"id": "hsk3-word-bank-0026-3", "stem": "开车的时候别打电话，这样很不（　　）。", "answer": 5, "explanation": {"en": "Phoning while driving is \"不安全\" (unsafe)."}, "tests": {"word": {"form": "安全", "reading": "ānquán"}}},
+			{"id": "hsk3-word-bank-0026-4", "stem": "A：（　　）你来我们公司工作！\nB：谢谢，以后请大家多帮忙。", "answer": 3, "explanation": {"en": "Greeting a new colleague: \"欢迎你来……工作\" (welcome)."}, "tests": {"word": {"form": "欢迎", "reading": "huānyíng"}}},
+			{"id": "hsk3-word-bank-0026-5", "stem": "雨从早上（　　）下到晚上，我们哪儿也没去。", "answer": 2, "explanation": {"en": "\"从早上一直下到晚上\": it rained all day without stopping."}, "tests": {"word": {"form": "一直", "reading": "yìzhí"}}}
+		]
+	},
+	{
+		"id": "hsk3-word-bank-0027",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["凉快", "季节", "冰", "草", "刮", "动物"],
+		"questions": [
+			{"id": "hsk3-word-bank-0027-1", "stem": "北京一年有四个（　　），我最喜欢秋天。", "answer": 1, "explanation": {"en": "A year has four \"季节\" (seasons)."}, "tests": {"word": {"form": "季节", "reading": "jìjié"}}},
+			{"id": "hsk3-word-bank-0027-2", "stem": "山上住着很多小（　　），晚上能听到它们的叫声。", "answer": 5, "explanation": {"en": "Small \"动物\" (animals) living on the mountain make noises at night."}, "tests": {"word": {"form": "动物", "reading": "dòngwù"}}},
+			{"id": "hsk3-word-bank-0027-3", "stem": "下了一天的雨，天气（　　）多了。", "answer": 0, "explanation": {"en": "After rain the weather is \"凉快多了\" (much cooler)."}, "tests": {"word": {"form": "凉快", "reading": "liángkuai"}}},
+			{"id": "hsk3-word-bank-0027-4", "stem": "春天到了，地上的（　　）都绿了。", "answer": 3, "explanation": {"en": "In spring the \"草\" (grass) on the ground turns green."}, "tests": {"word": {"form": "草", "reading": "cǎo"}}},
+			{"id": "hsk3-word-bank-0027-5", "stem": "A：你看，外面的树都在动。\nB：是啊，（　　）大风了，出门多穿点儿衣服。", "answer": 4, "explanation": {"en": "Trees moving: \"刮大风\" (a strong wind is blowing)."}, "tests": {"word": {"form": "刮", "reading": "guā"}}}
+		]
+	},
+	{
+		"id": "hsk3-word-bank-0028",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["表演", "节目", "糖", "世界", "拍照", "文化"],
+		"questions": [
+			{"id": "hsk3-word-bank-0028-1", "stem": "新年晚会上，同学们都（　　）得很好，看的人都说好。", "answer": 0, "explanation": {"en": "At a party show: \"表演得很好\" (performed well)."}, "tests": {"word": {"form": "表演", "reading": "biǎoyǎn"}}},
+			{"id": "hsk3-word-bank-0028-2", "stem": "A：晚上电视上有什么好看的（　　）？\nB：八点有一个关于春节的，我们一起看吧。", "answer": 1, "explanation": {"en": "Something to watch on TV at eight is a \"节目\" (programme)."}, "tests": {"word": {"form": "节目", "reading": "jiémù"}}},
+			{"id": "hsk3-word-bank-0028-3", "stem": "A：这里可以（　　）吗？\nB：对不起，这个房间里的东西都不能照。", "answer": 4, "explanation": {"en": "The reply \"不能照\" shows the question was about \"拍照\" (taking photos)."}, "tests": {"word": {"form": "拍照", "reading": "pāizhào"}}},
+			{"id": "hsk3-word-bank-0028-4", "stem": "这个地方很有名，（　　）上很多国家的人都来这里旅游。", "answer": 3, "explanation": {"en": "\"世界上很多国家\": many countries of the world."}, "tests": {"word": {"form": "世界", "reading": "shìjiè"}}},
+			{"id": "hsk3-word-bank-0028-5", "stem": "我来中国不只是为了学汉语，还想多了解中国（　　）。", "answer": 5, "explanation": {"en": "\"了解中国文化\": learn about Chinese culture."}, "tests": {"word": {"form": "文化", "reading": "wénhuà"}}}
+		]
+	},
+	{
+		"id": "hsk3-word-bank-0029",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["完成", "工作日", "半天", "打扫", "服务", "难题"],
+		"questions": [
+			{"id": "hsk3-word-bank-0029-1", "stem": "A：你的护照找到了吗？\nB：我找了（　　）也没找到，可能放在公司了。", "answer": 2, "explanation": {"en": "\"找了半天\": searched for a long time."}, "tests": {"word": {"form": "半天", "reading": "bàntiān"}}},
+			{"id": "hsk3-word-bank-0029-2", "stem": "A：你们办公室真干净！\nB：每天下班以前大家都会（　　）一下。", "answer": 3, "explanation": {"en": "A clean office: everyone \"打扫一下\" (cleans up) before leaving."}, "tests": {"word": {"form": "打扫", "reading": "dǎsǎo"}}},
+			{"id": "hsk3-word-bank-0029-3", "stem": "地铁里人很多，特别是（　　）的早上，大家都要去上班。", "answer": 1, "explanation": {"en": "Everyone going to work: \"工作日的早上\" (weekday mornings)."}, "tests": {"word": {"form": "工作日", "reading": "gōngzuòrì"}}},
+			{"id": "hsk3-word-bank-0029-4", "stem": "这家饭馆的菜好吃，（　　）也很好，我们下次还来。", "answer": 4, "explanation": {"en": "Besides the food, the \"服务\" (service) is good."}, "tests": {"word": {"form": "服务", "reading": "fúwù"}}},
+			{"id": "hsk3-word-bank-0029-5", "stem": "经理让我们这个星期五以前（　　）这个工作。", "answer": 0, "explanation": {"en": "\"星期五以前完成\": finish the job by Friday."}, "tests": {"word": {"form": "完成", "reading": "wánchéng"}}}
+		]
+	},
+	{
+		"id": "hsk3-word-bank-0030",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["关于", "好像", "电", "刚刚", "换", "极"],
+		"questions": [
+			{"id": "hsk3-word-bank-0030-1", "stem": "我在网上看了很多（　　）大熊猫的新闻，现在很想去看看它们。", "answer": 0, "explanation": {"en": "\"关于大熊猫的新闻\": news about pandas."}, "tests": {"word": {"form": "关于", "reading": "guānyú"}}},
+			{"id": "hsk3-word-bank-0030-2", "stem": "A：小林在吗？\nB：你来晚了一点儿，她（　　）走，你给她打个电话吧。", "answer": 3, "explanation": {"en": "\"来晚了一点儿\" + \"刚刚走\": she has only just left."}, "tests": {"word": {"form": "刚刚", "reading": "gānggāng"}}},
+			{"id": "hsk3-word-bank-0030-3", "stem": "我的手机没（　　）了，能用一下你的吗？", "answer": 2, "explanation": {"en": "\"手机没电了\": the phone's battery is dead."}, "tests": {"word": {"form": "电", "reading": "diàn"}}},
+			{"id": "hsk3-word-bank-0030-4", "stem": "A：这个人我（　　）在哪儿见过。\nB：他是电视上的那个运动员吧？", "answer": 1, "explanation": {"en": "Unsure memory: \"好像在哪儿见过\" (seem to have seen him)."}, "tests": {"word": {"form": "好像", "reading": "hǎoxiàng"}}},
+			{"id": "hsk3-word-bank-0030-5", "stem": "这个手机我用了五年，太旧了，我想（　　）一个新的。", "answer": 4, "explanation": {"en": "An old phone: \"换一个新的\" (replace it with a new one)."}, "tests": {"word": {"form": "换", "reading": "huàn"}}}
+		]
+	},
+	{
+		"id": "hsk3-word-bank-0031",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["回答", "练", "课本", "牛", "假期", "句"],
+		"questions": [
+			{"id": "hsk3-word-bank-0031-1", "stem": "他想参加比赛，所以每天下午都要（　　）两个小时网球。", "answer": 1, "explanation": {"en": "Preparing for a match: \"练网球\" (practise tennis)."}, "tests": {"word": {"form": "练", "reading": "liàn"}}},
+			{"id": "hsk3-word-bank-0031-2", "stem": "A：这个问题谁来（　　）？\nB：老师，我来！", "answer": 0, "explanation": {"en": "A teacher asks who will \"回答\" (answer) the question."}, "tests": {"word": {"form": "回答", "reading": "huídá"}}},
+			{"id": "hsk3-word-bank-0031-3", "stem": "这（　　）话是什么意思？我看了好几次也不懂。", "answer": 5, "explanation": {"en": "\"这句话\": this sentence; 句 is the measure word for words spoken or written."}, "tests": {"word": {"form": "句", "reading": "jù"}}},
+			{"id": "hsk3-word-bank-0031-4", "stem": "A：新学期的（　　）发了吗？\nB：发了，一共五本，我的书包都快放不下了。", "answer": 2, "explanation": {"en": "Five books handed out for the new term are \"课本\" (textbooks)."}, "tests": {"word": {"form": "课本", "reading": "kèběn"}}},
+			{"id": "hsk3-word-bank-0031-5", "stem": "A：这个（　　）你打算去哪儿玩儿？\nB：我想去南方看看海。", "answer": 4, "explanation": {"en": "Planning a trip: \"这个假期\" (this holiday)."}, "tests": {"word": {"form": "假期", "reading": "jiàqī"}}}
+		]
+	},
+	{
+		"id": "hsk3-word-bank-0032",
+		"section": "reading",
+		"type": "word-bank",
+		"bank": ["来自", "银行", "合适", "街", "层", "楼梯"],
+		"questions": [
+			{"id": "hsk3-word-bank-0032-1", "stem": "明天要去国外旅游，我得先去（　　）换点儿钱。", "answer": 1, "explanation": {"en": "Exchanging money is done at a \"银行\" (bank)."}, "tests": {"word": {"form": "银行", "reading": "yínháng"}}},
+			{"id": "hsk3-word-bank-0032-2", "stem": "A：这件上衣我穿着怎么样？\nB：很（　　），不大也不小。", "answer": 2, "explanation": {"en": "\"不大也不小\" means it is \"合适\" (fits well)."}, "tests": {"word": {"form": "合适", "reading": "héshì"}}},
+			{"id": "hsk3-word-bank-0032-3", "stem": "A：你的办公室在几楼？\nB：在这个楼的十二（　　），下了电梯往右走。", "answer": 4, "explanation": {"en": "\"十二层\": the twelfth floor."}, "tests": {"word": {"form": "层", "reading": "céng"}}},
+			{"id": "hsk3-word-bank-0032-4", "stem": "我家住在三楼，我平时都走（　　），很少坐电梯。", "answer": 5, "explanation": {"en": "Not taking the lift means using the \"楼梯\" (stairs)."}, "tests": {"word": {"form": "楼梯", "reading": "lóutī"}}},
+			{"id": "hsk3-word-bank-0032-5", "stem": "我们班的同学（　　）十几个国家，大家都用汉语聊天。", "answer": 0, "explanation": {"en": "\"来自十几个国家\": come from over ten countries."}, "tests": {"word": {"form": "来自", "reading": "láizì"}}}
+		]
 	}
 ]

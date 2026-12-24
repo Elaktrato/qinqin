@@ -93,9 +93,9 @@
 		"id": "hsk3-short-text-0011",
 		"section": "reading",
 		"type": "short-text",
-		"passage": {"texts": [{"text": "明天的会换到下午三点了，地点还是三楼的那个房间。请大家跟别的同事说一下，别来晚了。"}]},
+		"passage": {"texts": [{"text": "这家饭馆的菜很有名，周末来吃饭常常要等一个多小时。所以我们一般星期一到星期四的中午来，那时候人少，不用等。"}]},
 		"questions": [
-			{"id": "hsk3-short-text-0011-1", "stem": "明天的会：", "choices": ["换了地方", "不开了", "时间变了"], "answer": 2, "explanation": {"en": "The meeting was moved to 3 pm (换到下午三点); the room stays the same."}}
+			{"id": "hsk3-short-text-0011-1", "stem": "他们为什么不在周末来？", "choices": ["周末要等很长时间", "周末的菜比较贵", "周末饭馆不开门"], "answer": 0, "explanation": {"en": "At weekends one \"常常要等一个多小时\"."}}
 		]
 	},
 	{
@@ -267,6 +267,600 @@
 		"passage": {"texts": [{"text": "这个公园星期一不开门，其他时间早上七点开门，晚上九点关门。门票十块，六岁以下的孩子不用买票。"}]},
 		"questions": [
 			{"id": "hsk3-short-text-0030-1", "stem": "关于这个公园，可以知道：", "choices": ["星期一不能去", "每天都开门", "小孩子要买票"], "answer": 0, "explanation": {"en": "星期一不开门: closed on Mondays."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0031",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "我们家每个人吃饭用的碗颜色都不一样：爸爸的是蓝色的，妈妈的是红色的，我的是黄色的。这样洗完碗以后，大家就不会拿错了。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0031-1", "stem": "说话人用的碗是什么颜色的？", "choices": ["黄色的", "蓝色的", "红色的"], "answer": 0, "explanation": {"en": "\"我的是黄色的\"; blue is father's, red is mother's."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0032",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "今天超市的鸡蛋特别便宜，可是每个人只能买两斤。我叫上爸爸一起去，所以买了四斤回来。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0032-1", "stem": "他们为什么能买四斤鸡蛋？", "choices": ["两个人一起去买的", "他们在两个超市买的", "他们去了两次超市"], "answer": 0, "explanation": {"en": "Each person could buy only two jin, and \"我叫上爸爸一起去\", so two people bought four."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0033",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "妈妈说今天晚上吃鱼，让我下班以后去超市买一条回来。可是我到的时候，鱼已经卖完了，超市的人说明天早上才有新鲜的。我就买了一些肉回家。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0033-1", "stem": "说话人最后买了什么？", "choices": ["一条鱼", "一些肉", "一些菜"], "answer": 1, "explanation": {"en": "The fish was sold out, so \"我就买了一些肉回家\"."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0034",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "每次我们去奶奶家，奶奶都会做一大桌菜，有鱼也有肉。可是爷爷常说，这些菜都没有奶奶做的一碗面好吃。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0034-1", "stem": "爷爷觉得最好吃的是：", "choices": ["奶奶做的鱼", "奶奶做的面", "奶奶做的肉"], "answer": 1, "explanation": {"en": "Grandpa says the dishes are \"都没有奶奶做的一碗面好吃\"."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0035",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "这条裙子现在卖二百块，比上个月便宜了一百。我还是觉得有点儿贵，可是姐姐说这个颜色我穿上很漂亮，我就买了。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0035-1", "stem": "这条裙子上个月卖多少钱？", "choices": ["二百块", "一百块", "三百块"], "answer": 2, "explanation": {"en": "It costs 200 now, \"比上个月便宜了一百\", so it was 300 last month."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0036",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "邻居家的小狗每天晚上都叫，我们一家人都睡不好。爸爸去跟邻居说了一下，现在他们晚上把小狗放在房间里，我们终于能睡好了。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0036-1", "stem": "现在怎么样了？", "choices": ["爸爸和邻居关系不好了", "小狗被送给别人了", "晚上比以前安静了"], "answer": 2, "explanation": {"en": "The dog now stays inside at night, so \"终于能睡好了\"."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0037",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "我妻子买东西以前，总要去好几家商店看看，哪家便宜就在哪家买。我不一样，看到喜欢的东西马上就买。所以我们很少一起去买东西。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0037-1", "stem": "关于说话人的妻子，可以知道：", "choices": ["会先看看哪家更便宜", "看到喜欢的就马上买", "常常和丈夫一起买东西"], "answer": 0, "explanation": {"en": "She visits several shops and buys \"哪家便宜就在哪家买\"; buying at once is the husband."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0038",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "小雨，妈妈去银行了，一会儿就回来。桌子上有面包和牛奶，你饿了就先吃一点儿。别玩儿电脑，先把作业写完。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0038-1", "stem": "根据这段话，可以知道：", "choices": ["小雨的作业写完了", "妈妈现在不在家", "小雨已经吃过饭了"], "answer": 1, "explanation": {"en": "Mother writes \"妈妈去银行了，一会儿就回来\", so she is out."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0039",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "我们小区新开了一家水果店，水果又新鲜又便宜，买五十块以上还可以送到家里。我奶奶腿不好，现在她买水果方便多了。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0039-1", "stem": "奶奶为什么觉得买水果方便了？", "choices": ["她的腿已经好多了", "店里可以把水果送到家", "这家店的水果很便宜"], "answer": 1, "explanation": {"en": "Grandma has bad legs and the shop can \"送到家里\"."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0040",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "我哥哥比我大五岁，小时候他常常帮我做作业。现在他已经结婚了，住在别的城市，我们一个月才能见一次面。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0040-1", "stem": "关于哥哥，可以知道：", "choices": ["他已经有了自己的家", "他每个星期都回来", "他比说话人小五岁"], "answer": 0, "explanation": {"en": "The text says \"他已经结婚了\"; they meet only once a month."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0041",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "这个蛋糕是我第一次自己做的，看起来不太好看，但是吃起来还不错。你也尝一尝吧。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0041-1", "stem": "说话人觉得这个蛋糕：", "choices": ["又好吃又好看", "不好吃，也不好看", "好吃，但是不好看"], "answer": 2, "explanation": {"en": "\"看起来不太好看，但是吃起来还不错\"."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0042",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "我们家以前的空调用电特别多。上个月爸爸换了一个新的，虽然这个月天气更热了，但是家里比上个月少花了一百多块钱。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0042-1", "stem": "这个月为什么少花了钱？", "choices": ["新空调用电少", "家里很少开空调", "这个月天气不热"], "answer": 0, "explanation": {"en": "The old air conditioner \"用电特别多\" and the new one saved money even though it was hotter."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0043",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "王叔叔下个星期要搬家了。新家离他女儿家很近，走路只要五分钟。他说以后可以天天去帮女儿照顾孩子了。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0043-1", "stem": "关于王叔叔的新家，可以知道：", "choices": ["比以前的房子大", "离他的公司很近", "离女儿家不远"], "answer": 2, "explanation": {"en": "The new home is \"离他女儿家很近，走路只要五分钟\"."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0044",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "这个包我在网上看到的时候只要一百五，到了商店一看，要二百块。服务员说店里的东西都比网上贵一点儿，最后我还是在网上买了。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0044-1", "stem": "说话人最后：", "choices": ["花一百五买了那个包", "花二百块买了那个包", "没有买那个包"], "answer": 0, "explanation": {"en": "\"最后我还是在网上买了\", where it cost 150, not the shop's 200."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0045",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "我女儿今年上小学了。每天放学回到家，她做的第一件事就是给我讲学校里的事，讲完了才去写作业。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0045-1", "stem": "女儿回家以后先做什么？", "choices": ["先吃点儿东西", "给家人讲学校里的事", "先把作业写完"], "answer": 1, "explanation": {"en": "Her first thing is \"给我讲学校里的事\", and only then homework."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0046",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "我妹妹下个月就要去北京上大学了。妈妈这几天一直在给她准备东西，衣服、鞋、药都放进了箱子里。妹妹说北京什么都能买到，不用带这么多。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0046-1", "stem": "妹妹觉得：", "choices": ["带的东西太多了", "妈妈准备得还太少", "北京的东西太贵了"], "answer": 0, "explanation": {"en": "She says \"不用带这么多\" because everything can be bought in Beijing."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0047",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "我家旁边新搬来的邻居是一位医生，工作很忙，常常很晚才回家。她儿子今年八岁，放学以后就在我家写作业，等她回来再接他回去。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0047-1", "stem": "邻居的儿子放学以后在哪儿？", "choices": ["在自己家里", "在妈妈的医院", "在说话人家里"], "answer": 2, "explanation": {"en": "After school the boy \"就在我家写作业\" until his mother comes."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0048",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "我不太会做饭，平时下班回家就做一碗面，放一个鸡蛋和一点儿菜。虽然简单，但是很快，十分钟就能吃上。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0048-1", "stem": "说话人为什么常吃面？", "choices": ["面比较便宜", "做起来很快", "面特别好吃"], "answer": 1, "explanation": {"en": "He says it is simple \"但是很快，十分钟就能吃上\"."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0049",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "我们楼里住的差不多都是老人。上个月搬来了一个年轻人，叫高明。他常常帮老人拿东西、买菜，有时候还跟他们聊聊天，所以大家都很喜欢他。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0049-1", "stem": "大家为什么喜欢高明？", "choices": ["他很愿意帮助别人", "楼里只有他一个年轻人", "他常常请老人吃饭"], "answer": 0, "explanation": {"en": "He often \"帮老人拿东西、买菜\" and chats with them."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0050",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "我爷爷今年八十岁了，身体还很好。他不喜欢坐车，去哪儿都骑自行车。他说骑车比坐车舒服，还能锻炼身体。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0050-1", "stem": "爷爷为什么骑自行车？", "choices": ["家里没有汽车", "医生让他多骑车", "他觉得骑车更舒服"], "answer": 2, "explanation": {"en": "Grandpa says \"骑车比坐车舒服\"."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0051",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "妈妈让我去楼下超市买牛奶，到了以后我才发现手机和钱都没带。还好超市的阿姨认识我，让我先把牛奶拿走，明天再把钱送过来。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0051-1", "stem": "说话人最后：", "choices": ["没有买到牛奶", "先拿走了牛奶", "回家拿钱再去买"], "answer": 1, "explanation": {"en": "The shop lady let him \"先把牛奶拿走，明天再把钱送过来\"."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0052",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "这个西瓜是我在楼下的水果店买的。卖西瓜的人说，不甜可以拿回来换。我回家一吃，真的很甜。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0052-1", "stem": "关于这个西瓜，可以知道：", "choices": ["已经拿回去换了", "是在超市买的", "吃起来很不错"], "answer": 2, "explanation": {"en": "\"我回家一吃，真的很甜\", so it tasted good."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0053",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "我们小区里有一个游泳的地方，只在七月和八月开门，别的时候都不开。今年夏天特别热，所以每天晚上来游泳的人都很多，要早点儿去。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0053-1", "stem": "关于小区里游泳的地方，可以知道：", "choices": ["每个月都开门", "一年只开两个月", "晚上不能去游泳"], "answer": 1, "explanation": {"en": "It opens \"只在七月和八月\", so two months a year."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0054",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "我们办公室的空调坏了，要明天才有人来看。今天下午特别热，大家都没办法认真工作，经理就让我们早一个小时下班了。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0054-1", "stem": "今天大家为什么早下班？", "choices": ["办公室里太热了", "明天有人来看空调", "经理有事要出去"], "answer": 0, "explanation": {"en": "The air conditioner broke and \"今天下午特别热\", so the manager let everyone leave early."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0055",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "张老师下个星期要去外地开会，他的课李老师来上。李老师说，作业还是张老师说的那些，下下个星期一给李老师。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0055-1", "stem": "关于作业，可以知道：", "choices": ["跟张老师说的一样", "李老师又给了新的", "下个星期一就要给"], "answer": 0, "explanation": {"en": "Li says \"作业还是张老师说的那些\", so nothing changes."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0056",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "这次去西安，那边天气很好，东西也不贵。我们开始打算玩儿一个星期，可是同事突然有事要回公司，所以只玩儿了四天就回来了。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0056-1", "stem": "他们为什么只玩儿了四天？", "choices": ["东西太贵了", "那边天气不好", "同事得回去工作"], "answer": 2, "explanation": {"en": "They came back because \"同事突然有事要回公司\"."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0057",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "从我家到公司，坐公交车要四十分钟，骑自行车只要二十五分钟。可是公司没有地方放自行车，所以我还是每天坐公交车。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0057-1", "stem": "说话人为什么不骑车上班？", "choices": ["骑车比坐车慢", "他家离公司太远", "公司里没地方放车"], "answer": 2, "explanation": {"en": "He does not cycle because \"公司没有地方放自行车\"."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0058",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "考试的时候，手机要关了放在书包里，书包放在教室前面。考试开始十五分钟以后来的同学，就不能进教室了。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0058-1", "stem": "根据这段话，考试时：", "choices": ["手机可以放在桌子上", "来得太晚就不能参加", "书包要放在自己旁边"], "answer": 1, "explanation": {"en": "Students arriving \"十五分钟以后\" \"不能进教室\"."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0059",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "新来的同事叫马丽，她以前在银行工作了五年，做事非常认真。经理让她先跟着小周做一个月，然后再自己做。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0059-1", "stem": "马丽这个月要：", "choices": ["和小周一起工作", "自己一个人做事", "回银行上班"], "answer": 0, "explanation": {"en": "The manager has her \"先跟着小周做一个月\"."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0060",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "我们住的宾馆离火车站不远，走路十分钟就到。房间虽然不大，但是很干净，早饭也不错。只是晚上外面声音很大，睡不好。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0060-1", "stem": "这家宾馆有什么问题？", "choices": ["离车站太远", "晚上不太安静", "房间不干净"], "answer": 1, "explanation": {"en": "The problem is \"晚上外面声音很大\"."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0061",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "小林在一家外国公司工作，常常要去别的国家。他说坐很长时间的飞机他不怕，最累的是到了那儿以后，晚上睡不着，白天又想睡觉。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0061-1", "stem": "小林觉得出国工作最累的是什么？", "choices": ["坐很长时间的飞机", "每天要说很多外语", "到了以后睡不好觉"], "answer": 2, "explanation": {"en": "Long flights he \"不怕\"; the worst is \"晚上睡不着，白天又想睡觉\"."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0062",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "我在上海读大学，每个月给家里打两次电话。妈妈总是问我吃得好不好，其实她最担心的是我一个人在外面照顾不好自己。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0062-1", "stem": "妈妈最担心的是什么？", "choices": ["他吃的饭不好", "他不会照顾自己", "他很少打电话"], "answer": 1, "explanation": {"en": "The text says \"她最担心的是我……照顾不好自己\"."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0063",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "李经理，刚才有一位姓黄的先生来找您，他说下午四点以后再给您打电话。他还把一个本子放在您桌子上了。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0063-1", "stem": "黄先生下午要：", "choices": ["再来办公室找他", "给李经理打电话", "来拿他的本子"], "answer": 1, "explanation": {"en": "Mr Huang said \"下午四点以后再给您打电话\"."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0064",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "这个学期我选了一门历史课。上课的老师讲得很有意思，常常给我们讲一些书上没有的故事，所以来上课的人总是很多。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0064-1", "stem": "为什么上这门课的人很多？", "choices": ["这门课很容易", "教室特别大", "老师讲课很有意思"], "answer": 2, "explanation": {"en": "The class is popular because the teacher \"讲得很有意思\"."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0065",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "今天下午地铁出了问题，一个多小时都没有车。很多人就到路上打车，可是等了很久也打不到。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0065-1", "stem": "根据这段话，今天下午：", "choices": ["打车很不容易", "地铁比平时快", "路上没什么人"], "answer": 0, "explanation": {"en": "People waiting for taxis \"等了很久也打不到\"."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0066",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "这个月公司特别忙，我每天都要工作到晚上八九点。经理说，等忙完这个月，让我们每个人都休息一个星期。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0066-1", "stem": "下个月说话人可能会：", "choices": ["有一个星期不用上班", "去别的公司工作", "每天工作到很晚"], "answer": 0, "explanation": {"en": "The manager promised that after \"忙完这个月\" everyone gets \"休息一个星期\"."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0067",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "我儿子今年上小学一年级。刚开始他每天哭着不想去学校，现在认识了很多新朋友，周末都想去学校玩儿了。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0067-1", "stem": "儿子现在：", "choices": ["还没有朋友", "每天哭着不去", "喜欢去学校了"], "answer": 2, "explanation": {"en": "Now he has \"很多新朋友\" and even wants to go \"周末\"."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0068",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "我和妹妹的生日都是五月十二号，但是我比她大四岁。每年过生日的时候，我们都一起请朋友来家里玩儿。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0068-1", "stem": "关于说话人和妹妹，可以知道：", "choices": ["每年去朋友家过生日", "两个人的生日是一样的", "妹妹比说话人大四岁"], "answer": 1, "explanation": {"en": "Both birthdays are \"五月十二号\"; the speaker is four years older and friends come to their home."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0069",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "明天我要去一家新公司见经理，听说他们希望新同事会说外语。我的外国朋友说，今天晚上可以和我练习一下说外语。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0069-1", "stem": "他今天晚上要做什么？", "choices": ["和朋友练习外语", "去公司见经理", "给朋友打电话"], "answer": 0, "explanation": {"en": "His foreign friend will help him \"多练习\" the foreign language tonight."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0070",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "我们学校很大，从学生住的地方走到教室要二十多分钟，所以很多同学都骑自行车去上课。下雨的时候，大家就只能早点儿出门了。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0070-1", "stem": "下雨的时候，学生们会怎么样？", "choices": ["骑自行车上课", "比平时早出门", "不去上课了"], "answer": 1, "explanation": {"en": "When it rains \"大家就只能早点儿出门\"."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0071",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "我学开车已经三个月了，可是还是怕一个人开车上大路。爸爸说我开得还不好，让我周末先在家附近的小路上多练练。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0071-1", "stem": "爸爸让他：", "choices": ["再去学三个月", "一个人去大路上开", "先在小路上多练习"], "answer": 2, "explanation": {"en": "His father tells him to \"在家附近的小路上多练练\"."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0072",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "昨天下班坐公交车，我太累了，在车上睡着了。司机叫我的时候，车已经到最后一站了，我就只能再坐回去，到家比平时晚了一个小时。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0072-1", "stem": "他昨天为什么回家晚了？", "choices": ["公交车在路上坏了", "睡觉时坐过了站", "下班比平时晚"], "answer": 1, "explanation": {"en": "He \"在车上睡着了\" and rode to the last stop, so he had to go back."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0073",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "同学们，这次的作业是写一写《我的一位老师》，要写五百字以上。王小月下个星期三请假，所以大家上课以前把作业给马东，他会一起拿到我的办公室。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0073-1", "stem": "作业要先给谁？", "choices": ["王小月", "说话人", "马东"], "answer": 2, "explanation": {"en": "王小月 is away, so homework goes to \"马东\", who brings it to the speaker."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0074",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "我第一次来这个城市，下了火车就不知道怎么走了。还好有一个年轻人带我走到了地铁站，还告诉我要在哪儿换车。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0074-1", "stem": "那个年轻人帮他做了什么？", "choices": ["开车送他去宾馆", "告诉他怎么坐地铁", "帮他买了火车票"], "answer": 1, "explanation": {"en": "The young man took him \"到了地铁站\" and said \"在哪儿换车\"."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0075",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "听说明天上午有大雨，下午就晴了。所以我们的足球比赛不在上午踢了，换到了下午四点。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0075-1", "stem": "明天的足球比赛什么时候开始？", "choices": ["今天下午四点", "明天上午", "明天下午四点"], "answer": 2, "explanation": {"en": "Because of rain in the morning the match was moved: \"换到了下午四点\"."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0076",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "我最近眼睛常常不舒服。医生说，这是因为我看电脑的时间太长了。他让我每看四十分钟电脑，就站起来往外面看几分钟。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0076-1", "stem": "医生让他怎么做？", "choices": ["看一会儿电脑就休息一下眼睛", "以后最好别用电脑了", "每四十分钟去医院检查一次"], "answer": 0, "explanation": {"en": "The doctor says to look outside for a few minutes \"每看四十分钟电脑\"."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0077",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "李老师的爱好是照相。每个周末他都去城市外面的山上，照那里的花和鸟。他说城市里人太多了，照不出好照片。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0077-1", "stem": "李老师为什么去城市外面照相？", "choices": ["他觉得城市里人太多", "他周末才有时间", "那里的花比城市里多"], "answer": 0, "explanation": {"en": "He says \"城市里人太多了，照不出好照片\"."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0078",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "我的手机已经用了三年，最近电用得特别快。早上出门的时候电还很多，到了中午就快没电了。朋友说我应该换一个新的了。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0078-1", "stem": "他的手机有什么问题？", "choices": ["打电话的时候听不清楚", "电比以前用得快", "一到中午就打不了电话"], "answer": 1, "explanation": {"en": "His phone's battery runs down fast: \"最近电用得特别快\", full in the morning, almost empty by noon."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0079",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "我爸爸以前不喜欢运动，周末总是在家看电视。去年他跟邻居学会了打篮球，现在每天吃完晚饭都要去楼下打一个小时。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0079-1", "stem": "爸爸现在：", "choices": ["每天教邻居打篮球", "周末还是在家看电视", "经常运动了"], "answer": 2, "explanation": {"en": "He learned basketball and now plays \"每天吃完晚饭\"."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0080",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "秋天是这里最漂亮的季节，山上的树有的是黄色的，有的是红色的，很多人从别的城市开车来看。但是周末路上车太多，最好星期一到星期五来。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0080-1", "stem": "说话人觉得什么时候来最好？", "choices": ["夏天，星期一到星期五", "秋天，不是周末的时候", "秋天的周末"], "answer": 1, "explanation": {"en": "Come in autumn, but \"最好星期一到星期五来\" because weekends are crowded."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0081",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "今年过新年的时候，我在国外学习，不能回家。那天晚上，我和爸爸妈妈在网上见了面，一边吃饭一边说话：他们在家里，我在自己的房间里。虽然不在一起，但是我也很快乐。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0081-1", "stem": "新年那天晚上，他：", "choices": ["一个人去饭馆吃饭", "在网上和家人一起吃饭", "回家和爸爸妈妈一起吃饭"], "answer": 1, "explanation": {"en": "He talked with his parents \"在网上\" while they all ate, each in their own place."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0082",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "我每天早上都去公园跑步，可是这个星期天天下雨，我就在家里跟着电视做运动。虽然没有在外面跑步舒服，但是总比不运动好。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0082-1", "stem": "这个星期他早上：", "choices": ["去公园跑步", "在家里做运动", "因为下雨没有运动"], "answer": 1, "explanation": {"en": "Because of the rain he exercised \"在家里跟着电视\"."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0083",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "我们公司每年秋天都有运动会。今年我参加了跑步和游泳，跑步我是第一名，游泳只拿了第五名，因为游到一半的时候，我的腿突然疼了起来。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0083-1", "stem": "他游泳为什么没游好？", "choices": ["游的时候腿不舒服", "跑步跑得太累了", "他以前没游过泳"], "answer": 0, "explanation": {"en": "\"游到一半的时候，我的腿突然疼了起来\"."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0084",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "感冒的时候，很多人马上就去吃药。张医生说，如果只是小感冒，多喝水，多睡觉，三四天自己就好了；可是如果发烧两天以上，就一定要去医院看看。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0084-1", "stem": "张医生认为，什么时候一定要去医院？", "choices": ["发烧两天还没好的时候", "刚开始感冒的时候", "感冒三四天的时候"], "answer": 0, "explanation": {"en": "Go to hospital \"如果发烧两天以上\"; a small cold gets better by itself in three or four days."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0085",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "这里的冬天不太冷，很少下雪。可是今年一月下了很大的雪，孩子们都特别高兴，跑到外面去玩儿，很多大人也出去照相。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0085-1", "stem": "关于今年一月，可以知道：", "choices": ["这里下了很大的雪", "跟以前一样没下雪", "孩子们都在家里玩儿"], "answer": 0, "explanation": {"en": "Unusually, \"今年一月下了很大的雪\"."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0086",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "我同事小周每天下班以后都去学跳舞，已经学了两年了。下个月她要在公司的新年晚会上给大家跳一个，她说现在有点儿担心跳不好。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0086-1", "stem": "小周为什么担心？", "choices": ["她刚开始学跳舞", "她每天下班都很晚", "她要在很多人面前跳舞"], "answer": 2, "explanation": {"en": "She will dance \"在公司的新年晚会上\" for everyone."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0087",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "我家楼下新开了一个小公园，里面有很多树和花，还有老人和孩子运动的地方。每天吃完晚饭，附近的人都喜欢来这儿走一走。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0087-1", "stem": "关于这个公园，可以知道：", "choices": ["晚上不能进去", "离说话人的家很近", "只有孩子能去那儿玩儿"], "answer": 1, "explanation": {"en": "The park opened \"我家楼下\"."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0088",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "手机上说今天下午有雨，所以我出门的时候带了伞。可是一直到晚上都没下，我拿着伞走了一天。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0088-1", "stem": "关于今天，可以知道：", "choices": ["手机上说的天气不对", "下午下了大雨", "他出门忘了带伞"], "answer": 0, "explanation": {"en": "Rain was forecast but \"一直到晚上都没下\"."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0089",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "这个城市夏天很热，特别是中午，太阳非常大。所以很多人早上或者晚上才出门，中午街上几乎没有人。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0089-1", "stem": "这个城市夏天的中午：", "choices": ["很多人出门买东西", "很多人去公园玩儿", "街上人很少"], "answer": 2, "explanation": {"en": "At noon \"街上几乎没有人\"."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0090",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "我爷爷今年七十岁。过生日那天，我们想带他去饭店吃饭，可是他说饭店里人太多，还是在家里吃好。最后，奶奶给他做了一碗面条儿，我和妹妹给他买了一个小蛋糕。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0090-1", "stem": "爷爷为什么不想去饭店？", "choices": ["觉得饭店里人很多", "觉得饭店的菜太贵", "觉得饭店离家太远"], "answer": 0, "explanation": {"en": "Grandpa says \"饭店里人太多\", so he wants to eat at home."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0091",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "现在这个城市里骑自行车上班的人越来越多。一是路上车太多，开车常常比骑车还慢；二是开车去公司，很难找到放车的地方。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0091-1", "stem": "关于骑车上班，这段话没有说到：", "choices": ["骑车可以锻炼身体", "开车常常比较慢", "开车不好找地方放车"], "answer": 0, "explanation": {"en": "Only traffic (\"开车常常比骑车还慢\") and parking are given; exercise is not mentioned."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0092",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "我家附近这条街上的饭馆晚上十点就都关门了。我下班常常很晚，就在公司旁边的超市买点儿面包，带回家吃。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0092-1", "stem": "他下班晚的时候，晚饭常常：", "choices": ["回家自己做饭", "吃超市买的面包", "去街上的饭馆吃"], "answer": 1, "explanation": {"en": "The restaurants close at ten, so he buys \"面包\" at the supermarket."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0093",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "医生说我得多运动。可是我工作很忙，没有时间去体育馆，所以现在下班的时候我早一站下公交车，走路回家。走二十分钟，也能锻炼一下身体。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0093-1", "stem": "他现在怎么运动？", "choices": ["每天早上走路去公司", "下班以后去体育馆", "下班时走一段路回家"], "answer": 2, "explanation": {"en": "He gets off \"早一站\" and walks home after work."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0094",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "这个周末天气很好，不冷也不热。我打算在家看一天书，可是朋友打电话叫我去爬山，我就跟他去了，回来的时候已经很晚了。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0094-1", "stem": "这个周末他：", "choices": ["在家看了一天书", "因为天气不好没出门", "和朋友去爬山了"], "answer": 2, "explanation": {"en": "He had planned to read but \"朋友打电话叫我去爬山，我就跟他去了\"."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0095",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "在我们这儿，去别人家做客的时候，一般要带点儿东西，比如水果或者花，不用很贵。如果什么都不带，朋友可能会不太高兴。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0095-1", "stem": "去别人家做客，最好：", "choices": ["什么都不带", "带一点儿小礼物", "买很贵的东西"], "answer": 1, "explanation": {"en": "People bring fruit or flowers, \"不用很贵\"."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0096",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "我家的小猫很聪明。每天早上七点，它都会跳到我的床上叫我起床。有了它，我再也不用让手机叫我起床了。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0096-1", "stem": "每天早上谁叫他起床？", "choices": ["他的手机", "他家的小猫", "他的妈妈"], "answer": 1, "explanation": {"en": "\"它都会跳到我的床上叫我起床\"."}}
 		]
 	}
 ]
