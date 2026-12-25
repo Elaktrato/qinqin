@@ -23,7 +23,7 @@ import (
 // The store of installed saying packs: the registry saying_packs and one
 // sayings row per saying (migration 151).
 
-// insertBatch is the rows per INSERT: 13 columns each stays under SQLite's
+// insertBatch is the rows per INSERT: 14 columns each (980 variables) stays under SQLite's
 // 999-variable default limit.
 const insertBatch = 70
 

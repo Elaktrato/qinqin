@@ -10,11 +10,13 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **New `docs/contracts/sayings/`**: the `sayings` pack type (format `sayings-jsonl`: `sayings.jsonl` or
   `sayings.jsonl.gz`, one saying per line with `text`, `variants`, `reading`, `kind` chengyu/yojijukugo/proverb/idiom,
   `literal`, `meanings`, `examples`, `origin`, `rude`; `pack.json`), which sayings a list and an entry page get
-  (`search.json`: kind, case-folded search, the rude last; a whole word, or in Chinese and Japanese any run of
-  characters) and `GET /api/sayings` / `GET /api/entries/{id}/sayings` (`answer.json`: the saying's entry, a chengyu's
-  characters with their first meaning, the source; 400 on a bad kind, limit or offset). `GET /api/saying-packs` lists
-  the packs' credits (public).
+  (`search.json`: kind, a search folded for case, accents and tone marks, a reading also matched without its spaces,
+  the rude last; a whole word, in Korean a word's start, or in Chinese and Japanese any run of characters with a
+  kanji) and `GET /api/sayings` / `GET /api/entries/{id}/sayings` (`answer.json`: the saying's entry, a chengyu's
+  characters with their first meaning, the source; 400 on a bad kind, limit or offset, or a `q` over 100 characters).
+  `GET /api/saying-packs` lists the packs' credits (public).
 - **`packages/pack-types.json`**: the `sayings` row (registry `saying_packs`, one language, uploadable, no package).
+
 ## Starter decks skip English words of North America (contract 307)
 
 - **`frequency/starter-variety.json`** (`frequency/README.md`, "Variety"): the attr `variety` value `US` (an English word

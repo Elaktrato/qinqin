@@ -159,4 +159,12 @@ describe('SayingsPage', () => {
 		expect(await view.findByText('auf der Hand liegen')).toBeTruthy();
 		expect(view.queryByRole('alert')).toBeNull();
 	});
+
+	it('clips a long search from a link before the first request', async () => {
+		getSayings.mockResolvedValue({ total: 0, kinds: [], sayings: [] });
+		const view = open('a'.repeat(101));
+		await waitFor(() => expect(getSayings).toHaveBeenCalled());
+		expect(getSayings.mock.calls[0][0].q).toBe('a'.repeat(100));
+		expect(await view.findAllByText('No sayings match')).toHaveLength(2);
+	});
 });

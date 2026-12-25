@@ -9,7 +9,7 @@
 	import { t } from '#lib/i18n/index.ts';
 	import { Button, PageHead, SearchField, Skeleton, StateNote, Tabs } from '#lib/ui/index.ts';
 	import SayingCard from './SayingCard.svelte';
-	import { KIND_LABELS, MAX_QUERY, type Saying, type SayingKind, type SayingsPage } from './sayings';
+	import { clipQuery, KIND_LABELS, MAX_QUERY, type Saying, type SayingKind, type SayingsPage } from './sayings';
 
 	let { initialQuery = '' }: { initialQuery?: string } = $props();
 
@@ -20,7 +20,7 @@
 	// svelte-ignore state_referenced_locally
 	let typed = $state(initialQuery);
 	// svelte-ignore state_referenced_locally
-	let query = $state(initialQuery);
+	let query = $state(clipQuery(initialQuery));
 	let kind = $state<SayingKind | 'all'>('all');
 	let page = $state<SayingsPage | null>(null);
 	let loadError = $state('');
@@ -35,8 +35,7 @@
 	let kindLanguage: string | null = null;
 
 	$effect(() => {
-		// Clipped to what the server takes (a link's ?q= can be longer than the field allows).
-		const q = [...typed.trim()].slice(0, MAX_QUERY).join('');
+		const q = clipQuery(typed);
 		const timer = setTimeout(() => (query = q), 300);
 		return () => clearTimeout(timer);
 	});

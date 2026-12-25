@@ -121,6 +121,11 @@ export const KIND_LABELS: Readonly<Record<SayingKind, MessageKey>> = {
 /** MAX_QUERY is the longest search the server takes, in characters (longer is a 400). */
 export const MAX_QUERY = 100;
 
+/** clipQuery is a search as sent: trimmed and clipped to MAX_QUERY characters (a link's ?q= can be longer). */
+export function clipQuery(s: string): string {
+	return [...s.trim()].slice(0, MAX_QUERY).join('');
+}
+
 /** PAGE_SIZE is how many sayings the page loads at a time. */
 export const PAGE_SIZE = 30;
 
