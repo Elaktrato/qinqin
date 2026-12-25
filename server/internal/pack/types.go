@@ -76,6 +76,11 @@ const (
 	// package: the server walks the links when an entry's families are asked
 	// for.
 	TypeFamilies = "families"
+	// TypeCollocations is a collocation pack: a word's typical partners in
+	// short phrases (collocations.tsv, docs/contracts/collocations/). It
+	// builds no data package: the server reads it when an entry's
+	// collocations or the collocation drill's words are asked for.
+	TypeCollocations = "collocations"
 )
 
 // LexiconPackage is the data package type built from the dictionaries: one
@@ -174,6 +179,7 @@ var All = []Descriptor{
 	{Type: TypeDecks, Registry: "deck_packs", Languages: One, Uploadable: true, Format: FormatDecksJSON},
 	{Type: TypeExam, Registry: "exam_packs", Languages: One, Uploadable: true, Format: FormatExamJSON},
 	{Type: TypeFamilies, Registry: "family_packs", Languages: One, Uploadable: true, Format: FormatFamiliesTSV},
+	{Type: TypeCollocations, Registry: "collocation_packs", Languages: One, Uploadable: true, Format: FormatCollocationsTSV},
 }
 
 // NotLocal is the condition, after a WHERE, that leaves the type's local

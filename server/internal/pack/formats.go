@@ -79,6 +79,10 @@ const (
 	// families.tsv.gz, a word and the word it is made from per line
 	// (docs/contracts/families/).
 	FormatFamiliesTSV = "families-tsv"
+	// FormatCollocationsTSV is a collocation pack: collocations.tsv or
+	// collocations.tsv.gz, a word, a phrase of it and the phrase's partner
+	// per line (docs/contracts/collocations/).
+	FormatCollocationsTSV = "collocations-tsv"
 )
 
 // Formats is every valid manifest format, in the order the validation
@@ -86,5 +90,5 @@ const (
 var Formats = []string{
 	FormatJSON, FormatCedict, FormatUnihan, FormatJMdict, FormatKanjidic2, FormatYomitan, FormatGlossesJSON,
 	FormatYomitanFreq, FormatFreqCSV,
-	FormatAudioIndex, FormatComponentsTSV, FormatStrokesJSONLGz, FormatThemesJSON, FormatFontSlices, FormatRulesJSON, FormatImagesSVG, FormatCourseJSON, FormatOriginsJSONL, FormatGlyphFormsSVG, FormatPitchTSV, FormatKokoroONNX, FormatPiperONNX, FormatFormsTSV, FormatDecksJSON, FormatExamJSON, FormatFamiliesTSV,
+	FormatAudioIndex, FormatComponentsTSV, FormatStrokesJSONLGz, FormatThemesJSON, FormatFontSlices, FormatRulesJSON, FormatImagesSVG, FormatCourseJSON, FormatOriginsJSONL, FormatGlyphFormsSVG, FormatPitchTSV, FormatKokoroONNX, FormatPiperONNX, FormatFormsTSV, FormatDecksJSON, FormatExamJSON, FormatFamiliesTSV, FormatCollocationsTSV,
 }

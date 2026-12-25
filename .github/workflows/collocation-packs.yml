@@ -1,8 +1,12 @@
 name: collocation-packs
 
-# PROBE (temporary): prints German Wiktionary's "Charakteristische Wortkombinationen" blocks from the dump, so the
-# collocation pack builder can be written against real wikitext. A pull request runs it when labelled
-# `collocation-packs`.
+# Builds the collocation packs (docs/contracts/collocations/) with `go run ./tools/collocationpacks build`:
+# zh-collocations from kaikki.org's extract of English Wiktionary's Chinese entries, ja-collocations from the pinned
+# JMdict pack, de-collocations from German Wiktionary's pages-articles dump (each downloaded here; URL, size and
+# SHA-256 go into the summary). It uploads the pack folders with their reports and the release zips as workflow
+# artifacts, with the reports and the pin lines in the job summary. Nothing is published or committed: a maintainer
+# uploads the zips to the data release and commits the pins (docs/wiki/Data-and-licences.md). A pull request runs it
+# when labelled `collocation-packs`.
 on:
   pull_request:
     types: [labeled]
@@ -14,57 +18,94 @@ permissions:
 jobs:
   build:
     if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'collocation-packs'
+    # On the job, not the workflow, so a run for another label (whose job is skipped) never cancels a build.
     concurrency:
       group: collocation-packs-${{ github.ref }}
       cancel-in-progress: ${{ github.event_name == 'pull_request' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
-      - name: Probe the German Wiktionary dump
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
+      - name: Download the sources
         run: |
           set -euo pipefail
-          cat > "$RUNNER_TEMP/probe.py" <<'PY'
-          import sys,re,random,bz2,collections
-          # Streams a dewiktionary pages-articles dump on stdin and prints the
-          # "Charakteristische Wortkombinationen" blocks of a sample of pages, per language section.
-          random.seed(7)
-          title=None; buf=[]; intext=False
-          counts=collections.Counter(); samples=collections.defaultdict(list)
-          langre=re.compile(r'^== .*\(\{\{Sprache\|([^}]+)\}\}\) ==',re.M)
-          want={'Deutsch','Russisch','Spanisch','Portugiesisch','Englisch','Japanisch','Chinesisch','Koreanisch','Litauisch','Malaiisch'}
-          probe={'Entscheidung','Frage','Rolle','Hund','Geld','treffen','Kaffee','schwer','Zeit','Angst'}
-          def handle(t,text):
-              parts=langre.split(text)
-              for i in range(1,len(parts),2):
-                  lang=parts[i]; body=parts[i+1]
-                  if lang not in want: continue
-                  for m in re.finditer(r'\{\{Charakteristische Wortkombinationen\}\}\n((?::.*\n?)+)',body):
-                      counts[lang]+=1
-                      blk=m.group(1)
-                      if (lang=='Deutsch' and t in probe) or random.random()<0.004 or (lang!='Deutsch' and random.random()<0.03):
-                          samples[lang].append((t,blk))
-          for line in sys.stdin:
-              if '<title>' in line:
-                  title=line.split('<title>')[1].split('</title>')[0]
-              elif '<text' in line:
-                  intext=True; buf=[line.split('>',1)[1]]
-                  if '</text>' in buf[0]:
-                      intext=False; handle(title,__import__("html").unescape(buf[0]).split('</text>')[0])
-              elif intext:
-                  if '</text>' in line:
-                      buf.append(line.split('</text>')[0]); intext=False
-                      import html
-                      handle(title,html.unescape(''.join(buf)))
-                  else: buf.append(line)
-          print('COUNTS',dict(counts))
-          for lang,ss in samples.items():
-              print('=====',lang,len(ss))
-              for t,b in ss[:60]:
-                  print('---',t); print(b.rstrip()[:1500])
-          PY
-          curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$RUNNER_TEMP/dewikt.xml.bz2" \
-            https://dumps.wikimedia.org/dewiktionary/latest/dewiktionary-latest-pages-articles.xml.bz2
-          ls -la "$RUNNER_TEMP/dewikt.xml.bz2"
-          bzcat "$RUNNER_TEMP/dewikt.xml.bz2" | python3 "$RUNNER_TEMP/probe.py"
+          up="$RUNNER_TEMP/upstream"
+          mkdir -p "$up"
+          printf '## Inputs\n\n' >> "$GITHUB_STEP_SUMMARY"
+          fetch() {
+            curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$2" "$1"
+            printf -- '- %s (%s bytes, sha256 %s)\n' "$1" "$(stat -c %s "$2")" "$(sha256sum "$2" | cut -d' ' -f1)" >> "$GITHUB_STEP_SUMMARY"
+          }
+          fetch https://kaikki.org/dictionary/Chinese/kaikki.org-dictionary-Chinese.jsonl.gz "$up/Chinese.jsonl.gz"
+          fetch https://dumps.wikimedia.org/dewiktionary/latest/dewiktionary-latest-pages-articles.xml.bz2 "$up/dewiktionary.xml.bz2"
+      - name: Fetch the pinned JMdict pack
+        working-directory: server
+        run: go run ./tools/datapacks fetch --languages ja
+      - name: Build the packs
+        working-directory: server
+        run: |
+          set -euo pipefail
+          up="$RUNNER_TEMP/upstream"
+          mkdir -p "$RUNNER_TEMP/packs" "$RUNNER_TEMP/reports"
+          today="$(date -u +%F)"
+          jmdict="$(jq -r .version ../plugins/data/jmdict/manifest.json)"
+          go run ./tools/collocationpacks build --language zh --input "$up/Chinese.jsonl.gz" --version "$today" --out "$RUNNER_TEMP/packs"
+          go run ./tools/collocationpacks build --language ja --input ../plugins/data/jmdict/jmdict.xml.gz --version "$jmdict" --out "$RUNNER_TEMP/packs"
+          go run ./tools/collocationpacks build --language de --input "$up/dewiktionary.xml.bz2" --version "$today" --out "$RUNNER_TEMP/packs"
+          for code in zh ja de; do
+            mv "$RUNNER_TEMP/packs/$code-collocations.report.md" "$RUNNER_TEMP/reports/"
+            cat "$RUNNER_TEMP/reports/$code-collocations.report.md" >> "$GITHUB_STEP_SUMMARY"
+          done
+          # A sample of each pack in the log too (some sandboxes can read job logs but not artifacts).
+          for code in zh ja de; do
+            echo "--- $code-collocations sample begin ---"
+            awk 'NR % 40 == 2' "$RUNNER_TEMP/packs/$code-collocations/collocations.tsv" | head -n 400
+            echo "--- $code-collocations sample end ---"
+          done
+      # The zips a data release serves and the lines that pin them in plugins/data/remote-packs.tsv.
+      - name: Build the release zips and their pins
+        working-directory: server
+        run: |
+          set -euo pipefail
+          release="data-$(date -u +%F)"
+          ids="zh-collocations ja-collocations de-collocations"
+          for id in $ids; do
+            # This build replaces any pin of the same pack.
+            sed -i "/^$id\t/d" ../plugins/data/remote-packs.tsv
+          done
+          # shellcheck disable=SC2086 # one argument per id
+          go run ./tools/datapacks pack --packs "$RUNNER_TEMP/packs" --out "$RUNNER_TEMP/release" --release "$release" $ids
+          printf '\n## Pins\n\nUpload the zips of the `collocation-packs-release` artifact to the pre-release `%s`, and pin them with these lines in plugins/data/remote-packs.tsv:\n\n```\n' "$release" >> "$GITHUB_STEP_SUMMARY"
+          for id in $ids; do
+            pin="$(grep -P "^$id\t" ../plugins/data/remote-packs.tsv)"
+            printf 'pin: %s\n' "$pin"
+            printf '%s\n' "$pin" >> "$GITHUB_STEP_SUMMARY"
+          done
+          printf '```\n' >> "$GITHUB_STEP_SUMMARY"
+          (cd "$RUNNER_TEMP/release" && sha256sum ./*.zip)
+      - name: Upload the packs
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: collocation-packs
+          path: ${{ runner.temp }}/packs
+          retention-days: 30
+      - name: Upload the reports
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: collocation-packs-reports
+          path: ${{ runner.temp }}/reports
+          retention-days: 30
+      - name: Upload the release zips
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: collocation-packs-release
+          path: ${{ runner.temp }}/release/*.zip
+          retention-days: 30
