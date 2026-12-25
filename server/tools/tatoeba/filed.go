@@ -41,6 +41,10 @@ type filedLang struct {
 	// an apostrophe that ends it (po', mo'). nil: an apostrophe splits words
 	// and is dropped.
 	elision *elision
+	// pieces: an elided word and the next that are one headword together are
+	// one word, and a hyphenated word that is no headword is its pieces
+	// (French aujourd'hui, dit-il: joinPieces in french.go).
+	pieces bool
 	// variety: the sentences go through the variety filter (variety.go),
 	// with these names; nil: no filter.
 	variety *varietyNames

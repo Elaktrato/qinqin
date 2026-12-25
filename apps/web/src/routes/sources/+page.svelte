@@ -10,7 +10,9 @@
 	import type { ComponentPack, Dictionary, FrequencyPack, LemmaPack, Scheme, StrokePack } from '#lib/api/types.ts';
 	import { getComponentPacks, getLemmaPacks } from '#lib/api/components.ts';
 	import { getGlyphFormPacks, getOriginPacks, type GlyphFormPack, type OriginPack } from '#lib/api/origins.ts';
-	import { getFamilyPacks, type FamilyPack } from '#lib/api/families.ts';
+	import { getFamilyPacks } from '#lib/api/families.ts';
+	import { getSayingPacks, type SayingPack } from '#lib/api/sayings.ts';
+	import { getCollocationPacks } from '#lib/api/collocations.ts';
 	import { getPitchPacks, type PitchPack } from '#lib/api/pitch.ts';
 	import { getStrokePacks } from '#lib/api/packages.ts';
 	import { imagePacks, type ImagePackInfo } from '#lib/api/images.ts';
@@ -24,6 +26,8 @@
 	import { coreCredits, speechCredits } from '#lib/sources/coreCredits.ts';
 	import PackTableView from '#lib/sources/PackTableView.svelte';
 	import PackNotes from '#lib/sources/PackNotes.svelte';
+	import OptionalPackSection from '#lib/sources/OptionalPackSection.svelte';
+	import { optionalPacks } from '#lib/sources/optionalPacks.svelte.ts';
 	import CreditList from '#lib/sources/CreditList.svelte';
 	import { listSentencePacks, type SentencePack } from '#lib/api/packs.ts';
 	import { getThemes, type ThemesAnswer } from '#lib/api/themes.ts';
@@ -34,6 +38,8 @@
 		glyphFormsSection,
 		pitchSection,
 		familiesSection,
+		sayingsSection,
+		collocationsSection,
 		creditView,
 		fontsSection,
 		packTable,
@@ -210,18 +216,22 @@
 		}
 	}
 
-	// The Word families section exists only while a word family pack is installed.
-	let familyPacks = $state<FamilyPack[]>([]);
-	let familiesError = $state('');
-	const familiesView = $derived(familiesSection(familyPacks, familiesError));
+	// The Word families and Words that go together sections exist only while a pack of theirs is installed.
+	const families = optionalPacks(getFamilyPacks, familiesSection, () => t('sources.error.families'));
+	const collocations = optionalPacks(getCollocationPacks, collocationsSection, () => t('sources.error.collocations'));
 
-	async function loadFamilies(): Promise<void> {
-		familiesError = '';
+	// The Sayings and idioms section exists only while a saying pack is installed.
+	let sayingPacks = $state<SayingPack[]>([]);
+	let sayingsError = $state('');
+	const sayingsView = $derived(sayingsSection(sayingPacks, sayingsError));
+
+	async function loadSayings(): Promise<void> {
+		sayingsError = '';
 		try {
-			familyPacks = await getFamilyPacks();
+			sayingPacks = await getSayingPacks();
 		} catch (err) {
-			familyPacks = [];
-			familiesError = message(err, t('sources.error.families'));
+			sayingPacks = [];
+			sayingsError = message(err, t('sources.error.sayings'));
 		}
 	}
 
@@ -354,7 +364,9 @@
 		loadOrigins();
 		loadGlyphForms();
 		loadPitch();
-		loadFamilies();
+		void families.load();
+		loadSayings();
+		void collocations.load();
 		loadLemma();
 		loadStrokes();
 		loadImages();
@@ -430,89 +442,85 @@
 		</Section>
 	{/if}
 
-	{#if components.show}
-		<Section title={t('sources.components.title')} headingId="sources-components">
-			{#if componentsError}
-				<p class="error" role="alert">{componentsError}</p>
-				<Button onclick={loadComponents}>{t('sources.retry')}</Button>
-			{:else}
-				<PackTableView table={components.table} labelledBy="sources-components" />
-				<PackNotes table={components.table} />
-			{/if}
-			<p class="notice">
-				{t('sources.components.notice')}
-			</p>
-		</Section>
-	{/if}
+	<OptionalPackSection
+		title={t('sources.components.title')}
+		headingId="sources-components"
+		view={components}
+		error={componentsError}
+		onretry={loadComponents}
+	>
+		<p class="notice">
+			{t('sources.components.notice')}
+		</p>
+	</OptionalPackSection>
 
-	{#if origins.show}
-		<Section title={t('sources.origins.title')} headingId="sources-origins">
-			{#if originsError}
-				<p class="error" role="alert">{originsError}</p>
-				<Button onclick={loadOrigins}>{t('sources.retry')}</Button>
-			{:else}
-				<PackTableView table={origins.table} labelledBy="sources-origins" />
-				<PackNotes table={origins.table} />
-			{/if}
-			<p class="notice">
-				{t('sources.origins.notice')}
-			</p>
-		</Section>
-	{/if}
+	<OptionalPackSection
+		title={t('sources.origins.title')}
+		headingId="sources-origins"
+		view={origins}
+		error={originsError}
+		onretry={loadOrigins}
+	>
+		<p class="notice">
+			{t('sources.origins.notice')}
+		</p>
+	</OptionalPackSection>
 
-	{#if glyphForms.show}
-		<Section title={t('sources.glyphForms.title')} headingId="sources-glyph-forms">
-			{#if glyphFormsError}
-				<p class="error" role="alert">{glyphFormsError}</p>
-				<Button onclick={loadGlyphForms}>{t('sources.retry')}</Button>
-			{:else}
-				<PackTableView table={glyphForms.table} labelledBy="sources-glyph-forms" />
-				<PackNotes table={glyphForms.table} />
-			{/if}
-			<p class="notice">
-				{t('sources.glyphForms.notice')}
-			</p>
-		</Section>
-	{/if}
+	<OptionalPackSection
+		title={t('sources.glyphForms.title')}
+		headingId="sources-glyph-forms"
+		view={glyphForms}
+		error={glyphFormsError}
+		onretry={loadGlyphForms}
+	>
+		<p class="notice">
+			{t('sources.glyphForms.notice')}
+		</p>
+	</OptionalPackSection>
 
-	{#if familiesView.show}
-		<Section title={t('sources.families.title')} headingId="sources-families">
-			{#if familiesError}
-				<p class="error" role="alert">{familiesError}</p>
-				<Button onclick={loadFamilies}>{t('sources.retry')}</Button>
-			{:else}
-				<PackTableView table={familiesView.table} labelledBy="sources-families" />
-				<PackNotes table={familiesView.table} />
-			{/if}
-		</Section>
-	{/if}
+	<OptionalPackSection
+		title={t('sources.families.title')}
+		headingId="sources-families"
+		view={families.view}
+		error={families.error}
+		onretry={families.load}
+	/>
 
-	{#if pitch.show}
-		<Section title={t('sources.pitch.title')} headingId="sources-pitch">
-			{#if pitchError}
-				<p class="error" role="alert">{pitchError}</p>
-				<Button onclick={loadPitch}>{t('sources.retry')}</Button>
-			{:else}
-				<PackTableView table={pitch.table} labelledBy="sources-pitch" />
-				<PackNotes table={pitch.table} />
-			{/if}
-		</Section>
-	{/if}
+	<OptionalPackSection
+		title={t('sources.sayings.title')}
+		headingId="sources-sayings"
+		view={sayingsView}
+		error={sayingsError}
+		onretry={loadSayings}
+	/>
 
-	{#if lemmaRules.show}
-		<Section title={t('sources.lemma.title')} headingId="sources-lemma">
-			{#if lemmaError}
-				<p class="error" role="alert">{lemmaError}</p>
-				<Button onclick={loadLemma}>{t('sources.retry')}</Button>
-			{:else}
-				<PackTableView table={lemmaRules.table} labelledBy="sources-lemma" />
-				<PackNotes table={lemmaRules.table} />
-			{/if}
-			<p class="notice">
-				{t('sources.lemma.notice')}
-			</p>
-		</Section>
-	{/if}
+	<OptionalPackSection
+		title={t('sources.collocations.title')}
+		headingId="sources-collocations"
+		view={collocations.view}
+		error={collocations.error}
+		onretry={collocations.load}
+	/>
+
+	<OptionalPackSection
+		title={t('sources.pitch.title')}
+		headingId="sources-pitch"
+		view={pitch}
+		error={pitchError}
+		onretry={loadPitch}
+	/>
+
+	<OptionalPackSection
+		title={t('sources.lemma.title')}
+		headingId="sources-lemma"
+		view={lemmaRules}
+		error={lemmaError}
+		onretry={loadLemma}
+	>
+		<p class="notice">
+			{t('sources.lemma.notice')}
+		</p>
+	</OptionalPackSection>
 
 	{#if themes.show}
 		<Section title={t('sources.themes.title')} headingId="sources-themes">

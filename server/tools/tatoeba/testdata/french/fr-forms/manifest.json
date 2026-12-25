@@ -1,0 +1,10 @@
+{
+  "id": "fr-forms",
+  "name": "French word forms (test)",
+  "version": "fixture",
+  "type": "lemma-forms",
+  "language": "fr",
+  "license": "CC0 1.0",
+  "attribution": "qinqin test fixtures",
+  "format": "forms-tsv"
+}

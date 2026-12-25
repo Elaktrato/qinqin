@@ -78,5 +78,14 @@
    { "id": "lt-teacher-2", "kind": "agent", "stage": "review", "role": "A native Lithuanian speaker from Kaunas who trains teachers of Lithuanian as a foreign language and writes graded readers for beginners and intermediate learners; watches for dictionary senses that are rare or dated in today's Lithuanian." },
    { "id": "lt-adjudicator", "kind": "agent", "stage": "adjudicate", "role": "A native Lithuanian speaker who heads the Lithuanian-for-foreigners programme of a Vilnius language school and designs its A1-B1 curriculum; decides where the two teachers disagree." }
   ]
+ },
+ "en": {
+  "attribution": "Topic labels for English words, by qinqin contributors (https://github.com/Elaktrato/qinqin), CC BY-SA 4.0: topics suggested by an agent and reviewed by agents acting as teachers of British English, not yet by a person. Adapted from: English Wiktionary (Wiktionary contributors, https://en.wiktionary.org, CC BY-SA 4.0), whose English entries key the labels (the en-words pack, via kaikki.org) and whose definitions the agents read (enwiktionary-en-en); FrequencyWords (Hermit Dave, https://github.com/hermitdave/FrequencyWords, from OpenSubtitles 2018, CC BY-SA 4.0), whose English list and the en-levels placements chose the words. Licence: https://creativecommons.org/licenses/by-sa/4.0/",
+  "reviewers": [
+   { "id": "en-labeller", "kind": "agent", "stage": "suggest", "role": "An experienced lexicographer and teacher of English as a foreign language who labels each word with topics from the list, using its English dictionary definitions." },
+   { "id": "en-teacher-1", "kind": "agent", "stage": "review", "role": "A native speaker of British English from Manchester who has taught English to adults in Germany for fifteen years, A1 to B1, and builds theme-based course units." },
+   { "id": "en-teacher-2", "kind": "agent", "stage": "review", "role": "A native speaker of British English from London who trains EFL teachers in Zagreb and writes graded readers for beginners and intermediate learners; watches for dictionary senses that are rare, dated or American only." },
+   { "id": "en-adjudicator", "kind": "agent", "stage": "adjudicate", "role": "A native speaker of British English who heads the adult English programme of a language school and designs its A1-B1 curriculum; decides where the two teachers disagree." }
+  ]
  }
 }

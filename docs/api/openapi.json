@@ -2977,6 +2977,163 @@
 				],
 				"type": "object"
 			},
+			"CollocationBody": {
+				"properties": {
+					"phrase": {
+						"type": "string"
+					},
+					"partner": {
+						"type": "string"
+					},
+					"reading": {
+						"type": "string"
+					},
+					"meaning": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"phrase",
+					"partner",
+					"reading",
+					"meaning"
+				],
+				"type": "object"
+			},
+			"CollocationDrillAnswer": {
+				"properties": {
+					"words": {
+						"items": {
+							"$ref": "#/components/schemas/CollocationDrillWord"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"words"
+				],
+				"type": "object"
+			},
+			"CollocationDrillPhrase": {
+				"properties": {
+					"phrase": {
+						"type": "string"
+					},
+					"partner": {
+						"type": "string"
+					},
+					"reading": {
+						"type": "string"
+					},
+					"meaning": {
+						"type": "string"
+					},
+					"choices": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"phrase",
+					"partner",
+					"reading",
+					"meaning",
+					"choices"
+				],
+				"type": "object"
+			},
+			"CollocationDrillWord": {
+				"properties": {
+					"id": {
+						"type": "number"
+					},
+					"word": {
+						"type": "string"
+					},
+					"language": {
+						"type": "string"
+					},
+					"collocations": {
+						"items": {
+							"$ref": "#/components/schemas/CollocationDrillPhrase"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"id",
+					"word",
+					"language",
+					"collocations"
+				],
+				"type": "object"
+			},
+			"CollocationPackBody": {
+				"properties": {
+					"packId": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"version": {
+						"type": "string"
+					},
+					"language": {
+						"type": "string"
+					},
+					"license": {
+						"type": "string"
+					},
+					"attribution": {
+						"type": "string"
+					},
+					"notice": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"packId",
+					"name",
+					"version",
+					"language",
+					"license",
+					"attribution",
+					"notice"
+				],
+				"type": "object"
+			},
+			"CollocationsAnswer": {
+				"properties": {
+					"collocations": {
+						"items": {
+							"$ref": "#/components/schemas/CollocationBody"
+						},
+						"type": "array"
+					},
+					"total": {
+						"type": "number"
+					},
+					"source": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/PackCredit"
+							},
+							{
+								"type": "null"
+							}
+						]
+					}
+				},
+				"required": [
+					"collocations",
+					"total",
+					"source"
+				],
+				"type": "object"
+			},
 			"Colors": {
 				"properties": {
 					"chrome": {
@@ -5289,6 +5446,20 @@
 					"characters",
 					"pictureTargets",
 					"grammar"
+				],
+				"type": "object"
+			},
+			"EntrySayingsAnswer": {
+				"properties": {
+					"sayings": {
+						"items": {
+							"$ref": "#/components/schemas/SayingBody"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"sayings"
 				],
 				"type": "object"
 			},
@@ -10998,6 +11169,25 @@
 				],
 				"type": "object"
 			},
+			"PackCredit": {
+				"properties": {
+					"packId": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"license": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"packId",
+					"name",
+					"license"
+				],
+				"type": "object"
+			},
 			"PackInfo": {
 				"properties": {
 					"packId": {
@@ -13289,6 +13479,210 @@
 				"required": [
 					"kind",
 					"id"
+				],
+				"type": "object"
+			},
+			"SayingBody": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"text": {
+						"type": "string"
+					},
+					"variants": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"reading": {
+						"type": "string"
+					},
+					"kind": {
+						"type": "string"
+					},
+					"literal": {
+						"type": "string"
+					},
+					"meanings": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"examples": {
+						"items": {
+							"$ref": "#/components/schemas/SayingsExample"
+						},
+						"type": "array"
+					},
+					"origin": {
+						"type": "string"
+					},
+					"rude": {
+						"type": "boolean"
+					},
+					"entryId": {
+						"type": [
+							"number",
+							"null"
+						]
+					},
+					"characters": {
+						"items": {
+							"$ref": "#/components/schemas/SayingChar"
+						},
+						"type": "array"
+					},
+					"source": {
+						"$ref": "#/components/schemas/SayingSource"
+					}
+				},
+				"required": [
+					"id",
+					"text",
+					"variants",
+					"reading",
+					"kind",
+					"literal",
+					"meanings",
+					"examples",
+					"origin",
+					"rude",
+					"entryId",
+					"characters",
+					"source"
+				],
+				"type": "object"
+			},
+			"SayingChar": {
+				"properties": {
+					"char": {
+						"type": "string"
+					},
+					"entryId": {
+						"type": [
+							"number",
+							"null"
+						]
+					},
+					"gloss": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"char",
+					"entryId",
+					"gloss"
+				],
+				"type": "object"
+			},
+			"SayingKind": {
+				"properties": {
+					"kind": {
+						"type": "string"
+					},
+					"count": {
+						"type": "number"
+					}
+				},
+				"required": [
+					"kind",
+					"count"
+				],
+				"type": "object"
+			},
+			"SayingPackBody": {
+				"properties": {
+					"packId": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"version": {
+						"type": "string"
+					},
+					"language": {
+						"type": "string"
+					},
+					"license": {
+						"type": "string"
+					},
+					"attribution": {
+						"type": "string"
+					},
+					"notice": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"packId",
+					"name",
+					"version",
+					"language",
+					"license",
+					"attribution",
+					"notice"
+				],
+				"type": "object"
+			},
+			"SayingSource": {
+				"properties": {
+					"packId": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"license": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"packId",
+					"name",
+					"license"
+				],
+				"type": "object"
+			},
+			"SayingsExample": {
+				"properties": {
+					"text": {
+						"type": "string"
+					},
+					"translation": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"text"
+				],
+				"type": "object"
+			},
+			"SayingsPage": {
+				"properties": {
+					"total": {
+						"type": "number"
+					},
+					"kinds": {
+						"items": {
+							"$ref": "#/components/schemas/SayingKind"
+						},
+						"type": "array"
+					},
+					"sayings": {
+						"items": {
+							"$ref": "#/components/schemas/SayingBody"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"total",
+					"kinds",
+					"sayings"
 				],
 				"type": "object"
 			},
@@ -31995,6 +32389,40 @@
 				"x-qinqin-owner": "self"
 			}
 		},
+		"/api/collocation-packs": {
+			"get": {
+				"description": "Serves GET /api/collocation-packs with every installed collocation pack's credits, by pack id.",
+				"operationId": "get_api_collocation_packs",
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/CollocationPackBody"
+									},
+									"type": "array"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [],
+				"summary": "With every installed collocation pack's credits, by pack id",
+				"tags": [
+					"collocation-packs"
+				],
+				"x-qinqin-access": "public",
+				"x-qinqin-owner": "server"
+			}
+		},
 		"/api/component-packs": {
 			"get": {
 				"description": "Serves GET /api/component-packs with every installed components pack's credits, by pack id.",
@@ -32504,6 +32932,58 @@
 				"x-qinqin-owner": "server"
 			}
 		},
+		"/api/drills/collocations/words": {
+			"post": {
+				"description": "Serves POST /api/drills/collocations/words {\"ids\":[...]}: the words of the collocation drill among 1 to 500 entries: each entry whose headword a collocation pack of its language lists, with its first 3 phrases, each with the partner and three wrong choices (partners of other words of the pack on the same side of their word, the most alike first; collocations.Choices). A phrase with fewer than four choices is left out, an entry with no phrase left too. Unknown ids are skipped.",
+				"operationId": "post_api_drills_collocations_words",
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"properties": {
+									"ids": {
+										"items": {
+											"type": "number"
+										},
+										"type": "array"
+									}
+								},
+								"type": "object"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/CollocationDrillAnswer"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "The words of the collocation drill among 1 to 500 entries: each entry whose headword a collocation…",
+				"tags": [
+					"drills"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "server"
+			}
+		},
 		"/api/drills/conjugation/words": {
 			"post": {
 				"description": "Serves POST /api/drills/conjugation/words {\"ids\":[...]}: the conjugation trainer's words among 1 to 500 entries (docs/contracts/conjugation/): each drilled Japanese verb or adjective with its class, families and forms, in first-occurrence order; other entries are absent. The caller's own entry patch applies, nobody else's.",
@@ -32981,6 +33461,51 @@
 					"scope": "read",
 					"workspace": "any"
 				}
+			}
+		},
+		"/api/entries/{id}/collocations": {
+			"get": {
+				"description": "Serves GET /api/entries/{id}/collocations: the words that go together with the entry's headword (eine Entscheidung treffen, 打电话), up to 40 phrases from the first installed collocation pack of its language that lists the headword (by spelling, else lower case except in German), in the pack's order, with the total and the pack's credit. Signed-in only, like the word families. None is {\"collocations\":[],\"total\":0,\"source\":null}.",
+				"operationId": "get_api_entries_id_collocations",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/CollocationsAnswer"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "The words that go together with the entry's headword (eine Entscheidung treffen, 打电话), up to 40…",
+				"tags": [
+					"entries"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "server"
 			}
 		},
 		"/api/entries/{id}/compounds": {
@@ -33602,6 +34127,51 @@
 					"scope": "read",
 					"workspace": "any"
 				}
+			}
+		},
+		"/api/entries/{id}/sayings": {
+			"get": {
+				"description": "Serves GET /api/entries/{id}/sayings: up to 12 sayings of the entry's language that use its word (sayings.Containing: a Chinese or Japanese saying holding its characters, a Japanese word only with a kanji; in Korean a saying with a word that starts with it; elsewhere a saying with it as a whole word), the not rude first, the saying that is the entry itself left out. Signed-in only, like the word families. None is {\"sayings\":[]}.",
+				"operationId": "get_api_entries_id_sayings",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/EntrySayingsAnswer"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "Up to 12 sayings of the entry's language that use its word…",
+				"tags": [
+					"entries"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "server"
 			}
 		},
 		"/api/entries/{id}/sentences": {
@@ -45818,6 +46388,112 @@
 				"x-qinqin-owner": "object"
 			}
 		},
+		"/api/saying-packs": {
+			"get": {
+				"description": "Serves GET /api/saying-packs with every installed saying pack's credits, by pack id.",
+				"operationId": "get_api_saying_packs",
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/SayingPackBody"
+									},
+									"type": "array"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [],
+				"summary": "With every installed saying pack's credits, by pack id",
+				"tags": [
+					"saying-packs"
+				],
+				"x-qinqin-access": "public",
+				"x-qinqin-owner": "server"
+			}
+		},
+		"/api/sayings": {
+			"get": {
+				"description": "Serves GET /api/sayings?language=&kind=&q=&offset=&limit=: a page of the sayings and idioms of a study language from its installed saying packs (chengyu, yojijukugo, proverbs, idioms), the not rude first and then the most notable, each with its dictionary entry and, for a chengyu or yojijukugo, its characters' meanings. kind keeps one kind; q keeps those whose spelling, reading, literal meaning or meanings contain it (folded for case, accents and tone marks; a reading also matches it without its spaces). limit is 1 to 100 (default 30). language is required; an unknown kind, a bad number or a q over 100 characters is a 400. Signed-in only; of the caller only the interface language is read (the characters' meanings prefer it).",
+				"operationId": "get_api_sayings",
+				"parameters": [
+					{
+						"in": "query",
+						"name": "language",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "kind",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "q",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "offset",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "limit",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/SayingsPage"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "A page of the sayings and idioms of a study language from its installed saying packs…",
+				"tags": [
+					"sayings"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "server"
+			}
+		},
 		"/api/schemes": {
 			"get": {
 				"description": "Serves GET /api/schemes with every installed scheme, in install order, each with its ordered levels.",
@@ -49237,6 +49913,9 @@
 			"name": "client-errors"
 		},
 		{
+			"name": "collocation-packs"
+		},
+		{
 			"name": "component-packs"
 		},
 		{
@@ -49391,6 +50070,12 @@
 		},
 		{
 			"name": "safety"
+		},
+		{
+			"name": "saying-packs"
+		},
+		{
+			"name": "sayings"
 		},
 		{
 			"name": "schemes"

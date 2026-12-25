@@ -11,6 +11,8 @@
 	"activity.source.drill.cases.label": "Njemački padeži",
 	"activity.source.drill.classifiers.count": "{count, plural, one {{n} odgovor o brojidbenim riječima} few {{n} odgovora o brojidbenim riječima} other {{n} odgovora o brojidbenim riječima}}",
 	"activity.source.drill.classifiers.label": "Brojidbene riječi",
+	"activity.source.drill.collocations.count": "{count, plural, one {{n} odgovor o svezama riječi} few {{n} odgovora o svezama riječi} other {{n} odgovora o svezama riječi}}",
+	"activity.source.drill.collocations.label": "Riječi koje idu zajedno",
 	"activity.source.drill.conjugation.count": "{count, plural, one {{n} odgovor iz konjugacije} few {{n} odgovora iz konjugacije} other {{n} odgovora iz konjugacije}}",
 	"activity.source.drill.conjugation.label": "Vježba konjugacije",
 	"activity.source.drill.counterReadings.count": "{count, plural, one {{n} odgovor o čitanju klasifikatora} few {{n} odgovora o čitanju klasifikatora} other {{n} odgovora o čitanju klasifikatora}}",

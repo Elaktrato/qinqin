@@ -17,6 +17,7 @@ const RENDERERS: readonly string[] = [
 	'lib/aids/WordMap.svelte',
 	'lib/components/ReadingText.svelte',
 	'lib/entry/CharacterParts.svelte',
+	'lib/entry/EntryCollocations.svelte',
 	'lib/entry/Readings.svelte',
 	'lib/entry/Sentences.svelte',
 	'lib/entry/WordCharacters.svelte',

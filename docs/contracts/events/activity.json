@@ -221,6 +221,12 @@
    "rule": {
     "feature": "practice"
    }
+  },
+  {
+   "type": "drill.collocations",
+   "rule": {
+    "feature": "practice"
+   }
   }
  ],
  "cases": [

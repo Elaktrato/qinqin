@@ -624,6 +624,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/collocation-packs",
+		"access": "public"
+	},
+	{
 		"pattern": "GET /api/component-packs",
 		"access": "public"
 	},
@@ -676,6 +680,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/entries/{id}/collocations",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/entries/{id}/compounds",
 		"access": "user"
 	},
@@ -701,6 +709,10 @@
 	},
 	{
 		"pattern": "GET /api/entries/{id}/pitch",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/entries/{id}/sayings",
 		"access": "user"
 	},
 	{
@@ -1105,6 +1117,14 @@
 	},
 	{
 		"pattern": "GET /api/safety/warnings",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/saying-packs",
+		"access": "public"
+	},
+	{
+		"pattern": "GET /api/sayings",
 		"access": "user"
 	},
 	{
@@ -1666,6 +1686,10 @@
 	{
 		"pattern": "POST /api/csp-report",
 		"access": "public"
+	},
+	{
+		"pattern": "POST /api/drills/collocations/words",
+		"access": "user"
 	},
 	{
 		"pattern": "POST /api/drills/conjugation/words",

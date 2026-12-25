@@ -109,7 +109,9 @@ type Profile struct {
 	// is a letter anyway) after a letter is part of the word, and a word no entry matches whole is read as its
 	// pieces up to each apostrophe, the apostrophe kept with the piece before
 	// it, as the dictionary writes it (l', dell'); a last apostrophe no entry
-	// keeps is dropped (lemma/README.md, "Elided words").
+	// keeps is dropped; a hyphen between letters cuts such a word too, in
+	// neither piece (French dit-il: dit and il) (lemma/README.md, "Elided
+	// words").
 	Elision bool `json:"elision"`
 }
 

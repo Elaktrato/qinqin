@@ -35,6 +35,9 @@ type language struct {
 	// shortForms: an entry whose every sense calls it a verb with its pronouns joined or a short form of a word
 	// counts for that word (Italian farlo, dimmi, far, buon: finalaccent.go shortFormOf).
 	shortForms bool
+	// hyphenPieces: a hyphenated form that is no word counts for the words of its pieces (French avez-vous,
+	// mange-t-il: hyphen.go).
+	hyphenPieces bool
 	// The default paths of the files that steer the count (from server/); "" for none.
 	rules, stoplist, spellings, otherList, listPin, placements, levelKeys string
 	freqName, levelsName                                                  string
@@ -139,8 +142,38 @@ var italian = language{
 		"reviewed by agents acting as native-speaker teachers of Italian, not yet by a person.",
 }
 
+var french = language{
+	code: "fr", name: "French", builder: "romancepacks",
+	wordsPack: "fr-words", formsPack: "fr-forms", glossPack: "enwiktionary-fr-en", freqPack: "fr-frequency", levelsPack: "fr-levels",
+	other: "regional", old: "old", otherWords: "regional", oldWords: "spellings no longer used",
+	namesUncounted: true, hyphenPieces: true,
+	stoplist: "tools/ptfrequency/fr/stoplist.tsv", spellings: "tools/ptfrequency/fr/spellings.tsv", listPin: "tools/ptfrequency/fr/pin.json",
+	placements:    "tools/ptfrequency/fr/levels-placements.tsv",
+	levelKeys:     "tools/ptfrequency/fr/level-keys.tsv",
+	untaughtWord:  "a regional word or a spelling no longer used",
+	notTaught:     "regional or old",
+	overridesHint: "label them in the variety of fr-words",
+	unmappedHint:  "names and noise belong in fr/stoplist.tsv",
+	freqName:      "French word frequency (subtitles)",
+	levelsName:    "French levels (estimated)",
+	freqNotice: "How often French words occur in film and TV subtitles: Hermit Dave's [FrequencyWords](" + freqURL + ") list for " +
+		"French (OpenSubtitles 2018, [CC BY-SA 4.0](" + packkit.BySA4URI + "); subtitles from France, Quebec and elsewhere together). " +
+		"qinqin added the counts of every form of a word to its dictionary form, using the words, tables and form index of the fr-words " +
+		"and fr-forms packs (Wiktionary, CC BY-SA 4.0); an elided word (l', qu') counts as its own entry, a word joined by hyphens " +
+		"(avez-vous) for the words of its pieces, and a form that may belong to several words counts for each. A short list of names, subtitle noise and vulgar words takes no count. Words marked as " +
+		"regional (Quebec, Belgium, Switzerland, Africa) keep their rank but never enter the Top decks: the French of France is taught. " +
+		"The word lists that steer the count were reviewed by agents acting as native-speaker teachers of French, not yet by a person.",
+	levelsNotice: "Estimated A1–B2 word levels for the French of France, not official CEFR levels (of the DELF or DALF " +
+		"certificates): qinqin's own estimate, made without those lists. The A1 and A2 words, and some B1 and B2 words, were placed by hand, theme by theme (numbers, family, food and so on), from a list of words ranked by " +
+		"how often they occur in film and TV subtitles ([FrequencyWords](" + freqURL + "), OpenSubtitles 2018, [CC BY-SA 4.0](" +
+		packkit.BySA4URI + "), the fr-frequency pack); the other B1 and B2 words are the next most frequent words of that list. " +
+		"Regional words and spellings no longer used never get a level. The pack holds %d words, %d of them placed by hand. A word " +
+		"can be a level off. The placements were made and reviewed by agents acting as native-speaker teachers of French, not yet by " +
+		"a person.",
+}
+
 // languages are the languages --language names.
-var languages = map[string]language{"pt": portuguese, "es": spanish, "it": italian}
+var languages = map[string]language{"pt": portuguese, "es": spanish, "it": italian, "fr": french}
 
 // lg is the language of this run (--language; Portuguese unless named).
 var lg = portuguese
@@ -156,7 +189,7 @@ type pathFlag struct {
 func pickLanguage(fs *flag.FlagSet, code string, paths []pathFlag) error {
 	l, ok := languages[code]
 	if !ok {
-		return fmt.Errorf("--language %q: want pt, es or it", code)
+		return fmt.Errorf("--language %q: want pt, es, it or fr", code)
 	}
 	lg = l
 	set := map[string]bool{}
@@ -183,5 +216,5 @@ func respellings(form string) []string {
 
 // taughtTag names the taught variety in a report line ("pt-PT", "es-ES").
 func taughtTag() string {
-	return map[string]string{"pt": "pt-PT", "es": "es-ES", "it": "it-IT"}[lg.code]
+	return map[string]string{"pt": "pt-PT", "es": "es-ES", "it": "it-IT", "fr": "fr-FR"}[lg.code]
 }

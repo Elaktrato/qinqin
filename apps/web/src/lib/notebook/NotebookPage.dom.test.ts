@@ -61,7 +61,8 @@ beforeEach(() => {
 	ctx = testContext({
 		routes: {
 			'GET /api/drills/counters': { counters: [] },
-			'POST /api/drills/measure-words/words': { words: [], pools: {} }
+			'POST /api/drills/measure-words/words': { words: [], pools: {} },
+			'POST /api/drills/collocations/words': { words: [] }
 		}
 	});
 	recorded = [];

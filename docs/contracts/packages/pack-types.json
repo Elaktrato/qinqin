@@ -200,6 +200,24 @@
    "package": null,
    "requiresLexicon": false,
    "optionalPackage": false
+  },
+  {
+   "type": "sayings",
+   "registry": "saying_packs",
+   "languages": "one",
+   "uploadable": true,
+   "package": null,
+   "requiresLexicon": false,
+   "optionalPackage": false
+  },
+  {
+   "type": "collocations",
+   "registry": "collocation_packs",
+   "languages": "one",
+   "uploadable": true,
+   "package": null,
+   "requiresLexicon": false,
+   "optionalPackage": false
   }
  ]
 }

@@ -1,0 +1,84 @@
+# The word a level list means by a written form several words of fr-words share (#: form, entry key, reason;
+# tab-separated). Without a line the server takes the dictionary's first word of the form, which can be a rare sense.
+la	la|determiner	the article, not the pronoun or the note
+pas	pas|adverb	the negation, not the step
+mal	mal|adverb	badly, the A1 adverb
+son	son|determiner	the possessive, not the sound
+devoir	devoir|verb	the verb (must), not the duty
+toucher	toucher|verb	the verb, not the sense of touch
+devenir	devenir|verb	the verb, not the future
+conseiller	conseiller|verb	placed with the verbs
+chocolat	chocolat|noun	the food, not the colour
+menu	menu|noun	the menu, not the adjective (slender)
+journal	journal|noun	the newspaper, not the adjective
+roman	roman|noun	the novel, not the adjective (Romance)
+vidéo	vidéo|noun	the video
+chanteur	chanteur|noun	the singer
+vendeur	vendeur|noun	the shop assistant
+chemisier	chemisier|noun	the blouse
+cerise	cerise|noun	the cherry, not the colour
+sujet	sujet|noun	the subject, not the adjective
+fiancé	fiancé|noun	the fiancé
+voisin	voisin|noun	the neighbour
+policier	policier|noun	the police officer
+vert	vert|adjective	the colour adjective
+marron	marron|adjective	the colour adjective (brown)
+orange	orange|adjective	placed with the colours
+rose	rose|adjective	placed with the colours (pink)
+violet	violet|adjective	the colour adjective
+bête	bête|adjective	placed with the adjectives (stupid)
+est	est|noun	the east
+facteur	facteur|noun|2	the postman, not the factor
+plante	plante|noun|2	the plant, not the sole of the foot
+mail	mail|noun|2	the email, not the maul
+crêpe	crêpe|noun|2	the pancake, not the fabric
+chef	chef|noun|2	the boss or chef, not the literary head
+tour	tour|noun|2	the turn or trip, placed with leisure
+bien	bien|adverb	the A1 adverb (well), not the adjective or the noun
+avant	avant|preposition	before, the preposition taught with après, not the adverb
+tout	tout|determiner	all (tout, toute, tous), the word whose forms count for it
+quart	quart|noun	the quarter (et quart), not the archaic adjective (fourth)
+déjeuner	déjeuner|noun	the meal, placed with repas and petit déjeuner
+dîner	dîner|noun	the meal, placed with repas
+plat	plat|noun	the dish, placed with the restaurant words, not the adjective (flat)
+portable	portable|noun	the mobile phone, not the adjective
+souvenir	souvenir|noun	the memory or keepsake; se souvenir is the verb's card
+texto	texto|noun	the text message, not the adverb (word for word)
+pendant	pendant|preposition	during, not the adjective (hanging)
+sauf	sauf|preposition	except, not the adjective (safe)
+coucou	coucou|interjection	the greeting (hi), not the bird
+dommage	dommage|interjection	c'est dommage (what a pity), not the damage
+procureur	procureur|noun|2	the prosecutor, not the agent
+amiral	amiral|noun	the admiral, not the adjective
+révérend	révérend|noun	the reverend, not the adjective
+ferme	ferme|noun|2	the farm, not the adjective (firm) or the roof truss
+poêle	poêle|noun|2	the frying pan, placed with the house words, not the stove or the pall
+parti	parti|noun	the political party, not the heraldic adjective
+panique	panique|noun	the panic, not the literary adjective
+mieux	mieux|noun	one's best (faire de son mieux); the adverb's only sense is a Saint-Étienne one (more)
+pire	pire|noun	the worst (le pire); the adjective's only sense is the proscribed colloquial bad
+désolé	désolé|interjection	the apology (sorry), placed with the greetings, not desolate
+enchanté	enchanté|interjection	pleased to meet you, placed with the greetings, not enchanted
+critique	critique|noun	the criticism or review, placed with the nouns, not the adjective (critical)
+instant	instant|noun	the moment (un instant), not the literary adjective (pressing)
+officier	officier|noun	the officer, not the verb (to officiate)
+époque	époque|noun	the time or era, not the adjective (vintage)
+marre	marre|adverb	en avoir marre (enough), not the hoe
+test	test|noun|2	the test, not the cupel
+cave	cave|noun	the cellar, not the adjective (concave)
+noyer	noyer|verb	to drown, not the walnut tree
+fichu	fichu|adjective	the colloquial adjective (lousy, done for), not the headscarf
+exprès	exprès|adverb	on purpose (faire exprès), not the adjective (express)
+grève	grève|noun|2	the strike, not the shore
+laser	laser|noun|2	the laser, not the plant
+autographe	autographe|noun|2	the autograph, not the adjective-like noun (autographous)
+répondeur	répondeur|noun	the answering machine, not the adjective (lippy)
+prime	prime|noun	the bonus or reward, not the archaic adjective (first)
+outre	outre|preposition	besides (en outre, outre-mer), not the goatskin
+tiers	tiers|noun	a third or a third party, not the archaic adjective
+détacher	détacher|verb|2	to untie or detach, not to remove stains
+greffe	greffe|noun|2	the graft or transplant, not the court registry
+bac	bac|noun|2	the baccalauréat, not the ferry or the vat
+insigne	insigne|noun	the badge, not the literary adjective
+vase	vase|noun|2	the vase, not the silt
+malin	malin|noun	the clever one (c'est malin); the adjective leads with an obsolete sense (pernicious)

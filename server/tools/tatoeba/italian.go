@@ -114,7 +114,10 @@ https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt
 	}
 }
 
-var itAttributionTemplate = template.Must(template.New("attribution").Parse(`# {{.Name}}
+var itAttributionTemplate = template.Must(template.New("attribution").Parse(itAttributionText))
+
+// itAttributionText is the ATTRIBUTION.md of the Italian packs (french.go adapts it).
+const itAttributionText = `# {{.Name}}
 
 Italian example sentences with {{.Translation}} translations from Tatoeba
 (https://tatoeba.org), a collection of sentences and translations written by
@@ -155,4 +158,4 @@ its contributors.
   empty), and no person has reviewed the sentences.{{end}} The selection and
   the filing were made by a program and may contain errors.
 - Contents: {{.Sentences}} sentences under {{.Groups}} words.
-`))
+`

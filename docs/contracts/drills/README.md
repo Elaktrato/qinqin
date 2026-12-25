@@ -73,7 +73,7 @@ source (goals, the weekly summary): `tone-pairs` (#180, items and rules in `tone
 (#178, `conjugation/`), `measure-words`, `counters`, `counter-readings` (#179, `counters/`), `look-alikes` (#228,
 `lookalikes/`), `translation` (#307, `translation/`), `sentence-dictation` (`dictation/`), `hear-tones` and `hear-pitch` (contract 211, below), `sound-pairs` (contract 302, "Sound pairs" below), `similar-words` (contract 309, "Similar words" below), `articles` (German der/die/das), `genders`, `aspect-pairs` and
 `case-endings` (Russian, #722, "Grammar drills" below), `plurals` (also German) and `verb-forms` (Portuguese, #746, and Spanish,
-#207, "Grammar drills"), `affixes` and `classifiers` (Malay, "Grammar drills"), `particles`, `polite-forms` and `number-readings` (Korean, #209, "Grammar drills"), `cases`, `adjective-endings`, `separable-verbs` and `word-order` (German, "Grammar drills"). Go `drills.IDs` and the web's `DRILL_IDS`
+#207, "Grammar drills"), `affixes` and `classifiers` (Malay, "Grammar drills"), `particles`, `polite-forms` and `number-readings` (Korean, #209, "Grammar drills"), `cases`, `adjective-endings`, `separable-verbs` and `word-order` (German, "Grammar drills"), `collocations` (words that go together, `collocations/README.md`). Go `drills.IDs` and the web's `DRILL_IDS`
 (`lib/studycore/drills.ts`) must equal it (both decode the fixture).
 
 ### Adding a drill

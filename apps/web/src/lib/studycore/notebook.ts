@@ -53,7 +53,8 @@ export const DRILL_GROUPS: Readonly<Record<string, NotebookGroup>> = Object.free
 	cases: 'grammar',
 	'adjective-endings': 'grammar',
 	'separable-verbs': 'grammar',
-	'word-order': 'grammar'
+	'word-order': 'grammar',
+	collocations: 'words'
 });
 export const DEFAULT_DRILL_GROUP: NotebookGroup = 'words';
 

@@ -10,6 +10,7 @@ import { articlesDrill } from './articles/articlesDrill';
 import { aspectPairsDrill } from './aspectPairs/aspectPairsDrill';
 import { caseEndingsDrill } from './caseEndings/caseEndingsDrill';
 import { classifiersDrill } from './classifiers/classifiersDrill';
+import { collocationsDrill } from './collocations/collocationsDrill';
 import { gendersDrill } from './genders/gendersDrill';
 import { pluralsDrill } from './plurals/pluralsDrill';
 import { verbFormsDrill } from './verbForms/verbFormsDrill';
@@ -61,7 +62,8 @@ export const DRILLS: readonly DrillDef[] = Object.freeze<DrillDef[]>([
 	casesDrill, // a German noun's definite article in a case frame (mit dem Hund)
 	adjectiveEndingsDrill, // a German adjective's ending after der, ein or no article
 	separableVerbsDrill, // the right sentence with a German separable or inseparable verb
-	wordOrderDrill // a German sentence's blocks put in order
+	wordOrderDrill, // a German sentence's blocks put in order
+	collocationsDrill // the partner of a word in a typical phrase (the languages with a collocation pack)
 ]);
 
 /** devDrills: the harness drills this device's developer flag names. */

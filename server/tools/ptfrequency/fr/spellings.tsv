@@ -1,0 +1,227 @@
+# Listed forms that count for another word than as written (the Portuguese rules of REVIEW.md): subtitles that drop
+# a cedilla or an accent where the bare spelling is a rarer word's headword, and the pieces FrequencyWords cuts a word
+# into at an apostrophe. One line each: the form as FrequencyWords writes it, a tab, the fr-words key or headword it
+# counts for (or a form of one), a tab, the reason.
+est	être	est is être's (is); est, the east, is rare in subtitles
+suis	être	suis is être's (I am) far more than suivre's (I follow)
+sommes	être	sommes is être's (we are); somme, the sum or the nap, keeps its own forms
+soit	être	soit is être's subjunctive; the verb entry (let x be) is mathematical
+étais	être	étais is être's (I was); étai, a prop, is rare
+était	être	était is être's (was); étayer's forms are rare
+fut	être	fut is être's passé simple; fût, the cask, keeps its own forms
+étant	être	étant is être's participle; the noun étant (a being) is philosophical
+été	être	été is mostly être's participle; été, the summer, keeps étés and its level by hand
+as	avoir	as is avoir's (you have); as, the ace, is rare
+vu	voir	vu is voir's participle; vu, the preposition (given), is rarer
+pris	prendre	pris is prendre's participle (the adjective is its use)
+trouvé	trouver	trouvé is trouver's participle
+entendu	entendre	entendu is entendre's participle (bien entendu is taught with it)
+donné	donner	donné is donner's participle
+perdu	perdre	perdu is perdre's participle
+compris	comprendre	compris is comprendre's participle
+demandé	demander	demandé is demander's participle
+oublié	oublier	oublié is oublier's participle
+appris	apprendre	appris is apprendre's participle
+envoyé	envoyer	envoyé is mostly envoyer's participle; the envoy keeps envoyés
+joué	jouer	joué is jouer's participle
+prévu	prévoir	prévu is prévoir's participle
+utilisé	utiliser	utilisé is utiliser's participle
+manqué	manquer	manqué is manquer's participle
+touché	toucher	touché is toucher's participle
+jeté	jeter	jeté is jeter's participle; the ballet jeté is rare
+attendu	attendre	attendu is attendre's participle
+suivi	suivre	suivi is suivre's participle
+battu	battre	battu is battre's participle
+laisse	laisser	laisse is laisser's (leave!); la laisse, the leash, is rarer
+donne	donner	donne is donner's (give!); la donne, the deal of cards, is rare
+oublie	oublier	oublie is oublier's (forget!); the wafer is rare
+bouge	bouger	bouge is bouger's (move!); the hovel is rare
+mets	mettre	mets is mettre's (put!); le mets, a dish, is rarer
+vis	vivre	vis is vivre's or voir's; la vis, the screw, is rarer
+ca	ça	ça without its cedilla (ca, circa, is rare)
+quelqu'	quelqu'un	the piece FrequencyWords cuts from quelqu'un (quelqu'un, quelqu'une)
+oeil	œil	œil written with oe
+coeur	cœur	cœur written with oe
+soeur	sœur	sœur written with oe
+oeuvre	œuvre	œuvre written with oe
+oeuf	œuf	œuf written with oe
+voeu	vœu	vœu written with oe
+boeuf	bœuf	bœuf written with oe
+noeud	nœud	nœud written with oe
+etre	être	être without its accent
+ecoute	écouter	écoute without its accent
+ecoutez	écouter	écoutez without its accent
+tres	très	très without its accent
+deja	déjà	déjà without its accents
+m.	monsieur	the abbreviation of monsieur
+mme	madame	the abbreviation of madame
+mlle	mademoiselle	the abbreviation of mademoiselle
+dr	docteur	the abbreviation of docteur
+étaient	être	étaient is être's (they were), whatever other entry the form index gives it
+quelques	quelque	the plural of quelque (some), which fr-forms lacks
+a	avoir	a is avoir's (has); a, the letter, and the Quebec pronoun a are rare
+su	savoir	su is savoir's participle; the Quebec su (sur) is regional
+né	naître	né is naître's participle; né for ne is an old spelling
+pu	pouvoir	pu is pouvoir's participle; the Quebec pu (plus) is regional
+etat	État	État written without its accent
+livre	livre|noun	livre is the noun (book) far more than livrer's present; the verb kept the noun's count
+livres	livre|noun	livres is the noun's plural (books) far more than livrer's present
+aide	aide|noun	aide is the noun (help: à l'aide, besoin d'aide) more than aider's present
+adresse	adresse|noun	adresse is the noun (address) far more than adresser's present
+date	date|noun	date is the noun (date) far more than the rare dater's present
+dates	date|noun	dates is the noun's plural far more than dater's present
+calme	calme	calme is the adjective and noun (calm) more than calmer's present (calme-toi counts by its pieces)
+vide	vide	vide is the adjective and noun (empty) more than vider's present
+voie	voie	voie is the noun (way, track) far more than voir's subjunctive
+semblant	semblant|noun	semblant is the noun of faire semblant, not sembler's participle
+pensée	pensée	pensée is the noun (thought) more than penser's participle
+plante	plante|noun|2	plante is the noun (plant) far more than planter's present
+plantes	plante|noun|2	plantes is the noun's plural (plants) far more than planter's present
+une	un	une is un's feminine (a, one); une, a newspaper's front page, is rare
+monte	monter	monte is monter's (goes up); la monte, mating, is rare
+change	changer	change is changer's (changes); le change, exchange, is rarer
+présente	présenter	présente is présenter's (I introduce); la présente, this letter, is rare
+frappe	frapper	frappe is frapper's (hits); la frappe, a strike, is rarer
+amène	amener	amène is amener's (brings); amène, pleasant, is literary
+lance	lancer	lance is lancer's (throws); la lance, a spear, is rarer
+bosse	bosser	bosse is bosser's (works); la bosse, a bump, is rarer
+pousse	pousser	pousse is pousser's (pushes); la pousse, a shoot, is rarer
+rigole	rigoler	rigole is rigoler's (laughs); la rigole, a furrow, is rare
+moque	moquer	moque is moquer's (je m'en moque); la moque, a mug, is regional
+vole	voler	vole is voler's (flies, steals); la vole, a card game term, is rare
+remonte	remonter	remonte is remonter's (goes back up); la remonte is rare
+attrape	attraper	attrape is attraper's (catch!); l'attrape, a trap, is rare
+surveille	surveiller	surveille is surveiller's (watches); la surveille is archaic
+trompe	tromper	trompe is tromper's (deceives); la trompe, a trunk, is rarer
+tape	taper	tape is taper's (hits, types); la tape, a pat, is rarer
+saute	sauter	saute is sauter's (jumps); la saute is rare
+crie	crier	crie is crier's (shouts); crie, Cree, is rare
+respire	respirer	respire is respirer's (breathe!); the noun respire is regional
+lis	lire	lis is lire's (I read, read!); le lis, the lily, is rarer
+embrasse	embrasser	embrasse is embrasser's (kisses); l'embrasse, a curtain tie, is rare
+indique	indiquer	indique is indiquer's (shows); indique, Indic, is rare
+traîne	traîner	traîne is traîner's (drags, hangs around); la traîne, a train of a dress, is rarer
+pige	piger	pige is piger's (gets it); la pige is rare
+crève	crever	crève is crever's (dies, bursts); la crève, a cold, is rarer
+glisse	glisser	glisse is glisser's (slides); la glisse is rarer
+tremble	trembler	tremble is trembler's (shakes); le tremble, the aspen, is rare
+sachant	savoir	sachant is savoir's participle; le sachant, a pundit, is rare
+coté	côté	côté without its accent; coté of coter is rare
+cotés	côté	côtés without its accent; cotés of coter is rare
+parait	paraître	parait, the 1990 spelling of paraît, is paraître's, not parer's
+j'	je|pronoun	the piece FrequencyWords cuts from j'ai, j'suis: je before a vowel (like c', l', qu', which count for their word)
+n'	ne|particle	the piece FrequencyWords cuts from n'est, n'ai: ne before a vowel
+m'	me|pronoun	the piece FrequencyWords cuts from m'appelle, m'a: me before a vowel
+t'	te|pronoun	the piece FrequencyWords cuts from t'aime, t'as: te (colloquially tu) before a vowel
+s'	se|pronoun	the piece FrequencyWords cuts from s'est, s'il: se before a vowel (s'il, si, is rank 41 anyway)
+parce	parce que	parce is only in parce que, which FrequencyWords cuts in two
+abord	d'abord	abord is d'abord cut at the apostrophe; abord, the literary noun, is rare
+accord	d'accord	accord is mostly d'accord cut at the apostrophe; accord, agreement or chord, keeps accords
+sa	son|determiner	sa is son's feminine (his, her); the forms of a word take no row of their own (une, quelle)
+ses	son|determiner	ses is son's plural
+ta	ton|determiner	ta is ton's feminine
+tes	ton|determiner	tes is ton's plural
+mes	mon|determiner	mes is mon's plural
+vos	votre|determiner	vos is votre's plural
+tous	tout|determiner	tous is tout's plural
+cet	ce|determiner	cet is ce before a vowel
+bonne	bon|adjective	bonne is bon's feminine; bonne, the maid, is rare
+belle	beau|adjective	belle is beau's feminine; the noun (a beauty) is rarer
+première	premier|adjective	première is premier's feminine; the noun (a premiere) is rarer
+meilleure	meilleur|adjective	meilleure is meilleur's feminine
+grosse	gros|adjective	grosse is gros's feminine; grosse, twelve dozen, is rare
+folle	fou|adjective	folle is fou's feminine
+chère	cher|adjective	chère is cher's feminine; chère, fare, is archaic
+blanche	blanc|adjective	blanche is blanc's feminine; blanche, the half note, is rare
+noire	noir|adjective	noire is noir's feminine; noire, the quarter note, is rare
+humaine	humain|adjective	humaine is humain's feminine
+haute	haut|adjective	haute is haut's feminine; the noun (high society) is rare
+américaine	américain|adjective	américaine is américain's feminine
+vivante	vivant|adjective	vivante is vivant's feminine
+normale	normal	normale is normal's feminine; the geometry noun is rare
+nationale	national	nationale is national's feminine
+centrale	central	centrale is central's feminine; centrale, a power plant, is rarer
+suivante	suivant|adjective	suivante is suivant's feminine; the lady-in-waiting is archaic
+blonde	blond|adjective	blonde is blond's feminine
+sainte	saint|adjective	sainte is saint's feminine
+sure	sûr	sure is sûre written without its accent
+anciens	ancien|adjective	anciens is ancien's plural
+fiancée	fiancé|noun	fiancée is fiancé's feminine; fiancée, the moth, is rare
+nouvelles	nouvelle	nouvelles is nouvelle's plural (des nouvelles, news) and nouveau's feminine plural
+armes	arme	armes is arme's plural; armes, a coat of arms, is rarer
+histoires	histoire	histoires is histoire's plural
+lettres	lettre	lettres is lettre's plural; lettres, the humanities, is rarer
+paroles	parole|noun	paroles is parole's plural (the lyrics are a use of it)
+murs	mur	murs is mur's plural (walls), not the rare mûrs written without its accent
+parties	partie	parties is partie's plural; the slang genitals are rarer
+dames	dame|noun	dames is dame's plural
+urgences	urgence	urgences is urgence's plural (les urgences, the emergency room, is taught with it)
+noël	Noël	noël is Noël written in lower case (Christmas); noël, a carol, is rare
+1er	premier|adjective	the abbreviation of premier
+1ère	premier|adjective	the abbreviation of première
+allo	allô	allô written without its accent (the 1990 spelling)
+connaitre	connaître	connaître written without its accent (the 1990 spelling)
+boite	boîte	boîte written without its accent (the 1990 spelling)
+diner	dîner	dîner written without its accent (the 1990 spelling)
+cassé	casser	cassé is casser's participle
+couché	coucher|verb	couché is coucher's participle
+rempli	remplir	rempli is remplir's participle
+vendu	vendre	vendu is vendre's participle
+caché	cacher|verb	caché is cacher's participle
+brisé	briser	brisé is briser's participle
+forcé	forcer	forcé is forcer's participle
+réfléchi	réfléchir	réfléchi is réfléchir's participle
+autorisé	autoriser	autorisé is autoriser's participle
+échappé	échapper	échappé is échapper's participle
+rompu	rompre	rompu is rompre's participle
+saisi	saisir	saisi is saisir's participle
+éteint	éteindre	éteint is éteindre's participle
+bloqué	bloquer	bloqué is bloquer's participle
+brûlé	brûler	brûlé is brûler's participle
+poussé	pousser	poussé is pousser's participle
+sauté	sauter	sauté is sauter's participle; sauté, the dish, is rarer
+conclu	conclure	conclu is conclure's participle
+abattu	abattre	abattu is abattre's participle
+quitte	quitter	quitte is quitter's (leave!, ne me quitte pas); quitte, even, is rarer
+fiche	ficher	fiche is ficher's (je m'en fiche); la fiche, a form or card, is rarer
+touche	toucher|verb	touche is toucher's (touch!, ne touche pas); la touche, a key, is rarer
+tombe	tomber	tombe is tomber's (falls); la tombe, the grave, is rarer
+joue	jouer	joue is jouer's (plays); la joue, the cheek, keeps joues and its level by hand
+sort	sortir|verb	sort is sortir's (goes out, sors/sort); le sort, fate, is rarer
+conduit	conduire	conduit is conduire's participle and present; le conduit, a duct, is rare
+file	filer	file is filer's (file!, go); la file, a queue, is rarer
+marche	marcher	marche is marcher's (ça marche); la marche, walking, keeps marches and its level by hand
+fausse	faux|adjective	fausse is faux's feminine (fausser's present is rare)
+nue	nu|adjective	nue is nu's feminine; nue, a cloud, is archaic
+professionnelle	professionnel|adjective	professionnelle is professionnel's feminine; the euphemistic noun is rare
+assistante	assistant	assistante is assistant's feminine
+2e	deuxième	the abbreviation of deuxième
+3e	troisième	the abbreviation of troisième
+rêvé	rêver	rêvé is rêver's participle (j'ai rêvé); rêvé, ideal, is rarer
+réglé	régler	réglé is régler's participle (c'est réglé is taught with it)
+dépassé	dépasser	dépassé is dépasser's participle
+informé	informer	informé is informer's participle
+libéré	libérer	libéré is libérer's participle
+gâché	gâcher	gâché is gâcher's participle
+exécuté	exécuter	exécuté is exécuter's participle
+ordonné	ordonner	ordonné is ordonner's participle; ordonné, orderly, is rarer
+adopté	adopter	adopté is adopter's participle; the noun (an adoptee) is rare
+assisté	assister	assisté is assister's participle; the noun (a helpless person) is rare
+pointé	pointer	pointé is pointer's participle; the musical dotted is rare
+réduit	réduire	réduit is réduire's present and participle; le réduit, a nook, is rare
+ramasse	ramasser	ramasse is ramasser's (picks up); la ramasse is rare
+dépose	déposer	dépose is déposer's (drops off); la dépose is rare
+traverse	traverser	traverse is traverser's (crosses); la traverse, a sleeper, is rarer
+grimpe	grimper	grimpe is grimper's (climbs); la grimpe is rare
+accroche	accrocher	accroche is accrocher's (hangs, hold on!); l'accroche, a teaser, is rarer
+age	âge	âge written without its accent; age, a plough beam, is rare
+masse	masse	masse is the noun (en masse, une masse de) far more than masser's present; masser took the noun's count
+masses	masse	masses is the noun's plural far more than masser's present
+traite	traiter	traite is traiter's (treats, traite-moi); la traite, milking or a bill, is rare
+traites	traiter	traites is traiter's (you treat); the noun's plural is rare
+bottes	botte|noun	bottes is the plural of botte (boots) far more than botter's present (kicks)
+pêche	pêche	pêche is the noun (peach, fishing) more than pêcher's present; pêcher took the noun's count
+pêches	pêche	pêches is the noun's plural more than pêcher's present
+allié	allié	allié is the noun and adjective (ally) more than allier's participle
+alliés	allié	alliés is the noun's plural (the allies) more than allier's participle
+opéra	opéra	opéra is the noun (opera) far more than opérer's passé simple

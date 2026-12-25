@@ -29,6 +29,7 @@ var queryPOSTs = map[string]bool{
 	"POST /api/library/feeds/read":             true, // a POST so the address stays out of access logs; stores nothing
 	"POST /api/drills/conjugation/words":       true,
 	"POST /api/drills/measure-words/words":     true,
+	"POST /api/drills/collocations/words":      true,
 	"POST /api/entries/frequency-ranks":        true,
 	"POST /api/study/eligibility":              true,
 	"POST /api/segment":                        true,

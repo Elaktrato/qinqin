@@ -1995,3 +1995,57 @@ zh	轻松	0	relax_3_to	pictures review: 轻松 = relax
 zh	电视剧	0	tv_drama	pictures review: 电视剧 = tv drama
 de	weiß	0	white	German Starter: white
 de	Teller	0	plate_lipped	German Starter: plate
+en	mother|noun	0	mum_parent	English Starter: mother
+en	zero|numeral	0	Zero	English Starter: zero
+en	one|numeral	0	one	English Starter: one
+en	two|numeral	0	two	English Starter: two
+en	three|numeral	0	three	English Starter: three
+en	four|numeral	0	four	English Starter: four
+en	five|numeral	0	five	English Starter: five
+en	father|noun	0	dad_parent	English Starter: father
+en	tea|noun	0	teapot	English Starter: tea (the drink)
+en	milk|noun	0	milk_bottle	English Starter: milk
+en	red|adjective	0	red	English Starter: red
+en	blue|adjective	0	blue	English Starter: blue
+en	son|noun	0	son	English Starter: son
+en	table|noun	0	table	English Starter: table
+en	daughter|noun	0	daughter	English Starter: daughter
+en	coffee|noun	0	coffee	English Starter: coffee (the drink)
+en	green|adjective	0	green	English Starter: green
+en	drink|verb	0	drink_to	English Starter: to drink
+en	six|numeral	0	six	English Starter: six
+en	seven|numeral	0	seven	English Starter: seven
+en	money|noun	0	money	English Starter: money
+en	spring|noun	0	spring	English Starter: spring (season)
+en	brother|noun	0	brother	English Starter: brother
+en	soup|noun	0	soup	English Starter: soup
+en	head|noun	0	head	English Starter: head
+en	grandma|noun	0	grandmother	English Starter: grandma
+en	eight|numeral	0	eight	English Starter: eight
+en	sister|noun	0	sister	English Starter: sister
+en	yellow|adjective	0	yellow	English Starter: yellow
+en	swim|verb	0	swim_to	English Starter: to swim
+en	grandpa|noun	0	grandfather	English Starter: grandpa
+en	nine|numeral	0	nine	English Starter: nine
+en	hear|verb	0	hear_to	English Starter: to hear
+en	autumn|noun	0	autumn	English Starter: autumn
+en	trousers|noun	0	trousers	English Starter: trousers
+en	brown|adjective	0	brown	English Starter: brown
+en	shirt|noun	0	shirt	English Starter: shirt
+en	ten|numeral	0	ten	English Starter: ten
+en	work|verb	0	work_to	English Starter: to work
+en	glass|noun	0	glass_drinking	English Starter: glass (for drinking)
+en	cook|verb	0	cook_to	English Starter: to cook
+en	black|adjective	0	black	English Starter: black
+en	white|adjective	0	white	English Starter: white
+en	winter|noun	0	winter	English Starter: winter
+en	run|verb	0	run_to	English Starter: to run
+en	doctor|noun	0	doctor_1a	English Starter: doctor
+en	summer|noun	0	summer	English Starter: summer
+en	fork|noun	0	fork	English Starter: fork (for eating)
+en	fridge|noun	0	fridge	English Starter: fridge
+en	jacket|noun	0	jacket	English Starter: jacket
+en	pink|adjective	0	pink	English Starter: pink
+en	breakfast|noun	0	breakfast_1	English Starter: breakfast
+en	plate|noun	0	plate_lipped	English Starter: plate
+en	night|noun	0	night	English Starter: night

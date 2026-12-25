@@ -1,0 +1,12 @@
+{
+  "id": "enwiktionary-en-hr",
+  "name": "Wiktionary English–Croatian",
+  "version": "kaikki-2026-12-25+qinqin@0cd7b06cf",
+  "type": "dictionary",
+  "language": "en",
+  "glossLanguage": "hr",
+  "license": "CC BY-SA 4.0",
+  "attribution": "English Wiktionary contributors (https://en.wiktionary.org), via kaikki.org's wiktextract extract (https://kaikki.org)",
+  "notice": "Croatian meanings of English words from the Croatian and Serbo-Croatian lines of the translation tables of [English Wiktionary](https://en.wiktionary.org) via [kaikki.org](https://kaikki.org), shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), one meaning per table with the English sense it translates in brackets. qinqin kept only the lines in Latin script that are not marked Serbian, Bosnian or ekavian, and took off the tone and length marks Wiktionary writes (kȕća is kuća); words the tables give for several of these languages may still be Serbian or Bosnian rather than Croatian. They attach to the words of en-words (install it first); the words' IPA and labels come from there. A US spelling gets one line naming its British headword, written by qinqin.",
+  "format": "glosses-json"
+}

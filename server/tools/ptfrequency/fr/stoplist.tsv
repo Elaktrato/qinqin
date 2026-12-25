@@ -1,0 +1,129 @@
+# Words and listed forms that take no count in fr-frequency, so they never enter the Top 500/1000/2000 decks (the
+# Portuguese rules of REVIEW.md). One line each: an fr-words key or headword (every word written so), or "list:" and a
+# form as FrequencyWords writes it (the form counts for no word); a tab; the reason. A line that matches nothing is
+# listed in the build's REPORT-frequency.md.
+#
+list:oh	interjection, subtitle noise
+list:ah	interjection, subtitle noise
+list:eh	interjection, subtitle noise
+list:euh	interjection, subtitle noise
+list:heu	interjection, subtitle noise
+list:hum	interjection, subtitle noise
+list:hey	English interjection
+OK	English, written in capitals
+merde	vulgar
+putain	vulgar
+foutre	vulgar
+cul	vulgar
+con	vulgar
+connard	vulgar
+salaud	vulgar
+pute	vulgar
+bordel	vulgar
+chier	vulgar
+couilles	vulgar
+bite	vulgar
+enfoiré	vulgar
+niquer	vulgar
+est-il	a phrase entry (est + il): est counts for être and il for il
+a-t-il	a phrase entry (a + il): a counts for avoir and il for il
+fous|pronoun	fous is foutre's (or fou's plural); a spelling of vous is a joke spelling
+okay	English
+york	a name (New York)
+havoir	an old spelling of avoir: its forms are avoir's
+se pousser	a pronominal phrase: its forms are pousser's
+qu|noun	qu is the piece of qu' with no apostrophe; ku is rare
+al|pronoun	a neologism; al is the noise of subtitles
+ed|noun	the letter eth: ed is noise
+no|noun	an abbreviation (n°)
+do	English
+we	English
+Yo	English
+go	go is English in subtitles; the game and the slang girl are rare
+TV	an abbreviation
+SMS	an abbreviation
+S	a letter
+D	a letter
+E	a letter
+F	a letter
+N	a letter
+O	a letter
+R	a letter
+X	a letter
+m	a letter
+c	a letter
+t	a letter
+MR	an abbreviation (English Mr)
+Mʳ	an abbreviation
+MM	an abbreviation (messieurs)
+ST	an abbreviation
+IA	an abbreviation
+SO	an abbreviation
+TOM	a name
+PETE	a name
+EARL	a name
+JO	a name
+Kevin	a name
+Ford	a name
+BIG	English
+list:hé	interjection, subtitle noise (like eh)
+mariner	a rare verb; its count is the noun marine and the name Marina
+laurer	a rare verb; its count is the names Laura, Laurent and Laure
+choir	a literary verb; its count is chut, the interjection, and chu
+chiner	a rare verb; its count is the name Chine (China)
+lover	a rare verb; its count is the English love
+daller	a rare verb; its count is dalle and the name Dallas
+cuber	a rare verb; its count is the name Cuba and cube
+tarer	a rare verb; its count is taré and the name Tara
+hmm	interjection, subtitle noise
+list:ho	interjection, subtitle noise
+sous-titrage	subtitle credit lines
+henry	a name (Henry); henry, the unit, is rare
+bob	a name (Bob); bob, the bucket hat, and the Belgian bob are rare
+bill	a name (Bill); bill, a British draft law, is rare
+richard	a name (Richard); richard, a rich man, is rare
+robert	a name (Robert); the slang word is vulgar and rare
+mark	a name (Mark); mark, the old German currency, is rare
+martin	a name (Martin); martin, the bird, is rare
+van	a name (Van); van, a horse trailer, is rarer
+carter	a name (Carter); the engine housing is rare
+san	a name (San Francisco, San Diego)
+man	English; man, the neologism, is rare
+dan	a name (Dan); dan, the judo grade, is rare
+louis	a name (Louis); louis, the gold coin, is historical
+los	a name (Los Angeles); los, praise, is obsolete
+karen	a name (Karen)
+lady	English
+boston	a name (Boston); the card game is rare
+japon	a name (Japon, the country); japon, the porcelain, is rare
+parer	a rare verb; its count is par and pare-
+piper	a rare verb; its count is pipe and the name Piper
+foutu	vulgar
+connerie	vulgar
+pisser	vulgar
+déconner	vulgar
+emmerder	vulgar
+emmerde	vulgar
+enculé	vulgar, a slur
+pédé	vulgar, a slur
+salopard	vulgar
+puis-je	an inverted phrase entry (puis + je): its pieces count for their words (pouvoir, je)
+sais-tu	an inverted phrase entry (sais + tu): sais counts for savoir and tu for tu
+vois-tu	an inverted phrase entry (vois + tu): vois counts for voir and tu for tu
+voyez-vous	an inverted phrase entry (voyez + vous): voyez counts for voir and vous for vous
+jenny	a name (Jenny)
+louise	a name (Louise); louise, a fart, is rare
+list:failli	failli is faillir's participle (j'ai failli), not failli, bankrupt; counted for faillir it would make faillir established for faut, falloir's form
+list:p	a letter (p. for page); fr-words' only form p is a phrase entry's plural marker (espèces sonnantes et trébuchantes)
+q	a letter; q, the abbreviation of quintal, is rare
+relecture	subtitle credit lines (relecture: a name)
+mac	a name in subtitles (Mac); mac, the slang pimp, is rarer
+black	English; black, a Black person, is rarer in subtitles
+girl	English
+boy	English; boy, a colonial servant, is historical
+robin	a name (Robin); robin, a sheep or a lawyer, is archaic
+charlotte	a name (Charlotte); charlotte, the dessert, is rarer
+roy	a name (Roy); roy, roi's old spelling, is archaic
+noël|noun	noël, a carol, is rare: the listed noël is Christmas (spellings.tsv), whose row is Noël
+list:las	las in subtitles is Las Vegas; las, weary, keeps lasse and lasses
+khan	a name in subtitles (Khan, Genghis Khan); the title khan is rare

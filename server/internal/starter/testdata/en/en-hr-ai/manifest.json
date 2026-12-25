@@ -1,0 +1,12 @@
+{
+  "id": "en-hr-ai",
+  "name": "AI English–Croatian meanings",
+  "version": "kaikki-2026-12-25+qinqin@76f60135b",
+  "type": "dictionary",
+  "language": "en",
+  "glossLanguage": "hr",
+  "license": "CC BY-SA 4.0",
+  "attribution": "Croatian meanings written by an AI model (Claude, Anthropic) for qinqin from English Wiktionary's definitions (https://en.wiktionary.org, via kaikki.org); qinqin contributors",
+  "notice": "Croatian meanings for the entries of frequent English words (a part of speech of a word) that [English Wiktionary](https://en.wiktionary.org)'s translation tables give no Croatian line for. An AI model (Claude, by Anthropic) wrote them for qinqin from Wiktionary's English definitions, and agents acting as teachers checked them once for wrong meanings and non-standard Croatian; nobody has checked them one by one, so a meaning can be wrong or too narrow. Because they were made from Wiktionary's text, they are shared under the same licence, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). They attach to the words of en-words (install it first). Report a wrong meaning with the entry's correction button.",
+  "format": "glosses-json"
+}

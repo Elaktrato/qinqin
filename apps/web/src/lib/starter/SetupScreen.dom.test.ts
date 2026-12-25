@@ -302,7 +302,8 @@ describe('Setup', () => {
 			translation: true,
 			'sentence-dictation': false,
 			'hear-tones': false,
-			'similar-words': true
+			'similar-words': true,
+			collocations: true
 		});
 	});
 

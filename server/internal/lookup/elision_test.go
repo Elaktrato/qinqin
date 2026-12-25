@@ -139,3 +139,81 @@ func TestElisionLookup(t *testing.T) {
 		t.Errorf("po' = %+v", rs)
 	}
 }
+
+// frWords is a small French dictionary: elided words with their apostrophe,
+// and words written with a hyphen (peut-être) that a hyphen does not cut.
+const frWords = `{"entries": [
+ {"written": "qu'", "kind": "word", "glosses": ["that (before a vowel)"]},
+ {"written": "dit", "kind": "word", "glosses": ["said"]},
+ {"written": "il", "kind": "word", "glosses": ["he"]},
+ {"written": "est", "kind": "word", "glosses": ["is"]},
+ {"written": "ce", "kind": "word", "glosses": ["this"]},
+ {"written": "a", "kind": "word", "glosses": ["has"]},
+ {"written": "peut-être", "kind": "word", "glosses": ["perhaps"]},
+ {"written": "donne", "kind": "word", "glosses": ["give"]},
+ {"written": "moi", "kind": "word", "glosses": ["me"]},
+ {"written": "t", "kind": "word", "glosses": ["you (elided te)"]},
+ {"written": "t'", "kind": "word", "glosses": ["you (elided te)"]},
+ {"written": "va", "kind": "word", "glosses": ["go"]},
+ {"written": "en", "kind": "word", "glosses": ["of it"]},
+ {"written": "mange", "kind": "word", "glosses": ["eats"]},
+ {"written": "shirt", "kind": "word", "glosses": ["shirt"]}
+]}`
+
+// TestHyphenParts: in a language with elision a word with a hyphen no entry
+// matches whole is read as its pieces, the hyphen in neither (dit + il, qu' +
+// est + ce, a + il past the euphonic t, which is no piece even though fr-words has
+// a t); a word an entry has
+// with its hyphen stays one (peut-être), and so does the longest run of
+// pieces an entry matches.
+func TestHyphenParts(t *testing.T) {
+	sqlDB := dbtest.Open(t)
+	importPack(t, sqlDB, pack.Manifest{
+		ID: "fr-test", Name: "fr", Version: "1", Type: "dictionary", Language: "fr",
+		License: "CC0-1.0", Attribution: "test", Format: "json",
+	}, "dictionary.json", frWords)
+	s := service(sqlDB)
+	type part struct {
+		start, end int
+		term       string
+	}
+	for _, c := range []struct {
+		text string
+		want []part
+	}{
+		{"dit-il", []part{{0, 3, "dit"}, {4, 6, "il"}}},
+		{"qu'est-ce", []part{{0, 3, "qu'"}, {3, 6, "est"}, {7, 9, "ce"}}},
+		{"a-t-il", []part{{0, 1, "a"}, {4, 6, "il"}}},
+		{"peut-être", []part{{0, 9, "peut-être"}}},
+		{"donne-moi", []part{{0, 5, "donne"}, {6, 9, "moi"}}},
+		{"Mange-T-Il", []part{{0, 5, "mange"}, {8, 10, "il"}}},
+		{"va-t'en", []part{{0, 2, "va"}, {3, 5, "t'"}, {5, 7, "en"}}},
+		{"t-shirt", []part{{0, 1, "t"}, {2, 7, "shirt"}}},
+		{"mange-t", []part{{0, 5, "mange"}, {6, 7, "t"}}},
+	} {
+		runes := []rune(c.text)
+		start, end := lookup.WordSpan("fr", runes, 0)
+		parts, err := s.Parts(context.Background(), lookup.LangOf("fr"), runes, start, end, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var got []part
+		for _, p := range parts {
+			got = append(got, part{p.Start, p.End, p.Results[0].Term})
+		}
+		if len(got) != len(c.want) {
+			t.Errorf("%q = %v, want %v", c.text, got, c.want)
+			continue
+		}
+		for i := range got {
+			if got[i] != c.want[i] {
+				t.Errorf("%q = %v, want %v", c.text, got, c.want)
+				break
+			}
+		}
+	}
+	// A lookup on the pronoun of dit-il answers il.
+	if rs := run(t, s, "fr", "« Oui », dit-il.", 13); len(rs) == 0 || rs[0].Term != "il" {
+		t.Errorf("il of dit-il = %+v", rs)
+	}
+}

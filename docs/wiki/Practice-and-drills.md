@@ -10,7 +10,8 @@ Japanese, with conjugation, counters, counter readings, hear the pitch and look-
 [noun gender, plurals and verb forms](#spanish-grammar-drills), conjugation and translation, Lithuanian with conjugation and translation, Malay, with [verb prefixes and counting words](#malay-grammar-drills) and translation, Korean, with [particles, polite forms and numbers](#korean-drills), [conjugation](#conjugation-in-korean) and translation, and Chinese, Japanese, German, Spanish, Korean, Russian, Portuguese, Lithuanian and Malay
 with [sentence dictation](#sentence-dictation), and Korean, German, Russian, Spanish, Portuguese and Japanese with
 [sound pairs](#sound-pairs), and Chinese, Japanese, German, Spanish, Portuguese, Russian, Korean, English,
-Lithuanian and Malay with [similar words](#similar-words)); until then `/practice` says "No drills for this language yet".
+Lithuanian and Malay with [similar words](#similar-words), and Chinese, Japanese and German with
+[words that go together](#words-that-go-together)); until then `/practice` says "No drills for this language yet".
 
 ## How it works
 
@@ -203,6 +204,16 @@ nouns; reviewed by agents acting as Japanese teachers, not yet by a person):
   kana or romaji; if your keyboard turns it into kanji (三本), you are asked again in kana. Common variants are right
   too (じっぽん, はちほん, さんかい), and the choices are the classic slips (さんほん, さんぽん, ようか for the 4th).
 - Romaji shows only while Settings → Reading aids → Romanisation shows it; kana always shows.
+
+## Words that go together
+
+In a Chinese, Japanese or German workspace, **Words that go together** shows a typical phrase of a word you study with
+one part hidden (eine Entscheidung ＿＿, ＿＿电话, 電話を＿＿), its English meaning where the data has one, and four words to choose from; the right one completes the
+phrase (treffen, 打, 切る). Right counts as Good, wrong as Again, and the answer shows the whole phrase with its reading.
+A word counts once you have reviewed one of its cards (for Chinese a character card counts too); each word brings up to
+three of its phrases. The phrases are the ones of the entry page's [Words that go together](Searching-and-entries#words-that-go-together)
+section, from the installed collocation pack; the wrong choices are partners of other words of the pack that fit the
+same place and do not appear in the phrase. Without a collocation pack the drill has no questions.
 
 ## Look-alike characters (Chinese and Japanese)
 

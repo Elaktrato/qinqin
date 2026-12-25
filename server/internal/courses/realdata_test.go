@@ -24,7 +24,7 @@ import (
 )
 
 // bundledCourses are the shipped course packs (plugins/data).
-var bundledCourses = []string{"zh-course", "ja-course", "ru-course", "de-course", "pt-course", "es-course", "ms-course", "lt-course", "ko-course"}
+var bundledCourses = []string{"zh-course", "ja-course", "ru-course", "de-course", "pt-course", "es-course", "ms-course", "lt-course", "ko-course", "en-course"}
 
 // specialCourses are the bundled specialised courses: their words are their own, each must be in the dictionary.
 var specialCourses = []string{"ja-keigo", "ja-travel", "ja-culture", "zh-travel", "zh-culture", "zh-business", "es-travel", "es-culture", "de-travel", "de-culture", "de-work", "ko-travel", "ko-culture", "pt-travel", "pt-culture", "pt-paperwork", "ru-travel", "ru-culture", "lt-travel", "lt-culture", "ms-travel", "ms-culture"}
@@ -39,9 +39,15 @@ var grammarPOS = map[string]bool{"prt": true, "cop": true, "aux": true, "aux-v":
 
 // grammarWords are the words of a language a text may use without the level list because the grammar lessons teach
 // them and the dictionaries have no entry of their own for them: German's contractions of a preposition and an article
-// (de-grammar-hr a1-time-prepositions, a1-place-in-nach-zu, a2-dative-prepositions).
+// (de-grammar-hr a1-time-prepositions, a1-place-in-nach-zu, a2-dative-prepositions) and the parts of English
+// contractions.
 var grammarWords = map[string]map[string]bool{
 	"de": {"am": true, "im": true, "ins": true, "zum": true, "zur": true, "beim": true, "vom": true, "ans": true, "aufs": true},
+	// English: the pieces of the contractions the grammar lessons teach (a1-be, a1-present-simple-questions, a2-will …),
+	// which a text writes with an apostrophe and the lookup reads apart (don't: don, t).
+	"en": {"s": true, "t": true, "m": true, "re": true, "ve": true, "ll": true, "d": true, "don": true, "doesn": true,
+		"didn": true, "isn": true, "aren": true, "wasn": true, "weren": true, "haven": true, "hasn": true, "hadn": true,
+		"couldn": true, "wouldn": true, "shouldn": true, "mustn": true, "won": true, "shan": true, "needn": true},
 }
 
 // TestBundledCoursesRealFill fills the shipped courses from a database seeded with the bundled packs

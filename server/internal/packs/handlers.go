@@ -7,6 +7,7 @@ import (
 	"slices"
 
 	"qinqin/internal/audio"
+	"qinqin/internal/collocations"
 	"qinqin/internal/components"
 	"qinqin/internal/courses"
 	"qinqin/internal/deckpacks"
@@ -25,6 +26,7 @@ import (
 	"qinqin/internal/pack"
 	"qinqin/internal/phrasebooks"
 	"qinqin/internal/pitch"
+	"qinqin/internal/sayings"
 	"qinqin/internal/sentences"
 	"qinqin/internal/speechpack"
 	"qinqin/internal/strokes"
@@ -406,6 +408,32 @@ var handlers = []handler{
 		},
 		uninstall: func(ctx context.Context, sqlDB *sql.DB, packID string, _ options) error {
 			return phrasebooks.Uninstall(ctx, sqlDB, packID)
+		},
+	},
+	{
+		typ: pack.TypeSayings,
+		importPack: func(ctx context.Context, sqlDB *sql.DB, pk pack.Pack, _ options) (string, error) {
+			r, err := sayings.Import(ctx, sqlDB, pk)
+			if err != nil {
+				return "", err
+			}
+			return fmt.Sprintf("%d sayings", r.Sayings), nil
+		},
+		uninstall: func(ctx context.Context, sqlDB *sql.DB, packID string, _ options) error {
+			return sayings.Uninstall(ctx, sqlDB, packID)
+		},
+	},
+	{
+		typ: pack.TypeCollocations,
+		importPack: func(ctx context.Context, sqlDB *sql.DB, pk pack.Pack, _ options) (string, error) {
+			r, err := collocations.Import(ctx, sqlDB, pk)
+			if err != nil {
+				return "", err
+			}
+			return fmt.Sprintf("%d collocations", r.Rows), nil
+		},
+		uninstall: func(ctx context.Context, sqlDB *sql.DB, packID string, _ options) error {
+			return collocations.Uninstall(ctx, sqlDB, packID)
 		},
 	},
 }

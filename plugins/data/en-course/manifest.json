@@ -1,0 +1,11 @@
+{
+  "id": "en-course",
+  "name": "English course (≈ A1–B1)",
+  "version": "1.0",
+  "type": "course",
+  "language": "en",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "English course (≈ A1–B1): a course skeleton, start-section notes and reading texts with German and Croatian translations, written for qinqin by an AI model (Claude, Anthropic); qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin). The selection and order of units, themes, grammar placement and the words the fill leaves out are qinqin's own. The words of each unit are not part of this pack: the server fills them from the installed en-levels level list. Reviewed by agents acting as teachers of British English, not yet by a person (REVIEW.md).",
+  "format": "course-json",
+  "notice": "English course (≈ A1–B1), written for qinqin by an AI model (Claude, Anthropic) and released under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Credit: qinqin contributors, CC BY-SA 4.0, [the qinqin repository](https://github.com/Elaktrato/qinqin).\n\nThe course teaches British English (the pronunciation and spelling of Britain; American forms are shown and labelled) to speakers of German and Croatian. It holds the skeleton (a start section on sounds and spelling, sections, units, themes, the placement of the en-grammar-de lessons, explained in Croatian by en-grammar-hr, checkpoints), the start section's explanations and the reading texts with their German and Croatian translations. It contains no level-list words: each server fills the units from its installed `en-levels` list (qinqin's estimated levels, CC BY-SA 4.0), so the words follow that list's licence; the course only names the words it leaves out. The levels are estimates (\"≈ A1\" to \"≈ B1\"), not official CEFR levels; the order is qinqin's own, not taken from a textbook or syllabus.\n\nThe course was reviewed by agents acting as teachers of British English, not yet by a person; corrections are welcome."
+}
