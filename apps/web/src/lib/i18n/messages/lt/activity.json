@@ -43,6 +43,8 @@
 	"activity.source.drill.sentenceDictation.label": "Sakinių diktantas",
 	"activity.source.drill.separableVerbs.count": "{count, plural, one {{n} veiksmažodžių atsakymas} few {{n} veiksmažodžių atsakymai} many {{n} veiksmažodžių atsakymo} other {{n} veiksmažodžių atsakymų}}",
 	"activity.source.drill.separableVerbs.label": "Atskiriamieji veiksmažodžiai",
+	"activity.source.drill.similarWords.count": "{count, plural, one {{n} atsakymas apie panašius žodžius} few {{n} atsakymai apie panašius žodžius} many {{n} atsakymo apie panašius žodžius} other {{n} atsakymų apie panašius žodžius}}",
+	"activity.source.drill.similarWords.label": "Panašūs žodžiai",
 	"activity.source.drill.soundPairs.count": "{count, plural, one {{n} garsų porų atsakymas} few {{n} garsų porų atsakymai} many {{n} garsų porų atsakymo} other {{n} garsų porų atsakymų}}",
 	"activity.source.drill.soundPairs.label": "Garsų poros",
 	"activity.source.drill.tonePairs.count": "{count, plural, one {{n} tonų porų atsakymas} few {{n} tonų porų atsakymai} many {{n} tonų porų atsakymo} other {{n} tonų porų atsakymų}}",

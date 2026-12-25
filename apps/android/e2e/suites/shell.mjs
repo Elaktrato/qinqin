@@ -72,11 +72,11 @@ export async function run(ctx) {
 	const serverReviews = () => reviewEvents(ctx.learnerA.api, ctx.learnerA.wsId);
 	// ---- native device features (#36): cheap, deterministic checks of the bridge pieces ------------------------
 	await rec.step(
-		'native plugins: speech, files, share, notifications and the shell answer through the bridge (local network: granted below API 37)',
+		'native plugins: speech, files, share, print, notifications and the shell answer through the bridge (local network: granted below API 37)',
 		async () => {
 			const r = await ctx.cdp.eval(`(async () => {
 			const P = window.Capacitor.Plugins;
-			const kinds = Object.fromEntries(['QinqinShell', 'QinqinSpeech', 'QinqinFiles', 'QinqinShare', 'QinqinNotifications'].map((n) => [n, typeof P[n]]));
+			const kinds = Object.fromEntries(['QinqinShell', 'QinqinSpeech', 'QinqinFiles', 'QinqinShare', 'QinqinPrint', 'QinqinNotifications'].map((n) => [n, typeof P[n]]));
 			const zh = await P.QinqinSpeech.isAvailable({ lang: 'zh' });
 			const ja = await P.QinqinSpeech.isAvailable({ lang: 'ja' });
 			const perm = await P.QinqinNotifications.permission();

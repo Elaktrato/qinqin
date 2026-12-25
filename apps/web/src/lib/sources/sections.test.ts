@@ -289,7 +289,8 @@ describe('featureCredits', () => {
 			'qinqin Malay grammar drills',
 			'qinqin Korean grammar drills',
 			'qinqin German grammar drills',
-			'qinqin sound pairs'
+			'qinqin sound pairs',
+			'qinqin similar words'
 		]);
 	});
 });

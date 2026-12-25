@@ -43,6 +43,8 @@
 	"activity.source.drill.sentenceDictation.label": "문장 받아쓰기",
 	"activity.source.drill.separableVerbs.count": "{count, plural, other {동사 답 {n}개}}",
 	"activity.source.drill.separableVerbs.label": "분리동사",
+	"activity.source.drill.similarWords.count": "{count, plural, other {비슷한 말 답변 {n}개}}",
+	"activity.source.drill.similarWords.label": "비슷한 말",
 	"activity.source.drill.soundPairs.count": "{count, plural, other {소리 구별 답변 {n}개}}",
 	"activity.source.drill.soundPairs.label": "소리 구별",
 	"activity.source.drill.tonePairs.count": "{count, plural, other {성조 조합 답변 {n}개}}",

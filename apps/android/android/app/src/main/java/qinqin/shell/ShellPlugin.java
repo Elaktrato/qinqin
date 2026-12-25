@@ -30,7 +30,7 @@ import com.getcapacitor.annotation.PermissionCallback;
  * network permission for a server on the home network (#459, LocalNetwork), the colour behind the system bars, the
  * home-screen widget's counts (#468, StudyWidget) and the keyboard for a focused field, plus keep-awake and vibration,
  * and the bundled web app's server and outbox reports (#456, BundleMode). The other pieces of the shell are their own plugins
- * (SpeechPlugin, FilesPlugin, SharePlugin, NotificationsPlugin), registered in MainActivity; the rest is stock
+ * (SpeechPlugin, FilesPlugin, SharePlugin, PrintPlugin, NotificationsPlugin), registered in MainActivity; the rest is stock
  * Capacitor (App, ...).
  */
 @CapacitorPlugin(

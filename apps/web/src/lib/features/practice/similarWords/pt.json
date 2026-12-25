@@ -1,0 +1,489 @@
+{
+	"version": 1,
+	"license": "CC-BY-SA-4.0",
+	"attribution": "Groups of words with a similar meaning: the groups, glosses, notes and example sentences, written for this project and reviewed by agents acting as native teachers, not yet by a person (REVIEW.md). Credit: qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin).",
+	"humanReviewed": false,
+	"language": "pt",
+	"groups": [
+		{
+			"id": "ser-estar",
+			"words": [
+				{
+					"text": "ser",
+					"gloss": {
+						"en": "to be (what something is: identity, origin, job, lasting traits)"
+					}
+				},
+				{
+					"text": "estar",
+					"gloss": {
+						"en": "to be (how or where something is now: state, weather)"
+					}
+				}
+			],
+			"note": {
+				"en": "ser says what something is: identity, profession, origin, lasting characteristics, and where fixed places are. estar says how something is now (tired, hot, ready), the weather, and where people and movable things are."
+			},
+			"examples": [
+				{
+					"text": "A minha irmã ___ professora.",
+					"word": "ser",
+					"fill": "é",
+					"meaning": {
+						"en": "My sister is a teacher."
+					}
+				},
+				{
+					"text": "Hoje ___ muito calor.",
+					"word": "estar",
+					"fill": "está",
+					"meaning": {
+						"en": "It's very hot today."
+					}
+				},
+				{
+					"text": "Onde ___ as chaves?",
+					"word": "estar",
+					"fill": "estão",
+					"meaning": {
+						"en": "Where are the keys?"
+					}
+				},
+				{
+					"text": "Lisboa ___ a capital de Portugal.",
+					"word": "ser",
+					"fill": "é",
+					"meaning": {
+						"en": "Lisbon is the capital of Portugal."
+					}
+				}
+			]
+		},
+		{
+			"id": "saber-conhecer",
+			"words": [
+				{
+					"text": "saber",
+					"gloss": {
+						"en": "to know (a fact); to know how to"
+					}
+				},
+				{
+					"text": "conhecer",
+					"gloss": {
+						"en": "to know, be familiar with (a person, a place); to meet"
+					}
+				}
+			],
+			"note": {
+				"en": "saber is for facts and information, and with an infinitive for skills: sei nadar. conhecer is for people, places and things you are familiar with."
+			},
+			"examples": [
+				{
+					"text": "Não ___ onde ele mora.",
+					"word": "saber",
+					"fill": "sei",
+					"meaning": {
+						"en": "I don't know where he lives."
+					}
+				},
+				{
+					"text": "___ o meu irmão?",
+					"word": "conhecer",
+					"fill": "Conheces",
+					"meaning": {
+						"en": "Do you know my brother?"
+					}
+				},
+				{
+					"text": "___ nadar?",
+					"word": "saber",
+					"fill": "Sabes",
+					"meaning": {
+						"en": "Can you swim?"
+					}
+				},
+				{
+					"text": "Gostava de ___ o Porto.",
+					"word": "conhecer",
+					"meaning": {
+						"en": "I'd like to get to know Porto."
+					}
+				}
+			]
+		},
+		{
+			"id": "por-para",
+			"words": [
+				{
+					"text": "por",
+					"gloss": {
+						"en": "for, by, through (cause, exchange, route)"
+					}
+				},
+				{
+					"text": "para",
+					"gloss": {
+						"en": "for, in order to (purpose, recipient, destination)"
+					}
+				}
+			],
+			"note": {
+				"en": "para points ahead: a purpose (para ser médico), who something is for, a destination. por looks at the cause or the means: because of, in exchange for (obrigado por), through a place. por joins with o and a: pelo, pela."
+			},
+			"examples": [
+				{
+					"text": "Este presente é ___ ti.",
+					"word": "para",
+					"meaning": {
+						"en": "This present is for you."
+					}
+				},
+				{
+					"text": "Obrigado ___ tudo.",
+					"word": "por",
+					"meaning": {
+						"en": "Thanks for everything."
+					}
+				},
+				{
+					"text": "Passámos ___ Coimbra no caminho.",
+					"word": "por",
+					"meaning": {
+						"en": "We went through Coimbra on the way."
+					}
+				},
+				{
+					"text": "Estudo ___ ser médico.",
+					"word": "para",
+					"meaning": {
+						"en": "I'm studying to become a doctor."
+					}
+				}
+			]
+		},
+		{
+			"id": "pedir-perguntar",
+			"words": [
+				{
+					"text": "pedir",
+					"gloss": {
+						"en": "to ask for, to order, to request"
+					}
+				},
+				{
+					"text": "perguntar",
+					"gloss": {
+						"en": "to ask (a question)"
+					}
+				}
+			],
+			"note": {
+				"en": "pedir is asking for something or for someone to do something, and ordering in a café. perguntar is asking a question."
+			},
+			"examples": [
+				{
+					"text": "Vou ___ um café.",
+					"word": "pedir",
+					"meaning": {
+						"en": "I'm going to order a coffee."
+					}
+				},
+				{
+					"text": "Vou ___ as horas àquele senhor.",
+					"word": "perguntar",
+					"meaning": {
+						"en": "I'm going to ask that man the time."
+					}
+				},
+				{
+					"text": "Ele ___-me dinheiro emprestado.",
+					"word": "pedir",
+					"fill": "pediu",
+					"meaning": {
+						"en": "He asked me to lend him money."
+					}
+				},
+				{
+					"text": "Ele ___-me quantos anos eu tinha.",
+					"word": "perguntar",
+					"fill": "perguntou",
+					"meaning": {
+						"en": "He asked me how old I was."
+					}
+				}
+			]
+		},
+		{
+			"id": "levar-trazer",
+			"words": [
+				{
+					"text": "levar",
+					"gloss": {
+						"en": "to take (away from here, to there)"
+					}
+				},
+				{
+					"text": "trazer",
+					"gloss": {
+						"en": "to bring (here, to where the speaker is)"
+					}
+				}
+			],
+			"note": {
+				"en": "trazer is moving something towards the speaker, to here. levar is moving it away, to somewhere else."
+			},
+			"examples": [
+				{
+					"text": "___-me um copo de água, por favor.",
+					"word": "trazer",
+					"fill": "Traz",
+					"meaning": {
+						"en": "Bring me a glass of water, please."
+					}
+				},
+				{
+					"text": "Vou ___ os miúdos à escola.",
+					"word": "levar",
+					"meaning": {
+						"en": "I'm going to take the kids to school."
+					}
+				},
+				{
+					"text": "___ o guarda-chuva, que vai chover.",
+					"word": "levar",
+					"fill": "Leva",
+					"meaning": {
+						"en": "Take the umbrella, it's going to rain."
+					}
+				},
+				{
+					"text": "Quando vieres cá, ___ as fotografias.",
+					"word": "trazer",
+					"fill": "traz",
+					"meaning": {
+						"en": "When you come over, bring the photos."
+					}
+				}
+			]
+		},
+		{
+			"id": "tempo-vez-hora",
+			"words": [
+				{
+					"text": "tempo",
+					"gloss": {
+						"en": "time (an amount of time); weather"
+					}
+				},
+				{
+					"text": "vez",
+					"gloss": {
+						"en": "time (one occasion)"
+					}
+				},
+				{
+					"text": "hora",
+					"gloss": {
+						"en": "time (of the clock); hour"
+					}
+				}
+			],
+			"note": {
+				"en": "tempo is time as an amount (não tenho tempo) and also the weather. vez is one occasion: três vezes, a primeira vez. hora is the time on the clock and the hour."
+			},
+			"examples": [
+				{
+					"text": "Não tenho ___ para ler.",
+					"word": "tempo",
+					"meaning": {
+						"en": "I don't have time to read."
+					}
+				},
+				{
+					"text": "Já vi esse filme três ___.",
+					"word": "vez",
+					"fill": "vezes",
+					"meaning": {
+						"en": "I've seen that film three times already."
+					}
+				},
+				{
+					"text": "Que ___ são?",
+					"word": "hora",
+					"fill": "horas",
+					"meaning": {
+						"en": "What time is it?"
+					}
+				},
+				{
+					"text": "É a primeira ___ que venho a Lisboa.",
+					"word": "vez",
+					"meaning": {
+						"en": "It's the first time I've come to Lisbon."
+					}
+				}
+			]
+		},
+		{
+			"id": "tocar-jogar",
+			"words": [
+				{
+					"text": "tocar",
+					"gloss": {
+						"en": "to play (an instrument); to touch"
+					}
+				},
+				{
+					"text": "jogar",
+					"gloss": {
+						"en": "to play (a game, a sport)"
+					}
+				}
+			],
+			"note": {
+				"en": "tocar is playing an instrument (and touching). jogar is playing a game or a sport."
+			},
+			"examples": [
+				{
+					"text": "O meu filho ___ guitarra.",
+					"word": "tocar",
+					"fill": "toca",
+					"meaning": {
+						"en": "My son plays the guitar."
+					}
+				},
+				{
+					"text": "Os miúdos ___ à bola no recreio.",
+					"word": "jogar",
+					"fill": "jogam",
+					"meaning": {
+						"en": "The kids play football at break time."
+					}
+				},
+				{
+					"text": "Sabes ___ piano?",
+					"word": "tocar",
+					"meaning": {
+						"en": "Can you play the piano?"
+					}
+				},
+				{
+					"text": "Vamos ___ às cartas.",
+					"word": "jogar",
+					"meaning": {
+						"en": "Let's play cards."
+					}
+				}
+			]
+		},
+		{
+			"id": "haver-estar",
+			"words": [
+				{
+					"text": "haver",
+					"gloss": {
+						"en": "there is, there are (há: something new, with um, uma, numbers or no article)"
+					}
+				},
+				{
+					"text": "estar",
+					"gloss": {
+						"en": "to be (somewhere: a known, definite thing)"
+					}
+				}
+			],
+			"note": {
+				"en": "há introduces something new: há um multibanco aqui, há leite. estar says where a known, definite thing is: o multibanco está ali, as tuas chaves estão na mesa."
+			},
+			"examples": [
+				{
+					"text": "___ um multibanco nesta rua?",
+					"word": "haver",
+					"fill": "Há",
+					"meaning": {
+						"en": "Is there a cash machine on this street?"
+					}
+				},
+				{
+					"text": "O multibanco ___ ao lado da farmácia.",
+					"word": "estar",
+					"fill": "está",
+					"meaning": {
+						"en": "The cash machine is next to the chemist's."
+					}
+				},
+				{
+					"text": "___ leite no frigorífico?",
+					"word": "haver",
+					"fill": "Há",
+					"meaning": {
+						"en": "Is there any milk in the fridge?"
+					}
+				},
+				{
+					"text": "As tuas chaves ___ em cima da mesa.",
+					"word": "estar",
+					"fill": "estão",
+					"meaning": {
+						"en": "Your keys are on the table."
+					}
+				}
+			]
+		},
+		{
+			"id": "deixar-sair",
+			"words": [
+				{
+					"text": "deixar",
+					"gloss": {
+						"en": "to leave (something or someone somewhere); to let"
+					}
+				},
+				{
+					"text": "sair",
+					"gloss": {
+						"en": "to leave, to go out (of a place)"
+					}
+				}
+			],
+			"note": {
+				"en": "sair is you going out of a place: sair de casa. deixar is leaving something or someone behind, and also letting someone do something."
+			},
+			"examples": [
+				{
+					"text": "Todos os dias ___ de casa às oito.",
+					"word": "sair",
+					"fill": "saio",
+					"meaning": {
+						"en": "Every day I leave home at eight."
+					}
+				},
+				{
+					"text": "___ o casaco no carro.",
+					"word": "deixar",
+					"fill": "Deixei",
+					"meaning": {
+						"en": "I left my coat in the car."
+					}
+				},
+				{
+					"text": "O comboio ___ às dez.",
+					"word": "sair",
+					"fill": "sai",
+					"meaning": {
+						"en": "The train leaves at ten."
+					}
+				},
+				{
+					"text": "___ a porta aberta, por favor.",
+					"word": "deixar",
+					"fill": "Deixa",
+					"meaning": {
+						"en": "Leave the door open, please."
+					}
+				}
+			]
+		}
+	]
+}

@@ -35,6 +35,8 @@
 	"activity.source.drill.sentenceDictation.label": "Diktat rečenica",
 	"activity.source.drill.separableVerbs.count": "{count, plural, one {{n} odgovor o glagolima} few {{n} odgovora o glagolima} other {{n} odgovora o glagolima}}",
 	"activity.source.drill.separableVerbs.label": "Glagoli s odvojivim prefiksom",
+	"activity.source.drill.similarWords.count": "{count, plural, one {{n} odgovor o sličnim riječima} few {{n} odgovora o sličnim riječima} other {{n} odgovora o sličnim riječima}}",
+	"activity.source.drill.similarWords.label": "Slične riječi",
 	"activity.source.drill.soundPairs.count": "{count, plural, one {{n} odgovor u vježbi „Parovi glasova“} few {{n} odgovora u vježbi „Parovi glasova“} other {{n} odgovora u vježbi „Parovi glasova“}}",
 	"activity.source.drill.soundPairs.label": "Parovi glasova",
 	"activity.source.drill.tonePairs.count": "{count, plural, one {{n} odgovor o tonskim parovima} few {{n} odgovora o tonskim parovima} other {{n} odgovora o tonskim parovima}}",

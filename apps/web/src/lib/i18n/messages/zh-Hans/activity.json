@@ -35,6 +35,8 @@
 	"activity.source.drill.sentenceDictation.label": "句子听写",
 	"activity.source.drill.separableVerbs.count": "{count, plural, other {{n} 个动词回答}}",
 	"activity.source.drill.separableVerbs.label": "可分动词",
+	"activity.source.drill.similarWords.count": "{count, plural, other {近义词 {n} 题}}",
+	"activity.source.drill.similarWords.label": "近义词",
 	"activity.source.drill.soundPairs.count": "{count, plural, other {{n} 道辨音题}}",
 	"activity.source.drill.soundPairs.label": "辨音",
 	"activity.source.drill.tonePairs.count": "{count, plural, other {{n} 道声调组合题}}",

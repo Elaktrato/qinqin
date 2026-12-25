@@ -1,0 +1,1583 @@
+[
+	{
+		"id": "a2-text-grammar-0001",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Oma, lieber Opa,\nseit einer Woche sind wir jetzt an der Ostsee in Warnemünde. Das Wetter ist super, und wir gehen jeden Tag [1] Strand. Unsere Ferienwohnung liegt direkt [2] einem kleinen Park. Zum Frühstück gibt es immer [3] Brötchen vom Bäcker. Papa isst jeden Nachmittag ein großes Eis, [4] er Eis so gern mag. Mama liest am liebsten im Garten. Morgen fahren wir mit dem Schiff nach Dänemark. Ich freue mich schon sehr, [5] ich bin noch nie mit einem großen Schiff gefahren. Am Samstag kommen wir zurück.\nViele liebe Grüße\neure Jana"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0001-1",
+				"stem": "",
+				"choices": [
+					"am",
+					"an den",
+					"in den"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Gehen\" answers wohin? (where to?), so \"an\" takes the accusative: \"an den Strand\". \"Am Strand\" answers wo? (where?).",
+					"hr": "\"Gehen\" odgovara na pitanje wohin? (kamo?), pa \"an\" traži akuzativ: \"an den Strand\". \"Am Strand\" odgovara na pitanje wo? (gdje?)."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-two-way-prepositions"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0001-2",
+				"stem": "",
+				"choices": [
+					"durch",
+					"neben",
+					"für"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Einem\" is dative, and \"neben\" takes the dative for wo? (where?): \"neben einem kleinen Park\". \"Durch\" and \"für\" always take the accusative.",
+					"hr": "\"Einem\" je dativ, a \"neben\" uz pitanje wo? (gdje?) traži dativ: \"neben einem kleinen Park\". \"Durch\" i \"für\" uvijek traže akuzativ."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-two-way-prepositions"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0001-3",
+				"stem": "",
+				"choices": [
+					"frischen",
+					"frische",
+					"frisches"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Without an article, in the plural the adjective ends in -e: \"frische Brötchen\".",
+					"hr": "Bez člana u množini pridjev dobiva nastavak -e: \"frische Brötchen\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-adj-no-article"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0001-4",
+				"stem": "",
+				"choices": [
+					"denn",
+					"weil",
+					"deshalb"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The verb \"mag\" is at the end of the clause, and that needs \"weil\". After \"denn\" and \"deshalb\" the verb does not go to the end.",
+					"hr": "Glagol \"mag\" stoji na kraju rečenice, a to traži \"weil\". Nakon \"denn\" i \"deshalb\" glagol ne ide na kraj."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-weil"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0001-5",
+				"stem": "",
+				"choices": [
+					"denn",
+					"weil",
+					"dass"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "After \"denn\" the normal word order follows: \"denn ich bin noch nie … gefahren\". With \"weil\" or \"dass\" the verb \"bin\" would have to go to the end.",
+					"hr": "Nakon \"denn\" slijedi običan red riječi: \"denn ich bin noch nie … gefahren\". Uz \"weil\" ili \"dass\" glagol \"bin\" morao bi ići na kraj."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-und-aber-oder"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0002",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Frau Schröder,\nleider kann ich heute nicht zum Deutschkurs kommen. Ich habe seit gestern Fieber und Halsschmerzen. Heute Morgen war ich schon [1] Arzt. Er hat gesagt, dass ich drei Tage im Bett bleiben [2]. Ich weiß noch nicht, [3] ich am Donnerstag zum Test kommen kann. Wenn ich bis dahin wieder gesund bin, [4] natürlich. Könnten Sie mir bitte die Hausaufgaben per E-Mail schicken? Ich möchte die Übungen gern zu Hause machen. Mein Mann bringt Ihnen morgen auch [5] Wörterbuch zurück. Vielen Dank für Ihre Hilfe!\nMit freundlichen Grüßen\nMarija Babić"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0002-1",
+				"stem": "",
+				"choices": [
+					"zum",
+					"im",
+					"beim"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"War\" answers wo? (where?): at the doctor's is \"beim Arzt\" (bei + dem). \"Zum Arzt\" answers wohin? (gehen zum Arzt).",
+					"hr": "\"War\" odgovara na pitanje wo? (gdje?): kod liječnika je \"beim Arzt\" (bei + dem). \"Zum Arzt\" odgovara na pitanje wohin? (gehen zum Arzt)."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-dative-prepositions"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0002-2",
+				"stem": "",
+				"choices": [
+					"sollen",
+					"sollst",
+					"soll"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The subject of the dass clause is \"ich\", so the verb is \"soll\": \"dass ich … bleiben soll\". \"Sollen\" is for wir/sie, \"sollst\" for du.",
+					"hr": "Subjekt dass-rečenice je \"ich\", pa je glagol \"soll\": \"dass ich … bleiben soll\". \"Sollen\" ide uz wir/sie, a \"sollst\" uz du."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-sollen-duerfen"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0002-3",
+				"stem": "",
+				"choices": [
+					"ob",
+					"wenn",
+					"oder"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "An indirect yes/no question after \"Ich weiß nicht\" starts with \"ob\" (whether). \"Wenn\" means \"if/when\" for a condition, not \"whether\".",
+					"hr": "Neizravno pitanje bez upitne riječi nakon \"Ich weiß nicht\" počinje s \"ob\" (je li, hoću li). \"Wenn\" znači \"ako/kad\" i ne uvodi takvo pitanje."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-indirect-questions"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0002-4",
+				"stem": "",
+				"choices": [
+					"komme ich",
+					"ich komme",
+					"komme"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "After a clause with \"wenn\" the main clause starts with the verb: \"Wenn …, komme ich natürlich.\" The subject \"ich\" cannot be left out.",
+					"hr": "Nakon rečenice s \"wenn\" glavna rečenica počinje glagolom: \"Wenn …, komme ich natürlich.\" Subjekt \"ich\" ne smije izostati."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-wenn"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0002-5",
+				"stem": "",
+				"choices": [
+					"Ihr",
+					"Ihre",
+					"Ihren"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Wörterbuch\" is neuter (das Wörterbuch), so in the accusative it is \"Ihr Wörterbuch\". \"Ihren\" is masculine accusative, \"Ihre\" feminine or plural.",
+					"hr": "\"Wörterbuch\" je srednjeg roda (das Wörterbuch), pa je u akuzativu \"Ihr Wörterbuch\". \"Ihren\" je akuzativ muškog roda, a \"Ihre\" ženski rod ili množina."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-possessives"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0003",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo zusammen,\nich heiße Emre Yılmaz und komme [1] der Türkei. Seit zwei Jahren wohne ich mit meiner Frau und [2] Kindern in Leipzig. Ich arbeite als Koch in einem italienischen Restaurant. Die Arbeit gefällt [3] sehr gut, aber ich muss oft am Wochenende arbeiten. In meiner Freizeit spiele ich gern Fußball, oder ich koche für meine Familie. Mein Deutsch ist schon besser [4] vor einem Jahr, aber ich mache noch viele Fehler, besonders beim Schreiben. Deshalb [5] jetzt diesen Kurs am Abend. Ich freue mich auf euch!\nEmre"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0003-1",
+				"stem": "",
+				"choices": [
+					"von",
+					"in",
+					"aus"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "To say where you come from, use \"aus\": \"Ich komme aus der Türkei.\" \"Von\" is not used for a country of origin.",
+					"hr": "Za podrijetlo se koristi \"aus\": \"Ich komme aus der Türkei.\" \"Von\" se ne koristi za zemlju iz koje netko dolazi."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-place-in-nach-zu"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0003-2",
+				"stem": "",
+				"choices": [
+					"meine",
+					"meiner",
+					"meinen"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Mit\" takes the dative, and the dative plural is \"meinen Kindern\". \"Meiner\" is dative feminine (meiner Frau).",
+					"hr": "\"Mit\" traži dativ, a dativ množine je \"meinen Kindern\". \"Meiner\" je dativ ženskog roda (meiner Frau)."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-dative-articles"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0003-3",
+				"stem": "",
+				"choices": [
+					"mich",
+					"ich",
+					"mir"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Gefallen\" takes the dative: \"Die Arbeit gefällt mir.\" \"Mich\" is accusative.",
+					"hr": "\"Gefallen\" traži dativ: \"Die Arbeit gefällt mir.\" \"Mich\" je akuzativ."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-dative-verbs"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0003-4",
+				"stem": "",
+				"choices": [
+					"wie",
+					"als",
+					"dann"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "After a comparative (besser) you use \"als\": \"besser als vor einem Jahr\". \"Wie\" goes with \"so … wie\".",
+					"hr": "Nakon komparativa (besser) dolazi \"als\": \"besser als vor einem Jahr\". \"Wie\" ide uz \"so … wie\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-als-wie"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0003-5",
+				"stem": "",
+				"choices": [
+					"ich besuche",
+					"ich besuchen",
+					"besuche ich"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After \"deshalb\" the verb comes straight after it: \"Deshalb besuche ich …\".",
+					"hr": "Nakon \"deshalb\" odmah slijedi glagol: \"Deshalb besuche ich …\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-deshalb-trotzdem"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0004",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Frau Kowalski,\nab Montag fahren wir für zwei Wochen nach Italien. Könnten Sie vielleicht [1] Blumen auf dem Balkon gießen? Das wäre sehr nett! Den Schlüssel für die Wohnung werfe ich heute Abend in [2] Briefkasten. Die Gießkanne steht in der Küche [3] Fenster. Bitte gießen Sie die Pflanzen jeden zweiten Tag, aber nicht zu viel. [4] Sie die Gießkanne danach bitte wieder in die Küche. Wenn Sie Fragen haben, rufen Sie mich einfach an. Wir bringen [5] natürlich etwas Leckeres aus Italien mit! Am 24. Juli sind wir wieder zu Hause.\nVielen Dank und herzliche Grüße\nIhre Familie Moretti"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0004-1",
+				"stem": "",
+				"choices": [
+					"unseren",
+					"unsere",
+					"unserer"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Blumen\" is plural and the object (accusative), so it is \"unsere Blumen\".",
+					"hr": "\"Blumen\" je u množini i objekt je (akuzativ), pa je \"unsere Blumen\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-possessives"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0004-2",
+				"stem": "",
+				"choices": [
+					"Ihrem",
+					"Ihren",
+					"Ihr"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Werfen … in\" answers wohin? (where to?), so \"in\" takes the accusative: \"in Ihren Briefkasten\" (der Briefkasten). \"Ihrem\" is dative.",
+					"hr": "\"Werfen … in\" odgovara na pitanje wohin? (kamo?), pa \"in\" traži akuzativ: \"in Ihren Briefkasten\" (der Briefkasten). \"Ihrem\" je dativ."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-two-way-prepositions"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0004-3",
+				"stem": "",
+				"choices": [
+					"neben dem",
+					"neben den",
+					"neben das"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Steht\" answers wo? (where?), so \"neben\" takes the dative: \"neben dem Fenster\" (das Fenster).",
+					"hr": "\"Steht\" odgovara na pitanje wo? (gdje?), pa \"neben\" traži dativ: \"neben dem Fenster\" (das Fenster)."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-two-way-prepositions"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0004-4",
+				"stem": "",
+				"choices": [
+					"Stellen",
+					"Stehen",
+					"Stellt"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "To put something upright somewhere (wohin?) is \"stellen\"; \"stehen\" means to be standing (wo?). The polite form is \"Stellen Sie …\", not \"Stellt\".",
+					"hr": "Kad nešto uspravno stavljamo negdje (wohin?), koristi se \"stellen\"; \"stehen\" znači stajati (wo?). Uljudni oblik je \"Stellen Sie …\", a ne \"Stellt\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-stellen-stehen"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0004-5",
+				"stem": "",
+				"choices": [
+					"Sie",
+					"Ihr",
+					"Ihnen"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Mitbringen\" has a person in the dative (for whom): \"Wir bringen Ihnen etwas mit.\" \"Sie\" is accusative.",
+					"hr": "Uz \"mitbringen\" osoba kojoj nešto donosimo stoji u dativu: \"Wir bringen Ihnen etwas mit.\" \"Sie\" je akuzativ."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-dative-accusative"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0005",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Montag, 3. März\nHeute war mein erster Tag als Busfahrer. Ich bin schon um vier Uhr [1], weil ich sehr nervös war. Mit dem Fahrrad habe ich nur zehn Minuten bis zur Firma gebraucht. Mein Kollege Herr Berger hat mir zuerst den Bus und den Weg durch die Stadt [2]. Die anderen Fahrer sind alle sehr nett und haben mir viel erklärt. Mittags sind wir zusammen in die Kantine gegangen. Das Essen war nicht so gut [3] in meiner alten Firma, aber es war billig. Am Nachmittag [4] ich viele Informationen lesen und lernen, wie man im Bus Fahrkarten verkauft. Um fünf war ich sehr müde. Aber ich glaube, [5] mir die Arbeit hier gefallen wird."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0005-1",
+				"stem": "",
+				"choices": [
+					"aufgestanden",
+					"aufgesteht",
+					"aufstanden"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Aufstehen\" is separable: the ge- goes between prefix and stem, and the participle is irregular: \"aufgestanden\".",
+					"hr": "\"Aufstehen\" je odvojivi glagol: ge- stoji između prefiksa i osnove, a particip je nepravilan: \"aufgestanden\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-partizip-separable"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0005-2",
+				"stem": "",
+				"choices": [
+					"gezeigen",
+					"zeigte",
+					"gezeigt"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The Perfekt is \"hat … gezeigt\": \"zeigen\" is regular, so the participle is ge- + zeig + -t. \"Zeigte\" is the Präteritum and cannot follow \"hat\".",
+					"hr": "Perfekt glasi \"hat … gezeigt\": \"zeigen\" je pravilan glagol, pa je particip ge- + zeig + -t. \"Zeigte\" je preterit i ne može stajati uz \"hat\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-partizip"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0005-3",
+				"stem": "",
+				"choices": [
+					"dann",
+					"wenn",
+					"wie"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Nicht so … wie\" compares two things that are (not) equal: \"nicht so gut wie in meiner alten Firma\".",
+					"hr": "\"Nicht so … wie\" uspoređuje dvije stvari: \"nicht so gut wie in meiner alten Firma\" (ne tako dobro kao u staroj firmi)."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-als-wie"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0005-4",
+				"stem": "",
+				"choices": [
+					"musste",
+					"musstet",
+					"müssen"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The diary tells about the past, and the subject is \"ich\": \"ich musste\". \"Musstet\" is for ihr.",
+					"hr": "Dnevnik govori o prošlosti, a subjekt je \"ich\": \"ich musste\". \"Musstet\" ide uz ihr."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-modal-past"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0005-5",
+				"stem": "",
+				"choices": [
+					"ob",
+					"dass",
+					"weil"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "After \"Ich glaube\" the clause starts with \"dass\": \"Ich glaube, dass mir die Arbeit gefallen wird.\" \"Ob\" is used for open questions (whether).",
+					"hr": "Nakon \"Ich glaube\" slijedi rečenica s \"dass\": \"Ich glaube, dass mir die Arbeit gefallen wird.\" \"Ob\" uvodi neizravno pitanje (je li)."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-dass"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0006",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo Lukas,\nam Samstag werde ich dreißig! Ich mache eine kleine Party und möchte dich herzlich [1]. Die Party beginnt um 19 Uhr bei mir zu Hause. Meine neue Adresse ist Gartenstraße 12, direkt [2] Bäckerei. Du kannst gern deine Freundin mitbringen. Ich koche polnisches Essen, und meine Schwester backt [3] Kuchen mit Schokolade. Bitte bring nichts zu essen mit, aber vielleicht etwas zu trinken. Kannst du mir bis Mittwoch sagen, [4] du kommst? Dann weiß ich, wie viele Gäste kommen. Ich freue mich schon [5] den Abend mit euch!\nLiebe Grüße\nMarta"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0006-1",
+				"stem": "",
+				"choices": [
+					"eingeladen",
+					"einladen",
+					"einlade"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "After \"möchte\" the second verb stands at the end as an infinitive: \"möchte dich einladen\".",
+					"hr": "Nakon \"möchte\" drugi glagol stoji na kraju u infinitivu: \"möchte dich einladen\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-moechten"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0006-2",
+				"stem": "",
+				"choices": [
+					"gegenüber die",
+					"gegenüber den",
+					"gegenüber der"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Gegenüber\" takes the dative, and \"die Bäckerei\" is feminine: \"gegenüber der Bäckerei\".",
+					"hr": "\"Gegenüber\" traži dativ, a \"die Bäckerei\" je ženskog roda: \"gegenüber der Bäckerei\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-dative-prepositions"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0006-3",
+				"stem": "",
+				"choices": [
+					"ein",
+					"einem",
+					"einen"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Kuchen\" is masculine (der Kuchen) and the object of \"backt\", so the accusative is \"einen Kuchen\".",
+					"hr": "\"Kuchen\" je muškog roda (der Kuchen) i objekt je glagola \"backt\", pa je akuzativ \"einen Kuchen\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-accusative-articles"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0006-4",
+				"stem": "",
+				"choices": [
+					"ob",
+					"oder",
+					"als"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Tell me whether you are coming\" is an indirect yes/no question, so it starts with \"ob\" and the verb goes to the end: \"ob du kommst\".",
+					"hr": "\"Reci mi dolaziš li\" je neizravno pitanje bez upitne riječi, pa počinje s \"ob\", a glagol ide na kraj: \"ob du kommst\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-indirect-questions"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0006-5",
+				"stem": "",
+				"choices": [
+					"an",
+					"mit",
+					"auf"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "To look forward to something is \"sich freuen auf\" + accusative: \"Ich freue mich auf den Abend.\"",
+					"hr": "Radovati se nečemu što dolazi je \"sich freuen auf\" + akuzativ: \"Ich freue mich auf den Abend.\""
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0007",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Ana,\nendlich haben wir eine neue Wohnung gefunden! Sie ist viel [1] als unsere alte und hat sogar einen Balkon. Letzten Samstag sind wir umgezogen. Meine Brüder haben uns geholfen, [2] wir hatten viele schwere Möbel. Das Sofa steht schon im Wohnzimmer, aber die Bilder [3] noch auf dem Boden. Wir hatten noch keine Zeit. Die Küche ist sehr modern, und wir haben auch einen [4] Kühlschrank gekauft. Die Nachbarn sind freundlich, nur der Mann im Erdgeschoss hört manchmal laut Musik. Komm uns doch bald besuchen! Dann zeige ich [5] die ganze Wohnung.\nViele Grüße\nIvana"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0007-1",
+				"stem": "",
+				"choices": [
+					"groß",
+					"am größten",
+					"größer"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Als\" follows a comparative: \"viel größer als unsere alte\".",
+					"hr": "Uz \"als\" stoji komparativ: \"viel größer als unsere alte\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-comparative"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0007-2",
+				"stem": "",
+				"choices": [
+					"denn",
+					"deshalb",
+					"dass"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "After \"denn\" (because) the normal word order follows: \"denn wir hatten …\". After \"deshalb\" the verb would come first, after \"dass\" at the end.",
+					"hr": "Nakon \"denn\" (jer) slijedi običan red riječi: \"denn wir hatten …\". Nakon \"deshalb\" glagol bi bio odmah iza, a nakon \"dass\" na kraju."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-und-aber-oder"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0007-3",
+				"stem": "",
+				"choices": [
+					"legen",
+					"liegen",
+					"stellen"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The pictures are lying on the floor (wo?), so the verb is \"liegen\". \"Legen\" and \"stellen\" mean putting something somewhere (wohin?).",
+					"hr": "Slike leže na podu (wo?), pa je glagol \"liegen\". \"Legen\" i \"stellen\" znače stavljati nešto negdje (wohin?)."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-stellen-stehen"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0007-4",
+				"stem": "",
+				"choices": [
+					"neuer",
+					"neues",
+					"neuen"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Kühlschrank\" is masculine and in the accusative: after \"einen\" the adjective ends in -en: \"einen neuen Kühlschrank\".",
+					"hr": "\"Kühlschrank\" je muškog roda u akuzativu: nakon \"einen\" pridjev dobiva nastavak -en: \"einen neuen Kühlschrank\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-adj-indefinite"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0007-5",
+				"stem": "",
+				"choices": [
+					"dich",
+					"du",
+					"dir"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "With \"zeigen\" the person is in the dative and the thing in the accusative: \"Ich zeige dir die Wohnung.\"",
+					"hr": "Uz \"zeigen\" osoba stoji u dativu, a stvar u akuzativu: \"Ich zeige dir die Wohnung.\""
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-dative-accusative"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0008",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Letztes Wochenende war ich mit meiner Freundin Leila in den Alpen. Wir [1] schon lange einmal wandern gehen, aber wir hatten nie Zeit. Am Freitagabend sind wir mit dem Zug nach Garmisch gefahren und haben in einem kleinen Hotel geschlafen. Von allen Bergen in Deutschland ist die Zugspitze am [2]. Wir sind aber nur auf einen kleinen Berg gestiegen. Leider hatte ich unterwegs [3] Wasser mehr, und Leila musste ihre Flasche mit mir teilen. Weil es am Sonntag den ganzen Tag geregnet [4], sind wir ins Schwimmbad gegangen. Nächstes Jahr wollen wir wieder in [5] Berge fahren, aber dann für eine ganze Woche."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0008-1",
+				"stem": "",
+				"choices": [
+					"wolltet",
+					"wollten",
+					"wollte"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The subject is \"wir\" and the time is the past: \"wir wollten\". \"Wolltet\" is for ihr, \"wollte\" for ich/er/sie.",
+					"hr": "Subjekt je \"wir\", a radnja je u prošlosti: \"wir wollten\". \"Wolltet\" ide uz ihr, a \"wollte\" uz ich/er/sie."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-modal-past"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0008-2",
+				"stem": "",
+				"choices": [
+					"höchste",
+					"hoch",
+					"höchsten"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The superlative after \"am\" ends in -sten: \"am höchsten\".",
+					"hr": "Superlativ nakon \"am\" završava na -sten: \"am höchsten\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-comparative"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0008-3",
+				"stem": "",
+				"choices": [
+					"kein",
+					"keine",
+					"keinen"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Wasser\" is neuter (das Wasser), so the negation is \"kein Wasser mehr\", also in the accusative.",
+					"hr": "\"Wasser\" je srednjeg roda (das Wasser), pa je negacija \"kein Wasser mehr\", i u akuzativu."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-kein"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0008-4",
+				"stem": "",
+				"choices": [
+					"ist",
+					"hat",
+					"haben"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Regnen\" forms the Perfekt with \"haben\", and the subject is \"es\": \"weil es … geregnet hat\".",
+					"hr": "\"Regnen\" tvori perfekt s \"haben\", a subjekt je \"es\": \"weil es … geregnet hat\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-perfekt-haben"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0008-5",
+				"stem": "",
+				"choices": [
+					"die",
+					"den",
+					"der"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Fahren\" answers wohin? (where to?), so \"in\" takes the accusative; \"Berge\" is plural: \"in die Berge\".",
+					"hr": "\"Fahren\" odgovara na pitanje wohin? (kamo?), pa \"in\" traži akuzativ; \"Berge\" je množina: \"in die Berge\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-two-way-prepositions"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0009",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Sehr geehrte Damen und Herren,\nmeine Frau und ich möchten vom 12. bis 15. August nach Hamburg fahren. Ich [1] gern ein Doppelzimmer mit Bad für drei Nächte reservieren. Wir hätten gern ein ruhiges Zimmer, weil meine Frau sonst nicht gut [2]. Gibt es in [3] Hotel auch Parkplätze? Wir fahren nämlich mit dem Auto. Am ersten Tag kommen wir leider erst spät am Abend [4], ungefähr um 22 Uhr. Ist das ein Problem? Und noch eine Frage: Was kostet das Frühstück? Ich freue mich auf [5] Antwort.\nMit freundlichen Grüßen\nTomasz Nowak"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0009-1",
+				"stem": "",
+				"choices": [
+					"würde",
+					"wurde",
+					"wäre"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A polite wish is \"Ich würde gern …\" + infinitive: \"Ich würde gern ein Doppelzimmer reservieren.\" \"Wurde\" is the past of \"werden\".",
+					"hr": "Uljudna želja glasi \"Ich würde gern …\" + infinitiv: \"Ich würde gern ein Doppelzimmer reservieren.\" \"Wurde\" je preterit glagola \"werden\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-wuerde-polite"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0009-2",
+				"stem": "",
+				"choices": [
+					"schlaft",
+					"schläft",
+					"schlafen"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Schlafen\" changes its vowel for er/sie: \"sie schläft\". \"Schlaft\" is for ihr.",
+					"hr": "\"Schlafen\" mijenja samoglasnik uz er/sie: \"sie schläft\". \"Schlaft\" ide uz ihr."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-stem-change"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0009-3",
+				"stem": "",
+				"choices": [
+					"Ihren",
+					"Ihr",
+					"Ihrem"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Gibt es in …?\" asks wo? (where?), so \"in\" takes the dative; \"Hotel\" is neuter: \"in Ihrem Hotel\".",
+					"hr": "\"Gibt es in …?\" pita wo? (gdje?), pa \"in\" traži dativ; \"Hotel\" je srednjeg roda: \"in Ihrem Hotel\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-two-way-prepositions"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0009-4",
+				"stem": "",
+				"choices": [
+					"ab",
+					"auf",
+					"an"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "To arrive is \"ankommen\"; the prefix \"an\" goes to the end of the sentence: \"Wir kommen … am Abend an.\"",
+					"hr": "Stići je \"ankommen\"; prefiks \"an\" ide na kraj rečenice: \"Wir kommen … am Abend an.\""
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-separable"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0009-5",
+				"stem": "",
+				"choices": [
+					"Ihren",
+					"Ihre",
+					"Ihrer"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Sich freuen auf\" takes the accusative, and \"Antwort\" is feminine: \"auf Ihre Antwort\".",
+					"hr": "\"Sich freuen auf\" traži akuzativ, a \"Antwort\" je ženskog roda: \"auf Ihre Antwort\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-possessives"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0010",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo Sophie,\ndanke für deinen langen Brief! Jetzt erzähle ich dir ein bisschen von meiner Schule. Ich gehe in die achte Klasse. Mein Lieblingsfach ist Mathe, aber Englisch finde ich auch toll. Unsere Lehrerin, Frau Haddad, ist sehr nett, und wir lernen viel bei [1]. Jeden Morgen fahre ich [2] dem Bus zur Schule. Die Fahrt dauert nur fünfzehn Minuten. Letzte Woche [3] wir zwei Tage keine Schule, denn die Lehrer hatten eine Konferenz. Nach der Schule [4] oft mit meinen Freundinnen Volleyball. Was machst du in deiner Freizeit? Schreib mir bald und schick mir ein Foto von [5] Hund!\nLiebe Grüße\nNour"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0010-1",
+				"stem": "",
+				"choices": [
+					"sie",
+					"ihnen",
+					"ihr"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Bei\" takes the dative, and the dative of \"sie\" (Frau Haddad) is \"ihr\": \"bei ihr\". \"Ihnen\" would mean several people.",
+					"hr": "\"Bei\" traži dativ, a dativ od \"sie\" (Frau Haddad) je \"ihr\": \"bei ihr\". \"Ihnen\" bi značilo više osoba."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-dative-pronouns"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0010-2",
+				"stem": "",
+				"choices": [
+					"mit",
+					"für",
+					"ohne"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Travelling by bus is \"mit dem Bus\"; \"mit\" takes the dative. \"Für\" and \"ohne\" take the accusative, so they cannot go with \"dem\".",
+					"hr": "Putovati autobusom je \"mit dem Bus\"; \"mit\" traži dativ. \"Für\" i \"ohne\" traže akuzativ, pa ne mogu stajati uz \"dem\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-dative-prepositions"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0010-3",
+				"stem": "",
+				"choices": [
+					"hatten",
+					"hattet",
+					"hatte"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The subject is \"wir\": \"wir hatten\". \"Hattet\" is for ihr, \"hatte\" for ich/er/sie.",
+					"hr": "Subjekt je \"wir\": \"wir hatten\". \"Hattet\" ide uz ihr, a \"hatte\" uz ich/er/sie."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-war-hatte"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0010-4",
+				"stem": "",
+				"choices": [
+					"spiele ich",
+					"ich spiele",
+					"spielen ich"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "When the sentence starts with \"Nach der Schule\", the verb comes second and the subject after it: \"Nach der Schule spiele ich …\".",
+					"hr": "Kad rečenica počinje s \"Nach der Schule\", glagol je na drugom mjestu, a subjekt iza njega: \"Nach der Schule spiele ich …\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-v2-statement"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0010-5",
+				"stem": "",
+				"choices": [
+					"deinem",
+					"deinen",
+					"dein"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Von\" takes the dative, and \"Hund\" is masculine: \"von deinem Hund\".",
+					"hr": "\"Von\" traži dativ, a \"Hund\" je muškog roda: \"von deinem Hund\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-dative-articles"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0011",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Katja,\nvielen Dank, dass du heute Abend auf Tim und Mia aufpasst! Wir sind um elf Uhr wieder zu Hause. Das Abendessen steht im Kühlschrank. Du musst es nur zehn Minuten in [1] Ofen stellen. Die Kinder dürfen bis acht Uhr fernsehen, aber nicht länger. Danach müssen sie [2] die Zähne putzen. Mia hat zum Geburtstag ein neues Buch bekommen, aber sie kann noch nicht allein lesen. Bitte lies [3] eine Geschichte vor! Wenn Tim Durst hat, [4] er noch ein Glas Milch trinken. Unsere Handynummern liegen [5] Tisch in der Küche.\nBis später!\nSabine"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0011-1",
+				"stem": "",
+				"choices": [
+					"dem",
+					"den",
+					"das"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Stellen\" answers wohin? (where to?), so \"in\" takes the accusative; \"Ofen\" is masculine: \"in den Ofen\".",
+					"hr": "\"Stellen\" odgovara na pitanje wohin? (kamo?), pa \"in\" traži akuzativ; \"Ofen\" je muškog roda: \"in den Ofen\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-stellen-stehen"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0011-2",
+				"stem": "",
+				"choices": [
+					"ihnen",
+					"sich",
+					"ihr"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "With body parts the reflexive pronoun is in the dative: \"sie putzen sich die Zähne\". For sie (they) it is \"sich\".",
+					"hr": "Uz dijelove tijela povratna zamjenica stoji u dativu: \"sie putzen sich die Zähne\". Za sie (oni) to je \"sich\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-reflexive-dative"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0011-3",
+				"stem": "",
+				"choices": [
+					"ihr",
+					"sie",
+					"ihm"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The person you read to is in the dative; Mia is a girl, so it is \"ihr\": \"lies ihr eine Geschichte vor\". \"Sie\" is accusative, \"ihm\" is for a boy.",
+					"hr": "Osoba kojoj čitamo stoji u dativu; Mia je djevojčica, pa je \"ihr\": \"lies ihr eine Geschichte vor\". \"Sie\" je akuzativ, a \"ihm\" je za dječaka."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-dative-accusative"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0011-4",
+				"stem": "",
+				"choices": [
+					"dürft",
+					"darf",
+					"dürfen"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The subject is \"er\" (Tim): \"er darf\". After the wenn clause the verb comes first in the main clause.",
+					"hr": "Subjekt je \"er\" (Tim): \"er darf\". Nakon rečenice s \"wenn\" glagol dolazi prvi u glavnoj rečenici."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-sollen-duerfen"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0011-5",
+				"stem": "",
+				"choices": [
+					"auf den",
+					"auf dem",
+					"auf das"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Liegen\" answers wo? (where?), so \"auf\" takes the dative; \"Tisch\" is masculine: \"auf dem Tisch\".",
+					"hr": "\"Liegen\" odgovara na pitanje wo? (gdje?), pa \"auf\" traži dativ; \"Tisch\" je muškog roda: \"auf dem Tisch\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-two-way-prepositions"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0012",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo Marco,\nwie geht's dir? Bei mir gibt es etwas Neues: Seit einem Monat mache ich einen Kletterkurs! Ich [1] mich schon lange fürs Klettern, und jetzt habe ich endlich einen guten Kurs gefunden. Er ist jeden Dienstag von 19 bis 20.30 Uhr in einer Halle in der Nähe. Am Anfang war alles sehr schwer für mich, [2] unsere Lehrerin hat uns alles sehr gut erklärt. Heute klettere ich schon viel [3] als am Anfang. Im Kurs habe ich auch nette Leute kennengelernt, und nach dem Kurs gehen wir oft zusammen etwas trinken. Im Sommer möchte ich mit der Gruppe in den Bergen klettern. Ich [4] mich sehr freuen, wenn das klappt! [5] mich doch mal an, dann erzähle ich dir mehr.\nLiebe Grüße\nElena"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0012-1",
+				"stem": "",
+				"choices": [
+					"interessierst",
+					"interessiere",
+					"interessiert"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The subject is \"ich\", so the verb ends in -e: \"Ich interessiere mich fürs Klettern.\"",
+					"hr": "Subjekt je \"ich\", pa glagol završava na -e: \"Ich interessiere mich fürs Klettern.\""
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-reflexive"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0012-2",
+				"stem": "",
+				"choices": [
+					"deshalb",
+					"dass",
+					"aber"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Aber\" joins two main clauses without changing the word order: \"aber unsere Lehrerin hat …\". After \"deshalb\" the verb would come first, after \"dass\" at the end.",
+					"hr": "\"Aber\" spaja dvije glavne rečenice bez promjene reda riječi: \"aber unsere Lehrerin hat …\". Nakon \"deshalb\" glagol bi bio odmah iza, a nakon \"dass\" na kraju."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-und-aber-oder"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0012-3",
+				"stem": "",
+				"choices": [
+					"besser",
+					"gut",
+					"am besten"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Als\" follows a comparative, and the comparative of \"gut\" is \"besser\": \"viel besser als am Anfang\".",
+					"hr": "Uz \"als\" stoji komparativ, a komparativ od \"gut\" je \"besser\": \"viel besser als am Anfang\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-comparative"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0012-4",
+				"stem": "",
+				"choices": [
+					"wurde",
+					"würde",
+					"würdest"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "For a wish about something that may happen, use \"würde\" + infinitive: \"Ich würde mich sehr freuen, wenn das klappt!\" \"Würdest\" is for du.",
+					"hr": "Za želju koja bi se mogla ostvariti koristi se \"würde\" + infinitiv: \"Ich würde mich sehr freuen, wenn das klappt!\" \"Würdest\" ide uz du."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-wuerde-polite"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0012-5",
+				"stem": "",
+				"choices": [
+					"Rufst",
+					"Ruf",
+					"Rufen"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Elena writes to a friend (du), and the du imperative has no ending and no \"du\": \"Ruf mich doch an.\"",
+					"hr": "Elena piše prijatelju (du), a imperativ za du nema nastavka ni zamjenice: \"Ruf mich doch an.\""
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-imperative"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0013",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Sehr geehrte Damen und Herren,\nvor einer Woche habe ich in Ihrem Online-Shop eine Jacke und zwei T-Shirts bestellt. Gestern ist das Paket [1]. Die T-Shirts sind in Ordnung, aber die Jacke ist leider zu klein. Ich habe Größe M bestellt, aber Sie haben [2] Größe S geschickt. Außerdem hat die Jacke die falsche Farbe: Ich wollte eine [3] Jacke, aber diese ist grün. Ich möchte die Jacke deshalb gern umtauschen. Können Sie mir bitte sagen, [4] ich sie zurückschicken soll? Muss ich für das Paket etwas bezahlen? Ich danke [5] schon jetzt für Ihre Hilfe.\nMit freundlichen Grüßen\nSanja Horvat"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0013-1",
+				"stem": "",
+				"choices": [
+					"angekommen",
+					"ankommen",
+					"angekommt"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The Perfekt of the separable verb \"ankommen\" is \"ist angekommen\": ge- goes between \"an\" and \"kommen\", and the ending is -en.",
+					"hr": "Perfekt odvojivog glagola \"ankommen\" glasi \"ist angekommen\": ge- stoji između \"an\" i \"kommen\", a nastavak je -en."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-partizip-separable"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0013-2",
+				"stem": "",
+				"choices": [
+					"mir",
+					"mich",
+					"ich"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "With \"schicken\" the person who gets something is in the dative: \"Sie haben mir Größe S geschickt.\" \"Mich\" is accusative.",
+					"hr": "Uz \"schicken\" osoba koja nešto dobiva stoji u dativu: \"Sie haben mir Größe S geschickt.\" \"Mich\" je akuzativ."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-dative-accusative"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0013-3",
+				"stem": "",
+				"choices": [
+					"blauen",
+					"blauer",
+					"blaue"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Jacke\" is feminine and in the accusative; after \"eine\" the adjective ends in -e: \"eine blaue Jacke\".",
+					"hr": "\"Jacke\" je ženskog roda u akuzativu; nakon \"eine\" pridjev dobiva nastavak -e: \"eine blaue Jacke\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-adj-indefinite"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0013-4",
+				"stem": "",
+				"choices": [
+					"wer",
+					"wie",
+					"was"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer asks about the way to send the jacket back, so the indirect question starts with \"wie\": \"sagen, wie ich sie zurückschicken soll\". With \"wer\" or \"was\" the clause makes no sense.",
+					"hr": "Pisac pita na koji način vratiti jaknu, pa neizravno pitanje počinje s \"wie\": \"sagen, wie ich sie zurückschicken soll\". S \"wer\" ili \"was\" rečenica nema smisla."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-indirect-questions"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0013-5",
+				"stem": "",
+				"choices": [
+					"Sie",
+					"Ihnen",
+					"Ihr"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Danken\" takes the dative: \"Ich danke Ihnen.\" \"Sie\" is accusative.",
+					"hr": "\"Danken\" traži dativ: \"Ich danke Ihnen.\" \"Sie\" je akuzativ."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-dative-verbs"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0014",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ich heiße Fatima und arbeite als Krankenschwester in einem Krankenhaus in Köln. Meine Arbeit ist anstrengend, aber sie macht mir Spaß. Diese Woche fange ich schon um sechs Uhr an. [1] stehe ich um halb fünf auf. Ich dusche schnell und ziehe [2] an. Zum Frühstück trinke ich nur einen Kaffee mit [3] Milch. Um halb drei bin ich mit der Arbeit fertig und fahre mit der Straßenbahn nach Hause. Dann [4] ich mich meistens eine Stunde aufs Sofa. Am Abend koche ich mit meinem Mann, oder wir gehen im Park spazieren. Am Wochenende besuchen wir oft [5] Eltern in Bonn."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0014-1",
+				"stem": "",
+				"choices": [
+					"Weil",
+					"Deshalb",
+					"Denn"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Deshalb\" (that is why) is followed directly by the verb: \"Deshalb stehe ich … auf.\" After \"weil\" the verb would go to the end, and \"denn\" cannot start a sentence like this.",
+					"hr": "Nakon \"deshalb\" (zato) odmah slijedi glagol: \"Deshalb stehe ich … auf.\" Nakon \"weil\" glagol bi išao na kraj, a \"denn\" ne može ovako započeti rečenicu."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-deshalb-trotzdem"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0014-2",
+				"stem": "",
+				"choices": [
+					"mich",
+					"mir",
+					"sich"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Sich anziehen\" (to get dressed) has the reflexive pronoun in the accusative; for \"ich\" it is \"mich\": \"ich ziehe mich an\".",
+					"hr": "\"Sich anziehen\" (odjenuti se) ima povratnu zamjenicu u akuzativu; za \"ich\" to je \"mich\": \"ich ziehe mich an\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-reflexive"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0014-3",
+				"stem": "",
+				"choices": [
+					"warme",
+					"warmer",
+					"warmen"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Mit\" takes the dative; \"Milch\" is feminine and has no article, so the adjective ends in -er: \"mit warmer Milch\".",
+					"hr": "\"Mit\" traži dativ; \"Milch\" je ženskog roda i nema člana, pa pridjev dobiva nastavak -er: \"mit warmer Milch\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-adj-no-article"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0014-4",
+				"stem": "",
+				"choices": [
+					"lege",
+					"liege",
+					"legt"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Aufs Sofa\" answers wohin? (where to?), and lying down is \"sich legen\": \"ich lege mich aufs Sofa\". \"Liegen\" answers wo? and is not reflexive; \"legt\" is the form for er/sie/ihr.",
+					"hr": "\"Aufs Sofa\" odgovara na pitanje wohin? (kamo?), a leći je \"sich legen\": \"ich lege mich aufs Sofa\". \"Liegen\" odgovara na pitanje wo? i nije povratni glagol; \"legt\" je oblik za er/sie/ihr."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-stellen-stehen"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0014-5",
+				"stem": "",
+				"choices": [
+					"meinen",
+					"meiner",
+					"meine"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Eltern\" is plural and the object of \"besuchen\" (accusative): \"meine Eltern\". \"Meinen\" would be dative plural.",
+					"hr": "\"Eltern\" je množina i objekt glagola \"besuchen\" (akuzativ): \"meine Eltern\". \"Meinen\" bi bio dativ množine."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-possessives"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0015",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Am letzten Freitag hat unser Deutschkurs einen Ausflug in den Zoo gemacht. Wir haben uns um neun Uhr vor [1] Bahnhof getroffen und sind dann zusammen mit der Straßenbahn gefahren. Das Wetter war leider kalt, aber es hat nicht geregnet. Die Kinder von Frau Ahmadi waren auch dabei. [2] Kindern haben die Affen am besten gefallen. Mittags haben wir im Zoo-Restaurant gegessen. Die Pommes waren lecker, aber sehr teuer. Unser Lehrer, Herr Klein, hat viele Fotos von [3] Gruppe gemacht. Um drei Uhr [4] wir müde, aber glücklich nach Hause gefahren. Nächsten Monat [5] wir zusammen ins Museum gehen."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0015-1",
+				"stem": "",
+				"choices": [
+					"dem",
+					"den",
+					"das"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Sich treffen\" here answers wo? (where?), so \"vor\" takes the dative; \"Bahnhof\" is masculine: \"vor dem Bahnhof\".",
+					"hr": "\"Sich treffen\" ovdje odgovara na pitanje wo? (gdje?), pa \"vor\" traži dativ; \"Bahnhof\" je muškog roda: \"vor dem Bahnhof\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-two-way-prepositions"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0015-2",
+				"stem": "",
+				"choices": [
+					"Die",
+					"Der",
+					"Den"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "With \"gefallen\" the person who likes something is in the dative; the dative plural is \"den Kindern\". The subject is \"die Affen\".",
+					"hr": "Uz \"gefallen\" osoba kojoj se nešto sviđa stoji u dativu; dativ množine je \"den Kindern\". Subjekt je \"die Affen\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-dative-verbs"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0015-3",
+				"stem": "",
+				"choices": [
+					"die",
+					"den",
+					"der"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Von\" takes the dative, and \"Gruppe\" is feminine: \"von der Gruppe\".",
+					"hr": "\"Von\" traži dativ, a \"Gruppe\" je ženskog roda: \"von der Gruppe\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-dative-prepositions"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0015-4",
+				"stem": "",
+				"choices": [
+					"haben",
+					"sind",
+					"hat"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Fahren\" (going somewhere) forms the Perfekt with \"sein\": \"wir sind … gefahren\".",
+					"hr": "\"Fahren\" (kretanje prema nekom mjestu) tvori perfekt sa \"sein\": \"wir sind … gefahren\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-perfekt-sein"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0015-5",
+				"stem": "",
+				"choices": [
+					"wird",
+					"werden",
+					"wirst"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The future is \"werden\" + infinitive, and for \"wir\" the form is \"werden\": \"wir werden … gehen\".",
+					"hr": "Futur je \"werden\" + infinitiv, a uz \"wir\" oblik je \"werden\": \"wir werden … gehen\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-futur"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0016",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo Lena,\nnächste Woche hat Mama Geburtstag. Hast du schon ein Geschenk für [1]? Ich war gestern in der Stadt und habe einen schönen Schal gesehen. Er ist rot und sehr warm, aber er kostet 80 Euro. Das ist mir zu teuer. Vielleicht können wir ihn zusammen kaufen? Dann [2] jede von uns nur 40 Euro bezahlen. Weißt du, [3] Farbe Mamas Wintermantel hat? Ich glaube, er ist grau, und dazu passt Rot sehr gut. Die Verkäuferin hat gesagt, dass man den Schal umtauschen [4], wenn er Mama nicht gefällt. Wir könnten [5] am Samstag um elf Uhr vor dem Geschäft treffen. Ruf mich bitte heute Abend an!\nDeine Selma"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0016-1",
+				"stem": "",
+				"choices": [
+					"sie",
+					"ihr",
+					"ihre"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Für\" takes the accusative, and the accusative of \"sie\" (Mama) is \"sie\": \"für sie\". \"Ihr\" is dative.",
+					"hr": "\"Für\" traži akuzativ, a akuzativ od \"sie\" (mama) je \"sie\": \"für sie\". \"Ihr\" je dativ."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-accusative-prepositions"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0016-2",
+				"stem": "",
+				"choices": [
+					"muss",
+					"müssen",
+					"musst"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The subject is \"jede von uns\" (each of us), which is singular: \"jede muss\".",
+					"hr": "Subjekt je \"jede von uns\" (svaka od nas), a to je jednina: \"jede muss\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-modal-koennen-muessen"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0016-3",
+				"stem": "",
+				"choices": [
+					"welche",
+					"welcher",
+					"welches"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Farbe\" is feminine (die Farbe), so it is \"welche Farbe\".",
+					"hr": "\"Farbe\" je ženskog roda (die Farbe), pa je \"welche Farbe\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-welcher"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0016-4",
+				"stem": "",
+				"choices": [
+					"können",
+					"kannst",
+					"kann"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Man\" takes the verb form of er/sie/es: \"man kann\".",
+					"hr": "Uz \"man\" glagol stoji u obliku za er/sie/es: \"man kann\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-man"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0016-5",
+				"stem": "",
+				"choices": [
+					"euch",
+					"sich",
+					"uns"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The subject is \"wir\", so the reflexive pronoun is \"uns\": \"Wir könnten uns … treffen.\"",
+					"hr": "Subjekt je \"wir\", pa je povratna zamjenica \"uns\": \"Wir könnten uns … treffen.\""
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-reflexive"
+				}
+			}
+		]
+	}
+]

@@ -43,6 +43,8 @@
 	"activity.source.drill.sentenceDictation.label": "Imlak ayat",
 	"activity.source.drill.separableVerbs.count": "{count, plural, other {{n} jawapan kata kerja}}",
 	"activity.source.drill.separableVerbs.label": "Kata kerja boleh pisah",
+	"activity.source.drill.similarWords.count": "{count, plural, other {{n} jawapan perkataan seerti}}",
+	"activity.source.drill.similarWords.label": "Perkataan seerti",
 	"activity.source.drill.soundPairs.count": "{count, plural, other {{n} jawapan pasangan bunyi}}",
 	"activity.source.drill.soundPairs.label": "Pasangan bunyi",
 	"activity.source.drill.tonePairs.count": "{count, plural, other {{n} jawapan pasangan nada}}",

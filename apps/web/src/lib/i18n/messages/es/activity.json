@@ -35,6 +35,8 @@
 	"activity.source.drill.sentenceDictation.label": "Dictado de oraciones",
 	"activity.source.drill.separableVerbs.count": "{count, plural, one {{n} respuesta de verbos} many {{n} de respuestas de verbos} other {{n} respuestas de verbos}}",
 	"activity.source.drill.separableVerbs.label": "Verbos separables",
+	"activity.source.drill.similarWords.count": "{count, plural, one {{n} respuesta de palabras parecidas} many {{n} de respuestas de palabras parecidas} other {{n} respuestas de palabras parecidas}}",
+	"activity.source.drill.similarWords.label": "Palabras parecidas",
 	"activity.source.drill.soundPairs.count": "{count, plural, one {{n} respuesta de pares de sonidos} many {{n} de respuestas de pares de sonidos} other {{n} respuestas de pares de sonidos}}",
 	"activity.source.drill.soundPairs.label": "Pares de sonidos",
 	"activity.source.drill.tonePairs.count": "{count, plural, one {{n} respuesta de pares de tonos} many {{n} de respuestas de pares de tonos} other {{n} respuestas de pares de tonos}}",

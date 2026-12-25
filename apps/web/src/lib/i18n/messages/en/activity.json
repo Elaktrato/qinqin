@@ -43,6 +43,8 @@
 	"activity.source.drill.sentenceDictation.label": "Sentence dictation",
 	"activity.source.drill.separableVerbs.count": "{count, plural, one {{n} verb answer} other {{n} verb answers}}",
 	"activity.source.drill.separableVerbs.label": "Separable verbs",
+	"activity.source.drill.similarWords.count": "{count, plural, one {{n} similar-word answer} other {{n} similar-word answers}}",
+	"activity.source.drill.similarWords.label": "Similar words",
 	"activity.source.drill.soundPairs.count": "{count, plural, one {{n} sound-pair answer} other {{n} sound-pair answers}}",
 	"activity.source.drill.soundPairs.label": "Sound pairs",
 	"activity.source.drill.tonePairs.count": "{count, plural, one {{n} tone-pair answer} other {{n} tone-pair answers}}",

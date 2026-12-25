@@ -43,6 +43,8 @@
 	"activity.source.drill.sentenceDictation.label": "Satzdiktat",
 	"activity.source.drill.separableVerbs.count": "{count, plural, one {{n} Antwort zu Verben} other {{n} Antworten zu Verben}}",
 	"activity.source.drill.separableVerbs.label": "Trennbare Verben",
+	"activity.source.drill.similarWords.count": "{count, plural, one {{n} Antwort zu ähnlichen Wörtern} other {{n} Antworten zu ähnlichen Wörtern}}",
+	"activity.source.drill.similarWords.label": "Ähnliche Wörter",
 	"activity.source.drill.soundPairs.count": "{count, plural, one {{n} Antwort bei Lautpaaren} other {{n} Antworten bei Lautpaaren}}",
 	"activity.source.drill.soundPairs.label": "Lautpaare",
 	"activity.source.drill.tonePairs.count": "{count, plural, one {{n} Tonpaar-Antwort} other {{n} Tonpaar-Antworten}}",

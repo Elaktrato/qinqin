@@ -1,0 +1,143 @@
+{
+	"level": "topik1",
+	"scoring": "topik",
+	"minutes": 60,
+	"shortMinutes": 15,
+	"types": [
+		{
+			"type": "topic",
+			"items": 3,
+			"short": 1,
+			"instruction": {
+				"ko": "무엇에 대한 내용입니까? 알맞은 것을 고르십시오.",
+				"en": "What is it about? Choose the right answer.",
+				"de": "Worum geht es? Wähle die richtige Antwort.",
+				"es": "¿De qué trata? Elige la respuesta correcta.",
+				"hr": "O čemu je riječ? Odaberi točan odgovor.",
+				"ja": "何についての内容ですか。正しいものを選んでください。",
+				"zh-Hans": "这是关于什么的内容？请选出正确答案。",
+				"ms": "Tentang apakah teks ini? Pilih jawapan yang betul."
+			}
+		},
+		{
+			"type": "blank",
+			"items": 6,
+			"short": 2,
+			"instruction": {
+				"ko": "（　　）에 들어갈 가장 알맞은 것을 고르십시오.",
+				"en": "Choose the best word or form for the gap.",
+				"de": "Wähle das passende Wort oder die passende Form für die Lücke.",
+				"es": "Elige la palabra o forma más adecuada para el hueco.",
+				"hr": "Odaberi riječ ili oblik koji najbolje pristaje u prazninu.",
+				"ja": "（　　）に入る最も適切なものを選んでください。",
+				"zh-Hans": "请选出最适合填入（　　）的一项。",
+				"ms": "Pilih perkataan atau bentuk yang paling sesuai untuk tempat kosong."
+			}
+		},
+		{
+			"type": "info-search",
+			"items": 3,
+			"short": 1,
+			"instruction": {
+				"ko": "다음을 읽고 맞지 않는 것을 고르십시오.",
+				"en": "Read the text and choose the statement that does NOT match it.",
+				"de": "Lies den Text und wähle die Aussage, die NICHT dazu passt.",
+				"es": "Lee el texto y elige la afirmación que NO coincide con él.",
+				"hr": "Pročitaj tekst i odaberi tvrdnju koja mu NE odgovara.",
+				"ja": "次を読んで、内容と合わないものを選んでください。",
+				"zh-Hans": "阅读下文，选出与内容不符的一项。",
+				"ms": "Baca teks itu dan pilih kenyataan yang TIDAK sepadan dengannya."
+			}
+		},
+		{
+			"type": "short-text",
+			"items": 3,
+			"short": 1,
+			"instruction": {
+				"ko": "다음의 내용과 같은 것을 고르십시오.",
+				"en": "Choose the statement that matches the text.",
+				"de": "Wähle die Aussage, die zum Text passt.",
+				"es": "Elige la afirmación que coincide con el texto.",
+				"hr": "Odaberi tvrdnju koja odgovara tekstu.",
+				"ja": "次の内容と同じものを選んでください。",
+				"zh-Hans": "请选出与下文内容一致的一项。",
+				"ms": "Pilih kenyataan yang sepadan dengan teks."
+			}
+		},
+		{
+			"type": "main-idea",
+			"items": 3,
+			"short": 1,
+			"instruction": {
+				"ko": "다음을 읽고 중심 생각을 고르십시오.",
+				"en": "Read the text and choose the writer's main idea.",
+				"de": "Lies den Text und wähle den Hauptgedanken des Verfassers.",
+				"es": "Lee el texto y elige la idea principal del autor.",
+				"hr": "Pročitaj tekst i odaberi glavnu misao pisca.",
+				"ja": "次を読んで、筆者の中心となる考えを選んでください。",
+				"zh-Hans": "阅读下文，选出作者的中心思想。",
+				"ms": "Baca teks itu dan pilih idea utama penulis."
+			}
+		},
+		{
+			"type": "medium-text",
+			"items": 4,
+			"short": 1,
+			"instruction": {
+				"ko": "다음을 읽고 물음에 답하십시오.",
+				"en": "Read the text and answer the questions.",
+				"de": "Lies den Text und beantworte die Fragen.",
+				"es": "Lee el texto y responde a las preguntas.",
+				"hr": "Pročitaj tekst i odgovori na pitanja.",
+				"ja": "次を読んで、質問に答えてください。",
+				"zh-Hans": "阅读下文，回答问题。",
+				"ms": "Baca teks itu dan jawab soalan-soalannya."
+			}
+		},
+		{
+			"type": "sentence-sequence",
+			"items": 2,
+			"short": 1,
+			"instruction": {
+				"ko": "다음을 순서대로 맞게 나열한 것을 고르십시오.",
+				"en": "Choose the order that puts the sentences in the right sequence.",
+				"de": "Wähle die Reihenfolge, in der die Sätze richtig aufeinander folgen.",
+				"es": "Elige el orden correcto de las frases.",
+				"hr": "Odaberi redoslijed u kojem rečenice pravilno slijede jedna za drugom.",
+				"ja": "次の文を正しい順番に並べたものを選んでください。",
+				"zh-Hans": "请选出句子排列顺序正确的一项。",
+				"ms": "Pilih susunan ayat yang betul."
+			}
+		},
+		{
+			"type": "insert-sentence",
+			"items": 1,
+			"short": 0,
+			"instruction": {
+				"ko": "다음을 읽고 물음에 답하십시오.",
+				"en": "Read the text and answer the questions.",
+				"de": "Lies den Text und beantworte die Fragen.",
+				"es": "Lee el texto y responde a las preguntas.",
+				"hr": "Pročitaj tekst i odgovori na pitanja.",
+				"ja": "次を読んで、質問に答えてください。",
+				"zh-Hans": "阅读下文，回答问题。",
+				"ms": "Baca teks itu dan jawab soalan-soalannya."
+			}
+		},
+		{
+			"type": "long-text",
+			"items": 5,
+			"short": 1,
+			"instruction": {
+				"ko": "다음을 읽고 물음에 답하십시오.",
+				"en": "Read the text and answer the questions.",
+				"de": "Lies den Text und beantworte die Fragen.",
+				"es": "Lee el texto y responde a las preguntas.",
+				"hr": "Pročitaj tekst i odgovori na pitanja.",
+				"ja": "次を読んで、質問に答えてください。",
+				"zh-Hans": "阅读下文，回答问题。",
+				"ms": "Baca teks itu dan jawab soalan-soalannya."
+			}
+		}
+	]
+}

@@ -1,0 +1,553 @@
+{
+	"version": 1,
+	"license": "CC-BY-SA-4.0",
+	"attribution": "Groups of words with a similar meaning: the groups, glosses, notes and example sentences, written for this project and reviewed by agents acting as native teachers, not yet by a person (REVIEW.md). Credit: qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin).",
+	"humanReviewed": false,
+	"language": "es",
+	"groups": [
+		{
+			"id": "ser-estar",
+			"words": [
+				{
+					"text": "ser",
+					"gloss": {
+						"en": "to be (what something is: identity, origin, job, time, where an event takes place)"
+					}
+				},
+				{
+					"text": "estar",
+					"gloss": {
+						"en": "to be (how or where something is: state, location)"
+					}
+				}
+			],
+			"note": {
+				"en": "ser says what something is: identity, profession, origin, characteristics, the time, and where an event takes place. estar says how something is right now (tired, cold, ready) and where a person or thing is."
+			},
+			"examples": [
+				{
+					"text": "Mi hermana ___ médica.",
+					"word": "ser",
+					"fill": "es",
+					"meaning": {
+						"en": "My sister is a doctor."
+					}
+				},
+				{
+					"text": "¿Dónde ___ el baño?",
+					"word": "estar",
+					"fill": "está",
+					"meaning": {
+						"en": "Where is the toilet?"
+					}
+				},
+				{
+					"text": "Hoy ___ muy cansado.",
+					"word": "estar",
+					"fill": "estoy",
+					"meaning": {
+						"en": "I'm very tired today."
+					}
+				},
+				{
+					"text": "La fiesta ___ en mi casa.",
+					"word": "ser",
+					"fill": "es",
+					"meaning": {
+						"en": "The party is at my place."
+					}
+				},
+				{
+					"text": "Este café ___ frío.",
+					"word": "estar",
+					"fill": "está",
+					"meaning": {
+						"en": "This coffee is cold."
+					}
+				}
+			]
+		},
+		{
+			"id": "saber-conocer",
+			"words": [
+				{
+					"text": "saber",
+					"gloss": {
+						"en": "to know (a fact); to know how to"
+					}
+				},
+				{
+					"text": "conocer",
+					"gloss": {
+						"en": "to know, be familiar with (a person, a place); to meet"
+					}
+				}
+			],
+			"note": {
+				"en": "saber is for facts and information, and with an infinitive for skills: sé nadar. conocer is for people, places and things you are familiar with; with a person it takes a: conozco a tu hermano."
+			},
+			"examples": [
+				{
+					"text": "No ___ dónde vive.",
+					"word": "saber",
+					"fill": "sé",
+					"meaning": {
+						"en": "I don't know where he lives."
+					}
+				},
+				{
+					"text": "¿___ a mi hermano?",
+					"word": "conocer",
+					"fill": "Conoces",
+					"meaning": {
+						"en": "Do you know my brother?"
+					}
+				},
+				{
+					"text": "¿___ nadar?",
+					"word": "saber",
+					"fill": "Sabes",
+					"meaning": {
+						"en": "Can you swim?"
+					}
+				},
+				{
+					"text": "Me gustaría ___ Japón.",
+					"word": "conocer",
+					"meaning": {
+						"en": "I'd like to get to know Japan."
+					}
+				}
+			]
+		},
+		{
+			"id": "por-para",
+			"words": [
+				{
+					"text": "por",
+					"gloss": {
+						"en": "for, by, through (cause, exchange, route)"
+					}
+				},
+				{
+					"text": "para",
+					"gloss": {
+						"en": "for, in order to (purpose, recipient, destination)"
+					}
+				}
+			],
+			"note": {
+				"en": "para points ahead: a purpose (para ser médico), who something is for, a destination, a deadline. por looks at the cause or the means: because of, in exchange for (gracias por), through a place, for a period."
+			},
+			"examples": [
+				{
+					"text": "Este regalo es ___ ti.",
+					"word": "para",
+					"meaning": {
+						"en": "This present is for you."
+					}
+				},
+				{
+					"text": "Gracias ___ tu ayuda.",
+					"word": "por",
+					"meaning": {
+						"en": "Thanks for your help."
+					}
+				},
+				{
+					"text": "Dimos un paseo ___ el parque.",
+					"word": "por",
+					"meaning": {
+						"en": "We went for a walk through the park."
+					}
+				},
+				{
+					"text": "Estudio ___ ser médico.",
+					"word": "para",
+					"meaning": {
+						"en": "I'm studying to become a doctor."
+					}
+				}
+			]
+		},
+		{
+			"id": "pedir-preguntar",
+			"words": [
+				{
+					"text": "pedir",
+					"gloss": {
+						"en": "to ask for, to order, to request"
+					}
+				},
+				{
+					"text": "preguntar",
+					"gloss": {
+						"en": "to ask (a question)"
+					}
+				}
+			],
+			"note": {
+				"en": "pedir is asking for something or for someone to do something, and ordering food. preguntar is asking a question."
+			},
+			"examples": [
+				{
+					"text": "Voy a ___ una pizza.",
+					"word": "pedir",
+					"meaning": {
+						"en": "I'm going to order a pizza."
+					}
+				},
+				{
+					"text": "Le voy a ___ la hora.",
+					"word": "preguntar",
+					"meaning": {
+						"en": "I'm going to ask him the time."
+					}
+				},
+				{
+					"text": "Me ___ dinero prestado.",
+					"word": "pedir",
+					"fill": "pidió",
+					"meaning": {
+						"en": "He asked me to lend him money."
+					}
+				},
+				{
+					"text": "Me ___ cuántos años tenía.",
+					"word": "preguntar",
+					"fill": "preguntó",
+					"meaning": {
+						"en": "He asked me how old I was."
+					}
+				}
+			]
+		},
+		{
+			"id": "llevar-traer",
+			"words": [
+				{
+					"text": "llevar",
+					"gloss": {
+						"en": "to take (away from here, to there)"
+					}
+				},
+				{
+					"text": "traer",
+					"gloss": {
+						"en": "to bring (here, to where the speaker is)"
+					}
+				}
+			],
+			"note": {
+				"en": "traer is moving something towards the speaker, to here. llevar is moving it away, to somewhere else, and also wearing clothes."
+			},
+			"examples": [
+				{
+					"text": "¿Me ___ un vaso de agua, por favor?",
+					"word": "traer",
+					"fill": "traes",
+					"meaning": {
+						"en": "Could you bring me a glass of water, please?"
+					}
+				},
+				{
+					"text": "Voy a ___ a los niños al colegio.",
+					"word": "llevar",
+					"meaning": {
+						"en": "I'm going to take the children to school."
+					}
+				},
+				{
+					"text": "___ el paraguas, que va a llover.",
+					"word": "llevar",
+					"fill": "Llévate",
+					"meaning": {
+						"en": "Take the umbrella, it's going to rain."
+					}
+				},
+				{
+					"text": "Cuando vengas, ___ las fotos.",
+					"word": "traer",
+					"fill": "trae",
+					"meaning": {
+						"en": "When you come, bring the photos."
+					}
+				}
+			]
+		},
+		{
+			"id": "tiempo-vez-hora",
+			"words": [
+				{
+					"text": "tiempo",
+					"gloss": {
+						"en": "time (an amount of time); weather"
+					}
+				},
+				{
+					"text": "vez",
+					"gloss": {
+						"en": "time (one occasion)"
+					}
+				},
+				{
+					"text": "hora",
+					"gloss": {
+						"en": "time (of the clock); hour"
+					}
+				}
+			],
+			"note": {
+				"en": "tiempo is time as an amount (no tengo tiempo) and also the weather. vez is one occasion: tres veces, la primera vez. hora is the time on the clock and the hour."
+			},
+			"examples": [
+				{
+					"text": "No tengo ___ para leer.",
+					"word": "tiempo",
+					"meaning": {
+						"en": "I don't have time to read."
+					}
+				},
+				{
+					"text": "He visto esa película tres ___.",
+					"word": "vez",
+					"fill": "veces",
+					"meaning": {
+						"en": "I've seen that film three times."
+					}
+				},
+				{
+					"text": "¿Qué ___ es?",
+					"word": "hora",
+					"meaning": {
+						"en": "What time is it?"
+					}
+				},
+				{
+					"text": "Es la primera ___ que vengo a Madrid.",
+					"word": "vez",
+					"meaning": {
+						"en": "It's the first time I've come to Madrid."
+					}
+				},
+				{
+					"text": "¿Cuánto ___ llevas aquí?",
+					"word": "tiempo",
+					"meaning": {
+						"en": "How long have you been here?"
+					}
+				}
+			]
+		},
+		{
+			"id": "oir-escuchar",
+			"words": [
+				{
+					"text": "oír",
+					"gloss": {
+						"en": "to hear"
+					}
+				},
+				{
+					"text": "escuchar",
+					"gloss": {
+						"en": "to listen (to)"
+					}
+				}
+			],
+			"note": {
+				"en": "oír is sound reaching your ears. escuchar is listening on purpose: to music, to someone. ¿Me oyes? asks whether the sound reaches you; ¡Escúchame! asks for attention."
+			},
+			"examples": [
+				{
+					"text": "¿Has ___ hablar de este restaurante?",
+					"word": "oír",
+					"fill": "oído",
+					"meaning": {
+						"en": "Have you heard of this restaurant?"
+					}
+				},
+				{
+					"text": "Nunca ___ los consejos de sus padres.",
+					"word": "escuchar",
+					"fill": "escucha",
+					"meaning": {
+						"en": "He never listens to his parents' advice."
+					}
+				},
+				{
+					"text": "Mi abuelo está sordo y ya no ___ nada.",
+					"word": "oír",
+					"fill": "oye",
+					"meaning": {
+						"en": "My grandfather is deaf and can't hear anything any more."
+					}
+				},
+				{
+					"text": "___ con atención, por favor.",
+					"word": "escuchar",
+					"fill": "Escuchad",
+					"meaning": {
+						"en": "Listen carefully, please."
+					}
+				}
+			]
+		},
+		{
+			"id": "tocar-jugar",
+			"words": [
+				{
+					"text": "tocar",
+					"gloss": {
+						"en": "to play (an instrument); to touch"
+					}
+				},
+				{
+					"text": "jugar",
+					"gloss": {
+						"en": "to play (a game, a sport)"
+					}
+				}
+			],
+			"note": {
+				"en": "tocar is playing an instrument (and touching). jugar is playing a game or a sport, usually with a: jugar al fútbol."
+			},
+			"examples": [
+				{
+					"text": "Mi hijo ___ la guitarra.",
+					"word": "tocar",
+					"fill": "toca",
+					"meaning": {
+						"en": "My son plays the guitar."
+					}
+				},
+				{
+					"text": "Los niños ___ al fútbol en el patio.",
+					"word": "jugar",
+					"fill": "juegan",
+					"meaning": {
+						"en": "The children play football in the playground."
+					}
+				},
+				{
+					"text": "¿Sabes ___ el piano?",
+					"word": "tocar",
+					"meaning": {
+						"en": "Can you play the piano?"
+					}
+				},
+				{
+					"text": "Vamos a ___ a las cartas.",
+					"word": "jugar",
+					"meaning": {
+						"en": "Let's play cards."
+					}
+				}
+			]
+		},
+		{
+			"id": "tambien-tampoco",
+			"words": [
+				{
+					"text": "también",
+					"gloss": {
+						"en": "also, too (agreeing with something positive)"
+					}
+				},
+				{
+					"text": "tampoco",
+					"gloss": {
+						"en": "neither, not … either (agreeing with something negative)"
+					}
+				}
+			],
+			"note": {
+				"en": "Agree with a positive statement with también and with a negative one with tampoco: —No me gusta. —A mí tampoco."
+			},
+			"examples": [
+				{
+					"text": "—Me encanta el café. —A mí ___.",
+					"word": "también",
+					"meaning": {
+						"en": "I love coffee. – Me too."
+					}
+				},
+				{
+					"text": "—No me gusta el té. —A mí ___.",
+					"word": "tampoco",
+					"meaning": {
+						"en": "I don't like tea. – Me neither."
+					}
+				},
+				{
+					"text": "Hablo inglés y ___ francés.",
+					"word": "también",
+					"meaning": {
+						"en": "I speak English and also French."
+					}
+				},
+				{
+					"text": "No tengo hambre y ___ tengo sed.",
+					"word": "tampoco",
+					"meaning": {
+						"en": "I'm not hungry, and I'm not thirsty either."
+					}
+				}
+			]
+		},
+		{
+			"id": "hay-estar",
+			"words": [
+				{
+					"text": "haber",
+					"gloss": {
+						"en": "there is, there are (hay: something new, with un, una, numbers or no article)"
+					}
+				},
+				{
+					"text": "estar",
+					"gloss": {
+						"en": "to be (somewhere: a known, definite thing)"
+					}
+				}
+			],
+			"note": {
+				"en": "hay introduces something new: hay un banco aquí, hay leche. estar says where a known, definite thing is: el banco está aquí, tus llaves están en la mesa."
+			},
+			"examples": [
+				{
+					"text": "___ un banco en esta calle.",
+					"word": "haber",
+					"fill": "Hay",
+					"meaning": {
+						"en": "There's a bank on this street."
+					}
+				},
+				{
+					"text": "El banco ___ al lado de la farmacia.",
+					"word": "estar",
+					"fill": "está",
+					"meaning": {
+						"en": "The bank is next to the chemist's."
+					}
+				},
+				{
+					"text": "¿___ leche en la nevera?",
+					"word": "haber",
+					"fill": "Hay",
+					"meaning": {
+						"en": "Is there any milk in the fridge?"
+					}
+				},
+				{
+					"text": "Tus llaves ___ encima de la mesa.",
+					"word": "estar",
+					"fill": "están",
+					"meaning": {
+						"en": "Your keys are on the table."
+					}
+				}
+			]
+		}
+	]
+}

@@ -77,6 +77,7 @@ describe('the drill registry', () => {
 			'translation',
 			'sentence-dictation',
 			'sound-pairs',
+			'similar-words',
 			'articles',
 			'plurals',
 			'cases',
@@ -94,6 +95,7 @@ describe('the drill registry', () => {
 			'translation',
 			'sentence-dictation',
 			'sound-pairs',
+			'similar-words',
 			'genders',
 			'aspect-pairs',
 			'case-endings'
@@ -110,6 +112,7 @@ describe('the drill registry', () => {
 			'translation',
 			'sentence-dictation',
 			'sound-pairs',
+			'similar-words',
 			'genders',
 			'plurals',
 			'verb-forms'
@@ -122,7 +125,13 @@ describe('the drill registry', () => {
 	});
 
 	it('offers Malay its prefix and counting-word drills by its profile, and no other language', () => {
-		expect(availableDrillIds('ms', null)).toEqual(['translation', 'sentence-dictation', 'affixes', 'classifiers']);
+		expect(availableDrillIds('ms', null)).toEqual([
+			'translation',
+			'sentence-dictation',
+			'similar-words',
+			'affixes',
+			'classifiers'
+		]);
 		expect(availableDrillIds('ms-MY', null)).toContain('classifiers');
 		for (const id of ['affixes', 'classifiers']) {
 			for (const language of ['ru', 'pt', 'zh', 'ja', 'id']) expect(DRILL_LANGUAGES[id](language)).toBe(false);
@@ -135,6 +144,7 @@ describe('the drill registry', () => {
 			'translation',
 			'sentence-dictation',
 			'sound-pairs',
+			'similar-words',
 			'particles',
 			'polite-forms',
 			'number-readings'
@@ -151,5 +161,12 @@ describe('the drill registry', () => {
 		expect(availableDrillIds('es', null)).toContain('sound-pairs');
 		expect(availableDrillIds('zh', null)).not.toContain('sound-pairs');
 		expect(availableDrillIds('lt', null)).not.toContain('sound-pairs');
+	});
+
+	it('offers the similar-words drill to the languages with similar-word groups, after the listening drills', () => {
+		for (const language of ['zh', 'zh-Hant', 'ja', 'de', 'en', 'lt', 'ms']) {
+			expect(availableDrillIds(language, null)).toContain('similar-words');
+		}
+		expect(availableDrillIds('fr', null)).not.toContain('similar-words');
 	});
 });

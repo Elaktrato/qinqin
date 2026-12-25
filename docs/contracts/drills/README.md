@@ -28,6 +28,7 @@ across them. Drill work counts in the heatmap, the weekly summary, goals, EXP an
   | hear the tones (contract 211; mode `hear`): `hear-tones` | the tone pair's item (`tones/pairs.json`), its own schedule | `3-4` |
   | hear the pitch (contract 211; mode `hear`): `hear-pitch` | the pitch kind (`pitch/patterns.json`) | `odaka` |
   | sound pairs (contract 302, web `features/practice/soundPairs/`; mode `hear`): `sound-pairs` | the contrast's id in the language's data | `p-pp-ph` |
+  | similar words (contract 309, web `features/practice/similarWords/`; mode `choose`): `similar-words` | the group's id in the language's data | `zhidao-renshi` |
   | der, die or das (German nouns, web `features/practice/articles/`; mode `choose`): `articles` | the noun: `<entryId>` | `5678` |
   | noun gender (Russian nouns, #722, web `features/practice/genders/`; mode `choose`): `genders` | the noun: `<entryId>` | `5678` |
   | aspect pairs (Russian verbs, #722, `features/practice/aspectPairs/`; mode `choose`): `aspect-pairs` | the verb: `<entryId>` | `5678` |
@@ -70,7 +71,7 @@ answer and counts nowhere.
 `registry` in `drills.json` lists the drills a **server counts as activity** and a client offers as an activity
 source (goals, the weekly summary): `tone-pairs` (#180, items and rules in `tones/pairs.json`), `conjugation`
 (#178, `conjugation/`), `measure-words`, `counters`, `counter-readings` (#179, `counters/`), `look-alikes` (#228,
-`lookalikes/`), `translation` (#307, `translation/`), `sentence-dictation` (`dictation/`), `hear-tones` and `hear-pitch` (contract 211, below), `sound-pairs` (contract 302, "Sound pairs" below), `articles` (German der/die/das), `genders`, `aspect-pairs` and
+`lookalikes/`), `translation` (#307, `translation/`), `sentence-dictation` (`dictation/`), `hear-tones` and `hear-pitch` (contract 211, below), `sound-pairs` (contract 302, "Sound pairs" below), `similar-words` (contract 309, "Similar words" below), `articles` (German der/die/das), `genders`, `aspect-pairs` and
 `case-endings` (Russian, #722, "Grammar drills" below), `plurals` (also German) and `verb-forms` (Portuguese, #746, and Spanish,
 #207, "Grammar drills"), `affixes` and `classifiers` (Malay, "Grammar drills"), `particles`, `polite-forms` and `number-readings` (Korean, #209, "Grammar drills"), `cases`, `adjective-endings`, `separable-verbs` and `word-order` (German, "Grammar drills"). Go `drills.IDs` and the web's `DRILL_IDS`
 (`lib/studycore/drills.ts`) must equal it (both decode the fixture).
@@ -283,6 +284,26 @@ question takes the contrast's set at its answers so far modulo its sets; the wor
 are fixed by the item and that count. The word is played with no text through the usual voices, in the workspace language, as it is (no recordings: the
 words are not entries), and the set's words are the choices; then every word of the set can be played side by side.
 Right is grade 3, wrong 1, mode `hear`, with `asked` (the word played) and `given` (the word picked), both as spoken.
+
+### Similar words
+
+A web drill, **`similar-words`**, for each language with similar-word data
+(`apps/web/src/lib/features/practice/similarWords/<language>.json`: `de`, `en`, `es`, `ja`, `ko`, `lt`, `ms`, `pt`,
+`ru`, `zh`; written for the project, CC BY-SA 4.0, reviewed by agents acting as native teachers, `REVIEW.md` beside
+it). A file holds `groups`, each an `id` (the item), two to four `words` (`text` as a dictionary writes it, `hant` for
+a traditional Chinese form, `reading` (pinyin, kana), `gloss`), a `note` on when to use which and `examples`: a
+sentence with one gap `___` (`hant` for traditional Chinese), the group `word` that fills it, the `fill` where the gap
+takes another form of it (German weiß for wissen) and the `meaning`. Glosses and notes are written per interface
+language with English required; a `meaning` needs no English (an English sentence is translated into German and
+Croatian). The texts follow the interface language, else English. Every word is the answer of some example; a file
+with a problem is not used: the drill has no items.
+
+The items are the file's groups, every one a candidate from the start (the learner's cards are not read). A question
+takes the group's example at its answers so far modulo its examples and shows it with its gap and its translation; the
+order of the choices is fixed by the item and that count. A zh-Hant (zh-TW, zh-HK) workspace reads the traditional
+forms. Right is grade 3, wrong 1, mode `choose`, with `asked` (the word that fits) and `given` (the word picked), both
+as the data writes them (simplified Chinese). After the answer the group is shown side by side; an entry page shows
+the groups that have its word (as written or in its traditional form).
 
 ## Schedule (`schedule.json`)
 

@@ -49,6 +49,7 @@ var IDs = []string{
 	"hear-tones",         // hear a word's tones, no text (Chinese)
 	"hear-pitch",         // hear a word's pitch pattern, no text (Japanese)
 	"sound-pairs",        // hear a word among words that differ in one sound (ko, de, ru, es, pt, ja)
+	"similar-words",      // the word of a similar meaning that fits a sentence (zh, ja, de, es, pt, ru, ko, en, lt, ms)
 	"articles",           // der, die or das: the gender of a German noun
 	"genders",            // the gender of a Russian noun (#722)
 	"aspect-pairs",       // a Russian verb's aspect partner (#722)

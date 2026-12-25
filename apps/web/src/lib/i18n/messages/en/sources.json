@@ -36,6 +36,7 @@
 	"sources.credit.lookAlikes": "The look-alike character sets of the Practice drill (Chinese and Japanese: the sets, readings, meanings, example words and notes) are written for qinqin. Reviewed by agents acting as teachers, not yet by a person.",
 	"sources.credit.msGrammarDrills": "The sentences of the Malay verb prefix drill and the counting words with the nouns they count are written for qinqin. Reviewed by agents acting as teachers of Malaysian Malay, not yet by a person.",
 	"sources.credit.ptGrammarDrills": "The articles, person cues and word lists of the Portuguese Practice drills (noun gender, plurals, verb forms) are chosen and written for qinqin; the words, their forms and meanings come from the installed dictionary. Reviewed by agents acting as native European Portuguese teachers, not yet by a person.",
+	"sources.credit.similarWords": "The groups of similar words of the Practice drill and the entry page (their glosses, notes and example sentences) are chosen and written for qinqin. Reviewed by agents acting as native teachers, not yet by a person.",
 	"sources.credit.soundPairs": "The contrasts and word sets of the sound-pair drill (Korean, German, Russian, Spanish, European Portuguese, Japanese) are chosen and written for qinqin. Reviewed by agents acting as native teachers, not yet by a person.",
 	"sources.dictionaries.hint": "Run <code>qinqin seed</code>, or install a dictionary pack, to add meanings and character data.",
 	"sources.dictionaries.loading": "Loading dictionary credits…",

@@ -74,7 +74,7 @@ header and passed to the chosen AI provider, never parsed further and run throug
    is anonymous. Any page served at a name under `localhost` (a developer's own machine) can read what an anonymous client
    can read already, and nothing more without a token.
 2. **Android WebView shell bridge.** The shell loads the server's origin and exposes Capacitor plugins (`ShellPlugin`,
-   `FilesPlugin`, `SharePlugin`, `SpeechPlugin`, `NotificationsPlugin` in
+   `FilesPlugin`, `SharePlugin`, `PrintPlugin`, `SpeechPlugin`, `NotificationsPlugin` in
    `apps/android/android/app/src/main/java/qinqin/shell/`) to that origin and the bundled first-run page only; other
    hosts open in the system browser; `setServer` and `retry` work only from the first-run page
    (`docs/architecture/0010-android-shell-and-native-bridge.md`). An XSS on the server's origin reaches the rest. Other
