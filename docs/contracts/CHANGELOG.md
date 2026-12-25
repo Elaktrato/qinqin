@@ -5,6 +5,17 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Italian, and elided words in a lookup (contract 307)
+
+- **`languages/profiles.json`**: an **`it`** profile (Standard Italian: Latin script, read word by word, folding
+  `diacritics`, gender from the grammar attr, IPA, no compounds) and a new member **`elision`** on every profile, true
+  for Italian: the language writes a word cut short before a vowel with an apostrophe joined to the next word (l'uomo,
+  dell'acqua, c'è) or ends a word with one (po'). Resolve cases `it`, `it-CH`, `IT_it`.
+- **`lemma/README.md`** "Elided words": in such a language an apostrophe (`'`, `’`, `ʼ`) after a letter belongs to the
+  word a lookup sends (the web's `lookupWindow`, the server's `WordSpan`), and a word no entry matches whole is read as
+  its pieces up to each apostrophe, the apostrophe kept with the piece before it as the dictionary writes it (`l'` +
+  `uomo`); segmentation gives each piece as a token. Elsewhere an apostrophe still ends a word.
+
 ## English entries: the US variety and the American IPA (contract 306)
 
 - **`inflection/README.md`**: the entry attr `variety` gains `US` (en-words: a word or spelling of North America only;

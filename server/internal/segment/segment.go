@@ -93,7 +93,7 @@ type Service struct {
 func (s Service) MatchAt(ctx context.Context, language, text string, offset int) (*Match, error) {
 	runes := []rune(text)
 	if lookup.WordMode(language, runes, offset) {
-		start, end := lookup.WordSpan(runes, offset)
+		start, end := lookup.WordSpan(language, runes, offset)
 		parts, err := s.Lookup.Parts(ctx, lookup.LangOf(language), runes, start, end, nil)
 		if err != nil {
 			return nil, fmt.Errorf("segment: %w", err)
@@ -144,7 +144,7 @@ func (s Service) greedy(ctx context.Context, l lookup.Lang, runes []rune) ([]Mat
 	for i := 0; i < len(runes); {
 		if lookup.WordMode(l.Code, runes, i) {
 			// A whole word, or the parts of a compound (lookup word mode).
-			_, end := lookup.WordSpan(runes, i)
+			_, end := lookup.WordSpan(l.Code, runes, i)
 			parts, err := s.Lookup.Parts(ctx, l, runes, i, end, nil)
 			if err != nil {
 				return nil, fmt.Errorf("segment: %w", err)

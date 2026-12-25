@@ -44,7 +44,7 @@ func windowProbes(l Lang, runes []rune, offset int, budget *Budget, c *Cache, re
 	words := WordMode(l.Code, runes, offset)
 	window := runes[offset:min(offset+MaxWindowRunes, len(runes))]
 	if words {
-		_, end := WordSpan(runes, offset)
+		_, end := WordSpan(l.Code, runes, offset)
 		window = runes[offset:end]
 	}
 	limit := MaxWindowWork + MaxCompoundWork
@@ -170,10 +170,11 @@ func (s Service) Prefetch(ctx context.Context, l Lang, text string) error {
 	wins := make([][]rune, len(runes))
 	var hopKeys []string
 	seenHop := map[string]bool{}
+	elision := lang.ProfileOf(l.Code).Elision
 	for i := range runes {
 		// In word mode only words are prefetched: a compound's parts are
 		// read when a word matches nothing whole.
-		if WordMode(l.Code, runes, i) && inWord(runes, i-1) {
+		if WordMode(l.Code, runes, i) && inWord(runes, i-1, elision) {
 			continue
 		}
 		window, probes, ok := windowProbes(l, runes, i, budget, c, true)
@@ -181,6 +182,16 @@ func (s Service) Prefetch(ctx context.Context, l Lang, text string) error {
 			continue
 		}
 		wins[i], windows[i] = window, probes
+		// And the pieces of a word with an apostrophe of a language with
+		// elision (elidedParts: l' and uomo of l'uomo), after the text's
+		// windows (no word mode offset of the text).
+		if elision && WordMode(l.Code, runes, i) {
+			for _, piece := range elidedPieces(window) {
+				if w, ps, ok := windowProbes(l, piece, 0, budget, c, true); ok {
+					wins, windows = append(wins, w), append(windows, ps)
+				}
+			}
+		}
 		if _, ok := words[i]; ok {
 			hopKeys = append(hopKeys, indexKeys(l.Code, window, probes)[1:]...)
 			// The verb forms a Spanish word may be with its pronouns, and the
@@ -302,10 +313,10 @@ func (s Service) prefetchForms(ctx context.Context, l Lang, runes []rune, budget
 	words := map[int]string{}
 	var keys []string
 	for i := range runes {
-		if !WordMode(l.Code, runes, i) || inWord(runes, i-1) || !wordStart(l.Code, runes[i]) {
+		if !WordMode(l.Code, runes, i) || inWord(runes, i-1, lang.ProfileOf(l.Code).Elision) || !wordStart(l.Code, runes[i]) {
 			continue
 		}
-		_, end := WordSpan(runes, i)
+		_, end := WordSpan(l.Code, runes, i)
 		words[i] = lemmaforms.Key(l.Code, string(runes[i:end]))
 		keys = append(keys, words[i])
 	}

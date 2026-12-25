@@ -1,0 +1,128 @@
+package lookup_test
+
+import (
+	"context"
+	"testing"
+
+	"qinqin/internal/dbtest"
+	"qinqin/internal/lookup"
+	"qinqin/internal/pack"
+)
+
+// itWords is a small Italian dictionary (lang.Profile.Elision): elided
+// words as English Wiktionary writes them, with their apostrophe (l', dell',
+// po'), and words written with one inside (aujourd'hui stands for a word an
+// apostrophe does not cut).
+const itWords = `{"entries": [
+ {"written": "l'", "kind": "word", "glosses": ["the (before a vowel)"]},
+ {"written": "dell'", "kind": "word", "glosses": ["of the (before a vowel)"]},
+ {"written": "c'", "kind": "word", "glosses": ["there (before è)"]},
+ {"written": "qu'", "kind": "word", "glosses": ["that (before a vowel)"]},
+ {"written": "po'", "kind": "word", "glosses": ["a bit"]},
+ {"written": "uomo", "kind": "word", "glosses": ["man"]},
+ {"written": "acqua", "kind": "word", "glosses": ["water"]},
+ {"written": "è", "kind": "word", "glosses": ["is"]},
+ {"written": "parola", "kind": "word", "glosses": ["word"]},
+ {"written": "aujourd'hui", "kind": "word", "glosses": ["today"]},
+ {"written": "a", "kind": "word", "glosses": ["to"]}
+]}`
+
+func itService(t *testing.T) lookup.Service {
+	t.Helper()
+	sqlDB := dbtest.Open(t)
+	importPack(t, sqlDB, pack.Manifest{
+		ID: "it-test", Name: "it", Version: "1", Type: "dictionary", Language: "it",
+		License: "CC0-1.0", Attribution: "test", Format: "json",
+	}, "dictionary.json", itWords)
+	return service(sqlDB)
+}
+
+// TestElisionWordSpan: in a language with elision an apostrophe after a
+// letter is part of the word (l'uomo, po'), typographic or not; elsewhere it
+// ends the word.
+func TestElisionWordSpan(t *testing.T) {
+	for _, c := range []struct {
+		language, text string
+		offset         int
+		start, end     int
+	}{
+		{"it", "vedo l'uomo.", 7, 5, 11},
+		{"it", "vedo l’uomo.", 5, 5, 11},
+		{"it", "un po' di pane", 3, 3, 6},
+		{"it", "'parola'", 1, 1, 8},
+		{"it", "l''uomo", 0, 0, 2},
+		{"de", "vedo l'uomo.", 7, 7, 11},
+		{"xd", "Kaiser’s", 0, 0, 6},
+	} {
+		runes := []rune(c.text)
+		if start, end := lookup.WordSpan(c.language, runes, c.offset); start != c.start || end != c.end {
+			t.Errorf("%s %q at %d = [%d,%d), want [%d,%d)", c.language, c.text, c.offset, start, end, c.start, c.end)
+		}
+	}
+}
+
+// TestElidedParts: a word with an apostrophe no entry matches whole is read
+// as its pieces, the apostrophe kept with the piece before it (l' + uomo,
+// dell' + acqua, c' + è), the typographic apostrophe as the typewriter one;
+// the longest run of pieces an entry matches stays one part (qu' +
+// aujourd'hui); a last apostrophe no entry keeps is dropped (parola'), one
+// that an entry keeps is not (po').
+func TestElidedParts(t *testing.T) {
+	s := itService(t)
+	ctx := context.Background()
+	type part struct {
+		start, end int
+		term       string
+	}
+	for _, c := range []struct {
+		text string
+		want []part
+	}{
+		{"l'uomo", []part{{0, 2, "l'"}, {2, 6, "uomo"}}},
+		{"L’uomo", []part{{0, 2, "l'"}, {2, 6, "uomo"}}},
+		{"dell'acqua", []part{{0, 5, "dell'"}, {5, 10, "acqua"}}},
+		{"c'è", []part{{0, 2, "c'"}, {2, 3, "è"}}},
+		{"qu'aujourd'hui", []part{{0, 3, "qu'"}, {3, 14, "aujourd'hui"}}},
+		{"aujourd'hui", []part{{0, 11, "aujourd'hui"}}},
+		{"po'", []part{{0, 3, "po'"}}},
+		{"parola'", []part{{0, 6, "parola"}}},
+		{"l'xyzzy", []part{{0, 2, "l'"}}},
+		{"xyzzy'acqua", []part{{6, 11, "acqua"}}},
+	} {
+		runes := []rune(c.text)
+		start, end := lookup.WordSpan("it", runes, 0)
+		parts, err := s.Parts(ctx, lookup.LangOf("it"), runes, start, end, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var got []part
+		for _, p := range parts {
+			got = append(got, part{p.Start, p.End, p.Results[0].Term})
+		}
+		if len(got) != len(c.want) {
+			t.Errorf("%q = %v, want %v", c.text, got, c.want)
+			continue
+		}
+		for i := range got {
+			if got[i] != c.want[i] {
+				t.Errorf("%q = %v, want %v", c.text, got, c.want)
+				break
+			}
+		}
+	}
+}
+
+// TestElisionLookup: a lookup at either side of the apostrophe answers that
+// piece; the web sends the whole word (lookupWindow.ts wordSpan).
+func TestElisionLookup(t *testing.T) {
+	s := itService(t)
+	if rs := run(t, s, "it", "Vedo l'uomo.", 5); len(rs) == 0 || rs[0].Term != "l'" || rs[0].Start != 5 || rs[0].End != 7 {
+		t.Errorf("l' of l'uomo = %+v", rs)
+	}
+	if rs := run(t, s, "it", "Vedo l’uomo.", 8); len(rs) == 0 || rs[0].Term != "uomo" || rs[0].Start != 7 || rs[0].End != 11 {
+		t.Errorf("uomo of l’uomo = %+v", rs)
+	}
+	if rs := run(t, s, "it", "un po' di pane", 4); len(rs) == 0 || rs[0].Term != "po'" {
+		t.Errorf("po' = %+v", rs)
+	}
+}

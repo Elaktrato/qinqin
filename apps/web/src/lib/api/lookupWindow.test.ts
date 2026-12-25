@@ -69,6 +69,20 @@ describe('wordSpan', () => {
 	});
 });
 
+describe('elided words (profile elision: Italian)', () => {
+	it('keeps an apostrophe after a letter in the word, typographic or not', () => {
+		expect(lookupWindow('it', "Vedo l'uomo.", 8, 16)).toEqual({ window: "l'uomo", at: 3, base: 5 });
+		expect(lookupWindow('it', 'Vedo l’uomo.', 5, 16)).toEqual({ window: 'l’uomo', at: 0, base: 5 });
+		expect(lookupWindow('it', "un po' di pane", 3, 16)).toEqual({ window: "po'", at: 0, base: 3 });
+		expect(lookupWindow('it', "'parola'", 1, 16)).toEqual({ window: "parola'", at: 0, base: 1 });
+	});
+
+	it('ends the word at an apostrophe in other languages, and keeps one apostrophe only', () => {
+		expect(lookupWindow('de', "Vedo l'uomo.", 8, 16)).toEqual({ window: 'uomo', at: 1, base: 7 });
+		expect(wordSpan(Array.from("l''uomo"), 0, true)).toEqual({ start: 0, end: 2 });
+	});
+});
+
 describe('wordMode', () => {
 	it('is on for alphabetic letters outside Chinese and Japanese', () => {
 		expect(wordMode('de', 'ä')).toBe(true);

@@ -214,6 +214,27 @@ word in a window of 12 code points, every prefix deinflected by the `ko-lemma` t
   `compounds: false`, Portuguese) only a whole match counts, so only the whole word is probed (as written, in lower
   case, capitalised, each with its deinflections): no work goes to its prefixes.
 
+## Elided words
+
+A language whose profile has **`elision`** (`languages/profiles.json`; Italian) writes a word cut short before a vowel
+with an apostrophe joined to the next word (*l'uomo*, *dell'acqua*, *c'è*, *un'amica*) or ends a word with one (*po'*,
+*di'*). The dictionaries write such a word with its apostrophe, as its own headword (*l'*, *dell'*, *po'*:
+`server/internal/lookup/words.go`, `elidedParts`).
+
+- **The word**: in word mode an apostrophe — `'` (U+0027), `’` (U+2019) or `ʼ` (U+02BC) — right after a letter
+  belongs to the word (`WordSpan`, the web's `wordSpan` in `lookupWindow.ts`): *l'uomo* and *po'* are one word each,
+  *l''uomo* ends after the first apostrophe, and a leading apostrophe (*'ndrangheta*) is not part of it. In every other
+  language an apostrophe ends the word, as before.
+- **Probes** write every apostrophe as `'`: *l’uomo* finds *l'*.
+- **A whole match first**: the word is looked up whole, as any word (*aujourd'hui*, *po'*).
+- **The pieces**: a word no entry matches whole is cut after each apostrophe followed by a letter, the apostrophe
+  kept with the piece before it (*l'* | *uomo*, *dell'* | *acqua*, *qu'* | *aujourd'* | *hui*). From the first piece
+  on, the longest run of pieces that an entry matches whole is a part (*qu'* + *aujourd'hui*); a piece that starts no
+  matching run is skipped (no part: *xyzzy'acqua* gives only *acqua*). A run that ends the word in an apostrophe is
+  also tried without it, so a closing quotation mark is dropped (*'parola'* finds *parola*). A word of more than
+  **6** pieces is read whole only. A lookup answers the part under its offset; segmentation (`/api/segment`) gives
+  each part as a token, and prefetches the pieces with the word.
+
 ## Separable verbs
 
 In a German main clause a separable verb leaves its particle at the end of the clause: "Er **steht** um sieben

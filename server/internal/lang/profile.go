@@ -99,6 +99,15 @@ type Profile struct {
 	// written with it (lemma/README.md, "Separable verbs"); the client sends
 	// the clause around the word. Empty elsewhere.
 	SeparableParticles []string `json:"separableParticles"`
+	// Elision: the language writes a word cut short before a vowel with an
+	// apostrophe and joins it to the next word (Italian l'uomo, dell'acqua,
+	// c'è; French l'homme, qu'il, j'ai), or ends a word with one (Italian
+	// po', di'). In word mode an apostrophe (', ’ or ʼ) after a letter is
+	// part of the word, and a word no entry matches whole is read as its
+	// pieces up to each apostrophe, the apostrophe kept with the piece before
+	// it, as the dictionary writes it (l', dell'); a last apostrophe no entry
+	// keeps is dropped (lemma/README.md, "Elided words").
+	Elision bool `json:"elision"`
 }
 
 // The foldings of a profile (#709, docs/contracts/languages/stress.json).
@@ -202,6 +211,7 @@ var Profiles = []Profile{
 	{Code: "pt", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: []string{FoldDiacritics, FoldAO1990}, GenderAid: GenderGrammar, WordCounts: true, Translation: true, GrammarDrills: []string{"genders", "plurals", "verb-forms"}, Clitics: ptClitics, IPA: true, SeparableParticles: noParticles},
 	{Code: "lt", Script: ScriptLatin, Readings: []string{ReadingStress}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: []string{FoldAccents, FoldDiacritics}, GenderAid: GenderGrammar, WordCounts: true, Translation: true, GrammarDrills: noDrills, Clitics: noClitics, SeparableParticles: noParticles},
 	{Code: "ms", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: noFolding, WordCounts: true, Translation: true, GrammarDrills: []string{"affixes", "classifiers"}, Clitics: noClitics, SeparableParticles: noParticles},
+	{Code: "it", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: []string{FoldDiacritics}, GenderAid: GenderGrammar, WordCounts: true, Translation: true, GrammarDrills: noDrills, Clitics: noClitics, IPA: true, SeparableParticles: noParticles, Elision: true},
 	{Code: "en", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: []string{FoldDiacritics}, WordCounts: true, GrammarDrills: noDrills, Clitics: noClitics, IPA: true, SeparableParticles: noParticles},
 	{Code: "*", Script: ScriptOther, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: noFolding, Compounds: true, GrammarDrills: noDrills, Clitics: noClitics, SeparableParticles: noParticles},
 }
