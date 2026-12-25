@@ -25,6 +25,10 @@ const (
 	maxPrior = 100.0
 )
 
+// minNameLines is how many German and Croatian translation lines a lower-case word spelled like a personal name needs
+// to take the list's count of that spelling.
+const minNameLines = 3
+
 // freqStats counts the list's rows.
 type freqStats struct {
 	lines, bad, matched, shared, unmatched int
@@ -103,13 +107,14 @@ func freqTargets(lx *lexicon) map[string]*freqForm {
 	}
 	// The list is in lower case: bestSpelling picks the spelling of a form that takes its count.
 	spellings := map[string][]string{}
-	weight := map[string]int{}
+	weight, lines := map[string]int{}, map[string]int{}
 	for _, l := range lx.lemmas {
 		k := strings.ToLower(l.word)
 		if !slices.Contains(spellings[k], l.word) {
 			spellings[k] = append(spellings[k], l.word)
 		}
 		weight[l.word] += len(l.translations) + len(l.senses)
+		lines[l.word] += len(l.translations)
 	}
 	// The list splits a negative contraction at its apostrophe (don't: don, t): the first part counts for its verb,
 	// not for the headword spelled so (to don a coat).
@@ -126,6 +131,11 @@ func freqTargets(lx *lexicon) map[string]*freqForm {
 		best := bestSpelling(spellings[k], weight)
 		if k == "i" {
 			best = "I"
+		}
+		// The list's count of a first name (john, harry, eric) is the name's, not a rare word's spelled so; a word
+		// with a few German and Croatian lines (tom, ray, will, hope) keeps it.
+		if lx.names[k] > 0 && best == k && lines[k] < minNameLines {
+			best = ""
 		}
 		// A single letter other than a and I is list noise (l for a misread I, o, c), not the letter's name.
 		if l.word == best && (utf8.RuneCountInString(l.word) > 1 || k == "a" || k == "i") {

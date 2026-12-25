@@ -925,7 +925,8 @@ German or Croatian line:
   senses and German and Croatian translation lines (*English*, *China*, *August*; but *death*, not the personified
   *Death*), an initialism yields to any other spelling (*to*, not *TO*) and takes no inflected form of another word (*met* is
   *meet*'s, not *MET*'s), and single letters other than *a* and *I* count for nothing (the list's *l* is mostly a
-  misread *I*). The forms of a word whose meanings are
+  misread *I*). A first name's spelling (*john*, *harry*) counts for the lower-case word only when that word has at
+  least three German and Croatian translation lines (*tom*, *will*, *hope*). The forms of a word whose meanings are
   all slang (*came* of *cum*) and the parts after a contraction's apostrophe (*t* of *don't*) count for nothing. The list splits negative contractions
   (*don't*: *don*, *t*); their first part counts for its verb (*do*; *won*, mostly from *won't*, for *will*). The Top 500/1000/2000
   decks leave out the words labelled `US`, as Portuguese leaves out Brazilian ones.
