@@ -1,0 +1,978 @@
+[
+	{
+		"id": "b2-match-texts-0001",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Projektmanagement kompakt\nBerufsbegleitender Zertifikatskurs, ausschließlich online. Live-Sitzungen dienstags und donnerstags von 19 bis 21 Uhr, Aufzeichnungen stehen danach zur Verfügung. Dauer: 12 Wochen, Gebühr 890 Euro, Ratenzahlung möglich. Ein abgeschlossenes Studium oder eine Berufsausbildung wird vorausgesetzt. Akademie Lindner, Anmeldung über unsere Website.",
+			"Buchhaltung für Einsteigerinnen und Einsteiger\nSamstags von 9 bis 15 Uhr in unseren Räumen am Hauptbahnhof Kassel. Keine Vorkenntnisse nötig. Der Kurs umfasst acht Termine und schließt mit einer Prüfung der Industrie- und Handelskammer ab. Die Kosten können über einen Bildungsgutschein der Arbeitsagentur übernommen werden. Bildungswerk Nordhessen.",
+			"Führen ohne Vorgesetztenrolle\nSeminar für Fachkräfte, die Projekte leiten, aber kein eigenes Team haben. Zwei Tage in Präsenz, 14. und 15. März, jeweils 9 bis 17 Uhr, Tagungshotel Seeblick, Konstanz. 640 Euro inklusive Mittagessen. Viele Arbeitgeber übernehmen die Kosten – fragen Sie in Ihrer Personalabteilung nach.",
+			"Excel für Fortgeschrittene – Selbstlernkurs\nVideokurs mit 40 kurzen Lektionen, die Sie jederzeit und in Ihrem eigenen Tempo bearbeiten. Keine festen Termine, kein Abschlusszertifikat. Einmalig 49 Euro, Zugang für ein Jahr. Grundkenntnisse in Excel sollten vorhanden sein. Bei Fragen hilft unser Support per E-Mail.",
+			"Deutsch für den Beruf (Niveau C1)\nVorbereitung auf die Kommunikation im Büro: Telefonate, Besprechungen, E-Mails. Online, montags und mittwochs von 18.30 bis 20 Uhr, Start im April. Für Teilnehmende mit Wohnsitz in Bayern ist der Kurs kostenlos. Ein Einstufungstest vor Kursbeginn ist verpflichtend. Sprachinstitut Weber, München.",
+			"Weiterbildung zur Praxisanleitung in der Pflege\n300 Stunden, Unterricht in Vollzeit über drei Monate in Bremen, Praxisphasen in Ihrer eigenen Einrichtung. Voraussetzung: mindestens ein Jahr Berufserfahrung als Pflegefachkraft. Der Abschluss ist bundesweit anerkannt. Infotag am 6. Februar um 16 Uhr, ohne Anmeldung.",
+			"Programmieren mit Python – Abendkurs\nFür Berufstätige ohne Vorkenntnisse. In Präsenz, jeden Donnerstag von 18 bis 21 Uhr, Volkshochschule Leipzig, Raum 204. 15 Abende, 260 Euro, ermäßigt 180 Euro für Studierende und Arbeitsuchende. Bitte bringen Sie Ihren eigenen Laptop mit."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0001-1",
+				"stem": "Mirela arbeitet tagsüber in einem Hotel in Nürnberg und möchte ihr Deutsch für Gespräche im Büro verbessern. Sie kann nur abends und von zu Hause aus lernen.",
+				"answer": 4,
+				"explanation": {
+					"en": "'Deutsch für den Beruf' is online in the evening and free for people living in Bavaria, and Nuremberg is in Bavaria.",
+					"hr": "„Deutsch für den Beruf“ održava se online navečer i besplatan je za stanovnike Bavarske, a Nürnberg je u Bavarskoj."
+				}
+			},
+			{
+				"id": "b2-match-texts-0001-2",
+				"stem": "Herr Schulte hat eine kaufmännische Ausbildung und möchte ein Zertifikat in Projektmanagement erwerben. Wegen seiner Kinder kann er an keinem Kurs vor Ort teilnehmen.",
+				"answer": 0,
+				"explanation": {
+					"en": "'Projektmanagement kompakt' gives a certificate, is held only online and requires a vocational training, which he has. The leadership seminar takes place on site.",
+					"hr": "„Projektmanagement kompakt“ daje certifikat, održava se samo online i traži stručno obrazovanje, koje on ima. Seminar o vođenju održava se uživo."
+				}
+			},
+			{
+				"id": "b2-match-texts-0001-3",
+				"stem": "Agnieszka ist seit zwei Jahren Pflegefachkraft und möchte künftig Auszubildende in ihrer Klinik anleiten. Ihr Arbeitgeber würde sie dafür drei Monate freistellen.",
+				"answer": 5,
+				"explanation": {
+					"en": "The 'Praxisanleitung' course is for nurses with at least one year of experience and runs full-time for three months.",
+					"hr": "Tečaj „Praxisanleitung“ namijenjen je medicinskim sestrama s najmanje godinu dana iskustva i traje tri mjeseca u punom radnom vremenu."
+				}
+			},
+			{
+				"id": "b2-match-texts-0001-4",
+				"stem": "Tarek ist arbeitslos und hat noch nie in der Buchhaltung gearbeitet. Er sucht einen Kurs mit einem anerkannten Abschluss, dessen Kosten die Arbeitsagentur übernehmen kann.",
+				"answer": 1,
+				"explanation": {
+					"en": "The bookkeeping course needs no previous knowledge, ends with an exam of the chamber of commerce and can be paid with a voucher from the employment agency. The Python course only offers a discount and no recognised qualification.",
+					"hr": "Tečaj knjigovodstva ne traži predznanje, završava ispitom gospodarske komore i može se platiti vaučerom zavoda za zapošljavanje. Tečaj Pythona nudi samo popust, a ne priznatu kvalifikaciju."
+				}
+			},
+			{
+				"id": "b2-match-texts-0001-5",
+				"stem": "Lena möchte ihre Excel-Kenntnisse vertiefen. Sie hat sehr unregelmäßige Arbeitszeiten, braucht kein Zertifikat und will möglichst wenig ausgeben.",
+				"answer": 3,
+				"explanation": {
+					"en": "The Excel video course has no fixed dates and costs only 49 euros; it gives no certificate, but Lena does not need one.",
+					"hr": "Videotečaj Excela nema fiksnih termina i stoji samo 49 eura; ne daje certifikat, ali Leni on ni ne treba."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0002",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Orientierungspraktikum Pflege\nDu weißt noch nicht, ob ein Pflegeberuf zu dir passt? Bei uns kannst du vier Wochen lang auf einer Station mitarbeiten, auch direkt nach dem Schulabschluss. Mindestalter 16 Jahre. Das Praktikum wird mit 450 Euro vergütet. Klinikum Oldenburg, Abteilung Ausbildung.",
+			"Praktikum im Marketing\nEin mittelständischer Möbelhersteller in Bielefeld sucht ab sofort eine Praktikantin oder einen Praktikanten für sechs Monate. Sie unterstützen uns bei Social-Media-Kampagnen und Messen. Nur als Pflichtpraktikum im Rahmen eines Studiums, Vergütung 1.200 Euro monatlich. Gute Englischkenntnisse sind erforderlich. Bewerbungen bitte nur online.",
+			"Schülerpraktikum in der Tierarztpraxis\nWir bieten Schülerinnen und Schülern ab 15 Jahren ein zweiwöchiges Praktikum in den Osterferien. Ihr begleitet unser Team in der Sprechstunde und lernt den Alltag einer Kleintierpraxis kennen. Keine Vergütung. Tierarztpraxis Dr. Yıldız, Hannover-Linden. Kurze Bewerbung mit Lebenslauf per E-Mail.",
+			"Redaktionspraktikum beim Lokalradio\nDrei Monate, Beginn jeweils im Januar, April, Juli und Oktober. Du recherchierst Themen, führst Interviews und sprichst eigene Beiträge. Erste journalistische Erfahrungen, etwa bei einer Schülerzeitung, sind erwünscht. Auch für Personen ohne Studium geeignet. Monatlich 600 Euro. Radio Elbwelle, Dresden.",
+			"Ingenieurpraktikum Erneuerbare Energien\nFür Studierende der Elektrotechnik oder des Maschinenbaus ab dem 5. Semester. Mitarbeit bei der Planung von Solaranlagen. Dauer: vier bis sechs Monate in Vollzeit, in Freiburg. Vergütung nach Tarif, Unterstützung bei der Wohnungssuche. Auf Wunsch betreuen wir auch Ihre Abschlussarbeit.",
+			"Praktikum im Museum – auch in Teilzeit\nDas Stadtmuseum Augsburg sucht Unterstützung bei der Vorbereitung einer Ausstellung zur Industriegeschichte. Zwei bis drei Tage pro Woche, Dauer nach Absprache, mindestens acht Wochen. Geeignet für Studierende der Geschichte oder Kunstgeschichte. Aufwandsentschädigung 300 Euro im Monat.",
+			"Internationales Praktikum in Wien\nEine Organisation für Jugendaustausch sucht für den Sommer (Juli bis September) Verstärkung im Büro. Aufgaben: Betreuung von Gruppen, Organisation von Ausflügen. Voraussetzung: Deutsch und mindestens eine weitere Fremdsprache fließend, Alter 18 bis 30. Eine Unterkunft wird gestellt, Taschengeld 400 Euro."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0002-1",
+				"stem": "Jonas hat gerade das Abitur gemacht und noch kein Studium begonnen. Er schreibt seit Jahren für die Schülerzeitung und möchte ab Herbst bezahlte Erfahrung im Journalismus sammeln.",
+				"answer": 3,
+				"explanation": {
+					"en": "The radio internship starts in October too, is paid and is 'auch für Personen ohne Studium geeignet'.",
+					"hr": "Praksa na radiju počinje i u listopadu, plaćena je i „auch für Personen ohne Studium geeignet“, dakle i za osobe bez studija."
+				}
+			},
+			{
+				"id": "b2-match-texts-0002-2",
+				"stem": "Elif studiert Kunstgeschichte und arbeitet nebenbei in einem Café. Sie sucht ein Praktikum, das sie neben ihrem Job an wenigen Tagen pro Woche machen kann.",
+				"answer": 5,
+				"explanation": {
+					"en": "The museum internship is for students of art history and takes only two or three days a week.",
+					"hr": "Praksa u muzeju namijenjena je studentima povijesti umjetnosti i traje samo dva do tri dana tjedno."
+				}
+			},
+			{
+				"id": "b2-match-texts-0002-3",
+				"stem": "Marko studiert Maschinenbau im siebten Semester. Er kann in Vollzeit arbeiten und möchte im Praktikum auch Betreuung für seine Bachelorarbeit bekommen.",
+				"answer": 4,
+				"explanation": {
+					"en": "The engineering internship is for mechanical engineering students from the 5th semester, full-time, and they also supervise final theses ('Abschlussarbeit').",
+					"hr": "Inženjerska praksa je za studente strojarstva od 5. semestra, u punom radnom vremenu, a nude i mentorstvo za završni rad („Abschlussarbeit“)."
+				}
+			},
+			{
+				"id": "b2-match-texts-0002-4",
+				"stem": "Sofia ist 24, spricht neben Deutsch fließend Spanisch und Italienisch und möchte die Sommermonate im Ausland verbringen, ohne für eine Wohnung bezahlen zu müssen.",
+				"answer": 6,
+				"explanation": {
+					"en": "The Vienna internship is in summer, asks for German and another fluent language, ages 18 to 30, and accommodation is provided.",
+					"hr": "Praksa u Beču je ljeti, traži njemački i još jedan tečno govoreni jezik, dob od 18 do 30 godina, a smještaj je osiguran."
+				}
+			},
+			{
+				"id": "b2-match-texts-0002-5",
+				"stem": "Leonie ist 15 und überlegt, später mit Tieren zu arbeiten. Sie möchte in den Schulferien ein kurzes Praktikum machen.",
+				"answer": 2,
+				"explanation": {
+					"en": "The vet practice takes pupils 'ab 15 Jahren' for two weeks in the Easter holidays. The nursing internship requires an age of at least 16.",
+					"hr": "Veterinarska ordinacija prima učenike „ab 15 Jahren“ na dva tjedna za uskrsnih praznika. Praksa u njezi traži najmanje 16 godina."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0003",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Coworking mit Kinderbetreuung\nArbeiten, während Ihr Kind nebenan betreut wird: Unsere Erzieherinnen kümmern sich vormittags von 8.30 bis 12.30 Uhr um Kinder zwischen einem und sechs Jahren. Arbeitsplatz und Betreuung kosten zusammen 35 Euro pro Vormittag. Bitte frühzeitig reservieren. Familienwerkstatt Mainz-Neustadt.",
+			"Kreativraum Südstadt\nFür Designerinnen, Fotografen und Handwerker: große Tische, ein Fotostudio und eine kleine Werkstatt mit Lasercutter. Mitgliedschaft ab 150 Euro monatlich, Geräte nach Einweisung nutzbar. Am letzten Freitag im Monat treffen sich alle Mitglieder zum gemeinsamen Abendessen. Nürnberg, Südstadt.",
+			"Coworking im Grünen\nIn einem alten Bauernhof eine Stunde von Berlin entfernt. Arbeitsplätze mit Glasfaser, Unterkunft in Doppelzimmern, Verpflegung mit Produkten aus der Region. Nur wochenweise buchbar, ab 420 Euro pro Person inklusive Übernachtung. Ideal für Teams, die konzentriert an einem Projekt arbeiten wollen.",
+			"Business Center Messeplatz\nRepräsentative Geschäftsadresse, Empfangsservice und Postannahme für Ihr Unternehmen. Arbeitsplätze im Großraumbüro ab 25 Euro pro Tag, Konferenzraum für bis zu 20 Personen mit Technik. Montag bis Samstag von 7 bis 22 Uhr. Direkt an der U-Bahn, fünf Minuten zur Messe. Frankfurt am Main.",
+			"Lernen und Arbeiten im Café Seite\nIm ersten Stock unseres Cafés stehen zwölf Arbeitsplätze zur Verfügung. Keine Mitgliedschaft nötig: Sie zahlen 4 Euro pro Stunde, ein Getränk ist enthalten. Studierende bekommen 25 Prozent Rabatt. Täglich von 9 bis 19 Uhr, auch am Wochenende. Göttingen, Weender Straße.",
+			"Coworking am Hafen\nOffene Arbeitsplätze in einem renovierten Speicher mit Blick aufs Wasser. Geöffnet Montag bis Freitag von 8 bis 20 Uhr. Tageskarte 18 Euro, Monatskarte 190 Euro. Schnelles WLAN, Kaffee und Tee inklusive. Besprechungsräume können stundenweise gebucht werden. Haustiere sind leider nicht erlaubt. Kiel, Kaistraße 8.",
+			"Das Büro um die Ecke\nKleiner Coworking-Space im Wohnviertel, mit Chipkarte rund um die Uhr zugänglich. Nur Monatsmitgliedschaften (220 Euro), dafür mit festem Schreibtisch und abschließbarem Schrank. Hunde sind bei uns willkommen. Ruhige Atmosphäre, Telefonate bitte in der Telefonbox. Münster, Kreuzviertel."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0003-1",
+				"stem": "Henrik ist selbstständiger Übersetzer in Münster. Er arbeitet oft spät in der Nacht und möchte seinen Hund mitbringen.",
+				"answer": 6,
+				"explanation": {
+					"en": "'Das Büro um die Ecke' is open around the clock and dogs are welcome. The space at the harbour closes at 8 pm and allows no pets.",
+					"hr": "„Das Büro um die Ecke“ otvoren je non-stop i psi su dobrodošli. Prostor u luci zatvara se u 20 sati i ne dopušta kućne ljubimce."
+				}
+			},
+			{
+				"id": "b2-match-texts-0003-2",
+				"stem": "Nadia ist Studentin und will am Sonntag ein paar Stunden in Ruhe an ihrer Hausarbeit schreiben, ohne irgendwo Mitglied zu werden.",
+				"answer": 4,
+				"explanation": {
+					"en": "The café workspace is open 'täglich … auch am Wochenende', needs no membership and gives students a discount. The business centre is closed on Sundays.",
+					"hr": "Radni prostor u kafiću otvoren je „täglich … auch am Wochenende“, ne traži članstvo i daje studentima popust. Poslovni centar nedjeljom ne radi."
+				}
+			},
+			{
+				"id": "b2-match-texts-0003-3",
+				"stem": "Katarzyna ist Grafikdesignerin. Für ihre Arbeit braucht sie ein Fotostudio, und sie möchte gern andere Kreative kennenlernen.",
+				"answer": 1,
+				"explanation": {
+					"en": "'Kreativraum Südstadt' has a photo studio and a monthly dinner for all members, where she can meet other creative people.",
+					"hr": "„Kreativraum Südstadt“ ima fotostudio i mjesečnu zajedničku večeru za sve članove, gdje može upoznati druge kreativce."
+				}
+			},
+			{
+				"id": "b2-match-texts-0003-4",
+				"stem": "Ein Start-up mit fünf Leuten möchte eine Woche lang außerhalb der Stadt gemeinsam an einer neuen App arbeiten und dort auch übernachten.",
+				"answer": 2,
+				"explanation": {
+					"en": "'Coworking im Grünen' is on a farm outside Berlin, is booked by the week and includes accommodation, ideal for teams.",
+					"hr": "„Coworking im Grünen“ nalazi se na seoskom imanju izvan Berlina, rezervira se na tjedan i uključuje smještaj, idealno za timove."
+				}
+			},
+			{
+				"id": "b2-match-texts-0003-5",
+				"stem": "Herr Brandt ist alleinerziehend. Sein Sohn ist drei Jahre alt und hat noch keinen Kitaplatz. Er möchte morgens ein paar Stunden arbeiten.",
+				"answer": 0,
+				"explanation": {
+					"en": "The coworking space with childcare looks after children aged one to six in the morning while the parent works next door.",
+					"hr": "Coworking s čuvanjem djece prijepodne brine o djeci od jedne do šest godina dok roditelj radi u susjednoj prostoriji."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0004",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Tandem beim Laufen\nDie Laufgruppe „Sprachsprint“ trifft sich samstags um 9 Uhr am Eingang des Stadtparks in Hamburg-Winterhude. Wir laufen in Paaren eine Stunde, die erste Hälfte auf Deutsch, die zweite in der Sprache der Partnerin oder des Partners. Viele unserer Mitglieder kommen aus Spanien und Lateinamerika. Teilnahme kostenlos.",
+			"Italienisch gegen Deutsch – für Familien\nWir sind eine italienische Familie mit zwei Kindern (5 und 8) und suchen eine deutsche Familie für gemeinsame Ausflüge am Wochenende. Die Kinder sollen spielerisch die andere Sprache lernen, wir Eltern natürlich auch. Wohnort: Stuttgart-West. Kontakt über die Pinnwand im Familienzentrum.",
+			"Tandemprogramm der Universität Leipzig\nDas Sprachenzentrum vermittelt Tandempaare für ein Semester, in über 30 Sprachen. Das Angebot gilt nur für eingeschriebene Studierende und Beschäftigte der Universität. Zum Programm gehören ein Einführungstreffen und zwei gemeinsame Ausflüge. Anmeldung bis 15. Oktober über das Online-Formular.",
+			"Kroatisch lernen – Deutsch üben\nIch bin Ivana, 29, Ärztin aus Split, und arbeite seit Kurzem in einer Klinik in Graz. Für die Arbeit brauche ich mehr Sicherheit im Deutschen, vor allem beim Telefonieren. Ich biete Kroatisch für Anfänger und Fortgeschrittene an. Am besten am Wochenende, gern auch bei einem Spaziergang.",
+			"Tandempartnerin gesucht!\nIch heiße Yuki, komme aus Osaka und studiere seit Oktober in Heidelberg. Ich möchte mein Deutsch verbessern und biete dafür Japanisch an. Am liebsten treffen wir uns einmal pro Woche nachmittags in einem Café in der Altstadt. Schreib mir einfach über das Schwarze Brett der Uni.",
+			"Sprachcafé international\nJeden ersten Mittwoch im Monat ab 19 Uhr in der Stadtbibliothek Bochum. An Thementischen wird Englisch, Französisch, Spanisch, Türkisch und Arabisch gesprochen. Keine Anmeldung, kein Eintritt, alle Niveaus willkommen. Getränke gibt es gegen eine kleine Spende.",
+			"Online-Tandem Portugiesisch – Deutsch\nEhemaliger Lehrer aus Porto (62) sucht Gesprächspartner für Videotelefonate, zweimal pro Woche je eine Stunde, abends nach deutscher Zeit. Ich spreche schon gut Deutsch und möchte vor allem über Literatur und Geschichte diskutieren. Fortgeschrittene Portugiesischkenntnisse wären schön. Kontakt über das Tandemportal, Nutzername Ribeiro62."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0004-1",
+				"stem": "Thomas lebt in Graz und plant im Sommer eine Radtour durch Dalmatien. Dafür möchte er ein bisschen die Landessprache lernen, unter der Woche hat er aber keine Zeit.",
+				"answer": 3,
+				"explanation": {
+					"en": "Ivana lives in Graz, offers Croatian, the language of Dalmatia, also for beginners, and prefers meeting at the weekend.",
+					"hr": "Ivana živi u Grazu, nudi hrvatski, jezik Dalmacije, i za početnike, a najradije se sastaje vikendom."
+				}
+			},
+			{
+				"id": "b2-match-texts-0004-2",
+				"stem": "Frau Kessler spricht Portugiesisch auf C1-Niveau und liest gern Romane. Tagsüber arbeitet sie, und sie möchte sich lieber am Bildschirm als persönlich treffen.",
+				"answer": 6,
+				"explanation": {
+					"en": "The teacher from Porto wants evening video calls, discussions about literature and partners with advanced Portuguese, which suits someone who works during the day and prefers meeting on screen.",
+					"hr": "Bivši učitelj iz Porta želi večernje videopozive, razgovore o književnosti i partnere s naprednim znanjem portugalskog, što odgovara osobi koja danju radi i radije se sastaje preko ekrana."
+				}
+			},
+			{
+				"id": "b2-match-texts-0004-3",
+				"stem": "Familie Hoffmann aus Stuttgart möchte, dass ihre Tochter früh eine Fremdsprache kennenlernt. Am Wochenende sind sie gern gemeinsam unterwegs.",
+				"answer": 1,
+				"explanation": {
+					"en": "The Italian family in Stuttgart looks for a German family for weekend trips so that the children learn the other language through play.",
+					"hr": "Talijanska obitelj u Stuttgartu traži njemačku obitelj za izlete vikendom kako bi djeca kroz igru učila drugi jezik."
+				}
+			},
+			{
+				"id": "b2-match-texts-0004-4",
+				"stem": "Ali wohnt in Bochum und möchte sein Französisch auffrischen. Er hat keine Lust auf regelmäßige Verabredungen und will sich nicht vorher anmelden.",
+				"answer": 5,
+				"explanation": {
+					"en": "The 'Sprachcafé' in Bochum has a French table, needs no registration and is a drop-in event without a fixed partner or set appointments, so he can come whenever he likes.",
+					"hr": "„Sprachcafé“ u Bochumu ima stol za francuski, ne traži prijavu i nema stalnog partnera ni dogovorenih termina, pa može doći kad god želi."
+				}
+			},
+			{
+				"id": "b2-match-texts-0004-5",
+				"stem": "Daniel treibt gern Sport, lebt in Hamburg und möchte am Wochenende seine Spanischkenntnisse anwenden.",
+				"answer": 0,
+				"explanation": {
+					"en": "The running group meets on Saturdays in Hamburg, and many members come from Spain and Latin America, so he can speak Spanish while running.",
+					"hr": "Trkačka grupa sastaje se subotom u Hamburgu, a mnogi članovi dolaze iz Španjolske i Latinske Amerike, pa može govoriti španjolski dok trči."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0005",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Lesepatinnen und Lesepaten gesucht\nDie Grundschule am Rosenhügel in Essen sucht Freiwillige, die einmal pro Woche vormittags mit einzelnen Kindern lesen. Pädagogische Erfahrung ist nicht nötig, wohl aber Geduld und Freude am Vorlesen. Ein erweitertes Führungszeugnis muss vorgelegt werden; die Kosten dafür übernimmt die Schule.",
+			"Fahrradwerkstatt sucht Unterstützung\nIn unserer offenen Werkstatt reparieren wir gespendete Fahrräder für Menschen mit wenig Geld. Wir treffen uns dienstags von 17 bis 20 Uhr. Handwerkliche Kenntnisse sind von Vorteil; wer noch lernen möchte, ist ebenfalls willkommen. Werkzeug ist vorhanden. Initiative „Rad für alle“, Bremen-Neustadt.",
+			"Besuchsdienst im Seniorenheim\nViele unserer Bewohnerinnen und Bewohner bekommen selten Besuch. Wer hat Lust, regelmäßig zum Vorlesen, Spielen oder Spazierengehen vorbeizukommen? Die Zeiten sind frei wählbar, auch am Wochenende. Mindestalter 16 Jahre. Eine kurze Schulung zu Beginn ist Pflicht. Haus am Stadtpark, Rostock.",
+			"Helfende Hände für die Tafel\nWir verteilen gespendete Lebensmittel an Menschen mit geringem Einkommen. Gesucht werden Fahrerinnen und Fahrer mit Führerschein Klasse B, die freitags von 8 bis 12 Uhr Waren bei Supermärkten abholen. Ein Transporter wird gestellt. Tafel Würzburg e. V., Lager in der Industriestraße.",
+			"Naturschutz am Wochenende\nDie Naturschutzgruppe Lüneburg pflegt Streuobstwiesen und baut Nistkästen für Vögel. Die Einsätze finden an einem Samstag im Monat statt, von 10 bis 15 Uhr, mit gemeinsamem Mittagessen. Familien mit Kindern sind herzlich eingeladen. Bitte feste Schuhe und Arbeitshandschuhe mitbringen.",
+			"Ehrenamtliche Sprachmittlerinnen und Sprachmittler\nDas Integrationsbüro der Stadt Duisburg sucht Menschen, die Arabisch, Farsi, Ukrainisch oder Rumänisch sprechen und bei Terminen in Behörden dolmetschen. Gute Deutschkenntnisse (mindestens B2) sind Voraussetzung. Fahrtkosten werden erstattet. Die Einsätze sind meist werktags am Vormittag.",
+			"Online-Hausaufgabenhilfe\nSchülerinnen und Schüler der Klassen 5 bis 10 brauchen Unterstützung in Mathe, Deutsch oder Englisch. Sie helfen per Videochat von zu Hause aus, zwei Stunden pro Woche am Nachmittag oder frühen Abend. Voraussetzung: Abitur oder eine abgeschlossene Ausbildung. Verein Lernbrücke, bundesweit."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0005-1",
+				"stem": "Rania spricht Arabisch und Deutsch auf C1-Niveau. Sie ist zurzeit in Elternzeit, hat vormittags Zeit und möchte Menschen bei Behördengängen helfen.",
+				"answer": 5,
+				"explanation": {
+					"en": "The city's integration office looks for Arabic speakers with at least B2 German to interpret at authorities, mostly on weekday mornings.",
+					"hr": "Gradski ured za integraciju traži govornike arapskog s njemačkim najmanje na razini B2 za prevođenje u uredima, uglavnom radnim danom prijepodne."
+				}
+			},
+			{
+				"id": "b2-match-texts-0005-2",
+				"stem": "Herr Petrović ist Rentner und war früher Mechaniker. Er möchte einmal pro Woche am frühen Abend etwas reparieren und dabei anderen seine Kenntnisse weitergeben.",
+				"answer": 1,
+				"explanation": {
+					"en": "The bike workshop repairs bikes on Tuesdays from 5 to 8 pm and welcomes people who want to learn. The homework help involves no repairs, and the food bank needs drivers on Friday mornings.",
+					"hr": "Radionica za bicikle popravlja bicikle utorkom od 17 do 20 sati i prima one koji žele učiti. Pomoć u zadaći nema veze s popravcima, a banci hrane trebaju vozači petkom ujutro."
+				}
+			},
+			{
+				"id": "b2-match-texts-0005-3",
+				"stem": "Familie Nowak möchte mit ihren beiden Kindern etwas für die Umwelt tun, hat aber nur am Wochenende Zeit.",
+				"answer": 4,
+				"explanation": {
+					"en": "The nature group works on one Saturday a month and explicitly invites families with children.",
+					"hr": "Grupa za zaštitu prirode radi jednu subotu mjesečno i izričito poziva obitelji s djecom."
+				}
+			},
+			{
+				"id": "b2-match-texts-0005-4",
+				"stem": "Clara ist 17 und hat unter der Woche einen Nebenjob. Am Wochenende möchte sie sich um ältere Menschen kümmern.",
+				"answer": 2,
+				"explanation": {
+					"en": "The visiting service at the care home takes helpers from 16, and the times can be chosen freely, also at the weekend.",
+					"hr": "Služba posjeta u domu za starije prima pomagače od 16 godina, a vrijeme se može slobodno birati, i vikendom."
+				}
+			},
+			{
+				"id": "b2-match-texts-0005-5",
+				"stem": "Herr Bauer ist Ingenieur. Er möchte Jugendlichen bei Mathe helfen, aber von zu Hause aus und erst nach Feierabend.",
+				"answer": 6,
+				"explanation": {
+					"en": "The online homework help works by video chat from home, in the afternoon or early evening, and maths is one of the subjects. The reading project is in a school in the morning.",
+					"hr": "Online pomoć u zadaći odvija se videopozivom od kuće, poslijepodne ili rano navečer, a matematika je jedan od predmeta. Projekt čitanja je u školi prijepodne."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0006",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Vortragsreihe „Klima im Wandel“\nAm 12. November spricht die Meteorologin Dr. Sabine Kraus über den steigenden Meeresspiegel und die Folgen für die Ostseeküste. Beginn 19.30 Uhr, Hörsaal 1 der Universität Kiel. Eintritt frei, keine Anmeldung. Der Vortrag wird live im Internet übertragen und später als Video veröffentlicht.",
+			"Fachtagung Digitale Schule\nZwei Tage (20. und 21. Februar) mit Workshops für Lehrkräfte zu künstlicher Intelligenz im Unterricht. Kongresszentrum Hannover, Teilnahmegebühr 180 Euro, für Referendarinnen und Referendare 90 Euro. Die Tagung wird als Lehrerfortbildung anerkannt. Anmeldung bis 31. Januar.",
+			"Gesundheitsforum für Seniorinnen und Senioren\nÄrztinnen und Apotheker beantworten Fragen zu Medikamenten, Bewegung und gesunder Ernährung im Alter. Samstag, 8. März, 10 bis 13 Uhr, Bürgerhaus Bonn-Beuel. Eintritt frei. Für Personen mit eingeschränkter Mobilität wird ein Fahrdienst angeboten; bitte bis Donnerstag telefonisch anmelden.",
+			"Start-up-Nacht Ruhr\nGründerinnen und Gründer stellen ihre Ideen in Kurzvorträgen von fünf Minuten vor, danach gibt es Gespräche mit Investoren. Freitag, 21. März, ab 18 Uhr, Zeche Zollverein, Essen. Tickets 25 Euro, für Studierende kostenlos. Wer selbst präsentieren möchte, bewirbt sich bis zum 1. März.",
+			"Internationale Konferenz Barrierefreies Webdesign\nDrei Tage, 5. bis 7. Mai, in Wien. Vorträge auf Englisch und Deutsch zu Websites und Apps für Menschen mit Behinderung. Frühbucherpreis bis 15. Februar: 320 Euro, danach 410 Euro. Eine Teilnahme ist auch online möglich, für 150 Euro.",
+			"Abendvortrag: Mieten, kaufen oder bauen?\nDie Verbraucherzentrale erklärt, was Familien bei der Finanzierung einer Immobilie beachten sollten. Dienstag, 18. März, 18 Uhr, Volkshochschule Erfurt. Eintritt 8 Euro. Im Anschluss können Sie Fragen stellen; eine Einzelberatung ist an diesem Abend nicht möglich.",
+			"Kinderuni im Museum\nForscherinnen und Forscher erklären Kindern von 8 bis 12 Jahren, warum der Himmel blau ist und wie Roboter lernen. Sonntags um 11 Uhr im Naturkundemuseum Bonn, vier Termine im Frühjahr. Eltern dürfen leider nicht mit in den Saal. Kostenlos, Platzkarten gibt es an der Kasse."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0006-1",
+				"stem": "Frau Demir ist Lehrerin in Göttingen und braucht noch eine anerkannte Fortbildung. Sie interessiert sich für den Einsatz neuer Technologien im Unterricht.",
+				"answer": 1,
+				"explanation": {
+					"en": "The 'Fachtagung Digitale Schule' is about AI in teaching and is recognised as teacher training.",
+					"hr": "„Fachtagung Digitale Schule“ bavi se umjetnom inteligencijom u nastavi i priznaje se kao stručno usavršavanje učitelja."
+				}
+			},
+			{
+				"id": "b2-match-texts-0006-2",
+				"stem": "Paolo wohnt in Hamburg und interessiert sich für die Folgen des Klimawandels. An dem Abend kann er nicht nach Kiel fahren, möchte den Vortrag aber trotzdem sehen, ohne etwas zu bezahlen.",
+				"answer": 0,
+				"explanation": {
+					"en": "The climate talk is free and is streamed live on the internet and published as a video later.",
+					"hr": "Predavanje o klimi je besplatno, prenosi se uživo na internetu i kasnije se objavljuje kao video."
+				}
+			},
+			{
+				"id": "b2-match-texts-0006-3",
+				"stem": "Herr Lange ist 78, kann nicht mehr gut gehen und hat kein Auto. Er möchte sich über gesunde Ernährung informieren.",
+				"answer": 2,
+				"explanation": {
+					"en": "The health forum covers healthy eating in old age and offers a transport service for people with limited mobility.",
+					"hr": "Zdravstveni forum bavi se zdravom prehranom u starijoj dobi i nudi prijevoz za osobe smanjene pokretljivosti."
+				}
+			},
+			{
+				"id": "b2-match-texts-0006-4",
+				"stem": "Julia arbeitet als Webdesignerin in Leipzig. Sie will sich über barrierefreie Websites informieren, kann aber nicht verreisen und will möglichst wenig ausgeben.",
+				"answer": 4,
+				"explanation": {
+					"en": "The conference on accessible web design can also be attended online for only 150 euros, so she does not have to travel to Vienna.",
+					"hr": "Konferenciji o pristupačnom web-dizajnu može se prisustvovati i online za samo 150 eura, pa ne mora putovati u Beč."
+				}
+			},
+			{
+				"id": "b2-match-texts-0006-5",
+				"stem": "Emre studiert Betriebswirtschaft in Bochum und möchte Kontakte zu jungen Unternehmen knüpfen, ohne dafür Geld auszugeben.",
+				"answer": 3,
+				"explanation": {
+					"en": "At the 'Start-up-Nacht' in Essen founders present their ideas, and students get in free.",
+					"hr": "Na „Start-up-Nacht“ u Essenu osnivači predstavljaju svoje ideje, a studenti ulaze besplatno."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0007",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Internationale WG in Berlin-Neukölln\nFünf Leute aus vier Ländern, Umgangssprache Englisch. Freies Zimmer, 12 m², 550 Euro warm, ab 15. Mai für sechs Monate. Wir feiern gern und haben oft Besuch – wer Ruhe sucht, ist hier falsch. Haustiere sind leider nicht erlaubt.",
+			"Zimmer in Vierer-WG, Freiburg-Wiehre\n16 m², möbliert, ab 1. April, 480 Euro warm. Wir sind drei Studierende (Medizin, Jura, Musik) und kochen gern zusammen. Rauchen nur auf dem Balkon. Gesucht wird jemand für mindestens ein Jahr. Meldet euch mit ein paar Sätzen über euch!",
+			"Zwischenmiete Juni bis September\nHelles Zimmer in einer Zweier-WG in Köln-Ehrenfeld, 14 m², komplett eingerichtet, 520 Euro inklusive Internet. Meine Mitbewohnerin arbeitet als Krankenpflegerin im Schichtdienst und schätzt Ruhe. Ideal für Praktikantinnen und Praktikanten oder Austauschstudierende. Nichtraucherwohnung.",
+			"Wohnen für Hilfe\nRentnerin (74) in Kassel bietet ein Zimmer mit eigenem Bad in ihrem Haus. Statt Miete zahlen Sie nur die Nebenkosten und helfen etwa zehn Stunden im Monat im Garten und beim Einkaufen. Haustiere sind leider nicht möglich. Die Vermittlung läuft über das Studentenwerk.",
+			"Berufstätigen-WG sucht Verstärkung\nWir (Ingenieurin, 34, und Grafiker, 38) suchen eine dritte Person zwischen 30 und 45, die ebenfalls berufstätig ist. Großes Zimmer, 22 m², unmöbliert, 650 Euro warm, Stellplatz in der Tiefgarage möglich. Unser Kater Felix wohnt auch hier. Düsseldorf-Bilk, unbefristet.",
+			"Mehrgenerationen-WG in Potsdam\nIn unserem großen Altbau wohnen Menschen zwischen 25 und 70 Jahren. Frei wird ein Zimmer mit 18 m², 430 Euro warm. Wir essen zweimal pro Woche gemeinsam und teilen uns Gartenarbeit und Einkäufe. Kinder sind willkommen – im Haus wohnt schon eine Familie mit Baby.",
+			"Zimmer für Wochenendpendler\nIn einer Wohnung in Stuttgart-Mitte vermieten wir ein kleines Zimmer (10 m²) nur von Montag bis Freitag. Möbliert, Bettwäsche wird gestellt, 390 Euro im Monat. Ideal für Berufstätige, die am Wochenende nach Hause fahren. Ab sofort, unbefristet."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0007-1",
+				"stem": "Marta ist alleinerziehend und hat einen kleinen Sohn. Sie möchte nicht allein wohnen, sondern mit Menschen verschiedenen Alters zusammenleben.",
+				"answer": 5,
+				"explanation": {
+					"en": "The multigenerational flat share in Potsdam has people aged 25 to 70 and welcomes children.",
+					"hr": "Višegeneracijski zajednički stan u Potsdamu ima stanare od 25 do 70 godina i prima djecu."
+				}
+			},
+			{
+				"id": "b2-match-texts-0007-2",
+				"stem": "Leila beginnt im Juni ein dreimonatiges Praktikum in Köln und sucht ein eingerichtetes Zimmer. Sie raucht nicht.",
+				"answer": 2,
+				"explanation": {
+					"en": "The sublet in Cologne runs from June to September, is fully furnished, non-smoking and 'ideal für Praktikantinnen'.",
+					"hr": "Podnajam u Kölnu traje od lipnja do rujna, potpuno je namješten, za nepušače i „ideal für Praktikantinnen“."
+				}
+			},
+			{
+				"id": "b2-match-texts-0007-3",
+				"stem": "Wiktoria studiert in Kassel, hat sehr wenig Geld und hilft gern anderen Menschen im Alltag.",
+				"answer": 3,
+				"explanation": {
+					"en": "With 'Wohnen für Hilfe' she pays only the extra costs instead of rent and helps the pensioner in the garden and with shopping.",
+					"hr": "Kod „Wohnen für Hilfe“ umjesto stanarine plaća samo režije i pomaže umirovljenici u vrtu i u kupnji."
+				}
+			},
+			{
+				"id": "b2-match-texts-0007-4",
+				"stem": "Dennis arbeitet seit Januar unter der Woche in Stuttgart und verbringt die Wochenenden bei seiner Freundin in Ulm. Er möchte so wenig wie möglich zahlen.",
+				"answer": 6,
+				"explanation": {
+					"en": "The room for weekly commuters in Stuttgart is rented only from Monday to Friday and costs just 390 euros.",
+					"hr": "Soba za tjedne putnike u Stuttgartu iznajmljuje se samo od ponedjeljka do petka i stoji samo 390 eura."
+				}
+			},
+			{
+				"id": "b2-match-texts-0007-5",
+				"stem": "Herr Schmid ist 41 und Steuerberater. Er zieht mit seiner Katze nach Düsseldorf und bringt seine eigenen Möbel mit.",
+				"answer": 4,
+				"explanation": {
+					"en": "The flat share in Düsseldorf wants a working person between 30 and 45, the room is unfurnished, and a cat already lives there. The Berlin flat share allows no pets.",
+					"hr": "Zajednički stan u Düsseldorfu traži zaposlenu osobu između 30 i 45 godina, soba nije namještena, a ondje već živi mačak. Stan u Berlinu ne dopušta ljubimce."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0008",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Tierhalterhaftpflicht für Hunde\nWenn Ihr Hund etwas beschädigt oder jemanden verletzt, kann es teuer werden. In vielen Bundesländern ist diese Versicherung Pflicht. Ab 5 Euro im Monat, Welpen bis sechs Monate sind beitragsfrei mitversichert. Auch für Mischlinge. Nicht für Katzen und andere Haustiere.",
+			"Berufsunfähigkeitsversicherung für junge Leute\nWer wegen einer Krankheit nicht mehr in seinem Beruf arbeiten kann, bekommt eine monatliche Rente. Für Auszubildende und Studierende besonders günstig, wenn der Vertrag vor dem 30. Geburtstag abgeschlossen wird. Persönliche Beratung in unseren Filialen nach Terminvereinbarung.",
+			"E-Bike-Versicherung Komplett\nFür Räder, die höchstens drei Jahre alt sind: Diebstahl, Unfallschäden und Akkuschäden durch Verschleiß. Pannenhilfe in ganz Europa inklusive. 9,90 Euro im Monat bei einem Kaufpreis bis 3.000 Euro. Der Vertrag ist monatlich kündbar.",
+			"Haftpflicht Basis\nSchützt Sie, wenn Sie anderen versehentlich einen Schaden zufügen – zum Beispiel, wenn Ihnen das Handy eines Freundes herunterfällt. Für Singles ab 3,90 Euro im Monat, Familientarif 6,50 Euro. Schäden in gemieteten Wohnungen sind eingeschlossen. Kündigung jederzeit zum Monatsende. Online-Abschluss in fünf Minuten.",
+			"Hausrat Plus\nVersichert Ihre Möbel, Kleidung und Elektrogeräte gegen Feuer, Wasser und Einbruch. Auf Wunsch auch Fahrräder, die vor der Haustür gestohlen werden (Zuschlag 2 Euro monatlich). Der Beitrag hängt von der Wohnfläche ab, ab 4,50 Euro im Monat. Mindestlaufzeit ein Jahr.",
+			"Auslandsreise-Krankenversicherung\nÜbernimmt Arztkosten und Rücktransport bei Urlaubsreisen von bis zu 56 Tagen. Jahresvertrag für beliebig viele Reisen: 12 Euro pro Person, Familien 29 Euro. Für Personen über 70 gilt ein Aufschlag. Beim Abschluss werden keine Gesundheitsfragen gestellt.",
+			"Krankenversicherung für längere Auslandsaufenthalte\nFür Au-pairs, Work-and-Travel und Auslandssemester von 3 bis 24 Monaten. Ab 39 Euro im Monat, für Personen bis 35 Jahre. Zahnbehandlungen bei Schmerzen sind eingeschlossen. Ein Abschluss ist auch dann noch möglich, wenn Sie schon im Ausland sind."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0008-1",
+				"stem": "Simon hat sich vor Kurzem ein E-Bike gekauft. Er möchte es gegen Diebstahl und Unfallschäden versichern und bei einer Panne unterwegs Hilfe bekommen.",
+				"answer": 2,
+				"explanation": {
+					"en": "The e-bike insurance covers theft and accident damage and includes breakdown help. The household insurance only covers bikes stolen at the front door.",
+					"hr": "Osiguranje za e-bicikl pokriva krađu i štete od nezgoda te uključuje pomoć u slučaju kvara. Osiguranje kućanstva pokriva samo bicikle ukradene pred vratima."
+				}
+			},
+			{
+				"id": "b2-match-texts-0008-2",
+				"stem": "Aylin geht im September für ein Jahr als Au-pair nach Kanada. Sie ist 20 und braucht für die ganze Zeit eine Krankenversicherung.",
+				"answer": 6,
+				"explanation": {
+					"en": "The long-stay health insurance is for au pairs, for 3 to 24 months, up to age 35. The travel insurance covers trips of 56 days at most.",
+					"hr": "Zdravstveno osiguranje za dulje boravke namijenjeno je au-pairima, za 3 do 24 mjeseca, do 35. godine. Putno osiguranje pokriva najviše 56 dana."
+				}
+			},
+			{
+				"id": "b2-match-texts-0008-3",
+				"stem": "Familie Berger fährt jedes Jahr mehrmals für zwei bis drei Wochen ins Ausland in den Urlaub. Sie möchte dort für Arztbesuche versichert sein.",
+				"answer": 5,
+				"explanation": {
+					"en": "The travel health insurance is a yearly contract for any number of trips of up to 56 days, with a family price.",
+					"hr": "Putno zdravstveno osiguranje je godišnji ugovor za neograničen broj putovanja do 56 dana, s obiteljskom cijenom."
+				}
+			},
+			{
+				"id": "b2-match-texts-0008-4",
+				"stem": "Ines hat aus dem Tierheim einen Hund geholt, der schon ein Jahr alt ist. In ihrem Bundesland muss sie für ihn eine Versicherung haben.",
+				"answer": 0,
+				"explanation": {
+					"en": "The pet liability insurance is for dogs, also mixed breeds, and is compulsory in many federal states.",
+					"hr": "Osiguranje od odgovornosti za vlasnike pasa vrijedi i za mješance i obavezno je u mnogim saveznim pokrajinama."
+				}
+			},
+			{
+				"id": "b2-match-texts-0008-5",
+				"stem": "Herr Al-Masri zieht in seine erste Mietwohnung. Er möchte versichert sein, falls er dort oder bei Freunden aus Versehen etwas kaputt macht, und den Vertrag jederzeit beenden können.",
+				"answer": 3,
+				"explanation": {
+					"en": "'Haftpflicht Basis' covers damage he causes to others, including rented flats, and can be cancelled at the end of any month. 'Hausrat Plus' protects his own things and runs for at least a year.",
+					"hr": "„Haftpflicht Basis“ pokriva štetu koju nanese drugima, i u unajmljenim stanovima, a može se otkazati krajem svakog mjeseca. „Hausrat Plus“ štiti njegove stvari i traje najmanje godinu dana."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0009",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Weltweit telefonieren\nFür alle, die oft Verwandte im Ausland anrufen: 500 Freiminuten im Monat in über 50 Länder außerhalb der EU, darunter die Türkei, Marokko, Serbien sowie Bosnien und Herzegowina. Dazu 10 GB Internet. 14,99 Euro im Monat, monatlich kündbar.",
+			"Mobiles Internet zum Mitnehmen\nKleiner WLAN-Router mit SIM-Karte – ideal für Ferienwohnung, Wohnmobil oder Baustelle, auch im EU-Ausland. 50 GB für 25 Euro im Monat, ohne Telefonie. Der Tarif kann monatlich pausiert werden, zum Beispiel im Winter. Das Gerät kostet einmalig 59 Euro.",
+			"Senioren-Handy-Paket\nHandy mit großen Tasten und Notrufknopf, dazu ein Tarif mit 300 Minuten und 1 GB Datenvolumen. 12,50 Euro im Monat, 12 Monate Laufzeit. Bei Fragen hilft unsere Telefon-Hotline ohne lange Wartezeiten – auch am Wochenende.",
+			"Prepaid Smart S\n5 GB Datenvolumen, Telefonieren und SMS ohne Aufpreis in alle deutschen Netze. 7,99 Euro für vier Wochen, ohne Vertrag und ohne Grundgebühr. Aufladen im Supermarkt oder per App. Für Jugendliche unter 18 Jahren nur mit Einverständnis der Eltern erhältlich.",
+			"DSL 100 für Zuhause\nSurfen mit bis zu 100 Mbit/s, eine Festnetz-Flatrate ist inklusive. In den ersten sechs Monaten 19,99 Euro, danach 39,99 Euro monatlich. Mindestvertragslaufzeit 24 Monate. Den Router können Sie bei uns mieten. Ein Techniker richtet den Anschluss kostenlos ein.",
+			"Glasfaser 500\nFür Haushalte, in denen viele Personen gleichzeitig streamen oder im Homeoffice arbeiten: bis zu 500 Mbit/s. 49,99 Euro im Monat, monatlich kündbar. Nur in ausgebauten Gebieten verfügbar – prüfen Sie Ihre Adresse online. Ein Router ist inklusive.",
+			"Familientarif Mobil\nEine Hauptkarte mit 30 GB und bis zu vier Zusatzkarten mit je 10 GB für Familienmitglieder. Gesamtpreis 59 Euro monatlich, 24 Monate Laufzeit. Kinder unter 12 Jahren bekommen eine Kinderschutz-App kostenlos dazu. Alle Karten werden über eine gemeinsame Rechnung abgerechnet."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0009-1",
+				"stem": "Kemal ruft fast jeden Tag seine Eltern in Izmir an. Er möchte sich nicht lange an einen Anbieter binden.",
+				"answer": 0,
+				"explanation": {
+					"en": "'Weltweit telefonieren' gives free minutes to countries outside the EU including Turkey and can be cancelled monthly.",
+					"hr": "„Weltweit telefonieren“ daje besplatne minute za zemlje izvan EU-a, među njima i Tursku, i može se otkazati svaki mjesec."
+				}
+			},
+			{
+				"id": "b2-match-texts-0009-2",
+				"stem": "Familie Graf zieht in einen Neubau, in dem Glasfaser verlegt ist. Beide Eltern arbeiten oft von zu Hause aus, und die Kinder spielen online. Sie möchten sich nicht für zwei Jahre an einen Vertrag binden.",
+				"answer": 5,
+				"explanation": {
+					"en": "'Glasfaser 500' is meant for households where many people stream or work from home at the same time and can be cancelled monthly; 'DSL 100' has a minimum term of 24 months.",
+					"hr": "„Glasfaser 500“ namijenjen je kućanstvima u kojima mnogo ljudi istodobno gleda streaming ili radi od kuće i može se otkazati svaki mjesec; „DSL 100“ ima minimalno trajanje ugovora od 24 mjeseca."
+				}
+			},
+			{
+				"id": "b2-match-texts-0009-3",
+				"stem": "Ein Ehepaar verbringt den Sommer mit dem Wohnmobil in Dänemark und braucht dort viel Datenvolumen für zwei Laptops. Im Winter steht das Wohnmobil in der Garage.",
+				"answer": 1,
+				"explanation": {
+					"en": "The mobile router gives 50 GB, works in other EU countries and can be paused in winter. The prepaid card has only 5 GB.",
+					"hr": "Mobilni ruter daje 50 GB, radi u drugim zemljama EU-a i može se zimi pauzirati. Prepaid kartica ima samo 5 GB."
+				}
+			},
+			{
+				"id": "b2-match-texts-0009-4",
+				"stem": "Die 15-jährige Mia bekommt ihr erstes Handy. Ihre Eltern möchten keinen Vertrag und keine festen monatlichen Kosten.",
+				"answer": 3,
+				"explanation": {
+					"en": "'Prepaid Smart S' has no contract and no basic fee, and young people under 18 can get it with their parents' consent.",
+					"hr": "„Prepaid Smart S“ nema ugovora ni osnovne pristojbe, a mladi ispod 18 godina mogu ga dobiti uz pristanak roditelja."
+				}
+			},
+			{
+				"id": "b2-match-texts-0009-5",
+				"stem": "Herr und Frau Krüger möchten für sich, ihre zwei Kinder und die Großmutter die Smartphone-Tarife bei einem Anbieter zusammenfassen.",
+				"answer": 6,
+				"explanation": {
+					"en": "The family tariff has one main card and up to four extra cards, enough for five people, on one bill.",
+					"hr": "Obiteljska tarifa ima jednu glavnu i do četiri dodatne kartice, dovoljno za pet osoba, na jednom računu."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0010",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Seniorenumzüge mit Herz\nWir begleiten ältere Menschen beim Wechsel in eine kleinere Wohnung oder ins betreute Wohnen. Gemeinsam sortieren wir aus, verkaufen oder spenden, was nicht mitkommt, und richten die neue Wohnung fertig ein. Das Beratungsgespräch bei Ihnen zu Hause ist kostenlos. Region Nürnberg-Fürth.",
+			"Transporter mieten – Umzug selbst gemacht\n3,5-Tonner mit Hebebühne, fahrbar mit dem normalen Pkw-Führerschein. Wochenende (Freitag 16 Uhr bis Montag 8 Uhr) für 149 Euro inklusive 300 Kilometer. Umzugskartons, Decken und Sackkarre können dazugemietet werden. Filialen in Dortmund, Bochum und Essen.",
+			"Büro- und Firmenumzüge\nWir ziehen Ihr Unternehmen am Wochenende um, damit der Betrieb am Montag ohne Unterbrechung weiterläuft. Abbau und Anschluss der IT durch eigene Techniker, sichere Vernichtung alter Akten. Bundesweit tätig. Ein Angebot erhalten Sie nach einer Besichtigung.",
+			"Möbel-Taxi Berlin\nSie haben einen Schrank auf dem Flohmarkt gekauft oder möchten Ihr altes Sofa zu Freunden bringen? Wir transportieren einzelne Möbelstücke innerhalb Berlins ab 59 Euro und tragen sie bis in den 4. Stock. Termine werktags von 8 bis 18 Uhr.",
+			"Umzüge Kaya & Söhne\nKomplettservice im Raum Köln–Bonn: Wir verpacken, transportieren, bauen Möbel ab und wieder auf. Kostenlose Besichtigung und ein Festpreisangebot innerhalb von 48 Stunden. Auch Klaviertransporte. Termine von Montag bis Samstag; Halteverbotszonen beantragen wir für Sie.",
+			"Studentenumzug günstig\nZwei kräftige Studenten mit Transporter helfen beim kleinen Umzug innerhalb Leipzigs. 40 Euro pro Stunde, ohne Mindestbuchung. Ideal für WG-Zimmer oder kleine Wohnungen. Kein Möbelaufbau, kein Verpackungsmaterial. Auch kurzfristig und sogar sonntags möglich.",
+			"Internationale Umzüge Nordwind\nUmzüge von Deutschland in alle EU-Länder und nach Skandinavien, mit Hilfe bei den Zollpapieren für Norwegen und die Schweiz. Sammeltransporte zu günstigen Preisen, wenn Sie bei der Lieferzeit flexibel sind. Versicherung bis 50.000 Euro inklusive. Sitz in Hamburg."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0010-1",
+				"stem": "Familie Jurić zieht von Bonn nach Köln. Sie möchte sich um nichts selbst kümmern und vorher genau wissen, was der Umzug kostet.",
+				"answer": 4,
+				"explanation": {
+					"en": "Kaya & Söhne offers a complete service in the Cologne–Bonn area and a fixed-price offer.",
+					"hr": "Kaya & Söhne nude potpunu uslugu na području Köln–Bonn i ponudu po fiksnoj cijeni."
+				}
+			},
+			{
+				"id": "b2-match-texts-0010-2",
+				"stem": "Thomas und zwei Freunde wollen ihren Umzug in Essen selbst machen und brauchen dafür am Samstag ein großes Fahrzeug. Thomas hat nur einen normalen Führerschein.",
+				"answer": 1,
+				"explanation": {
+					"en": "The van rental has a branch in Essen, a weekend rate, and the van can be driven with a normal car licence.",
+					"hr": "Najam kombija ima poslovnicu u Essenu i vikend-cijenu, a kombi se smije voziti s običnom vozačkom dozvolom."
+				}
+			},
+			{
+				"id": "b2-match-texts-0010-3",
+				"stem": "Frau Ricci, 81, zieht aus ihrem Haus in Fürth in eine Seniorenwohnung. Viele ihrer Möbel haben dort keinen Platz, und sie weiß nicht, wohin damit.",
+				"answer": 0,
+				"explanation": {
+					"en": "'Seniorenumzüge mit Herz' works in the Nuremberg–Fürth region and sells or donates what does not come along.",
+					"hr": "„Seniorenumzüge mit Herz“ radi na području Nürnberg–Fürth i prodaje ili donira ono što se ne seli."
+				}
+			},
+			{
+				"id": "b2-match-texts-0010-4",
+				"stem": "Ein Architekturbüro in Bremen bekommt neue Räume. Die Arbeit darf an keinem Werktag ausfallen, und die Computer sollen danach sofort funktionieren.",
+				"answer": 2,
+				"explanation": {
+					"en": "The office removal firm works nationwide at weekends and has its own IT technicians.",
+					"hr": "Tvrtka za selidbe ureda radi u cijeloj zemlji vikendom i ima vlastite IT-tehničare."
+				}
+			},
+			{
+				"id": "b2-match-texts-0010-5",
+				"stem": "Lukas zieht nach dem Studium von Hamburg nach Oslo. Er hat nur wenige Möbel, und es ist ihm egal, wenn sie erst ein paar Wochen später ankommen – Hauptsache billig.",
+				"answer": 6,
+				"explanation": {
+					"en": "Nordwind moves to Scandinavia, helps with customs papers for Norway and offers cheap shared transports if the delivery time is flexible.",
+					"hr": "Nordwind seli u Skandinaviju, pomaže s carinskim papirima za Norvešku i nudi jeftin zajednički prijevoz ako je rok isporuke fleksibilan."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0011",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Integrative Kita Regenbogen\nKinder mit und ohne Behinderung spielen und lernen gemeinsam. Therapeutinnen für Logopädie und Ergotherapie arbeiten direkt im Haus. Für Kinder von 1 bis 6 Jahren, Öffnungszeiten 7 bis 16 Uhr. Freie Plätze ab März. Ludwigshafen-Süd.",
+			"Kita Sonnenblume\nWir haben ab August zwei Plätze für Kinder von 3 bis 6 Jahren frei. Öffnungszeiten 7 bis 17 Uhr. Schwerpunkt Bewegung und Natur, jeden Freitag ist Waldtag. Mittagessen aus eigener Küche, auch vegetarisch. Bitte melden Sie sich über das Kita-Portal der Stadt Mannheim an.",
+			"Krippe Kleine Füße\nBetreuung für Kinder von 10 Monaten bis 3 Jahren in kleinen Gruppen mit je acht Kindern. Öffnungszeiten 7.30 bis 14 Uhr. Die Eingewöhnung dauert mindestens zwei Wochen, ein Elternteil ist dabei. Freie Plätze ab Januar. Mannheim-Lindenhof.",
+			"Betriebskita Universitätsklinikum\nFür Kinder von Beschäftigten des Klinikums, ab acht Wochen bis zum Schuleintritt. Wegen des Schichtdienstes geöffnet von 6 bis 21 Uhr, auch an Samstagen. Die Plätze werden nach Dienstplan vergeben. Anmeldung über die Personalabteilung.",
+			"Zweisprachige Kita „Petit Monde“\nDeutsch-französische Kita für Kinder ab 2 Jahren; die Erzieherinnen sprechen konsequent ihre Muttersprache. Öffnungszeiten 7.30 bis 16.30 Uhr. Zusätzlich zu den städtischen Gebühren zahlen Eltern einen monatlichen Beitrag von 120 Euro. Neue Plätze im September. Heidelberg-Weststadt.",
+			"Tagesmutter mit freien Plätzen\nIch bin ausgebildete Tagesmutter und betreue bis zu fünf Kinder unter drei Jahren bei mir zu Hause, in einer großen Wohnung mit Garten. Betreuungszeiten flexibel nach Absprache, auch am frühen Abend bis 19 Uhr. Die Kosten sind dieselben wie in der städtischen Krippe. Mannheim-Neckarau.",
+			"Waldkindergarten Eichhörnchen\nUnsere Kinder (3 bis 6 Jahre) verbringen den ganzen Vormittag im Wald, bei jedem Wetter. Ein Bauwagen bietet Schutz bei Sturm. Betreuung von 8 bis 13 Uhr, kein Mittagessen. Eltern beteiligen sich zweimal im Jahr an Arbeitseinsätzen. Weinheim, Waldparkplatz am Schlossberg."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0011-1",
+				"stem": "Frau Wagner arbeitet als Krankenpflegerin im Schichtdienst am Universitätsklinikum. Ihr Sohn ist vier Monate alt.",
+				"answer": 3,
+				"explanation": {
+					"en": "The hospital's company nursery is for staff children from eight weeks and is open from 6 am to 9 pm because of shift work.",
+					"hr": "Vrtić bolnice namijenjen je djeci zaposlenika od osam tjedana i otvoren je od 6 do 21 sat zbog rada u smjenama."
+				}
+			},
+			{
+				"id": "b2-match-texts-0011-2",
+				"stem": "Familie Arslan sucht für ihre einjährige Tochter einen Platz in einer kleinen, familiären Umgebung. Die Mutter arbeitet manchmal bis 18.30 Uhr.",
+				"answer": 5,
+				"explanation": {
+					"en": "The childminder looks after at most five children under three in her home, with hours until 7 pm. The crèche closes at 2 pm.",
+					"hr": "Dadilja čuva najviše petero djece mlađe od tri godine u svojem domu, do 19 sati. Jaslice se zatvaraju u 14 sati."
+				}
+			},
+			{
+				"id": "b2-match-texts-0011-3",
+				"stem": "Herr und Frau Morel möchten, dass ihre dreijährige Tochter Französisch lernt. Zusätzliche Kosten sind für sie kein Problem.",
+				"answer": 4,
+				"explanation": {
+					"en": "'Petit Monde' is a German-French nursery for children from two and costs an extra 120 euros a month.",
+					"hr": "„Petit Monde“ je njemačko-francuski vrtić za djecu od dvije godine i stoji dodatnih 120 eura mjesečno."
+				}
+			},
+			{
+				"id": "b2-match-texts-0011-4",
+				"stem": "Die Eltern des fünfjährigen Noah suchen einen Kindergarten, in dem er auch Sprachtherapie bekommen kann, weil er beim Sprechen Unterstützung braucht.",
+				"answer": 0,
+				"explanation": {
+					"en": "In the 'Regenbogen' nursery speech therapists ('Logopädie') work in the building, for children up to six.",
+					"hr": "U vrtiću „Regenbogen“ logopedi („Logopädie“) rade u samoj zgradi, za djecu do šeste godine."
+				}
+			},
+			{
+				"id": "b2-match-texts-0011-5",
+				"stem": "Sabine sucht ab dem Sommer einen Ganztagsplatz für ihren vierjährigen Sohn, der sich am liebsten draußen bewegt. Mittags soll er in der Kita essen.",
+				"answer": 1,
+				"explanation": {
+					"en": "'Kita Sonnenblume' has places from August, is open until 5 pm, focuses on outdoor activity and serves lunch. The forest kindergarten ends at 1 pm without lunch.",
+					"hr": "„Kita Sonnenblume“ ima mjesta od kolovoza, otvoren je do 17 sati, usmjeren na kretanje i prirodu i nudi ručak. Šumski vrtić završava u 13 sati bez ručka."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0012",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Jazz im Hof\nDas Trio um die Pianistin Leonie Brandt spielt eigene Kompositionen und bekannte Klassiker. Freitag, 4. Juli, 20 Uhr, im Innenhof des Kulturzentrums Karlsruhe. Bei Regen findet das Konzert im Saal statt. Eintritt 18 Euro, ermäßigt 12 Euro. Kinder bis 12 Jahre frei.",
+			"Die Zauberflöte – Oper für Kinder\nEine gekürzte Fassung von 70 Minuten, bei der die Kinder mitsingen dürfen. Empfohlen ab 5 Jahren. Sonntag, 6. Juli, 11 und 15 Uhr, Staatstheater Karlsruhe, Kleines Haus. Erwachsene 15 Euro, Kinder 8 Euro. Familienkarte für zwei Erwachsene und bis zu drei Kinder: 35 Euro.",
+			"Shakespeare auf Englisch\nDie englische Theatergruppe der Universität zeigt „A Midsummer Night's Dream“ im Original. 10., 11. und 12. Juli, jeweils um 19.30 Uhr, in der Aula der Universität. Eintritt 10 Euro, für Studierende 5 Euro. Es gibt keine deutschen Übertitel.",
+			"Barrierefreies Theater: „Der zerbrochene Krug“\nVorstellung mit Audiodeskription für blinde und sehbehinderte Menschen sowie mit Übertiteln. Samstag, 12. Juli, 19 Uhr, Badisches Staatstheater. Vor der Vorstellung können Bühne und Kostüme ertastet werden. Begleitpersonen erhalten freien Eintritt.",
+			"Klassik zum Feierabend\nDas Kammerorchester Pforzheim spielt Mozart und Haydn – in nur 45 Minuten, ohne Pause. Jeden Mittwoch im Juli um 18 Uhr in der Schlosskirche. Eintritt frei, Spenden sind erwünscht. Danach gibt es Getränke vor der Kirche.",
+			"Rockfestival am See\nZwei Tage, 19. und 20. Juli, mit zwölf Bands aus ganz Europa. Zeltplatz direkt am Gelände, Tickets für beide Tage 89 Euro inklusive Camping. Einlass ab 16 Jahren, Jüngere nur in Begleitung eines Erziehungsberechtigten. Shuttlebus vom Bahnhof Titisee.",
+			"Improvisationstheater „Spontan“\nDas Publikum gibt die Stichworte, die Schauspielerinnen und Schauspieler erfinden daraus Szenen. Jeden zweiten Donnerstag um 20.30 Uhr in der Kneipe „Zum Anker“, Mannheim. Eintritt 9 Euro, Getränke zu kleinen Preisen. Plätze können nicht reserviert werden."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0012-1",
+				"stem": "Herr Kraft ist blind und möchte zusammen mit seiner Frau ein klassisches deutsches Theaterstück besuchen.",
+				"answer": 3,
+				"explanation": {
+					"en": "The accessible performance of a classic German play has audio description for blind people, and companions get in free.",
+					"hr": "Pristupačna izvedba klasičnog njemačkog komada ima audio-opis za slijepe, a pratitelji ulaze besplatno."
+				}
+			},
+			{
+				"id": "b2-match-texts-0012-2",
+				"stem": "Svetlana möchte nach der Arbeit unter der Woche klassische Musik hören. Sie will nicht spät nach Hause kommen und kein Geld ausgeben.",
+				"answer": 4,
+				"explanation": {
+					"en": "'Klassik zum Feierabend' is on Wednesdays at 6 pm, lasts only 45 minutes and is free.",
+					"hr": "„Klassik zum Feierabend“ je srijedom u 18 sati, traje samo 45 minuta i besplatan je."
+				}
+			},
+			{
+				"id": "b2-match-texts-0012-3",
+				"stem": "Familie Hartmann hat drei Kinder zwischen sechs und zehn Jahren und sucht für das Wochenende eine musikalische Veranstaltung, bei der die Kinder aktiv mitmachen können.",
+				"answer": 1,
+				"explanation": {
+					"en": "In the children's opera on Sunday the children may sing along, and there is a family ticket for up to three children.",
+					"hr": "Na dječjoj operi u nedjelju djeca smiju pjevati, a postoji obiteljska ulaznica za do troje djece."
+				}
+			},
+			{
+				"id": "b2-match-texts-0012-4",
+				"stem": "Jamal studiert Anglistik und möchte ein Theaterstück in englischer Sprache sehen, am liebsten günstig.",
+				"answer": 2,
+				"explanation": {
+					"en": "The university group plays Shakespeare in English, and students pay only 5 euros.",
+					"hr": "Sveučilišna skupina igra Shakespearea na engleskom, a studenti plaćaju samo 5 eura."
+				}
+			},
+			{
+				"id": "b2-match-texts-0012-5",
+				"stem": "Benedikt ist 19 und möchte mit Freunden mehrere Tage lang Livemusik erleben und vor Ort übernachten.",
+				"answer": 5,
+				"explanation": {
+					"en": "The rock festival lasts two days and the ticket includes camping next to the site.",
+					"hr": "Rock-festival traje dva dana, a ulaznica uključuje kampiranje uz prostor festivala."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0013",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Schreibwerkstatt: Erzählen aus dem eigenen Leben\nIn diesem Kurs schreiben Sie kurze Texte über Erinnerungen, Orte und Menschen und lesen sie in der Gruppe vor. Vorkenntnisse sind nicht nötig. Fünf Abende, dienstags von 18 bis 20 Uhr, in der Stadtbücherei. 60 Euro, ermäßigt 40 Euro für Rentner und Studierende.",
+			"Nähen lernen – Kleidung selbst gemacht\nVom Schnittmuster zum fertigen Rock: An sechs Abenden lernen Sie die Grundlagen an der Nähmaschine. Nähmaschinen sind vorhanden. Donnerstags von 19 bis 21.30 Uhr im Familienzentrum Ost. 110 Euro, den Stoff bringen Sie bitte selbst mit.",
+			"Fotografie für Anfänger\nSie lernen, Ihre Kamera im manuellen Modus zu bedienen, und üben Bildaufbau und Umgang mit Licht. Sechs Abende, dienstags von 19 bis 21 Uhr, dazu eine Fotoexkursion am Samstag. Eine eigene Spiegelreflex- oder Systemkamera ist erforderlich; mit dem Smartphone ist der Kurs nicht möglich. VHS Regensburg, 95 Euro.",
+			"Smartphone-Fotografie\nSchöne Bilder ohne teure Ausrüstung: Wir zeigen Ihnen, wie Sie mit dem Handy bessere Fotos machen und sie anschließend bearbeiten. Drei Abende, donnerstags von 18 bis 20 Uhr. VHS Regensburg, 45 Euro. Bringen Sie bitte Ihr aufgeladenes Smartphone mit.",
+			"Töpfern an der Drehscheibe\nFür Anfängerinnen und Anfänger. Acht Abende, mittwochs von 18.30 bis 21 Uhr, in der Keramikwerkstatt im Kulturhaus. Kursgebühr 140 Euro, Material und Brennen kosten 40 Euro extra. Bitte alte Kleidung mitbringen. Höchstens acht Teilnehmende.",
+			"Italienische Küche – vegetarisch\nGemeinsam kochen wir an vier Abenden Gerichte aus verschiedenen Regionen Italiens, von frischer Pasta bis Risotto, ganz ohne Fleisch und Fisch. Freitags von 18 bis 21.30 Uhr in der Lehrküche der Berufsschule. Kursgebühr 80 Euro zuzüglich 15 Euro Lebensmittelkosten pro Abend.",
+			"Gitarre für Erwachsene – Wiedereinstieg\nSie haben früher einmal gespielt und wollen wieder anfangen? In kleinen Gruppen frischen wir Akkorde und Rhythmen auf und spielen bekannte Lieder. Montags von 19.30 bis 21 Uhr, zehn Abende, 120 Euro. Bitte bringen Sie Ihre eigene Gitarre mit."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0013-1",
+				"stem": "Herr Öztürk hat zum Geburtstag eine Systemkamera bekommen und möchte endlich lernen, nicht nur im Automatikmodus zu fotografieren.",
+				"answer": 2,
+				"explanation": {
+					"en": "'Fotografie für Anfänger' teaches the manual mode and requires your own system or reflex camera. The other photo course is for smartphones.",
+					"hr": "„Fotografie für Anfänger“ uči ručni način rada i traži vlastiti fotoaparat. Drugi tečaj fotografije namijenjen je pametnim telefonima."
+				}
+			},
+			{
+				"id": "b2-match-texts-0013-2",
+				"stem": "Valentina hat als Jugendliche Gitarre gespielt, aber seit Jahren nicht mehr. Montagabends hat sie Zeit.",
+				"answer": 6,
+				"explanation": {
+					"en": "The guitar course is for adults who played before and want to start again, on Monday evenings.",
+					"hr": "Tečaj gitare namijenjen je odraslima koji su nekad svirali i žele ponovno početi, ponedjeljkom navečer."
+				}
+			},
+			{
+				"id": "b2-match-texts-0013-3",
+				"stem": "Frau Lindner möchte sich ihre Kleidung selbst schneidern. Sie hat keine eigene Nähmaschine und kann nur donnerstags.",
+				"answer": 1,
+				"explanation": {
+					"en": "The sewing course is on Thursdays and the sewing machines are provided ('Nähmaschinen sind vorhanden').",
+					"hr": "Tečaj šivanja je četvrtkom, a šivaći strojevi su osigurani („Nähmaschinen sind vorhanden“)."
+				}
+			},
+			{
+				"id": "b2-match-texts-0013-4",
+				"stem": "Ein Rentner möchte seine Erinnerungen für seine Enkel aufschreiben und sucht dafür Anregungen. Er hat nur wenig Geld.",
+				"answer": 0,
+				"explanation": {
+					"en": "The writing workshop is about stories from your own life and is cheaper for pensioners.",
+					"hr": "Radionica pisanja bavi se pričama iz vlastitog života i jeftinija je za umirovljenike."
+				}
+			},
+			{
+				"id": "b2-match-texts-0013-5",
+				"stem": "Nora isst kein Fleisch und möchte freitagabends lernen, wie man Pasta und Risotto zubereitet.",
+				"answer": 5,
+				"explanation": {
+					"en": "The Italian cooking course is vegetarian, includes pasta and risotto and takes place on Friday evenings.",
+					"hr": "Tečaj talijanske kuhinje je vegetarijanski, uključuje tjesteninu i rižoto i održava se petkom navečer."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0014",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Ferienhaus mit Pool in der Toskana\nNatursteinhaus für bis zu zehn Personen, sechs Schlafzimmer, privater Pool und großer Grill. Ideal für Familienfeiern oder Gruppen von Freunden. Nur wochenweise von Samstag bis Samstag, 2.800 Euro pro Woche. Nächster Flughafen: Florenz, eine Stunde entfernt.",
+			"Reetdachhaus an der Nordsee\nFür bis zu sechs Personen, drei Schlafzimmer, Kamin, eingezäunter Garten. 300 Meter bis zum Deich. Hunde willkommen (15 Euro pro Nacht). Mindestaufenthalt eine Woche, Anreise samstags. In der Hauptsaison 145 Euro pro Nacht. Büsum, Schleswig-Holstein.",
+			"Apartment am Bodensee\nFür zwei Personen, Balkon mit Seeblick, fünf Minuten zu Fuß zum Hafen. Ab zwei Nächten buchbar, 95 Euro pro Nacht. Fahrräder stehen kostenlos zur Verfügung. Leider keine Haustiere, Nichtraucherwohnung. Im Winter geschlossen (November bis März). Lindau.",
+			"Berghütte im Allgäu\nEinfach, aber gemütlich: Hütte auf 1.200 Metern Höhe, nur zu Fuß erreichbar (40 Minuten Aufstieg). Strom über eine Solaranlage, kein WLAN. Platz für acht Personen in Stockbetten. 160 Euro pro Nacht für die ganze Hütte, auch im Winter. Oberstdorf.",
+			"Barrierefreies Ferienhaus im Spreewald\nEbenerdig, breite Türen, Bad mit bodengleicher Dusche, für vier Personen. Bootsverleih und Restaurant in der Nähe. 110 Euro pro Nacht, ab drei Nächten. Vom Bahnhof Lübbenau aus ist das Haus mit dem Taxi in zehn Minuten zu erreichen.",
+			"Familienhof in der Eifel\nFerienwohnungen auf einem Bauernhof mit Ziegen, Hühnern und Ponys. Kinder dürfen beim Füttern helfen. Spielplatz und Trampolin sind vorhanden. Wohnungen für vier bis sechs Personen ab 85 Euro pro Nacht, Mindestaufenthalt fünf Nächte. Frühstück auf Wunsch.",
+			"Stadtwohnung Dresden-Neustadt\nModerne Zweizimmerwohnung für bis zu vier Personen, mitten im Ausgehviertel, die Straßenbahn hält vor der Tür. Schnelles WLAN und ein Schreibtisch – ideal auch für Geschäftsreisende. Ab einer Nacht, 89 Euro, Endreinigung 30 Euro. Selbst-Check-in mit Code."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0014-1",
+				"stem": "Familie Schäfer will mit ihren zwei Kindern und ihrem Hund eine Woche am Meer verbringen.",
+				"answer": 1,
+				"explanation": {
+					"en": "The thatched house on the North Sea sleeps six, welcomes dogs and is rented by the week.",
+					"hr": "Kuća sa slamnatim krovom na Sjevernom moru prima šest osoba, psi su dobrodošli, a iznajmljuje se na tjedan."
+				}
+			},
+			{
+				"id": "b2-match-texts-0014-2",
+				"stem": "Frau Hadžić sitzt im Rollstuhl und möchte mit ihrer Familie ein paar Tage in der Natur verbringen. Sie reist mit der Bahn an.",
+				"answer": 4,
+				"explanation": {
+					"en": "The house in the Spreewald is barrier-free (ground level, wide doors) and can be reached from Lübbenau station by taxi.",
+					"hr": "Kuća u Spreewaldu je bez prepreka (u prizemlju, široka vrata), a do nje se od kolodvora Lübbenau stiže taksijem."
+				}
+			},
+			{
+				"id": "b2-match-texts-0014-3",
+				"stem": "Herr und Frau Brückner wollen im Oktober ein langes Wochenende zu zweit am Wasser verbringen und vor Ort Rad fahren.",
+				"answer": 2,
+				"explanation": {
+					"en": "The Lake Constance flat is for two, can be booked from two nights, has free bikes and is open in October; it closes only in November.",
+					"hr": "Apartman na Bodenskom jezeru je za dvoje, može se rezervirati od dvije noći, ima besplatne bicikle i otvoren je u listopadu; zatvara se tek u studenom."
+				}
+			},
+			{
+				"id": "b2-match-texts-0014-4",
+				"stem": "Birgit muss für zwei Nächte beruflich nach Dresden und möchte abends auch ausgehen.",
+				"answer": 6,
+				"explanation": {
+					"en": "The city flat in Dresden-Neustadt is in the nightlife district, has a desk and can be booked from one night.",
+					"hr": "Gradski stan u Dresden-Neustadtu nalazi se u četvrti za izlaske, ima radni stol i može se rezervirati od jedne noći."
+				}
+			},
+			{
+				"id": "b2-match-texts-0014-5",
+				"stem": "Mateusz wandert gern und plant mit sieben Freunden ein Wochenende in den Bergen. Sie möchten bewusst ohne Internet sein.",
+				"answer": 3,
+				"explanation": {
+					"en": "The mountain hut sleeps eight, is reached on foot and has no Wi-Fi.",
+					"hr": "Planinska koliba prima osam osoba, do nje se dolazi pješice i nema Wi-Fi."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0015",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Gesund essen mit Diabetes\nEine Ernährungsberaterin zeigt an vier Abenden, wie man den Blutzucker durch das Essen positiv beeinflusst, und es wird gemeinsam gekocht. Freitags von 18 bis 20.30 Uhr, Lehrküche des Klinikums. 85 Euro zuzüglich Lebensmittel. Für Betroffene und ihre Angehörigen.",
+			"Stressbewältigung durch Achtsamkeit\nAcht Wochen, je zweieinhalb Stunden, dazu ein ganzer Übungstag am Samstag. Sie lernen Meditation und einfache Atemübungen für den Alltag. Ausschließlich online, dienstags von 19 bis 21.30 Uhr. 240 Euro, von vielen Krankenkassen bezuschusst.",
+			"Laufkurs: In zehn Wochen zu fünf Kilometern\nFür alle, die bisher keinen Sport getrieben haben. Wir trainieren zweimal pro Woche (montags und donnerstags um 18 Uhr) im Park an der Donau, bei jedem Wetter. 65 Euro. Vor Kursbeginn wird ein Gesundheitscheck bei der Hausärztin oder beim Hausarzt empfohlen.",
+			"Rückenfit im Büro\nÜbungen gegen Verspannungen, die Sie auch am Schreibtisch machen können. Acht Termine, mittwochs von 17.30 bis 18.30 Uhr, Sporthalle der VHS Ulm. 72 Euro. Der Kurs ist von den Krankenkassen anerkannt; viele erstatten bis zu 80 Prozent der Kosten.",
+			"Wassergymnastik für Schwangere\nSanfte Bewegung im 32 Grad warmen Wasser, geleitet von einer Hebamme. Ab der 12. Schwangerschaftswoche. Donnerstags von 10 bis 11 Uhr, Hallenbad Söflingen, zehn Termine. 95 Euro inklusive Eintritt. Bitte vor Kursbeginn eine Bestätigung Ihrer Frauenärztin mitbringen.",
+			"Rauchfrei in sechs Wochen\nGruppenprogramm mit einer Psychologin: Sie lernen, mit Stress und Gewohnheiten umzugehen, ohne zur Zigarette zu greifen. Montags von 19 bis 20.30 Uhr im Gesundheitsamt Neu-Ulm. 120 Euro, Zuschuss der Krankenkasse möglich. Auch als Online-Kurs mit Videotreffen.",
+			"Yoga für Seniorinnen und Senioren\nSanfte Übungen auf dem Stuhl und auf der Matte, für Menschen ab 65, auch mit eingeschränkter Beweglichkeit. Dienstags von 10 bis 11 Uhr im Gemeindezentrum Ulm-Wiblingen. Zehn Termine, 60 Euro. Eine Schnupperstunde ist kostenlos."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0015-1",
+				"stem": "Frau Ivanović arbeitet den ganzen Tag am Computer und hat oft Nackenschmerzen. Sie hat mittwochs nach der Arbeit Zeit und möchte, dass die Krankenkasse einen großen Teil der Kosten übernimmt.",
+				"answer": 3,
+				"explanation": {
+					"en": "'Rückenfit im Büro' is on Wednesday afternoons, targets tension from desk work, and many health insurers refund up to 80 percent.",
+					"hr": "„Rückenfit im Büro“ je srijedom poslijepodne, namijenjen je napetosti od rada za stolom, a mnoga zdravstvena osiguranja vraćaju do 80 posto."
+				}
+			},
+			{
+				"id": "b2-match-texts-0015-2",
+				"stem": "Herr Yilmaz ist Fernfahrer und will mit dem Rauchen aufhören. Weil er oft unterwegs ist, kann er nicht regelmäßig an einen festen Ort kommen.",
+				"answer": 5,
+				"explanation": {
+					"en": "The stop-smoking programme is also available as an online course with video meetings.",
+					"hr": "Program za prestanak pušenja postoji i kao online-tečaj s videosastancima."
+				}
+			},
+			{
+				"id": "b2-match-texts-0015-3",
+				"stem": "Karin ist im vierten Monat schwanger und möchte sich vormittags im Wasser bewegen.",
+				"answer": 4,
+				"explanation": {
+					"en": "The water gymnastics for pregnant women starts from the 12th week and takes place on Thursday mornings.",
+					"hr": "Vodena gimnastika za trudnice počinje od 12. tjedna i održava se četvrtkom prijepodne."
+				}
+			},
+			{
+				"id": "b2-match-texts-0015-4",
+				"stem": "Der Vater von Herrn Neumann hat Diabetes. Herr Neumann kocht oft für ihn und möchte lernen, worauf er dabei achten sollte.",
+				"answer": 0,
+				"explanation": {
+					"en": "The diabetes cooking course is 'für Betroffene und ihre Angehörigen', so relatives like Herr Neumann can take part.",
+					"hr": "Tečaj kuhanja za dijabetes je „für Betroffene und ihre Angehörigen“, pa mogu sudjelovati i rođaci poput gospodina Neumanna."
+				}
+			},
+			{
+				"id": "b2-match-texts-0015-5",
+				"stem": "Gisela ist 72, hat Probleme mit den Knien und möchte sich regelmäßig vormittags sanft bewegen. Bevor sie sich anmeldet, möchte sie den Kurs ausprobieren.",
+				"answer": 6,
+				"explanation": {
+					"en": "The senior yoga is gentle, for people over 65 with limited mobility, in the morning, and offers a free trial lesson.",
+					"hr": "Joga za starije je blaga, za osobe starije od 65 godina sa smanjenom pokretljivošću, prijepodne, i nudi besplatan probni sat."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0016",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Mieterverein Bochum e. V.\nRechtsberatung bei Problemen mit Nebenkostenabrechnungen, Mieterhöhungen und Kündigungen. Nur für Mitglieder; der Jahresbeitrag beträgt 84 Euro. Beratung nach Terminvereinbarung, dienstags und donnerstags von 16 bis 19 Uhr. Bitte bringen Sie Ihren Mietvertrag und alle Unterlagen mit.",
+			"Schuldnerberatung der Stadt Bochum\nKostenlose und vertrauliche Beratung für Menschen, die ihre Rechnungen nicht mehr bezahlen können. Wir verhandeln mit Gläubigern und helfen bei einem Haushaltsplan. Die Wartezeit auf einen Termin beträgt derzeit etwa sechs Wochen; in dringenden Fällen offene Sprechstunde montags von 9 bis 12 Uhr.",
+			"Energieberatung der Verbraucherzentrale\nIhre Heizkosten sind zu hoch? Unsere Energieberater kommen zu Ihnen nach Hause, prüfen Heizung und Fenster und zeigen Ihnen, wo Sie sparen können. Für Haushalte mit geringem Einkommen ist der Besuch kostenlos, sonst kostet er 40 Euro. Termine nach telefonischer Vereinbarung.",
+			"Beratung für den beruflichen Wiedereinstieg\nSie waren wegen Kindererziehung oder der Pflege von Angehörigen mehrere Jahre nicht berufstätig und möchten wieder einsteigen? Wir beraten zu Weiterbildung, Teilzeitstellen und Bewerbungen. Kostenlos, auch per Video. Termine montags bis freitags von 9 bis 15 Uhr. Agentur für Arbeit Bochum.",
+			"Studienberatung der Ruhr-Universität\nUnsicher, welches Fach zu Ihnen passt, oder überlegen Sie, Ihr Studienfach zu wechseln? Offene Sprechstunde ohne Anmeldung mittwochs von 13 bis 16 Uhr, Einzelgespräche nach Vereinbarung. Auch für Schülerinnen und Schüler, die noch nicht eingeschrieben sind.",
+			"Migrationsberatung für Erwachsene\nWir helfen Zugewanderten ab 27 Jahren bei Fragen zum Aufenthalt, zu Sprachkursen, zur Anerkennung von Berufsabschlüssen und zu Briefen von Behörden. Beratung auf Deutsch, Englisch, Türkisch und Russisch, kostenlos. Für junge Menschen unter 27 ist der Jugendmigrationsdienst zuständig.",
+			"Familienberatung Bochum-Mitte\nUnterstützung bei Konflikten in der Partnerschaft, bei Erziehungsfragen oder wenn es in der Familie gerade schwierig ist. Gespräche einzeln, als Paar oder mit der ganzen Familie. Kostenlos und vertraulich, Termine auch abends bis 20 Uhr."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0016-1",
+				"stem": "Herr Kovač ist 45, kommt aus Serbien und ist Elektroingenieur. Er möchte wissen, wie sein Abschluss in Deutschland anerkannt werden kann.",
+				"answer": 5,
+				"explanation": {
+					"en": "The migration advice service helps immigrants from 27 with the recognition of professional qualifications.",
+					"hr": "Savjetovalište za migrante pomaže doseljenicima od 27 godina s priznavanjem stručnih kvalifikacija."
+				}
+			},
+			{
+				"id": "b2-match-texts-0016-2",
+				"stem": "Frau Hoffmann war wegen ihrer drei Kinder acht Jahre zu Hause und sucht jetzt eine Teilzeitstelle. Sie möchte sich von zu Hause aus beraten lassen.",
+				"answer": 3,
+				"explanation": {
+					"en": "The advice service for returning to work helps after years of childcare, covers part-time jobs and also advises by video.",
+					"hr": "Savjetovalište za povratak na posao pomaže nakon godina brige o djeci, bavi se poslovima na pola radnog vremena i savjetuje i putem videa."
+				}
+			},
+			{
+				"id": "b2-match-texts-0016-3",
+				"stem": "Familie Schmitt hat ein geringes Einkommen. Sie möchte, dass jemand bei ihr zu Hause prüft, wo sie Heizkosten sparen kann.",
+				"answer": 2,
+				"explanation": {
+					"en": "The energy advisers visit you at home, and the visit is free for low-income households. The tenants' association gives legal advice, not saving tips.",
+					"hr": "Energetski savjetnici dolaze u kuću, a posjet je besplatan za kućanstva s niskim prihodima. Udruga stanara daje pravne savjete, a ne savjete o štednji."
+				}
+			},
+			{
+				"id": "b2-match-texts-0016-4",
+				"stem": "Elena hat gerade ihr Abitur gemacht und schwankt noch zwischen Biologie und Psychologie. Sie möchte am Mittwoch spontan mit jemandem darüber sprechen.",
+				"answer": 4,
+				"explanation": {
+					"en": "The university's study advice has an open consultation on Wednesdays without an appointment, also for people not yet enrolled.",
+					"hr": "Studijsko savjetovalište sveučilišta ima otvoreno savjetovanje srijedom bez najave, i za one koji još nisu upisani."
+				}
+			},
+			{
+				"id": "b2-match-texts-0016-5",
+				"stem": "Herr Becker hat einen Brief von seinem Vermieter bekommen: Die Miete soll um 15 Prozent steigen. Er möchte sich rechtlich beraten lassen und würde dafür auch einem Verein beitreten.",
+				"answer": 0,
+				"explanation": {
+					"en": "The tenants' association gives legal advice on rent increases, but only to members, which he is willing to become.",
+					"hr": "Udruga stanara daje pravne savjete o povećanju stanarine, ali samo članovima, a on je spreman učlaniti se."
+				}
+			}
+		]
+	}
+]

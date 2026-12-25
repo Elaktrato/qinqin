@@ -463,7 +463,7 @@ The sentences, verbs with their classes and forms, and counters are in
 
 **Practice → Practice exams** offers an exam in the style of the JLPT, the HSK, a common German CEFR exam or the TOPIK
 when the server has an exam pack for the workspace's language (bundled: JLPT N1 to N5, `ja-exam-n1` to `ja-exam-n5`;
-HSK 1 to 6, `zh-exam-hsk1` to `zh-exam-hsk6`; German A1 and A2, `de-exam-a1` and `de-exam-a2`; the reading parts of
+HSK 1 to 6, `zh-exam-hsk1` to `zh-exam-hsk6`; German A1 to B2, `de-exam-a1` to `de-exam-b2`; the reading parts of
 TOPIK I and II, `ko-exam-topik1` and `ko-exam-topik2`). For Japanese: Pick a **full exam** (vocabulary, grammar and reading; 110 minutes at N1, 105 at N2, 100 at N3, 80 at N4, 60 at N5),
 a **short exam** (the same parts, fewer questions, 30 minutes) or **one part only**. There is no listening part.
 
@@ -497,7 +497,7 @@ written in simplified characters; a workspace that reads traditional sees each e
 counts in either script. The **report** scores each section taken out of 100 and estimates a pass at 60% of their
 total.
 
-For German, the exams follow the kinds of tasks of common CEFR exams (A1 and A2 so far, 40 and 50 minutes; the levels open on the one
+For German, the exams follow the kinds of tasks of common CEFR exams (A1 to B2: 40, 50, 65 and 75 minutes; the levels open on the one
 after the level you said you know): **vocabulary** (the word for the gap), **grammar** (the form for the gap, and a
 short text with numbered gaps) and **reading** (short messages and signs, notices to match to people's situations, and
 a longer text), three choices each, marked a, b, c. Gaps are drawn as a blank line. There is no listening, writing or

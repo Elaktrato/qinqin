@@ -1,0 +1,2018 @@
+[
+	{
+		"id": "b2-context-0001",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Der Umzug in eine fremde Stadt mit zwei kleinen Kindern war für die Familie eine große （　　）, die sie aber gut gemeistert hat.",
+		"choices": [
+			"Herausforderung",
+			"Belohnung",
+			"Gewohnheit"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Herausforderung\" (challenge) is something difficult that you have to master (\"gemeistert\"). A \"Belohnung\" is a reward, a \"Gewohnheit\" a habit.",
+			"hr": "\"Herausforderung\" (izazov) je nešto teško što treba svladati (\"gemeistert\"). \"Belohnung\" je nagrada, a \"Gewohnheit\" navika."
+		},
+		"tests": {
+			"word": {
+				"form": "Herausforderung"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0002",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Um Energie zu sparen, hat die Stadt mehrere （　　） beschlossen, zum Beispiel kürzere Öffnungszeiten der Schwimmbäder.",
+		"choices": [
+			"Ereignisse",
+			"Maßnahmen",
+			"Bemerkungen"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A city decides on \"Maßnahmen\" (measures) to save energy. \"Ereignisse\" (events) and \"Bemerkungen\" (remarks) are not decided on to save energy.",
+			"hr": "Grad donosi \"Maßnahmen\" (mjere) kako bi uštedio energiju. \"Ereignisse\" (događaji) i \"Bemerkungen\" (primjedbe) ne donose se radi štednje."
+		},
+		"tests": {
+			"word": {
+				"form": "Maßnahme"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0003",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Wissenschaftler untersuchen, welche （　　） das ständige Arbeiten am Bildschirm auf die Augen hat.",
+		"choices": [
+			"Anlässe",
+			"Auswirkungen",
+			"Absichten"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Auswirkungen auf\" means effects on something. \"Anlässe\" are occasions and \"Absichten\" intentions, which a screen cannot have on the eyes.",
+			"hr": "\"Auswirkungen auf\" znači učinci na nešto. \"Anlässe\" su povodi, a \"Absichten\" namjere, a njih rad za ekranom ne može imati."
+		},
+		"tests": {
+			"word": {
+				"form": "Auswirkung"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0004",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Die Ergebnisse der Umfrage bilden die （　　） für unsere weitere Planung.",
+		"choices": [
+			"Überraschung",
+			"Ausnahme",
+			"Grundlage"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"die Grundlage für etwas bilden\" means to be the basis for something, here the further planning. \"Ausnahme\" (exception) and \"Überraschung\" (surprise) do not fit with \"für unsere Planung\".",
+			"hr": "\"die Grundlage für etwas bilden\" znači biti temelj nečega, ovdje daljnjeg planiranja. \"Ausnahme\" (iznimka) i \"Überraschung\" (iznenađenje) ne odgovaraju uz \"für unsere Planung\"."
+		},
+		"tests": {
+			"word": {
+				"form": "Grundlage"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0005",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Das neue Restaurant hat meine （　　） leider nicht erfüllt: Das Essen war kalt und der Service unfreundlich.",
+		"choices": [
+			"Gewohnheiten",
+			"Erinnerungen",
+			"Erwartungen"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "One says \"Erwartungen erfüllen\" (to meet expectations). Memories (\"Erinnerungen\") and habits (\"Gewohnheiten\") are not \"erfüllt\" by a restaurant.",
+			"hr": "Kaže se \"Erwartungen erfüllen\" (ispuniti očekivanja). Sjećanja (\"Erinnerungen\") i navike (\"Gewohnheiten\") restoran ne ispunjava."
+		},
+		"tests": {
+			"word": {
+				"form": "Erwartung"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0006",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Für ihren jahrelangen Einsatz im Sportverein erhielt Frau Yılmaz viel （　　） von den Mitgliedern.",
+		"choices": [
+			"Anerkennung",
+			"Abwesenheit",
+			"Verzögerung"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "For years of commitment you receive \"Anerkennung\" (recognition, appreciation). \"Abwesenheit\" is absence and \"Verzögerung\" delay.",
+			"hr": "Za dugogodišnji trud dobiva se \"Anerkennung\" (priznanje). \"Abwesenheit\" je odsutnost, a \"Verzögerung\" kašnjenje."
+		},
+		"tests": {
+			"word": {
+				"form": "Anerkennung"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0007",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Die Kinder haben mit großer （　　） beim Theaterprojekt mitgemacht und wollen es nächstes Jahr wiederholen.",
+		"choices": [
+			"Erschöpfung",
+			"Enttäuschung",
+			"Begeisterung"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "They want to repeat the project, so they took part with \"Begeisterung\" (enthusiasm). \"Enttäuschung\" (disappointment) contradicts that.",
+			"hr": "Žele ponoviti projekt, dakle sudjelovali su s \"Begeisterung\" (oduševljenjem). \"Enttäuschung\" (razočaranje) tome proturječi."
+		},
+		"tests": {
+			"word": {
+				"form": "Begeisterung"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0008",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Weil die （　　） so groß ist, bietet die Bäckerei jetzt auch glutenfreies Brot an.",
+		"choices": [
+			"Mühe",
+			"Entfernung",
+			"Nachfrage"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Nachfrage\" is demand: many customers want gluten-free bread, so the bakery now offers it too. \"Entfernung\" (distance) and \"Mühe\" (effort) do not explain this.",
+			"hr": "\"Nachfrage\" je potražnja: mnogi kupci žele kruh bez glutena pa ga pekara sada nudi. \"Entfernung\" (udaljenost) i \"Mühe\" (trud) to ne objašnjavaju."
+		},
+		"tests": {
+			"word": {
+				"form": "Nachfrage"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0009",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Die Renovierung der alten Küche hat sich gelohnt, auch wenn der （　　） größer war als geplant.",
+		"choices": [
+			"Ausweg",
+			"Aufwand",
+			"Abstand"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Aufwand\" is the effort, time and money something costs. \"Abstand\" means distance and \"Ausweg\" a way out.",
+			"hr": "\"Aufwand\" je trud, vrijeme i novac koje nešto zahtijeva. \"Abstand\" znači razmak, a \"Ausweg\" izlaz iz situacije."
+		},
+		"tests": {
+			"word": {
+				"form": "Aufwand"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0010",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Wegen eines technischen Problems kam es bei der Lieferung zu einer （　　） von drei Tagen.",
+		"choices": [
+			"Beschleunigung",
+			"Vereinbarung",
+			"Verzögerung"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A technical problem causes a \"Verzögerung\" (delay). A \"Vereinbarung\" is an agreement; a \"Beschleunigung\" (speeding up) is the opposite of what a problem causes.",
+			"hr": "Tehnički problem uzrokuje \"Verzögerung\" (kašnjenje). \"Vereinbarung\" je dogovor, a \"Beschleunigung\" (ubrzanje) suprotno je od onoga što problem uzrokuje."
+		},
+		"tests": {
+			"word": {
+				"form": "Verzögerung"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0011",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Herr Nowak hat einen berechtigten （　　） vorgebracht: Der Termin liegt mitten in den Schulferien.",
+		"choices": [
+			"Einwand",
+			"Eingang",
+			"Einkauf"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"einen Einwand vorbringen\" means to raise an objection, here against the date. \"Eingang\" (entrance) and \"Einkauf\" (purchase) cannot be \"vorgebracht\".",
+			"hr": "\"einen Einwand vorbringen\" znači iznijeti prigovor, ovdje protiv termina. \"Eingang\" (ulaz) i \"Einkauf\" (kupnja) ne mogu se iznijeti."
+		},
+		"tests": {
+			"word": {
+				"form": "Einwand"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0012",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Trotz intensiver （　　） hat die Gemeinde noch keinen neuen Hausarzt für das Dorf gefunden.",
+		"choices": [
+			"Gewohnheiten",
+			"Feiern",
+			"Bemühungen"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Bemühungen\" are efforts: the community tried hard but found no doctor. \"Gewohnheiten\" (habits) and \"Feiern\" (parties) make no sense here.",
+			"hr": "\"Bemühungen\" su nastojanja: općina se trudila, ali nije našla liječnika. \"Gewohnheiten\" (navike) i \"Feiern\" (proslave) ovdje nemaju smisla."
+		},
+		"tests": {
+			"word": {
+				"form": "Bemühung"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0013",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Für den Umbau des Dachs brauchen Sie eine （　　） der Stadt.",
+		"choices": [
+			"Genehmigung",
+			"Ermäßigung",
+			"Verabredung"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A building project needs a \"Genehmigung\" (permit) from the city. \"Ermäßigung\" is a discount and \"Verabredung\" an appointment with a friend.",
+			"hr": "Za pregradnju je potrebna \"Genehmigung\" (dozvola) grada. \"Ermäßigung\" je popust, a \"Verabredung\" dogovoreni susret s prijateljem."
+		},
+		"tests": {
+			"word": {
+				"form": "Genehmigung"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0014",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Nach 40 Jahren als Lehrer geht Herr Kowalski im Sommer in den （　　）.",
+		"choices": [
+			"Rückstand",
+			"Ruhestand",
+			"Zustand"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"in den Ruhestand gehen\" means to retire. \"Rückstand\" (arrears, being behind) and \"Zustand\" (condition) do not form this phrase.",
+			"hr": "\"in den Ruhestand gehen\" znači otići u mirovinu. \"Rückstand\" (zaostatak) i \"Zustand\" (stanje) ne tvore taj izraz."
+		},
+		"tests": {
+			"word": {
+				"form": "Ruhestand"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0015",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Weil sie so gute Arbeit geleistet hat, bekam Leila nach zwei Jahren eine （　　） und leitet jetzt ein Team von zehn Personen.",
+		"choices": [
+			"Kündigung",
+			"Erkältung",
+			"Beförderung"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Good work and now leading a team: she got a \"Beförderung\" (promotion). A \"Kündigung\" (dismissal) would not lead to that.",
+			"hr": "Dobar rad i sada vodi tim: dobila je \"Beförderung\" (unaprjeđenje). \"Kündigung\" (otkaz) ne bi do toga dovela."
+		},
+		"tests": {
+			"word": {
+				"form": "Beförderung"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0016",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mein Kollege hat eine （　　） für scharfes Essen; er bestellt immer die schärfste Suppe.",
+		"choices": [
+			"Vorsicht",
+			"Vorliebe",
+			"Vorschrift"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"eine Vorliebe für etwas haben\" means to have a liking for something. \"Vorsicht\" is caution and \"Vorschrift\" a rule.",
+			"hr": "\"eine Vorliebe für etwas haben\" znači imati sklonost prema nečemu. \"Vorsicht\" je oprez, a \"Vorschrift\" propis."
+		},
+		"tests": {
+			"word": {
+				"form": "Vorliebe"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0017",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ständig aufs Handy zu schauen, ist eine schlechte （　　）, die ich mir abgewöhnen möchte.",
+		"choices": [
+			"Anstrengung",
+			"Angewohnheit",
+			"Ankündigung"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Something you want to stop doing (\"abgewöhnen\") is an \"Angewohnheit\" (habit). \"Anstrengung\" is effort and \"Ankündigung\" an announcement.",
+			"hr": "Ono čega se želiš odviknuti (\"abgewöhnen\") je \"Angewohnheit\" (navika). \"Anstrengung\" je napor, a \"Ankündigung\" najava."
+		},
+		"tests": {
+			"word": {
+				"form": "Angewohnheit"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0018",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Das Café hat den （　　） gewechselt, weil der alte die Milch oft zu spät brachte.",
+		"choices": [
+			"Vermieter",
+			"Kunden",
+			"Lieferanten"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The one who brings the milk is the \"Lieferant\" (supplier). A \"Vermieter\" (landlord) and a \"Kunde\" (customer) do not deliver milk.",
+			"hr": "Onaj tko donosi mlijeko je \"Lieferant\" (dobavljač). \"Vermieter\" (najmodavac) i \"Kunde\" (kupac) ne dostavljaju mlijeko."
+		},
+		"tests": {
+			"word": {
+				"form": "Lieferant"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0019",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Die Wohnung gehört nicht der Firma, sondern einem privaten （　　）, der in Spanien lebt.",
+		"choices": [
+			"Zuschauer",
+			"Teilnehmer",
+			"Eigentümer"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A flat \"gehört\" (belongs) to its \"Eigentümer\" (owner). \"Zuschauer\" (spectator) and \"Teilnehmer\" (participant) are not owners.",
+			"hr": "Stan \"gehört\" (pripada) svom \"Eigentümer\" (vlasniku). \"Zuschauer\" (gledatelj) i \"Teilnehmer\" (sudionik) nisu vlasnici."
+		},
+		"tests": {
+			"word": {
+				"form": "Eigentümer"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0020",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Nach langer Diskussion haben sich die Nachbarn auf einen （　　） geeinigt: Die Party endet um 23 Uhr.",
+		"choices": [
+			"Kompromiss",
+			"Vorwurf",
+			"Verdacht"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"sich auf einen Kompromiss einigen\" means to agree on a compromise. One cannot agree on a \"Vorwurf\" (reproach) or a \"Verdacht\" (suspicion).",
+			"hr": "\"sich auf einen Kompromiss einigen\" znači dogovoriti kompromis. Ne može se dogovoriti \"Vorwurf\" (prigovor) ni \"Verdacht\" (sumnja)."
+		},
+		"tests": {
+			"word": {
+				"form": "Kompromiss"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0021",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ein neuer Laptop ist teuer, aber für meine Arbeit als Grafikerin ist er eine sinnvolle （　　）.",
+		"choices": [
+			"Verschwendung",
+			"Investition",
+			"Ausrede"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Expensive but useful for work: a \"sinnvolle Investition\" (a sensible investment). \"Verschwendung\" (waste) cannot be \"sinnvoll\".",
+			"hr": "Skupo, ali korisno za posao: \"sinnvolle Investition\" (razumna investicija). \"Verschwendung\" (rasipanje) ne može biti \"sinnvoll\"."
+		},
+		"tests": {
+			"word": {
+				"form": "Investition"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0022",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mein Bruder arbeitet seit Jahren in der Pflege und möchte nun die （　　） wechseln und in die IT gehen.",
+		"choices": [
+			"Bühne",
+			"Wohnung",
+			"Branche"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Going from care work to IT means changing the \"Branche\" (sector, industry). \"Bühne\" is a stage and \"Wohnung\" a flat.",
+			"hr": "Prijelaz iz njege u IT znači promijeniti \"Branche\" (djelatnost, branšu). \"Bühne\" je pozornica, a \"Wohnung\" stan."
+		},
+		"tests": {
+			"word": {
+				"form": "Branche"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0023",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Im （　　） mit schwierigen Kunden bleibt Frau Petrović immer ruhig und höflich.",
+		"choices": [
+			"Umweg",
+			"Umzug",
+			"Umgang"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"im Umgang mit\" means in dealing with people. \"Umzug\" is a move to a new home and \"Umweg\" a detour.",
+			"hr": "\"im Umgang mit\" znači u ophođenju s ljudima. \"Umzug\" je selidba, a \"Umweg\" zaobilazni put."
+		},
+		"tests": {
+			"word": {
+				"form": "Umgang"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0024",
+		"section": "vocab",
+		"type": "context",
+		"stem": "In ihrem Lebenslauf gibt es eine （　　） von einem Jahr, weil sie damals durch Südamerika gereist ist.",
+		"choices": [
+			"Kante",
+			"Lücke",
+			"Ecke"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A year without work or study in a CV is a \"Lücke\" (gap). \"Ecke\" (corner) and \"Kante\" (edge) are not used for time.",
+			"hr": "Godina bez posla ili studija u životopisu je \"Lücke\" (praznina). \"Ecke\" (kut) i \"Kante\" (rub) ne koriste se za vrijeme."
+		},
+		"tests": {
+			"word": {
+				"form": "Lücke"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0025",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Vor der Hochzeit haben wir den （　　） des Tages genau geplant: erst das Standesamt, dann das Essen.",
+		"choices": [
+			"Ablauf",
+			"Abfall",
+			"Anlauf"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Ablauf\" is the sequence of events (first this, then that). \"Abfall\" is rubbish and \"Anlauf\" a run-up.",
+			"hr": "\"Ablauf\" je tijek događaja (prvo ovo, zatim ono). \"Abfall\" je otpad, a \"Anlauf\" zalet."
+		},
+		"tests": {
+			"word": {
+				"form": "Ablauf"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0026",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Schicken Sie mir bitte bis Freitag einen ersten （　　） des Vertrags, dann kann ich ihn prüfen.",
+		"choices": [
+			"Zuschlag",
+			"Ausflug",
+			"Entwurf"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A first version of a contract is an \"Entwurf\" (draft). An \"Ausflug\" is a trip and a \"Zuschlag\" a surcharge.",
+			"hr": "Prva verzija ugovora je \"Entwurf\" (nacrt). \"Ausflug\" je izlet, a \"Zuschlag\" doplata."
+		},
+		"tests": {
+			"word": {
+				"form": "Entwurf"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0027",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ohne Mitarbeiterausweis haben Besucher keinen （　　） zu diesem Bereich des Gebäudes.",
+		"choices": [
+			"Zutritt",
+			"Zuruf",
+			"Zuschuss"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Zutritt zu\" means access, the right to enter a place. \"Zuschuss\" is a subsidy and \"Zuruf\" a shout.",
+			"hr": "\"Zutritt zu\" znači pristup, pravo ulaska. \"Zuschuss\" je novčana potpora, a \"Zuruf\" doviknuta riječ."
+		},
+		"tests": {
+			"word": {
+				"form": "Zutritt"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0028",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Viele Nutzer sozialer Netzwerke machen sich Sorgen um ihre （　　）, weil ihre Daten weitergegeben werden.",
+		"choices": [
+			"Atmosphäre",
+			"Privatsphäre",
+			"Gesundheit"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Data being passed on threatens your \"Privatsphäre\" (privacy). \"Atmosphäre\" (atmosphere) and \"Gesundheit\" (health) are not affected by passing on data.",
+			"hr": "Prosljeđivanje podataka ugrožava \"Privatsphäre\" (privatnost). \"Atmosphäre\" (atmosfera) i \"Gesundheit\" (zdravlje) nisu pogođeni prosljeđivanjem podataka."
+		},
+		"tests": {
+			"word": {
+				"form": "Privatsphäre"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0029",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Seit sie den Rhetorikkurs gemacht hat, spricht Amira mit viel mehr （　　） vor großen Gruppen.",
+		"choices": [
+			"Heimweh",
+			"Selbstvertrauen",
+			"Lampenfieber"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "After a speaking course she speaks with more \"Selbstvertrauen\" (self-confidence). \"Lampenfieber\" (stage fright) should get less, not more; \"Heimweh\" is homesickness.",
+			"hr": "Nakon tečaja govorništva govori s više \"Selbstvertrauen\" (samopouzdanja). \"Lampenfieber\" (trema) bi se trebala smanjiti; \"Heimweh\" je čežnja za domom."
+		},
+		"tests": {
+			"word": {
+				"form": "Selbstvertrauen"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0030",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Dank einer großzügigen （　　） konnte der Kindergarten neue Spielgeräte kaufen.",
+		"choices": [
+			"Strafe",
+			"Steuer",
+			"Spende"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A \"großzügige Spende\" is a generous donation that makes the purchase possible. A \"Strafe\" (fine) or a \"Steuer\" (tax) costs money and is not \"großzügig\".",
+			"hr": "\"großzügige Spende\" je velikodušna donacija koja omogućuje kupnju. \"Strafe\" (kazna) i \"Steuer\" (porez) nisu velikodušni."
+		},
+		"tests": {
+			"word": {
+				"form": "Spende"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0031",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Während unserer Reise durch Georgien hat uns die （　　） der Menschen sehr beeindruckt: Überall wurden wir zum Essen eingeladen.",
+		"choices": [
+			"Eifersucht",
+			"Gastfreundschaft",
+			"Ungeduld"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Being invited to eat everywhere shows \"Gastfreundschaft\" (hospitality). \"Eifersucht\" is jealousy and \"Ungeduld\" impatience.",
+			"hr": "Pozivi na jelo posvuda pokazuju \"Gastfreundschaft\" (gostoljubivost). \"Eifersucht\" je ljubomora, a \"Ungeduld\" nestrpljivost."
+		},
+		"tests": {
+			"word": {
+				"form": "Gastfreundschaft"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0032",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Bei der Buchung der Ferienwohnung müssen Sie eine （　　） von 30 Prozent leisten; den Rest zahlen Sie bei der Ankunft.",
+		"choices": [
+			"Abmeldung",
+			"Ausstellung",
+			"Anzahlung"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Part of the price paid in advance, with the rest later, is an \"Anzahlung\" (deposit). \"Ausstellung\" is an exhibition and \"Abmeldung\" a deregistration.",
+			"hr": "Dio cijene plaćen unaprijed, a ostatak kasnije, je \"Anzahlung\" (predujam). \"Ausstellung\" je izložba, a \"Abmeldung\" odjava."
+		},
+		"tests": {
+			"word": {
+				"form": "Anzahlung"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0033",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Wegen eines （　　） funktionierten gestern Abend im ganzen Viertel weder Licht noch Aufzüge.",
+		"choices": [
+			"Stromausfalls",
+			"Wasserschadens",
+			"Verkehrsstaus"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "No light and no lifts in the whole area: a \"Stromausfall\" (power cut). A \"Wasserschaden\" (water damage) or a \"Verkehrsstau\" (traffic jam) would not switch off the light.",
+			"hr": "Nema svjetla ni dizala u cijeloj četvrti: \"Stromausfall\" (nestanak struje). \"Wasserschaden\" (šteta od vode) ili \"Verkehrsstau\" (prometna gužva) ne bi ugasili svjetlo."
+		},
+		"tests": {
+			"word": {
+				"form": "Stromausfall"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0034",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Als Krankenpfleger arbeitet Emre oft in der （　　） und schläft dann tagsüber.",
+		"choices": [
+			"Frühschicht",
+			"Spätschicht",
+			"Nachtschicht"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "He sleeps during the day, so he works the \"Nachtschicht\" (night shift); after an early or a late shift you sleep at night.",
+			"hr": "Spava danju, dakle radi u \"Nachtschicht\" (noćnoj smjeni); nakon jutarnje ili popodnevne smjene spava se noću."
+		},
+		"tests": {
+			"word": {
+				"form": "Nachtschicht"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0035",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Neben dem Studium jobbt Ana in einem Café, um ihren （　　） zu finanzieren.",
+		"choices": [
+			"Lebenslauf",
+			"Lebensabend",
+			"Lebensunterhalt"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Lebensunterhalt\" is the cost of living (rent, food). \"Lebenslauf\" is a CV and \"Lebensabend\" old age, not something a student pays for with a job.",
+			"hr": "\"Lebensunterhalt\" su troškovi života (stanarina, hrana). \"Lebenslauf\" je životopis, a \"Lebensabend\" starost, što studentica ne plaća poslom."
+		},
+		"tests": {
+			"word": {
+				"form": "Lebensunterhalt"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0036",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Viele （　　） über Menschen aus anderen Ländern verschwinden, sobald man sie persönlich kennenlernt.",
+		"choices": [
+			"Vorteile",
+			"Vorurteile",
+			"Vorschläge"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Vorurteile\" (prejudices) disappear when you get to know people. \"Vorteile\" (advantages) and \"Vorschläge\" (suggestions) are not formed \"über Menschen\".",
+			"hr": "\"Vorurteile\" (predrasude) nestaju kad ljude osobno upoznaš. \"Vorteile\" (prednosti) i \"Vorschläge\" (prijedlozi) ne odnose se \"über Menschen\"."
+		},
+		"tests": {
+			"word": {
+				"form": "Vorurteil"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0037",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Die Nachricht über den neuen Weltrekord machte am nächsten Tag （　　） in allen Zeitungen.",
+		"choices": [
+			"Überstunden",
+			"Schlagzeilen",
+			"Fortschritte"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Schlagzeilen machen\" means to make headlines. \"Überstunden machen\" (to work overtime) and \"Fortschritte machen\" (to make progress) do not fit \"in allen Zeitungen\".",
+			"hr": "\"Schlagzeilen machen\" znači dospjeti na naslovnice. \"Überstunden machen\" (raditi prekovremeno) i \"Fortschritte machen\" (napredovati) ne odgovaraju uz \"in allen Zeitungen\"."
+		},
+		"tests": {
+			"word": {
+				"form": "Schlagzeile"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0038",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Im Stadtrat gab es eine heftige （　　） darüber, ob die Innenstadt autofrei werden soll.",
+		"choices": [
+			"Erkenntnis",
+			"Wende",
+			"Debatte"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A heated discussion about a question is a \"Debatte\" (debate). An \"Erkenntnis\" (insight) and a \"Wende\" (turn) are not \"heftig\" about whether something should happen.",
+			"hr": "Žestoka rasprava o nekom pitanju je \"Debatte\" (debata). \"Erkenntnis\" (spoznaja) i \"Wende\" (preokret) ne vode se o tome treba li se nešto dogoditi."
+		},
+		"tests": {
+			"word": {
+				"form": "Debatte"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0039",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Laut einer neuen （　　） der Universität Leipzig schlafen Jugendliche im Durchschnitt zu wenig.",
+		"choices": [
+			"Studie",
+			"Stufe",
+			"Stunde"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A university publishes a \"Studie\" (study) with results. \"Stunde\" (hour) and \"Stufe\" (step, level) look similar but mean something else.",
+			"hr": "Sveučilište objavljuje \"Studie\" (studiju) s rezultatima. \"Stunde\" (sat) i \"Stufe\" (stepenica, razina) slično izgledaju, ali znače nešto drugo."
+		},
+		"tests": {
+			"word": {
+				"form": "Studie"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0040",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Die Schule verfolgt einen neuen （　　）: Die Schüler lernen in Projekten statt in klassischem Unterricht.",
+		"choices": [
+			"Ansatz",
+			"Absatz",
+			"Umsatz"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"einen Ansatz verfolgen\" means to follow an approach, a way of doing things. \"Absatz\" is a paragraph and \"Umsatz\" sales.",
+			"hr": "\"einen Ansatz verfolgen\" znači slijediti pristup, način rada. \"Absatz\" je odlomak, a \"Umsatz\" promet od prodaje."
+		},
+		"tests": {
+			"word": {
+				"form": "Ansatz"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0041",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Der Roman erzählt die Geschichte aus der （　　） eines zwölfjährigen Mädchens.",
+		"choices": [
+			"Gelegenheit",
+			"Perspektive",
+			"Umgebung"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A story is told \"aus der Perspektive\" (from the point of view) of a character. \"Umgebung\" (surroundings) and \"Gelegenheit\" (opportunity) do not fit.",
+			"hr": "Priča se pripovijeda \"aus der Perspektive\" (iz perspektive) nekog lika. \"Umgebung\" (okolina) i \"Gelegenheit\" (prilika) ne odgovaraju."
+		},
+		"tests": {
+			"word": {
+				"form": "Perspektive"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0042",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Ich finde, Homeoffice sollte für alle Mitarbeiter möglich sein.\nB: Ich verstehe deinen （　　）, aber in der Produktion geht das einfach nicht.",
+		"choices": [
+			"Standpunkt",
+			"Stadtplan",
+			"Standort"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Standpunkt\" is a point of view, an opinion. \"Standort\" is a physical location and \"Stadtplan\" a city map; you cannot understand them as an opinion.",
+			"hr": "\"Standpunkt\" je stajalište, mišljenje. \"Standort\" je fizička lokacija, a \"Stadtplan\" plan grada; to nisu mišljenja."
+		},
+		"tests": {
+			"word": {
+				"form": "Standpunkt"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0043",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ohne das （　　） vieler Freiwilliger könnte das Stadtteilfest nicht stattfinden.",
+		"choices": [
+			"Gewissen",
+			"Gedächtnis",
+			"Engagement"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Engagement\" is active commitment, volunteers giving their time. \"Gewissen\" (conscience) and \"Gedächtnis\" (memory) do not organise a festival.",
+			"hr": "\"Engagement\" je aktivno zalaganje, kad volonteri daju svoje vrijeme. \"Gewissen\" (savjest) i \"Gedächtnis\" (pamćenje) ne organiziraju proslavu."
+		},
+		"tests": {
+			"word": {
+				"form": "Engagement"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0044",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Für unsere Firma hat die Sicherheit der Mitarbeiter höchste （　　）.",
+		"choices": [
+			"Pünktlichkeit",
+			"Popularität",
+			"Priorität"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"höchste Priorität haben\" means to be the most important thing. \"Pünktlichkeit\" (punctuality) and \"Popularität\" (popularity) do not form this phrase.",
+			"hr": "\"höchste Priorität haben\" znači biti najvažnije. \"Pünktlichkeit\" (točnost) i \"Popularität\" (popularnost) ne tvore taj izraz."
+		},
+		"tests": {
+			"word": {
+				"form": "Priorität"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0045",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Bitte beschreiben Sie den Unfall möglichst genau, auch jede kleine （　　） kann wichtig sein.",
+		"choices": [
+			"Einheit",
+			"Einzelheit",
+			"Einigkeit"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Einzelheit\" means a detail, which fits \"möglichst genau beschreiben\". \"Einheit\" is a unit and \"Einigkeit\" agreement.",
+			"hr": "\"Einzelheit\" znači pojedinost, što odgovara uz \"möglichst genau beschreiben\". \"Einheit\" je jedinica, a \"Einigkeit\" sloga."
+		},
+		"tests": {
+			"word": {
+				"form": "Einzelheit"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0046",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Fehlende Deutschkenntnisse sind für viele Fachkräfte das größte （　　） bei der Jobsuche.",
+		"choices": [
+			"Ergebnis",
+			"Hindernis",
+			"Erlebnis"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Something that makes the job search harder is a \"Hindernis\" (obstacle). \"Ergebnis\" is a result and \"Erlebnis\" an experience.",
+			"hr": "Ono što otežava traženje posla je \"Hindernis\" (prepreka). \"Ergebnis\" je rezultat, a \"Erlebnis\" doživljaj."
+		},
+		"tests": {
+			"word": {
+				"form": "Hindernis"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0047",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mit ihrem dritten Album gelang der Sängerin endlich der große （　　）.",
+		"choices": [
+			"Rückgang",
+			"Zusammenbruch",
+			"Durchbruch"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"der große Durchbruch\" is the big breakthrough, finally becoming successful. A \"Rückgang\" (decline) or a \"Zusammenbruch\" (collapse) does not \"gelingen\" (succeed).",
+			"hr": "\"der große Durchbruch\" je veliki proboj, konačni uspjeh. \"Rückgang\" (pad) ni \"Zusammenbruch\" (slom) ne mogu \"gelingen\" (uspjeti)."
+		},
+		"tests": {
+			"word": {
+				"form": "Durchbruch"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0048",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Nach Wochen im Homeoffice wünscht sich Sara etwas （　　） und arbeitet heute im Café.",
+		"choices": [
+			"Langeweile",
+			"Ordnung",
+			"Abwechslung"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Working in a café after weeks at home gives \"Abwechslung\" (variety, a change). Nobody wishes for \"Langeweile\" (boredom), and \"Ordnung\" (order) does not explain the café.",
+			"hr": "Rad u kafiću nakon tjedana kod kuće donosi \"Abwechslung\" (promjenu, raznolikost). Nitko ne želi \"Langeweile\" (dosadu), a \"Ordnung\" (red) ne objašnjava kafić."
+		},
+		"tests": {
+			"word": {
+				"form": "Abwechslung"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0049",
+		"section": "vocab",
+		"type": "context",
+		"stem": "In vielen Krankenhäusern herrscht ein （　　） an Pflegekräften, deshalb sind die Schichten oft unterbesetzt.",
+		"choices": [
+			"Vorrat",
+			"Mangel",
+			"Wechsel"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"ein Mangel an\" means a shortage of; that is why shifts are understaffed. \"Vorrat\" is a stock of goods and \"Wechsel\" a change.",
+			"hr": "\"ein Mangel an\" znači nedostatak nečega; zato smjene nemaju dovoljno ljudi. \"Vorrat\" je zaliha, a \"Wechsel\" promjena."
+		},
+		"tests": {
+			"word": {
+				"form": "Mangel"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0050",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mir ist ein gutes （　　） zwischen Arbeit und Freizeit wichtig.",
+		"choices": [
+			"Gleichgewicht",
+			"Gewicht",
+			"Gericht"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Gleichgewicht zwischen\" means balance between two things. \"Gewicht\" is weight and \"Gericht\" a dish or a court.",
+			"hr": "\"Gleichgewicht zwischen\" znači ravnoteža između dviju stvari. \"Gewicht\" je težina, a \"Gericht\" jelo ili sud."
+		},
+		"tests": {
+			"word": {
+				"form": "Gleichgewicht"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0051",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Um Geld zu sparen, （　　） wir dieses Jahr auf einen teuren Urlaub.",
+		"choices": [
+			"achten",
+			"verzichten",
+			"bestehen"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"auf etwas verzichten\" means to do without it, which saves money. \"auf etwas bestehen\" (to insist on it) is the opposite of saving.",
+			"hr": "\"auf etwas verzichten\" znači odreći se nečega, čime se štedi. \"auf etwas bestehen\" (inzistirati) suprotno je štednji."
+		},
+		"tests": {
+			"word": {
+				"form": "verzichten"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0052",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ohne die Hilfe ihrer Eltern hätte Marta den Umzug und den neuen Job kaum （　　） können.",
+		"choices": [
+			"vermeiden",
+			"bewältigen",
+			"verwechseln"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"bewältigen\" means to cope with or manage a difficult task. With her parents' help she managed it; \"vermeiden\" (avoid) and \"verwechseln\" (mix up) make no sense.",
+			"hr": "\"bewältigen\" znači svladati težak zadatak. Uz pomoć roditelja uspjela je; \"vermeiden\" (izbjeći) i \"verwechseln\" (zamijeniti) nemaju smisla."
+		},
+		"tests": {
+			"word": {
+				"form": "bewältigen"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0053",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Bei der Planung des Ausflugs sollten wir auch die Wünsche der älteren Teilnehmer （　　）.",
+		"choices": [
+			"berücksichtigen",
+			"verschweigen",
+			"übersehen"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Wünsche berücksichtigen\" means to take wishes into account. \"übersehen\" (overlook) and \"verschweigen\" (keep quiet about) are not what one \"should\" do.",
+			"hr": "\"Wünsche berücksichtigen\" znači uzeti želje u obzir. \"übersehen\" (previdjeti) i \"verschweigen\" (prešutjeti) nisu ono što \"treba\" učiniti."
+		},
+		"tests": {
+			"word": {
+				"form": "berücksichtigen"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0054",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Die Bibliothek will ihr Angebot （　　） und bietet ab Herbst auch Sprachkurse an.",
+		"choices": [
+			"erweitern",
+			"verringern",
+			"verbergen"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Offering language courses \"auch\" (as well) means the library will \"erweitern\" (extend) its offer. \"verringern\" (reduce) is the opposite.",
+			"hr": "Nuditi \"auch\" (i) tečajeve jezika znači da knjižnica želi \"erweitern\" (proširiti) ponudu. \"verringern\" (smanjiti) je suprotno."
+		},
+		"tests": {
+			"word": {
+				"form": "erweitern"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0055",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Durch die neuen Fenster konnten wir unseren Heizverbrauch um ein Drittel （　　）.",
+		"choices": [
+			"verwöhnen",
+			"vergrößern",
+			"verringern"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "New windows help to \"verringern\" (reduce) heating use. \"vergrößern\" (enlarge) is the opposite and \"verwöhnen\" (spoil) is used for people.",
+			"hr": "Novi prozori pomažu \"verringern\" (smanjiti) potrošnju grijanja. \"vergrößern\" (povećati) je suprotno, a \"verwöhnen\" (razmaziti) se kaže za ljude."
+		},
+		"tests": {
+			"word": {
+				"form": "verringern"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0056",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Weil das Geld knapp ist, will die Stadt das Budget für Kultur um zehn Prozent （　　）.",
+		"choices": [
+			"erhöhen",
+			"steigern",
+			"kürzen"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "When money is short, a budget is \"gekürzt\" (cut). \"erhöhen\" and \"steigern\" mean to increase.",
+			"hr": "Kad nema dovoljno novca, proračun se \"kürzen\" (smanjuje). \"erhöhen\" i \"steigern\" znače povećati."
+		},
+		"tests": {
+			"word": {
+				"form": "kürzen"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0057",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Sein Studium （　　） Jonas mit einem Stipendium und einem Nebenjob.",
+		"choices": [
+			"verdient",
+			"finanziert",
+			"verschwendet"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You \"finanzieren\" (fund) your studies with a grant and a job. You cannot \"verdienen\" (earn) your studies, and \"verschwenden\" means to waste.",
+			"hr": "Studij se \"finanzieren\" (financira) stipendijom i poslom. Studij se ne može \"verdienen\" (zaraditi), a \"verschwenden\" znači rasipati."
+		},
+		"tests": {
+			"word": {
+				"form": "finanzieren"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0058",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Die Unterlagen für den Antrag müssen bis zum 15. März beim Amt （　　） werden.",
+		"choices": [
+			"eingereicht",
+			"eingestellt",
+			"eingeladen"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Documents are \"eingereicht\" (submitted) to an office. People are \"eingeladen\" (invited) and staff \"eingestellt\" (hired).",
+			"hr": "Dokumenti se \"einreichen\" (predaju) uredu. Ljudi se \"einladen\" (pozivaju), a zaposlenici \"einstellen\" (zapošljavaju)."
+		},
+		"tests": {
+			"word": {
+				"form": "einreichen"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0059",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Wer die Frist nicht （　　）, muss mit einer Gebühr rechnen.",
+		"choices": [
+			"einrichtet",
+			"einnimmt",
+			"einhält"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"eine Frist einhalten\" means to meet a deadline. Medicine is \"eingenommen\" (taken) and a flat \"eingerichtet\" (furnished).",
+			"hr": "\"eine Frist einhalten\" znači poštovati rok. Lijek se \"einnehmen\" (uzima), a stan \"einrichten\" (namješta)."
+		},
+		"tests": {
+			"word": {
+				"form": "einhalten"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0060",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Wegen seines stressigen Jobs hat Herr Demir seine Freunde und seine Hobbys lange （　　）.",
+		"choices": [
+			"vernachlässigt",
+			"gepflegt",
+			"gefeiert"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A stressful job leaves little time, so he \"vernachlässigt\" (neglected) friends and hobbies. \"gepflegt\" (looked after) contradicts \"wegen seines stressigen Jobs\".",
+			"hr": "Stresan posao ne ostavlja vremena pa je \"vernachlässigt\" (zanemario) prijatelje i hobije. \"gepflegt\" (njegovao) proturječi razlogu."
+		},
+		"tests": {
+			"word": {
+				"form": "vernachlässigen"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0061",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Der Text hat noch viele Fehler; ich muss ihn noch einmal gründlich （　　）.",
+		"choices": [
+			"überarbeiten",
+			"überreden",
+			"überfahren"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A text with mistakes must be \"überarbeitet\" (revised). \"überfahren\" means to run over and \"überreden\" to persuade a person.",
+			"hr": "Tekst s pogreškama treba \"überarbeiten\" (preraditi). \"überfahren\" znači pregaziti, a \"überreden\" nagovoriti osobu."
+		},
+		"tests": {
+			"word": {
+				"form": "überarbeiten"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0062",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Selin hätte sich allein nie getraut, aber ihre Lehrerin hat sie （　　）, am Schreibwettbewerb teilzunehmen.",
+		"choices": [
+			"gewarnt",
+			"ermutigt",
+			"beschuldigt"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "She would not have dared alone, but the teacher \"ermutigt\" (encouraged) her. \"gewarnt\" (warned) and \"beschuldigt\" (accused) contradict \"aber\".",
+			"hr": "Sama se ne bi usudila, ali ju je učiteljica \"ermutigt\" (ohrabrila). \"gewarnt\" (upozorila) i \"beschuldigt\" (optužila) ne odgovaraju uz veznik \"aber\"."
+		},
+		"tests": {
+			"word": {
+				"form": "ermutigen"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0063",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Bei der Wohnungssuche （　　） viele Studierende eine Lage nahe der Uni.",
+		"choices": [
+			"bevorzugen",
+			"bezweifeln",
+			"beleidigen"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"bevorzugen\" means to prefer. You cannot \"bezweifeln\" (doubt) or \"beleidigen\" (insult) a location.",
+			"hr": "\"bevorzugen\" znači više voljeti, preferirati. Lokaciju se ne može \"bezweifeln\" (sumnjati u nju) ni \"beleidigen\" (vrijeđati)."
+		},
+		"tests": {
+			"word": {
+				"form": "bevorzugen"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0064",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Von dem neuen Radweg （　　） vor allem Schüler und Pendler.",
+		"choices": [
+			"erfahren",
+			"profitieren",
+			"stammen"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"von etwas profitieren\" means to benefit from it. People do not \"stammen\" (come from) a cycle path, and \"erfahren\" (learn about) makes no sense with \"vor allem\".",
+			"hr": "\"von etwas profitieren\" znači imati koristi od nečega. Ljudi ne \"stammen\" (potječu) od biciklističke staze, a \"erfahren\" (saznati) ovdje nema smisla."
+		},
+		"tests": {
+			"word": {
+				"form": "profitieren"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0065",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Jeder kann etwas zum Umweltschutz （　　）, zum Beispiel weniger Plastik kaufen.",
+		"choices": [
+			"beitragen",
+			"betragen",
+			"beantragen"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"zu etwas beitragen\" means to contribute to it. \"beantragen\" is to apply for and \"betragen\" to amount to.",
+			"hr": "\"zu etwas beitragen\" znači doprinijeti nečemu. \"beantragen\" znači podnijeti zahtjev, a \"betragen\" iznositi."
+		},
+		"tests": {
+			"word": {
+				"form": "beitragen"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0066",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Wegen einer Grippe hat Kai zwei Wochen Unterricht （　　） und muss nun viel nachholen.",
+		"choices": [
+			"versprochen",
+			"verschoben",
+			"versäumt"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "If you must catch up (\"nachholen\"), you \"versäumt\" (missed) lessons. A pupil cannot \"verschieben\" (postpone) or \"versprechen\" (promise) lessons.",
+			"hr": "Ako moraš nadoknaditi (\"nachholen\"), znači da si \"versäumt\" (propustio) nastavu. Učenik ne može \"verschieben\" (odgoditi) ni \"versprechen\" (obećati) nastavu."
+		},
+		"tests": {
+			"word": {
+				"form": "versäumen"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0067",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Dieser Beruf （　　） viel Geduld und eine gute Ausbildung.",
+		"choices": [
+			"erlaubt",
+			"erfordert",
+			"erfüllt"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"erfordern\" means to require. A job \"erfordert\" patience; it does not \"erfüllen\" (fulfil) or \"erlauben\" (allow) it.",
+			"hr": "\"erfordern\" znači zahtijevati. Posao \"erfordert\" strpljenje; on ga ne \"erfüllt\" (ispunjava) niti \"erlaubt\" (dopušta)."
+		},
+		"tests": {
+			"word": {
+				"form": "erfordern"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0068",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Der Techniker konnte den Fehler an der Heizung schnell （　　）.",
+		"choices": [
+			"behaupten",
+			"beheben",
+			"behalten"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"einen Fehler beheben\" means to fix a fault. \"behaupten\" is to claim and \"behalten\" to keep.",
+			"hr": "\"einen Fehler beheben\" znači otkloniti kvar. \"behaupten\" znači tvrditi, a \"behalten\" zadržati."
+		},
+		"tests": {
+			"word": {
+				"form": "beheben"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0069",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Alte Batterien darf man nicht in den Hausmüll werfen, man muss sie im Supermarkt oder beim Wertstoffhof （　　）.",
+		"choices": [
+			"entsorgen",
+			"besorgen",
+			"versorgen"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"entsorgen\" means to dispose of waste properly. \"versorgen\" is to supply or care for, and \"besorgen\" to get or buy.",
+			"hr": "\"entsorgen\" znači propisno zbrinuti otpad. \"versorgen\" znači opskrbiti ili brinuti se, a \"besorgen\" nabaviti."
+		},
+		"tests": {
+			"word": {
+				"form": "entsorgen"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0070",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Wenn der Zug mehr als eine Stunde Verspätung hat, wird Ihnen ein Teil des Fahrpreises （　　）.",
+		"choices": [
+			"erstattet",
+			"erstaunt",
+			"erstellt"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Money is \"erstattet\" (refunded) after a delay. \"erstellt\" means created and \"erstaunt\" astonished.",
+			"hr": "Novac se \"erstatten\" (vraća) nakon kašnjenja. \"erstellt\" znači izrađen, a \"erstaunt\" začuđen."
+		},
+		"tests": {
+			"word": {
+				"form": "erstatten"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0071",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Die Gäste aus Polen können wir im Gästezimmer （　　）, da gibt es zwei Betten.",
+		"choices": [
+			"unterbrechen",
+			"unterschreiben",
+			"unterbringen"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"jemanden unterbringen\" means to put someone up, give them a place to sleep. \"unterbrechen\" is to interrupt and \"unterschreiben\" to sign.",
+			"hr": "\"jemanden unterbringen\" znači smjestiti nekoga, dati mu prenoćište. \"unterbrechen\" znači prekinuti, a \"unterschreiben\" potpisati."
+		},
+		"tests": {
+			"word": {
+				"form": "unterbringen"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0072",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Nach drei Monaten Fahrstunden hatte Mia ihre Angst vor dem Autofahren endlich （　　）.",
+		"choices": [
+			"überwunden",
+			"überzeugt",
+			"übernommen"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"eine Angst überwinden\" means to overcome a fear. \"übernommen\" (taken over) and \"überzeugt\" (convinced) do not go with \"Angst\".",
+			"hr": "\"eine Angst überwinden\" znači svladati strah. \"übernommen\" (preuzela) i \"überzeugt\" (uvjerila) ne idu uz \"Angst\"."
+		},
+		"tests": {
+			"word": {
+				"form": "überwinden"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0073",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Das Wetter kann unsere Stimmung stärker （　　）, als wir denken.",
+		"choices": [
+			"beantworten",
+			"beeinflussen",
+			"bestellen"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"beeinflussen\" means to influence. Weather cannot \"beantworten\" (answer) or \"bestellen\" (order) a mood.",
+			"hr": "\"beeinflussen\" znači utjecati. Vrijeme ne može \"beantworten\" (odgovoriti) ni \"bestellen\" (naručiti) raspoloženje."
+		},
+		"tests": {
+			"word": {
+				"form": "beeinflussen"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0074",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Das Hotel （　　） über einen großen Garten und ein eigenes Schwimmbad.",
+		"choices": [
+			"streitet",
+			"berichtet",
+			"verfügt"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"über etwas verfügen\" means to have or possess it. A hotel does not \"berichten\" (report) or \"streiten\" (argue) about a garden.",
+			"hr": "\"über etwas verfügen\" znači raspolagati nečim, imati. Hotel ne \"berichtet\" (izvještava) niti se \"streitet\" (svađa) o vrtu."
+		},
+		"tests": {
+			"word": {
+				"form": "verfügen"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0075",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Der Hausmeister soll （　　）, dass nachts alle Fenster im Schulgebäude geschlossen sind.",
+		"choices": [
+			"bezweifeln",
+			"sicherstellen",
+			"verbieten"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"sicherstellen, dass\" means to make sure that. It is not his job to \"bezweifeln\" (doubt) it or \"verbieten\" (forbid) closed windows.",
+			"hr": "\"sicherstellen, dass\" znači pobrinuti se da. Njegov posao nije \"bezweifeln\" (sumnjati) ni \"verbieten\" (zabraniti) zatvorene prozore."
+		},
+		"tests": {
+			"word": {
+				"form": "sicherstellen"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0076",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Nach Jahren des Sparens konnte Ivana sich endlich ihren Traum （　　） und ein eigenes Café eröffnen.",
+		"choices": [
+			"verwirklichen",
+			"verweigern",
+			"verschweigen"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"sich einen Traum verwirklichen\" means to make a dream come true. \"verweigern\" (refuse) and \"verschweigen\" (keep secret) do not fit \"endlich\".",
+			"hr": "\"sich einen Traum verwirklichen\" znači ostvariti san. \"verweigern\" (uskratiti) i \"verschweigen\" (prešutjeti) ne odgovaraju uz \"endlich\"."
+		},
+		"tests": {
+			"word": {
+				"form": "verwirklichen"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0077",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Diese Wanderroute （　　） sich auch für Familien mit kleinen Kindern, weil sie kaum steil ist.",
+		"choices": [
+			"eignet",
+			"beeilt",
+			"ärgert"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"sich für etwas eignen\" means to be suitable for it. A route cannot \"sich ärgern\" (get angry) or \"sich beeilen\" (hurry).",
+			"hr": "\"sich für etwas eignen\" znači biti prikladan za nešto. Staza se ne može \"ärgern\" (ljutiti) ni \"beeilen\" (žuriti)."
+		},
+		"tests": {
+			"word": {
+				"form": "eignen"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0078",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Bevor sie den Job annahm, hat Frau Ricci ein höheres Gehalt （　　）.",
+		"choices": [
+			"ausgegeben",
+			"ausgehandelt",
+			"ausgeschaltet"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"ein Gehalt aushandeln\" means to negotiate a salary before accepting. She cannot have \"ausgegeben\" (spent) it before starting, and \"ausgeschaltet\" means switched off.",
+			"hr": "\"ein Gehalt aushandeln\" znači ispregovarati plaću. Nije ju mogla \"ausgeben\" (potrošiti) prije početka, a \"ausgeschaltet\" znači isključen."
+		},
+		"tests": {
+			"word": {
+				"form": "aushandeln"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0079",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Als man ihr die Stelle in Wien anbot, hat Jelena keine Sekunde （　　） und sofort zugesagt.",
+		"choices": [
+			"gestritten",
+			"gezögert",
+			"geschwiegen"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"keine Sekunde zögern\" means not to hesitate at all, which fits \"sofort zugesagt\". \"geschwiegen\" (kept silent) and \"gestritten\" (argued) do not fit.",
+			"hr": "\"keine Sekunde zögern\" znači nimalo ne oklijevati, što odgovara uz \"sofort zugesagt\". \"geschwiegen\" (šutjela) i \"gestritten\" (svađala se) ne odgovaraju."
+		},
+		"tests": {
+			"word": {
+				"form": "zögern"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0080",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ein warmer Tee mit Honig kann die Halsschmerzen （　　）.",
+		"choices": [
+			"lenken",
+			"liefern",
+			"lindern"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Schmerzen lindern\" means to ease pain. \"liefern\" is to deliver and \"lenken\" to steer.",
+			"hr": "\"Schmerzen lindern\" znači ublažiti bol. \"liefern\" znači dostaviti, a \"lenken\" upravljati."
+		},
+		"tests": {
+			"word": {
+				"form": "lindern"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0081",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Für das Wochenende haben die Meteorologen starken Regen （　　）.",
+		"choices": [
+			"vorgestellt",
+			"vorhergesagt",
+			"vorgelesen"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Weather experts \"vorhersagen\" (forecast) rain. \"vorgestellt\" (introduced) and \"vorgelesen\" (read aloud) do not fit.",
+			"hr": "Meteorolozi \"vorhersagen\" (prognoziraju) kišu. \"vorgestellt\" (predstavili) i \"vorgelesen\" (pročitali naglas) ne odgovaraju."
+		},
+		"tests": {
+			"word": {
+				"form": "vorhersagen"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0082",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Wir müssen noch einen Termin für das nächste Treffen （　　）.",
+		"choices": [
+			"festlegen",
+			"festnehmen",
+			"feststellen"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"einen Termin festlegen\" means to fix a date. \"festnehmen\" means to arrest, and \"feststellen\" (notice, find out) is not used for setting a date.",
+			"hr": "\"einen Termin festlegen\" znači utvrditi termin. \"festnehmen\" znači uhititi, a \"feststellen\" (ustanoviti) ne koristi se za dogovaranje termina."
+		},
+		"tests": {
+			"word": {
+				"form": "festlegen"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0083",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Die Idee ist gut, jetzt müssen wir sie nur noch in die Tat （　　）.",
+		"choices": [
+			"umsetzen",
+			"umziehen",
+			"umsteigen"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"in die Tat umsetzen\" means to put into practice. \"umziehen\" (move house) and \"umsteigen\" (change trains) do not form this phrase.",
+			"hr": "\"in die Tat umsetzen\" znači provesti u djelo. \"umziehen\" (preseliti se) i \"umsteigen\" (presjesti) ne tvore taj izraz."
+		},
+		"tests": {
+			"word": {
+				"form": "umsetzen"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0084",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Wenn Sie länger als drei Monate in Kanada arbeiten möchten, müssen Sie ein Visum （　　）.",
+		"choices": [
+			"beachten",
+			"betreten",
+			"beantragen"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"ein Visum beantragen\" means to apply for a visa. \"beachten\" is to pay attention to and \"betreten\" to enter a place.",
+			"hr": "\"ein Visum beantragen\" znači podnijeti zahtjev za vizu. \"beachten\" znači obratiti pažnju, a \"betreten\" ući u prostor."
+		},
+		"tests": {
+			"word": {
+				"form": "beantragen"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0085",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Die Prüfung war sehr （　　）; ohne gute Vorbereitung hätte ich sie nicht bestanden.",
+		"choices": [
+			"anspruchsvoll",
+			"gemütlich",
+			"überflüssig"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "An exam you can only pass with good preparation is \"anspruchsvoll\" (demanding). \"überflüssig\" means unnecessary and \"gemütlich\" cosy.",
+			"hr": "Ispit koji se može položiti samo uz dobru pripremu je \"anspruchsvoll\" (zahtjevan). \"überflüssig\" znači suvišan, a \"gemütlich\" ugodan."
+		},
+		"tests": {
+			"word": {
+				"form": "anspruchsvoll"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0086",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Der Trainer ist （　　）, dass seine Mannschaft das Finale gewinnt.",
+		"choices": [
+			"zuversichtlich",
+			"enttäuscht",
+			"schuld"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"zuversichtlich, dass\" means confident that his team will win. A coach is not \"enttäuscht\" (disappointed) or \"schuld\" (to blame) that his own team wins.",
+			"hr": "\"zuversichtlich, dass\" znači uvjeren da će momčad pobijediti. Trener nije \"enttäuscht\" (razočaran) niti \"schuld\" (kriv) što njegova momčad pobjeđuje."
+		},
+		"tests": {
+			"word": {
+				"form": "zuversichtlich"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0087",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Die Reparatur war （　　） teurer als im Kostenvoranschlag: statt 200 Euro kostete sie 600 Euro.",
+		"choices": [
+			"herrlich",
+			"ehrlich",
+			"erheblich"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Three times the price is \"erheblich teurer\" (considerably more expensive). \"ehrlich\" (honest) and \"herrlich\" (wonderful) do not describe the difference.",
+			"hr": "Tri puta veća cijena je \"erheblich teurer\" (znatno skuplje). \"ehrlich\" (iskren) i \"herrlich\" (divan) ne opisuju razliku."
+		},
+		"tests": {
+			"word": {
+				"form": "erheblich"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0088",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Die Straße bleibt （　　） gesperrt, bis die Bauarbeiten abgeschlossen sind.",
+		"choices": [
+			"vorläufig",
+			"vorsichtig",
+			"vorzeitig"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"vorläufig\" means for the time being, which fits \"bis\". \"vorzeitig\" (early, ahead of time) and \"vorsichtig\" (carefully) do not.",
+			"hr": "\"vorläufig\" znači zasad, privremeno, što odgovara uz \"bis\". \"vorzeitig\" (prijevremeno) i \"vorsichtig\" (oprezno) ne odgovaraju."
+		},
+		"tests": {
+			"word": {
+				"form": "vorläufig"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0089",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Bis wann brauchen Sie die unterschriebenen Unterlagen?\nB: Bitte schicken Sie sie mir （　　）, am besten noch heute.",
+		"choices": [
+			"ungern",
+			"umsonst",
+			"umgehend"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"umgehend\" means immediately, which fits \"noch heute\". \"umsonst\" means free of charge or in vain, \"ungern\" reluctantly.",
+			"hr": "\"umgehend\" znači odmah, što odgovara uz \"noch heute\". \"umsonst\" znači besplatno ili uzalud, a \"ungern\" nerado."
+		},
+		"tests": {
+			"word": {
+				"form": "umgehend"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0090",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Das Sofa in Grau ist leider erst wieder im Mai （　　）.",
+		"choices": [
+			"verfügbar",
+			"verständlich",
+			"verantwortlich"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"verfügbar\" means available (in stock). \"verständlich\" (understandable) and \"verantwortlich\" (responsible) do not describe a product in a shop.",
+			"hr": "\"verfügbar\" znači dostupan (na zalihi). \"verständlich\" (razumljiv) i \"verantwortlich\" (odgovoran) ne opisuju proizvod u trgovini."
+		},
+		"tests": {
+			"word": {
+				"form": "verfügbar"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0091",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Lukas ist sehr （　　）: Er will schon mit 30 eine eigene Firma leiten.",
+		"choices": [
+			"geizig",
+			"neidisch",
+			"ehrgeizig"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Someone with big goals is \"ehrgeizig\" (ambitious). \"geizig\" (stingy) and \"neidisch\" (envious) are not explained by the plan.",
+			"hr": "Netko s velikim ciljevima je \"ehrgeizig\" (ambiciozan). \"geizig\" (škrt) i \"neidisch\" (zavidan) nisu objašnjeni tim planom."
+		},
+		"tests": {
+			"word": {
+				"form": "ehrgeizig"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0092",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Zur Eröffnung der Ausstellung kamen （　　） Besucher, der Saal war voll.",
+		"choices": [
+			"seltene",
+			"zahlreiche",
+			"einsame"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The hall was full, so \"zahlreiche\" (numerous) visitors came. \"seltene\" (rare) and \"einsame\" (lonely) do not fit a full hall.",
+			"hr": "Dvorana je bila puna, dakle došli su \"zahlreiche\" (brojni) posjetitelji. \"seltene\" (rijetki) i \"einsame\" (usamljeni) ne odgovaraju punoj dvorani."
+		},
+		"tests": {
+			"word": {
+				"form": "zahlreich"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0093",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Eine Diät hilft oft nur kurz; wer （　　） abnehmen will, sollte seine Ernährung umstellen.",
+		"choices": [
+			"dauerhaft",
+			"vorübergehend",
+			"versehentlich"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "In contrast to \"nur kurz\", \"dauerhaft\" means lasting, permanently. \"vorübergehend\" (temporarily) repeats \"nur kurz\", and \"versehentlich\" means by mistake.",
+			"hr": "Za razliku od \"nur kurz\", \"dauerhaft\" znači trajno. \"vorübergehend\" (privremeno) ponavlja \"nur kurz\", a \"versehentlich\" znači greškom."
+		},
+		"tests": {
+			"word": {
+				"form": "dauerhaft"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0094",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Bitte überweisen Sie den Betrag （　　） 14 Tage nach Erhalt der Rechnung.",
+		"choices": [
+			"spätestens",
+			"frühestens",
+			"höchstens"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A payment deadline: \"spätestens\" (at the latest). \"frühestens\" (at the earliest) makes no sense for a bill, and \"höchstens\" (at most) is used for amounts.",
+			"hr": "Rok plaćanja: \"spätestens\" (najkasnije). \"frühestens\" (najranije) nema smisla za račun, a \"höchstens\" (najviše) se kaže za količine."
+		},
+		"tests": {
+			"word": {
+				"form": "spätestens"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0095",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Die Teilnahme an der Weiterbildung ist （　　）; niemand muss mitmachen.",
+		"choices": [
+			"zuverlässig",
+			"freiwillig",
+			"rechtzeitig"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"freiwillig\" means voluntary: nobody has to take part. \"zuverlässig\" (reliable) and \"rechtzeitig\" (on time) do not fit.",
+			"hr": "\"freiwillig\" znači dobrovoljan: nitko ne mora sudjelovati. \"zuverlässig\" (pouzdan) i \"rechtzeitig\" (na vrijeme) ne odgovaraju."
+		},
+		"tests": {
+			"word": {
+				"form": "freiwillig"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0096",
+		"section": "vocab",
+		"type": "context",
+		"stem": "In der neuen Wohnung ist bereits eine Küche （　　）, wir müssen also keine kaufen.",
+		"choices": [
+			"vorsichtig",
+			"vorhanden",
+			"vorbei"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"vorhanden\" means present, already there, so they need not buy one. \"vorbei\" (over) and \"vorsichtig\" (careful) do not describe a kitchen.",
+			"hr": "\"vorhanden\" znači da već postoji, pa ne trebaju kupiti novu. \"vorbei\" (prošao) i \"vorsichtig\" (oprezan) ne opisuju kuhinju."
+		},
+		"tests": {
+			"word": {
+				"form": "vorhanden"
+			}
+		}
+	}
+]
