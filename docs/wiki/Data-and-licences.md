@@ -832,12 +832,16 @@ cells keep a written stress mark only on the last letter, as Italian spelling do
 accented one-syllable words; verb tables name their auxiliary, avere or essere; the articulated prepositions such as
 dell' and nella are contractions); none is pinned yet. The frequency list `it-frequency` and the estimated levels
 `it-levels` come from `server/tools/ptfrequency --language it` (FrequencyWords, with the accents subtitles drop put
-back: perche is perché). Grammar: `it-grammar` and `it-grammar-de` ([Grammar lessons](Grammar-lessons)). Sources:
+back: perche is perché). Example sentences: `it-sentences-tatoeba-en` and `it-sentences-tatoeba-de` from Tatoeba (CC BY
+2.0 FR), filed under the `it-words` entries by `server/tools/tatoeba italian` (an elided word keeps its apostrophe:
+dell'acqua is dell' + acqua, ’ read as '; po' and the other truncated words keep theirs). Grammar: `it-grammar` and `it-grammar-de` ([Grammar lessons](Grammar-lessons)). Sources:
 `docs/sources.md`, "Italian".
 
 **Building them** (maintainers): label a pull request `romance-packs-it` (or run the `romance-packs` workflow by hand
 with the language `it`). It works as for French (above), with the extracts named on
-`https://kaikki.org/dictionary/Italian/` and `https://kaikki.org/dewiktionary/Italienisch/`. Locally, from `server/`:
+`https://kaikki.org/dictionary/Italian/` and `https://kaikki.org/dewiktionary/Italienisch/`; the same run then builds
+`it-frequency` and `it-levels` (FrequencyWords at the pin of `server/tools/ptfrequency/it/pin.json`) and the two
+Tatoeba packs, and its zips and pins cover all eight. Locally, from `server/`:
 
 ```sh
 go run ./tools/romancepacks build --language it --enwikt kaikki.org-dictionary-Italian.jsonl --dewikt kaikki.org-dictionary-Italienisch.jsonl --version kaikki-YYYY-MM-DD --out /tmp/it-packs

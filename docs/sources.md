@@ -1890,7 +1890,8 @@ Italian as a study language with English and German meanings, standard Italian t
 and senses labelled Tuscany, Northern, Southern, Switzerland and other regions are shown and labelled, never taught as
 the norm. The Spanish rules apply: one language pair per dictionary pack (it→en or it→de), shared data in language-only
 `it-*` packs, every licence read again from the source's own page when the packs are built. The packs are built by
-`server/tools/romancepacks --language it` (shared with French); nothing is pinned yet.
+`server/tools/romancepacks --language it` (shared with French), then the frequency, levels and Tatoeba sentence packs in
+the same `romance-packs` run; nothing is pinned yet.
 
 **Sources surveyed (2026-12-25)**
 
@@ -1898,8 +1899,8 @@ the norm. The Spanish rules apply: one language pair per dictionary pack (it→e
 |---|---|---|---|
 | English Wiktionary via kaikki.org (`kaikki.org/dictionary/Italian/`) | `it-words`, `enwiktionary-it-en`, `it-forms` | CC BY-SA 4.0 / GFDL (we use CC BY-SA) | 743 MB, 624,122 lines, ≈174,000 entries that are no form page; the elided headwords keep their apostrophe (l', dell', c', po'); verb tables mark the stressed vowel of every form (pàrlo, hò), which the build takes off where Italian does not write it, and tag the auxiliary (avere, essere) |
 | German Wiktionary via kaikki.org (`kaikki.org/dewiktionary/Italienisch/`) | `dewiktionary-it-de` | CC BY-SA 4.0 / GFDL | 17,872 entries: German meanings are filled from the translation tables of German Wiktionary's German entries, as for Spanish |
-| FrequencyWords (`github.com/hermitdave/FrequencyWords`, `content/2018/it/it_full.txt`) | `it-frequency`, `it-levels` (planned) | MIT (code), CC BY-SA 4.0 (content) | OpenSubtitles 2018 |
-| Tatoeba (`ita`, `eng`, `deu`, links) | sentence packs (planned) | CC BY 2.0 FR (some CC0 1.0) | |
+| FrequencyWords (`github.com/hermitdave/FrequencyWords`, `content/2018/it/it_full.txt`) | `it-frequency`, `it-levels` | MIT (code), CC BY-SA 4.0 (content) | OpenSubtitles 2018; pinned by commit, size and SHA-256 in `server/tools/ptfrequency/it/pin.json` |
+| Tatoeba (`ita`, `eng`, `deu`, links) | `it-sentences-tatoeba-en`, `it-sentences-tatoeba-de` | CC BY 2.0 FR (some CC0 1.0) | the downloads page's licence statement is read at build time; no variety filter (`server/tools/tatoeba/skip-it.tsv` holds the sentences a review drops) |
 
 **Packs**
 
@@ -1909,6 +1910,10 @@ the norm. The Spanish rules apply: one language pair per dictionary pack (it→e
 | `it-forms` | form index: conjugated forms, plurals and feminines (uova of uovo), contraction parts (del: di + il); forms with an apostrophe are headwords instead (dell', da') | CC BY-SA 4.0 | `server/tools/romancepacks` |
 | `enwiktionary-it-en` | English meanings | CC BY-SA 4.0 | `server/tools/romancepacks` |
 | `dewiktionary-it-de` | German meanings (with the translation-table fill) | CC BY-SA 4.0 | `server/tools/romancepacks` |
+| `it-frequency` | frequency ranks (`go run ./tools/ptfrequency --language it`; accents subtitles drop put back) | CC BY-SA 4.0 | `romance-packs` |
+| `it-levels` | estimated A1–B2 levels (`levels --language it`, teachers' A1/A2 placements) | CC BY-SA 4.0 | `romance-packs` |
+| `it-sentences-tatoeba-en` | example sentences with English (`go run ./tools/tatoeba italian`; elided words such as l' and dell' kept whole) | CC BY 2.0 FR | `romance-packs` |
+| `it-sentences-tatoeba-de` | example sentences with German (the same build) | CC BY 2.0 FR | `romance-packs` |
 
 ## English
 

@@ -690,6 +690,8 @@ export const ITALIAN_PACKS = {
 	'dewiktionary-it-de': { kind: 'meanings', gloss: 'de', licence: 'CC BY-SA 4.0' },
 	'it-frequency': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'it-levels': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'it-sentences-tatoeba-en': { kind: 'sentences', gloss: 'en', licence: 'CC BY 2.0 FR' },
+	'it-sentences-tatoeba-de': { kind: 'sentences', gloss: 'de', licence: 'CC BY 2.0 FR' },
 	'it-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'it-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY-SA 4.0' }
 };
