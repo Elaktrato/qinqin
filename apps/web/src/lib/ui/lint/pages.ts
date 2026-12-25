@@ -495,6 +495,12 @@ export const PAGES: PageEntry[] = [
 	},
 	{ route: '/lookups', files: ['routes/lookups/+page.svelte'], owner: '#106', views: ['history', 'add to deck'] },
 	{
+		route: '/sayings',
+		files: ['routes/sayings/+page.svelte', 'lib/sayings/SayingsPage.svelte', 'lib/sayings/SayingCard.svelte'],
+		owner: 'none',
+		views: ['sayings', 'no sayings', 'no match']
+	},
+	{
 		route: '/sources',
 		files: ['routes/sources/+page.svelte', 'lib/sources/sections.ts'],
 		owner: '#106',

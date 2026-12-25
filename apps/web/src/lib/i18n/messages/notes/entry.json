@@ -174,6 +174,8 @@
 	"entry.reading.kun": "Japanese kun'yomi reading label.",
 	"entry.reading.labelled": "<reading> wraps the reading itself (pinyin, kana…), read in the study language.",
 	"entry.reading.on": "Japanese on'yomi reading label (\"On: カン\").",
+	"entry.sayings.credit": "Entry page, Sayings: credit line; {name} is the data pack name, {license} its licence (CC BY-SA 4.0).",
+	"entry.sayings.title": "Entry page section heading: sayings and idioms that use this word.",
 	"entry.senses.mark.slur": "Chip on a meaning that insults a group of people (an ethnic, religious or homophobic slur; #789), stronger than entry.senses.mark.derog and entry.senses.mark.vulg. An adjective or short label like the other marks; on cards, in the lookup popup, beside \"Show n more meanings\" and on a search result found by such a meaning.",
 	"entry.senses.noMeaning": "Shown on a word page and in the lookup popup when no installed dictionary gives the word a meaning (a Russian word whose meaning pack is not installed). {language} is the interface language's name, as Intl.DisplayNames writes it in that language (German, Deutsch, ドイツ語).",
 	"entry.sentences.clipKept": "Tooltip of the small play button after the source line of a sentence saved on the video page (#554): the line's sound was cut from the video on this device and is kept only there (never uploaded, synced or backed up).",

@@ -1,0 +1,174 @@
+<script lang="ts">
+	// The Sayings page (docs/contracts/sayings/): the current workspace language's chengyu, yojijukugo, proverbs and
+	// idioms from the installed saying packs, the most notable first. A search (in the sayings, their readings and
+	// meanings) and a kind tab narrow the list; Show more loads the next page. Each saying is a SayingCard. The packs'
+	// credits close the page. Nothing is kept in browser storage.
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { getSayings } from '#lib/api/sayings.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, PageHead, SearchField, Skeleton, StateNote, Tabs } from '#lib/ui/index.ts';
+	import SayingCard from './SayingCard.svelte';
+	import { KIND_LABELS, type Saying, type SayingKind, type SayingsPage } from './sayings';
+
+	let { initialQuery = '' }: { initialQuery?: string } = $props();
+
+	const session = useSession();
+	const language = $derived(session.workspaces.current?.language ?? null);
+
+	// The search as typed, and the one asked for (a short pause after typing stops).
+	// svelte-ignore state_referenced_locally
+	let typed = $state(initialQuery);
+	// svelte-ignore state_referenced_locally
+	let query = $state(initialQuery);
+	let kind = $state<SayingKind | 'all'>('all');
+	let page = $state<SayingsPage | null>(null);
+	let loadError = $state('');
+	let loadingMore = $state(false);
+	// The counts of every kind before any search: the tabs keep them while a search narrows the list.
+	let kindsOf = $state<SayingsPage['kinds']>([]);
+
+	$effect(() => {
+		const q = typed.trim();
+		const timer = setTimeout(() => (query = q), 300);
+		return () => clearTimeout(timer);
+	});
+
+	$effect(() => {
+		const lang = language;
+		const q = query;
+		const k = kind;
+		page = null;
+		loadError = '';
+		if (lang === null) return;
+		let live = true;
+		getSayings({ language: lang, q, kind: k === 'all' ? null : k }).then(
+			(p) => {
+				if (!live) return;
+				page = p;
+				if (q === '' && k === 'all') kindsOf = p.kinds;
+			},
+			(err) => {
+				if (live) loadError = errorText(err, t('search.sayings.loadFailed'));
+			}
+		);
+		return () => {
+			live = false;
+		};
+	});
+
+	async function more() {
+		if (page === null || language === null) return;
+		loadingMore = true;
+		try {
+			const next = await getSayings({
+				language,
+				q: query,
+				kind: kind === 'all' ? null : kind,
+				offset: page.sayings.length
+			});
+			const seen = new Set(page.sayings.map((s) => s.id));
+			page = { ...next, sayings: [...page.sayings, ...next.sayings.filter((s: Saying) => !seen.has(s.id))] };
+		} catch (err) {
+			loadError = errorText(err, t('search.sayings.loadFailed'));
+		} finally {
+			loadingMore = false;
+		}
+	}
+
+	const tabs = $derived([
+		{ id: 'all', label: t('search.sayings.kind.all') },
+		...(kindsOf.length > 1
+			? kindsOf.map((k) => ({
+					id: k.kind,
+					label: t('search.sayings.kindCount', { kind: t(KIND_LABELS[k.kind]), count: k.count })
+				}))
+			: [])
+	]);
+	const credits = $derived([
+		...new Map((page?.sayings ?? []).filter((s) => s.source !== '').map((s) => [s.source, s.license])).entries()
+	]);
+</script>
+
+<PageHead title={t('search.sayings.title')} back="/search" backLabel={t('search.sayings.back')} />
+
+{#if language === null}
+	<StateNote kind="no-workspace" />
+{:else}
+	<p class="intro">{t('search.sayings.intro')}</p>
+	<div class="controls">
+		<SearchField
+			label={t('search.sayings.search')}
+			placeholder={t('search.sayings.search')}
+			bind:value={typed}
+			data-testid="sayings-search"
+		/>
+		{#if tabs.length > 1}
+			<Tabs
+				label={t('search.sayings.kinds')}
+				{tabs}
+				scroll
+				selected={kind}
+				onselect={(id) => (kind = id as SayingKind | 'all')}
+			/>
+		{/if}
+	</div>
+
+	{#if loadError !== ''}
+		<StateNote kind="error" text={loadError} />
+	{:else if page === null}
+		<Skeleton shape="rows" count={5} label={t('common.loading')} />
+	{:else if page.sayings.length === 0}
+		{#if query === '' && kind === 'all'}
+			<StateNote kind="empty" title={t('search.sayings.none')} text={t('search.sayings.noneText')} />
+		{:else}
+			<StateNote kind="empty" title={t('search.sayings.noMatch')} text={t('search.sayings.noMatchText')} />
+		{/if}
+	{:else}
+		<p class="count" aria-live="polite">{t('search.sayings.count', { count: page.total })}</p>
+		<div class="list">
+			{#each page.sayings as saying (saying.id)}
+				<SayingCard {saying} {language} />
+			{/each}
+		</div>
+		{#if page.sayings.length < page.total}
+			<div class="more">
+				<Button variant="secondary" onclick={more} disabled={loadingMore}>
+					{t('search.sayings.more')}
+				</Button>
+			</div>
+		{/if}
+		{#each credits as [name, license] (name)}
+			<p class="credit">{t('search.sayings.credit', { name, license })}</p>
+		{/each}
+	{/if}
+{/if}
+
+<style>
+	.intro {
+		margin: 0 0 var(--space-3);
+		color: var(--readable-muted);
+	}
+
+	.controls {
+		display: grid;
+		gap: var(--space-2);
+		margin-bottom: var(--space-3);
+	}
+
+	.count {
+		margin: 0;
+		color: var(--readable-muted);
+		font-size: var(--font-size-s);
+	}
+
+	.more {
+		margin-top: var(--space-3);
+	}
+
+	.credit {
+		margin: var(--space-3) 0 0;
+		color: var(--readable-muted);
+		font-size: var(--font-size-xs);
+	}
+</style>
