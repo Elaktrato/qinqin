@@ -14,7 +14,8 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **`offline/search.json`**: the `fr` case (*maison*) now has the capitalised spelling and prefixes of a profiled Latin
   language (*Maison*), as Go's `lang.WrittenSpellings` and `lang.WrittenPrefixes` give them.
 - **`library/import.json`**: a text's chapter heading may be French *Chapitre* with a number (*Chapitre 1*, *CHAPITRE
-  IV*, *Chapitre 5 : La fin*, the colon after a space as French writes it). New case.
+  IV*, *Chapitre 5 : La fin*, the colon after a space, a no-break space or a narrow no-break space as French writes
+  it; the other languages' headings keep their rule). New case.
 - `GET /api/sources`: Project Gutenberg lists `fr` among its languages (the French books of its catalogue).
 
 ## Italian, and elided words in a lookup (contract 308)

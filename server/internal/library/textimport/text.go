@@ -26,10 +26,11 @@ var (
 	numberedHeading = regexp.MustCompile(`^第[0-9０-９一二三四五六七八九十百千万零〇两兩]+[章回話话节節卷巻部篇幕集]`)
 	latinHeading    = regexp.MustCompile(`^(?i:chapter)\s+([0-9]+|[ivxlcdmIVXLCDM]+)\b`)
 	// "Chapter n" in the other study and interface languages: Kapitel (de), Capítulo (es, pt), Глава (ru), Bab
-	// (ms), Skyrius (lt, also "1 skyrius"), Poglavlje (hr), Chapitre (fr, also "Chapitre 5 : La fin" with
-	// French spacing), Korean 제1장. Roman numerals in capitals only ("Bab di
+	// (ms), Skyrius (lt, also "1 skyrius"), Poglavlje (hr), Chapitre (fr; the colon may follow a space, a no-break
+	// space or a narrow no-break space, as French writes it: "Chapitre 5 : La fin"), Korean 제1장. Roman numerals in capitals only ("Bab di
 	// rumah" is a sentence), and the number ends the line or a colon follows it ("Bab 2 menerangkan..." is one too).
-	localHeading = regexp.MustCompile(`^(?i:kapitel|cap[ií]tulo|глава|bab|skyrius|poglavlje|chapitre)\s+([0-9]+|[IVXLCDM]+)(\s?:|$)` +
+	localHeading = regexp.MustCompile(`^(?i:kapitel|cap[ií]tulo|глава|bab|skyrius|poglavlje)\s+([0-9]+|[IVXLCDM]+)(:|$)` +
+		`|^(?i:chapitre)[\s\x{00A0}\x{202F}]+([0-9]+|[IVXLCDM]+)([\s\x{00A0}\x{202F}]*:|$)` +
 		`|^[0-9]+\s+(?i:skyrius)$|^제\s?[0-9]+\s?장(:|$)`)
 	markdownHeading = regexp.MustCompile(`^#{1,3}\s+(.*?)[\s#]*$`)
 	loneHeadings    = map[string]bool{
