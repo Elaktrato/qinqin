@@ -23,13 +23,15 @@ its contributors.
 - Licence check: Tatoeba's downloads page as read on 2026-12-25:
   These files are released under CC BY 2.0 FR. A part of our sentences are also available under CC0 1.0.
 - Changes: qinqin's tool server/tools/tatoeba selected the sentences with
-  rules.json (SHA-256 ed721d28ea0b25303423ea0a54131a0fa972d2bb1b127df9c4dbc575e48bfeb4): only sentences with a Croatian
+  rules.json (SHA-256 328361983b4cc79aee6ccf076261fe0226e4b588d7d8ad3c068f5aa600144412): only sentences with a Croatian
   translation; orphaned, flagged, negatively reviewed, deny-listed,
   near-duplicate and too short or long (over 200 characters)
   sentences dropped, and those with a word the form index does not know; at
   most 5 sentences per word, shortest first. A word that could be
   a form of several dictionary words, or of a word with several entries of
-  its part of speech, is not filed. The sentences of the skip list
+  its part of speech, is filed under the one the rules in
+  server/tools/tatoeba/rules.json name (a part-of-speech order, named readings
+  and lemmas), or not at all. The sentences of the skip list
   (server/tools/tatoeba/skip-en.tsv, SHA-256 d7b36312830d9296cec279cd84dd3dc975b5cd1c014d02ad9b667ec41e0ae467, 1 lines,
   each with its reason) are left out; no person has reviewed the sentences. The selection and
   the filing were made by a program and may contain errors.

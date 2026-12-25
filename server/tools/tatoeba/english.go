@@ -64,7 +64,7 @@ func enNotice(p FiledPack, date string, perWord int) string {
 		"qinqin chose these sentences with a program: it kept sentences with " + withArticle(tr) + " translation, dropped flagged, " +
 		"negatively reviewed, duplicate and unsuitable ones and those with words its form index does not know, and filed each " +
 		"under the dictionary words its words are forms of (en-words, through the en-forms index: Wiktionary, [CC BY-SA 4.0](" + bySAURI + ")), " +
-		"at most " + fmt.Sprint(perWord) + " a word, shortest first; a word that could be a form of several words is not filed. " +
+		"at most " + fmt.Sprint(perWord) + " a word, shortest first; a word that could be a form of several words is filed under the one the rules name or not at all. " +
 		"Tatoeba's English is British or American as each contributor wrote it. The sentences of qinqin's skip list (skip-en.tsv: " +
 		"wrong English, a wrong word or translation) are left out; no person has reviewed the sentences. The selection and the " +
 		"filing were made automatically and may contain errors."
@@ -131,7 +131,9 @@ its contributors.
   sentences dropped, and those with a word the form index does not know; at
   most {{.MaxPerWord}} sentences per word, shortest first. A word that could be
   a form of several dictionary words, or of a word with several entries of
-  its part of speech, is not filed. {{if .SkipLines}}The sentences of the skip list
+  its part of speech, is filed under the one the rules in
+  server/tools/tatoeba/rules.json name (a part-of-speech order, named readings
+  and lemmas), or not at all. {{if .SkipLines}}The sentences of the skip list
   (server/tools/tatoeba/skip-en.tsv, SHA-256 {{.SkipSum}}, {{.SkipLines}} lines,
   each with its reason) are left out; no person has reviewed the sentences.{{else}}No review by agents acting as teachers has been made yet
   (the skip list server/tools/tatoeba/skip-en.tsv, SHA-256 {{.SkipSum}}, is

@@ -20,7 +20,9 @@ var firstPos = map[string]string{
 	"second": "adjective", "third": "adjective", "fair": "adjective", "single": "adjective", "white": "adjective",
 	"red": "adjective", "blue": "adjective", "green": "adjective", "black": "adjective", "best": "adjective",
 	"own": "adjective", "past": "adjective", "hero": "noun", "cop": "noun", "ship": "noun", "stuff": "noun",
-	"buddy": "noun", "days": "noun",
+	"buddy": "noun", "days": "noun", "going": "verb", "please": "interjection", "ok": "interjection",
+	"care": "verb", "hope": "verb", "ah": "interjection", "fucking": "adjective", "damn": "interjection",
+	"promise": "verb", "trust": "verb", "wonder": "verb",
 }
 
 // firstPosRank puts firstPos's part of speech first.

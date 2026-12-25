@@ -936,10 +936,10 @@ German or Croatian line:
 - `en-sentences-tatoeba-de` and `en-sentences-tatoeba-hr` (`go run ./tools/tatoeba english`): Tatoeba's English
   sentences with German or Croatian translations, filed under `en-words` through `en-forms`. Most English words have
   entries of several parts of speech (*house*, a noun and a verb): the `english` rules of
-  `server/tools/tatoeba/rules.json` name the reading of the most frequent ones and file the rest under the verb when a
-  word has one. A negative contraction is read as its verb (*don't*: *do*, *won't*: *will*), and the other clitics
-  after an apostrophe are no word (*I'm*: *I*, *Tom's*: *Tom*); frequent past forms go to their verb, not to a rare
-  headword spelled the same (*am*: *be*, *came*: *come*; `preferLemmas`).
+  `server/tools/tatoeba/rules.json` name the reading of the most frequent ones and break the other ties by a part-of-speech
+  order (function words first, then the verb, the noun and the adjective). A negative contraction is read as its verb (*don't*: *do*, *won't*: *will*), and the other clitics
+  after an apostrophe are no word (*I'm*: *I*, *Tom's*: *Tom*); frequent inflected forms go to their verb, not to a
+  headword spelled the same (*am*: *be*, *came*: *come*, *used*: *use*; `preferLemmas`).
 
 **Building them** (maintainers): label a pull request `english-packs` (or run the `english-packs` workflow by hand
 once it is on the default branch). It downloads the extracts named on `https://kaikki.org/dictionary/English/` and
