@@ -167,11 +167,12 @@ var preferenceRe = regexp.MustCompile(`(?i)\b(chiefly|more common|mainly|especia
 // only as a preference: wiktextract copies the head label's region onto every sense, which would make a word used
 // everywhere a regional one.
 func (l *language) dropPreferenceLabels(e *kEntry) {
-	pref := false
+	pref, gendered := false, false
 	for _, h := range e.HeadTemplates {
-		// A region qualifying one gender of the noun head (légume: "m,f<q:Louisiana>") is no label of the senses.
+		// A region qualifying one gender of the noun head (légume: "m,f<q:Louisiana>") is no label of the senses, except
+		// of a sense whose own label names it (poison: "(Louisiana) herbicide").
 		if g, _ := h.Args["1"].(string); h.Name == l.NounHead && strings.Contains(g, "<q:") {
-			pref = true
+			gendered = true
 		}
 		if h.Name != "tlb" {
 			continue
@@ -182,10 +183,13 @@ func (l *language) dropPreferenceLabels(e *kEntry) {
 			}
 		}
 	}
-	if !pref {
+	if !pref && !gendered {
 		return
 	}
 	for i := range e.Senses {
+		if !pref && l.regionNamed(glossOf(e.Senses[i])) {
+			continue
+		}
 		e.Senses[i].Tags = slices.DeleteFunc(slices.Clone(e.Senses[i].Tags), func(t string) bool { return slices.Contains(l.OtherTags, t) })
 	}
 }

@@ -1863,7 +1863,7 @@ French as a study language with English and German meanings, the French of **Fra
 IPA of France); the words and senses of Quebec, Canada, Louisiana, Belgium, Switzerland and Africa are shown and
 labelled, never taught as the norm. The Spanish rules apply: one language pair per dictionary pack (fr→en or fr→de),
 shared data in language-only `fr-*` packs, every licence read again from the source's own page when the packs are built.
-The packs are built by `server/tools/romancepacks --language fr` (shared with Italian); nothing is pinned yet.
+The packs are built by `server/tools/romancepacks --language fr` (Italian is to follow); nothing is pinned yet.
 
 **Sources surveyed (2026-12-25)**
 

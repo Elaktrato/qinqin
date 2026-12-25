@@ -1,5 +1,5 @@
 // Command romancepacks builds the packs that make a Romance language a study language from Wiktionary: French (the
-// French of France taught) first, and Italian. Each language's settings are in its own file (lang_fr.go); the rest is
+// French of France taught) first, Italian next. Each language's settings are in its own file (lang_fr.go); the rest is
 // shared, ported from spanishpacks. Run it from server/:
 //
 //	go run ./tools/romancepacks build --language fr --enwikt <extract> --dewikt <extract> --version <version> --out <dir>

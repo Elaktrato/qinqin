@@ -341,6 +341,8 @@ func formsFile(lx *lexicon, st *formsStats) []byte {
 				ps = []string{"preposition"}
 			case i > 0 && slices.Contains(ps, "article"):
 				ps = []string{"article"}
+			case i > 0 && slices.Contains(ps, "determiner"):
+				ps = []string{"determiner"} // des: de + les, never the pronoun les
 			}
 			if len(ps) == 0 || !formWordOK(part) {
 				st.unknownParts++
