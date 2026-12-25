@@ -99,7 +99,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **English levels.** About 6,000 English words placed at estimated levels ≈ A1 to B2 (not an official CEFR list:
   qinqin's own estimate, made by agents acting as teachers of British English) give an English workspace level decks
   under Ready-made decks and a level check (`en-levels`, bundled). The English packs move to the `data-2026-12-25`
-  release, with the everyday meaning first in German and Croatian.
+  release, with the everyday meaning first in German and Croatian; the dictionary packs then to `data-2026-12-25.1`,
+  with the meaning fixes of the deck, course and topic reviews (British senses first, a word's usual part of speech
+  first: *daily*, *fur*, *sum*, *submarine*).
 - **English course.** A course of British English for German and Croatian speakers, from the first sounds (th, w and
   v, vowel length, the British r, stress and weak forms) to about B1: 39 units with every A1–B1 grammar lesson and a
   short reading text in each, translated into German and Croatian. Reviewed by agents acting as teachers, not yet by
