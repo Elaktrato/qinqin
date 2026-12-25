@@ -476,7 +476,7 @@
 							"turn it under"
 						],
 						"contrast": true,
-						"noOrder": false,
+						"noOrder": true,
 						"kinds": [
 							"similar",
 							"clearly-wrong"

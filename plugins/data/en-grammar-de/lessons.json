@@ -1057,7 +1057,7 @@
             "he",
             "them"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a1-pronouns-4",
@@ -5911,7 +5911,7 @@
             "ought",
             "shoulds"
           ],
-          "noOrder": false
+          "noOrder": true
         }
       ],
       "words": [
@@ -6459,7 +6459,7 @@
             "by you",
             "your"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a2-reflexive-6",
@@ -6657,7 +6657,7 @@
             "enough",
             "much"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a2-too-enough-2",
@@ -6669,7 +6669,7 @@
             "enough",
             "too much"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a2-too-enough-3",
@@ -7092,7 +7092,7 @@
             "it turn down",
             "turn it under"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a2-phrasal-verbs-2",
@@ -10649,7 +10649,7 @@
             "let it paint",
             "had painted it"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "b1-have-done-6",

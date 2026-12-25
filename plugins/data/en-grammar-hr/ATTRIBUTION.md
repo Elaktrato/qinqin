@@ -32,7 +32,8 @@ estimates ("≈ A1" to "≈ B2").
 
 - The source is `authored/sounds.json` and `authored/<level>-part-<x>.json`, the same rows as `en-grammar-de`. Build
   `en-grammar-de` first: `node scripts/build-grammar-pack.mjs --pack en-hr --complete` refuses a lesson id that pack
-  lacks, then writes `lessons.json` and `COVERAGE.md`. Never edit `lessons.json` by hand.
+  lacks and a lesson whose English (level, tags, key words, example text, gap, wrong answers, reading, `noOrder`)
+  differs from it, then writes `lessons.json` and `COVERAGE.md`. Never edit `lessons.json` by hand.
 - The English of an example is the same in both packs; a fix to one goes into the other.
 
 ## Conventions
