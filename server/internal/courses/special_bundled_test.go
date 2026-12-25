@@ -24,6 +24,8 @@ var bundledSpecialList = []bundledSpecial{
 	{id: "ja-keigo", language: "ja", grammarPack: "ja-grammar", languages: []string{"en"}},
 	{id: "ja-travel", language: "ja", grammarPack: "ja-grammar", languages: []string{"en"}},
 	{id: "ja-culture", language: "ja", grammarPack: "ja-grammar", languages: []string{"en"}},
+	{id: "ja-yakuwarigo", language: "ja", grammarPack: "ja-grammar", languages: []string{"en"}},
+	{id: "ja-goroawase", language: "ja", grammarPack: "ja-grammar", languages: []string{"en"}},
 	{id: "zh-travel", language: "zh", grammarPack: "zh-grammar", languages: []string{"en"}},
 	{id: "zh-culture", language: "zh", grammarPack: "zh-grammar", languages: []string{"en"}},
 	{id: "zh-business", language: "zh", grammarPack: "zh-grammar", languages: []string{"en"}},

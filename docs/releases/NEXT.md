@@ -170,6 +170,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   the SNS, residence papers, renting, the bank and bills; explained in English and German). The keigo course gains
   two units: internal email and chat, and 報連相 with seating order (上座・下座). Reviewed by agents acting as native
   teachers, not yet by a person.
+- **Two Japanese wordplay and fiction courses.** **Role language in Japanese fiction** (役割語, N4–N3): how old
+  professors (わしは…じゃ), young ladies (〜ですわ), samurai (拙者…でござる), tough guys and dialect characters talk in
+  manga, anime and games, always beside what a real person says. **Number wordplay** (語呂合わせ): reading numbers as
+  words, from 4649 (よろしく) and 39 (サンキュー) to the days of the year, phone numbers, old pager codes and the
+  mnemonics for history dates and √2. Reviewed by agents acting as native teachers, not yet by a person.
 - **Dictionary corrections are shared under CC BY-SA 4.0** when the corrected dictionary is not itself share-alike
   (it was CC BY 4.0). A correction of a share-alike dictionary such as CC-CEDICT keeps that dictionary's licence.
 - **Travel courses.** Japanese, Chinese, Spanish, German, Korean, European Portuguese, Russian, Lithuanian and Malay
