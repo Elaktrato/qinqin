@@ -829,3 +829,47 @@ test('the it packs are it-grammar and its twin it-grammar-de with a sounds level
 	assert.match(checkItIpa('/ˈcasa/'), /"c" is not a symbol/);
 	assert.match(checkItIpa('palla'), /between slashes/);
 });
+
+const itExample = (id, contrast = false) => ({
+	id,
+	text: contrast ? 'Non ho un fratello.' : 'Ho un fratello.',
+	translation: 'translation',
+	focus: contrast ? 'Non' : 'Ho',
+	distractors: contrast ? ['No', 'Mai'] : ['Hai', 'Ha'],
+	contrast,
+	noOrder: false,
+	kinds: ['clearly-wrong']
+});
+
+const itFragment = (mutate = (e) => e) => ({
+	level: { id: 'x' },
+	rows: [
+		{
+			row: 1,
+			label: 'label one',
+			lesson: {
+				...lesson('l1'),
+				examples: [itExample('l1-1'), itExample('l1-2'), itExample('l1-3'), itExample('l1-4', true)].map(mutate)
+			}
+		}
+	]
+});
+
+test('the it pack builds an example with a standard Italian IPA reading', async () => {
+	const { error } = await ruBuild(
+		itFragment((e) => ({ ...e, reading: '/ɔ un fraˈtɛllo/' })),
+		PACKS.it
+	);
+	assert.equal(error, '');
+});
+
+for (const [name, mutate, message] of [
+	['a spelling letter in a reading', (e) => ({ ...e, reading: '/ho un fraˈtɛllo/' }), /"h" is not a symbol of the Italian IPA/],
+	['a reading without slashes', (e) => ({ ...e, reading: 'ɔ un fraˈtɛllo' }), /between slashes/],
+	['an example without noOrder', ({ noOrder, ...e }) => e, /noOrder/]
+]) {
+	test(`the it pack rejects ${name}`, async () => {
+		const { error } = await ruBuild(itFragment(mutate), PACKS.it);
+		assert.match(error, message);
+	});
+}

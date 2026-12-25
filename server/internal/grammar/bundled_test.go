@@ -853,7 +853,7 @@ func TestBundledItalianGrammar(t *testing.T) {
 			continue
 		}
 		for _, ex := range l.Examples {
-			if !strings.HasPrefix(ex.Reading, "/") {
+			if len(ex.Reading) < 3 || !strings.HasPrefix(ex.Reading, "/") || !strings.HasSuffix(ex.Reading, "/") {
 				t.Errorf("%s: %s has no IPA reading", l.ID, ex.ID)
 			}
 		}
