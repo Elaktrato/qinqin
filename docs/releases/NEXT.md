@@ -15,6 +15,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **Your year in review.** Progress → **Your 2026 in review** looks back at a calendar year: days studied, time,
+  reviews, new cards, words known and the longest streak, a chart of time, reviews, new cards, reading or points by
+  day, week or month (tap a column to read it), your weekly rhythm, every day of the year shaded, when in the day you
+  study, how you answered, your hardest words, records and most read books. It fits a few weeks of data too.
 - **Listen first in the Reader.** The new eye button beside **Read aloud** reads a chapter to you with the text
   blurred, then you show the text when you are ready, so any book or graded story becomes listening practice. Every
   graded reader (all nine languages that have them) now ends each chapter with three questions about it, in the

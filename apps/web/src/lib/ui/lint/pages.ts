@@ -275,6 +275,19 @@ export const PAGES: PageEntry[] = [
 	},
 	{ route: '/stats/week', files: ['routes/stats/week/+page.svelte'], owner: '#105', views: ['week'] },
 	{
+		route: '/stats/year',
+		files: [
+			'routes/stats/year/+page.svelte',
+			'lib/stats/year/YearOverTime.svelte',
+			'lib/stats/year/YearHabits.svelte',
+			'lib/stats/year/YearWords.svelte',
+			'lib/stats/year/YearRecords.svelte',
+			'lib/stats/year/YearCalendar.svelte'
+		],
+		owner: 'none',
+		views: ['year', 'empty year']
+	},
+	{
 		route: '/plan',
 		files: ['routes/plan/+page.svelte', 'lib/studyplan/PlanPage.svelte'],
 		owner: 'none',

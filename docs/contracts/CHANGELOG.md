@@ -5,6 +5,14 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Your year (contract 311)
+
+- **`stats/year.json`** (new): Progress → Your year counts one calendar year of a workspace from the local history,
+  the reader's `read` events and the activity cells: the active days, the totals, reviews by grade and card kind,
+  study moments by hour, the longest streak inside the year, the hardest words, the most read books, points by
+  activity type, the records, and the chart series (a measure by day, week or month, its weekday average, the default
+  grain). `stats/README.md` "Your year" has the rule. In-app only; no route changes.
+
 ## Graded readers: questions about each chapter (contract 310)
 
 - **`graded/README.md`**: a short text or a story chapter may carry `questions`: none or 2–5 multiple-choice
