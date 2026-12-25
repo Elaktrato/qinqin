@@ -391,16 +391,16 @@ func (l *wordLinker) linkRows(t wordToken) ([]formRow, linkKind) {
 // allCaps reports a word of two letters or more written only in capitals
 // (TI, CD-ROM).
 func allCaps(s string) bool {
-	letters := 0
+	upper := 0
 	for _, r := range s {
-		if unicode.IsLower(r) {
-			return false
+		if unicode.IsLower(r) || unicode.IsLetter(r) && !unicode.IsUpper(r) {
+			return false // 한국: a script without capitals has none
 		}
-		if unicode.IsLetter(r) {
-			letters++
+		if unicode.IsUpper(r) {
+			upper++
 		}
 	}
-	return letters > 1
+	return upper > 1
 }
 
 // plain is a word as written without its stress or accent marks (Russian
