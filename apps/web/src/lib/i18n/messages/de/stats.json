@@ -221,6 +221,8 @@
 	"stats.year.chart.perMonth": "{metric} pro Monat",
 	"stats.year.chart.perWeek": "{metric} pro Woche",
 	"stats.year.empty": "{year} noch nichts gelernt",
+	"stats.year.emptyPast": "{year} nichts gelernt",
+	"stats.year.emptyPastText": "In diesem Jahr wurden keine Wiederholungen, kein Lesen und keine Lektionen gezählt.",
 	"stats.year.emptyText": "Wiederhole Karten, lies oder mach eine Lektion, dann füllt sich hier dein Jahr.",
 	"stats.year.grain.day": "Tag",
 	"stats.year.grain.label": "Nach",

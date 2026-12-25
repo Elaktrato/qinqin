@@ -87,7 +87,9 @@
 		count={5}
 		errorText={(err) => errorText(err, t('stats.year.loadFailed'))}
 		noWorkspace={{ text: t('stats.year.noWorkspace') }}
-		empty={{ title: t('stats.year.empty', { year: String(year) }), text: t('stats.year.emptyText') }}
+		empty={year < thisYear
+			? { title: t('stats.year.emptyPast', { year: String(year) }), text: t('stats.year.emptyPastText') }
+			: { title: t('stats.year.empty', { year: String(year) }), text: t('stats.year.emptyText') }}
 	>
 		{#snippet children(v: YearView)}
 			{@const r = v.review}

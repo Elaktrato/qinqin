@@ -221,6 +221,8 @@
 	"stats.year.chart.perMonth": "每月的{metric}",
 	"stats.year.chart.perWeek": "每周的{metric}",
 	"stats.year.empty": "{year} 年还没有学习记录",
+	"stats.year.emptyPast": "{year} 年没有学习记录",
+	"stats.year.emptyPastText": "这一年没有记录到复习、阅读或课程。",
 	"stats.year.emptyText": "复习卡片、阅读或上一节课，你的一年就会在这里慢慢填满。",
 	"stats.year.grain.day": "日",
 	"stats.year.grain.label": "按",

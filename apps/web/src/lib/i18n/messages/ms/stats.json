@@ -221,6 +221,8 @@
 	"stats.year.chart.perMonth": "{metric} sebulan",
 	"stats.year.chart.perWeek": "{metric} seminggu",
 	"stats.year.empty": "Belum ada pembelajaran pada {year}",
+	"stats.year.emptyPast": "Tiada pembelajaran pada {year}",
+	"stats.year.emptyPastText": "Tiada ulang kaji, bacaan atau pelajaran dikira pada tahun ini.",
 	"stats.year.emptyText": "Ulang kaji kad, membaca atau buat pelajaran, dan tahun anda akan terisi di sini.",
 	"stats.year.grain.day": "Hari",
 	"stats.year.grain.label": "Mengikut",

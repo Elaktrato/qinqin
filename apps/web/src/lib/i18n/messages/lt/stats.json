@@ -221,6 +221,8 @@
 	"stats.year.chart.perMonth": "{metric} per mėnesį",
 	"stats.year.chart.perWeek": "{metric} per savaitę",
 	"stats.year.empty": "{year} m. dar nieko nesimokyta",
+	"stats.year.emptyPast": "{year} m. nieko nesimokyta",
+	"stats.year.emptyPastText": "Šiais metais nebuvo užskaityta jokių kartojimų, skaitymo ar pamokų.",
 	"stats.year.emptyText": "Kartokite korteles, skaitykite ar atlikite pamoką, ir čia pildysis jūsų metai.",
 	"stats.year.grain.day": "Dieną",
 	"stats.year.grain.label": "Pagal",

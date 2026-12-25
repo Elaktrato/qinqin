@@ -221,6 +221,8 @@
 	"stats.year.chart.perMonth": "월별 {metric}",
 	"stats.year.chart.perWeek": "주당 {metric}",
 	"stats.year.empty": "{year}년에는 아직 학습 기록이 없어요",
+	"stats.year.emptyPast": "{year}년에는 학습 기록이 없어요",
+	"stats.year.emptyPastText": "이 해에는 복습, 읽기, 레슨 기록이 없어요.",
 	"stats.year.emptyText": "카드를 복습하거나, 읽거나, 레슨을 하면 여기에 한 해가 채워져요.",
 	"stats.year.grain.day": "일",
 	"stats.year.grain.label": "단위",

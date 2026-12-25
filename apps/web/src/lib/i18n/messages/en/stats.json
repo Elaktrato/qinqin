@@ -221,6 +221,8 @@
 	"stats.year.chart.perMonth": "{metric} per month",
 	"stats.year.chart.perWeek": "{metric} per week",
 	"stats.year.empty": "Nothing studied in {year} yet",
+	"stats.year.emptyPast": "Nothing studied in {year}",
+	"stats.year.emptyPastText": "No reviews, reading or lessons were counted in this year.",
 	"stats.year.emptyText": "Review cards, read or do a lesson, and your year fills up here.",
 	"stats.year.grain.day": "Day",
 	"stats.year.grain.label": "By",

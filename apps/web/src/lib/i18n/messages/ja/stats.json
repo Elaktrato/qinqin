@@ -221,6 +221,8 @@
 	"stats.year.chart.perMonth": "1か月あたりの{metric}",
 	"stats.year.chart.perWeek": "1週間あたりの{metric}",
 	"stats.year.empty": "{year}年はまだ学習していません",
+	"stats.year.emptyPast": "{year}年は学習していません",
+	"stats.year.emptyPastText": "この年に数えられた復習・読書・レッスンはありません。",
 	"stats.year.emptyText": "カードを復習したり、読んだり、レッスンをしたりすると、ここに1年の記録がたまっていきます。",
 	"stats.year.grain.day": "日",
 	"stats.year.grain.label": "単位",

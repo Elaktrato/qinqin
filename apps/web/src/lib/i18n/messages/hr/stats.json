@@ -221,6 +221,8 @@
 	"stats.year.chart.perMonth": "{metric} po mjesecu",
 	"stats.year.chart.perWeek": "{metric} po tjednu",
 	"stats.year.empty": "U {year}. još nema učenja",
+	"stats.year.emptyPast": "U {year}. nema učenja",
+	"stats.year.emptyPastText": "U ovoj godini nisu zabilježena ponavljanja, čitanje ni lekcije.",
 	"stats.year.emptyText": "Ponavljaj kartice, čitaj ili napravi lekciju i ovdje će se tvoja godina popunjavati.",
 	"stats.year.grain.day": "Danu",
 	"stats.year.grain.label": "Po",
