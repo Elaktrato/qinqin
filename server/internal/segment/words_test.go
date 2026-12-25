@@ -94,5 +94,11 @@ func TestSegmentElidedWords(t *testing.T) {
 	if err != nil || m == nil || m.Lemma != "uomo" || m.Start != 2 {
 		t.Errorf("MatchAt(uomo) = %+v, %v", m, err)
 	}
+	if m, err := svc.MatchAt(context.Background(), "it", "parola' l'uomo", 6); err != nil || m != nil {
+		t.Errorf("MatchAt at a closing apostrophe with no entry = %+v, %v", m, err)
+	}
+	if m, err := svc.MatchAt(context.Background(), "it", text, 1); err != nil || m == nil || m.Lemma != "l'" {
+		t.Errorf("MatchAt at the apostrophe of L’uomo = %+v, %v", m, err)
+	}
 	sameSegments(t, svc, "it", []string{text, "l'xyzzy parola' 'acqua'"})
 }

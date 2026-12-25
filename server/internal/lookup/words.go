@@ -366,10 +366,22 @@ func countCuts(word []rune) int {
 	return n
 }
 
+// PieceOffset is the offset a word-mode lookup at offset answers for: the
+// letter before an apostrophe (only a language with elision has a word-mode
+// lookup there, WordMode), so that a lookup at the apostrophe answers the
+// piece it ends, also when elidedParts dropped a last apostrophe (parola').
+func PieceOffset(runes []rune, offset int) int {
+	if offset > 0 && offset < len(runes) && apostrophe(runes[offset]) {
+		return offset - 1
+	}
+	return offset
+}
+
 // lookupWord is Lookup in word mode: the results of the word part holding
 // offset, with offsets of text.
 func (s Service) lookupWord(ctx context.Context, l Lang, runes []rune, offset int, kinds []string) ([]Result, error) {
 	start, end := WordSpan(l.Code, runes, offset)
+	offset = PieceOffset(runes, offset)
 	parts, err := s.Parts(ctx, l, runes, start, end, kinds)
 	if err != nil {
 		return nil, err
