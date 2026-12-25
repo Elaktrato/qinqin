@@ -1,0 +1,6 @@
+# The fill's check words for Italian (the Portuguese rules: portuguesepacks/REVIEW.md "P4", D10): false friends
+# between Italian and German or English. When the fill gives such a word meanings, one of "first" must be among them
+# and comes first, the words of "regional" carry the regional label, the words of "drop" are left out; when none of
+# "first" is found, the word is not filled and filled.tsv lists it. Lists are comma-separated German (or English)
+# headwords as the tables write them. The teacher review fills this file.
+lang	word	first	regional	drop	reason
