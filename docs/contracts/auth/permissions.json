@@ -3152,6 +3152,12 @@
 			"owner": "self"
 		},
 		{
+			"pattern": "POST /api/reader/explain",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
 			"pattern": "POST /api/reader/story",
 			"access": "user",
 			"token": null,

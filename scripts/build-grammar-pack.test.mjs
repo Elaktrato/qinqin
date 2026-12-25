@@ -7,6 +7,10 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import {
 	DE_LEVELS,
+	EN_DE_LEVELS,
+	EN_HR_LEVELS,
+	IT_DE_LEVELS,
+	IT_LEVELS,
 	JA_LEVELS,
 	LEVELS,
 	LT_LEVELS,
@@ -20,7 +24,9 @@ import {
 	RU_DE_LEVELS,
 	RU_LEVELS,
 	buildGrammarPack,
+	checkEnIpa,
 	checkIpa,
+	checkItIpa,
 	checkPron,
 	checkMsIpa,
 	checkStress,
@@ -802,6 +808,172 @@ for (const [name, mutate, message] of [
 		const frag = ltFragment();
 		frag.rows[0].lesson = mutate(frag.rows[0].lesson);
 		const { error } = await ruBuild(frag, PACKS.lt);
+		assert.match(error, message);
+	});
+}
+
+// The English packs (E5): British English explained in German (en-de) and in Croatian (en-hr, the same lessons), a
+// sounds level with the British IPA, whole-word gaps and a stated word order.
+const enExample = (id, contrast = false) => ({
+	id,
+	text: contrast ? "She doesn't work here." : 'She works in London.',
+	translation: 'translation',
+	focus: contrast ? "doesn't" : 'works',
+	distractors: contrast ? ["don't", 'not'] : ['work', 'working'],
+	contrast,
+	noOrder: false,
+	kinds: ['similar', 'clearly-wrong']
+});
+
+const enFragment = (mutate = (e) => e) => ({
+	level: { id: 'x' },
+	rows: [
+		{
+			row: 1,
+			label: 'label one',
+			lesson: {
+				...lesson('l1'),
+				examples: [enExample('l1-1'), enExample('l1-2'), enExample('l1-3'), enExample('l1-4', true)].map(mutate)
+			}
+		}
+	]
+});
+
+test('the en packs are en-grammar-de and its Croatian twin, with a sounds level and four levels', async () => {
+	assert.equal(PACKS['en-de'].dir, 'en-grammar-de');
+	assert.equal(PACKS['en-hr'].dir, 'en-grammar-hr');
+	assert.equal(PACKS['en-hr'].twin, 'en-grammar-de');
+	for (const levels of [EN_DE_LEVELS, EN_HR_LEVELS]) {
+		assert.deepEqual(
+			levels.map((l) => l.id),
+			['sounds', 'a1', 'a2', 'b1', 'b2']
+		);
+	}
+	assert.deepEqual(
+		EN_DE_LEVELS.map((l) => l.rows),
+		EN_HR_LEVELS.map((l) => l.rows)
+	);
+	assert.equal(PACKS['en-de'].ipaCheck, checkEnIpa);
+	const { error } = await ruBuild(enFragment(), PACKS['en-de']);
+	assert.equal(error, '');
+});
+
+for (const [name, mutate, message] of [
+	['a gap that is part of a word', (e) => (e.contrast ? e : { ...e, focus: 'work', distractors: ['wor', 'working'] }), /whole word/],
+	['an example without noOrder', ({ noOrder, ...e }) => e, /noOrder/]
+]) {
+	test(`the en-de pack rejects ${name}`, async () => {
+		const { error } = await ruBuild(enFragment(mutate), PACKS['en-de']);
+		assert.match(error, message);
+	});
+}
+
+// twinOf is en-grammar-de's lesson l1 as lessons.json keeps it (no contrast, no kinds), after mutate.
+const twinOf = (mutate = (e) => e) => {
+	const { examples, ...rest } = enFragment().rows[0].lesson;
+	return new Map([['l1', { ...rest, examples: examples.map(({ contrast, kinds, ...e }) => mutate(e)) }]]);
+};
+
+test('the en-hr pack teaches only lessons of en-grammar-de, with the same English', async () => {
+	const { error } = await ruBuild(enFragment(), PACKS['en-hr'], { twinLessons: twinOf() });
+	assert.equal(error, '');
+	const missing = await ruBuild(enFragment(), PACKS['en-hr'], { twinLessons: new Map([['other', {}]]) });
+	assert.match(missing.error, /l1: en-grammar-de has no lesson "l1"/);
+	const translation = await ruBuild(enFragment(), PACKS['en-hr'], { twinLessons: twinOf((e) => ({ ...e, translation: 'prijevod' })) });
+	assert.equal(translation.error, '');
+});
+
+for (const [field, mutate] of [
+	['text', (e) => ({ ...e, text: e.text.replace('London', 'Leeds') })],
+	['distractors', (e) => ({ ...e, distractors: [...e.distractors].reverse() })],
+	['noOrder', (e) => ({ ...e, noOrder: !e.noOrder })]
+]) {
+	test(`the en-hr pack refuses an example whose ${field} differs from en-grammar-de`, async () => {
+		const { error } = await ruBuild(enFragment(), PACKS['en-hr'], { twinLessons: twinOf(mutate) });
+		assert.match(error, new RegExp(`l1\\.examples\\[0\\]\\.${field}: differs from en-grammar-de`));
+	});
+}
+
+test('checkEnIpa takes the British IPA of the English dictionary', () => {
+	assert.equal(checkEnIpa('/ðə ˈkæt sæt ɒn ðə mæt/'), '');
+	assert.equal(checkEnIpa('/ˈfɑːɹ əˈweɪ/'), '');
+	assert.equal(checkEnIpa('/ˈbɒt.l̩/'), '');
+	assert.equal(checkEnIpa('/t͡ʃɜːt͡ʃ/'), '');
+	assert.match(checkEnIpa('ðə kæt'), /between slashes/);
+	assert.match(checkEnIpa('/kɑɚ/'), /"ɚ" is not a symbol/);
+	assert.match(checkEnIpa('/cat/'), /"c" is not a symbol/);
+});
+
+test('the en-hr pack refuses other key words or another number of examples than en-grammar-de', async () => {
+	const words = new Map([...twinOf()].map(([id, l]) => [id, { ...l, words: ['London'] }]));
+	assert.match((await ruBuild(enFragment(), PACKS['en-hr'], { twinLessons: words })).error, /l1\.words: differs from en-grammar-de/);
+	const fewer = new Map([...twinOf()].map(([id, l]) => [id, { ...l, examples: l.examples.slice(1) }]));
+	assert.match((await ruBuild(enFragment(), PACKS['en-hr'], { twinLessons: fewer })).error, /l1: 4 examples, en-grammar-de has 3/);
+	const bare = new Map([['l1', { id: 'l1' }]]);
+	assert.match((await ruBuild(enFragment(), PACKS['en-hr'], { twinLessons: bare })).error, /are needed with their examples/);
+});
+
+// The Italian packs: it-grammar explained in English and its German twin it-grammar-de, the standard Italian IPA.
+test('the it packs are it-grammar and its twin it-grammar-de with a sounds level and the Italian IPA', () => {
+	assert.equal(PACKS.it.dir, 'it-grammar');
+	assert.equal(PACKS['it-de'].dir, 'it-grammar-de');
+	assert.equal(PACKS['it-de'].twin, 'it-grammar');
+	assert.deepEqual(
+		IT_LEVELS.map((l) => l.id),
+		['sounds', 'a1', 'a2', 'b1']
+	);
+	assert.deepEqual(
+		IT_DE_LEVELS.map((l) => [l.id, l.rows]),
+		IT_LEVELS.map((l) => [l.id, l.rows])
+	);
+	assert.equal(PACKS.it.soundsLevel, 'sounds');
+	assert.equal(PACKS.it.ipaCheck, checkItIpa);
+	assert.equal(checkItIpa('/ˈpalla/'), '');
+	assert.equal(checkItIpa('/ˈfiʎʎo ˈpitt͡sa ˈkjɛsa/'), '');
+	assert.match(checkItIpa('/ˈcasa/'), /"c" is not a symbol/);
+	assert.match(checkItIpa('palla'), /between slashes/);
+});
+
+const itExample = (id, contrast = false) => ({
+	id,
+	text: contrast ? 'Non ho un fratello.' : 'Ho un fratello.',
+	translation: 'translation',
+	focus: contrast ? 'Non' : 'Ho',
+	distractors: contrast ? ['No', 'Mai'] : ['Hai', 'Ha'],
+	contrast,
+	noOrder: false,
+	kinds: ['clearly-wrong']
+});
+
+const itFragment = (mutate = (e) => e) => ({
+	level: { id: 'x' },
+	rows: [
+		{
+			row: 1,
+			label: 'label one',
+			lesson: {
+				...lesson('l1'),
+				examples: [itExample('l1-1'), itExample('l1-2'), itExample('l1-3'), itExample('l1-4', true)].map(mutate)
+			}
+		}
+	]
+});
+
+test('the it pack builds an example with a standard Italian IPA reading', async () => {
+	const { error } = await ruBuild(
+		itFragment((e) => ({ ...e, reading: '/ɔ un fraˈtɛllo/' })),
+		PACKS.it
+	);
+	assert.equal(error, '');
+});
+
+for (const [name, mutate, message] of [
+	['a spelling letter in a reading', (e) => ({ ...e, reading: '/ho un fraˈtɛllo/' }), /"h" is not a symbol of the Italian IPA/],
+	['a reading without slashes', (e) => ({ ...e, reading: 'ɔ un fraˈtɛllo' }), /between slashes/],
+	['an example without noOrder', ({ noOrder, ...e }) => e, /noOrder/]
+]) {
+	test(`the it pack rejects ${name}`, async () => {
+		const { error } = await ruBuild(itFragment(mutate), PACKS.it);
 		assert.match(error, message);
 	});
 }

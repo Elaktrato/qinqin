@@ -1,0 +1,10 @@
+{
+  "note": "FrequencyWords' Italian list the it-frequency pack is built from (Italian plan I3). OpenSubtitles 2018 subtitles: regional words keep their rank, and it-words' variety regional keeps them out of the Top decks and the levels. Downloaded from raw.githubusercontent.com at this commit (the one the Portuguese and Spanish lists are pinned at); go run ./tools/ptfrequency --language it checks its size and SHA-256 before it builds. Read on 2026-12-25 from github.com: README.md says \"MIT License for code. CC-by-sa-4.0 for content.\"; the list is content (OpenSubtitles 2018).",
+  "repository": "https://github.com/hermitdave/FrequencyWords",
+  "commit": "525f9b560de45753a5ea01069454e72e9aa541c6",
+  "path": "content/2018/it/it_full.txt",
+  "bytes": 9677728,
+  "sha256": "b23b0c6a3f59c1da1c7caa667b9df5699e95323fee20a05f343c7d7dae73c4be",
+  "licence": "CC BY-SA 4.0",
+  "licenceRead": "2026-12-25"
+}

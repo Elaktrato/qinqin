@@ -58,11 +58,11 @@ dictionary rebuild:
   is made from, with their match keys (lower case, ё as е). The server walks them per entry
   (`docs/contracts/families/`).
 
-- **Sayings** (`saying_packs`, `sayings`, migration 152): one row per saying of a pack with its spellings, reading,
+- **Sayings** (`saying_packs`, `sayings`, migration 153): one row per saying of a pack with its spellings, reading,
   kind, literal meaning, meanings and examples, and the words and text a search matches. The server lists and searches
   them (`docs/contracts/sayings/`).
 
-- **Words that go together** (`collocation_packs`, `collocations`, migration 153): one row per phrase of a pack, the
+- **Words that go together** (`collocation_packs`, `collocations`, migration 154): one row per phrase of a pack, the
   word, the phrase, its partner, reading and meaning, with the match keys of the word and the partner (lower case, ё
   as е). The server reads them per entry and for the collocation drill (`docs/contracts/collocations/`).
 

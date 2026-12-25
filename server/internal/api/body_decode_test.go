@@ -252,6 +252,7 @@ var bodyCases = []bodyCase{
 	// AI and speech.
 	{pattern: "POST /api/reader/comprehension", body: `{"language":"","level":"","text":""}`},
 	{pattern: "POST /api/reader/comprehension/judge", body: `{"language":"","text":"","question":"","expected":"","quote":"","answer":""}`},
+	{pattern: "POST /api/reader/explain", body: `{"language":"","sentence":""}`},
 	{pattern: "POST /api/weekly/coach", body: `{"language":"","facts":[]}`},
 	{pattern: "POST /api/exams/tutor", body: `{"language":"","facts":[]}`},
 	{pattern: "POST /api/exam-packs/words", body: `{"language":"","words":[]}`},

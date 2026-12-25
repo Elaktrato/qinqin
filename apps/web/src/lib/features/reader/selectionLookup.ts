@@ -6,6 +6,7 @@ import type { LookupResult } from '#lib/api/types.ts';
 import { selectionTarget, type LookupKind } from './lookup';
 import type { LookupFn } from './lookupCache';
 import { sliceCodePoints } from './paragraphText';
+import type { Span } from './hoverLookup';
 
 /** The note shown when a selection's results are the matches at its start. */
 export function startNote(): string {
@@ -74,4 +75,17 @@ export async function lookupSelection(
 	const covering = atStart.filter((r) => r.end >= target.end);
 	if (covering.length > 0) return { results: covering, note: '' };
 	return { results: atStart, note: atStart.length > 0 ? startNote() : '' };
+}
+
+/** A finger or pen selection the selection bar (PickedBar) acts on; the page keeps it selected meanwhile. */
+export interface PickedSelection extends SelectionAt {
+	/** What Copy puts on the clipboard (copyTextOf). */
+	copy: string;
+}
+
+/** A selection to look up: its span and target, in the paragraph (text) it starts in. */
+export interface SelectionAt {
+	span: Span;
+	target: SpanTarget;
+	paragraph: string;
 }

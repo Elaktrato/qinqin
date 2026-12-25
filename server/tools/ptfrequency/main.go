@@ -3,7 +3,9 @@
 // workspace its Top 500/1000/2000 decks. With --language es it builds
 // es-frequency (and, with the levels command, es-levels) for the Spanish of
 // Spain the same way (#207, #203; lang.go: es-words, es-forms and the files
-// of es/); the Portuguese defaults below are then the files of es/. Run it
+// of es/); the Portuguese defaults below are then the files of es/. With --language it it builds it-frequency and it-levels
+// from romancepacks' it-words and it-forms and the files of it/ (Italian plan I3; finalaccent.go: subtitles' missing
+// last accents, pronominal verbs, names). Run it
 // from server/:
 //
 //	go run ./tools/ptfrequency --words <dir>/pt-words --list pt_full.txt --version <version> --out <dir>
@@ -62,8 +64,8 @@ func main() {
 }
 
 const usage = `usage (from server/):
-  go run ./tools/ptfrequency [--language pt|es] --words <pt-words dir> --list <pt_full.txt> --version <version> --out <dir> [--forms <pt-forms dir>] [--glosses <enwiktionary-pt-en dir>] [--rules <rules.json>] [--list-pin <json>] [--stoplist <tsv>] [--spellings <tsv>] [--brazilian <tsv>]
-  go run ./tools/ptfrequency levels [--language pt|es] --words <pt-words dir> --frequency <pt-frequency dir> --version <version> --out <dir> [--glosses <enwiktionary-pt-en dir>] [--placements <tsv>] [--brazilian <tsv>] [--b1 <words>] [--b2 <words>]`
+  go run ./tools/ptfrequency [--language pt|es|it] --words <pt-words dir> --list <pt_full.txt> --version <version> --out <dir> [--forms <pt-forms dir>] [--glosses <enwiktionary-pt-en dir>] [--rules <rules.json>] [--list-pin <json>] [--stoplist <tsv>] [--spellings <tsv>] [--brazilian <tsv>]
+  go run ./tools/ptfrequency levels [--language pt|es|it] --words <pt-words dir> --frequency <pt-frequency dir> --version <version> --out <dir> [--glosses <enwiktionary-pt-en dir>] [--placements <tsv>] [--brazilian <tsv>] [--b1 <words>] [--b2 <words>]`
 
 type config struct {
 	words, forms, glosses, rules, list, listPin, stoplist, spellings, brazilian, version, out, language string
@@ -79,7 +81,7 @@ func run(args []string, out io.Writer) error {
 	fs := flag.NewFlagSet("ptfrequency", flag.ContinueOnError)
 	fs.SetOutput(out)
 	var c config
-	fs.StringVar(&c.language, "language", "pt", "the language: pt (European Portuguese) or es (the Spanish of Spain, #207); it sets the packs and the defaults below")
+	fs.StringVar(&c.language, "language", "pt", "the language: pt (European Portuguese) es (the Spanish of Spain, #207) or it (standard Italian); it sets the packs and the defaults below")
 	fs.StringVar(&c.words, "words", "", "the words pack (pt-words, es-words: a directory with dictionary.json), as portuguesepacks or spanishpacks build writes it")
 	fs.StringVar(&c.forms, "forms", "", "the form index pack (pt-forms, es-forms: a directory with forms.tsv.gz or forms.tsv); optional")
 	fs.StringVar(&c.glosses, "glosses", "", "the English meanings pack (enwiktionary-pt-en, enwiktionary-es-en: a directory with glosses.json): its senses say which entries are a form of another word (formentries.go); optional")

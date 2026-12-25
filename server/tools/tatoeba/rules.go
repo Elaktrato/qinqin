@@ -62,6 +62,11 @@ type Rules struct {
 	// Korean are the rules of the Korean packs (#209), built by the korean
 	// command the same way, its words led by the ko-lemma rules.
 	Korean *FiledRules `json:"korean,omitempty"`
+	// Italian are the rules of the Italian packs, built by the italian
+	// command as the Lithuanian ones, with elided words kept whole (dell',
+	// l'). Another Romance language of server/tools/romancepacks adds its
+	// own section and command the same way (italian.go: romanceLicence and the other shared texts).
+	Italian *FiledRules `json:"italian,omitempty"`
 
 	sum string // SHA-256 of the file, recorded in ATTRIBUTION.md
 }
@@ -576,6 +581,17 @@ func (r Rules) check() error {
 		}
 		if r.Korean.Variety != nil || r.Korean.Context != nil || len(r.Korean.HeldWords) > 0 {
 			return fmt.Errorf("korean: the variety filter, the context rules and heldWords are Portuguese only")
+		}
+	}
+	if r.Italian != nil {
+		if err := r.Italian.check("italian"); err != nil {
+			return err
+		}
+		if r.Italian.Tatoeba != "ita" {
+			return fmt.Errorf("italian: tatoeba must be ita")
+		}
+		if r.Italian.Variety != nil || r.Italian.Context != nil || len(r.Italian.HeldWords) > 0 {
+			return fmt.Errorf("italian: the variety filter, the context rules and heldWords are Portuguese and Spanish only")
 		}
 	}
 	for _, code := range sortedKeys(r.Languages) {

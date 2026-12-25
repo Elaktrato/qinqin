@@ -1,0 +1,1572 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "The verb be: I am, you are, she is",
+			"lesson": {
+				"id": "a1-be",
+				"level": "a1",
+				"title": "Glagol be: I am, you are, she is",
+				"summary": "Be (biti) u sadašnjem vremenu ima tri oblika: am, are, is. U govoru se gotovo uvijek skraćuju (I'm, you're, she's). Niječe se s not, a pitanje se tvori zamjenom mjesta (Are you tired?). Osim u zapovijedi subjekt se ne izostavlja, a godine, glad i hladnoću engleski izražava s be.",
+				"pattern": [
+					"I am (I'm), you / we / they are (you're...), he / she / it is (he's, she's, it's)",
+					"Niječni oblik: I'm not, you aren't, she isn't; pitanje: Are you tired? Is she at home?",
+					"Potvrdni kratki odgovor bez skraćivanja: Yes, I am. (ne Yes, I'm.)"
+				],
+				"body": [
+					"Be (biti) najvažniji je glagol u engleskom i nepravilan je, kao i u hrvatskom. U sadašnjem vremenu ima samo tri oblika: I am (ja sam), he is, she is, it is (on je, ona je, ono je) i are za sve ostale: you are (ti si, vi ste), we are (mi smo), they are (oni su). Za razliku od hrvatskog, engleski ne izostavlja zamjenicu: umoran sam je I'm tired, nikad samo Am tired. U govoru i u neformalnom pisanju oblici se gotovo uvijek skraćuju: I'm, you're, he's, she's, it's, we're, they're. Apostrof stoji na mjestu izostavljenog slova. I am tired (umoran sam) zato zvuči naglašeno ili službeno; u svakodnevnom govoru kažeš I'm tired. Pazi na pravopis: they're (oni su) zvuči jednako kao their (njihov) i there (tamo), ali znači nešto sasvim drugo.",
+					"Niječni oblik tvoriš s not (ne) odmah iza be: I'm not hungry (nisam gladan). Uz is i are postoje i kratki oblici isn't i aren't: She isn't at home (nije kod kuće), We aren't ready (nismo spremni). Za I am takvog oblika nema; uvijek kažeš I'm not. Pitanje tvoriš tako da glagol staviš ispred subjekta: You are tired postaje Are you tired? (Jesi li umoran?), She is a teacher postaje Is she a teacher? (Je li ona učiteljica?). U hrvatskom pitanje možeš izreći samo intonacijom (Ti si umoran?), ali u engleskom se red riječi mora promijeniti. Be u pitanjima i niječnim rečenicama ne treba pomoćni glagol do; Do you be tired? je pogrešno. Do dolazi samo u zapovijedi: Don't be late! (Nemoj kasniti!)",
+					"Na pitanje na koje se odgovara s da ili ne govornici engleskog rado odgovaraju kratkim odgovorom koji ponavlja glagol: Are you tired? Yes, I am. (Jesam.) ili No, I'm not. (Nisam.) Is it cold? Yes, it is. To je vrlo slično hrvatskom Jesi li umoran? Jesam. U potvrdnom kratkom odgovoru be se ne smije skratiti jer je na kraju rečenice naglašen: Yes, I am, a ne Yes, I'm; Yes, she is, a ne Yes, she's. U niječnom odgovoru kratki su oblici normalni: No, she isn't. Samo Yes ili No može zvučati odsječno, gotovo neuljudno.",
+					"Neke stvari za koje hrvatski uzima imati ili rečenicu s dativom engleski kaže s be. Godine: I'm thirty (imam trideset godina) ili I'm thirty years old, ali nikad I have thirty. Glad i žeđ engleski izražava s be kao i hrvatski: I'm hungry (gladan sam), I'm thirsty (žedan sam). Hladnoća i vrućina: I'm cold (hladno mi je), I'm hot (vruće mi je); Me is cold po uzoru na hladno mi je nije engleski. Biti u pravu: You're right (u pravu si, razgovorno i imaš pravo), You're wrong (nisi u pravu); You have right ne postoji. Ovamo spada i I'm afraid (bojim se). Nauči ove izraze kao stalne izraze s be."
+				],
+				"examples": [
+					{
+						"id": "a1-be-1",
+						"text": "My daughter is six.",
+						"translation": "Moja kći ima šest godina.",
+						"focus": "is",
+						"distractors": [
+							"has",
+							"are",
+							"am"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-be-2",
+						"text": "Are you tired? – Yes, I am.",
+						"translation": "„Jesi li umoran?“ – „Jesam.“",
+						"focus": "I am",
+						"distractors": [
+							"I'm",
+							"I are",
+							"I is"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-be-3",
+						"text": "We aren't hungry, thanks.",
+						"translation": "Nismo gladni, hvala.",
+						"focus": "aren't",
+						"distractors": [
+							"isn't",
+							"don't",
+							"not"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-be-4",
+						"text": "I'm cold. Can you close the window?",
+						"translation": "Hladno mi je. Možeš li zatvoriti prozor?",
+						"focus": "I'm",
+						"distractors": [
+							"I have",
+							"I've",
+							"Me is"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-be-5",
+						"text": "She isn't at home. She's at work.",
+						"translation": "Ona nije kod kuće. Na poslu je.",
+						"focus": "isn't",
+						"distractors": [
+							"not",
+							"doesn't",
+							"aren't"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-be-6",
+						"text": "Is your sister a teacher?",
+						"translation": "Je li tvoja sestra učiteljica?",
+						"focus": "Is",
+						"distractors": [
+							"Does",
+							"Are",
+							"Am"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-be-7",
+						"text": "You're right, the shop is closed on Sundays.",
+						"translation": "U pravu si, trgovina je nedjeljom zatvorena.",
+						"focus": "You're right",
+						"distractors": [
+							"You have right",
+							"You've right",
+							"Your right"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-be-8",
+						"text": "They're from Manchester.",
+						"translation": "Oni su iz Manchestera.",
+						"focus": "They're",
+						"distractors": [
+							"Their",
+							"They",
+							"There"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"be"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Personal pronouns: I and me, she and her",
+			"lesson": {
+				"id": "a1-pronouns",
+				"level": "a1",
+				"title": "Osobne zamjenice: I i me, she i her",
+				"summary": "Engleski ima zamjenice za subjekt (I, you, he, she, it, we, they) i za objekt (me, you, him, her, it, us, them). Osim u zapovijedi subjekt se nikad ne izostavlja, ni u It's raining. You znači ti, vi i Vi, it stoji za stvari i životinje, a I se uvijek piše velikim slovom.",
+				"pattern": [
+					"Subjekt: I, you, he, she, it, we, they",
+					"Objekt: me, you, him, her, it, us, them (She likes him. Can you help me?)",
+					"Stvari i životinje: it (Where's my key? I can't find it.)"
+				],
+				"body": [
+					"Tko nešto radi, stoji kao subjekt ispred glagola: I (ja), you (ti, vi), he (on), she (ona), it (ono, ali i on ili ona za stvar), we (mi), they (oni, one, ona). Ako je osoba objekt (obično iza glagola) ili stoji iza prijedloga kao što su with (s) ili for (za), uzimaš oblik za objekt: me (mene, me, meni, mi), you (tebe, te, tebi, vas), him (njega, ga, njemu, mu), her (nju, je, njoj, joj), it (to, ga, ju), us (nas, nama), them (njih, ih, njima). Engleski dakle ne razlikuje akuzativ i dativ, a ne razlikuje ni naglašene i nenaglašene oblike: Can you help me? (Možeš li mi pomoći?) i She knows me (Ona me poznaje) imaju isti me. I (ja) se uvijek piše velikim slovom, i usred rečenice: Can I sit here? (Mogu li sjesti ovdje?).",
+					"Engleska rečenica uvijek treba subjekt; bez njega mogu samo zapovijedi kao Sit down! (Sjedni!). U hrvatskom nastavak glagola već pokazuje osobu, pa kažeš samo umoran sam ili pada kiša. U engleskom oblik glagola gotovo ništa ne govori, zato su Am tired i Is raining pogrešni. Za vremenske prilike i doba dana, gdje hrvatski nema nikakav subjekt, engleski stavlja prazni it: It's raining (pada kiša), It's late (kasno je), It's cold (hladno je). Taj it ne znači ništa, ali mora stajati.",
+					"You je jedina zamjenica za obraćanje u engleskom: znači ti, vi i Vi odjednom. Uljudnost ne pokazuješ zamjenicom, nego riječima kao što su please (molim), Mr (gospodin) ili imenom: Are you Mrs Brown? (Jeste li Vi gospođa Brown?) i Children, are you ready? (Djeco, jeste li spremni?) imaju isti you. Ni glagol se ne mijenja: you are, bila to jedna osoba ili dvadeset. Kad se nekome obraćaš s Vi, u engleskoj gramatici ne mijenjaš ništa.",
+					"U hrvatskom svaka stvar ima rod, pa je stol on, a torba ona. U engleskom su stvari uvijek it: Where's my key? I can't find it. (Gdje mi je ključ? Ne mogu ga naći.) Za skupinu stvari ili osoba stoje they i them. He (on) i she (ona) služe za ljude; za životinje se uzima it, osim kad govoriš o svom ljubimcu, za kojega često kažeš he ili she. Kad hrvatski on ili ona znači stvar, u engleskom dakle nikad ne kažeš he ili she, nego it. Isto vrijedi za objekt: ga ili je za stvar postaje it, a ne him ili her."
+				],
+				"examples": [
+					{
+						"id": "a1-pronouns-1",
+						"text": "Can you help me, please?",
+						"translation": "Možeš li mi, molim te, pomoći?",
+						"focus": "me",
+						"distractors": [
+							"I",
+							"my",
+							"mine"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-2",
+						"text": "It's raining again.",
+						"translation": "Opet pada kiša.",
+						"focus": "It's",
+						"distractors": [
+							"Is",
+							"There's"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-3",
+						"text": "Where's my key? I can't find it.",
+						"translation": "Gdje mi je ključ? Ne mogu ga naći.",
+						"focus": "it",
+						"distractors": [
+							"him",
+							"he",
+							"them"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-4",
+						"text": "This is my sister. She works in a hospital.",
+						"translation": "Ovo je moja sestra. Radi u bolnici.",
+						"focus": "She",
+						"distractors": [
+							"Her",
+							"It",
+							"He"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-5",
+						"text": "Our neighbours are nice. We often see them in the garden.",
+						"translation": "Naši susjedi su dragi. Često ih vidimo u vrtu.",
+						"focus": "them",
+						"distractors": [
+							"they",
+							"their",
+							"us"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-6",
+						"text": "Can I sit here?",
+						"translation": "Mogu li sjesti ovdje?",
+						"focus": "I",
+						"distractors": [
+							"i",
+							"me",
+							"my"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-7",
+						"text": "Children, are you ready?",
+						"translation": "Djeco, jeste li spremni?",
+						"focus": "you",
+						"distractors": [
+							"your",
+							"you're",
+							"yours"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-8",
+						"text": "I like Anna, but I don't know her very well.",
+						"translation": "Anna mi je draga, ali je ne poznajem baš dobro.",
+						"focus": "her",
+						"distractors": [
+							"she",
+							"hers"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"I",
+					"me",
+					"you",
+					"he",
+					"him",
+					"she",
+					"her",
+					"it",
+					"we",
+					"us",
+					"they",
+					"them"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "a and an",
+			"lesson": {
+				"id": "a1-a-an",
+				"level": "a1",
+				"title": "Neodređeni član: a i an",
+				"summary": "A ili an znači jedan, neki. A stoji ispred suglasničkog glasa, an ispred samoglasničkog; vrijedi izgovor, ne pravopis (an hour, a university). Hrvatski nema članova, ali engleski član traži i ispred zanimanja (She's a doctor). U množini ga nema (cats).",
+				"pattern": [
+					"a + suglasnički glas: a car, a university, a European; an + samoglasnički glas: an apple, an hour",
+					"zanimanje i opis s a: She's a doctor. He's a nice man.",
+					"množina bez člana: a cat, ali cats (ne a cats)"
+				],
+				"body": [
+					"Hrvatski nema članova, pa su a, an i the za hrvatske govornike najveća prepreka u engleskom. Pravilo za početak: brojiva imenica u jednini (nešto što možeš brojati, kao auto, kuća, jabuka) gotovo nikad ne stoji sama. Ispred nje treba član ili riječ kao my (moj) ili this (ovaj). Neodređeni član glasi a ili an i znači otprilike jedan, neki. Ima samo jedan oblik za sve imenice, bez roda i padeža: a car (auto), a house (kuća), a woman (žena). A se gotovo uvijek izgovara slabo, kao kratki nenaglašeni glas ə, kojega u hrvatskom nema; zvuči kao jedva čujno e. Ako želiš naglasiti broj, kažeš one: one coffee, not two (jedna kava, ne dvije).",
+					"Hoće li biti a ili an, odlučuje prvi glas sljedeće riječi, a ne slovo. Ispred suglasničkog glasa stoji a, ispred samoglasničkog an: an apple (jabuka), an old house (stara kuća), an egg (jaje). Kod nekih riječi pravopis vara. Hour (sat, šezdeset minuta) počinje nijemim h, pa je an hour; isto tako an honest man (pošten čovjek). University (sveučilište) i European (europski) počinju glasom j, kao u ja, pa je a university i a European city (europski grad). I one-way (u jednom smjeru) počinje glasom w, pa je a one-way ticket (karta u jednom smjeru). Uvijek se računa riječ odmah iza člana: an apple, ali a big apple (velika jabuka).",
+					"Uz zanimanje i opis engleski traži član, iako hrvatski tu nema ništa: She's a doctor (ona je liječnica), I'm a student (ja sam student), My brother is an engineer (moj brat je inženjer). She's doctor tipična je pogreška hrvatskih govornika. Isto vrijedi za opis s pridjevom: He's a nice man (on je drag čovjek), It's an old car (to je star auto).",
+					"U množini neodređenog člana nema: a cat (mačka), ali two cats (dvije mačke) ili jednostavno cats (mačke). A cats je pogrešno, jer a znači jedan. Za neodređenu količinu uzimaš some (nekoliko, malo), koji ćeš upoznati u jednoj od sljedećih lekcija."
+				],
+				"examples": [
+					{
+						"id": "a1-a-an-1",
+						"text": "I'll be back in an hour.",
+						"translation": "Vraćam se za sat vremena.",
+						"focus": "an hour",
+						"distractors": [
+							"a hour",
+							"hour"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-a-an-2",
+						"text": "She's a doctor.",
+						"translation": "Ona je liječnica.",
+						"focus": "a doctor",
+						"distractors": [
+							"doctor",
+							"an doctor"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-a-an-3",
+						"text": "Would you like an apple?",
+						"translation": "Hoćeš li jabuku?",
+						"focus": "an apple",
+						"distractors": [
+							"a apple",
+							"an apples"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-a-an-4",
+						"text": "Oxford is a university town.",
+						"translation": "Oxford je sveučilišni grad.",
+						"focus": "a university",
+						"distractors": [
+							"an university",
+							"university"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-a-an-5",
+						"text": "He's a nice man.",
+						"translation": "On je drag čovjek.",
+						"focus": "a nice man",
+						"distractors": [
+							"nice man",
+							"an nice man",
+							"a nice men"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-a-an-6",
+						"text": "My aunt has two cats and a dog.",
+						"translation": "Moja teta ima dvije mačke i psa.",
+						"focus": "two cats",
+						"distractors": [
+							"two cat",
+							"two a cats"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-a-an-7",
+						"text": "It's an old house, but I love it.",
+						"translation": "To je stara kuća, ali je volim.",
+						"focus": "an old house",
+						"distractors": [
+							"a old house",
+							"old house"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-a-an-8",
+						"text": "She works for a European company.",
+						"translation": "Ona radi za jednu europsku tvrtku.",
+						"focus": "a European",
+						"distractors": [
+							"an European",
+							"European"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"a",
+					"an"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "the: known things",
+			"lesson": {
+				"id": "a1-the",
+				"level": "a1",
+				"title": "Određeni član the: ono što oboje znate",
+				"summary": "The stoji ispred imenice kad i ti i sugovornik znate na što se misli: jer je već spomenuto, jer postoji samo jedno (the sun) ili jer je iz situacije jasno. Ima jedan oblik za jedninu i množinu. Kad nešto spominješ prvi put, uzimaš a.",
+				"pattern": [
+					"the + imenica koju oboje znate: the sun, the kitchen, the salt",
+					"prvo a, zatim the: There's a café in my street. The café is very small.",
+					"izgovor: ðə ispred suglasničkog glasa (the car), ði ispred samoglasničkog (the apple)"
+				],
+				"body": [
+					"The je određeni član. Hrvatski ga nema, ali isto značenje često izražava redom riječi ili kontekstom: U kuhinji je mačka (neka mačka) nije isto što i Mačka je u kuhinji (ona naša mačka). Engleski tu razliku mora pokazati članom: A cat is in the kitchen, ili prirodnije There's a cat in the kitchen, prema The cat is in the kitchen. The ima samo jedan oblik za sve rodove, padeže i množinu: the man (muškarac), the woman (žena), the house (kuća), the children (djeca).",
+					"The uzimaš kad i govornik i slušatelj znaju o kojoj se stvari radi. To je slučaj kad postoji samo jedna takva stvar: the sun (sunce), the sky (nebo). Ili kad je iz situacije jasno: Is your mother in the kitchen? (Je li tvoja mama u kuhinji?), jer stan ima jednu kuhinju; Can you pass the salt? (Možeš li mi dodati sol?), jer sol stoji na stolu. Ili kad imenicu pobliže određuje dodatak: the man in the blue coat (čovjek u plavom kaputu).",
+					"Kad nešto spominješ prvi put, stoji a (neki, jedan); poslije je poznato i dobiva the: There's a café in my street. The café is very small. (U mojoj ulici je jedan kafić. Taj kafić je vrlo malen.) Pomaže ti ovo: gdje bi u hrvatskom mogao reći jedan ili neki, u engleskom je često a; gdje bi mogao reći taj ili onaj, često je the. Hrvatski govornici the rado izostavljaju, ali brojiva imenica u jednini u engleskom gotovo uvijek treba član ili riječ kao my (moj). Zato Sun is hot nije dobro; ni Pass salt nije dobro, iako je salt nebrojiva imenica, jer se misli na točno određenu sol na stolu.",
+					"The se obično izgovara slabo. Ispred suglasničkog glasa zvuči kao ðə: the car, the university. Ispred samoglasničkog glasa kaže se ði, s kratkim i: the apple, the hour. Th je ovdje zvučni glas ð, kojega u hrvatskom nema: vrh jezika lagano stavi između zuba i pusti glas. To nije ni d ni z, iako hrvatski govornici često kažu de ili ze."
+				],
+				"examples": [
+					{
+						"id": "a1-the-1",
+						"text": "The sun is very hot today.",
+						"translation": "Sunce danas jako prži.",
+						"focus": "The sun",
+						"distractors": [
+							"A sun",
+							"Sun"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-the-2",
+						"text": "There's a café in my street. The café is very small.",
+						"translation": "U mojoj ulici je jedan kafić. Taj kafić je vrlo malen.",
+						"focus": "The café",
+						"distractors": [
+							"A café",
+							"Café"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-the-3",
+						"text": "Is your mother in the kitchen?",
+						"translation": "Je li tvoja mama u kuhinji?",
+						"focus": "the kitchen",
+						"distractors": [
+							"a kitchen",
+							"kitchen"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-the-4",
+						"text": "We saw a film last night. The film was really good.",
+						"translation": "Sinoć smo gledali jedan film. Film je bio stvarno dobar.",
+						"focus": "The film",
+						"distractors": [
+							"A film",
+							"Film"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-the-5",
+						"text": "Who is the man in the blue coat?",
+						"translation": "Tko je onaj čovjek u plavom kaputu?",
+						"focus": "the man",
+						"distractors": [
+							"a man",
+							"man"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-the-6",
+						"text": "Can you pass the salt, please?",
+						"translation": "Možeš li mi, molim te, dodati sol?",
+						"focus": "the salt",
+						"distractors": [
+							"a salt",
+							"salt"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"the"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Plural nouns",
+			"lesson": {
+				"id": "a1-plurals",
+				"level": "a1",
+				"title": "Množina imenica: cats, boxes, cities, children",
+				"summary": "Uglavnom dodaješ -s (cats). Iza s, x, sh, ch dolazi -es (boxes, watches), iza suglasnika + y nastaje -ies (cities, ali days), neke riječi na -f imaju -ves (knives). Neke su nepravilne (children, feet, people), a neke ostaju iste (sheep, fish).",
+				"pattern": [
+					"-s: cat, cats; -es iza s x sh ch: box, boxes; suglasnik + y: city, cities (ali day, days)",
+					"-f / -fe u -ves: knife, knives; leaf, leaves",
+					"nepravilno: man, men; child, children; foot, feet; person, people; isto: sheep, fish"
+				],
+				"body": [
+					"Množina je u engleskom mnogo jednostavnija nego u hrvatskom: nema padeža ni rodova, a gotovo sve imenice dobivaju samo -s. A car, two cars (dva auta); a book, three books (tri knjige). Iza broja uvijek stoji obična množina, bez hrvatske razlike između dvije knjige i pet knjiga: two books, five books. Ako riječ završava na s, x, sh ili ch, dodaje se -es da se može izgovoriti, i nastaje novi slog: bus, buses (autobusi); box, boxes (kutije); dish, dishes (tanjuri, jela); watch, watches (ručni satovi). Član the u množini ostaje isti.",
+					"Ako riječ završava na suglasnik + y, y postaje -ies: city, cities (gradovi); baby, babies (bebe); country, countries (zemlje). Ako ispred y stoji samoglasnik, y ostaje: day, days (dani); boy, boys (dječaci); key, keys (ključevi). Mnoge riječi na -f ili -fe u množini imaju -ves: knife, knives (noževi); leaf, leaves (listovi); wife, wives (supruge); half, halves (polovice). F pritom prelazi u zvučni v.",
+					"Nekoliko čestih riječi je nepravilno i treba ih naučiti napamet: man, men (muškarci); woman, women (žene), pri čemu se women izgovara kao wimin; child, children (djeca); foot, feet (stopala); tooth, teeth (zubi); mouse, mice (miševi). Childrens i feets imaju dvostruku množinu i pogrešni su. Neki nazivi životinja nemaju poseban oblik za množinu: one sheep, ten sheep (deset ovaca); one fish, two fish (dvije ribe).",
+					"Person (osoba) u množini obično ima people (ljudi). People je uvijek množina, iako nema -s: The people here are very friendly (Ljudi su ovdje vrlo ljubazni), nikad people is. To se slaže s hrvatskim ljudi su. Pazi samo kad people prevodi hrvatsku imenicu u jednini, kao svijet u Svijet priča: i tada je glagol u množini, People are talking (ljudi pričaju)."
+				],
+				"examples": [
+					{
+						"id": "a1-plurals-1",
+						"text": "I need two boxes for my books.",
+						"translation": "Trebam dvije kutije za svoje knjige.",
+						"focus": "boxes",
+						"distractors": [
+							"boxs",
+							"box",
+							"boxies"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plurals-2",
+						"text": "There are three children in the park.",
+						"translation": "U parku je troje djece.",
+						"focus": "children",
+						"distractors": [
+							"childs",
+							"childrens",
+							"child"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plurals-3",
+						"text": "London and Paris are big cities.",
+						"translation": "London i Pariz su veliki gradovi.",
+						"focus": "cities",
+						"distractors": [
+							"citys",
+							"cityes",
+							"city"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plurals-4",
+						"text": "I'm on holiday for ten days.",
+						"translation": "Na odmoru sam deset dana.",
+						"focus": "days",
+						"distractors": [
+							"daies",
+							"dayes",
+							"day"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plurals-5",
+						"text": "Be careful, the knives are very sharp.",
+						"translation": "Pazi, noževi su jako oštri.",
+						"focus": "knives",
+						"distractors": [
+							"knifes",
+							"knife"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plurals-6",
+						"text": "My feet hurt after the long walk.",
+						"translation": "Bole me stopala nakon duge šetnje.",
+						"focus": "feet",
+						"distractors": [
+							"foots",
+							"feets"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plurals-7",
+						"text": "The people here are very friendly.",
+						"translation": "Ljudi su ovdje vrlo ljubazni.",
+						"focus": "are",
+						"distractors": [
+							"is",
+							"was",
+							"has"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plurals-8",
+						"text": "We saw lots of sheep on the farm.",
+						"translation": "Na farmi smo vidjeli puno ovaca.",
+						"focus": "sheep",
+						"distractors": [
+							"sheeps",
+							"sheepes"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"child",
+					"man",
+					"woman",
+					"foot",
+					"knife",
+					"city",
+					"box",
+					"person",
+					"people",
+					"sheep"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "this, that, these, those",
+			"lesson": {
+				"id": "a1-this-that",
+				"level": "a1",
+				"title": "Pokazne riječi: this, that, these, those",
+				"summary": "This (u množini these) pokazuje na nešto blizu tebe, that (u množini those) na nešto dalje. Stoje ispred imenice (this book) ili same (This is my sister). Na telefonu kažeš This is Anna, a na nešto rečeno reagiraš s That's great. Uz njih idu here i there.",
+				"pattern": [
+					"blizu: this (jednina), these (množina); daleko: that (jednina), those (množina)",
+					"ispred imenice: this book, those shoes; samostalno: This is my sister. That's great!",
+					"na telefonu: Hello, this is Anna. (ne Here is Anna)"
+				],
+				"body": [
+					"Hrvatski ima tri pokazne zamjenice: ovaj (blizu mene), taj (blizu tebe) i onaj (daleko od obojice). Engleski ima samo dvije: this (ovaj, ova, ovo) za ono što je blizu govornika i that (taj, onaj) za sve što je dalje. U množini postaju these (ovi, ove, ova) i those (ti, oni): this book (ova knjiga), these books (ove knjige), that house (ona kuća), those houses (one kuće). Nemaju rod ni padež. Uz njih idu here (ovdje, ovamo) i there (tamo): Come here! (Dođi ovamo!), Look at those birds over there (Pogledaj one ptice tamo).",
+					"Sve četiri riječi mogu stajati ispred imenice ili same: Is this seat free? (Je li ovo mjesto slobodno?) ili This is my sister, Kate (Ovo je moja sestra Kate). U hrvatskom i za množinu kažeš ovo su; u engleskom pokazna riječ mora biti u množini: These are my children (Ovo su moja djeca), a ne This are. Česte pogreške su this shoes ili that birds; u množini trebaš these ili those.",
+					"Na telefonu se predstavljaš s this: Hello, this is Anna (Halo, ovdje Anna). Here is Anna ili Here speaks Anna doslovni su prijevodi i zvuče pogrešno. That uzimaš i za nešto što je upravo rečeno ili se upravo dogodilo: I've passed my driving test! That's great! (Položio sam vozački! To je super!). Misliš na ono što je drugi već ispričao, zato that, a ne this; to odgovara hrvatskom to."
+				],
+				"examples": [
+					{
+						"id": "a1-this-that-1",
+						"text": "Hello, this is Anna. Is Tom there?",
+						"translation": "Halo, ovdje Anna. Je li Tom tu?",
+						"focus": "this is Anna",
+						"distractors": [
+							"here is Anna",
+							"here speaks Anna"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-this-that-2",
+						"text": "These shoes are too small.",
+						"translation": "Ove cipele su premale.",
+						"focus": "These",
+						"distractors": [
+							"This",
+							"That",
+							"Them"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-this-that-3",
+						"text": "Look at those birds over there!",
+						"translation": "Pogledaj one ptice tamo!",
+						"focus": "those",
+						"distractors": [
+							"that",
+							"this",
+							"them"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-this-that-4",
+						"text": "I've passed my driving test! – That's great!",
+						"translation": "„Položio sam vozački!“ – „To je super!“",
+						"focus": "That's",
+						"distractors": [
+							"These are",
+							"Those are"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-this-that-5",
+						"text": "This is my sister, Kate.",
+						"translation": "Ovo je moja sestra Kate.",
+						"focus": "This",
+						"distractors": [
+							"These",
+							"Those"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-this-that-6",
+						"text": "Is this seat free?",
+						"translation": "Je li ovo mjesto slobodno?",
+						"focus": "this",
+						"distractors": [
+							"these",
+							"those"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-this-that-7",
+						"text": "Come here, please.",
+						"translation": "Dođi ovamo, molim te.",
+						"focus": "here",
+						"distractors": [
+							"there",
+							"this"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"this",
+					"that",
+					"here",
+					"there"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "my, your, his, her, its",
+			"lesson": {
+				"id": "a1-possessives",
+				"level": "a1",
+				"title": "Posvojne riječi: my, your, his, her, its i mine, yours",
+				"summary": "Ispred imenice stoje my, your, his, her, its, our, their; bez imenice mine, yours, his, hers, ours, theirs. His ili her ovisi o vlasniku, ne o stvari. Its bez apostrofa znači njegov ili njezin (za stvari i životinje), it's znači it is. Ispred my nikad ne stoji član.",
+				"pattern": [
+					"my, your, his, her, its, our, their + imenica: my car, her brother, their house",
+					"samostalno: mine, yours, his, hers, ours, theirs (It's mine.)",
+					"its = njegov, njezin (The dog is eating its dinner.); it's = it is"
+				],
+				"body": [
+					"Posvojne riječi ispred imenice su my (moj), your (tvoj, vaš, Vaš), his (njegov, za muškarca), her (njezin, za ženu), its (njegov ili njezin, za stvar ili životinju), our (naš) i their (njihov). Imaju samo jedan oblik; nema nastavaka kao moja, mojoj, mojim: my car (moj auto), my keys (moji ključevi), with my mother (s mojom mamom). Ispred njih nikad ne stoji član: my keys, a ne the my keys.",
+					"Engleski nema riječ za svoj. Gdje hrvatski kaže svoj, engleski uzima posvojnu riječ koja odgovara subjektu: I can't find my keys (ne mogu naći svoje ključeve), We love our flat (volimo svoj stan), Tom is cooking for his wife (Tom kuha za svoju ženu). His ili her određuje samo vlasnik, nikad rod stvari: Anna lives with her dad (Anna živi sa svojim tatom). Ako nešto pripada stvari ili životinji, stoji its: The dog is eating its dinner (Pas jede svoj obrok). Pas je u hrvatskom muškog roda, ali u engleskom je životinja it, pa nije his (osim kad govoriš o svom ljubimcu). Nemoj its zamijeniti s it's: its (bez apostrofa) je posvojna riječ, a it's je kratki oblik od it is ili it has.",
+					"Kad iza nema imenice, uzimaš posvojne zamjenice mine (moj), yours (tvoj, vaš), his (njegov), hers (njezin), ours (naš) i theirs (njihov): Is this your umbrella? No, it isn't mine. (Je li ovo tvoj kišobran? Nije, nije moj.) These seats are ours (Ova su mjesta naša). Pišu se bez apostrofa; our's ili your's je pogrešno. Their (njihov), there (tamo) i they're (oni su) zvuče jednako, ali se različito pišu."
+				],
+				"examples": [
+					{
+						"id": "a1-possessives-1",
+						"text": "Anna lives with her dad.",
+						"translation": "Anna živi sa svojim tatom.",
+						"focus": "her",
+						"distractors": [
+							"his",
+							"she",
+							"its"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-2",
+						"text": "Tom is cooking for his wife.",
+						"translation": "Tom kuha za svoju ženu.",
+						"focus": "his",
+						"distractors": [
+							"her",
+							"he's",
+							"him"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-3",
+						"text": "The dog is eating its dinner.",
+						"translation": "Pas jede svoj obrok.",
+						"focus": "its",
+						"distractors": [
+							"it's",
+							"it",
+							"its'"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-4",
+						"text": "Is this your umbrella? – No, it isn't mine.",
+						"translation": "„Je li ovo tvoj kišobran?“ – „Nije, nije moj.“",
+						"focus": "mine",
+						"distractors": [
+							"my",
+							"me",
+							"mine's"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-5",
+						"text": "We love our new flat.",
+						"translation": "Jako volimo svoj novi stan.",
+						"focus": "our",
+						"distractors": [
+							"us",
+							"we",
+							"ours"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-6",
+						"text": "My parents are selling their car.",
+						"translation": "Moji roditelji prodaju svoj auto.",
+						"focus": "their",
+						"distractors": [
+							"there",
+							"they're",
+							"them"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-7",
+						"text": "I can't find my keys.",
+						"translation": "Ne mogu naći svoje ključeve.",
+						"focus": "my keys",
+						"distractors": [
+							"the my keys",
+							"mine keys",
+							"me keys"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-8",
+						"text": "These seats are ours.",
+						"translation": "Ova su mjesta naša.",
+						"focus": "ours",
+						"distractors": [
+							"our",
+							"our's",
+							"us"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"my",
+					"your",
+					"his",
+					"her",
+					"its",
+					"our",
+					"their",
+					"mine",
+					"yours",
+					"hers",
+					"ours",
+					"theirs"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Tom's car: the possessive 's",
+			"lesson": {
+				"id": "a1-possessive-s",
+				"level": "a1",
+				"title": "Posvojni 's: Tom's car, my parents' house",
+				"summary": "Čije je nešto, kažeš s 's: Tom's car, my sister's room. Uz množinu na -s stoji samo apostrof (my parents' house), uz ostale množine 's (the children's toys). Za stvari uglavnom uzimaš of (the end of the film). Pita se s whose.",
+				"pattern": [
+					"osoba + 's + stvar: Tom's car, my sister's room, the children's toys",
+					"množina na -s + ': my parents' house; stvari s of: the end of the film",
+					"pitanje: Whose bag is this?; a friend of mine (jedan moj prijatelj)"
+				],
+				"body": [
+					"Da kažeš čije je nešto, vlasniku dodaješ 's i stavljaš ga ispred stvari: Tom's car (Tomov auto), my sister's room (soba moje sestre). To odgovara hrvatskom posvojnom pridjevu kao Tomov ili sestrin, samo s apostrofom, a vrijedi za svaku osobu, ne samo za imena: my boss's office (šefov ured). Ispred stvari tada nema člana: Tom's car, a ne the car of Tom ni the Tom's car. Ako množina završava na -s, pišeš samo apostrof: my parents' house (kuća mojih roditelja), the students' books (knjige učenika). Uz nepravilne množine bez -s opet dolazi 's: the children's toys (dječje igračke), the women's toilets (ženski WC).",
+					"Kod stvari i mjesta umjesto 's obično uzimaš of: the end of the film (kraj filma), the top of the page (vrh stranice), the name of the street (ime ulice). Za hrvatski genitiv uz stvari of je dakle normalan izbor. Of tu ne znači od, pa je the end from the film pogrešno. Kod osoba je obrnuto: the car of Tom zvuči strano, tu stoji 's.",
+					"Za vlasnika pitaš s whose (čiji, čija, čije): Whose bag is this? (Čija je ovo torba?) Whose zvuči isto kao who's (tko je), ali se drukčije piše. A kad želiš reći da je netko jedan od tvojih prijatelja, kažeš a friend of mine (jedan moj prijatelj), a colleague of my sister's (jedna sestrina kolegica) ili a cousin of ours (jedan naš rođak); a friend of me i a friend from me su pogrešni."
+				],
+				"examples": [
+					{
+						"id": "a1-possessive-s-1",
+						"text": "This is Tom's car.",
+						"translation": "Ovo je Tomov auto.",
+						"focus": "Tom's",
+						"distractors": [
+							"Toms",
+							"Tom",
+							"Toms'"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessive-s-2",
+						"text": "My sister's room is always tidy.",
+						"translation": "Soba moje sestre uvijek je uredna.",
+						"focus": "sister's",
+						"distractors": [
+							"sisters",
+							"sister",
+							"sisters's"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessive-s-3",
+						"text": "We're having lunch at my parents' house.",
+						"translation": "Ručamo kod mojih roditelja.",
+						"focus": "parents' house",
+						"distractors": [
+							"parents's house",
+							"parents house",
+							"parent house"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessive-s-4",
+						"text": "The children's toys are everywhere.",
+						"translation": "Dječje igračke su posvuda.",
+						"focus": "children's",
+						"distractors": [
+							"childrens'",
+							"childrens",
+							"children"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessive-s-5",
+						"text": "I fell asleep before the end of the film.",
+						"translation": "Zaspao sam prije kraja filma.",
+						"focus": "the end of the film",
+						"distractors": [
+							"the films end",
+							"the end from the film",
+							"the film end"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessive-s-6",
+						"text": "Whose bag is this?",
+						"translation": "Čija je ovo torba?",
+						"focus": "Whose",
+						"distractors": [
+							"Who's",
+							"Who",
+							"Whom"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessive-s-7",
+						"text": "Ben is a friend of mine.",
+						"translation": "Ben je jedan moj prijatelj.",
+						"focus": "of mine",
+						"distractors": [
+							"of me",
+							"from me",
+							"of my"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"whose",
+					"of",
+					"mine"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "there is and there are",
+			"lesson": {
+				"id": "a1-there-is",
+				"level": "a1",
+				"title": "There is i there are: ima, postoji",
+				"summary": "S there is (jednina, nebrojivo) i there are (množina) kažeš da nešto postoji ili se negdje nalazi: There's a bank near here. Odgovara hrvatskom ima ili postoji, ali se ne prevodi doslovno. Poslije o toj stvari govoriš s it ili they.",
+				"pattern": [
+					"There's (There is) + jednina / nebrojivo: There's a bank near here. There's some milk.",
+					"There are + množina: There are two supermarkets in our street.",
+					"Niječno / pitanje: There isn't, There aren't any; Is there...? Are there any...?"
+				],
+				"body": [
+					"Kad želiš reći da nešto postoji ili da se negdje nalazi, uzimaš there is ili there are. There is stoji ispred imenice u jednini ili ispred nečega nebrojivog, kao milk (mlijeko) ili bread (kruh): There's a bank near here (Ovdje u blizini je banka), There's some bread on the table (Na stolu ima kruha). There are stoji ispred množine: There are two supermarkets in our street (U našoj ulici ima dva supermarketa). U govoru se there is skraćuje u there's. Glagol se ravna prema imenici koja slijedi.",
+					"Hrvatsko ima u tom značenju nema subjekta, pa hrvatski govornici lako kažu Has a bank near here, It has a bank ili samo Is a bank. To je pogrešno: engleska rečenica treba subjekt, a tu ulogu ovdje ima there. Ovaj there ne znači tamo; on samo popunjava mjesto subjekta. Pazi i na red riječi: hrvatski često stavlja mjesto na početak (U kuhinji nema stolica), a engleski počinje s there: There aren't any chairs in the kitchen. Hrvatsko ima kruha, s genitivom, u engleskom je jednostavno some bread.",
+					"Niječni oblik glasi there isn't (nema, uz jedninu) i there aren't (nema, uz množinu): There isn't a lift in this building (U ovoj zgradi nema dizala). Pazi na dvostruku negaciju: hrvatski kaže nema nikakvih stolica, a engleski dopušta samo jednu negaciju: There aren't any chairs, a ne There aren't no chairs. Za pitanje zamijeniš mjesta: Is there any milk? (Ima li mlijeka?), Are there any good restaurants here? (Ima li ovdje dobrih restorana?). Uz there is rado stoje a (jedan, neki) i some (malo, nekoliko) u potvrdnim rečenicama te any (ikakav, imalo) u pitanjima i niječnim rečenicama: There's some milk, ali Is there any milk? i There isn't any milk.",
+					"There is predstavlja nešto novo. Kad poslije govoriš o toj stvari, uzimaš it ili they: There's a new café in town. It's very small. (U gradu je novi kafić. Vrlo je malen.) U hrvatskom druga rečenica nema subjekt, ali u engleskom ga treba, i to it, jer se sada radi o određenom kafiću. There's bi ovdje bio pogrešan."
+				],
+				"examples": [
+					{
+						"id": "a1-there-is-1",
+						"text": "There's a bank near here.",
+						"translation": "Ovdje u blizini je banka.",
+						"focus": "There's",
+						"distractors": [
+							"Has",
+							"It has",
+							"Is"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-there-is-2",
+						"text": "There are two supermarkets in our street.",
+						"translation": "U našoj ulici ima dva supermarketa.",
+						"focus": "There are",
+						"distractors": [
+							"There is",
+							"It has",
+							"They are"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-there-is-3",
+						"text": "Is there any milk in the fridge?",
+						"translation": "Ima li mlijeka u hladnjaku?",
+						"focus": "Is there",
+						"distractors": [
+							"Are there",
+							"Is it",
+							"Has it"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-there-is-4",
+						"text": "Are there any good restaurants here?",
+						"translation": "Ima li ovdje dobrih restorana?",
+						"focus": "Are there",
+						"distractors": [
+							"Is there",
+							"Are they",
+							"Has it"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-there-is-5",
+						"text": "There isn't a lift in this building.",
+						"translation": "U ovoj zgradi nema dizala.",
+						"focus": "isn't",
+						"distractors": [
+							"aren't",
+							"doesn't",
+							"hasn't"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-there-is-6",
+						"text": "There's a new café in town. It's very small.",
+						"translation": "U gradu je novi kafić. Vrlo je malen.",
+						"focus": "It's",
+						"distractors": [
+							"There's",
+							"There is"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-there-is-7",
+						"text": "There's some bread on the table.",
+						"translation": "Na stolu ima kruha.",
+						"focus": "some",
+						"distractors": [
+							"a",
+							"any"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-there-is-8",
+						"text": "There aren't any chairs in the kitchen.",
+						"translation": "U kuhinji nema stolica.",
+						"focus": "aren't any",
+						"distractors": [
+							"isn't any",
+							"aren't some",
+							"aren't no"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"there",
+					"some",
+					"any"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "have got and have",
+			"lesson": {
+				"id": "a1-have-got",
+				"level": "a1",
+				"title": "Have got i have: imati u britanskom engleskom",
+				"summary": "U britanskom engleskom za posjedovanje, obitelj i bolesti rado se kaže have got: I've got a sister. Pita se s Have you got...?, niječe s haven't got; Do you have...? jednako je ispravno. Za radnje (have breakfast) i u prošlosti (I had) nema got.",
+				"pattern": [
+					"I've / you've / we've / they've got, he's / she's / it's got + stvar: I've got a sister.",
+					"Have you got a car? Yes, I have. / No, I haven't. She hasn't got a car.",
+					"bez got: have breakfast, have a shower; prošlost: I had a dog."
+				],
+				"body": [
+					"Za imati u značenju posjedovati u britanskom se svakodnevnom govoru vrlo često kaže have got: I've got a sister (imam sestru), We've got a big garden (imamo velik vrt), She's got a cold (prehlađena je). Have got se gotovo uvijek skraćuje: I've got, you've got, we've got, they've got, a u trećem licu he's got, she's got, it's got, pri čemu 's ovdje stoji za has, a ne za is. Got tu nema posebnog značenja; have got znači jednostavno imati. I got a sister bez have u standardnom je engleskom pogrešno: I got znači dobio sam, a bez have zvuči kao vrlo neformalni američki govor.",
+					"Za pitanje stavljaš have naprijed: Have you got a pen? (Imaš li olovku?), Has your flat got a balcony? (Ima li tvoj stan balkon?). Kratki odgovor ponavlja samo have, bez got: Yes, I have (imam) ili No, I haven't (nemam), baš kao hrvatski kratki odgovori Imam. i Nemam. Niječni oblik glasi haven't got i hasn't got: We haven't got a car (nemamo auto). Pazi na dvostruku negaciju: nemam ništa je I haven't got anything, a ne I haven't got nothing.",
+					"Jednako je ispravno, i u britanskom engleskom, have bez got, s pomoćnim glagolom do u pitanjima i niječnim rečenicama: Do you have any children? (Imate li djece?), I don't have a car (nemam auto). U američkom engleskom to je uobičajen oblik. Ne miješaj ta dva oblika: Do you have got...? ili I don't have got su pogrešni.",
+					"Have got vrijedi samo za imati u značenju posjedovati ili bolovati od nečega. Kad have označava radnju, nikad ne stoji got: have breakfast (doručkovati), have a shower (tuširati se), have a party (prirediti zabavu). Hrvatski za to obično ima jedan glagol, pa je dobro te izraze učiti kao cjelinu. Ispred breakfast ne stoji član: have breakfast, a ne have a breakfast. U prošlosti got također nestaje: When I was a child, I had a dog (Kad sam bio dijete, imao sam psa)."
+				],
+				"examples": [
+					{
+						"id": "a1-have-got-1",
+						"text": "I've got a sister and two brothers.",
+						"translation": "Imam sestru i dva brata.",
+						"focus": "I've got",
+						"distractors": [
+							"I got",
+							"I'm got",
+							"I'm having"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-have-got-2",
+						"text": "She's got a cold, so she's staying at home.",
+						"translation": "Prehlađena je pa ostaje kod kuće.",
+						"focus": "She's got",
+						"distractors": [
+							"She's",
+							"She have got",
+							"She's having"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-have-got-3",
+						"text": "Have you got a pen? – Yes, I have.",
+						"translation": "„Imaš li olovku?“ – „Imam.“",
+						"focus": "I have",
+						"distractors": [
+							"I've",
+							"I've got",
+							"I got"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-have-got-4",
+						"text": "We haven't got a car.",
+						"translation": "Nemamo auto.",
+						"focus": "haven't got",
+						"distractors": [
+							"don't have got",
+							"hasn't got",
+							"not have got"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-have-got-5",
+						"text": "Do you have any children?",
+						"translation": "Imate li djece?",
+						"focus": "Do",
+						"distractors": [
+							"Are",
+							"Is",
+							"Does"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-have-got-6",
+						"text": "I usually have breakfast at seven.",
+						"translation": "Obično doručkujem u sedam.",
+						"focus": "have breakfast",
+						"distractors": [
+							"have got breakfast",
+							"have a breakfast",
+							"have the breakfast"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-have-got-7",
+						"text": "When I was a child, I had a dog.",
+						"translation": "Kad sam bio dijete, imao sam psa.",
+						"focus": "had",
+						"distractors": [
+							"have got",
+							"has got",
+							"having"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-have-got-8",
+						"text": "Has your flat got a balcony?",
+						"translation": "Ima li tvoj stan balkon?",
+						"focus": "Has",
+						"distractors": [
+							"Have",
+							"Does",
+							"Is"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"have",
+					"got",
+					"breakfast"
+				]
+			}
+		}
+	]
+}

@@ -425,6 +425,7 @@ var maintenanceClasses = map[string]maintClass{
 	"POST /api/translation/prompts/ai":                      mWrite,
 	"POST /api/reader/comprehension":                        mWrite, // an AI call writes its usage row (#235)
 	"POST /api/reader/comprehension/judge":                  mWrite,
+	"POST /api/reader/explain":                              mWrite, // an AI call writes its usage row and the saved answer
 	"POST /api/weekly/coach":                                mWrite, // an AI call writes its usage row
 	"POST /api/exams/tutor":                                 mWrite, // an AI call writes its usage row
 	"POST /api/reader/story":                                mWrite, // an AI call and a new book

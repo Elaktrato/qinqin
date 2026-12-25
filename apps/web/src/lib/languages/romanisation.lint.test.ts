@@ -52,6 +52,7 @@ const RENDERERS: readonly string[] = [
 	'lib/features/practice/exam/ExamReport.svelte',
 	'lib/features/reader/ChapterText.svelte',
 	'lib/features/reader/EntryCard.svelte',
+	'lib/features/reader/ExplainSheet.svelte',
 	'lib/features/reader/SourceBrowser.svelte',
 	'lib/features/reader/graded/GlossList.svelte',
 	'lib/features/reader/story/StoryView.svelte',

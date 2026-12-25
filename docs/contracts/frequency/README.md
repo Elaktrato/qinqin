@@ -59,13 +59,15 @@ and toy packs; `expected` lists entry keys with the rank of the row that took th
 1000, 2000 appear only in this fixture.
 
 **Variety** (`starter-variety.json`, #737): a row whose resolved entry carries the attr `variety` with the value `BR`
-(a Brazilian-only word or spelling), `pre1990` (a spelling from before the 1990 agreement) or `US` (an English word or
-spelling of North America only: English teaches British English) takes instead the first other word entry written so
+(a Brazilian-only word or spelling), `pre1990` (a spelling from before the 1990 agreement), `US` (an English word or
+spelling of North America only: English teaches British English), `regional` (a word of a region only, in the Romance
+packs: Italian teaches the Italian of Italy, French the French of France) or `old` (a spelling or form no longer used:
+*giuoco* for *gioco*) takes instead the first other word entry written so
 (and read so, for a row with a reading) whose variety is taught, by priority, then id (*money*: the noun, not the US
 slang adjective); with none, it is skipped like an unresolved row, within the same `4 × size` rows; `PT`, any other value and no attr are taught. The attr is generic (any
-language's dictionary may mark a word so; today the Portuguese `pt-words`). The rank of such a word in
+language's dictionary may mark a word so: the Portuguese `pt-words`, `en-words`, the Romance `it-words` and `fr-words`, `es-words`' `old`). The rank of such a word in
 `POST /api/entries/frequency-ranks` and the new-card order are unchanged. Fixture: a toy Portuguese lexicon with
-`variety`, a toy pack and `expected` entry keys with ranks (Go: `freq/variety_test.go`).
+`variety` (entries and packs of another language name it: `language`, `packLanguages`; an Italian pack), toy packs and `expected` entry keys with ranks (Go: `freq/variety_test.go`).
 
 Each starter word is served with `written` = its **display form** with the row's term as list form (next
 section), and the add snapshots exactly that as the card's `written`: a kana row shows its kana when it is a

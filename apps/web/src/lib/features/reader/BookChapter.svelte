@@ -158,23 +158,22 @@
 			</Button>
 		</div>
 	{/if}
-	<div class="listen-cover" class:hidden-text={reader.aloud.hideText} inert={reader.aloud.hideText}>
-		<ChapterText
-			paragraphs={reader.paragraphs}
-			display={reader.display.settings}
-			pieces={reader.readings.pieces}
-			words={reader.readings.words}
-			reveal={reader.reveal}
-			showAll={reader.showAll}
-			lang={reader.textLang}
-			lookup={reader.lookup}
-			marked={reader.marked}
-			highlights={reader.marks.visible.drawn}
-			onhighlight={reader.marks.editFromText}
-			vertical={reader.display.vertical}
-			bind:container={reader.container}
-		/>
-	</div>
+	<ChapterText
+		paragraphs={reader.paragraphs}
+		display={reader.display.settings}
+		pieces={reader.readings.pieces}
+		words={reader.readings.words}
+		reveal={reader.reveal}
+		showAll={reader.showAll}
+		lang={reader.textLang}
+		lookup={reader.lookup}
+		marked={reader.marked}
+		highlights={reader.marks.visible.drawn}
+		onhighlight={reader.marks.editFromText}
+		vertical={reader.display.vertical}
+		hidden={reader.aloud.hideText}
+		bind:container={reader.container}
+	/>
 	<ReadingRuler
 		column={reader.container}
 		enabled={(reader.app.theme.preview ?? reader.app.theme.appearance).readingRuler}
@@ -208,13 +207,6 @@
 	article {
 		position: relative;
 		isolation: isolate;
-	}
-
-	/* Listen first: the text stays in place (the sentence being read still shows where it is) but cannot be read;
-	   the blur grows with the reading text size (ChapterText's font size). */
-	.hidden-text :global(.chapter-text) {
-		filter: blur(0.45em);
-		user-select: none;
 	}
 
 	.listen-note {

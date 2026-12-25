@@ -59,7 +59,7 @@ Docker image, or a checkout after `make data`, seeds offline (`qinqin seed`):
 | **Wiktionary pitch accents** (`wiktionary-pitch`), from the Wikimedia dump of 2026-12-01 | Japanese pitch accents (the Tokyo downstep of 47,515 written forms and readings) for the readings UniDic lacks; see "Pitch accent" below | CC BY-SA 4.0 (Wiktionary contributors); the derived data under the same licence | https://dumps.wikimedia.org/enwiktionary/, `scripts/fetch-wiktionary-pitch.sh` |
 | **Wiktionary word families** (`de-families`, `ru-families`, `es-families`, `pt-families`), from kaikki.org's extracts of English Wiktionary | Which German, Russian, Spanish and Portuguese word is made from which (links from etymologies, derivation meanings and "Derived terms"), for the word family on the entry page | CC BY-SA 4.0 (Wiktionary contributors); the derived data under the same licence | https://kaikki.org/dictionary/, `server/tools/familypacks`, the `family-packs` workflow |
 | **Words that go together** (`zh-collocations`, `ja-collocations`, `de-collocations`): Chinese from kaikki.org's extract of English Wiktionary (its short usage examples), Japanese from JMdict (its noun + を/が/に + verb expressions), German from German Wiktionary's "Charakteristische Wortkombinationen" (the Wikimedia dump) | Typical phrases of a word (打电话, 電話を切る, eine Entscheidung treffen) for the entry page and the collocation drill | CC BY-SA 4.0 (Wiktionary contributors; JMdict © EDRDG, used under its licence); the derived data under the same licence | https://kaikki.org/dictionary/Chinese/, https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project, https://dumps.wikimedia.org/dewiktionary/, `server/tools/collocationpacks`, the `collocation-packs` workflow |
-| **Wiktionary sayings** (the saying packs of Chinese, Japanese, Korean, German, Spanish, Portuguese, Russian, Lithuanian, Malay and English), from kaikki.org's extracts of English Wiktionary | Chinese chengyu, Japanese yojijukugo, proverbs and idioms with their readings, literal meanings, meanings, examples and origins, for the Sayings page and the sayings on the entry page | CC BY-SA 4.0 (Wiktionary contributors); the derived data under the same licence | https://kaikki.org/dictionary/, `server/tools/sayingpacks`, the `saying-packs` workflow |
+| **Wiktionary sayings** (`zh-sayings`, `ja-sayings`, `ko-sayings`, `de-sayings`, `es-sayings`, `pt-sayings`, `ru-sayings`, `lt-sayings`, `ms-sayings`, `en-sayings`), from kaikki.org's extracts of English Wiktionary | Chinese chengyu, Japanese yojijukugo, proverbs and idioms with their readings, literal meanings, meanings, examples and origins, for the Sayings page and the sayings on the entry page | CC BY-SA 4.0 (Wiktionary contributors); the derived data under the same licence | https://kaikki.org/dictionary/, `server/tools/sayingpacks`, the `saying-packs` workflow |
 
 Optional, local only (not bundled): **Chinese components** (`zh-components`) for the radical and part lookup; see "Character components".
 
@@ -318,6 +318,19 @@ unverified facts marked unverified) must stay the same in both places.
   the choice and order of points are qinqin's own and the levels are estimates. Every lesson was **reviewed by agents
   acting as native Spanish teachers from Spain** (and the German pack also by agents acting as native German
   speakers) in rounds until no blocking point was left; **not yet by a person**; errors are possible.
+- **Italian grammar (≈ A1–B1)** (`it-grammar`, type `grammar`; bundled) and **Italienische Grammatik auf Deutsch
+  (≈ A1–B1)** (`it-grammar-de`, type `grammar`; bundled): 9 sounds-and-spelling lessons (tagged
+  `pronunciation`: the sounds of standard Italian, how they are written and the IPA symbols the app uses) and 91
+  grammar points in three levels (≈ A1 33, A2 30, B1 28), explained in English and in German (one explanation
+  language per pack, lesson for lesson the same), each taught with example sentences,
+  translations and exercise answers, and a broad IPA transcription of standard Italian where the sound teaches
+  something, **written for qinqin by an AI model (Claude, Anthropic) and released under CC BY-SA 4.0** (credit:
+  "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/it-grammar` and
+  `plugins/data/it-grammar-de`, each with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). The Italian is standard Italian; regional forms appear only in the explanations,
+  labelled. The CEFR publishes no grammar list and no CILS, CELI or PLIDA material was used: the choice and order of
+  points are qinqin's own and the levels are estimates. Every lesson was **reviewed by agents acting as native
+  teachers of Italian** in three rounds, the last with no findings (and the German pack in three more rounds by
+  agents acting as native German speakers); **not yet by a person**; errors are possible.
 - **Japanese grammar points (OpenJLPT)** (`ja-grammar-openjlpt`, type `grammar`; bundled): the 526 grammar points of
   [OpenJLPT](https://github.com/evanclan/OpenJLPT) (N5 81, N4 98, N3 101, N2 123, N1 123), release 0.3.0, commit
   `0d1d3410bec90bd4098a7c72de820543cb4f707c`, `data/json/grammar/n5.json` … `n1.json` (SHA-256 pinned in
@@ -1277,6 +1290,7 @@ Licences read on 2026-12-23 from each source's own pages and files.
 | **Malay for travellers** (`ms-travel`, committed in `plugins/data/ms-travel`) | project | A specialised travel course beside `ms-course`: 12 units from the airport to complaints, with local tips for Malaysia, its own words looked up in the installed Malay dictionary, sentences to build and dialogues with English translations; written by an AI model, reviewed by agents acting as native-speaker teachers and an adjudicator, not yet by a person (`REVIEW.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin | specialised course (bundled) |
 | **Malaysian culture** (`ms-culture`, committed in `plugins/data/ms-culture`) | project | A specialised culture course beside `ms-course`: 12 units on people, everyday life and the country of Malaysia, its own words looked up in the installed Malay dictionary, sentences to build and reading texts with English translations; written by an AI model, reviewed by agents acting as native-speaker teachers and an adjudicator, not yet by a person (`REVIEW.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin | specialised course (bundled) |
 | **Malay phrasebook** (`ms-phrasebook`, committed in `plugins/data/ms-phrasebook`) | project | About 300 travel phrases in 14 situations for the Phrasebook page, each with its English translation, from the travel course's phrases and new ones; written by an AI model, reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 (qinqin contributors) | written for qinqin | phrasebook (bundled) |
+| **Malay sayings** (`ms-sayings`) | Peribahasa and idioms with their meanings (language-only), for the Sayings page and the entry page | CC BY-SA 4.0 (Wiktionary contributors) | kaikki.org's extract of English Wiktionary (`server/tools/sayingpacks`, the `saying-packs` workflow; pinned, `data-2026-12-25`) |
 
 - **Wordnet Bahasa** (https://wn-msa.sourceforge.net/, MIT licence, via the Open Multilingual Wordnet's
   `wns/msa/wn-data-zsm.tab`) and **Princeton WordNet 3.0** (WordNet licence, via NLTK's data) are read only to give the
@@ -1324,6 +1338,7 @@ never pinned.
 | **Russian word frequency (subtitles)** (`ru-frequency`) | language-only (`-`) | Frequency ranks of dictionary forms (each listed form's count added to every word it is a form of); gives the Top 500/1000/2000 decks | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | `github.com/hermitdave/FrequencyWords`, `content/2018/ru/ru_full.txt` | R5a #715 (built, see below) |
 | **Russian levels** (`ru-levels`) | language-only (`-`) | Words by level: OpenRussian's A1–C2 levels, labelled "OpenRussian levels (not official ТРКИ levels)", with the teacher review's placements; gives the A1–C2 level decks | CC BY-SA 4.0 (OpenRussian) | OpenRussian database (the owner's export, a release asset; below) | R5b #718 (built, see below) |
 | **Russian word families** (`ru-families`) | language-only (`-`) | Which Russian word is made from which, for the word family on the entry page (links from Wiktionary's etymologies, derivation meanings and "Derived terms") | CC BY-SA 4.0 (Wiktionary contributors) | kaikki.org's extract of English Wiktionary (`server/tools/familypacks`, the `family-packs` workflow; pinned, `data-2026-12-24`) | word families |
+| **Russian sayings** (`ru-sayings`) | language-only (`-`) | Proverbs and idioms with their meanings, what they say word for word, examples and origin, for the Sayings page and the entry page | CC BY-SA 4.0 (Wiktionary contributors) | kaikki.org's extract of English Wiktionary (`server/tools/sayingpacks`, the `saying-packs` workflow; pinned, `data-2026-12-25`) | sayings |
 | **Tatoeba sentences, English** (`ru-sentences-tatoeba-en`) | sentences, en (`-`) | Russian sentences with an English translation, filed under lemmas through `ru-forms` | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | `downloads.tatoeba.org/exports/per_language/` (`rus`, `eng`, `rus-eng_links`), the export's tags, user languages and reviews | R6 #720 (built, see below) |
 | **Tatoeba sentences, German** (`ru-sentences-tatoeba-de`) | sentences, de (`de`) | Russian sentences with a German translation, filed the same way | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | same (`rus`, `deu`, `rus-deu_links`) | R6 #720 (built, see below) |
 | **Russian grammar** (`ru-grammar`) | project, English | Grammar lessons ≈ A1–B1 explained in English | CC BY-SA 4.0 (qinqin contributors) | written for qinqin | R14 #714 |
@@ -1596,6 +1611,7 @@ the one below, and a local-only pack is never pinned.
 | **Portuguese word frequency (subtitles)** (`pt-frequency`) | language-only (`-`) | Frequency ranks of dictionary forms (the Top 500/1000/2000 decks skip `BR` and `pre1990` entries) | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | `github.com/hermitdave/FrequencyWords`, `content/2018/pt/pt_full.txt` | P5a #737 (built, see below) |
 | **Portuguese levels (estimated)** (`pt-levels`) | language-only (`-`) | Estimated A1–B2 word lists, labelled "estimated, not the official Camões / CAPLE levels" | CC BY-SA 4.0 (derived from `pt-frequency`) | the frequency list and the teacher placement | P5b #743 (built, see below) |
 | **Portuguese word families** (`pt-families`) | language-only (`-`) | Which Portuguese word is made from which, for the word family on the entry page (links from Wiktionary's etymologies, derivation meanings and "Derived terms") | CC BY-SA 4.0 (Wiktionary contributors) | kaikki.org's extract of English Wiktionary (`server/tools/familypacks`, the `family-packs` workflow; pinned, `data-2026-12-24`) | word families |
+| **Portuguese sayings** (`pt-sayings`) | language-only (`-`) | Proverbs and idioms with their meanings, what they say word for word, examples and origin, for the Sayings page and the entry page | CC BY-SA 4.0 (Wiktionary contributors) | kaikki.org's extract of English Wiktionary (`server/tools/sayingpacks`, the `saying-packs` workflow; pinned, `data-2026-12-25`) | sayings |
 | **Tatoeba sentences, English** (`pt-sentences-tatoeba-en`) | sentences, en (`-`) | European Portuguese sentences with an English translation (variety-filtered) | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | `downloads.tatoeba.org/exports/per_language/` (`por`, `eng`, `por-eng_links`), the export's tags, user languages and reviews | P6 #744 (built, see below) |
 | **Tatoeba sentences, German** (`pt-sentences-tatoeba-de`) | sentences, de (`de`) | The same with a German translation | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | same (`por`, `deu`, `por-deu_links`) | P6 #744 (built, see below) |
 | **Portuguese grammar** (`pt-grammar`) | project, English | Grammar lessons ≈ A1–B1 and the sounds-and-spelling lessons, explained in English | CC BY-SA 4.0 (qinqin contributors) | written for qinqin | P14 #740, P10 #738 |
@@ -1848,6 +1864,7 @@ pinned.
 | **Korean theme decks** (`ko-decks`, committed in `plugins/data/ko-decks`) | project | Eight ready-made decks of `ko-words` entries by key (`krdict:<id>`, so homographs stay apart): survival words and phrases, numbers and counters, family and forms of address, food and the restaurant, 57 irregular verbs, particles, loanwords and Konglish, false friends for English and German speakers (404 words); titles and notes in English and German; pronunciation and meanings come from the installed krdict packs (the deck words whose English equivalent is only a romanization, or misled, get a meaning in `server/tools/koreanpacks/overrides.tsv`). Drafted by an AI model, then **reviewed by agents acting as native-speaker teachers, not yet by a person** (`REVIEW.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin from `server/tools/koreanpacks/theme-decks.json`; `go run ./tools/koreanpacks decks --words <build>/ko-words` checks every key | K17 |
 | **Korean practice exam (≈ TOPIK I)** (`ko-exam-topik1`, committed in `plugins/data/ko-exam-topik1`) | project | Practice-exam questions in the style of the reading part of TOPIK I (levels 1–2): 640 questions, about sixteen full exams, written by an AI model for qinqin and checked by agents acting as native-speaker teachers and blind test takers, not yet by a person; none taken from a TOPIK paper or book (`ATTRIBUTION.md`, `AUTHORING.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin | #659 |
 | **Korean recordings** (`commons-audio-ko`) | local-only | Recordings of Korean words | per file | Lingua Libre on Wikimedia Commons; local-only, never in git or a release | — |
+| **Korean sayings** (`ko-sayings`) | language-only (`-`) | Proverbs and idioms with their meanings, what they say word for word, examples and origin, for the Sayings page and the entry page | CC BY-SA 4.0 (Wiktionary contributors) | kaikki.org's extract of English Wiktionary (`server/tools/sayingpacks`, the `saying-packs` workflow; pinned, `data-2026-12-25`) | sayings |
 
 **Considered and not used**
 
@@ -1881,6 +1898,7 @@ and its CEFR word lists, the DLKŽ and LKŽ dictionaries, the Kirčiuoklis accen
 | **Wiktionary, German meanings** (`dewiktionary-lt-de`) | lt→de (`de`) | The German meanings German Wiktionary gives (about 1,200 words) | CC BY-SA 4.0 (German Wiktionary contributors) | kaikki.org, German Wiktionary |
 | **Lithuanian word forms** (`lt-forms`) | language-only (`-`) | The form index (form → lemma, grammemes, accented form) of the `lt-words` tables (participles declined) and the pages of inflected forms, and the verb forms qinqin derives from the tables: the verb forms with ne- (nežinau, nėra, nesijaučiu; a reflexive verb's participles get none) and its finite forms and infinitive with nebe- (nebegaliu), not the te- forms (tegul) nor a form that is an entry or a row of another word, the conjugation of prefixed and reflexive verbs with no table of their own (nuėjo: nueiti; tikiuosi: tikėtis), without accent marks | CC BY-SA 4.0 (Wiktionary contributors) | same |
 | **Lithuanian word frequency (subtitles)** (`lt-frequency`) | language-only (`-`) | Frequency ranks of dictionary forms (the Top 500/1000/2000 decks) | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | `github.com/hermitdave/FrequencyWords`, `content/2018/lt/lt_full.txt` at the commit `server/tools/lithuanianpacks/frequency-pin.json` names (README: "CC-by-sa-4.0 for content", read 2026-12-23) |
+| **Lithuanian sayings** (`lt-sayings`) | language-only (`-`) | Proverbs and idioms with their meanings, what they say word for word, examples and origin, for the Sayings page and the entry page | CC BY-SA 4.0 (Wiktionary contributors) | kaikki.org's extract of English Wiktionary (`server/tools/sayingpacks`, the `saying-packs` workflow; pinned, `data-2026-12-25`) |
 
 | **Lithuanian words (AI-written)** (`lt-words-ai`) | language-only (`-`) | Frequent words Wiktionary lacks (na, ei, pamiršti) with part of speech and gender, no accents | CC BY-SA 4.0 (qinqin contributors; written by an AI model, Claude) | the AI's answers committed as `server/tools/lithuanianpacks/ai-gaps.jsonl.gz`, for the most frequent FrequencyWords forms no Wiktionary word explained (and a few it gives only to a wrong word: tiek, tarsi) |
 | **Lithuanian word forms (AI-written)** (`lt-forms-ai`) | language-only (`-`) | Frequent forms that lead to their word (pamiršau: pamiršti), no grammemes; the derived forms of its prefixed and reflexive verbs (from English Wiktionary's tables of their verbs) and its verbs' negated forms, with grammemes | CC BY-SA 4.0 (same) | same |
@@ -1952,6 +1970,7 @@ kept)
 | `es-frequency` | frequency ranks (plan S3; `go run ./tools/ptfrequency --language es`) | CC BY-SA 4.0 | `spanish-packs`; pinned, `data-2026-12-24` |
 | `es-levels` | estimated A1–B2 levels (plan S3, #203; `levels --language es`, teachers' A1/A2 placements) | CC BY-SA 4.0 | `spanish-packs`; pinned, `data-2026-12-24` |
 | `es-families` | word families: which word is made from which, for the entry page (links from English Wiktionary's etymologies, derivation meanings and "Derived terms") | CC BY-SA 4.0 | `server/tools/familypacks` (the `family-packs` workflow); pinned, `data-2026-12-24` |
+| `es-sayings` | sayings and idioms: refranes and modismos with their meanings, literal meanings, examples and origin (the Sayings page and the entry page), from English Wiktionary | CC BY-SA 4.0 | `server/tools/sayingpacks` (the `saying-packs` workflow); pinned, `data-2026-12-25` |
 | `es-sentences-tatoeba-en` | example sentences with English (plan S4; `go run ./tools/tatoeba spanish`, Latin American sentences dropped) | CC BY 2.0 FR | `spanish-packs`; pinned, `data-2026-12-24` |
 | `es-sentences-tatoeba-de` | example sentences with German (plan S4; the same build) | CC BY 2.0 FR | `spanish-packs`; pinned, `data-2026-12-24` |
 | `es-grammar` | grammar lessons ≈ A1–B1 and the sounds-and-spelling lessons, explained in English (plan S5; bundled: `plugins/data/es-grammar`, `REVIEW.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin; `node scripts/build-grammar-pack.mjs --pack es` |
@@ -1968,7 +1987,7 @@ French as a study language with English and German meanings, the French of **Fra
 IPA of France); the words and senses of Quebec, Canada, Louisiana, Belgium, Switzerland and Africa are shown and
 labelled, never taught as the norm. The Spanish rules apply: one language pair per dictionary pack (fr→en or fr→de),
 shared data in language-only `fr-*` packs, every licence read again from the source's own page when the packs are built.
-The packs are built by `server/tools/romancepacks --language fr` (Italian is to follow); nothing is pinned yet.
+The packs are built by `server/tools/romancepacks --language fr`; nothing is pinned yet.
 
 **Sources surveyed (2026-12-25)**
 
@@ -1989,6 +2008,38 @@ The packs are built by `server/tools/romancepacks --language fr` (Italian is to 
 | `enwiktionary-fr-en` | English meanings | CC BY-SA 4.0 | `server/tools/romancepacks` |
 | `dewiktionary-fr-de` | German meanings (with the translation-table fill) | CC BY-SA 4.0 | `server/tools/romancepacks` |
 
+## Italian
+
+Italian as a study language with English and German meanings, standard Italian taught (the IPA of Italy); the words
+and senses labelled Tuscany, Northern, Southern, Switzerland and other regions are shown and labelled, never taught as
+the norm. The Spanish rules apply: one language pair per dictionary pack (it→en or it→de), shared data in language-only
+`it-*` packs, every licence read again from the source's own page when the packs are built. The packs are built by
+`server/tools/romancepacks --language it` (shared with French), then the frequency, levels and Tatoeba sentence packs in
+the same `romance-packs` run. The eight packs are pinned on the `data-2026-12-25` release (romance-packs run
+51819819933, kaikki extracts and Tatoeba exports of 2026-12-25).
+
+**Sources surveyed (2026-12-25)**
+
+| Source | Use | Licence (as read; read again at build time) | Notes |
+|---|---|---|---|
+| English Wiktionary via kaikki.org (`kaikki.org/dictionary/Italian/`) | `it-words`, `enwiktionary-it-en`, `it-forms` | CC BY-SA 4.0 / GFDL (we use CC BY-SA) | 743 MB, 624,122 lines, ≈174,000 entries that are no form page; the elided headwords keep their apostrophe (l', dell', c', po'); verb tables mark the stressed vowel of every form (pàrlo, hò), which the build takes off where Italian does not write it, and tag the auxiliary (avere, essere) |
+| German Wiktionary via kaikki.org (`kaikki.org/dewiktionary/Italienisch/`) | `dewiktionary-it-de` | CC BY-SA 4.0 / GFDL | 17,872 entries: German meanings are filled from the translation tables of German Wiktionary's German entries, as for Spanish |
+| FrequencyWords (`github.com/hermitdave/FrequencyWords`, `content/2018/it/it_full.txt`) | `it-frequency`, `it-levels` | MIT (code), CC BY-SA 4.0 (content) | OpenSubtitles 2018; pinned by commit, size and SHA-256 in `server/tools/ptfrequency/it/pin.json` |
+| Tatoeba (`ita`, `eng`, `deu`, links) | `it-sentences-tatoeba-en`, `it-sentences-tatoeba-de` | CC BY 2.0 FR (some CC0 1.0) | the downloads page's licence statement is read at build time; no variety filter (`server/tools/tatoeba/skip-it.tsv` holds the sentences a review drops) |
+
+**Packs**
+
+| Pack | Kind | Licence | Built by |
+|---|---|---|---|
+| `it-words` | words, IPA of Italy, grammar (gender, plural and feminine forms, contraction parts), conjugation tables with the auxiliary, variety and spelling labels; no meanings | CC BY-SA 4.0 | `server/tools/romancepacks --language it` (the `romance-packs` workflow) |
+| `it-forms` | form index: conjugated forms, plurals and feminines (uova of uovo), contraction parts (del: di + il); forms with an apostrophe are headwords instead (dell', da') | CC BY-SA 4.0 | `server/tools/romancepacks` |
+| `enwiktionary-it-en` | English meanings | CC BY-SA 4.0 | `server/tools/romancepacks` |
+| `dewiktionary-it-de` | German meanings (with the translation-table fill) | CC BY-SA 4.0 | `server/tools/romancepacks` |
+| `it-frequency` | frequency ranks (`go run ./tools/ptfrequency --language it`; accents subtitles drop put back) | CC BY-SA 4.0 | `romance-packs` |
+| `it-levels` | estimated A1–B2 levels (`levels --language it`, teachers' A1/A2 placements) | CC BY-SA 4.0 | `romance-packs` |
+| `it-sentences-tatoeba-en` | example sentences with English (`go run ./tools/tatoeba italian`; elided words such as l' and dell' kept whole) | CC BY 2.0 FR | `romance-packs` |
+| `it-sentences-tatoeba-de` | example sentences with German (the same build) | CC BY 2.0 FR | `romance-packs` |
+
 ## English
 
 English as a study language, British English taught (owner, 2026-12-24), with German and Croatian meanings and English
@@ -2007,6 +2058,7 @@ licence read again from the source's own page when the packs are built. The five
 | FrequencyWords (`github.com/hermitdave/FrequencyWords`, `content/2018/en/en_full.txt`, pinned in `server/tools/englishpacks/pin.json`) | which entries `en-words` keeps; `en-frequency` | MIT (code), CC BY-SA 4.0 (content) | OpenSubtitles 2018 |
 | Tatoeba (`downloads.tatoeba.org/exports/per_language/`: `eng`, `deu`, `hrv`, `eng-deu_links`, `eng-hrv_links`) | `en-sentences-tatoeba-de`, `en-sentences-tatoeba-hr` | CC BY 2.0 FR (some sentences CC0 1.0), read from `tatoeba.org/en/downloads` at build time | downloaded by the workflow (the sandbox cannot reach it) |
 | Oxford 3000/5000, English Vocabulary Profile, CEFR-J word list | not used | copyrighted or no open licence for redistribution | levels will be estimates, labelled as such |
+| kaikki.org's extract of English Wiktionary's English entries (`en-sayings`, `server/tools/sayingpacks`, the `saying-packs` workflow; pinned, `data-2026-12-25`) | English proverbs and idioms with their meanings, examples and origin, for the Sayings page and the entry page (language-only, `-`) | CC BY-SA 4.0 | phrasal verbs and two-word compounds left out |
 
 **Packs** (`ENGLISH_PACKS` in `scripts/check-sources.mjs`, rule s: one meaning language per pack, the source's licence
 kept)
@@ -2022,6 +2074,8 @@ kept)
 | `en-hr-ai` | **AI English–Croatian meanings**: Croatian meanings for frequent English words whose entries have no Croatian translation line, written by an AI model (Claude, Anthropic) from English Wiktionary's definitions and checked once by agents acting as teachers; not checked one by one | CC BY-SA 4.0 (made from Wiktionary's text, so under its licence) | the AI's answers, committed as `server/tools/englishpacks/ai-glosses.jsonl.gz`, for the entries of the build's `gaps.tsv` |
 | `en-sentences-tatoeba-de` | Tatoeba's English sentences with German translations, filed under `en-words` through `en-forms` | CC BY 2.0 FR (some CC0 1.0); the filing CC BY-SA 4.0 | `go run ./tools/tatoeba english` (the `english-packs` workflow) |
 | `en-sentences-tatoeba-hr` | Tatoeba's English sentences with Croatian translations, filed the same way | CC BY 2.0 FR (some CC0 1.0); the filing CC BY-SA 4.0 | `go run ./tools/tatoeba english` |
+| `en-grammar-de` (committed in `plugins/data/en-grammar-de`) | grammar: 113 lessons of British English explained in German, 7 sounds lessons with British IPA then ≈ A1–B2 (levels are estimates, qinqin's own selection). Written by an AI model, reviewed by agents acting as British teachers of English and native German speakers, not yet by a person (`REVIEW.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin; `node scripts/build-grammar-pack.mjs --pack en-de` |
+| `en-grammar-hr` (committed in `plugins/data/en-grammar-hr`) | grammar: the same lessons and English examples explained in Croatian (`translationOf` `en-grammar-de`), reviewed by agents acting as Croatian teachers of English and native Croatian speakers, not yet by a person (`REVIEW.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin; `node scripts/build-grammar-pack.mjs --pack en-hr` |
 
 ## Pitch accent (#182)
 

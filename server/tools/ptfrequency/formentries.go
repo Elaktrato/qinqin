@@ -54,6 +54,7 @@ const (
 	reasonFormWord = "form-word"   // an interjection, pronoun, determiner or article that is a form
 	reasonContr    = "contraction" // an inflected contraction (daquelas of daquele)
 	reasonClitic   = "clitic"      // a verb with a clitic pronoun (amo-te of amar)
+	reasonShort    = "short-form"  // an Italian joined or short form (farlo, far: finalaccent.go)
 )
 
 var (
@@ -219,6 +220,13 @@ func (ix *index) markFormEntries() {
 		}
 		others := ix.othersOf(i)
 		ss := ix.senses[i]
+		if ws := ix.shortFormOf(i); len(ws) > 0 { // Italian farlo, far, po' (finalaccent.go)
+			reasons[i] = reasonShort
+			for _, j := range ws {
+				ix.add(w.written, j)
+			}
+			continue
+		}
 		switch {
 		case len(ss) > 0 && !slices.ContainsFunc(ss, func(s string) bool { return !formSense(s) }):
 			reasons[i] = reasonGloss
