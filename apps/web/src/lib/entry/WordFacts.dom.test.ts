@@ -162,4 +162,22 @@ describe('WordFacts for Portuguese (#745)', () => {
 		await waitFor(() => expect(line()).toBe('Brazilian spelling · in Portugal: contacto'));
 		expect(screen.queryByRole('link')).toBeNull();
 	});
+
+	it('labels an English American spelling, links its British headword and shows the American IPA last', async () => {
+		open(
+			'en',
+			{ variety: 'US', spelling: 'colour', ipaUS: '/ˈkʌlɚ/' },
+			{ hits: { colour: [{ id: 9, written: 'colour' }] } }
+		);
+		await waitFor(() =>
+			expect(line()).toBe('American spelling · in Britain: colour · American pronunciation: /ˈkʌlɚ/')
+		);
+		expect(screen.getByRole('link', { name: 'colour' }).getAttribute('href')).toBe('/entry/9');
+		cleanup();
+		open('en', { variety: 'US' });
+		expect(line()).toBe('North America');
+		cleanup();
+		open('en', { ipaUS: '/ˈwɔːtɚ/' });
+		expect(line()).toBe('American pronunciation: /ˈwɔːtɚ/');
+	});
 });

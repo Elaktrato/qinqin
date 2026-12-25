@@ -15,6 +15,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **English dictionary packs.** English can be installed as a study language with about 90,000 words: British spelling
+  and Received Pronunciation IPA, American words and spellings labelled ("American spelling · in Britain: colour")
+  with the American IPA beside the British one, English definitions, German and Croatian meanings, and a form index
+  that leads *went* to *go*. Built from English and German Wiktionary (CC BY-SA 4.0); install them under Server admin →
+  Packs.
 - **Word families on the entry page.** German, Russian, Spanish and Portuguese words show the words made from the
   same root (*Fahrer*: *fahren*, *Fahrt*, *Abfahrt*, *Fahrzeug*...), the most frequent first, each with its meaning
   and a link, so one word helps you learn several. The links come from English Wiktionary (CC BY-SA 4.0). Run

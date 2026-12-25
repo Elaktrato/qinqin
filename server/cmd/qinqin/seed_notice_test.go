@@ -193,6 +193,12 @@ func TestCommittedPackNotices(t *testing.T) {
 		"ms-frequency":            {"[FrequencyWords](https://github.com/hermitdave/FrequencyWords)", "CC BY-SA 4.0"},
 		"ms-levels":               {"not an official list", "[FrequencyWords](https://github.com/hermitdave/FrequencyWords)", "agents acting as teachers of Malay", "not yet by a person"},
 		"ms-sentences-tatoeba-en": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "credits.tsv", "Indonesian"},
+		// Built by server/tools/englishpacks: English and German Wiktionary via kaikki.org (British English taught, US labelled).
+		"en-words":                {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0", "Received Pronunciation"},
+		"enwiktionary-en-en":      {"[English Wiktionary](https://en.wiktionary.org)", "CC BY-SA 4.0", "Old and rare meanings are left out"},
+		"dewiktionary-en-de":      {"[English Wiktionary](https://en.wiktionary.org)", "[German Wiktionary](https://de.wiktionary.org)", "CC BY-SA 4.0"},
+		"enwiktionary-en-hr":      {"[English Wiktionary](https://en.wiktionary.org)", "Serbo-Croatian", "CC BY-SA 4.0"},
+		"en-forms":                {"[English Wiktionary](https://en.wiktionary.org)", "CC BY-SA 4.0", "went: go"},
 		"ko-words":                {"[Basic Korean Dictionary](https://krdict.korean.go.kr)", "CC BY-SA 2.0 KR"},
 		"krdict-en":               {"[Basic Korean Dictionary](https://krdict.korean.go.kr)", "CC BY-SA 2.0 KR", "ko-words"},
 		"krdict-es":               {"[Basic Korean Dictionary](https://krdict.korean.go.kr)", "CC BY-SA 2.0 KR", "ko-words"},
