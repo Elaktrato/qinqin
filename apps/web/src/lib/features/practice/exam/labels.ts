@@ -2,7 +2,7 @@
 // every key used); a type a newer pack names shows its id.
 
 import { t, type MessageKey } from '#lib/i18n/index.ts';
-import type { Section } from './pack';
+import type { Scoring, Section } from './pack';
 import type { ExamMode } from './exam';
 
 const SECTION_KEYS: Readonly<Record<Section, MessageKey>> = {
@@ -33,6 +33,7 @@ const TYPE_KEYS: Readonly<Record<string, MessageKey>> = {
 	'passage-sentences': 'practice.exam.type.passageSentences',
 	cloze: 'practice.exam.type.cloze',
 	'paragraph-order': 'practice.exam.type.paragraphOrder',
+	'match-texts': 'practice.exam.type.matchTexts',
 	'write-character': 'practice.exam.type.writeCharacter'
 };
 
@@ -43,9 +44,16 @@ export const typeLabel = (type: string): string => (Object.hasOwn(TYPE_KEYS, typ
 /** The level as the paper names it: "n1" is N1, "hsk3" is HSK 3. */
 export const levelLabel = (level: string): string => level.toUpperCase().replace(/^HSK(\d)/, 'HSK $1');
 
-/** The choice marks of a paper: 1–4 as on the JLPT, A–G as on the HSK (a bank has up to 7 options). */
-export const choiceMark = (i: number, letters: boolean): string =>
-	letters ? String.fromCharCode(65 + i) : String(i + 1);
+/** How a paper marks its choices: 1–4 as on the JLPT, A–G as on the HSK, a–g as on German CEFR exams. */
+export type ChoiceStyle = 'digits' | 'upper' | 'lower';
+
+/** choiceStyle: the choice marks of a paper scored so. */
+export const choiceStyle = (scoring: Scoring): ChoiceStyle =>
+	scoring === 'hsk' ? 'upper' : scoring === 'cefr' ? 'lower' : 'digits';
+
+/** The mark of choice (or bank option) i, from 0 (a bank has up to 7 options). */
+export const choiceMark = (i: number, style: ChoiceStyle): string =>
+	style === 'upper' ? String.fromCharCode(65 + i) : style === 'lower' ? String.fromCharCode(97 + i) : String(i + 1);
 
 /** "N1 full exam", "N1 short exam", "N1 reading". */
 export function examTitle(level: string, mode: ExamMode, part?: Section): string {

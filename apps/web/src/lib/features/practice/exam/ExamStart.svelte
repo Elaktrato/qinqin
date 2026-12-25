@@ -68,7 +68,7 @@
 				</li>
 			{/each}
 		</ul>
-		<!-- One shared block is the JLPT's way; the HSK times its sections apart. -->
+		<!-- One shared block is the JLPT's way; the HSK and CEFR papers time their sections apart. -->
 		{#if plan.mode !== 'part' && sections.length > 1 && pack.scoring === 'jlpt'}
 			<p class="note">{t('practice.exam.start.oneBlock', { minutes })}</p>
 		{/if}

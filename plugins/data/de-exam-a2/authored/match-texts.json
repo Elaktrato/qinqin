@@ -1,0 +1,978 @@
+[
+	{
+		"id": "a2-match-texts-0001",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Kochkurs: Türkische Küche\nSamstag, 14. Juni, 11.00–15.00 Uhr\nWir kochen zusammen drei Gerichte und essen danach gemeinsam.\nLebensmittel im Preis enthalten: 45 Euro\nLeitung: Ayşe Demir",
+			"Spanisch für die Reise\nWochenendkurs: Samstag und Sonntag, 10.00–16.00 Uhr\nFür Anfänger, die noch kein Spanisch können\nWichtige Sätze für Hotel, Restaurant und Bahnhof\n60 Euro",
+			"Computerkurs für Seniorinnen und Senioren\nE-Mails schreiben, Fotos speichern, im Internet einkaufen\nMontag, 10.00–12.00 Uhr\nKleine Gruppe, höchstens 8 Personen\nBitte den eigenen Laptop mitbringen.",
+			"Englisch im Beruf\nFür Leute, die schon ein bisschen Englisch sprechen\nTelefonieren, E-Mails schreiben, Gespräche mit Kunden\nMontag und Mittwoch, 18.00–19.30 Uhr\nOnline-Kurs: Sie brauchen nur einen Computer mit Kamera.",
+			"Italienisch am Abend\nFür Leute, die schon gut Italienisch sprechen (Niveau B1)\nMittwoch, 19.00–20.30 Uhr, mit Giulia Rossi\nGespräche über Reisen, Essen und Kultur\n12 Termine, 110 Euro",
+			"Englisch für Anfänger\nDienstag und Donnerstag, 9.00–10.30 Uhr\nVolkshochschule Mitte, Raum 4\n10 Termine, 85 Euro\nAnmeldung bis zum 15. März im Büro oder online",
+			"Gitarre für Kinder von 8 bis 12 Jahren\nFreitag, 15.00–16.00 Uhr\nMusikschule am Markt\nGitarren kann man bei uns leihen.\nDie erste Stunde ist kostenlos!"
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0001-1",
+				"stem": "Sie brauchen Englisch für Ihre Arbeit. Sie möchten abends lernen, aber nicht aus dem Haus gehen.",
+				"answer": 3,
+				"explanation": {
+					"en": "The online course \"Englisch im Beruf\" is in the evening and you only need a computer. The other English course is in the morning at the Volkshochschule.",
+					"hr": "Online tečaj „Englisch im Beruf” održava se navečer i treba vam samo računalo. Drugi tečaj engleskog je ujutro u pučkom učilištu."
+				}
+			},
+			{
+				"id": "a2-match-texts-0001-2",
+				"stem": "Ihr Opa hat einen neuen Laptop. Er weiß nicht, wie er seinen Enkeln Nachrichten schicken kann.",
+				"answer": 2,
+				"explanation": {
+					"en": "The computer course for seniors teaches how to write e-mails (\"E-Mails schreiben\"), and people bring their own laptop.",
+					"hr": "Tečaj računala za starije uči kako pisati e-mailove („E-Mails schreiben”), a polaznici donose vlastiti laptop."
+				}
+			},
+			{
+				"id": "a2-match-texts-0001-3",
+				"stem": "Sie fliegen bald nach Madrid. Sie können noch kein Wort Spanisch und haben nur samstags und sonntags Zeit.",
+				"answer": 1,
+				"explanation": {
+					"en": "\"Spanisch für die Reise\" is a weekend course for beginners.",
+					"hr": "„Spanisch für die Reise” je vikend tečaj za početnike."
+				}
+			},
+			{
+				"id": "a2-match-texts-0001-4",
+				"stem": "Ihre Tochter ist zehn und möchte ein Instrument ausprobieren. Zuerst wollen Sie nichts bezahlen.",
+				"answer": 6,
+				"explanation": {
+					"en": "The guitar course is for children from 8 to 12, and the first lesson is free (\"Die erste Stunde ist kostenlos\").",
+					"hr": "Tečaj gitare je za djecu od 8 do 12 godina, a prvi sat je besplatan („Die erste Stunde ist kostenlos”)."
+				}
+			},
+			{
+				"id": "a2-match-texts-0001-5",
+				"stem": "Sie möchten an einem Tag mit anderen Leuten etwas Leckeres machen und es danach zusammen probieren.",
+				"answer": 0,
+				"explanation": {
+					"en": "In the cooking course people cook three dishes together and then eat them together (\"essen danach gemeinsam\").",
+					"hr": "Na tečaju kuhanja polaznici zajedno kuhaju tri jela i poslije ih zajedno jedu („essen danach gemeinsam”)."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-match-texts-0002",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"1-Zimmer-Apartment mit Möbeln\nBett, Schrank, Tisch und eine kleine Küche sind schon da.\nFür 3 bis 6 Monate zu vermieten\n550 Euro, alles inklusive\nIdeal für Praktikanten oder Gäste",
+			"Wohnung zu tauschen!\nWir haben 3 Zimmer in der Innenstadt (75 m²) und suchen eine größere Wohnung mit 4 oder 5 Zimmern, gern auch am Stadtrand.\nFamilie Kowalski, Tel. 0151 2087754",
+			"4-Zimmer-Wohnung mit Garten\nErdgeschoss, 110 m², ideal für Familien\nKindergarten und Grundschule in der Nähe\nHaustiere sind erlaubt.\n1.250 Euro warm, frei ab sofort",
+			"2-Zimmer-Wohnung in der Altstadt\n60 m², 4. Stock, kein Aufzug\nMiete: 710 Euro warm\nRuhige Lage, Supermarkt und Bushaltestelle vor dem Haus\nFrei ab 1. Mai, Tel. 0176 4433210",
+			"3-Zimmer-Wohnung am Stadtrand\n80 m², 1. Stock, mit Balkon\nKeine Haustiere!\n890 Euro warm\nGaragenplatz für 50 Euro im Monat\nZur S-Bahn sind es 10 Minuten zu Fuß.",
+			"Kleine Wohnung für Senioren\n2 Zimmer im Erdgeschoss, keine Stufen\nBreite Türen, großes Bad mit Dusche\nArztpraxis und Apotheke im Haus\n620 Euro warm, frei ab Juni",
+			"Großes Zimmer in einer WG\nDrei Studentinnen suchen eine Mitbewohnerin.\n18 m², Küche und Bad für alle\n390 Euro im Monat, Internet inklusive\nNähe Universität, nur für Frauen, bitte keine Raucherinnen"
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0002-1",
+				"stem": "Sie haben zwei Kinder und einen Hund und suchen eine große Wohnung.",
+				"answer": 2,
+				"explanation": {
+					"en": "The 4-room flat is ideal for families and pets are allowed (\"Haustiere sind erlaubt\"). The 3-room flat does not allow pets.",
+					"hr": "Četverosobni stan idealan je za obitelji i kućni ljubimci su dopušteni („Haustiere sind erlaubt”). U trosobnom stanu ljubimci nisu dopušteni."
+				}
+			},
+			{
+				"id": "a2-match-texts-0002-2",
+				"stem": "Sie machen vier Monate lang ein Praktikum in der Stadt und haben keine eigenen Möbel.",
+				"answer": 0,
+				"explanation": {
+					"en": "The furnished apartment is rented for 3 to 6 months and the furniture is already there.",
+					"hr": "Namješteni stan iznajmljuje se na 3 do 6 mjeseci i namještaj je već tu."
+				}
+			},
+			{
+				"id": "a2-match-texts-0002-3",
+				"stem": "Ihre Mutter ist 78 Jahre alt, kann nicht mehr gut Treppen steigen und möchte allein in einer kleinen Wohnung wohnen.",
+				"answer": 5,
+				"explanation": {
+					"en": "The small flat for seniors is on the ground floor with no steps (\"keine Stufen\"). The flat in the old town is on the 4th floor without a lift, and the 4-room flat is a big flat for families.",
+					"hr": "Mali stan za starije je u prizemlju i nema stepenica („keine Stufen”). Stan u starom gradu je na 4. katu bez dizala, a četverosobni stan je velik stan za obitelji."
+				}
+			},
+			{
+				"id": "a2-match-texts-0002-4",
+				"stem": "Sie fahren mit dem Auto zur Arbeit und brauchen einen Platz für Ihr Auto. Ein Balkon wäre auch schön.",
+				"answer": 4,
+				"explanation": {
+					"en": "The flat on the edge of town has a balcony and a garage space (\"Garagenplatz\").",
+					"hr": "Stan na rubu grada ima balkon i mjesto u garaži („Garagenplatz”)."
+				}
+			},
+			{
+				"id": "a2-match-texts-0002-5",
+				"stem": "Sie sind Studentin und möchten nicht allein wohnen.",
+				"answer": 6,
+				"explanation": {
+					"en": "Three female students are looking for a flatmate for their shared flat (WG).",
+					"hr": "Tri studentice traže cimericu za zajednički stan (WG)."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-match-texts-0003",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Kinderroller zu verkaufen\nFür Kinder von 5 bis 7 Jahren, blau, mit Bremse\nKaum benutzt\n30 Euro\nAbholung in der Weststadt, Tel. 0157 3321908",
+			"Zu verschenken: Kinderbett aus Holz\nMit Matratze, 70 x 140 cm\nUnser Sohn schläft jetzt in einem großen Bett.\nEs kostet nichts, muss aber bis Freitag abgeholt werden.",
+			"Winterjacke für Herren, Größe L\nDunkelblau, sehr warm, mit Kapuze\nNur zweimal getragen, sie ist mir zu klein.\n35 Euro\nSchreiben Sie mir eine Nachricht: 0152 6670034",
+			"Verkaufe Waschmaschine\n4 Jahre alt, funktioniert sehr gut, 150 Euro\nWir ziehen ins Ausland und müssen sie bis Ende des Monats verkaufen.\nSie müssen sie selbst aus dem 2. Stock abholen.",
+			"Brauner Sessel aus Leder\nSehr bequem und sauber\nNur 80 Euro, wir bringen ihn Ihnen auch nach Hause (bis 20 km).\nBitte nur abends nach 18 Uhr anrufen: 0160 5548812",
+			"Gebrauchter Laptop\n3 Jahre alt, schnell, mit neuer Tastatur\nIdeal für Schule oder Studium\n220 Euro, der Preis ist fest.\nBitte nur per SMS: 0172 9087761",
+			"Bücherflohmarkt im Hof\nSamstag, 10–14 Uhr, Lindenstraße 8\nRomane, Kochbücher, Kinderbücher und Reiseführer\nJedes Buch kostet 1 Euro.\nBei Regen im Keller"
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0003-1",
+				"stem": "Sie bekommen bald ein Baby und brauchen noch ein Bett für das Kind. Sie möchten kein Geld dafür ausgeben.",
+				"answer": 1,
+				"explanation": {
+					"en": "The wooden child's bed is given away for free (\"Zu verschenken\", \"Es kostet nichts\").",
+					"hr": "Dječji krevet od drveta poklanja se besplatno („Zu verschenken”, „Es kostet nichts”)."
+				}
+			},
+			{
+				"id": "a2-match-texts-0003-2",
+				"stem": "Sie haben kein Auto. Sie möchten im Wohnzimmer bequem sitzen und lesen. Dafür brauchen Sie noch etwas.",
+				"answer": 4,
+				"explanation": {
+					"en": "The armchair is very comfortable for sitting, and the sellers deliver it (\"wir bringen ihn Ihnen auch nach Hause\").",
+					"hr": "Fotelja je vrlo udobna za sjedenje, a prodavači je i dostavljaju („wir bringen ihn Ihnen auch nach Hause”)."
+				}
+			},
+			{
+				"id": "a2-match-texts-0003-3",
+				"stem": "Sie lesen gern und möchten am Wochenende billig etwas Neues zum Lesen finden.",
+				"answer": 6,
+				"explanation": {
+					"en": "The book flea market is on Saturday and every book costs only 1 euro.",
+					"hr": "Sajam rabljenih knjiga je u subotu i svaka knjiga stoji samo 1 euro."
+				}
+			},
+			{
+				"id": "a2-match-texts-0003-4",
+				"stem": "Ihre Tochter wird sechs. Sie möchte draußen fahren und wünscht sich etwas dafür.",
+				"answer": 0,
+				"explanation": {
+					"en": "The children's scooter (\"Kinderroller\") is for children from 5 to 7 years.",
+					"hr": "Dječji romobil („Kinderroller”) je za djecu od 5 do 7 godina."
+				}
+			},
+			{
+				"id": "a2-match-texts-0003-5",
+				"stem": "Ihr Mann friert im Winter immer und braucht etwas Warmes zum Anziehen.",
+				"answer": 2,
+				"explanation": {
+					"en": "The men's winter jacket is very warm (\"sehr warm\").",
+					"hr": "Muška zimska jakna je vrlo topla („sehr warm”)."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-match-texts-0004",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Gasthaus zur Linde\nTraditionelle deutsche Küche\nGroßer Saal für Feiern bis 80 Personen: Hochzeiten, Geburtstage, Firmenfeiern\nRufen Sie uns an, wir beraten Sie gern!",
+			"Pizzeria Da Marco\nPizza aus dem Holzofen, Pasta und Salate\nTäglich 12–23 Uhr, Montag Ruhetag\nWir bringen das Essen auch zu Ihnen nach Hause.\nBestellung per Telefon: 0341 778899",
+			"Restaurant Zagreb\nKroatische Spezialitäten: Fisch, Fleisch vom Grill und Kuchen aus eigener Küche\nGroße Terrasse am Fluss\nGeöffnet Dienstag bis Sonntag ab 17 Uhr\nBitte reservieren Sie einen Tisch.",
+			"Familienrestaurant Pinocchio\nGroße Spielecke für Kinder, kleine Portionen auf der Kinderkarte\nJeden Sonntag essen Kinder unter 10 Jahren kostenlos.\nGeöffnet täglich 11–21 Uhr",
+			"Grüner Teller – vegetarisch und vegan\nBei uns gibt es keine Gerichte mit Fleisch oder Fisch.\nMittagstisch Montag bis Freitag, 11.30–14.30 Uhr\nJedes Gericht 8,50 Euro\nAm Wochenende geschlossen",
+			"Imbiss Istanbul\nDöner, Falafel und Suppen\nSchnell und günstig, alles auch zum Mitnehmen\nMontag bis Samstag 10–24 Uhr, direkt am Hauptbahnhof",
+			"Café Sonnenblume\nFrühstück jeden Tag von 7 bis 12 Uhr\nFrische Brötchen, Eier, Obst und Kaffee\nSonntags großes Frühstücksbuffet für 14,90 Euro pro Person"
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0004-1",
+				"stem": "Ihre Freundin isst kein Fleisch und keinen Fisch. Sie möchte in einem Restaurant essen und dort alles auf der Karte bestellen können.",
+				"answer": 4,
+				"explanation": {
+					"en": "At \"Grüner Teller\" there are no dishes with meat or fish, so she can order everything.",
+					"hr": "U „Grüner Teller” nema jela s mesom ni ribom, pa ona može naručiti sve."
+				}
+			},
+			{
+				"id": "a2-match-texts-0004-2",
+				"stem": "Sie möchten am Sonntagmorgen in Ruhe mit Freunden frühstücken.",
+				"answer": 6,
+				"explanation": {
+					"en": "Café Sonnenblume serves breakfast every day and has a big breakfast buffet on Sundays.",
+					"hr": "Café Sonnenblume poslužuje doručak svaki dan, a nedjeljom ima veliki švedski stol za doručak."
+				}
+			},
+			{
+				"id": "a2-match-texts-0004-3",
+				"stem": "Ihr Vater wird 70. Sie möchten mit 50 Gästen in einem Restaurant feiern.",
+				"answer": 0,
+				"explanation": {
+					"en": "Gasthaus zur Linde has a big hall for parties of up to 80 people.",
+					"hr": "Gasthaus zur Linde ima veliku dvoranu za proslave do 80 osoba."
+				}
+			},
+			{
+				"id": "a2-match-texts-0004-4",
+				"stem": "Sie haben am Freitagabend keine Lust zu kochen. Jemand soll Ihnen das Essen in die Wohnung bringen.",
+				"answer": 1,
+				"explanation": {
+					"en": "Pizzeria Da Marco delivers food to your home and is open on Friday evening; only Monday is its day off.",
+					"hr": "Pizzeria Da Marco dostavlja hranu na kućnu adresu i radi u petak navečer; zatvorena je samo ponedjeljkom."
+				}
+			},
+			{
+				"id": "a2-match-texts-0004-5",
+				"stem": "Sie möchten am Sonntag mit Ihren zwei kleinen Kindern essen gehen. Die Kinder sollen dort auch spielen können.",
+				"answer": 3,
+				"explanation": {
+					"en": "Familienrestaurant Pinocchio has a big play corner (\"Spielecke\") and is open every day, also on Sunday.",
+					"hr": "Obiteljski restoran Pinocchio ima veliki kutak za igru („Spielecke”) i radi svaki dan, i nedjeljom."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-match-texts-0005",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Radgruppe Sonntagsfahrer\nWir fahren jeden Sonntag 50 bis 80 Kilometer durch die Region.\nStart: 9 Uhr am Rathaus\nNur für Leute, die schon viel trainiert haben und ein eigenes Rennrad besitzen",
+			"Lauftreff im Stadtpark\nJeden Dienstag und Donnerstag um 6.30 Uhr, vor der Arbeit\nFür alle, auch für Anfänger\nKostenlos, keine Anmeldung nötig\nTreffpunkt: am Eingang beim Teich",
+			"Tanzschule Bella\nSalsa und Walzer für Paare\nFreitag, 20–21.30 Uhr\nSie brauchen keine Erfahrung.\nAm ersten Abend können Sie kostenlos zuschauen und mitmachen.",
+			"Schwimmverein Delfin\nSchwimmkurse für Kinder von 5 bis 8 Jahren\nSamstag, 9–10 Uhr im Hallenbad Nord\n10 Stunden für 70 Euro\nAnmeldung bei Trainerin Katarzyna Wiśniewska",
+			"Fußball für Frauen\nDer SV Grün-Weiß sucht neue Spielerinnen ab 18 Jahren.\nTraining am Mittwoch, 19–20.30 Uhr\nAuch ohne Erfahrung möglich\nBeitrag: 15 Euro im Monat",
+			"Yoga für Rücken und Nacken\nIdeal für Menschen, die viel am Schreibtisch sitzen\nMontag, 18.30 Uhr, Turnhalle der Goetheschule\nBitte eine Matte und eine Decke mitbringen.",
+			"Tischtennis für Seniorinnen und Senioren ab 60\nDienstag und Freitag, 10–12 Uhr\nGemütlich spielen, danach Kaffee und Kuchen\nSchläger und Bälle bekommen Sie bei uns."
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0005-1",
+				"stem": "Sie und Ihr Partner möchten zusammen etwas Neues lernen, am liebsten am Ende der Woche am Abend.",
+				"answer": 2,
+				"explanation": {
+					"en": "The dance school offers salsa and waltz for couples on Friday evening.",
+					"hr": "Plesna škola nudi salsu i valcer za parove u petak navečer."
+				}
+			},
+			{
+				"id": "a2-match-texts-0005-2",
+				"stem": "Ihr Opa ist 72 und kann nicht mehr gut laufen. Er möchte vormittags mit Leuten in seinem Alter Sport machen und danach gemütlich Kaffee trinken.",
+				"answer": 6,
+				"explanation": {
+					"en": "Table tennis is for seniors over 60, on two mornings from 10 to 12, with coffee and cake afterwards. The running group is not for someone who cannot walk well.",
+					"hr": "Stolni tenis je za starije od 60, dva jutra od 10 do 12 sati, a poslije su kava i kolač. Trkačka grupa nije za nekoga tko više ne može dobro hodati."
+				}
+			},
+			{
+				"id": "a2-match-texts-0005-3",
+				"stem": "Sie arbeiten den ganzen Tag im Büro und haben oft Schmerzen im Rücken.",
+				"answer": 5,
+				"explanation": {
+					"en": "The yoga course is for back and neck and for people who sit at a desk a lot.",
+					"hr": "Tečaj joge je za leđa i vrat i za ljude koji puno sjede za stolom."
+				}
+			},
+			{
+				"id": "a2-match-texts-0005-4",
+				"stem": "Sie möchten früh am Morgen laufen, aber nicht allein. Bezahlen möchten Sie nichts.",
+				"answer": 1,
+				"explanation": {
+					"en": "The running group meets at 6.30 in the morning and is free (\"Kostenlos\").",
+					"hr": "Trkačka grupa sastaje se u 6.30 ujutro i besplatna je („Kostenlos”)."
+				}
+			},
+			{
+				"id": "a2-match-texts-0005-5",
+				"stem": "Ihr Sohn ist sechs und kann noch nicht schwimmen. Sie haben nur am Wochenende Zeit.",
+				"answer": 3,
+				"explanation": {
+					"en": "The swimming club has courses for children from 5 to 8 on Saturday.",
+					"hr": "Plivački klub ima tečajeve za djecu od 5 do 8 godina u subotu."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-match-texts-0006",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Frauenarztpraxis Dr. Haddad\nSprechstunde Montag bis Donnerstag 9–17 Uhr\nWir sprechen auch Arabisch und Französisch.\nNeue Patientinnen rufen bitte zuerst an und vereinbaren einen Termin.",
+			"Ärztlicher Notdienst am Wochenende\nSamstag und Sonntag, 8–22 Uhr, im Klinikum Süd, Eingang B\nFür Patienten, die schnell Hilfe brauchen, wenn die Hausarztpraxis geschlossen ist\nTelefon: 116 117",
+			"Physiotherapie Lehmann\nHilfe bei Problemen mit Rücken, Knie und Schulter\nMontag bis Samstag 7–20 Uhr\nNur mit einem Rezept vom Arzt\nParkplätze direkt vor dem Haus",
+			"Zahnarztpraxis Dr. Yılmaz\nMontag bis Freitag 8–13 Uhr, Dienstag und Donnerstag auch 15–19 Uhr\nWir sprechen Deutsch, Türkisch und Englisch.\nTermine bitte per Telefon: 0221 556677",
+			"Hausarztpraxis Dr. Petrović\nSprechstunde Mo, Di, Do 8–12 und 15–18 Uhr, Mi und Fr nur 8–12 Uhr\nJeden Morgen von 8 bis 9 Uhr können Sie auch ohne Termin kommen.",
+			"Augenarztpraxis Dr. Schulz\nWir untersuchen die Augen von Erwachsenen und Kindern.\nBrauchen Sie eine neue Brille? Wir helfen Ihnen.\nTermine nur online auf unserer Webseite\nPraxis im 2. Stock, mit Aufzug",
+			"Kinderarztpraxis Dr. Hoffmann\nSprechstunde Montag bis Freitag 8–12 Uhr\nUntersuchungen und Impfungen für Babys und Kinder bis 16 Jahre\nWartezimmer mit Spielecke\nBitte die Versichertenkarte nicht vergessen!"
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0006-1",
+				"stem": "Sie haben Zahnschmerzen und können erst abends nach der Arbeit zum Arzt gehen.",
+				"answer": 3,
+				"explanation": {
+					"en": "The dentist is also open on Tuesday and Thursday from 15 to 19 o'clock.",
+					"hr": "Zubar radi i utorkom i četvrtkom od 15 do 19 sati."
+				}
+			},
+			{
+				"id": "a2-match-texts-0006-2",
+				"stem": "Sie können die Buchstaben in der Zeitung nicht mehr gut lesen.",
+				"answer": 5,
+				"explanation": {
+					"en": "The eye doctor examines the eyes and helps with new glasses.",
+					"hr": "Očni liječnik pregledava oči i pomaže pri odabiru novih naočala."
+				}
+			},
+			{
+				"id": "a2-match-texts-0006-3",
+				"stem": "Sie haben am Sonntag hohes Fieber, und Ihr Hausarzt hat zu.",
+				"answer": 1,
+				"explanation": {
+					"en": "The emergency service is open on Saturday and Sunday when the GP's practice is closed.",
+					"hr": "Hitna liječnička služba radi subotom i nedjeljom kad je ordinacija obiteljskog liječnika zatvorena."
+				}
+			},
+			{
+				"id": "a2-match-texts-0006-4",
+				"stem": "Sie fühlen sich am Mittwochmorgen krank und möchten sofort zum Arzt. Einen Termin haben Sie nicht.",
+				"answer": 4,
+				"explanation": {
+					"en": "At Dr. Petrović's practice you can come every morning from 8 to 9 without an appointment (\"ohne Termin\").",
+					"hr": "U ordinaciji dr. Petrovića možete svako jutro od 8 do 9 doći bez termina („ohne Termin”)."
+				}
+			},
+			{
+				"id": "a2-match-texts-0006-5",
+				"stem": "Ihr Baby ist drei Monate alt und muss untersucht werden.",
+				"answer": 6,
+				"explanation": {
+					"en": "The paediatrician examines babies and children up to 16.",
+					"hr": "Pedijatar pregledava bebe i djecu do 16 godina."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-match-texts-0007",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Wanderung in den Bergen\nSonntag, 6 Stunden, 18 Kilometer\nNur für Leute, die oft wandern und gute Schuhe haben\nTreffpunkt: 8 Uhr am Bahnhof\nKosten: 12 Euro für die Fahrt mit dem Zug",
+			"Tagesfahrt an die Ostsee\nSamstag, 12. Juli\nAbfahrt mit dem Bus um 7 Uhr am Busbahnhof, zurück gegen 21 Uhr\nZeit am Strand und in der Altstadt von Wismar\nErwachsene 39 Euro, Kinder 25 Euro",
+			"Wochenende in Prag\nZwei Nächte im Hotel mit Frühstück\nBusfahrt, Stadtführung und ein Abend mit Musik\nFreitag bis Sonntag, 14.–16. September\n249 Euro pro Person im Doppelzimmer",
+			"Fahrradtour am Fluss entlang\nSamstag, 35 Kilometer, flach und leicht\nPause mit Picknick am See\nWer kein Fahrrad hat, kann eins für 10 Euro mieten.\nStart: 10 Uhr am Rathaus",
+			"Stadtführung zu Fuß\nJeden Tag um 11 und um 15 Uhr am Marktplatz\nDauer: 90 Minuten\nAuf Deutsch, Englisch und Polnisch\nErwachsene 10 Euro, Kinder bis 12 Jahre frei",
+			"Ausflug zum Bauernhof\nFür Familien mit Kindern von 3 bis 10 Jahren\nTiere füttern, Traktor fahren, Brot backen\nMittwochs von 9 bis 14 Uhr, nur in den Sommerferien\n15 Euro pro Person",
+			"Schiffsfahrt auf dem Rhein\nMit Musik, Abendessen und Blick auf alte Burgen\nFreitag, 19–23 Uhr, nur für Erwachsene ab 18 Jahren\n59 Euro pro Person, Essen und ein Getränk inklusive"
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0007-1",
+				"stem": "Ihr Sohn ist vier und liebt Tiere. Jetzt sind Ferien, und Sie suchen etwas für einen Vormittag.",
+				"answer": 5,
+				"explanation": {
+					"en": "The farm trip is for families with children from 3 to 10, the children feed animals, and it takes place in the summer holidays.",
+					"hr": "Izlet na farmu je za obitelji s djecom od 3 do 10 godina, djeca hrane životinje, a održava se tijekom ljetnih praznika."
+				}
+			},
+			{
+				"id": "a2-match-texts-0007-2",
+				"stem": "Sie möchten einen Tag am Meer verbringen und nicht selbst Auto fahren.",
+				"answer": 1,
+				"explanation": {
+					"en": "The day trip goes by bus to the Baltic Sea (\"Ostsee\") with time on the beach.",
+					"hr": "Jednodnevni izlet ide autobusom na Baltičko more („Ostsee”) s vremenom na plaži."
+				}
+			},
+			{
+				"id": "a2-match-texts-0007-3",
+				"stem": "Sie möchten mit Ihrem Partner einen romantischen Abend auf dem Wasser erleben.",
+				"answer": 6,
+				"explanation": {
+					"en": "The boat trip on the Rhine is in the evening, with music and dinner.",
+					"hr": "Vožnja brodom po Rajni je navečer, uz glazbu i večeru."
+				}
+			},
+			{
+				"id": "a2-match-texts-0007-4",
+				"stem": "Sie sind neu in der Stadt, sprechen Polnisch und möchten die Stadt besser kennenlernen.",
+				"answer": 4,
+				"explanation": {
+					"en": "The walking city tour is also offered in Polish.",
+					"hr": "Razgledavanje grada pješice nudi se i na poljskom."
+				}
+			},
+			{
+				"id": "a2-match-texts-0007-5",
+				"stem": "Sie fahren gern Rad, aber nicht zu weit und nicht in den Bergen. Ein eigenes Fahrrad haben Sie nicht.",
+				"answer": 3,
+				"explanation": {
+					"en": "The bike tour is flat and easy, and you can rent a bike for 10 euros.",
+					"hr": "Biciklistička tura je ravna i lagana, a bicikl se može unajmiti za 10 eura."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-match-texts-0008",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Blumenladen Rosa\nMontag bis Samstag 8–18 Uhr, Sonntag 10–12 Uhr\nSträuße für Hochzeiten und Geburtstage\nIn der Stadt bringen wir Ihre Blumen kostenlos nach Hause.",
+			"Apotheke am Rathaus\nMontag bis Freitag 8–19 Uhr, Samstag 9–14 Uhr\nNachtdienst jeden Mittwoch: von 19 bis 8 Uhr geöffnet\nBitte klingeln Sie an der Tür.",
+			"Buchhandlung Seitenweise\nDienstag bis Samstag 10–19 Uhr, montags geschlossen\nWir bestellen jedes Buch für Sie, es ist schon am nächsten Tag da.\nLesungen jeden letzten Freitag im Monat",
+			"Kiosk am Bahnhof\nJeden Tag von 5 bis 24 Uhr, auch an Sonn- und Feiertagen\nZeitungen, Getränke, Süßigkeiten und Fahrkarten für Bus und Bahn",
+			"Bäckerei Müller\nMontag bis Freitag 6–18 Uhr, Samstag 6–13 Uhr\nSonntags von 7 bis 11 Uhr frische Brötchen!\nJeden Freitag: Zwiebelkuchen frisch aus dem Ofen",
+			"Elektrogeschäft Technik-Haus\nMontag bis Freitag 9.30–19 Uhr, Samstag 9.30–16 Uhr\nHandys, Fernseher, Computer\nReparaturen in unserer Werkstatt im 1. Stock",
+			"Supermarkt Frisch & Gut\nMontag bis Samstag 8–21 Uhr, sonntags geschlossen\nGroße Auswahl an Obst und Gemüse aus der Region\nKostenlose Parkplätze für unsere Kunden"
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0008-1",
+				"stem": "Sie suchen einen Roman, den der Laden gerade nicht hat, und brauchen ihn schnell.",
+				"answer": 2,
+				"explanation": {
+					"en": "The bookshop orders every book, and it arrives the next day.",
+					"hr": "Knjižara naručuje svaku knjigu i ona stiže već sljedeći dan."
+				}
+			},
+			{
+				"id": "a2-match-texts-0008-2",
+				"stem": "Es ist Sonntagabend, 21 Uhr. Sie brauchen ein Ticket für den Bus und etwas zu trinken.",
+				"answer": 3,
+				"explanation": {
+					"en": "The kiosk is open every day until midnight, also on Sundays, and sells drinks and bus tickets.",
+					"hr": "Kiosk radi svaki dan do ponoći, i nedjeljom, i prodaje pića i karte za autobus."
+				}
+			},
+			{
+				"id": "a2-match-texts-0008-3",
+				"stem": "Es ist Mittwoch, 23 Uhr. Ihr Kind hat Fieber, und Sie brauchen ein Medikament.",
+				"answer": 1,
+				"explanation": {
+					"en": "The pharmacy has night service every Wednesday from 19 to 8 o'clock.",
+					"hr": "Ljekarna ima noćno dežurstvo svake srijede od 19 do 8 sati."
+				}
+			},
+			{
+				"id": "a2-match-texts-0008-4",
+				"stem": "Ihr Handy funktioniert nicht mehr. Sie möchten es am Samstag um 14 Uhr reparieren lassen.",
+				"answer": 5,
+				"explanation": {
+					"en": "The electronics shop repairs phones and is open on Saturday until 16 o'clock.",
+					"hr": "Trgovina elektronikom popravlja mobitele i subotom radi do 16 sati."
+				}
+			},
+			{
+				"id": "a2-match-texts-0008-5",
+				"stem": "Ihre Mutter hat am Sonntag Geburtstag. Sie möchten ihr an diesem Morgen Rosen kaufen.",
+				"answer": 0,
+				"explanation": {
+					"en": "The flower shop is also open on Sunday from 10 to 12.",
+					"hr": "Cvjećarnica radi i nedjeljom od 10 do 12."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-match-texts-0009",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Fahrer mit Führerschein gesucht\nSie bringen unsere Pizzen mit unseren Autos zu den Kunden.\nAbends 18–23 Uhr, die Tage können Sie selbst wählen.\nSie müssen mindestens 21 Jahre alt sein.\nPizzeria Napoli",
+			"Aushilfe in der Hotelküche gesucht\nSamstag und Sonntag, 8–14 Uhr\nGeschirr spülen und Gemüse schneiden\n13 Euro pro Stunde\nHotel Lisboa, bitte persönlich vorbeikommen",
+			"Babysitter für zwei Kinder (3 und 6 Jahre)\nDienstag und Donnerstag, 15–19 Uhr\nWir wohnen in der Südstadt.\nSie sollten gut Deutsch sprechen.\nFamilie Berger, Tel. 0176 1239870",
+			"Hilfe im Büro, 10 Stunden pro Woche\nPost sortieren, ans Telefon gehen, einfache Arbeit am Computer\nNur vormittags, die genauen Zeiten besprechen wir zusammen.\nGute Deutschkenntnisse nötig\nArchitekturbüro Novak",
+			"Ferienjob im Freibad\nJuli und August, an der Kasse und am Kiosk\nSie müssen nicht schwimmen können.\n14 Euro pro Stunde, mindestens 18 Jahre\nBewerbung bitte per Post",
+			"Helfer für Umzüge gesucht\nSie sind stark und arbeiten gern im Team?\nDie Zeiten sind flexibel, manchmal auch sehr kurzfristig.\n15 Euro pro Stunde\nUmzugsfirma Weber",
+			"Nachhilfelehrer gesucht\nFür Mathe, Klasse 7 bis 10\nZwei Nachmittage pro Woche bei den Schülern zu Hause\n18 Euro pro Stunde\nLernstudio Kluge, Tel. 0231 908070"
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0009-1",
+				"stem": "Sie sind gut in Mathematik und möchten Jugendlichen beim Lernen helfen.",
+				"answer": 6,
+				"explanation": {
+					"en": "The tutoring school is looking for maths tutors for school classes 7 to 10.",
+					"hr": "Škola instrukcija traži instruktore matematike za razrede od 7. do 10."
+				}
+			},
+			{
+				"id": "a2-match-texts-0009-2",
+				"stem": "Sie suchen einen Job nur für Juli und August und möchten gern Eintrittskarten und Getränke verkaufen.",
+				"answer": 4,
+				"explanation": {
+					"en": "The job at the open-air pool is only in July and August, at the cash desk and at the kiosk.",
+					"hr": "Posao na otvorenom bazenu je samo u srpnju i kolovozu, na blagajni i na kiosku."
+				}
+			},
+			{
+				"id": "a2-match-texts-0009-3",
+				"stem": "Sie haben nur am Wochenende Zeit und möchten gern in einer Küche arbeiten.",
+				"answer": 1,
+				"explanation": {
+					"en": "The hotel kitchen needs help on Saturday and Sunday. The pizzeria is looking for drivers, not for kitchen help.",
+					"hr": "Hotelskoj kuhinji treba pomoć u subotu i nedjelju. Pizzerija traži vozače, a ne pomoć u kuhinji."
+				}
+			},
+			{
+				"id": "a2-match-texts-0009-4",
+				"stem": "Sie haben an zwei Nachmittagen pro Woche Zeit und spielen gern mit kleinen Kindern.",
+				"answer": 2,
+				"explanation": {
+					"en": "The Berger family needs a babysitter for two small children on two afternoons. The tutoring job is also two afternoons, but with teenagers and maths.",
+					"hr": "Obitelji Berger treba dadilja za dvoje male djece dva poslijepodneva tjedno. Posao instruktora također je dva poslijepodneva, ali s tinejdžerima i matematikom."
+				}
+			},
+			{
+				"id": "a2-match-texts-0009-5",
+				"stem": "Sie sind kräftig und tragen gern schwere Sachen. Am Schreibtisch sitzen möchten Sie nicht.",
+				"answer": 5,
+				"explanation": {
+					"en": "The removal company is looking for strong helpers.",
+					"hr": "Tvrtka za selidbe traži snažne pomoćnike."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-match-texts-0010",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Stadtfest am Wochenende\nSamstag und Sonntag, 11–22 Uhr in der Innenstadt\nEssen aus vielen Ländern und ein großer Flohmarkt\nFür Kinder: Karussell und Spiele\nEintritt frei",
+			"Theater am Markt: „Der kleine Prinz“\nEin Stück für Jugendliche und Erwachsene\nMittwoch und Samstag, 19.30 Uhr\nKarten ab 12 Euro an der Theaterkasse",
+			"Kinderkino am Sonntag\nTrickfilme für Kinder ab 4 Jahren\nJeden Sonntag um 11 Uhr im Kino Kurbel\nKinder 3 Euro, Erwachsene 5 Euro\nPopcorn gibt es gratis dazu.",
+			"Lesung in der Stadtbibliothek\nDie Autorin Leyla Aydın liest aus ihrem neuen Roman über eine Familie in Hamburg.\nDonnerstag, 19 Uhr, Eintritt frei\nDanach können Sie ihr Fragen stellen.",
+			"Kino unter freiem Himmel im Schlosspark\nJeden Freitag im August, Beginn 21 Uhr\nDeutsche Filme der letzten Jahre\nBringen Sie eine Decke mit!\nEintritt 8 Euro, bei Regen gibt es keinen Film.",
+			"Kino Lumière: Filme in Originalsprache\nDiese Woche: französische Filme mit deutschen Untertiteln\nTäglich um 18 und um 20.30 Uhr\nAm Montag ist Kinotag: Alle Karten kosten nur 6 Euro.",
+			"Jazzkonzert in der Stadthalle\nSamstag, 20 Uhr\nDas Trio Blue Note spielt alte und neue Stücke.\nKarten 25 Euro, Studenten zahlen nur 15 Euro.\nKarten gibt es im Rathaus."
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0010-1",
+				"stem": "Sie lernen Französisch und möchten am Montag einen günstigen Film sehen.",
+				"answer": 5,
+				"explanation": {
+					"en": "Kino Lumière shows French films this week, and on Monday every ticket costs only 6 euros.",
+					"hr": "Kino Lumière ovaj tjedan prikazuje francuske filmove, a ponedjeljkom svaka ulaznica stoji samo 6 eura."
+				}
+			},
+			{
+				"id": "a2-match-texts-0010-2",
+				"stem": "Sie möchten mit Ihrer fünfjährigen Tochter am Sonntagvormittag einen Film anschauen.",
+				"answer": 2,
+				"explanation": {
+					"en": "The children's cinema shows cartoons for children from 4 on Sunday at 11.",
+					"hr": "Dječje kino prikazuje crtiće za djecu od 4 godine nedjeljom u 11."
+				}
+			},
+			{
+				"id": "a2-match-texts-0010-3",
+				"stem": "Sie lesen gern und möchten eine Frau kennenlernen, die Bücher schreibt. Kosten soll es nichts.",
+				"answer": 3,
+				"explanation": {
+					"en": "At the reading, an author reads from her new novel, and entry is free (\"Eintritt frei\").",
+					"hr": "Na čitanju autorica čita iz svog novog romana, a ulaz je besplatan („Eintritt frei”)."
+				}
+			},
+			{
+				"id": "a2-match-texts-0010-4",
+				"stem": "Sie studieren und möchten am Samstagabend Live-Musik hören. Sie haben nicht viel Geld.",
+				"answer": 6,
+				"explanation": {
+					"en": "The jazz concert is on Saturday evening, and students pay only 15 euros. The town festival notice says nothing about music.",
+					"hr": "Jazz koncert je u subotu navečer, a studenti plaćaju samo 15 eura. U oglasu za gradsku svečanost glazba se ne spominje."
+				}
+			},
+			{
+				"id": "a2-match-texts-0010-5",
+				"stem": "Sie möchten am Sonntagnachmittag mit der ganzen Familie draußen feiern und dabei gebrauchte Sachen kaufen.",
+				"answer": 0,
+				"explanation": {
+					"en": "The town festival is also on Sunday, outdoors in the city centre, with a big flea market.",
+					"hr": "Gradska svečanost je i u nedjelju, vani u središtu grada, s velikim sajmom rabljenih stvari."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-match-texts-0011",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Babysitter-Service Kleine Sterne\nWir kommen abends oder am Wochenende zu Ihnen nach Hause.\nAlle unsere Babysitter haben einen Erste-Hilfe-Kurs gemacht.\n14 Euro pro Stunde",
+			"Tagesmutter hat Plätze frei\nIch betreue bis zu vier Kinder von 1 bis 3 Jahren in meiner Wohnung.\nMontag bis Freitag, 8–14 Uhr\nIch spreche Deutsch und Italienisch.\nMaria Conti, Tel. 0911 445566",
+			"Krabbelgruppe im Familienzentrum\nFür Babys bis 1 Jahr mit Mama oder Papa\nJeden Mittwoch, 10–11.30 Uhr\nSingen, spielen und andere Eltern kennenlernen\nKostenlos",
+			"Kita Regenbogen\nFür Kinder von 1 bis 6 Jahren\nGeöffnet Montag bis Freitag, 7–17 Uhr\nJeden Tag warmes Mittagessen, viele Spiele im Garten\nFreie Plätze ab September",
+			"Leihoma gesucht!\nJunge Familie mit zwei Kindern (2 und 5 Jahre) sucht eine ältere Dame, die manchmal am Nachmittag mit den Kindern spielt oder ihnen vorliest.\nFamilie Hadžić, Tel. 0170 8854321",
+			"Hausaufgabenhilfe nach der Schule\nFür Schulkinder der Klassen 1 bis 4\nMontag bis Donnerstag 13–16 Uhr, mit Mittagessen\nIm Jugendzentrum, Parkstraße 3\n30 Euro im Monat",
+			"Ferienprogramm für Kinder von 6 bis 12 Jahren\nIn den Sommerferien, Montag bis Freitag 8–16 Uhr\nAusflüge, Basteln, Sport und Schwimmen\n90 Euro pro Woche, für Geschwister 70 Euro"
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0011-1",
+				"stem": "Sie arbeiten bis 16.30 Uhr und suchen einen Platz für Ihre dreijährige Tochter.",
+				"answer": 3,
+				"explanation": {
+					"en": "The Kita is for children from 1 to 6 and is open until 17 o'clock. The childminder only looks after children until 14 o'clock.",
+					"hr": "Vrtić je za djecu od 1 do 6 godina i radi do 17 sati. Dnevna majka čuva djecu samo do 14 sati."
+				}
+			},
+			{
+				"id": "a2-match-texts-0011-2",
+				"stem": "Sie sind am Samstagabend bei Freunden zum Essen eingeladen. Ihre Kinder sollen zu Hause bleiben.",
+				"answer": 0,
+				"explanation": {
+					"en": "The babysitter service comes to your home in the evening or at the weekend.",
+					"hr": "Služba za čuvanje djece dolazi u vaš dom navečer ili vikendom."
+				}
+			},
+			{
+				"id": "a2-match-texts-0011-3",
+				"stem": "Ihr Sohn ist in der zweiten Klasse. Sie arbeiten bis 15 Uhr, und er braucht Hilfe beim Lernen.",
+				"answer": 5,
+				"explanation": {
+					"en": "The homework help is for classes 1 to 4 and runs until 16 o'clock.",
+					"hr": "Pomoć u pisanju zadaće je za razrede od 1. do 4. i traje do 16 sati."
+				}
+			},
+			{
+				"id": "a2-match-texts-0011-4",
+				"stem": "Sie haben vor drei Monaten ein Baby bekommen und möchten andere Mütter und Väter treffen.",
+				"answer": 2,
+				"explanation": {
+					"en": "The toddler group is for babies up to one year with a parent, and you can meet other parents there.",
+					"hr": "Grupa za bebe je za bebe do godinu dana s roditeljem, a tamo možete upoznati druge roditelje."
+				}
+			},
+			{
+				"id": "a2-match-texts-0011-5",
+				"stem": "Sie sind Rentnerin. Ihre Enkel wohnen weit weg, und Sie möchten gern Zeit mit Kindern verbringen.",
+				"answer": 4,
+				"explanation": {
+					"en": "The Hadžić family is looking for an older lady to play with their children and read to them.",
+					"hr": "Obitelj Hadžić traži stariju gospođu koja bi se igrala s njihovom djecom i čitala im."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-match-texts-0012",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Handy kaputt?\nWir wechseln Ihren Bildschirm in 30 Minuten!\nAuch Akkus und Kameras, alle Marken\nPreise ab 49 Euro\nPhone-Doktor im Einkaufszentrum, 2. Stock",
+			"Hausmeisterservice Brandt\nKleine Arbeiten in Wohnung und Haus: Lampen aufhängen, Türen reparieren, Möbel aufbauen\nWir kommen zu Ihnen, auch am Samstag.\nTel. 0711 223344",
+			"Schuhmacher Kaya\nWir reparieren Schuhe in 24 Stunden.\nAuch Taschen und Gürtel aus Leder machen wir wieder wie neu.\nDienstag bis Samstag, 9–18 Uhr\nHauptstraße 21",
+			"Autowerkstatt Kranz\nInspektion, neue Reifen, Reparaturen\nMontag bis Freitag, 7.30–18 Uhr\nSolange wir Ihr Auto reparieren, bekommen Sie von uns ein anderes Auto.\nTermine online oder per Telefon",
+			"Repair-Café im Nachbarschaftshaus\nJeden ersten Samstag im Monat, 14–17 Uhr\nBringen Sie kaputte Toaster, Lampen, Radios oder Kleidung mit.\nHelfer zeigen Ihnen kostenlos, wie Sie die Sachen selbst reparieren.",
+			"Schneiderei Elena\nHosen kürzer machen, Kleider enger nähen, neue Knöpfe annähen\nSchnell und günstig\nMontag bis Freitag 9–17 Uhr, samstags nur mit Termin",
+			"Uhren und Schmuck Lang\nNeue Batterien für Ihre Uhr in 10 Minuten\nKetten und Ringe reparieren wir in einer Woche.\nMontag bis Freitag, 10–18 Uhr"
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0012-1",
+				"stem": "Sie haben neue Jeans gekauft, aber die Beine sind zu lang.",
+				"answer": 5,
+				"explanation": {
+					"en": "Jeans are trousers, and the tailor's shop makes trousers shorter (\"Hosen kürzer machen\").",
+					"hr": "Traperice su hlače, a krojačka radnja skraćuje hlače („Hosen kürzer machen”)."
+				}
+			},
+			{
+				"id": "a2-match-texts-0012-2",
+				"stem": "Sie haben einen neuen Schrank gekauft, aber Sie wissen nicht, wie man ihn zusammenbaut.",
+				"answer": 1,
+				"explanation": {
+					"en": "The handyman service comes to your home and assembles furniture (\"Möbel aufbauen\").",
+					"hr": "Kućni majstor dolazi k vama i sastavlja namještaj („Möbel aufbauen”)."
+				}
+			},
+			{
+				"id": "a2-match-texts-0012-3",
+				"stem": "Ihr Auto ist kaputt. Sie müssen aber jeden Tag zur Arbeit fahren und können nicht ein paar Tage ohne Auto sein.",
+				"answer": 3,
+				"explanation": {
+					"en": "The garage gives you another car while it repairs yours.",
+					"hr": "Autoservis vam daje drugi automobil dok popravlja vaš."
+				}
+			},
+			{
+				"id": "a2-match-texts-0012-4",
+				"stem": "Ihr alter Wasserkocher funktioniert nicht mehr. Sie haben wenig Geld und möchten lernen, wie man ihn repariert.",
+				"answer": 4,
+				"explanation": {
+					"en": "At the Repair Café helpers show you for free how to repair broken things yourself.",
+					"hr": "U Repair Caféu pomagači vam besplatno pokazuju kako sami popraviti pokvarene stvari."
+				}
+			},
+			{
+				"id": "a2-match-texts-0012-5",
+				"stem": "Ihr Telefon ist auf den Boden gefallen, und jetzt kann man auf dem Display nichts mehr sehen. Sie brauchen es heute noch.",
+				"answer": 0,
+				"explanation": {
+					"en": "Phone-Doktor repairs mobile phones and changes the screen (\"Bildschirm\") in 30 minutes, so you get it back today.",
+					"hr": "Phone-Doktor popravlja mobitele i mijenja zaslon („Bildschirm”) za 30 minuta, pa ga dobivate natrag još danas."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-match-texts-0013",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Pflanzenmarkt im Botanischen Garten\nSonntag, 3. Mai, 10–17 Uhr\nBlumen, Kräuter und kleine Bäume für Balkon und Garten\nGärtner geben Ihnen Tipps.\nEintritt 2 Euro",
+			"Internationaler Markt am Hafen\nSamstag, 12–20 Uhr\nSpezialitäten aus 20 Ländern: Gewürze, Süßigkeiten, Tee\nMit Live-Musik aus Griechenland, Polen und Marokko",
+			"Bio-Markt im Stadtpark\nJeden Donnerstag, 14–19 Uhr\nNur Bio-Produkte: Gemüse, Eier, Milch und Fleisch von Bauernhöfen aus der Nähe\nAlles ohne Plastik verpackt",
+			"Wochenmarkt am Domplatz\nJeden Mittwoch und Samstag, 7–13 Uhr\nObst, Gemüse, Käse, Fisch und Brot direkt von den Bauern und Händlern aus der Region\nBitte bringen Sie eigene Taschen mit.",
+			"Kinderflohmarkt im Jugendhaus Ost\nSonntag, 9–12 Uhr\nKleidung, Spielzeug und Bücher für Kinder\nHier verkaufen nur Kinder zwischen 8 und 13 Jahren.\nDie Tische sind kostenlos, eine Anmeldung ist nicht nötig.",
+			"Weihnachtsmarkt in der Altstadt\n25. November bis 23. Dezember, täglich 11–21 Uhr\nGeschenke, heiße Getränke, Bratwurst und Musik\nFür Kinder: Karussell und Besuch vom Weihnachtsmann",
+			"Nachtflohmarkt in der Markthalle\nFreitag, 18–24 Uhr\nAlte Möbel, Schallplatten, Kleidung und Lampen\nEin Tisch für Verkäufer kostet 20 Euro.\nAnmeldung bis Mittwoch online"
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0013-1",
+				"stem": "Sie räumen Ihren Keller auf und möchten abends gebrauchte Sachen verkaufen. Für einen Platz bezahlen Sie gern etwas.",
+				"answer": 6,
+				"explanation": {
+					"en": "At the night flea market sellers can rent a table for 20 euros; it is on Friday evening.",
+					"hr": "Na noćnom sajmu rabljenih stvari prodavači mogu unajmiti stol za 20 eura; održava se u petak navečer."
+				}
+			},
+			{
+				"id": "a2-match-texts-0013-2",
+				"stem": "Ihr Balkon ist ganz leer, und Sie möchten ihn grün machen.",
+				"answer": 0,
+				"explanation": {
+					"en": "The plant market sells flowers, herbs and small trees for balconies.",
+					"hr": "Sajam bilja prodaje cvijeće, začinsko bilje i mala stabla za balkone."
+				}
+			},
+			{
+				"id": "a2-match-texts-0013-3",
+				"stem": "Ihr Sohn ist elf und möchte seine alten Spielsachen selbst verkaufen.",
+				"answer": 4,
+				"explanation": {
+					"en": "At the children's flea market only children between 8 and 13 sell their things.",
+					"hr": "Na dječjem sajmu rabljenih stvari svoje stvari prodaju samo djeca između 8 i 13 godina."
+				}
+			},
+			{
+				"id": "a2-match-texts-0013-4",
+				"stem": "Sie können nur am Donnerstag nach 15 Uhr einkaufen und möchten Lebensmittel direkt vom Bauernhof.",
+				"answer": 2,
+				"explanation": {
+					"en": "The organic market is on Thursday from 14 to 19 o'clock with products from farms. The weekly market is only on Wednesday and Saturday mornings.",
+					"hr": "Eko-tržnica je u četvrtak od 14 do 19 sati s proizvodima s farmi. Tjedna tržnica je samo srijedom i subotom ujutro."
+				}
+			},
+			{
+				"id": "a2-match-texts-0013-5",
+				"stem": "Sie suchen im Dezember Geschenke für Ihre Familie und möchten abends noch etwas Warmes trinken.",
+				"answer": 5,
+				"explanation": {
+					"en": "The Christmas market runs until 23 December, open until 21 o'clock, with presents and hot drinks.",
+					"hr": "Božićni sajam traje do 23. prosinca, otvoren je do 21 sat, a ima poklone i topla pića."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-match-texts-0014",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Naturkundemuseum\nDinosaurier, Tiere aus aller Welt und Steine\nTäglich 9–17 Uhr\nJeden Samstag um 14 Uhr: Workshop für Kinder ab 6 Jahren\nFamilienkarte 20 Euro",
+			"Freilichtmuseum\nAlte Bauernhäuser, Mühlen und Gärten wie vor 200 Jahren\nVon April bis Oktober, täglich 9–18 Uhr\nGroße Wiese für ein Picknick\nHunde an der Leine sind erlaubt.",
+			"Fotomuseum: „Menschen in Istanbul“\nFotos aus den letzten 50 Jahren\nNoch bis zum 30. April\nMontag bis Freitag 12–20 Uhr\nStudenten zahlen nur 3 Euro.",
+			"Stadtmuseum\nDie Geschichte unserer Stadt in 800 Jahren\nFür Gruppen gibt es Führungen auf Deutsch, Englisch und Türkisch, bitte vorher anmelden.\nMittwoch bis Sonntag 11–17 Uhr\nEintritt 5 Euro",
+			"Kunstmuseum am Fluss\nBilder von Malerinnen und Malern von 1900 bis heute\nDienstag bis Sonntag 10–18 Uhr, donnerstags bis 21 Uhr\nAm Mittwoch zahlen Schüler und Studenten nur 2 Euro.\nCafé mit Terrasse im Haus",
+			"Technikmuseum\nAlte Autos, Flugzeuge und Lokomotiven\nDienstag bis Sonntag 9–18 Uhr, montags geschlossen\nViele Maschinen dürfen Kinder selbst ausprobieren.\nErwachsene 12 Euro, Kinder 6 Euro",
+			"Spielzeugmuseum\nPuppen, Eisenbahnen und Spiele aus 150 Jahren\nNur am Wochenende geöffnet, 10–16 Uhr\nFür Erwachsene und Kinder\nIm Museumsladen gibt es Spielzeug aus Holz."
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0014-1",
+				"stem": "Sie malen selbst gern und möchten am Donnerstag um 19 Uhr Bilder von bekannten Malern sehen.",
+				"answer": 4,
+				"explanation": {
+					"en": "The art museum shows paintings and is open until 21 o'clock on Thursdays. The photo museum shows photographs, not paintings.",
+					"hr": "Muzej umjetnosti izlaže slike i četvrtkom radi do 21 sat. Muzej fotografije izlaže fotografije, a ne slike."
+				}
+			},
+			{
+				"id": "a2-match-texts-0014-2",
+				"stem": "Sie möchten mit Ihrem Hund einen Ausflug machen und sehen, wie die Leute früher auf dem Land gelebt haben.",
+				"answer": 1,
+				"explanation": {
+					"en": "The open-air museum shows old farmhouses as they were 200 years ago, and dogs on a lead are allowed.",
+					"hr": "Muzej na otvorenom prikazuje stare seoske kuće kakve su bile prije 200 godina, a psi na uzici su dopušteni."
+				}
+			},
+			{
+				"id": "a2-match-texts-0014-3",
+				"stem": "Ihr Deutschkurs möchte zusammen hören, wie die Stadt früher war. Jemand soll Ihnen alles erklären.",
+				"answer": 3,
+				"explanation": {
+					"en": "The city museum is about the history of the town and offers guided tours for groups.",
+					"hr": "Gradski muzej govori o povijesti grada i nudi vodstva za grupe."
+				}
+			},
+			{
+				"id": "a2-match-texts-0014-4",
+				"stem": "Ihr Sohn ist acht und interessiert sich für die Natur. Am Samstagnachmittag möchte er mit anderen Kindern etwas selbst machen.",
+				"answer": 0,
+				"explanation": {
+					"en": "The natural history museum has a workshop for children from 6 every Saturday at 14 o'clock.",
+					"hr": "Prirodoslovni muzej svake subote u 14 sati ima radionicu za djecu od 6 godina."
+				}
+			},
+			{
+				"id": "a2-match-texts-0014-5",
+				"stem": "Sie möchten am Sonntag mit Ihrer Mutter altes Spielzeug ansehen und danach für Ihren kleinen Sohn ein Holzauto kaufen.",
+				"answer": 6,
+				"explanation": {
+					"en": "The toy museum is open at the weekend and its shop sells wooden toys.",
+					"hr": "Muzej igračaka radi vikendom, a u njegovoj trgovini prodaju se drvene igračke."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-match-texts-0015",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Ferienwohnung am See\nZwei Schlafzimmer, Küche, Terrasse mit Blick auf das Wasser\nNur ab 7 Nächten zu mieten\n95 Euro pro Nacht\nKeine Haustiere, Rauchen verboten",
+			"Businesshotel Messe\nModerne Zimmer mit Schreibtisch\nKonferenzräume für 10 bis 100 Personen\n5 Minuten zum Messegelände\nEinzelzimmer 110 Euro, Frühstück schon ab 6 Uhr",
+			"Hotel Stadtmitte\nZimmer ohne Stufen und mit großem Bad, auch für Gäste im Rollstuhl\nAufzug in alle Etagen\nMuseen und Theater sind zu Fuß erreichbar.\nDoppelzimmer mit Frühstück 120 Euro",
+			"Hostel Downtown\nBetten im Mehrbettzimmer ab 25 Euro pro Nacht\nGemeinsame Küche, Waschmaschine, kostenloses WLAN\nDirekt am Hauptbahnhof\nIdeal für junge Leute, die viel reisen",
+			"Familienhotel Seestern\nDirekt am Strand der Nordsee\nFamilienzimmer für 2 Erwachsene und bis zu 3 Kinder\nKinderbetreuung jeden Tag von 9 bis 17 Uhr\nKinder unter 6 Jahren schlafen kostenlos.",
+			"Hotel Bergblick\nRuhige Zimmer mit Blick auf die Alpen\nSauna und Schwimmbad im Haus\nDoppelzimmer mit Frühstück ab 140 Euro\nWir holen Sie kostenlos vom Bahnhof ab.",
+			"Pension Lindenhof\nKleine Familienpension auf dem Land mit 8 Zimmern\nHunde sind herzlich willkommen!\nDoppelzimmer 75 Euro, Frühstück 10 Euro extra\nFahrräder können Sie bei uns leihen."
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0015-1",
+				"stem": "Sie sind 19, reisen allein durch Europa und haben wenig Geld.",
+				"answer": 3,
+				"explanation": {
+					"en": "The hostel has beds from 25 euros a night and is ideal for young travellers.",
+					"hr": "Hostel ima krevete od 25 eura po noći i idealan je za mlade putnike."
+				}
+			},
+			{
+				"id": "a2-match-texts-0015-2",
+				"stem": "Sie verreisen mit Ihrem Hund und möchten in einem ruhigen Dorf übernachten.",
+				"answer": 6,
+				"explanation": {
+					"en": "Pension Lindenhof is in the countryside and dogs are welcome.",
+					"hr": "Pansion Lindenhof je na selu i psi su dobrodošli."
+				}
+			},
+			{
+				"id": "a2-match-texts-0015-3",
+				"stem": "Sie möchten mit Ihren drei Kindern Urlaub am Meer machen und auch mal ein paar Stunden ohne die Kinder sein.",
+				"answer": 4,
+				"explanation": {
+					"en": "The family hotel is on the North Sea beach and looks after children every day from 9 to 17 o'clock.",
+					"hr": "Obiteljski hotel je na plaži Sjevernog mora i svaki dan od 9 do 17 sati čuva djecu."
+				}
+			},
+			{
+				"id": "a2-match-texts-0015-4",
+				"stem": "Ihr Vater kann nicht laufen und braucht in der Stadt ein Zimmer ohne Treppen.",
+				"answer": 2,
+				"explanation": {
+					"en": "Hotel Stadtmitte has rooms without steps, also for guests in a wheelchair, and a lift.",
+					"hr": "Hotel Stadtmitte ima sobe bez stepenica, i za goste u invalidskim kolicima, te dizalo."
+				}
+			},
+			{
+				"id": "a2-match-texts-0015-5",
+				"stem": "Sie möchten ein Wochenende in den Bergen verbringen, sich erholen und schwimmen gehen.",
+				"answer": 5,
+				"explanation": {
+					"en": "Hotel Bergblick has a view of the Alps and a swimming pool in the house.",
+					"hr": "Hotel Bergblick ima pogled na Alpe i bazen u hotelu."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-match-texts-0016",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Vorlesestunde für Kinder\nJeden Mittwoch um 16 Uhr in der Kinderbibliothek\nFür Kinder von 3 bis 6 Jahren\nDanach malen wir zusammen Bilder zur Geschichte.\nKeine Anmeldung nötig",
+			"Stadtbibliothek: Ihr Bibliotheksausweis\nErwachsene zahlen 15 Euro im Jahr, Kinder und Jugendliche bis 18 Jahre nichts.\nSie können Bücher, Filme und Spiele drei Wochen lang ausleihen.\nBitte bringen Sie Ihren Personalausweis mit.",
+			"E-Books und Hörbücher\nMit Ihrem Bibliotheksausweis laden Sie E-Books und Hörbücher kostenlos auf Ihr Handy oder Tablet, Tag und Nacht.\nHilfe bei der Anmeldung: montags 10–12 Uhr",
+			"Der Bücherbus\nJeden Dienstag von 14 bis 15 Uhr kommt der Bücherbus in die Dörfer Altdorf und Neudorf.\nSie können dort Bücher ausleihen und zurückgeben.\nBücher bestellen: Tel. 0621 334455",
+			"Lernplätze im 3. Stock\nRuhige Arbeitsplätze mit Steckdose und WLAN\nMontag bis Samstag 9–22 Uhr\nBitte nicht laut sprechen und nicht telefonieren.\nMan kann keine Plätze reservieren.",
+			"Sprachcafé in der Bibliothek\nDeutsch sprechen in einer gemütlichen Gruppe\nJeden Donnerstag, 18–19.30 Uhr\nFür alle, die schon etwas Deutsch können\nKaffee und Tee sind kostenlos.",
+			"Spieleabend in der Bibliothek\nBrettspiele und Kartenspiele für Jugendliche und Erwachsene\nJeden ersten Freitag im Monat, 19–22 Uhr\nWir haben über 300 Spiele.\nEintritt frei"
+		],
+		"questions": [
+			{
+				"id": "a2-match-texts-0016-1",
+				"stem": "Sie wohnen in einem kleinen Dorf und haben kein Auto, um in die Stadt zu fahren.",
+				"answer": 3,
+				"explanation": {
+					"en": "The book bus comes to the villages every Tuesday.",
+					"hr": "Bibliobus svakog utorka dolazi u sela."
+				}
+			},
+			{
+				"id": "a2-match-texts-0016-2",
+				"stem": "Ihr Deutsch soll besser werden, und Sie möchten dabei neue Leute kennenlernen.",
+				"answer": 5,
+				"explanation": {
+					"en": "In the language café people speak German together in a group.",
+					"hr": "U jezičnom kafiću ljudi zajedno razgovaraju na njemačkom u grupi."
+				}
+			},
+			{
+				"id": "a2-match-texts-0016-3",
+				"stem": "Sie schreiben bald eine Prüfung und brauchen abends einen ruhigen Ort zum Lernen.",
+				"answer": 4,
+				"explanation": {
+					"en": "The study places are quiet and open until 22 o'clock.",
+					"hr": "Mjesta za učenje su tiha i otvorena do 22 sata."
+				}
+			},
+			{
+				"id": "a2-match-texts-0016-4",
+				"stem": "Sie fahren jeden Tag lange mit dem Zug und möchten unterwegs Geschichten hören, ohne dafür zu bezahlen.",
+				"answer": 2,
+				"explanation": {
+					"en": "With your library card you can download audiobooks for free.",
+					"hr": "S knjižničnom iskaznicom možete besplatno preuzeti audioknjige."
+				}
+			},
+			{
+				"id": "a2-match-texts-0016-5",
+				"stem": "Ihr Sohn ist vier Jahre alt und hört sehr gern Geschichten.",
+				"answer": 0,
+				"explanation": {
+					"en": "The story hour is for children from 3 to 6 who listen to a story being read aloud.",
+					"hr": "Sat čitanja je za djecu od 3 do 6 godina koja slušaju priču koja im se čita naglas."
+				}
+			}
+		]
+	}
+]

@@ -5,13 +5,20 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## English Starter words (contract 313)
+## English Starter words (contract 314)
 
 - **`starter/stages.json`**: `thresholds`, `finalStage` and `stages` gain `en` (English) with Russian's three stages;
   the reading is the word as it is written, as Malay's (an English front never shows IPA). Two new histories cover
   it.
 - The server's Starter sets gain `starter-en` (163 words of British English, each naming its `en-words` key, with a
   German and a Croatian review gloss).
+## German practice exams: CEFR scoring and notices to match (contract 313)
+
+- **`exam-packs/README.md`**: a paper's `scoring` may be **`cefr`** (vocabulary, grammar and reading, each section
+  out of 100, a pass at 60% of the sections taken; no writing section; choices marked a, b, c), and an exam event
+  writes it like `hsk`. The new bank type **`match-texts`** (reading: short notices or ads, and situations that each
+  fit one of them). A gap `（　　）` is drawn as a blank line outside Japanese, Chinese and Korean stems.
+  **`exam-packs/items.json`**: a valid `match-texts` case and two refused ones. The first such pack is `de-exam-a1`.
 
 ## The `print` bridge feature (contract 312)
 
