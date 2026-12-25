@@ -4,15 +4,11 @@ import (
 	"archive/zip"
 	"bufio"
 	"bytes"
-	"context"
-	"crypto/sha256"
-	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
 	"os"
-	"sort"
 	"strconv"
 	"strings"
 	"time"
@@ -152,6 +148,51 @@ func Open(path string) (*Archive, error) {
 }
 
 func (a *Archive) validate() error {
+	if err := a.checkMembers(); err != nil {
+		return err
+	}
+	listed, err := a.readManifest()
+	if err != nil {
+		return err
+	}
+	v := &entryReader{a: a, listed: listed}
+	wsIDs, bookIDs, err := v.readJSONFiles()
+	if err != nil {
+		return err
+	}
+	counts := map[string]int{"workspaces": len(a.Workspaces), "books": len(a.Books)}
+	a.indexParts()
+	if counts["events"], err = v.checkEvents(wsIDs); err != nil {
+		return err
+	}
+	if err := v.checkLines(wsIDs, bookIDs, counts); err != nil {
+		return err
+	}
+	if err := v.checkBookFiles(bookIDs); err != nil {
+		return err
+	}
+	if counts["avatar"], err = v.checkAvatar(); err != nil {
+		return err
+	}
+	// counts of the manifest must equal what was read
+	for k, n := range counts {
+		if a.Manifest.Counts[k] != n {
+			return invalid("the manifest count of %s does not match the archive", k)
+		}
+	}
+	for k := range a.Manifest.Counts {
+		if _, ok := counts[k]; !ok {
+			return invalid("the manifest has a count this format does not have")
+		}
+	}
+	a.Total = v.total
+	return nil
+}
+
+// checkMembers checks the zip's member list: only names of the format, each
+// once, none encrypted or compressed in another way, and the intake's
+// archive rules.
+func (a *Archive) checkMembers() error {
 	if len(a.zr.File) > capEntries {
 		return tooLarge("the archive has more than %d entries", capEntries)
 	}
@@ -186,297 +227,6 @@ func (a *Archive) validate() error {
 		}
 		return invalid("the archive is damaged or truncated")
 	}
-	mf, ok := a.files[NameManifest]
-	if !ok {
-		return invalid("manifest.json is missing")
-	}
-	raw, err := a.readAll(mf, capManifest, "manifest.json", nil)
-	if err != nil {
-		return err
-	}
-	var head struct {
-		Format        string          `json:"format"`
-		FormatVersion json.RawMessage `json:"formatVersion"`
-	}
-	if json.Unmarshal(raw, &head) != nil || head.Format != FormatName {
-		return invalid("this is not a qinqin personal backup")
-	}
-	if string(bytes.TrimSpace(head.FormatVersion)) != strconv.Itoa(FormatVersion) {
-		return &InvalidError{Code: CodeVersion, Detail: "this backup has a format version this server cannot read"}
-	}
-	if err := decodeStrict(raw, &a.Manifest); err != nil {
-		return invalid("manifest.json is malformed")
-	}
-	listed := map[string]FileEntry{}
-	for _, fe := range a.Manifest.Files {
-		if _, dup := listed[fe.Name]; dup || fe.Name == NameManifest {
-			return invalid("the manifest lists an entry twice")
-		}
-		if _, present := a.files[fe.Name]; !present {
-			return invalid("the manifest lists an entry the archive does not hold")
-		}
-		listed[fe.Name] = fe
-	}
-	for name := range a.files {
-		if _, ok := listed[name]; !ok && name != NameManifest {
-			return invalid("an archive entry is not listed in the manifest")
-		}
-	}
-	if a.Manifest.Counts["events"] > capEvents {
-		return &InvalidError{Code: CodeTooManyEvents, Detail: fmt.Sprintf("the backup holds more than %d study events", capEvents)}
-	}
-	var total int64
-	hashed := func(name string) (*hashingReader, error) {
-		f := a.files[name]
-		rc, err := f.Open()
-		if err != nil {
-			return nil, zipErr(err)
-		}
-		return &hashingReader{rc: rc, h: sha256.New(), c: &capReader{r: nil, max: perEntryCap(name), total: &total, what: name}}, nil
-	}
-	finish := func(name string, hr *hashingReader) error {
-		hr.rc.Close()
-		fe := listed[name]
-		if hr.c.n != fe.Bytes || hex.EncodeToString(hr.h.Sum(nil)) != fe.SHA256 {
-			return invalid("an entry does not match the manifest checksum")
-		}
-		a.sizes[name] = hr.c.n
-		return nil
-	}
-	// A reader for a validated entry: caps first, hash on the side.
-	read := func(name string, fn func(io.Reader) error) error {
-		if _, present := a.files[name]; !present {
-			return nil
-		}
-		hr, err := hashed(name)
-		if err != nil {
-			return err
-		}
-		hr.c.r = hr.rc
-		if err := fn(io.TeeReader(hr.c, hr.h)); err != nil {
-			hr.rc.Close()
-			if hr.c.over != nil {
-				err = hr.c.over
-			}
-			return zipErr(err)
-		}
-		// drain what the parser left (e.g. a trailing newline) so the hash covers every byte
-		if _, err := io.Copy(io.Discard, io.TeeReader(hr.c, hr.h)); err != nil {
-			hr.rc.Close()
-			return zipErr(err)
-		}
-		return finish(name, hr)
-	}
-	jsonArray := func(name string, v any) error {
-		if _, present := a.files[name]; !present {
-			return invalid("%s is missing", name)
-		}
-		return read(name, func(r io.Reader) error {
-			dec := json.NewDecoder(r)
-			dec.DisallowUnknownFields()
-			if err := dec.Decode(v); err != nil {
-				var ie *InvalidError
-				if errors.As(err, &ie) {
-					return err
-				}
-				return invalid("%s is malformed", name)
-			}
-			if _, err := dec.Token(); err != io.EOF {
-				return invalid("%s has trailing data", name)
-			}
-			return nil
-		})
-	}
-	if err := jsonArray(NameAccount, &a.Account); err != nil {
-		return err
-	}
-	if err := a.checkAccount(); err != nil {
-		return err
-	}
-	if err := jsonArray(NameWorkspaces, &a.Workspaces); err != nil {
-		return err
-	}
-	wsIDs, err := a.checkWorkspaces()
-	if err != nil {
-		return err
-	}
-	if err := jsonArray(NameBooks, &a.Books); err != nil {
-		return err
-	}
-	bookIDs, err := a.checkBooks(wsIDs)
-	if err != nil {
-		return err
-	}
-	if err := jsonArray(NameRefEntries, &a.Entries); err != nil {
-		return err
-	}
-	if err := jsonArray(NameRefDicts, &a.Dicts); err != nil {
-		return err
-	}
-	if err := jsonArray(NameRefSentences, &a.SentRefs); err != nil {
-		return err
-	}
-	if err := a.checkRefs(); err != nil {
-		return err
-	}
-	counts := map[string]int{"workspaces": len(a.Workspaces), "books": len(a.Books)}
-	// events (sorted names: the iteration order is the name order)
-	a.parts = map[string][]string{}
-	for name := range a.files {
-		if k, _, _ := KnownName(name); k == KindPart {
-			fam := FamilyOf(name)
-			a.parts[fam] = append(a.parts[fam], name)
-		}
-	}
-	for _, names := range a.parts {
-		sort.Strings(names)
-	}
-	evCount := 0
-	for _, name := range a.parts[FamEvents] {
-		n := 0
-		err := read(name, func(r io.Reader) error {
-			return scanLines(r, name, func(b []byte) error {
-				var e Event
-				if err := decodeStrict(b, &e); err != nil {
-					return invalid("%s holds a malformed line", name)
-				}
-				n++
-				if evCount+n > capEvents {
-					return &InvalidError{Code: CodeTooManyEvents, Detail: fmt.Sprintf("the backup holds more than %d study events", capEvents)}
-				}
-				return checkEvent(e, wsIDs)
-			})
-		})
-		if err != nil {
-			return err
-		}
-		if n > EventsPerFile {
-			return invalid("%s holds too many events", name)
-		}
-		evCount += n
-	}
-	counts["events"] = evCount
-	seenRows := map[string]struct{}{}
-	n, err := a.countLines(read, NameRows, func(b []byte) error {
-		var r Row
-		if err := decodeStrict(b, &r); err != nil {
-			return invalid("%s holds a malformed line", NameRows)
-		}
-		return checkRow(r, wsIDs, seenRows)
-	})
-	if err != nil {
-		return err
-	}
-	counts["rows"] = n
-	seenEdit := map[int64]struct{}{}
-	if counts["overlays"], err = a.countLines(read, NameOverlays, func(b []byte) error {
-		var o Overlay
-		if err := decodeStrict(b, &o); err != nil || o.EntryID <= 0 {
-			return invalid("%s holds a malformed line", NameOverlays)
-		}
-		if _, dup := seenEdit[o.EntryID]; dup {
-			return invalid("%s names an entry twice", NameOverlays)
-		}
-		seenEdit[o.EntryID] = struct{}{}
-		return nil
-	}); err != nil {
-		return err
-	}
-	seenSent := map[int64]struct{}{}
-	aiPerEntry := map[int64]int{}
-	if counts["sentences"], err = a.countLines(read, NameSentences, func(b []byte) error {
-		var s OwnSentence
-		if !ownSentenceLineOK(b) || decodeStrict(b, &s) != nil {
-			return invalid("%s holds a malformed line", NameSentences)
-		}
-		if _, dup := seenSent[s.ID]; dup {
-			return invalid("%s names a sentence twice", NameSentences)
-		}
-		if src := s.Source; src != nil && src.BookID != nil && !bookIDs[*src.BookID] {
-			return invalid("%s holds a source of a book the archive does not have", NameSentences)
-		}
-		seenSent[s.ID] = struct{}{}
-		if s.AI != nil {
-			if aiPerEntry[s.EntryID]++; aiPerEntry[s.EntryID] > sentences.MaxKeptPerEntry {
-				return invalid("%s holds more than %d AI examples of one entry", NameSentences, sentences.MaxKeptPerEntry)
-			}
-		}
-		return nil
-	}); err != nil {
-		return err
-	}
-	seenMark := map[string]struct{}{}
-	if counts["bookmarks"], err = a.countLines(read, NameBookmarks, func(b []byte) error {
-		var m Bookmark
-		if err := decodeStrict(b, &m); err != nil || !bookIDs[m.BookID] || m.Position == "" || len(m.Position) > 64 || len(m.Label) > 1024 {
-			return invalid("%s holds a malformed line", NameBookmarks)
-		}
-		k := strconv.FormatInt(m.BookID, 10) + "|" + m.Position
-		if _, dup := seenMark[k]; dup {
-			return invalid("%s holds a bookmark twice", NameBookmarks)
-		}
-		seenMark[k] = struct{}{}
-		return nil
-	}); err != nil {
-		return err
-	}
-	if counts["highlights"], err = a.countLines(read, NameHighlights, func(b []byte) error {
-		var h Highlight
-		if err := decodeStrict(b, &h); err != nil || !bookIDs[h.BookID] || h.Chapter < 0 || h.Paragraph < 0 ||
-			h.StartCP < 0 || h.EndCP < h.StartCP || len(h.Text) > 65536 || len(h.Note) > 65536 || len(h.Color) > 32 {
-			return invalid("%s holds a malformed line", NameHighlights)
-		}
-		return nil
-	}); err != nil {
-		return err
-	}
-	// book content: only for books listed in books.json, decoded chapter by
-	// chapter as the reader's chapter list within the EPUB import's limits
-	for name := range a.files {
-		kind, id, _ := KnownName(name)
-		if kind != KindBook {
-			continue
-		}
-		if !bookIDs[id] {
-			return invalid("a book file belongs to no book of the archive")
-		}
-		if err := read(name, func(r io.Reader) error { return checkBookStream(r, name) }); err != nil {
-			return err
-		}
-		a.bookFiles[id] = true
-	}
-	// the profile picture: read within its cap and checked exactly like an
-	// upload; only the re-encoded files are ever written
-	counts["avatar"] = 0
-	if _, ok := a.files[NameAvatar]; ok {
-		var pic []byte
-		if err := read(NameAvatar, func(r io.Reader) error {
-			b, err := io.ReadAll(r)
-			pic = b
-			return err
-		}); err != nil {
-			return err
-		}
-		// Decoded in one of the server's shared decode slots, like an upload.
-		img, err := avatar.Normalize(context.Background(), pic)
-		if err != nil {
-			return invalid("%s is not a usable picture", NameAvatar)
-		}
-		a.Avatar = &img
-		counts["avatar"] = 1
-	}
-	// counts of the manifest must equal what was read
-	for k, v := range counts {
-		if a.Manifest.Counts[k] != v {
-			return invalid("the manifest count of %s does not match the archive", k)
-		}
-	}
-	for k := range a.Manifest.Counts {
-		if _, ok := counts[k]; !ok {
-			return invalid("the manifest has a count this format does not have")
-		}
-	}
-	a.Total = total
 	return nil
 }
 
