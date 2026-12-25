@@ -516,6 +516,14 @@ func TestSenseOrder(t *testing.T) {
 			},
 			Translations: []kTranslation{{Code: "de", Word: "Spieler", Sense: "(card games) fish who plays poorly"}},
 		}, []string{"Spieler", "Hund"}},
+		{"a dated first sense is not the first", kEntry{
+			Senses: []kSense{
+				{Glosses: []string{"A young unmarried male servant."}, Tags: []string{"obsolete"}},
+				{Glosses: []string{"A male child."}, Translations: []kTranslation{{Code: "de", Word: "Junge"}}},
+				{Glosses: []string{"A waiter or servant."}},
+			},
+			Translations: []kTranslation{{Code: "de", Word: "Kellner", Sense: "waiter or servant at table"}},
+		}, []string{"Junge", "Kellner"}},
 		{"a generic head noun is no shared word", kEntry{
 			Senses:       []kSense{{Glosses: []string{"A person who fishes."}}, {Glosses: []string{"(slang) A gullible person."}, Translations: []kTranslation{{Code: "de", Word: "Trottel"}}}},
 			Translations: []kTranslation{{Code: "de", Word: "Gimpel", Sense: "gullible person"}},

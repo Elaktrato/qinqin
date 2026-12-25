@@ -469,15 +469,21 @@ func tableLabelWords(label string) map[string]bool {
 // a table moves to the first sense.
 var genericWords = map[string]bool{"person": true, "people": true, "thing": true, "things": true, "act": true, "state": true, "quality": true, "kind": true, "type": true, "part": true, "used": true, "any": true}
 
-// firstPlainSense is the index of the page's first sense the words keep (not a form, an alternative spelling or a
-// misspelling, and with a gloss: words.go), len(senses) when there is none.
+// firstPlainSense is the index of the page's first sense the words keep and show first: not a form, an alternative
+// spelling or a misspelling, with a gloss (words.go), and not dated (obsolete, archaic and the like, which the words
+// drop: finish) unless every such sense is; len(senses) when there is none.
 func firstPlainSense(senses []kSense) int {
+	plain := len(senses)
 	for i, s := range senses {
-		if len(s.AltOf) == 0 && len(s.FormOf) == 0 && !hasAny(s.Tags, []string{"alt-of", "form-of", "misspelling"}) && glossOf(s) != "" {
+		if len(s.AltOf) > 0 || len(s.FormOf) > 0 || hasAny(s.Tags, []string{"alt-of", "form-of", "misspelling"}) || glossOf(s) == "" {
+			continue
+		}
+		if !dated(s.Tags) {
 			return i
 		}
+		plain = min(plain, i)
 	}
-	return len(senses)
+	return plain
 }
 
 // hasWantedTable says whether wiktextract attached a translation table with a German or Croatian line to the sense.
