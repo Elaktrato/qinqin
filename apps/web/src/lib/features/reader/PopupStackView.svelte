@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
 	import { useSession } from '#lib/context/context.ts';
-	import { aiOn } from '#lib/features/index.ts';
+	import { aiReady } from '#lib/features/aiReady.svelte.ts';
 	import { PHONE_MEDIA_QUERY } from '#lib/frame/breakpoint.ts';
 	import ExplainSheet from './ExplainSheet.svelte';
 	import LookupSheet from './LookupSheet.svelte';
@@ -17,8 +17,9 @@
 	// own "show more" state. On the phone frame (lib/frame/breakpoint.ts) the
 	// root frame is a bottom sheet instead (LookupSheet); nested frames need
 	// a mouse and keep the popup path. A finger or pen selection brings up the
-	// selection bar (PickedBar) instead of a lookup. With an `explainer` (the Reader) and the learner's AI on and
-	// available, the bar and the root popup offer Explain this sentence: the lookup closes and ExplainSheet opens.
+	// selection bar (PickedBar) instead of a lookup. With an `explainer` (the Reader) and the session's AI ready
+	// (aiReady: the AI switch on and an AI key that works now), the bar and the root popup offer Explain this
+	// sentence: the lookup closes and ExplainSheet opens.
 	let {
 		lookup,
 		studyWorkspaceId = null,
@@ -34,18 +35,9 @@
 	} = $props();
 
 	const session = useSession();
-	// The AI status, read when the reader opens and again when the device comes back online.
-	$effect(() => {
-		const ex = explainer;
-		if (!ex) return;
-		const check = (): void => void ex.check();
-		untrack(check);
-		window.addEventListener('online', check);
-		return () => window.removeEventListener('online', check);
-	});
 	const explain = $derived.by(() => {
 		const ex = explainer;
-		if (!ex || !ex.available || !aiOn(session.features.list)) return null;
+		if (!ex || !aiReady(session)) return null;
 		return (sentence: string): void => {
 			lookup.close();
 			// The page's selection goes too: the phone's own handles and Copy menu do not stay over the sheet.

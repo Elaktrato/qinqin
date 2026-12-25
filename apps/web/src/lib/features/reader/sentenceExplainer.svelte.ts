@@ -2,7 +2,6 @@
 // selection bar and the lookup open it on the sentence around the selection or the word; ExplainSheet shows it. The
 // answer is the learner's AI provider's, saved on the server, so opening the same sentence again costs nothing.
 import { errorText } from '#lib/api/apiErrors.ts';
-import { getAiStatus } from '#lib/api/ai.ts';
 import { explainSentence, type SentenceExplanation } from '#lib/api/explain.ts';
 import { getJournalSettings } from '#lib/features/journal/store.ts';
 import { t } from '#lib/i18n/index.ts';
@@ -16,7 +15,6 @@ export interface ExplainerOptions {
 	workspaceId: () => number | null;
 	/** The calls it makes (injected for tests). */
 	ask?: typeof explainSentence;
-	status?: typeof getAiStatus;
 	settings?: typeof getJournalSettings;
 }
 
@@ -30,8 +28,6 @@ export class SentenceExplainer {
 	answer = $state.raw<SentenceExplanation | null>(null);
 	busy = $state(false);
 	error = $state('');
-	/** Whether the learner's AI can answer (the AI status says available); the action shows only then. */
-	available = $state(false);
 	#opts: ExplainerOptions;
 	/** Bumped on every open and close: an answer for an older request is dropped. */
 	#asked = 0;
@@ -40,15 +36,6 @@ export class SentenceExplainer {
 
 	constructor(opts: ExplainerOptions) {
 		this.#opts = opts;
-	}
-
-	/** Reads the AI status once (signed out, offline or an old server: not available). */
-	async check(): Promise<void> {
-		try {
-			this.available = (await (this.#opts.status ?? getAiStatus)()).available;
-		} catch {
-			this.available = false;
-		}
 	}
 
 	open(sentence: string): void {

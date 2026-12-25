@@ -74,23 +74,6 @@ describe('SentenceExplainer', () => {
 		await vi.waitFor(() => expect(failing.ask).toHaveBeenCalledTimes(2));
 		expect(failing.ask).toHaveBeenLastCalledWith('ja', '水。', 'de', false);
 	});
-
-	it('is available only when the AI status says so', async () => {
-		const ex = new SentenceExplainer({
-			language: () => 'ja',
-			workspaceId: () => null,
-			status: vi.fn(async () => ({ available: true }) as never)
-		});
-		await ex.check();
-		expect(ex.available).toBe(true);
-		const off = new SentenceExplainer({
-			language: () => 'ja',
-			workspaceId: () => null,
-			status: vi.fn(async () => Promise.reject(new Error('offline')))
-		});
-		await off.check();
-		expect(off.available).toBe(false);
-	});
 });
 
 describe('SentenceExplainer without the journal settings', () => {
