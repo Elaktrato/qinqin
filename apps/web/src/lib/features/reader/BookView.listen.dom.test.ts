@@ -143,7 +143,7 @@ afterEach(() => {
 
 const live = () => document.querySelector<HTMLElement>('.visually-hidden[aria-live]:last-of-type')?.textContent ?? '';
 
-const cover = () => document.querySelector<HTMLElement>('.listen-cover');
+const cover = () => document.querySelector<HTMLElement>('.chapter-text');
 
 describe('BookView listen first', () => {
 	it('reads the chapter from its start with the text hidden, stops at its end and goes to the questions', async () => {
