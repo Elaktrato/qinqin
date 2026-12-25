@@ -1,0 +1,1122 @@
+[
+	{
+		"id": "b2-medium-text-0001",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Tante Renate,\n\nseit fast drei Monaten lebe ich jetzt in Porto, und heute habe ich endlich einen ruhigen Sonntag gefunden, um dir ausführlich zu schreiben. Du hattest mich ja vor meiner Abreise gewarnt, dass die ersten Wochen im Ausland anstrengend sein können – und du hattest recht. Die Wohnung, die mir die Universität vermittelt hatte, lag so weit außerhalb, dass ich jeden Tag fast eine Stunde mit dem Bus unterwegs war. Nach einem Monat habe ich deshalb ein Zimmer in einer WG in der Altstadt gesucht. Es ist zwar kleiner und etwas teurer, aber dafür kann ich zu Fuß zur Fakultät gehen.\n\nWas mich am meisten überrascht hat, ist das Studium selbst. Ich hatte erwartet, dass die Seminare ähnlich ablaufen wie in Münster. Stattdessen wird hier viel mehr in Gruppen gearbeitet, und fast jede Woche muss ein Zwischenergebnis präsentiert werden. Anfangs fand ich das stressig, vor allem weil mein Portugiesisch noch lange nicht ausreichte, um spontan zu diskutieren. Meine Kommilitonen waren aber sehr geduldig und haben mir oft geholfen, wenn mir ein Wort fehlte. Inzwischen traue ich mich sogar, in den Sitzungen Fragen zu stellen.\n\nNatürlich gibt es auch Dinge, die ich vermisse: unser gemeinsames Frühstück am Wochenende zum Beispiel und, ehrlich gesagt, auch ein ordentliches Vollkornbrot. Dafür habe ich gelernt, wie entspannt man einen Abend verbringen kann, ohne ständig auf die Uhr zu schauen. Hier isst kaum jemand vor neun Uhr zu Abend.\n\nMein Aufenthalt war ursprünglich nur für ein Semester geplant. Mittlerweile überlege ich aber ernsthaft, ihn um ein weiteres Semester zu verlängern. Meine Betreuerin in Münster hätte nichts dagegen, sofern ich hier die nötigen Kurse belegen kann. Bevor ich mich entscheide, möchte ich allerdings mit Mama und Papa sprechen, denn finanziell wäre das ohne ihre Unterstützung kaum möglich.\n\nIch melde mich bald wieder. Pass gut auf dich auf!\n\nDeine Lena"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0001-1",
+				"stem": "Warum ist Lena nach einem Monat umgezogen?",
+				"choices": [
+					"Der Weg von ihrer ersten Wohnung zur Uni dauerte zu lange.",
+					"Das Zimmer in der Altstadt war billiger als die erste Wohnung.",
+					"Die Universität hatte ihr die erste Wohnung gekündigt."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Her first flat was so far out that she spent almost an hour on the bus every day; the new room is actually more expensive.",
+					"hr": "Njezin prvi stan bio je toliko izvan grada da je svaki dan gotovo sat vremena provodila u autobusu; nova je soba zapravo skuplja."
+				}
+			},
+			{
+				"id": "b2-medium-text-0001-2",
+				"stem": "Was hat Lena am Studium in Porto überrascht?",
+				"choices": [
+					"Die Seminare laufen fast genauso ab wie in Münster.",
+					"In den Sitzungen wird kaum diskutiert oder gefragt.",
+					"Man arbeitet oft in Gruppen und stellt regelmäßig Ergebnisse vor."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She writes that there is much more group work and an interim result has to be presented almost every week, unlike what she expected from Münster.",
+					"hr": "Piše da se ondje mnogo više radi u skupinama i da se gotovo svaki tjedan mora predstaviti međurezultat, za razliku od onoga što je očekivala prema Münsteru."
+				}
+			},
+			{
+				"id": "b2-medium-text-0001-3",
+				"stem": "Wie haben Lenas Kommilitonen reagiert, als ihr Portugiesisch noch nicht reichte?",
+				"choices": [
+					"Sie haben ihr geraten, in den Sitzungen keine Fragen zu stellen.",
+					"Sie haben ihre Präsentationen für sie übernommen.",
+					"Sie haben ihr geduldig geholfen, wenn ihr ein Wort fehlte."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The text says her fellow students were very patient and often helped her when a word was missing.",
+					"hr": "U tekstu stoji da su njezini kolege bili vrlo strpljivi i često joj pomagali kad joj je nedostajala neka riječ."
+				}
+			},
+			{
+				"id": "b2-medium-text-0001-4",
+				"stem": "Was will Lena tun, bevor sie ihren Aufenthalt verlängert?",
+				"choices": [
+					"Ihre Betreuerin in Münster von dem Plan überzeugen.",
+					"Mit ihren Eltern sprechen, weil sie deren finanzielle Hilfe braucht.",
+					"Ihre Tante fragen, ob sie ihr Geld leihen kann."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She wants to talk to her parents first, because without their financial support it would hardly be possible; her supervisor would not object anyway.",
+					"hr": "Najprije želi razgovarati s roditeljima jer bez njihove financijske potpore to gotovo ne bi bilo moguće; mentorica se ionako ne bi protivila."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-medium-text-0002",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Vom Schreibtisch an die Hobelbank – ein Jahr danach\n\nVor genau einem Jahr habe ich meinen sicheren Job als Sachbearbeiter bei einer Versicherung gekündigt, um mit 34 eine Ausbildung zum Tischler zu beginnen. Viele von euch haben mir damals geschrieben und gefragt, ob ich verrückt geworden sei. Heute will ich eine ehrliche Bilanz ziehen.\n\nZunächst das Finanzielle, denn danach werde ich am häufigsten gefragt: Als Auszubildender verdiene ich nicht einmal die Hälfte meines früheren Gehalts. Ohne die Ersparnisse, die meine Frau und ich in den letzten Jahren zurückgelegt hatten, wäre der Wechsel nicht möglich gewesen. Wir haben unsere Ausgaben genau geplant und verzichten in diesem Jahr auf einen Urlaub. Das fällt manchmal schwer, aber bereut habe ich die Entscheidung bisher nicht.\n\nKörperlich war der Anfang härter als erwartet. In den ersten Wochen hatte ich abends Rückenschmerzen und war so müde, dass ich gleich nach dem Essen eingeschlafen bin. Inzwischen hat sich mein Körper an die Arbeit gewöhnt. Schwieriger finde ich, dass meine Mitschüler in der Berufsschule größtenteils gerade erst die Schule beendet haben. Mit Anfang zwanzig hat man eben andere Themen. In der Werkstatt dagegen spielt das Alter kaum eine Rolle: Mein Meister schätzt es, dass ich gelernt habe, mit Kunden zu sprechen und Angebote zu kalkulieren. Zu Kundenterminen nimmt er mich deshalb oft mit.\n\nWas mich am meisten erfüllt, ist das Gefühl, am Ende des Tages etwas in der Hand zu haben. Letzte Woche habe ich meinen ersten Esstisch fertiggestellt, der jetzt bei einer Familie in unserer Nachbarschaft steht. Bei der Versicherung hatte ich oft den Eindruck, nur Akten von einem Stapel auf den anderen zu schieben.\n\nWürde ich anderen einen solchen Schritt empfehlen? Nur, wenn sie sich vorher gründlich informieren – am besten durch ein Praktikum, wie ich es damals gemacht habe – und wenn das Geld für die Übergangszeit gesichert ist.\n\nMarek"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0002-1",
+				"stem": "Wie konnte Marek den Wechsel in die Ausbildung finanzieren?",
+				"choices": [
+					"Mit Geld, das er und seine Frau vorher gespart hatten.",
+					"Mit seinem alten Gehalt, das die Versicherung weiterzahlt.",
+					"Mit einem Kredit, den ihm sein Meister gegeben hat."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "He writes that without the savings he and his wife had put aside (\"Ersparnisse\") the change would not have been possible.",
+					"hr": "Piše da promjena ne bi bila moguća bez ušteđevine („Ersparnisse”) koju su on i supruga odvojili posljednjih godina."
+				}
+			},
+			{
+				"id": "b2-medium-text-0002-2",
+				"stem": "Was findet Marek in der Berufsschule schwierig?",
+				"choices": [
+					"Er bekommt dort abends oft Rückenschmerzen.",
+					"Die Lehrer interessieren sich nicht für seine Erfahrung.",
+					"Die meisten Mitschüler sind viel jünger als er."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Most of his classmates have just left school, and in their early twenties they have other topics; the back pain was only at the start of the work.",
+					"hr": "Većina njegovih kolega iz razreda tek je završila školu, a u ranim dvadesetima čovjeka zanimaju druge teme; bolovi u leđima bili su samo na početku rada."
+				}
+			},
+			{
+				"id": "b2-medium-text-0002-3",
+				"stem": "Warum nimmt der Meister Marek oft zu Kundenterminen mit?",
+				"choices": [
+					"Weil Marek älter ist als die anderen Auszubildenden im Betrieb.",
+					"Weil Marek gelernt hat, mit Kunden zu reden und Preise zu berechnen.",
+					"Weil Marek seinen ersten Esstisch selbst verkauft hat."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The master values that Marek can talk to customers and calculate quotes; the text says age hardly plays a role in the workshop.",
+					"hr": "Majstor cijeni to što Marek zna razgovarati s kupcima i izračunati ponude; tekst kaže da dob u radionici gotovo nije važna."
+				}
+			},
+			{
+				"id": "b2-medium-text-0002-4",
+				"stem": "Wie hat sich Marek vor seinem Wechsel über den neuen Beruf informiert?",
+				"choices": [
+					"Er hat sich bei den Lesern seines Blogs erkundigt.",
+					"Er hat vorher ein Praktikum gemacht.",
+					"Er hat einen Abendkurs an der Berufsschule besucht."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "He advises others to get informed first, ideally through an internship, „wie ich es damals gemacht habe“. His readers wrote to him only after his decision, asking if he had gone mad.",
+					"hr": "Drugima savjetuje da se prije informiraju, najbolje kroz praksu, „wie ich es damals gemacht habe”. Čitatelji su mu pisali tek nakon odluke i pitali je li poludio."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-medium-text-0003",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Mitglieder und Unterstützer,\n\nals wir vor zwei Jahren bei der Stadt beantragt haben, die Brachfläche hinter dem alten Busdepot in einen Gemeinschaftsgarten umzuwandeln, hätte kaum jemand gedacht, dass daraus so schnell ein Treffpunkt für das ganze Viertel werden würde. Mit diesem Bericht möchten wir zurückblicken und euch über unsere Pläne für das kommende Jahr informieren.\n\nDie größte Herausforderung am Anfang war der Boden. Eine Untersuchung hatte ergeben, dass er für den Gemüseanbau nicht geeignet ist. Statt das Projekt aufzugeben, haben wir uns für Hochbeete entschieden, die mit frischer Erde gefüllt wurden. Das Holz dafür wurde uns von einem Sägewerk aus der Region kostenlos zur Verfügung gestellt. Inzwischen stehen 38 Beete auf der Fläche, die von Familien, Schulklassen und einer Seniorengruppe gepflegt werden.\n\nBesonders freut uns, wie unterschiedlich die Menschen sind, die mitmachen. Weil viele Gärtnerinnen und Gärtner ihre eigenen Pflanzen und Rezepte mitbringen, wachsen bei uns neben Kartoffeln und Bohnen auch Okra, Koriander und türkische Paprika. Beim Erntefest im September wurde aus all dem ein Buffet für über 150 Gäste gekocht.\n\nNicht alles lief jedoch reibungslos. Im vergangenen Sommer kam es wiederholt zu Streit, weil einige Beete in den Ferien nicht gegossen wurden. Wir haben deshalb einen Gießplan eingeführt, in den sich alle eintragen müssen, die verreisen. Seitdem gibt es deutlich weniger Konflikte.\n\nFür das nächste Jahr haben wir zwei Ziele: Wir wollen einen Regenwassertank anschaffen, damit wir weniger Leitungswasser verbrauchen, und eine Werkzeughütte bauen. Der Tank soll zum Teil über Spenden finanziert werden; für die Hütte haben wir bereits einen Zuschuss vom Bezirk erhalten.\n\nWer Lust hat, sich zu beteiligen, ist herzlich zu unserem offenen Gartentreffen eingeladen, das an jedem ersten Samstag im Monat um 10 Uhr stattfindet.\n\nEuer Vorstand des Vereins Grüne Lücke e. V."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0003-1",
+				"stem": "Warum gibt es in dem Garten Hochbeete?",
+				"choices": [
+					"Weil sich der Boden der Fläche nicht für Gemüse eignet.",
+					"Weil das Sägewerk nur Holz für Hochbeete spenden wollte.",
+					"Weil die Seniorengruppe nicht am Boden arbeiten kann."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A soil test showed that the ground is not suitable for growing vegetables, so the club chose raised beds filled with fresh soil.",
+					"hr": "Ispitivanje je pokazalo da tlo nije prikladno za uzgoj povrća, pa se udruga odlučila za povišene gredice napunjene svježom zemljom."
+				}
+			},
+			{
+				"id": "b2-medium-text-0003-2",
+				"stem": "Warum wachsen im Garten so viele verschiedene Pflanzen?",
+				"choices": [
+					"Die Stadt hat dem Verein Samen aus vielen Ländern geschenkt.",
+					"Die Mitglieder bringen eigene Pflanzen und Rezepte mit.",
+					"Für das Erntefest wurden besondere Sorten bestellt."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The text says that many gardeners bring their own plants and recipes, so okra, coriander and Turkish peppers grow there too.",
+					"hr": "U tekstu stoji da mnogi vrtlari donose vlastite biljke i recepte, pa ondje rastu i bamija, korijander i turska paprika."
+				}
+			},
+			{
+				"id": "b2-medium-text-0003-3",
+				"stem": "Wie hat der Verein auf den Streit im Sommer reagiert?",
+				"choices": [
+					"In den Ferien gießt jetzt die Stadt alle Beete.",
+					"Wer verreist, muss sich jetzt in einen Gießplan eintragen.",
+					"Die Mitglieder dürfen im Sommer nicht mehr verreisen."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "After the quarrels about unwatered beds, the club introduced a watering schedule that everyone who travels must sign up for.",
+					"hr": "Nakon svađa zbog nezalijevanih gredica udruga je uvela raspored zalijevanja u koji se mora upisati svatko tko putuje."
+				}
+			},
+			{
+				"id": "b2-medium-text-0003-4",
+				"stem": "Wie soll der Regenwassertank bezahlt werden?",
+				"choices": [
+					"Ganz mit einem Zuschuss vom Bezirk.",
+					"Mit den Einnahmen vom Erntefest.",
+					"Zum Teil mit Spenden."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The tank is to be financed partly through donations; the grant from the district is for the tool shed.",
+					"hr": "Spremnik se dijelom treba financirati donacijama; potpora četvrti namijenjena je spremištu za alat."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-medium-text-0004",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Sehr geehrter Herr Professor Lindner,\n\nvielleicht erinnern Sie sich noch an mich: Ich habe vor einem Jahr meine Masterarbeit bei Ihnen über die Wartung von Windkraftanlagen geschrieben. Sie hatten mir damals geraten, mich bei Unternehmen an der Küste zu bewerben, und ich möchte Ihnen erzählen, was aus diesem Rat geworden ist.\n\nSeit März nehme ich an einem Traineeprogramm bei einem Hersteller von Windkraftanlagen in Bremerhaven teil. Das Programm dauert achtzehn Monate, in denen ich vier verschiedene Abteilungen kennenlerne. Zurzeit bin ich in der Qualitätssicherung, wo die Bauteile vor der Auslieferung geprüft werden. Dabei merke ich jeden Tag, wie nützlich mir die Methoden sind, die wir in Ihrem Seminar geübt haben – auch wenn ich zugeben muss, dass mir die Statistik damals nicht besonders viel Spaß gemacht hat.\n\nWas mir an der Stelle besonders gefällt, ist die Verantwortung, die man schon früh bekommt. Bereits im zweiten Monat durfte ich ein kleines Projekt leiten, in dem untersucht wurde, warum bestimmte Schrauben häufiger ausgetauscht werden müssen als andere. Die Ergebnisse habe ich vor der Geschäftsführung präsentiert, was mich ehrlich gesagt ziemlich nervös gemacht hat.\n\nWeniger leicht war der Umzug in eine Stadt, in der ich niemanden kannte. Die ersten Wochenenden habe ich fast nur allein verbracht. Inzwischen habe ich über einen Segelverein Anschluss gefunden, und das Leben am Meer gefällt mir immer besser.\n\nIch schreibe Ihnen aber nicht nur, um mich zu bedanken. Unsere Abteilung sucht für das Wintersemester Studierende, die ihre Abschlussarbeit in Zusammenarbeit mit uns schreiben möchten. Falls Sie Interessierte kennen, wäre ich Ihnen dankbar, wenn Sie ihnen meine Kontaktdaten weitergeben könnten.\n\nMit herzlichen Grüßen\nAyşe Demir"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0004-1",
+				"stem": "Was hatte Professor Lindner Frau Demir geraten?",
+				"choices": [
+					"Ihre Masterarbeit über Statistik zu schreiben.",
+					"Sich bei Firmen in der Nähe der Küste zu bewerben.",
+					"Ein Traineeprogramm in vier Abteilungen zu wählen."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She writes that he had advised her to apply to companies on the coast; her thesis was about maintaining wind turbines.",
+					"hr": "Piše da joj je savjetovao da se prijavi u tvrtke na obali; njezin diplomski rad bio je o održavanju vjetroelektrana."
+				}
+			},
+			{
+				"id": "b2-medium-text-0004-2",
+				"stem": "Wie denkt Frau Demir heute über die Methoden aus dem Seminar?",
+				"choices": [
+					"Sie braucht sie kaum, weil die Firma ganz andere Methoden benutzt.",
+					"Sie findet sie nützlich, weil ihr Statistik schon immer gefallen hat.",
+					"Sie findet sie nützlich, obwohl ihr Statistik früher keinen Spaß machte."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She notices every day how useful the methods are, \"auch wenn\" statistics was not much fun for her back then.",
+					"hr": "Svaki dan primjećuje koliko su joj metode korisne, iako („auch wenn”) joj statistika tada nije bila osobito zabavna."
+				}
+			},
+			{
+				"id": "b2-medium-text-0004-3",
+				"stem": "Was hat Frau Demir im zweiten Monat gemacht?",
+				"choices": [
+					"Sie hat ein kleines Projekt geleitet und die Ergebnisse vorgestellt.",
+					"Sie hat Schrauben an den Bauteilen vor der Auslieferung ausgetauscht.",
+					"Sie ist einem Segelverein beigetreten und hat dort Freunde gefunden."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "In her second month she led a small project on screws and presented the results to the management.",
+					"hr": "U drugom mjesecu vodila je mali projekt o vijcima i predstavila rezultate upravi."
+				}
+			},
+			{
+				"id": "b2-medium-text-0004-4",
+				"stem": "Worum bittet Frau Demir den Professor?",
+				"choices": [
+					"Interessierten Studierenden ihre Kontaktdaten zu geben.",
+					"Ihr bei der Suche nach einer Wohnung zu helfen.",
+					"Im Wintersemester einen Vortrag in ihrer Firma zu halten."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Her department is looking for students to write their thesis with them, and she asks him to pass her contact details on to interested students.",
+					"hr": "Njezin odjel traži studente koji bi s njima pisali završni rad, pa ga moli da zainteresiranim studentima proslijedi njezine kontakte."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-medium-text-0005",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Raus aufs Land – mein erstes Jahr in der Eifel\n\nAls mein Arbeitgeber vor zwei Jahren beschloss, dass wir dauerhaft von zu Hause aus arbeiten dürfen, haben mein Partner und ich zum ersten Mal ernsthaft darüber gesprochen, Köln zu verlassen. Unsere Zweizimmerwohnung kostete fast die Hälfte unseres Einkommens, und einen Balkon hatten wir auch nicht. Vor einem Jahr sind wir dann in ein altes Bauernhaus in einem Dorf in der Eifel gezogen, und viele Freunde wollen wissen, wie es uns dort geht.\n\nDas Haus haben wir für weniger Geld gekauft, als uns eine Neubauwohnung in der Stadt gekostet hätte. Allerdings mussten wir mehr renovieren, als wir gedacht hatten: Das Dach war undicht, und die Heizung musste komplett erneuert werden. Die meisten Arbeiten haben wir selbst erledigt, was uns viele Wochenenden gekostet hat.\n\nDie größte Sorge vor dem Umzug war das Internet. Tatsächlich war die Verbindung in den ersten Monaten so langsam, dass ich für Videokonferenzen manchmal ins Café im Nachbarort fahren musste. Seit der Glasfaseranschluss gelegt wurde, ist das zum Glück kein Thema mehr.\n\nUnterschätzt haben wir dagegen, wie sehr man auf dem Land auf ein Auto angewiesen ist. Der Bus fährt nur zweimal am Tag, und der nächste Supermarkt ist zwölf Kilometer entfernt. Wir haben uns deshalb – entgegen unseren Prinzipien – einen gebrauchten Kleinwagen gekauft.\n\nPositiv überrascht hat mich die Nachbarschaft. Ich hatte befürchtet, dass man uns als Zugezogene skeptisch betrachten würde. Stattdessen wurden wir gleich in der ersten Woche zum Dorffest eingeladen, und inzwischen singe ich sogar im Dorfchor mit.\n\nVermisse ich die Stadt? Manchmal, vor allem das Kino und die Auswahl an Restaurants. Aber wenn ich morgens mit dem Kaffee im Garten sitze, weiß ich, dass wir uns richtig entschieden haben.\n\nGiulia"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0005-1",
+				"stem": "Was war ein Grund dafür, dass Giulia und ihr Partner Köln verlassen haben?",
+				"choices": [
+					"Ihr Arbeitgeber hatte sein Büro in die Eifel verlegt.",
+					"Ihre Wohnung in Köln sollte bald renoviert werden.",
+					"Die Wohnung war im Verhältnis zu ihrem Einkommen sehr teuer."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Their two-room flat cost almost half of their income; the employer only allowed them to work from home.",
+					"hr": "Njihov dvosobni stan stajao je gotovo polovicu njihovih prihoda; poslodavac im je samo dopustio rad od kuće."
+				}
+			},
+			{
+				"id": "b2-medium-text-0005-2",
+				"stem": "Was erfährt man über das Bauernhaus?",
+				"choices": [
+					"Es musste mehr daran gemacht werden als erwartet.",
+					"Es war teurer als eine Neubauwohnung in der Stadt.",
+					"Die Renovierung wurde ganz von Handwerkern erledigt."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "They had to renovate more than they thought (roof, heating); the house was cheaper than a new flat, and they did most of the work themselves.",
+					"hr": "Morali su renovirati više nego što su mislili (krov, grijanje); kuća je bila jeftinija od novog stana, a većinu radova obavili su sami."
+				}
+			},
+			{
+				"id": "b2-medium-text-0005-3",
+				"stem": "Wie ist die Situation mit dem Internet heute?",
+				"choices": [
+					"Für Videokonferenzen fährt Giulia immer noch ins Café.",
+					"Die Verbindung ist langsam, reicht aber für die Arbeit.",
+					"Seit es Glasfaser gibt, gibt es keine Probleme mehr."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Since the fibre connection was laid, the internet is \"kein Thema mehr\"; the trips to the café were only in the first months.",
+					"hr": "Otkako je postavljen svjetlovodni priključak, internet više „nije tema”; odlasci u kafić bili su samo prvih mjeseci."
+				}
+			},
+			{
+				"id": "b2-medium-text-0005-4",
+				"stem": "Was hat Giulia an der Nachbarschaft überrascht?",
+				"choices": [
+					"Die Nachbarn waren lange skeptisch gegenüber den Zugezogenen.",
+					"Im Dorf gibt es mehr Freizeitangebote, als sie dachte.",
+					"Die Dorfbewohner haben das Paar sofort freundlich aufgenommen."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She had feared people would be sceptical, but they were invited to the village festival in the very first week.",
+					"hr": "Bojala se da će ljudi biti skeptični, ali su već prvog tjedna bili pozvani na seosku proslavu."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-medium-text-0006",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Die Frau, die Klaviere zum Klingen bringt\n\nWer Dunja Matić bei der Arbeit zusieht, braucht Geduld. Seit über einer Stunde sitzt die 52-Jährige in der Aula einer Kasseler Grundschule vor einem alten Klavier, schlägt immer wieder denselben Ton an und dreht mit einem Stimmhammer vorsichtig an den Wirbeln. „Ein Klavier hat über zweihundert Saiten“, sagt sie. „Jede einzelne muss stimmen, sonst hört man es.“\n\nDunja Matić ist in Zadar in einer Musikerfamilie aufgewachsen und hat nach der Schule direkt eine Ausbildung zur Klavierbauerin in Deutschland gemacht, weil sie schon als Kind lieber Instrumente auseinandernahm, als darauf zu üben. „Meine Eltern wollten eine Pianistin aus mir machen“, erzählt sie und lacht. „Aber wenn ein Instrument geöffnet vor mir stand, wollte ich verstehen, wie jedes Teil funktioniert.“\n\nHeute stimmt sie Instrumente in Schulen, Musikschulen und Privatwohnungen. Häufig wird sie angerufen, wenn jemand ein Klavier geerbt hat oder ein gebrauchtes kaufen möchte. Bevor man Geld ausgibt, sollte man das Instrument ihrer Meinung nach von einer Fachkraft untersuchen lassen. Sie selbst bietet diese Prüfung kostenlos an. „Viele alte Klaviere sehen schön aus, aber eine Reparatur würde mehr kosten als ein neues Instrument.“\n\nSorgen macht ihr, dass immer mehr Familien zu Digitalpianos greifen, weil sie billiger sind, weniger Platz brauchen und nie gestimmt werden müssen. Noch mehr beunruhigt sie aber, dass kaum junge Leute den Beruf erlernen wollen. In ganz Nordhessen gebe es nur noch eine Handvoll Betriebe, die ausbilden.\n\nDeshalb hat sie sich ein Ziel gesetzt: Ab dem nächsten Herbst will sie selbst eine Auszubildende einstellen. Außerdem plant sie mit der Stadt ein Programm, bei dem die vernachlässigten Klaviere der städtischen Schulen nach und nach überholt werden. „Ein Kind, das auf einem verstimmten Klavier übt, verliert schnell die Lust“, sagt sie."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0006-1",
+				"stem": "Warum dauert es so lange, ein Klavier zu stimmen?",
+				"choices": [
+					"Weil die alten Klaviere in Schulen meistens zuerst repariert werden müssen.",
+					"Weil jede der über zweihundert Saiten einzeln gestimmt werden muss.",
+					"Weil man dafür jeden Ton mit einem Digitalpiano vergleichen muss."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "„Ein Klavier hat über zweihundert Saiten … Jede einzelne muss stimmen“, so she strikes the same note again and again. The text says nothing about repairs before tuning or about comparing with a digital piano.",
+					"hr": "„Ein Klavier hat über zweihundert Saiten … Jede einzelne muss stimmen“, pa iznova udara isti ton. Tekst ne govori o popravcima prije ugađanja ni o usporedbi s digitalnim klavirom."
+				}
+			},
+			{
+				"id": "b2-medium-text-0006-2",
+				"stem": "Was rät sie Menschen, die ein gebrauchtes Klavier kaufen möchten?",
+				"choices": [
+					"Ein günstigeres Digitalpiano ohne Stimmkosten zu wählen.",
+					"Vor allem auf ein gepflegtes Äußeres zu achten.",
+					"Das Instrument vorher von einer Fachkraft prüfen zu lassen."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Before spending money, she advises a check by a specialist („Prüfung durch eine Fachkraft“). She warns that many old pianos only look nice, and digital pianos worry her.",
+					"hr": "Prije nego što se potroši novac, savjetuje da instrument pregleda stručnjak („Prüfung durch eine Fachkraft”). Upozorava da mnogi stari klaviri samo lijepo izgledaju, a digitalni klaviri je zabrinjavaju."
+				}
+			},
+			{
+				"id": "b2-medium-text-0006-3",
+				"stem": "Was beunruhigt sie an der Entwicklung ihres Berufs am meisten?",
+				"choices": [
+					"Dass Digitalpianos inzwischen genauso gut klingen wie echte Klaviere.",
+					"Dass sich nur wenige junge Menschen für diese Ausbildung entscheiden.",
+					"Dass die Schulen kein Geld mehr für das Stimmen ihrer Klaviere haben."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "„Noch mehr beunruhigt sie aber, dass kaum junge Leute den Beruf erlernen wollen.“ Digital pianos worry her because they are cheaper and need no tuning, not because of their sound.",
+					"hr": "„Noch mehr beunruhigt sie aber, dass kaum junge Leute den Beruf erlernen wollen.” Digitalni klaviri brinu je jer su jeftiniji i ne treba ih ugađati, a ne zbog zvuka."
+				}
+			},
+			{
+				"id": "b2-medium-text-0006-4",
+				"stem": "Was plant Dunja Matić für die Zukunft?",
+				"choices": [
+					"Sie will eine Auszubildende einstellen und Schulklaviere überholen.",
+					"Sie will in Nordhessen eine eigene Musikschule für Kinder eröffnen.",
+					"Sie will künftig selbst Konzerte als Pianistin geben."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "From next autumn she wants to take on an apprentice, and with the city she plans to overhaul the neglected pianos of the schools.",
+					"hr": "Od iduće jeseni želi zaposliti naučnicu, a s gradom planira postupno obnoviti zapuštene klavire gradskih škola."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-medium-text-0007",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo Dilara,\n\ndu hattest mich neulich gefragt, wie unser Experiment „ein Jahr ohne Auto“ ausgegangen ist. Jetzt, wo das Jahr vorbei ist, kann ich dir endlich antworten – und die Antwort fällt anders aus, als ich erwartet hätte.\n\nZur Erinnerung: Als unser alter Kombi letzten Herbst durch den TÜV gefallen ist, hätte die Reparatur über 2.000 Euro gekostet. Statt ein neues Auto zu kaufen, haben Katrin und ich beschlossen, es zwölf Monate lang ohne zu versuchen. Die Kinder waren anfangs alles andere als begeistert, vor allem weil der Weg zum Fußballtraining plötzlich zwanzig Minuten länger dauerte.\n\nDen Alltag haben wir erstaunlich schnell umgestellt. Ich fahre jetzt mit dem Rad zur Arbeit, was mir nebenbei die Mitgliedschaft im Fitnessstudio erspart. Für den Wocheneinkauf haben wir uns ein Lastenrad angeschafft, und für die wenigen Fahrten, bei denen es ohne Auto wirklich nicht ging, haben wir Carsharing genutzt. Am Ende des Jahres haben wir nachgerechnet: Selbst mit Lastenrad und Carsharing-Gebühren haben wir rund 3.000 Euro weniger ausgegeben als mit dem eigenen Auto.\n\nAm schwierigsten waren die Besuche bei Katrins Eltern, die in einem Dorf ohne Bahnanschluss wohnen. Mit Zug und Bus waren wir fast vier Stunden unterwegs, und an einem Sonntag haben wir den letzten Bus verpasst. Ihr Vater musste uns dann abends noch zum Bahnhof fahren, was ihm sichtlich nicht gefallen hat.\n\nUnd das Ergebnis? Wir haben entschieden, auch weiterhin auf ein eigenes Auto zu verzichten. Für die Fahrten zu den Großeltern wollen wir künftig allerdings ein Auto mieten, statt uns stundenlang durch den Nahverkehr zu quälen. Sogar die Kinder sind inzwischen überzeugt – unser Sohn fährt mittlerweile stolz allein mit dem Rad zum Training.\n\nWann kommt ihr uns mal wieder besuchen? Wir würden uns freuen!\n\nLiebe Grüße\nJonas"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0007-1",
+				"stem": "Warum hat die Familie das Experiment begonnen?",
+				"choices": [
+					"Weil die Kinder lieber mit dem Rad zum Training fahren wollten.",
+					"Weil Jonas das Geld für das Fitnessstudio sparen wollte.",
+					"Weil die Reparatur ihres alten Autos sehr teuer gewesen wäre."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Their old estate car failed the inspection and the repair \"hätte\" cost over 2,000 euros, so they decided to try a year without a car.",
+					"hr": "Njihov stari karavan nije prošao tehnički pregled, a popravak bi stajao više od 2.000 eura, pa su odlučili pokušati godinu dana bez auta."
+				}
+			},
+			{
+				"id": "b2-medium-text-0007-2",
+				"stem": "Was hat die Rechnung am Ende des Jahres ergeben?",
+				"choices": [
+					"Ohne eigenes Auto hat die Familie deutlich weniger ausgegeben.",
+					"Lastenrad und Carsharing waren zusammen teurer als das Auto.",
+					"Die Familie hat ungefähr so viel ausgegeben wie mit dem Auto."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Even with the cargo bike and car-sharing fees they spent about 3,000 euros less than with their own car.",
+					"hr": "Čak i s teretnim biciklom i naknadama za dijeljenje automobila potrošili su oko 3.000 eura manje nego s vlastitim autom."
+				}
+			},
+			{
+				"id": "b2-medium-text-0007-3",
+				"stem": "Was ist bei einem Besuch bei Katrins Eltern passiert?",
+				"choices": [
+					"Katrins Vater hat die Familie spontan bis nach Hause gefahren.",
+					"Die Familie ist mit einem Carsharing-Auto zu ihnen gefahren.",
+					"Die Familie hat den letzten Bus verpasst und wurde zum Bahnhof gebracht."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "One Sunday they missed the last bus and Katrin's father had to drive them to the station (not all the way home); he did it, although he clearly did not like it.",
+					"hr": "Jedne su nedjelje propustili zadnji autobus pa ih je Katrinin otac morao odvesti na kolodvor (ne sve do kuće); učinio je to, iako mu se to očito nije svidjelo."
+				}
+			},
+			{
+				"id": "b2-medium-text-0007-4",
+				"stem": "Was plant die Familie für die Zukunft?",
+				"choices": [
+					"Wieder ein eigenes Auto, aber ein kleineres und gebrauchtes.",
+					"Zu den Großeltern weiterhin nur mit Bahn und Bus zu fahren.",
+					"Kein eigenes Auto, aber ein Mietwagen für die Fahrten zu den Großeltern."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "They will stay without their own car but want to rent one for trips to the grandparents instead of spending hours on public transport.",
+					"hr": "Ostat će bez vlastitog auta, ali za putovanja do bake i djeda žele unajmiti auto umjesto da satima putuju javnim prijevozom."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-medium-text-0008",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "30 Tage ohne Smartphone – was ich gelernt habe\n\nWie oft greift ihr am Tag zum Handy? Als mir meine Bildschirmzeit-App im Januar meldete, dass ich durchschnittlich fünf Stunden täglich am Smartphone verbringe, war ich ehrlich schockiert. Ich beschloss, es für einen Monat in die Schublade zu legen und stattdessen ein altes Tastenhandy zu benutzen, mit dem man nur telefonieren und SMS schreiben kann.\n\nDie erste Woche war schwieriger, als ich zugeben möchte. Ständig griff ich in die Tasche, obwohl dort nichts war, worauf ich hätte schauen können. Außerdem merkte ich, wie viele alltägliche Dinge vom Smartphone abhängen: Ich musste Fahrkarten wieder am Automaten kaufen, mir einen Stadtplan aus Papier besorgen und meinen alten Wecker aus dem Keller holen. Auch meine Banking-App konnte ich nicht nutzen, sodass ich Überweisungen am Computer erledigen musste.\n\nAm meisten Sorgen hatte ich, den Kontakt zu meinen Freundinnen zu verlieren, denn bei uns läuft fast alles über Gruppenchats. Tatsächlich habe ich ein paar spontane Treffen verpasst, weil niemand daran gedacht hatte, mich anzurufen. Auf der anderen Seite habe ich mit meiner besten Freundin so lange telefoniert wie seit Jahren nicht mehr.\n\nNach etwa zwei Wochen stellte sich etwas ein, womit ich nicht gerechnet hatte: Ich konnte mich wieder länger konzentrieren. An meiner Hausarbeit, die ich monatelang vor mir hergeschoben hatte, habe ich in diesem Monat mehr geschrieben als im ganzen Semester davor. Und abends habe ich wieder Bücher gelesen, statt bis Mitternacht durch Videos zu scrollen.\n\nInzwischen benutze ich mein Smartphone wieder, denn ganz darauf zu verzichten, halte ich im Studium für unrealistisch. Allerdings habe ich alle sozialen Netzwerke gelöscht, und das Handy bleibt nachts außerhalb meines Schlafzimmers. Meine Bildschirmzeit liegt jetzt bei etwa anderthalb Stunden am Tag.\n\nSamira"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0008-1",
+				"stem": "Was war der Auslöser für Samiras Experiment?",
+				"choices": [
+					"Eine App zeigte ihr, wie viel Zeit sie täglich am Handy verbringt.",
+					"Ihr Smartphone war kaputt, deshalb nahm sie ein altes Handy.",
+					"Ihre Freundinnen hatten sich über ihr Verhalten beschwert."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Her screen-time app reported that she spent five hours a day on her smartphone, which shocked her.",
+					"hr": "Aplikacija za praćenje vremena pred zaslonom pokazala je da na pametnom telefonu provodi pet sati dnevno, što ju je šokiralo."
+				}
+			},
+			{
+				"id": "b2-medium-text-0008-2",
+				"stem": "Welche Folgen hatte das Experiment für ihre Freundschaften?",
+				"choices": [
+					"Sie verlor den Kontakt zu ihrer besten Freundin, traf aber die anderen öfter.",
+					"Ihre Freundinnen riefen sie regelmäßig an, um sie zu allen Treffen einzuladen.",
+					"Sie verpasste einige Treffen, telefonierte aber lange mit ihrer besten Freundin."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She missed a few spontaneous meetings because nobody thought of calling her, but she had the longest phone calls in years with her best friend.",
+					"hr": "Propustila je nekoliko spontanih susreta jer je se nitko nije sjetio nazvati, ali je s najboljom prijateljicom razgovarala telefonom dulje nego godinama."
+				}
+			},
+			{
+				"id": "b2-medium-text-0008-3",
+				"stem": "Was hat Samira nach etwa zwei Wochen bemerkt?",
+				"choices": [
+					"Sie hatte ihre Hausarbeit schon fertig geschrieben.",
+					"Sie konnte sich besser auf ihre Arbeit konzentrieren.",
+					"Sie hatte abends keine Lust mehr auf Bücher."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "After about two weeks she could concentrate for longer again and wrote more of her paper than in the whole semester; it does not say it was finished.",
+					"hr": "Nakon otprilike dva tjedna ponovno se mogla dulje koncentrirati i napisala je više seminarskog rada nego cijeli semestar; ne kaže se da ga je završila."
+				}
+			},
+			{
+				"id": "b2-medium-text-0008-4",
+				"stem": "Wie geht Samira heute mit ihrem Smartphone um?",
+				"choices": [
+					"Sie nutzt es wieder, hat aber alle sozialen Netzwerke gelöscht.",
+					"Sie verzichtet ganz darauf, obwohl das im Studium schwierig ist.",
+					"Sie benutzt es wieder genauso viel wie vor dem Experiment."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She uses it again because doing without it is unrealistic for her studies, but she deleted all social networks and keeps it out of the bedroom at night.",
+					"hr": "Ponovno ga koristi jer je potpuno odricanje za studij nerealno, ali je izbrisala sve društvene mreže i noću ga drži izvan spavaće sobe."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-medium-text-0009",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ein Stück, zwei Sprachen – unser Theaterprojekt mit Wrocław\n\nIm vergangenen Schuljahr hat die Theater-AG unseres Gymnasiums zum ersten Mal gemeinsam mit einer Partnerschule aus Polen ein Stück erarbeitet. Als betreuende Lehrerin möchte ich hier berichten, wie das Projekt verlaufen ist.\n\nDie Idee entstand bei einem Lehreraustausch, bei dem ich meine Kollegin Agnieszka Wójcik kennengelernt habe. Uns war schnell klar, dass wir kein klassisches Stück aufführen wollten. Stattdessen sollten die Jugendlichen selbst eine Geschichte entwickeln, in der es um das Erwachsenwerden in zwei Ländern geht. Die Szenen wurden zunächst getrennt an beiden Schulen geschrieben und dann in Videokonferenzen zusammengefügt.\n\nEine besondere Herausforderung war die Sprache. Nur wenige unserer Schülerinnen und Schüler sprechen Polnisch, und auf der polnischen Seite waren die Deutschkenntnisse sehr unterschiedlich. Wir haben uns deshalb entschieden, das Stück zweisprachig zu spielen: Jede Figur spricht ihre eigene Sprache, und wichtige Stellen werden durch Gesten, Musik und projizierte Untertitel verständlich gemacht. Was zunächst als Notlösung gedacht war, wurde später von vielen Zuschauern als besonders gelungen gelobt.\n\nDie gemeinsamen Proben fanden in zwei intensiven Wochen statt, eine im Februar in Wrocław und eine im Mai bei uns. Die Jugendlichen wohnten in Gastfamilien, was nicht nur für die Proben, sondern auch für das gegenseitige Verständnis sehr wertvoll war. Mehrere Schüler haben mir erzählt, dass sie bis heute Kontakt zu ihren Gastgeschwistern haben.\n\nFinanziert wurde das Projekt größtenteils durch das Deutsch-Polnische Jugendwerk; einen kleineren Betrag hat unser Förderverein übernommen. Ohne diese Unterstützung hätten wir die Reisekosten nicht tragen können.\n\nDie Premiere im Juni war ausverkauft, und auch die zweite Vorstellung in Wrocław war gut besucht. Für das kommende Schuljahr ist bereits ein neues Projekt geplant, diesmal mit dem Schwerpunkt Musik.\n\nClaudia Brandt"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0009-1",
+				"stem": "Wie ist die Geschichte des Stücks entstanden?",
+				"choices": [
+					"Die beiden Lehrerinnen übersetzten zusammen ein klassisches Stück.",
+					"Die Jugendlichen schrieben die Szenen selbst, zuerst getrennt an beiden Schulen.",
+					"Die Szenen wurden während der gemeinsamen Proben in Wrocław geschrieben."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The young people developed the story themselves; the scenes were first written separately at both schools and then joined in video conferences.",
+					"hr": "Mladi su sami osmislili priču; scene su najprije pisane odvojeno u objema školama, a zatim spojene na videokonferencijama."
+				}
+			},
+			{
+				"id": "b2-medium-text-0009-2",
+				"stem": "Warum wird das Stück in zwei Sprachen gespielt?",
+				"choices": [
+					"Weil nur wenige Beteiligte die Sprache der anderen Gruppe gut können.",
+					"Weil die Zuschauer ausdrücklich ein zweisprachiges Stück wollten.",
+					"Weil alle polnischen Schüler ausgezeichnet Deutsch sprechen."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Few German pupils speak Polish and the Polish pupils' German varied a lot, so each character speaks their own language. The audience praised it only afterwards.",
+					"hr": "Malo njemačkih učenika govori poljski, a znanje njemačkog kod poljskih učenika bilo je vrlo različito, pa svaki lik govori svojim jezikom. Publika je to pohvalila tek poslije."
+				}
+			},
+			{
+				"id": "b2-medium-text-0009-3",
+				"stem": "Was sagt Frau Brandt über die Unterkunft in Gastfamilien?",
+				"choices": [
+					"Sie war nur während der zweiten Probenwoche im Mai möglich.",
+					"Sie fand wegen der hohen Reisekosten am Ende doch nicht statt.",
+					"Sie half auch dabei, dass sich die Jugendlichen besser verstanden."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Living with host families was valuable not only for the rehearsals but also for mutual understanding; some pupils are still in contact.",
+					"hr": "Boravak u obiteljima domaćinima bio je dragocjen ne samo za probe nego i za međusobno razumijevanje; neki su učenici i danas u kontaktu."
+				}
+			},
+			{
+				"id": "b2-medium-text-0009-4",
+				"stem": "Wer hat den größten Teil der Kosten übernommen?",
+				"choices": [
+					"Der Förderverein der Schule.",
+					"Die Gastfamilien in beiden Ländern.",
+					"Das Deutsch-Polnische Jugendwerk."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The project was \"größtenteils\" financed by the German-Polish Youth Office; the school's support association paid a smaller amount.",
+					"hr": "Projekt je „größtenteils” (najvećim dijelom) financirao Njemačko-poljski ured za mlade; udruga za potporu škole platila je manji iznos."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-medium-text-0010",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo Svenja,\n\nviele Grüße aus Vancouver! Ich hoffe, im Büro ist alles in Ordnung und ihr vermisst mich wenigstens ein bisschen. Seit ich vor fünf Monaten mein Sabbatical angetreten habe, ist so viel passiert, dass ich gar nicht weiß, wo ich anfangen soll.\n\nDie ersten sechs Wochen habe ich auf einer Obstfarm im Landesinneren gearbeitet. Die Arbeit war körperlich anstrengend, und wir mussten oft schon um fünf Uhr morgens auf den Feldern sein, bevor es zu heiß wurde. Trotzdem war es eine der schönsten Zeiten meines Lebens, weil ich dort Leute aus der ganzen Welt kennengelernt habe. Mit zwei Australierinnen und einem Mexikaner bin ich danach drei Wochen lang durch die Rocky Mountains gereist.\n\nSeit Anfang des Monats arbeite ich in einem Hostel in Vancouver an der Rezeption. Bezahlt wird zwar schlecht, aber dafür wohne ich kostenlos, was bei den Mieten hier ein großer Vorteil ist. Ein WG-Zimmer kostet in Vancouver mehr als meine ganze Wohnung in Freiburg.\n\nViele hatten mich gewarnt, dass eine Auszeit mit Mitte dreißig meiner Karriere schaden könnte. Inzwischen sehe ich das anders. Ich habe hier gelernt, mit ganz unterschiedlichen Menschen umzugehen und in schwierigen Situationen ruhig zu bleiben – zum Beispiel, als an einem Abend dreißig Gäste ankamen, deren Buchungen im System verschwunden waren. Ich bin überzeugt, dass mir solche Erfahrungen später im Projektmanagement mehr nützen werden als manche Fortbildung.\n\nIm September bin ich wie geplant zurück. Ehrlich gesagt freue ich mich inzwischen sogar auf die Arbeit, auch wenn ich mir vorgenommen habe, nicht mehr so viele Überstunden zu machen wie vorher. Kannst du mir schon verraten, ob das neue Projekt mit dem Kunden aus Basel wirklich zustande kommt?\n\nBis bald und liebe Grüße an alle\nLuca"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0010-1",
+				"stem": "Warum war die Zeit auf der Obstfarm für Luca so schön?",
+				"choices": [
+					"Die Arbeit war leicht und begann erst am späten Vormittag.",
+					"Er hat dort Menschen aus vielen Ländern kennengelernt.",
+					"Er konnte dort kostenlos wohnen und viel Geld verdienen."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Although the work was hard and started at five, it was a wonderful time \"weil\" he met people from all over the world.",
+					"hr": "Iako je posao bio težak i počinjao u pet, bilo je to divno razdoblje jer („weil”) je upoznao ljude iz cijelog svijeta."
+				}
+			},
+			{
+				"id": "b2-medium-text-0010-2",
+				"stem": "Was ist der Vorteil seiner jetzigen Stelle im Hostel?",
+				"choices": [
+					"Die Arbeit wird sehr gut bezahlt.",
+					"Er arbeitet dort nur wenige Stunden.",
+					"Er muss keine Miete bezahlen."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The pay is bad, but he lives there for free, which is a big advantage given the rents in Vancouver.",
+					"hr": "Plaća je loša, ali ondje stanuje besplatno, što je velika prednost s obzirom na stanarine u Vancouveru."
+				}
+			},
+			{
+				"id": "b2-medium-text-0010-3",
+				"stem": "Wie denkt Luca heute über die Warnungen vor einer Auszeit?",
+				"choices": [
+					"Er befürchtet jetzt auch, dass die Auszeit seiner Karriere schadet.",
+					"Er glaubt, dass ihm seine Erfahrungen im Beruf eher nützen werden.",
+					"Er will nach der Rückkehr eine Fortbildung zum Projektmanager machen."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "He now sees it differently: he is convinced that what he learned will help him in project management more than some training courses.",
+					"hr": "Sada to vidi drugačije: uvjeren je da će mu ono što je naučio u upravljanju projektima koristiti više od nekih tečajeva."
+				}
+			},
+			{
+				"id": "b2-medium-text-0010-4",
+				"stem": "Was hat Luca sich für die Zeit nach seiner Rückkehr vorgenommen?",
+				"choices": [
+					"Seine Rückkehr auf Oktober zu verschieben.",
+					"Weniger Überstunden zu machen als früher.",
+					"Das Projekt mit dem Kunden aus Basel zu leiten."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "He writes that he has resolved not to work as much overtime as before; he returns in September as planned and only asks about the Basel project.",
+					"hr": "Piše da je odlučio ne raditi toliko prekovremeno kao prije; vraća se u rujnu kako je planirano i samo pita za projekt iz Basela."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-medium-text-0011",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Vom Labor zur Kaffeerösterei\n\nDer Duft von frisch geröstetem Kaffee liegt schon auf der Straße in der Luft, bevor man den kleinen Laden in Leipzig-Plagwitz überhaupt sieht. Hinter der Theke steht Mehmet Aydın, 39, und erklärt einer Kundin geduldig, warum ihr Espresso nach Schokolade schmeckt.\n\nEigentlich ist Aydın promovierter Chemiker. Nach seiner Doktorarbeit hatte er eine gut bezahlte Stelle in einem Pharmaunternehmen in Aussicht. Doch während eines Forschungsaufenthalts in Kolumbien besuchte er eine Kaffeeplantage und war fasziniert davon, wie viel Arbeit in einer einzigen Tasse steckt. „Dort habe ich zum ersten Mal verstanden, dass Kaffee nicht einfach nur ein Getränk ist“, erzählt er.\n\nZurück in Deutschland begann er, in seiner Garage mit einer gebrauchten Röstmaschine zu experimentieren. Sein Wissen aus der Chemie half ihm dabei mehr, als er erwartet hatte, denn welche Aromen entstehen, hängt stark von Temperatur und Röstzeit ab. Zunächst verkaufte er seinen Kaffee nur an Freunde und auf Wochenmärkten. Erst als ein bekanntes Café in der Innenstadt regelmäßig bei ihm bestellte, wagte er den Schritt in die Selbstständigkeit.\n\nHeute beschäftigt Aydın sechs Mitarbeitende und beliefert rund vierzig Cafés und Restaurants. Die Bohnen bezieht er direkt von kleinen Betrieben in Kolumbien und Äthiopien, die er mindestens einmal im Jahr besucht. Er zahlt ihnen deutlich mehr als den Weltmarktpreis, was sich auch im Preis seiner Produkte bemerkbar macht. „Manche Kunden finden vierzehn Euro für ein Pfund zu teuer“, gibt er zu. „Dann erkläre ich ihnen, wer an diesem Kaffee mitverdient.“\n\nSorgen bereitet ihm der Klimawandel, der den Anbau in vielen Regionen schwieriger macht. Gemeinsam mit seinen Partnern in Kolumbien testet er deshalb Sorten, die höhere Temperaturen besser vertragen.\n\nBereut hat er seinen Wechsel nie. Nur seine Eltern, erzählt er schmunzelnd, fragen bis heute gelegentlich, wann er denn wieder „richtig“ arbeiten wolle."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0011-1",
+				"stem": "Wodurch begann Aydıns Interesse für Kaffee?",
+				"choices": [
+					"Durch seine Arbeit in einem großen Pharmaunternehmen.",
+					"Durch ein bekanntes Café in der Leipziger Innenstadt.",
+					"Durch den Besuch einer Kaffeeplantage in Kolumbien."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "During a research stay in Colombia he visited a coffee plantation and was fascinated by how much work goes into one cup.",
+					"hr": "Tijekom istraživačkog boravka u Kolumbiji posjetio je plantažu kave i bio oduševljen koliko rada stoji iza jedne šalice."
+				}
+			},
+			{
+				"id": "b2-medium-text-0011-2",
+				"stem": "Wann hat sich Aydın selbstständig gemacht?",
+				"choices": [
+					"Gleich nachdem er in seiner Garage mit dem Rösten begonnen hatte.",
+					"Als er seine Stelle im Pharmaunternehmen verloren hatte.",
+					"Als ein bekanntes Café regelmäßig Kaffee bei ihm bestellte."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Erst als\" a well-known café ordered from him regularly did he dare to become self-employed; before that he sold only to friends and at markets.",
+					"hr": "„Erst als” (tek kad) je poznati kafić počeo redovito naručivati od njega, odvažio se osamostaliti; prije toga prodavao je samo prijateljima i na tržnicama."
+				}
+			},
+			{
+				"id": "b2-medium-text-0011-3",
+				"stem": "Warum ist Aydıns Kaffee relativ teuer?",
+				"choices": [
+					"Weil er seine Bohnen auf dem Weltmarkt einkauft.",
+					"Weil er den Bauern mehr als den Weltmarktpreis zahlt.",
+					"Weil er seinen Kaffee nur an Restaurants verkauft."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "He pays the small farms clearly more than the world market price, and that shows in the price of his products.",
+					"hr": "Malim gospodarstvima plaća znatno više od cijene na svjetskom tržištu, a to se vidi i u cijeni njegovih proizvoda."
+				}
+			},
+			{
+				"id": "b2-medium-text-0011-4",
+				"stem": "Was tut Aydın gegen die Folgen des Klimawandels?",
+				"choices": [
+					"Er testet mit Partnern Sorten, die Hitze besser vertragen.",
+					"Er kauft seine Bohnen künftig nur noch in Äthiopien.",
+					"Er röstet seinen Kaffee bei niedrigeren Temperaturen."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Together with his partners in Colombia he tests varieties that tolerate higher temperatures better.",
+					"hr": "Zajedno s partnerima u Kolumbiji isprobava sorte koje bolje podnose više temperature."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-medium-text-0012",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Mit 45 wieder Studentin – meine Bilanz nach zwei Semestern\n\nAls ich meinen Kolleginnen erzählt habe, dass ich neben meinem Job als Erzieherin ein Fernstudium in Sozialmanagement beginne, war die häufigste Reaktion: „Wann willst du das denn schaffen?“ Ehrlich gesagt habe ich mir diese Frage selbst oft gestellt. Nach zwei Semestern möchte ich hier meine Erfahrungen teilen – vielleicht hilft es jemandem, der vor einer ähnlichen Entscheidung steht.\n\nDer Hauptgrund für das Studium war, dass ich mich beruflich weiterentwickeln wollte. Seit fast zwanzig Jahren arbeite ich in derselben Kita, und obwohl ich die Arbeit mit den Kindern liebe, würde ich gern eines Tages eine Einrichtung leiten. Ohne einen entsprechenden Abschluss ist das bei den meisten Trägern kaum möglich.\n\nIch habe meine Arbeitszeit auf dreißig Stunden pro Woche reduziert. Gelernt wird bei mir hauptsächlich frühmorgens, bevor meine Tochter aufwacht, und am Sonntag. Das klingt diszipliniert, klappt aber längst nicht immer. Vor der ersten Prüfungsphase war ich so erschöpft, dass ich ernsthaft ans Aufhören gedacht habe. Geholfen hat mir damals eine Lerngruppe, die sich über das Forum der Hochschule gebildet hat. Wir treffen uns jeden Mittwochabend online und gehen gemeinsam den Stoff durch.\n\nÜberrascht hat mich, wie viel ich aus meiner Berufserfahrung in das Studium einbringen kann. Bei Hausarbeiten über Personalführung oder Elternarbeit habe ich oft einen Vorteil gegenüber jüngeren Kommilitonen, die die Praxis nur aus Büchern kennen. Schwerer fallen mir dagegen Fächer wie Betriebswirtschaft und Recht, mit denen ich vorher nie zu tun hatte.\n\nMein Arbeitgeber unterstützt mich übrigens, indem er einen Teil der Studiengebühren übernimmt. Im Gegenzug habe ich mich verpflichtet, nach dem Abschluss mindestens zwei Jahre bei ihm zu bleiben – was mir nicht schwerfällt.\n\nMein Rat an alle, die überlegen: Unterschätzt den Zeitaufwand nicht, aber sucht euch Mitstreiter. Allein hätte ich es wohl nicht geschafft.\n\nBranka"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0012-1",
+				"stem": "Warum hat Branka das Fernstudium begonnen?",
+				"choices": [
+					"Sie möchte später eine Kita leiten können.",
+					"Sie möchte nicht mehr mit Kindern arbeiten.",
+					"Ihr Träger verlangt jetzt von allen einen Abschluss."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She loves working with children but would like to run a facility one day, which is hardly possible without such a degree.",
+					"hr": "Voli raditi s djecom, ali bi jednog dana htjela voditi ustanovu, što bez takve diplome gotovo nije moguće."
+				}
+			},
+			{
+				"id": "b2-medium-text-0012-2",
+				"stem": "Was hat Branka geholfen, als sie aufhören wollte?",
+				"choices": [
+					"Dass sie ihre Arbeitszeit auf dreißig Stunden verkürzt hat.",
+					"Ein langes Gespräch mit ihren Kolleginnen in der Kita.",
+					"Eine Lerngruppe, die sich jede Woche online trifft."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Before the first exam period a study group formed through the university forum helped her; they meet online every Wednesday evening.",
+					"hr": "Prije prvog ispitnog roka pomogla joj je skupina za učenje nastala preko sveučilišnog foruma; sastaju se online svake srijede navečer."
+				}
+			},
+			{
+				"id": "b2-medium-text-0012-3",
+				"stem": "Was fällt Branka im Studium schwer?",
+				"choices": [
+					"Fächer wie Betriebswirtschaft und Recht.",
+					"Hausarbeiten über Personalführung.",
+					"Die Arbeit mit jüngeren Kommilitonen."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Business studies and law are harder for her because she never dealt with them before; in papers on staff management she has an advantage.",
+					"hr": "Poslovna ekonomija i pravo teži su joj jer se njima nikad prije nije bavila; u radovima o vođenju osoblja ima prednost."
+				}
+			},
+			{
+				"id": "b2-medium-text-0012-4",
+				"stem": "Was hat Branka mit ihrem Arbeitgeber vereinbart?",
+				"choices": [
+					"Er zahlt alle Gebühren, wenn sie danach eine Einrichtung leitet.",
+					"Er zahlt einen Teil der Gebühren, und sie bleibt danach mindestens zwei Jahre.",
+					"Sie darf in den Prüfungsphasen ganz freinehmen."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The employer pays part of the fees; in return she has committed to staying at least two years after graduating.",
+					"hr": "Poslodavac plaća dio školarine, a ona se zauzvrat obvezala ostati najmanje dvije godine nakon diplome."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-medium-text-0013",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Lieber Paul,\n\nentschuldige, dass ich mich so lange nicht gemeldet habe. Du hast sicher schon von Anna gehört, dass ich seit April ein Team leite. Die letzten Monate waren so voll, dass ich abends kaum noch Energie für private Nachrichten hatte. Heute nehme ich mir aber endlich Zeit, dir zu erzählen, wie es mir in der neuen Rolle geht.\n\nAls mein Chef mir die Stelle angeboten hat, war ich zunächst unsicher. Ich bin gern Entwickler, und die Vorstellung, nur noch in Besprechungen zu sitzen, hat mich nicht gerade begeistert. Überzeugt hat mich schließlich, dass ich weiterhin etwa ein Drittel meiner Zeit selbst programmieren darf. In der Praxis ist es zurzeit allerdings eher ein Fünftel, weil ständig etwas Unvorhergesehenes passiert.\n\nAm schwierigsten war für mich der neue Umgang mit meinen früheren Kollegen. Plötzlich bin ich derjenige, der Aufgaben verteilt und Rückmeldungen gibt – auch an Leute, mit denen ich jahrelang mittags Kaffee getrunken habe. Ein Kollege, der sich selbst auf die Stelle beworben hatte, war anfangs ziemlich distanziert. Wir haben dann ein langes, offenes Gespräch geführt, und seitdem arbeiten wir wieder gut zusammen. Er übernimmt jetzt sogar die Einarbeitung der neuen Kollegen.\n\nSehr geholfen hat mir eine Weiterbildung für neue Führungskräfte, die meine Firma organisiert hat. Dort habe ich vor allem gelernt, Aufgaben abzugeben, statt alles selbst erledigen zu wollen. Das fällt mir immer noch schwer, aber ich werde besser.\n\nOb ich die Entscheidung bereue? Nein. Es macht mir Freude zu sehen, wie sich die Leute in meinem Team entwickeln. Trotzdem habe ich mir vorgenommen, nach einem Jahr ehrlich Bilanz zu ziehen. Sollte ich merken, dass mir das Programmieren zu sehr fehlt, würde ich auch wieder zurückwechseln.\n\nLass uns doch bald mal wieder telefonieren!\n\nViele Grüße\nYusuf"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0013-1",
+				"stem": "Warum hat Yusuf die Stelle als Teamleiter schließlich angenommen?",
+				"choices": [
+					"Weil er weiterhin einen Teil seiner Zeit programmieren darf.",
+					"Weil er sich auf die vielen Besprechungen gefreut hat.",
+					"Weil ihm sein Chef ein deutlich höheres Gehalt angeboten hat."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "What convinced him was that he may still spend about a third of his time programming; meetings did not appeal to him at all.",
+					"hr": "Uvjerilo ga je to što i dalje smije oko trećine vremena programirati; sastanci ga uopće nisu privlačili."
+				}
+			},
+			{
+				"id": "b2-medium-text-0013-2",
+				"stem": "Wie viel programmiert Yusuf im Moment tatsächlich?",
+				"choices": [
+					"Genau ein Drittel seiner Zeit, so wie es vereinbart war.",
+					"Weniger als vereinbart, ungefähr ein Fünftel seiner Zeit.",
+					"Gar nicht mehr, weil er nur noch in Besprechungen sitzt."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A third was agreed, but in practice it is currently \"eher ein Fünftel\" because something unexpected keeps happening.",
+					"hr": "Dogovorena je bila trećina, ali u praksi je trenutačno „eher ein Fünftel” (prije petina) jer se stalno događa nešto nepredviđeno."
+				}
+			},
+			{
+				"id": "b2-medium-text-0013-3",
+				"stem": "Wie hat sich das Verhältnis zu dem Kollegen entwickelt, der sich auch beworben hatte?",
+				"choices": [
+					"Seit einem offenen Gespräch arbeiten sie wieder gut zusammen.",
+					"Der Kollege ist bis heute distanziert und will das Team wechseln.",
+					"Der Kollege hat Yusuf von Anfang an bei der Einarbeitung geholfen."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The colleague was distant at first, but after a long, open talk they work well together again.",
+					"hr": "Kolega je u početku bio suzdržan, ali nakon dugog, otvorenog razgovora ponovno dobro surađuju."
+				}
+			},
+			{
+				"id": "b2-medium-text-0013-4",
+				"stem": "Was hat Yusuf in der Weiterbildung vor allem gelernt?",
+				"choices": [
+					"Aufgaben an andere abzugeben.",
+					"Neue Kollegen schnell einzuarbeiten.",
+					"Mehr Zeit fürs Programmieren zu finden."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "In the training for new managers he mainly learned to hand over tasks instead of wanting to do everything himself.",
+					"hr": "Na usavršavanju za nove rukovoditelje uglavnom je naučio prepuštati zadatke drugima umjesto da sve želi obaviti sam."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-medium-text-0014",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ein Jahr „Teilbar“ – unser Leihladen zieht Bilanz\n\nBrauchen Sie wirklich eine eigene Bohrmaschine? Eine durchschnittliche Bohrmaschine wird in ihrem ganzen Leben nur wenige Minuten benutzt. Mit dieser Frage haben wir vor einem Jahr unseren Leihladen in der Bochumer Innenstadt eröffnet, und wir möchten allen, die uns unterstützt haben, berichten, was seitdem passiert ist.\n\nDas Prinzip ist einfach: Gegen einen Jahresbeitrag von 25 Euro können Mitglieder Gegenstände für bis zu zwei Wochen ausleihen – von der Bohrmaschine über das Zelt bis zum Raclette-Gerät. Wer sich den Beitrag nicht leisten kann, zahlt nach eigener Einschätzung weniger. Der Bestand besteht fast vollständig aus Spenden; nur wenige teure Geräte, etwa ein Hochdruckreiniger, wurden mit Geld aus einer Crowdfunding-Kampagne gekauft.\n\nInzwischen haben wir rund 340 Mitglieder und über 600 Gegenstände. Am häufigsten ausgeliehen werden Werkzeuge, gefolgt von Campingausrüstung, die vor allem in den Sommermonaten gefragt ist. Weniger erfolgreich sind dagegen Küchengeräte wie Nudelmaschinen oder Waffeleisen, die oft monatelang im Regal stehen. Wir überlegen, einen Teil davon an andere Initiativen weiterzugeben.\n\nVor der Eröffnung haben uns viele gewarnt, dass zahlreiche Gegenstände beschädigt oder gar nicht zurückgebracht würden. Diese Befürchtung hat sich zum Glück nicht bestätigt: Nur vier Gegenstände sind bisher verschwunden, und kleinere Schäden konnten meist von unseren Ehrenamtlichen repariert werden.\n\nEin Problem bleibt allerdings das Personal. Da der Laden ausschließlich von Freiwilligen betrieben wird, können wir nur an drei Nachmittagen pro Woche öffnen. Viele Berufstätige haben uns gesagt, dass sie gern Mitglied würden, wenn wir auch samstags geöffnet hätten. Wir suchen deshalb dringend Menschen, die bereit sind, regelmäßig ein paar Stunden im Monat mitzuhelfen.\n\nInteressiert? Kommen Sie einfach während unserer Öffnungszeiten vorbei oder schreiben Sie uns eine Nachricht.\n\nIhr Team vom Leihladen Teilbar"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0014-1",
+				"stem": "Woher stammen die meisten Gegenstände im Leihladen?",
+				"choices": [
+					"Sie wurden über Crowdfunding finanziert.",
+					"Sie wurden von den Beiträgen gekauft.",
+					"Sie wurden dem Laden geschenkt."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The stock consists almost entirely of donations; only a few expensive devices were bought with crowdfunding money.",
+					"hr": "Inventar se gotovo u potpunosti sastoji od donacija; samo je nekoliko skupih uređaja kupljeno novcem iz skupnog financiranja."
+				}
+			},
+			{
+				"id": "b2-medium-text-0014-2",
+				"stem": "Welche Gegenstände werden selten ausgeliehen?",
+				"choices": [
+					"Zelte und andere Ausrüstung zum Campen.",
+					"Küchengeräte wie Nudelmaschinen und Waffeleisen.",
+					"Werkzeuge wie Bohrmaschinen und Sägen."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Kitchen devices such as pasta machines or waffle irons often stay on the shelf for months; tools are borrowed most often.",
+					"hr": "Kuhinjski uređaji poput strojeva za tjesteninu ili aparata za vafle često mjesecima stoje na polici; alat se posuđuje najčešće."
+				}
+			},
+			{
+				"id": "b2-medium-text-0014-3",
+				"stem": "Was hat sich bei der Rückgabe der Gegenstände gezeigt?",
+				"choices": [
+					"Viele Gegenstände kamen beschädigt zurück und wurden ersetzt.",
+					"Die Sorge vor vielen Schäden und Verlusten war unbegründet.",
+					"Die Ehrenamtlichen konnten die Schäden meist nicht reparieren."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The fear did not come true: only four items have disappeared and small damage could usually be repaired by the volunteers.",
+					"hr": "Strah se nije obistinio: nestala su samo četiri predmeta, a manja oštećenja volonteri su uglavnom mogli popraviti."
+				}
+			},
+			{
+				"id": "b2-medium-text-0014-4",
+				"stem": "Warum sucht der Leihladen neue Freiwillige?",
+				"choices": [
+					"Damit der Laden auch samstags öffnen kann.",
+					"Damit kaputte Geräte schneller repariert werden.",
+					"Damit der Laden auch abends geöffnet ist."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "With only volunteers the shop can open on three afternoons; many working people would join if it were also open on Saturdays.",
+					"hr": "Budući da ga vode samo volonteri, trgovina može raditi tri poslijepodneva; mnogi zaposleni bi se učlanili kad bi bila otvorena i subotom."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-medium-text-0015",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Warum ich mit 72 noch Gebärdensprache lerne\n\nAls vor vier Jahren meine Enkelin Lina zur Welt kam, erfuhren wir nach wenigen Wochen, dass sie gehörlos ist. Ihre Eltern haben sofort begonnen, die Deutsche Gebärdensprache zu lernen. Ich dagegen konnte Lina bei unseren Besuchen lange nur anlächeln und ihr zuwinken. Spätestens als sie anfing, ihren Eltern lebhaft in Gebärden etwas zu erzählen, wurde mir klar, dass ich etwas verpasse.\n\nAlso habe ich mich mit 70 an der Volkshochschule für einen Anfängerkurs angemeldet. Unsere Lehrerin ist selbst gehörlos, deshalb wird im Unterricht kein einziges Wort gesprochen. Am Anfang fand ich das beängstigend, inzwischen halte ich es für die beste Methode: Man ist gezwungen, genau hinzusehen. Zusätzlich gehe ich jeden Dienstag zu einem Übungsabend, den ein Verein gehörloser Menschen in unserem Stadtteil anbietet. Dort lerne ich vor allem, wie im Alltag wirklich gebärdet wird.\n\nLeicht fällt mir das alles nicht. Als ehemaliger Ingenieur dachte ich, die Vokabeln seien das Hauptproblem. Tatsächlich ist es etwas anderes: Gesichtsausdruck und Körperhaltung gehören zur Grammatik. Ob ein Satz eine Frage ist, erkennt man zum Beispiel an den Augenbrauen. Mir fällt es schwer, mein Gesicht so bewusst einzusetzen, und meine Finger sind langsamer als früher.\n\nTrotzdem hat sich die Mühe gelohnt. Im letzten Sommer hat Lina mir zum ersten Mal ausführlich von ihrem Kindergarten erzählt, und ich habe fast alles verstanden. Ich weiß nicht, wer von uns beiden stolzer war.\n\nInzwischen helfe ich im Verein mit, einmal im Monat ein Café für gehörlose und hörende Nachbarn zu organisieren. Wer neugierig geworden ist: Man braucht keine Vorkenntnisse, nur ein bisschen Mut.\n\nWalter Brenner"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0015-1",
+				"stem": "Warum hat Walter angefangen, Gebärdensprache zu lernen?",
+				"choices": [
+					"Er wollte sich mit seiner Enkelin richtig unterhalten können.",
+					"Seine Kinder haben ihn gebeten, mit ihnen einen Kurs zu besuchen.",
+					"Er suchte nach seiner Zeit als Ingenieur eine neue Herausforderung."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "For a long time he could only smile and wave at his deaf granddaughter, and when she began telling her parents things in sign language he felt he was missing out. Her parents learned on their own; they did not ask him to join.",
+					"hr": "Dugo se gluhoj unuci mogao samo smiješiti i mahati, a kad je počela roditeljima pričati znakovnim jezikom, shvatio je da nešto propušta. Roditelji su učili sami i nisu ga pozvali da im se pridruži."
+				}
+			},
+			{
+				"id": "b2-medium-text-0015-2",
+				"stem": "Was sagt Walter über den Kurs an der Volkshochschule?",
+				"choices": [
+					"Die Lehrerin übersetzt schwierige Gebärden ins gesprochene Deutsch.",
+					"Weil dort nicht gesprochen wird, muss man besonders genau hinsehen.",
+					"Der Kurs findet jeden Dienstag in den Räumen eines Vereins statt."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The teacher is deaf herself, so not a single word is spoken, and „man ist gezwungen, genau hinzusehen“. On Tuesdays he goes to a separate practice evening run by a club.",
+					"hr": "Učiteljica je i sama gluha, pa se na nastavi ne izgovori ni riječ i „man ist gezwungen, genau hinzusehen”. Utorkom odlazi na posebnu večer vježbanja koju organizira jedna udruga."
+				}
+			},
+			{
+				"id": "b2-medium-text-0015-3",
+				"stem": "Was findet Walter beim Lernen am schwierigsten?",
+				"choices": [
+					"Sich die vielen neuen Vokabeln dauerhaft zu merken.",
+					"Im Unterricht ganz ohne gesprochene Sprache auszukommen.",
+					"Gesicht und Körper bewusst als Teil der Grammatik einzusetzen."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Facial expression and posture are part of the grammar, and he finds it hard to use his face so consciously. He had expected vocabulary to be the main problem, and the silent lessons only scared him at first.",
+					"hr": "Izraz lica i držanje tijela dio su gramatike, a njemu je teško tako svjesno koristiti lice. Očekivao je da će glavni problem biti riječi, a nastava bez govora plašila ga je samo na početku."
+				}
+			},
+			{
+				"id": "b2-medium-text-0015-4",
+				"stem": "Was hat sich für Walter durch das Lernen verändert?",
+				"choices": [
+					"Er leitet inzwischen selbst einen Anfängerkurs in dem Verein.",
+					"Er versteht inzwischen fast alles, was Lina ihm erzählt.",
+					"Er holt Lina jetzt jede Woche selbst vom Kindergarten ab."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Last summer Lina told him about her kindergarten in detail and he understood almost everything. In the club he helps organise a monthly café; he does not teach a course.",
+					"hr": "Prošloga ljeta Lina mu je potanko pričala o vrtiću i razumio je gotovo sve. U udruzi pomaže organizirati mjesečni kafić, a ne vodi tečaj."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-medium-text-0016",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Oma, lieber Opa,\n\nvielen Dank für euer Päckchen! Die Kekse waren leider nach zwei Tagen weg, weil auch meine Mitbewohner probieren wollten. Ihr habt gefragt, wie mein Freiwilliges Ökologisches Jahr im Nationalpark Wattenmeer läuft, und heute will ich euch ausführlich antworten.\n\nSeit September wohne ich mit drei anderen Freiwilligen in einem kleinen Haus direkt hinter dem Deich. Wir arbeiten in einer Schutzstation, die Besucher über das Wattenmeer informiert. Im Herbst und Winter haben wir vor allem Vögel gezählt, denn jedes Jahr rasten hier Hunderttausende Zugvögel auf dem Weg nach Süden. Die Daten werden an ein Forschungsinstitut weitergegeben, das untersucht, wie sich die Bestände verändern. Bei Sturm und Regen stundenlang am Deich zu stehen, war nicht immer angenehm, aber ich habe dabei mehr über Vögel gelernt als in meinem ganzen Leben zuvor.\n\nSeit Ostern leite ich nun auch selbst Wattwanderungen für Schulklassen und Touristen. Vor der ersten Führung war ich furchtbar aufgeregt, weil ich noch nie vor so vielen Menschen gesprochen hatte. Inzwischen macht es mir richtig Spaß, vor allem wenn die Kinder zum ersten Mal einen Wattwurm in der Hand halten. Wichtig ist dabei, die Gezeiten genau im Blick zu behalten, denn das Wasser kommt schneller zurück, als die meisten denken.\n\nDas Geld ist natürlich knapp: Neben der Unterkunft bekommen wir ein Taschengeld von 450 Euro im Monat. Da es im Ort nur einen kleinen, teuren Laden gibt, fahren wir einmal in der Woche gemeinsam zum Einkaufen in die nächste Stadt.\n\nIhr fragt euch sicher auch, wie es danach weitergehen soll. Vor dem FÖJ wusste ich überhaupt nicht, was ich studieren wollte. Jetzt bin ich mir ziemlich sicher, dass ich mich für Biologie bewerben werde – am liebsten in Kiel, damit ich nicht zu weit vom Meer weg bin.\n\nIm Juli habe ich eine Woche Urlaub. Wenn es euch passt, würde ich euch gern besuchen!\n\nGanz liebe Grüße\neuer Finn"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-medium-text-0016-1",
+				"stem": "Wozu werden die Vögel gezählt?",
+				"choices": [
+					"Die Besucher der Station sollen die genauen Zahlen erfahren.",
+					"Die Freiwilligen sollen dabei lernen, vor Gruppen zu sprechen.",
+					"Ein Institut untersucht mit den Daten, wie sich die Bestände entwickeln."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The data are passed on to a research institute that studies how the bird populations change.",
+					"hr": "Podaci se prosljeđuju istraživačkom institutu koji proučava kako se mijenjaju populacije ptica."
+				}
+			},
+			{
+				"id": "b2-medium-text-0016-2",
+				"stem": "Wie ging es Finn vor seiner ersten Wattwanderung?",
+				"choices": [
+					"Er war sehr nervös, weil er noch nie vor so vielen Leuten gesprochen hatte.",
+					"Er hatte große Angst, dass das Wasser zu schnell zurückkommen würde.",
+					"Er war ganz ruhig, weil er schon oft Führungen gemacht hatte."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "He was terribly excited (nervous) because he had never spoken in front of so many people; the tides are mentioned only as something to watch.",
+					"hr": "Bio je strašno uzbuđen (nervozan) jer nikad nije govorio pred toliko ljudi; plima i oseka spominju se samo kao nešto na što treba paziti."
+				}
+			},
+			{
+				"id": "b2-medium-text-0016-3",
+				"stem": "Warum fahren die Freiwilligen jede Woche in die nächste Stadt?",
+				"choices": [
+					"Weil sie dort ihr Taschengeld abholen müssen.",
+					"Weil es im Ort nur einen kleinen, teuren Laden gibt.",
+					"Weil im Ort gar keine Lebensmittel verkauft werden."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "They go shopping in the next town once a week because the village has only one small, expensive shop.",
+					"hr": "Jednom tjedno idu u kupnju u najbliži grad jer u mjestu postoji samo jedna mala, skupa trgovina."
+				}
+			},
+			{
+				"id": "b2-medium-text-0016-4",
+				"stem": "Was hat das FÖJ für Finns Zukunftspläne bedeutet?",
+				"choices": [
+					"Er möchte danach als Wattführer weiterarbeiten.",
+					"Er weiß jetzt, welches Fach er studieren möchte.",
+					"Er will auf jeden Fall weit weg vom Meer studieren."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Before the year he had no idea what to study; now he is fairly sure he will apply for biology, ideally in Kiel near the sea.",
+					"hr": "Prije te godine nije imao pojma što bi studirao; sada je prilično siguran da će se prijaviti za biologiju, najradije u Kielu blizu mora."
+				}
+			}
+		]
+	}
+]
