@@ -1,3 +1,168 @@
 # The teacher review's meaning fixes of the English meaning packs (English plan), read by `englishpacks build`
 # (--gloss-overrides; packkit.ReadGlossOverrides says the format); the extracts are never edited.
 lang	key	gloss	new	reason
+# The Starter set's teacher review (server/internal/starter/sets/REVIEW.md, starter-en.json): the first meaning a
+# Starter card shows is the one its picture shows, in standard German and Croatian.
+de	cat|noun	(member of the family Felidae) die Katze, der Felide, die Felide, Feliden, Felidae	-	zoology jargon (Felide) first; moved first as written
+de	cat|noun	+	die Katze, der Kater	zoology jargon (Felide) first
+de	zero|numeral	null, Null, zero, Zero	-	"zero, Zero" is not German; moved first as written
+de	zero|numeral	+	null, die Null	"zero, Zero" is not German
+de	two|numeral	+	zwei	zween is archaic
+de	woman|noun	die Frau, das Weib, das Weibchen, die Weibsperson, das Mensch	-	pejorative or wrong words (das Weib, das Mensch) in the first line; moved first as written
+de	woman|noun	+	die Frau	pejorative or wrong words (das Weib, das Mensch) in the first line
+de	dog|noun	(animal) der Hund, die Hündin	-	der Rüde (male dog) came first; moved first as written
+de	dog|noun	+	der Hund, die Hündin	der Rüde (male dog) came first
+de	tea|noun	+	der Tee	the leaf came first
+de	apple|noun	der Apfel, der Àpfel	-	garbled "der Àpfel" in the first line; moved first as written
+de	apple|noun	+	der Apfel	garbled "der Àpfel" in the first line
+de	door|noun	die Tür, Türen, die Türe	-	a plural in the first line; moved first as written
+de	door|noun	+	die Tür	a plural in the first line
+de	ball|noun	(object, generally spherical, used for playing games) der Ball, die Kugel	-	die Kugel (a solid sphere) came first; moved first as written
+de	ball|noun	+	der Ball	die Kugel (a solid sphere) came first
+de	flower|noun	(reproductive structure in angiosperms) die Blüte, die Blume	-	die Blüte (blossom) came first; moved first as written
+de	flower|noun	+	die Blume	die Blüte (blossom) came first
+de	boy|noun	(male child) der Bub, der Bube, der Junge	-	der Bub (southern) and der Bube (the jack) came first; moved first as written
+de	boy|noun	+	der Junge	der Bub (southern) and der Bube (the jack) came first
+de	plane|noun	(airplane) das Flugzeug, der Flieger, die Maschine	-	die Ebene (geometry) came first; moved first as written
+de	plane|noun	+	das Flugzeug	die Ebene (geometry) came first
+de	son|noun	(a male person in relation to his parents) der Sohn	-	der Adoptivsohn came first; moved first as written
+de	son|noun	+	der Sohn	der Adoptivsohn came first
+de	yellow|adjective	(having yellow as its color) gelb	-	feige (cowardly) came first; moved first as written
+de	yellow|adjective	+	gelb	feige (cowardly) came first
+de	hat|noun	die Kopfbedeckung, die Kappe, der Hut, die Mütze	-	Kopfbedeckung, Kappe came first; moved first as written
+de	hat|noun	+	der Hut	Kopfbedeckung, Kappe came first
+de	letter|noun	(written message — see also missive) der Brief	-	der Buchstabe came first; moved first as written
+de	letter|noun	+	der Brief	der Buchstabe came first
+de	train|noun	(line of connected cars or carriages) der Zug, die Eisenbahn	-	die Schleppe (a dress's train) came first; moved first as written
+de	train|noun	+	der Zug	die Schleppe (a dress's train) came first
+de	coffee|noun	+	der Kaffee	the bean came first
+de	toilet|noun	(room used for urination and defecation — see also bathroom,…) die Toilette, das Kloset, das Klosett, das Wasserklosett, Abtritt, der Abort	-	misspelt das Kloset in the first line; moved first as written
+de	toilet|noun	+	die Toilette, das Klo	misspelt das Kloset in the first line
+de	chair|noun	(furniture) der Sessel, der Stuhl	-	der Sessel is an armchair in Germany; moved first as written
+de	chair|noun	+	der Stuhl	der Sessel is an armchair in Germany
+de	spring|noun	(season between winter and summer in temperate climates) der Frühling, das Frühjahr, (dated)/(poetic) Lenz, die Frühlingszeit, die Frühjahrszeit	-	die Quelle came first; moved first as written
+de	spring|noun	+	der Frühling	die Quelle came first
+de	grandma|noun	Oma, Omi	-	no article; moved first as written
+de	grandma|noun	+	die Oma, die Omi	no article
+de	mobile phone|noun	das Mobiltelefon, das Funktelefon, das Handy, das Natel	-	das Natel (Swiss) in the first line; moved first as written
+de	mobile phone|noun	+	das Handy, das Mobiltelefon	das Natel (Swiss) in the first line
+de	horse|noun	(members of the species Equus ferus) Pferd, Ross, das Roß, Gaul, der Hengst, der Pferdehengst	-	no article, der Hengst early; moved first as written
+de	horse|noun	+	das Pferd	no article, der Hengst early
+de	music|noun	(sound, organized in time in a melodious way) Musikstück, Musik, die Musik, die Tonkunst	-	Musikstück came first; moved first as written
+de	music|noun	+	die Musik	Musikstück came first
+de	tooth|noun	+	der Zahn	from the saw-tooth sense
+de	foot|noun	+	der Fuß	"bottom of anything" came first
+de	watch|noun	(portable or wearable timepiece) die Uhr, die Armbanduhr	-	the wristwatch first (Uhr is also a clock); moved first as written
+de	watch|noun	+	die Armbanduhr, die Uhr	the wristwatch first (Uhr is also a clock)
+de	mountain|noun	+	der Berg	from the "large amount" sense
+de	trousers|noun	Hose	-	no article; moved first as written
+de	trousers|noun	+	die Hose	no article
+de	chicken|noun	+	das Huhn, die Henne	the meat came first
+de	television|noun	(device for receiving television signals) der Fernseher, das Fernsehgerät, der Fernsehapparat, die Glotze	-	das Fernsehen (the medium) came first; moved first as written
+de	television|noun	+	der Fernseher	das Fernsehen (the medium) came first
+de	police officer|noun	der Polizist, der Polizeibeamter, die Polizeikraft	-	ungrammatical der Polizeibeamter in the first line; moved first as written
+de	police officer|noun	+	der Polizist, die Polizistin	ungrammatical der Polizeibeamter in the first line
+de	present|noun	+	das Geschenk	die Gegenwart came first
+de	doctor|noun	+	der Arzt, die Ärztin	der Doktor (a title) came first
+de	glasses|noun	eine Sehhilfe bestehend aus einem Gestell und zwei Gläsern; Brille	-	a definition sentence, not a meaning; moved first as written
+de	glasses|noun	+	die Brille	a definition sentence, not a meaning
+de	orange|noun	(fruit) die Apfelsine, die Orange	-	the tree came first; moved first as written
+de	orange|noun	+	die Orange, die Apfelsine	the tree came first
+de	biscuit|noun	Keks	-	no article; moved first as written
+de	biscuit|noun	+	der Keks	no article
+de	fridge|noun	+	der Kühlschrank	no German meaning
+de	bag|noun	(flexible container) der Beutel, die Tasche, der Sack, das Sackerl	-	die Tüte (carrier bag) came first; moved first as written
+de	bag|noun	+	die Tasche, die Handtasche	die Tüte (carrier bag) came first
+hr	mother|noun	mati, majka, roditeljica	-	mati bookish, roditeljica technical; moved first as written
+hr	mother|noun	+	majka, mama	mati bookish, roditeljica technical
+hr	bread|noun	hljeb, kruh, kruv	-	hljeb (Serbian/Bosnian) came first; moved first as written
+hr	bread|noun	+	kruh	hljeb (Serbian/Bosnian) came first
+hr	hand|noun	(part of the fore limb) šaka, ruka	-	ruka is the everyday word; moved first as written
+hr	hand|noun	+	ruka, šaka	ruka is the everyday word
+hr	man|noun	(adult male human) čovjek, muškarac	-	čovjek (person) came first; moved first as written
+hr	man|noun	+	muškarac	čovjek (person) came first
+hr	woman|noun	žena, baba	-	baba (rude) in the first line; moved first as written
+hr	woman|noun	+	žena	baba (rude) in the first line
+hr	dog|noun	pas, psić, kučka, kuče, kuca, džukela	-	kučka, džukela (pejorative) in the first line; moved first as written
+hr	dog|noun	+	pas	kučka, džukela (pejorative) in the first line
+hr	car|noun	kola, auto, automobil	-	kola (colloquial, Serbian-leaning) came first; moved first as written
+hr	car|noun	+	auto, automobil	kola (colloquial, Serbian-leaning) came first
+hr	plane|noun	+	avion, zrakoplov	strug (the carpenter's tool) came first
+hr	girl|noun	+	djevojčica	djevojka (young woman) came first
+hr	egg|noun	(edible egg of a domestic fowl; the contents of such an egg…) jaje	-	jajce is not Croatian; moved first as written
+hr	egg|noun	+	jaje	jajce is not Croatian
+hr	letter|noun	(written message — see also missive) pismo	-	slovo (alphabet) came first; moved first as written
+hr	letter|noun	+	pismo	slovo (alphabet) came first
+hr	train|noun	(line of connected cars or carriages) voz, vlak	-	šlep came first; moved first as written
+hr	train|noun	+	vlak	šlep came first
+hr	daughter|noun	ćerka, kćerka, kći	-	ćerka (Serbian/Bosnian) came first; moved first as written
+hr	daughter|noun	+	kći, kćer	ćerka (Serbian/Bosnian) came first
+hr	coffee|noun	kafa, kava, kahva	-	kafa (Serbian/Bosnian) came first; moved first as written
+hr	coffee|noun	+	kava	kafa (Serbian/Bosnian) came first
+hr	toilet|noun	(room used for urination and defecation — see also bathroom,…) nužnik, toalet, kupatilo, kupaonica, zahod, kupaona	-	nužnik (outhouse) came first; moved first as written
+hr	toilet|noun	+	zahod, WC, toalet	nužnik (outhouse) came first
+hr	bear|noun	medo, medvjed, medvjedica	-	medo (teddy) came first; moved first as written
+hr	bear|noun	+	medvjed	medo (teddy) came first
+hr	shoe|noun	crijevlja, obuća, cipela, postola	-	crijevlja (archaic) came first; moved first as written
+hr	shoe|noun	+	cipela	crijevlja (archaic) came first
+hr	chair|noun	stolac, stolica	-	stolica is the everyday word; moved first as written
+hr	chair|noun	+	stolica, stolac	stolica is the everyday word
+hr	ear|noun	(organ of hearing) uvo, uho	-	uvo (Serbian/Bosnian) came first; moved first as written
+hr	ear|noun	+	uho	uvo (Serbian/Bosnian) came first
+hr	spring|noun	(season between winter and summer in temperate climates) proljeće, proliće, prolitje	-	izvor (a water spring) came first; moved first as written
+hr	spring|noun	+	proljeće	izvor (a water spring) came first
+hr	tree|noun	drvo, stablo	-	drvo is also wood; moved first as written
+hr	tree|noun	+	stablo, drvo	drvo is also wood
+hr	soup|noun	supa, čorba, juha	-	supa, čorba (Serbian/Bosnian) came first; moved first as written
+hr	soup|noun	+	juha	supa, čorba (Serbian/Bosnian) came first
+hr	watch|noun	(portable or wearable timepiece) sat	-	the wristwatch first; moved first as written
+hr	watch|noun	+	ručni sat, sat	the wristwatch first
+hr	grandpa|noun	deda, djed	-	deda (Serbian) came first; moved first as written
+hr	grandpa|noun	+	djed	deda (Serbian) came first
+hr	mountain|noun	(large mass of earth and rock) planina, gora	-	brdo (hill, "large amount") came first; moved first as written
+hr	mountain|noun	+	planina, gora	brdo (hill, "large amount") came first
+hr	hear|verb	(to perceive with the ear) čuti, slušati	-	slušati (to listen) came first; moved first as written
+hr	hear|verb	+	čuti	slušati (to listen) came first
+hr	trousers|noun	+	hlače	no Croatian meaning
+hr	railway station|noun	željeznička stanica, stanica, kolodvor	-	željeznička stanica (Serbian/Bosnian usage) came first; moved first as written
+hr	railway station|noun	+	kolodvor, željeznički kolodvor	željeznička stanica (Serbian/Bosnian usage) came first
+hr	chicken|noun	(bird) kokoš, kokoška, pijetao, pijevac	-	piletina (the meat) came first; moved first as written
+hr	chicken|noun	+	kokoš, pile	piletina (the meat) came first
+hr	television|noun	(device for receiving television signals) televizor	-	televizija (the medium) came first; moved first as written
+hr	television|noun	+	televizor	televizija (the medium) came first
+hr	glass|noun	(drinking vessel — see also cup, chalice, goblet) čaša	-	staklo (the material) came first; moved first as written
+hr	glass|noun	+	čaša	staklo (the material) came first
+hr	family|noun	(immediate family [as a group], e.g. parents and their…) porodica, obitelj, familija	-	porodica (Serbian/Bosnian) came first; moved first as written
+hr	family|noun	+	obitelj	porodica (Serbian/Bosnian) came first
+hr	white|adjective	beo, bijel, bio	-	beo (Serbian) came first; moved first as written
+hr	white|adjective	+	bijel	beo (Serbian) came first
+hr	present|noun	+	poklon, dar	sadašnjost (the present time) came first
+hr	doctor|noun	+	liječnik, liječnica, doktor	doktor (colloquial) came first
+hr	sofa|noun	+	kauč, sofa	ležaj (bed, bearing) came first
+hr	computer|noun	računar, računalo, kompjuter, rednik	-	računar (Serbian/Bosnian) came first; moved first as written
+hr	computer|noun	+	računalo	računar (Serbian/Bosnian) came first
+hr	glasses|noun	+	naočale	no Croatian meaning
+hr	orange|noun	+	naranča	the tree, in Serbian forms, came first
+hr	biscuit|noun	biskvit, keks	-	biskvit (sponge cake in Croatian) came first; moved first as written
+hr	biscuit|noun	+	keks	biskvit (sponge cake in Croatian) came first
+hr	fork|noun	(eating utensil) viljuška, vilica	-	viljuška (Serbian/Bosnian) came first; moved first as written
+hr	fork|noun	+	vilica	viljuška (Serbian/Bosnian) came first
+hr	plate|noun	tanjir, tanjur	-	tanjir (Serbian/Bosnian) came first; moved first as written
+hr	plate|noun	+	tanjur	tanjir (Serbian/Bosnian) came first
+hr	music|noun	muzika, glazba	-	muzika (Serbian-leaning) came first; moved first as written
+hr	music|noun	+	glazba	muzika (Serbian-leaning) came first
+hr	tooth|noun	+	zub	the saw-tooth sense came first
+hr	foot|noun	+	stopalo	"bottom of anything" (podnožje) came first
+en	tea|noun	+	A drink made by pouring boiling water onto the dried leaves of the tea plant.	the tea plant came first
+en	plane|noun	+	An aeroplane.	the flat surface came first
+en	letter|noun	+	A written message sent to someone, usually by post in an envelope.	the alphabet symbol came first
+en	spring|noun	+	The season of the year between winter and summer, when plants begin to grow.	"a leap" came first
+en	train|noun	+	A line of railway carriages or wagons pulled by an engine.	the back of a dress came first
+en	duck|noun	+	A water bird with a flat beak, short legs and webbed feet.	a caving passage came first
+en	hotel|noun	+	A building where people pay to stay the night and have meals.	a historical town house came first
+en	orange|noun	+	A round citrus fruit with a thick orange skin and sweet juicy flesh.	the tree came first
+en	glass|noun	+	A container for drinking from, made of glass.	the material came first
+en	television|noun	+	A device with a screen for watching programmes; a television set.	the medium came first
+en	present|noun	+	A gift: something given to someone, for example on their birthday.	the present time came first
+en	rice|noun	+	The small grains of a cereal plant, cooked and eaten as food.	the plant came first
+en	tomato|noun	+	A soft red fruit eaten raw in salads or cooked as a vegetable.	the plant came first

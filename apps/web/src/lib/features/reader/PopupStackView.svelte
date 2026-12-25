@@ -2,6 +2,7 @@
 	import { untrack } from 'svelte';
 	import { PHONE_MEDIA_QUERY } from '#lib/frame/breakpoint.ts';
 	import LookupSheet from './LookupSheet.svelte';
+	import PickedBar from './PickedBar.svelte';
 	import PopupFrameView from './PopupFrameView.svelte';
 	import type { HighlightActions } from './highlightUi';
 	import type { LookupController } from './useLookup.svelte';
@@ -11,7 +12,8 @@
 	// depth). Keyed by frame id, so a replaced child is a new popup with its
 	// own "show more" state. On the phone frame (lib/frame/breakpoint.ts) the
 	// root frame is a bottom sheet instead (LookupSheet); nested frames need
-	// a mouse and keep the popup path.
+	// a mouse and keep the popup path. A finger or pen selection brings up the
+	// selection bar (PickedBar) instead of a lookup.
 	let {
 		lookup,
 		studyWorkspaceId = null,
@@ -40,6 +42,9 @@
 	});
 </script>
 
+{#if lookup.picked}
+	<PickedBar {lookup} {highlighter} />
+{/if}
 {#if lookup.info}
 	{#each lookup.stack.frames as frame (frame.id)}
 		{#if phone}
