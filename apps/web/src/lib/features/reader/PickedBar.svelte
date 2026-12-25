@@ -62,9 +62,11 @@
 
 	// A highlight made: the bar has done its job. One that could not be made (still loading, too long) says why.
 	async function highlight(marks: HighlightActions): Promise<void> {
+		const mine = lookup.picked;
 		const made = await marks.pick(marks.color);
-		if (made === false) notice = marks.notice;
-		else lookup.dismissPicked(false);
+		if (!made) notice = marks.notice;
+		// A new selection made meanwhile keeps its bar.
+		else if (lookup.picked === mine) lookup.dismissPicked(false);
 	}
 
 	type Action = { id: string; label: string; icon: IconName; onclick: () => void };

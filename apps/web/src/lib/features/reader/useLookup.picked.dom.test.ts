@@ -14,11 +14,12 @@ vi.mock('./selectionLookup', async (orig) => ({
 	})
 }));
 const layout = vi.hoisted(() => ({ gone: false }));
+const outside = vi.hoisted(() => ({ on: false }));
 vi.mock('./dom', async (orig) => ({
 	...(await orig<typeof import('./dom')>()),
 	rangeForSpan: () =>
 		layout.gone ? null : ({ getBoundingClientRect: () => new DOMRect(0, 0, 10, 10) } as unknown as Range),
-	selectionSpan: () => ({ p: 0, start: 2, end: 3 }),
+	selectionSpan: () => (outside.on ? null : { p: 0, start: 2, end: 3 }),
 	highlightSpan: () => ({ p: 0, start: 2, end: 3, clamped: false })
 }));
 
@@ -52,6 +53,7 @@ beforeEach(() => {
 	vi.useFakeTimers();
 	clock = 1000;
 	layout.gone = false;
+	outside.on = false;
 	document.body.innerHTML = `<div id="text"><p data-p="0"><span data-r="0">私は水<rt>みず</rt></span></p></div>`;
 	container = document.getElementById('text')!;
 	ctl = new LookupController({
@@ -133,6 +135,15 @@ describe('a touch selection', () => {
 		await select();
 		layout.gone = true;
 		await ctl.lookUpPicked();
+		expect(ctl.picked).toBeNull();
+		expect(ctl.info).toBeNull();
+	});
+
+	it('a new selection with nothing to look up in it closes the bar', async () => {
+		press('touch');
+		await select();
+		outside.on = true;
+		await select();
 		expect(ctl.picked).toBeNull();
 		expect(ctl.info).toBeNull();
 	});

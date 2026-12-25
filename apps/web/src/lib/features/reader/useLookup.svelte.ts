@@ -126,6 +126,9 @@ function hitTest(x: number, y: number): Element | null {
 	return typeof document.elementFromPoint === 'function' ? document.elementFromPoint(x, y) : null;
 }
 
+/** Whether an event target is on the selection bar. */
+const inPicked = (t: EventTarget | null): boolean => t instanceof Element && t.closest('[data-picked-bar]') !== null;
+
 function reducedMotion(): boolean {
 	return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
@@ -218,7 +221,8 @@ export class LookupController implements PopupHost {
 				e.preventDefault();
 				this.dismissPicked();
 			}
-			if (e.key !== 'Escape') this.#touchSelecting = false; // A keyboard selection (Shift+arrow, Ctrl+A) opens a lookup.
+			// A keyboard selection (Shift+arrow, Ctrl+A) opens a lookup; keys on the bar itself select nothing.
+			if (!isCloseKey(e) && !inPicked(e.target)) this.#touchSelecting = false;
 			this.popups.key(e);
 		};
 		const onDown = (e: PointerEvent) => {
@@ -228,7 +232,7 @@ export class LookupController implements PopupHost {
 			clearTimeout(this.#tapTimer);
 			const sample = this.#sample(e);
 			this.#tap.down(sample);
-			const onBar = e.target instanceof Element && e.target.closest('[data-picked-bar]') !== null;
+			const onBar = inPicked(e.target);
 			if (onBar) this.#pickedPressAt = sample.at;
 			else if (this.picked && (window.getSelection()?.isCollapsed ?? true)) this.dismissPicked(false);
 			if (sample.primary && !onBar) this.#touchSelecting = sample.type === 'touch' || sample.type === 'pen';
@@ -251,7 +255,7 @@ export class LookupController implements PopupHost {
 			const sample = this.#sample(e);
 			if (sample.type === 'touch' || sample.type === 'pen') this.#lastTouchUp = sample.at;
 			// The selection may go only after the release (Android): the bar's moment counts from here too.
-			if (e.target instanceof Element && e.target.closest('[data-picked-bar]')) this.#pickedPressAt = sample.at;
+			if (inPicked(e.target)) this.#pickedPressAt = sample.at;
 			const point = this.#tap.up(sample);
 			const behind = this.#onBackdrop;
 			this.#onBackdrop = false;
@@ -648,10 +652,10 @@ export class LookupController implements PopupHost {
 		}
 		const found = selectionSpan(container, selection.getRangeAt(0), this.#opts.runsOf);
 		const runs = found && this.#opts.runsOf(found.p);
-		if (!found || !runs) return;
-		const text = paragraphString(runs);
-		const target = selectionSpanTarget(text, found.start, found.end);
-		if (!target) return;
+		const text = runs ? paragraphString(runs) : '';
+		const target = found && runs ? selectionSpanTarget(text, found.start, found.end) : null;
+		// Nothing to look up selected (outside the text, only punctuation): the bar's old selection is gone too.
+		if (!found || !target) return void (this.picked && this.dismissPicked(false));
 		const span = { p: found.p, start: target.start, end: target.end };
 		const forHighlight = highlightSpan(container, selection.getRangeAt(0), this.#opts.runsOf);
 		const shown = this.#selectionSpan;
