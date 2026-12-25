@@ -802,6 +802,27 @@ go run ./tools/spanishpacks build --enwikt kaikki.org-dictionary-Spanish.jsonl -
   --dewikt-de kaikki.org-dictionary-Deutsch.jsonl --enwikt-en kaikki.org-dictionary-English.jsonl   # the fill-in; optional
 go run ./tools/spanishpacks decks --words /tmp/es-packs/es-words --out ../plugins/data/es-decks/decks.json   # es-decks
 ```
+## French
+
+French is being added as a study language, the French of France taught (Quebec, Belgian, Swiss and African words and
+senses shown and labelled). Its Wiktionary packs (`fr-words`, `fr-forms`, `enwiktionary-fr-en`, `dewiktionary-fr-de`)
+are built by `server/tools/romancepacks`, the tool shared by the Romance languages (each language's settings are a
+`lang_<code>.go` file); none is pinned yet. Sources: `docs/sources.md`, "French".
+
+**Building them** (maintainers): label a pull request `romance-packs-fr` (or run the `romance-packs` workflow by hand
+with the language `fr` once it is on the default branch). It downloads the extracts named on
+`https://kaikki.org/dictionary/French/` and `https://kaikki.org/dewiktionary/Französisch/` and, for the fill-in, German
+Wiktionary's German entries and English Wiktionary's English entries, reads each Wiktionary's licence page (and stops
+when it names no CC BY-SA licence), records each file's URL, size and SHA-256 in its summary, builds the four packs,
+writes the report and the `remote-packs.tsv` lines and uploads the pack folders as `romance-packs-fr`, the report with
+`review-sample.tsv` and `filled.tsv` as `romance-packs-fr-report` and the zips as `romance-packs-fr-release`. Locally,
+from `server/`:
+
+```sh
+go run ./tools/romancepacks build --language fr --enwikt kaikki.org-dictionary-French.jsonl --dewikt kaikki.org-dictionary-Französisch.jsonl --version kaikki-YYYY-MM-DD --out /tmp/fr-packs \
+  --dewikt-de kaikki.org-dictionary-Deutsch.jsonl --enwikt-en kaikki.org-dictionary-English.jsonl   # the fill-in; optional
+```
+
 ## Lithuanian
 
 Lithuanian is a study language with English or German meanings (#206), with the same rules as Russian: one language
@@ -894,7 +915,9 @@ German or Croatian line:
   Pronunciation, else a UK line, else an untagged one; a phonemic line before a phonetic one,
   a strong form before a weak one (*would* /wʊd/, not /wəd/); regional accents never),
   the American IPA as the attr `ipaUS` when it differs (a word Wiktionary gives only an American IPA has only `ipaUS`; a
-  part of speech without sounds takes those of another part of speech of the word), its part of speech, and the attrs
+  part of speech without sounds takes those of another part of speech of the word), its part of speech (a word's main
+  part of speech comes first, by its senses and German and Croatian lines, with a short list in `order.go` for a few
+  frequent words such as *well* the adverb: a lookup or starter deck row without a part of speech takes it), and the attrs
   `variety` (`US`: an American spelling or a word used only in North America) and `spelling` (the British headword of an American spelling:
   *color* leads to *colour*). Where Wiktionary keeps a word's meanings on its American spelling (*color*, with
   *colour* "Commonwealth standard spelling of color"), the British spelling takes them and the American one becomes
@@ -917,13 +940,40 @@ German or Croatian line:
   build as Portuguese's are.
 - `en-forms` (language-only, type `lemma-forms`): the form index that leads a plural, a verb form or a comparison to
   its word (*went*: *go*, *better*: *good*); forms with an apostrophe or a space (*don't*) are not in it.
+- `en-frequency` (language-only, type `frequency`): FrequencyWords' list (OpenSubtitles 2018, CC BY-SA 4.0), each
+  form's count added to its headword through `en-forms` (*went* to *go*) and an American spelling's to its British
+  headword (*color* to *colour*); a form of several words is shared among them by how often each word's own forms
+  occur, and a form that is a headword of its own keeps at least half of its count (*people*, *left*). The list is in
+  lower case: the lower-case spelling takes a form's count unless another spelling has more than twice its English
+  senses and German and Croatian translation lines (*English*, *China*, *August*; but *death*, not the personified
+  *Death*), an initialism yields to any other spelling (*to*, not *TO*) and takes no inflected form of another word (*met* is
+  *meet*'s, not *MET*'s), and single letters other than *a* and *I* count for nothing (the list's *l* is mostly a
+  misread *I*). A first name's spelling (*john*, *harry*) counts for the lower-case word only when that word has at
+  least three German and Croatian translation lines (*tom*, *will*, *hope*), and a headword keeps half of an inflected
+  form of another word spelled like it only with three such lines (*people*, *left*; not *were* or *came*). The forms of a word whose meanings are
+  all slang (*came* of *cum*) and the parts after a contraction's apostrophe (*t* of *don't*) count for nothing. The list splits negative contractions
+  (*don't*: *don*, *t*); their first part counts for its verb (*do*; *won*, mostly from *won't*, for *will*). The Top 500/1000/2000
+  decks leave out the words labelled `US`, as Portuguese leaves out Brazilian ones.
+- `en-hr-ai` (with `--freq`): Croatian meanings an AI model (Claude) wrote for the entries without a Croatian line among
+  the 8,000 most frequent words (each word's first entry; for the first 1,500 also its other entries with two English
+  meanings or more), checked once by agents acting as teachers and labelled AI-written. The answers are committed as
+  `server/tools/englishpacks/ai-glosses.jsonl.gz` (one line per entry key: `{"key", "senses": [{"of", "hr"}]}`, `of`
+  naming the English definition it translates); the build writes `gaps.tsv`, the entries still to answer, into the
+  report. A word with several meanings shows the English definition in brackets before each.
+- `en-sentences-tatoeba-de` and `en-sentences-tatoeba-hr` (`go run ./tools/tatoeba english`): Tatoeba's English
+  sentences with German or Croatian translations, filed under `en-words` through `en-forms`. Most English words have
+  entries of several parts of speech (*house*, a noun and a verb): the `english` rules of
+  `server/tools/tatoeba/rules.json` name the reading of the most frequent ones and break the other ties by a part-of-speech
+  order (function words first, then the verb, the noun and the adjective). A negative contraction is read as its verb (*don't*: *do*, *won't*: *will*), and the other clitics
+  after an apostrophe are no word (*I'm*: *I*, *Tom's*: *Tom*); frequent inflected forms go to their verb, not to a
+  headword spelled the same (*am*: *be*, *came*: *come*, *used*: *use*; `preferLemmas`).
 
 **Building them** (maintainers): label a pull request `english-packs` (or run the `english-packs` workflow by hand
 once it is on the default branch). It downloads the extracts named on `https://kaikki.org/dictionary/English/` and
 `https://kaikki.org/dewiktionary/Englisch/`, reads each Wiktionary's licence page (and stops when it names no CC BY-SA
 licence), records each file's URL, size and SHA-256 in its summary, downloads the pinned FrequencyWords list, builds
-the five packs, writes the build report and the `remote-packs.tsv` lines (language `en`; gloss `-` except `de` and
-`hr`) and uploads the pack folders as `english-packs`, the report with `review-sample.tsv` as `english-packs-report`
+the packs (the five above, `en-frequency`, `en-hr-ai` and the two Tatoeba packs), writes the build report and the `remote-packs.tsv` lines (language `en`; gloss `-` except `de` and
+`hr`) and uploads the pack folders as `english-packs`, the report with `review-sample.tsv` and `gaps.tsv` as `english-packs-report`
 and the zips as `english-packs-release`. Locally, from `server/`:
 
 ```sh

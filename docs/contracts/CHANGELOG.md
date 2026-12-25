@@ -5,6 +5,25 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Italian, and elided words in a lookup (contract 308)
+
+- **`languages/profiles.json`**: an **`it`** profile (Standard Italian: Latin script, read word by word, folding
+  `diacritics`, gender from the grammar attr, IPA, no compounds) and a new member **`elision`** on every profile, true
+  for Italian: the language writes a word cut short before a vowel with an apostrophe joined to the next word (l'uomo,
+  dell'acqua, c'è) or ends a word with one (po'). Resolve cases `it`, `it-CH`, `IT_it`.
+- **`lemma/README.md`** "Elided words": in such a language an apostrophe (`'` or `’`) after a letter belongs to the
+  word a lookup sends (the web's `lookupWindow`, the server's `WordSpan`), and a word no entry matches whole is read as
+  its pieces up to each apostrophe, the apostrophe kept with the piece before it as the dictionary writes it (`l'` +
+  `uomo`); segmentation gives each piece as a token. Elsewhere an apostrophe still ends a word.
+## Starter decks skip English words of North America (contract 307)
+
+- **`frequency/starter-variety.json`** (`frequency/README.md`, "Variety"): the attr `variety` value `US` (an English word
+  or spelling of North America only) joins `BR` and `pre1990` as a variety not taught: its row takes no place in a
+  Top 500/1000/2000 deck. New case: the pack `us`.
+- A row whose best entry is of a variety not taught now takes the first other word entry written so (and read so)
+  whose variety is taught, by priority, then id, before it is skipped (in the fixture, *money*: the noun, not a US slang
+  adjective that sorts first). New case: the pack `mixed`.
+
 ## English entries: the US variety and the American IPA (contract 306)
 
 - **`inflection/README.md`**: the entry attr `variety` gains `US` (en-words: a word or spelling of North America only;
