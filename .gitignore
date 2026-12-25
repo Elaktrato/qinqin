@@ -73,6 +73,10 @@ test-results/
 /plugins/data/dewiktionary-pt-de/
 /plugins/data/dewiktionary-ru-de/
 /plugins/data/en-forms/
+/plugins/data/en-frequency/
+/plugins/data/en-hr-ai/
+/plugins/data/en-sentences-tatoeba-de/
+/plugins/data/en-sentences-tatoeba-hr/
 /plugins/data/en-words/
 /plugins/data/enwiktionary-de-en/
 /plugins/data/enwiktionary-en-en/
@@ -146,9 +150,5 @@ test-results/
 /plugins/data/zh-sentences-tatoeba/
 # Pack state of `go run ./tools/datapacks` (#421): which pinned zip each fetched pack came from.
 /plugins/data/.fetched/
-/plugins/data/en-frequency/
-/plugins/data/en-hr-ai/
-/plugins/data/en-sentences-tatoeba-de/
-/plugins/data/en-sentences-tatoeba-hr/
 # Its work folders, beside the pack root (removed when it ends; left behind only by a killed run).
 /plugins/.datapacks-*/
