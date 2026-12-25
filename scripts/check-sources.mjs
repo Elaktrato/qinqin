@@ -68,6 +68,7 @@
 //      version (derivedProblems).
 //   s. the English packs (ENGLISH_PACKS): rule l for "language": "en" (docs/sources.md, "English"); an English pack
 //      with English definitions states no "glossLanguage", as every English meaning pack.
+//   t. the French packs (FRENCH_PACKS): rule l for "language": "fr" (docs/sources.md, "French").
 //
 // Exit code 0 when everything agrees, 1 with one message per problem.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -667,7 +668,20 @@ export const ENGLISH_PACKS = {
 	'en-sentences-tatoeba-hr': { kind: 'sentences', gloss: 'hr', licence: 'CC BY 2.0 FR' }
 };
 
-/** The languages whose packs follow the one-pair rule, each with its table (rules l, m, n, o, p, q and s). */
+// ---- Rule t: the French packs ----
+
+/**
+ * The French packs server/tools/romancepacks builds (docs/sources.md, "French"), with the kinds, meaning languages and
+ * licences of rule l.
+ */
+export const FRENCH_PACKS = {
+	'fr-words': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'fr-forms': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'enwiktionary-fr-en': { kind: 'meanings', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'dewiktionary-fr-de': { kind: 'meanings', gloss: 'de', licence: 'CC BY-SA 4.0' }
+};
+
+/** The languages whose packs follow the one-pair rule, each with its table (rules l, m, n, o, p, q, s and t). */
 const ONE_PAIR_LANGUAGES = [
 	{ lang: 'ru', name: 'Russian', table: RUSSIAN_PACKS, tableName: 'RUSSIAN_PACKS', section: 'Russian' },
 	{
@@ -687,7 +701,8 @@ const ONE_PAIR_LANGUAGES = [
 		tableName: 'LITHUANIAN_PACKS',
 		section: 'Lithuanian (#206)'
 	},
-	{ lang: 'en', name: 'English', table: ENGLISH_PACKS, tableName: 'ENGLISH_PACKS', section: 'English' }
+	{ lang: 'en', name: 'English', table: ENGLISH_PACKS, tableName: 'ENGLISH_PACKS', section: 'English' },
+	{ lang: 'fr', name: 'French', table: FRENCH_PACKS, tableName: 'FRENCH_PACKS', section: 'French' }
 ];
 
 /**
@@ -1037,7 +1052,8 @@ export function checkSources(root) {
 		...Object.keys(KOREAN_PACKS),
 		...Object.keys(SPANISH_PACKS),
 		...Object.keys(LITHUANIAN_PACKS),
-		...Object.keys(ENGLISH_PACKS)
+		...Object.keys(ENGLISH_PACKS),
+		...Object.keys(FRENCH_PACKS)
 	]);
 	const manifests = new Map(); // manifest id -> [dir, manifest] (plugins/data), for rule l
 
