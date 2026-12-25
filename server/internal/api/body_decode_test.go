@@ -220,6 +220,7 @@ var bodyCases = []bodyCase{
 	// Study, entries, drills.
 	{pattern: "POST /api/drills/conjugation/words", body: `{"ids":[{entry}]}`},
 	{pattern: "POST /api/drills/measure-words/words", body: `{"ids":[{entry}]}`},
+	{pattern: "POST /api/drills/collocations/words", body: `{"ids":[{entry}]}`},
 	{pattern: "POST /api/entries/bases", body: `{"ids":[{entry}],"with":["glosses"]}`},
 	{pattern: "POST /api/entries/frequency-ranks", body: `{"language":"zh","ids":[{entry}]}`},
 	{pattern: "POST /api/entries/{id}/examples", path: "/api/entries/{entry}/examples?workspace={wsB}", body: `{"level":"none","requestId":""}`},

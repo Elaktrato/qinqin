@@ -87,7 +87,11 @@ export const DRILL_WORDS: Readonly<Record<string, { label: MessageKey; count: Me
 		label: 'activity.source.drill.separableVerbs.label',
 		count: 'activity.source.drill.separableVerbs.count'
 	},
-	'word-order': { label: 'activity.source.drill.wordOrder.label', count: 'activity.source.drill.wordOrder.count' }
+	'word-order': { label: 'activity.source.drill.wordOrder.label', count: 'activity.source.drill.wordOrder.count' },
+	collocations: {
+		label: 'activity.source.drill.collocations.label',
+		count: 'activity.source.drill.collocations.count'
+	}
 };
 
 const WORDS: Readonly<Record<string, { label: MessageKey; count: MessageKey }>> = {

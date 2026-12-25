@@ -62,7 +62,11 @@ dictionary rebuild:
   kind, literal meaning, meanings and examples, and the words and text a search matches. The server lists and searches
   them (`docs/contracts/sayings/`).
 
-Origins, historical forms, word families and sayings build no data package: the server answers their routes.
+- **Words that go together** (`collocation_packs`, `collocations`, migration 154): one row per phrase of a pack, the
+  word, the phrase, its partner, reading and meaning, with the match keys of the word and the partner (lower case, ё
+  as е). The server reads them per entry and for the collocation drill (`docs/contracts/collocations/`).
+
+Origins, historical forms, word families, sayings and words that go together build no data package: the server answers their routes.
 
 ## Importers
 

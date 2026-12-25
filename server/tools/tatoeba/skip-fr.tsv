@@ -1,0 +1,5 @@
+# Sentences of fr-sentences-tatoeba-en and fr-sentences-tatoeba-de left out after a teacher review:
+# <Tatoeba id>\t<the fr-words entry key it is filed under, or * for every word>\t<en, de or * for both
+# packs>\t<why>. From the review of the sentences shown for the most frequent words (review-fr.tsv of a
+# romance-packs run); a line may also be added by hand, with its reason. The report lists the lines that matched no
+# sentence. Empty until the first review.

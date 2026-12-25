@@ -75,7 +75,7 @@ func (ix *index) finalAccent(mapped []listedForm) ([]listedForm, []string) {
 		if own*accentShare >= g.count {
 			continue
 		}
-		out[k].words = g.words
+		out[k].words, out[k].groups = g.words, g.groups
 		moved = append(moved, fmt.Sprintf("%s %d → %s", mapped[k].form, mapped[k].count, g.form))
 	}
 	return out, moved
@@ -148,7 +148,7 @@ func (ix *index) pronominalBase(mapped []listedForm) ([]listedForm, int) {
 			})
 		})
 		if len(kept) < len(m.words) {
-			mapped[k].words = kept
+			mapped[k].words, mapped[k].groups = kept, nil
 			n++
 		}
 	}

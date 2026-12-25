@@ -24,6 +24,7 @@ let originPacks: () => Response;
 let pitchPacks: () => Response;
 let familyPacks: () => Response;
 let sayingPacks: () => Response;
+let collocationPacks: () => Response;
 let lemmaPacks: () => Response;
 let strokes: () => Response;
 let imagePacks: () => Response;
@@ -79,6 +80,7 @@ beforeEach(() => {
 	pitchPacks = () => json([]);
 	familyPacks = () => json([]);
 	sayingPacks = () => json([]);
+	collocationPacks = () => json([]);
 	lemmaPacks = () =>
 		json([
 			{
@@ -133,6 +135,7 @@ beforeEach(() => {
 			if (path === '/api/pitch-packs') return pitchPacks();
 			if (path === '/api/family-packs') return familyPacks();
 			if (path === '/api/saying-packs') return sayingPacks();
+			if (path === '/api/collocation-packs') return collocationPacks();
 			if (path === '/api/lemma-packs') return lemmaPacks();
 			if (path === '/api/stroke-packs') return strokes();
 			if (path === '/api/image-packs') return imagePacks();
@@ -359,6 +362,48 @@ describe('sources page: word families', () => {
 		await screen.findByRole('heading', { name: 'Frequency lists' });
 		await new Promise((r) => setTimeout(r, 0));
 		expect(screen.queryByRole('heading', { name: 'Word families' })).toBeNull();
+	});
+});
+
+describe('sources page: words that go together', () => {
+	const zh = {
+		packId: 'zh-collocations',
+		name: 'Chinese words that go together (Wiktionary)',
+		version: '2026-12-25',
+		language: 'zh',
+		license: 'CC BY-SA 4.0',
+		attribution: 'English Wiktionary contributors, extracted by wiktextract via kaikki.org',
+		notice: 'Typical phrases of Chinese words.'
+	};
+
+	it("lists the pack with its licence, attribution and the pack's notice", async () => {
+		collocationPacks = () => json([zh]);
+		render(Page);
+		const heading = await screen.findByRole('heading', { name: 'Words that go together' });
+		const section = heading.closest('section')!;
+		await waitFor(() =>
+			expect(within(section).getAllByText('Chinese words that go together (Wiktionary)').length).toBeGreaterThan(
+				0
+			)
+		);
+		expect(within(section).getByText('CC BY-SA 4.0')).toBeTruthy();
+		expect(within(section).getByText('Typical phrases of Chinese words.')).toBeTruthy();
+	});
+
+	it('shows an error line with a retry on failure', async () => {
+		collocationPacks = () => json({ error: 'x', message: 'down' }, 500);
+		render(Page);
+		const heading = await screen.findByRole('heading', { name: 'Words that go together' });
+		const section = heading.closest('section')!;
+		await waitFor(() => expect(within(section).getByRole('alert')).toBeTruthy());
+		expect(within(section).getByRole('button', { name: 'Retry' })).toBeTruthy();
+	});
+
+	it('is hidden when no collocation pack is installed', async () => {
+		render(Page);
+		await screen.findByRole('heading', { name: 'Frequency lists' });
+		await new Promise((r) => setTimeout(r, 0));
+		expect(screen.queryByRole('heading', { name: 'Words that go together' })).toBeNull();
 	});
 });
 

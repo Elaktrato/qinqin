@@ -5,6 +5,36 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## French hyphenated words and the œ ligature (contract 323)
+
+- **`lemma/README.md`** "Elided words": in a language with `elision` a word no entry matches whole is also cut at each
+  hyphen between two letters, the hyphen in neither piece (*dit-il*: *dit* + *il*; *qu'est-ce*: *qu'* + *est* + *ce*;
+  *peut-être*, an entry, stays whole). Italian words with a hyphen are read the same way.
+- **`languages/diacritics.json`**: `strip` writes the ligatures œ, Œ, æ, Æ as oe, Oe, ae, Ae, so *coeur* finds *cœur*
+  and a typed *soeur* is *sœur* with a slip. New `strip` and `formFold` cases (fr).
+
+## English Starter words and an English course (contract 322)
+
+- **`starter/stages.json`**: `thresholds`, `finalStage` and `stages` gain `en` (English) with Russian's three stages;
+  the reading is the word as it is written, as Malay's (an English front never shows IPA). Two new histories cover
+  it.
+- The server's Starter sets gain `starter-en` (163 words of British English, each naming its `en-words` key, with a
+  German and a Croatian review gloss).
+- **`courses/pack.json`**: an English course (`language` `en`) translates its texts, examples and sentences to build
+  into other languages only: such a translation has no `en` and at least one other language (no `en-…` either; five
+  new cases). A client shows the translation in the interface language, else none (an English interface, or one the
+  course is not translated into, sees the English alone); a sentence to build takes its first translation as the
+  prompt.
+
+## Words that go together (contract 321)
+
+- **`collocations/`** (new): the `collocations` pack type (format `collocations-tsv`: word, phrase, partner, reading,
+  meaning per line), how a word's phrases are found, `GET /api/entries/{id}/collocations` (up to 40 phrases, total,
+  credit), `POST /api/drills/collocations/words` (up to 3 phrases per word, each with its partner and 3 wrong choices)
+  and `GET /api/collocation-packs`; the drill `collocations` (mode `choose`). **`packages/pack-types.json`**: the
+  type `collocations` (registry `collocation_packs`, no package). Fixtures: `pack.json`, `choices.json`,
+  `answer.json`.
+
 ## Sayings and idioms (contract 320)
 
 - **New `docs/contracts/sayings/`**: the `sayings` pack type (format `sayings-jsonl`: `sayings.jsonl` or

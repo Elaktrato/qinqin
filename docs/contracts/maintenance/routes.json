@@ -626,6 +626,10 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/collocation-packs",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/component-packs",
 			"class": "read"
 		},
@@ -675,6 +679,10 @@
 		},
 		{
 			"pattern": "GET /api/entries/{id}/chars",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/entries/{id}/collocations",
 			"class": "read"
 		},
 		{
@@ -1680,6 +1688,10 @@
 		{
 			"pattern": "POST /api/csp-report",
 			"class": "allow"
+		},
+		{
+			"pattern": "POST /api/drills/collocations/words",
+			"class": "read"
 		},
 		{
 			"pattern": "POST /api/drills/conjugation/words",

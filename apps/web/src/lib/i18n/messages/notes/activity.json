@@ -13,6 +13,8 @@
 	"activity.source.drill.cases.label": "Activity source name: answers of the German case drill (choosing der, den, dem, des before a noun).",
 	"activity.source.drill.classifiers.count": "Activity count of the Malay counting-word drill answers; n is the formatted count.",
 	"activity.source.drill.classifiers.label": "Activity source name: answers of the Malay counting-word drill.",
+	"activity.source.drill.collocations.count": "Activity count of the collocation drill answers; n is the formatted count.",
+	"activity.source.drill.collocations.label": "Activity source name: answers of the drill that asks which word goes with another in a typical phrase (collocations: eine Entscheidung treffen).",
 	"activity.source.drill.genders.count": "Activity count of the noun-gender drill answers; n is the formatted count.",
 	"activity.source.drill.genders.label": "Activity source name: answers of the Russian noun-gender drill.",
 	"activity.source.drill.hearPitch.count": "{n} is a number or \"32 of 50\"; the plural follows the count (a goal's target). One answer of the hear-the-pitch drill (a Japanese word is played with no text; the learner picks its pitch-accent pattern).",

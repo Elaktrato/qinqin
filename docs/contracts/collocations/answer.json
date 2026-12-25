@@ -1,0 +1,77 @@
+{
+ "version": 1,
+ "rule": "collocations/answer",
+ "note": "GET /api/entries/{id}/collocations and POST /api/drills/collocations/words (README, The answer; The drill's words). One German collocation pack (rows as [word, phrase, partner, reading, meaning]) and one dictionary (entries by written form) are installed; each entry case asks for the entry written `entry` and expects the phrases as [phrase, partner], total and source pack id (null: none); the drill case asks for `ids` (written forms) and expects the words as [word, [phrases]]. decode: what a client keeps of a raw answer.",
+ "rows": [
+  ["Entscheidung", "eine Entscheidung treffen", "treffen", "", ""],
+  ["Entscheidung", "eine falsche Entscheidung", "falsche", "", "a wrong decision"],
+  ["Entscheidung", "eine Entscheidung fällen", "fällen", "", ""],
+  ["Entscheidung", "eine schwierige Entscheidung", "schwierige", "", ""],
+  ["Kaffee", "Kaffee trinken", "trinken", "", ""],
+  ["Kaffee", "Kaffee kochen", "kochen", "", ""],
+  ["Kaffee", "eine Tasse Kaffee", "Tasse", "", ""],
+  ["Frage", "eine Frage stellen", "stellen", "", ""],
+  ["Frage", "eine offene Frage", "offene", "", ""],
+  ["Hund", "bissiger Hund", "bissiger", "", ""],
+  ["treffen", "eine Entscheidung treffen", "Entscheidung", "", ""],
+  ["essen", "zu Mittag essen", "Mittag", "", ""],
+  ["Leben", "ein langes Leben", "langes", "", ""]
+ ],
+ "entries": ["Entscheidung", "Kaffee", "Frage", "Haus", "treffen", "essen", "Hund", "leben"],
+ "cases": [
+  {
+   "name": "German keeps letter case: the verb leben does not get the phrases of the noun Leben",
+   "entry": "leben",
+   "collocations": [],
+   "total": 0,
+   "source": null
+  },
+  {
+   "name": "the phrases in the pack's order, with the total and the credit",
+   "entry": "Entscheidung",
+   "collocations": [["eine Entscheidung treffen", "treffen"], ["eine falsche Entscheidung", "falsche"], ["eine Entscheidung fällen", "fällen"], ["eine schwierige Entscheidung", "schwierige"]],
+   "total": 4,
+   "source": "de-collocations"
+  },
+  {
+   "name": "a word the pack lists only as a partner has its own rows",
+   "entry": "treffen",
+   "collocations": [["eine Entscheidung treffen", "Entscheidung"]],
+   "total": 1,
+   "source": "de-collocations"
+  },
+  {
+   "name": "a word no pack lists has none",
+   "entry": "Haus",
+   "collocations": [],
+   "total": 0,
+   "source": null
+  }
+ ],
+ "drill": {
+  "name": "each listed entry once in the asked order, up to 3 phrases with 4 choices; a word no pack lists is left out",
+  "ids": ["Kaffee", "Haus", "Entscheidung", "Kaffee", "essen"],
+  "words": [
+   ["Kaffee", ["Kaffee trinken", "Kaffee kochen", "eine Tasse Kaffee"]],
+   ["Entscheidung", ["eine Entscheidung treffen", "eine falsche Entscheidung", "eine Entscheidung fällen"]],
+   ["essen", ["zu Mittag essen"]]
+  ]
+ },
+ "decode": [
+  {
+   "name": "a full answer is kept",
+   "raw": {"collocations": [{"phrase": "Kaffee trinken", "partner": "trinken", "reading": "", "meaning": "to drink coffee"}], "total": 1, "source": {"packId": "de-collocations", "name": "German words that go together", "license": "CC BY-SA 4.0"}},
+   "kept": {"collocations": [{"phrase": "Kaffee trinken", "partner": "trinken", "reading": "", "meaning": "to drink coffee"}], "total": 1, "source": {"packId": "de-collocations", "name": "German words that go together", "license": "CC BY-SA 4.0"}}
+  },
+  {
+   "name": "a phrase without its partner, or whose partner it does not hold, is dropped; missing reading and meaning read as empty",
+   "raw": {"collocations": [{"phrase": "Kaffee trinken"}, {"phrase": "Kaffee kochen", "partner": "trinken"}, {"phrase": "Tasse Kaffee", "partner": "Tasse"}, 7], "total": 3, "source": null},
+   "kept": {"collocations": [{"phrase": "Tasse Kaffee", "partner": "Tasse", "reading": "", "meaning": ""}], "total": 3, "source": null}
+  },
+  {
+   "name": "an unreadable answer is no phrases",
+   "raw": {"collocations": "nope"},
+   "kept": {"collocations": [], "total": 0, "source": null}
+  }
+ ]
+}

@@ -73,7 +73,7 @@ func (ix *index) unaccented(mapped []listedForm) ([]listedForm, []string) {
 		if own*accentShare >= g.count {
 			continue
 		}
-		out[k].words = g.words
+		out[k].words, out[k].groups = g.words, g.groups
 		moved = append(moved, fmt.Sprintf("%s %d → %s", mapped[k].form, mapped[k].count, g.form))
 	}
 	return out, moved

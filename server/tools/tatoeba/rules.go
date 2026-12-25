@@ -67,6 +67,9 @@ type Rules struct {
 	// l'). Another Romance language of server/tools/romancepacks adds its
 	// own section and command the same way (italian.go: romanceLicence and the other shared texts).
 	Italian *FiledRules `json:"italian,omitempty"`
+	// French are the rules of the French packs, built by the french command
+	// (french.go) the same way as the Italian ones.
+	French *FiledRules `json:"french,omitempty"`
 
 	sum string // SHA-256 of the file, recorded in ATTRIBUTION.md
 }
@@ -132,6 +135,11 @@ type FiledRules struct {
 	// "volume"; настоящее: the adjective настоящий, not the noun "the
 	// present"; #842). A word with one reading is filed as before.
 	PreferLemmas map[string]string `json:"preferLemmas,omitempty"`
+	// StandardFirst: a form of several words is never filed under a regional
+	// word or another spelling of a word (attr variety or spelling) when a
+	// standard word has it too (French: a is avoir's, not the regional
+	// pronoun a; connais is connaître's, not connaitre's).
+	StandardFirst bool `json:"standardFirst,omitempty"`
 	// PreferReadings: a word written so (lower case) that still has several
 	// readings is filed under the one of the part of speech named, when it
 	// has one (Spanish más: the adverb, not the conjunction of mathematics;
@@ -592,6 +600,17 @@ func (r Rules) check() error {
 		}
 		if r.Italian.Variety != nil || r.Italian.Context != nil || len(r.Italian.HeldWords) > 0 {
 			return fmt.Errorf("italian: the variety filter, the context rules and heldWords are Portuguese and Spanish only")
+		}
+	}
+	if r.French != nil {
+		if err := r.French.check("french"); err != nil {
+			return err
+		}
+		if r.French.Tatoeba != "fra" {
+			return fmt.Errorf("french: tatoeba must be fra")
+		}
+		if r.French.Variety != nil || r.French.Context != nil || len(r.French.HeldWords) > 0 {
+			return fmt.Errorf("french: the variety filter, the context rules and heldWords are Portuguese and Spanish only")
 		}
 	}
 	for _, code := range sortedKeys(r.Languages) {

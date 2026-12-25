@@ -1,0 +1,2007 @@
+# Level placements of fr-levels: estimated A1–B2 levels of the French of France, "not official CEFR levels".
+# Columns, tab-separated: the word as fr-words writes its headword, the level (A1, A2, B1, B2, or - for none), and the
+# set it moves with (for -, the reason). A1 and A2 hold exactly these words; B1 and B2 hold their lines and then the
+# most frequent remaining words of fr-frequency. A line never removes a word from the dictionary: - only keeps it out
+# of the level decks. Regional words and spellings no longer used are refused by the build whatever a line says.
+# Placed and reviewed by agents acting as native teachers of French, not yet by a person (humanReviewed: false).
+# `go run ./tools/ptfrequency levels --language fr` reads it and its REPORT-levels.md lists what it placed and refused.
+# A1
+je	A1	pronouns
+tu	A1	pronouns
+il	A1	pronouns
+elle	A1	pronouns
+on	A1	pronouns
+nous	A1	pronouns
+vous	A1	pronouns
+ils	A1	pronouns
+elles	A1	pronouns
+me	A1	pronouns
+te	A1	pronouns
+se	A1	pronouns
+lui	A1	pronouns
+leur	A1	pronouns
+moi	A1	pronouns
+toi	A1	pronouns
+eux	A1	pronouns
+y	A1	pronouns
+en	A1	pronouns
+ce	A1	demonstratives
+ça	A1	demonstratives
+cela	A1	demonstratives
+voici	A1	demonstratives
+voilà	A1	demonstratives
+bonjour	A1	greetings
+bonsoir	A1	greetings
+salut	A1	greetings
+au revoir	A1	greetings
+bonne nuit	A1	greetings
+bonne journée	A1	greetings
+à bientôt	A1	greetings
+à demain	A1	greetings
+merci	A1	greetings
+merci beaucoup	A1	greetings
+s'il vous plaît	A1	greetings
+s'il te plaît	A1	greetings
+de rien	A1	greetings
+pardon	A1	greetings
+excuser	A1	greetings
+désolé	A1	greetings
+oui	A1	greetings
+non	A1	greetings
+ça va	A1	greetings
+bienvenue	A1	greetings
+monsieur	A1	greetings
+madame	A1	greetings
+mademoiselle	A1	greetings
+enchanté	A1	greetings
+d'accord	A1	greetings
+allô	A1	greetings
+bien sûr	A1	greetings
+le	A1	function-words
+la	A1	function-words
+un	A1	function-words
+de	A1	function-words
+à	A1	function-words
+dans	A1	function-words
+sur	A1	function-words
+sous	A1	function-words
+avec	A1	function-words
+sans	A1	function-words
+pour	A1	function-words
+par	A1	function-words
+chez	A1	function-words
+entre	A1	function-words
+et	A1	function-words
+ou	A1	function-words
+mais	A1	function-words
+parce que	A1	function-words
+que	A1	function-words
+qui	A1	function-words
+si	A1	function-words
+ne	A1	function-words
+pas	A1	function-words
+très	A1	function-words
+beaucoup	A1	function-words
+bien	A1	function-words
+mal	A1	function-words
+plus	A1	function-words
+moins	A1	function-words
+trop	A1	function-words
+peu	A1	function-words
+un peu	A1	function-words
+aussi	A1	function-words
+encore	A1	function-words
+déjà	A1	function-words
+toujours	A1	function-words
+jamais	A1	function-words
+souvent	A1	function-words
+ici	A1	function-words
+là	A1	function-words
+là-bas	A1	function-words
+avant	A1	function-words
+après	A1	function-words
+devant	A1	function-words
+derrière	A1	function-words
+à côté	A1	function-words
+près	A1	function-words
+loin	A1	function-words
+gauche	A1	function-words
+droite	A1	function-words
+en face	A1	function-words
+tout droit	A1	function-words
+comme	A1	function-words
+alors	A1	function-words
+puis	A1	function-words
+maintenant	A1	function-words
+tout	A1	function-words
+rien	A1	function-words
+quelque chose	A1	function-words
+quelqu'un	A1	function-words
+personne	A1	function-words
+autre	A1	function-words
+il y a	A1	function-words
+c'est	A1	function-words
+peut-être	A1	function-words
+tout le monde	A1	function-words
+vite	A1	function-words
+quoi	A1	question-words
+où	A1	question-words
+quand	A1	question-words
+comment	A1	question-words
+pourquoi	A1	question-words
+combien	A1	question-words
+quel	A1	question-words
+est-ce que	A1	question-words
+qu'est-ce que	A1	question-words
+mon	A1	possessives
+ton	A1	possessives
+son	A1	possessives
+notre	A1	possessives
+votre	A1	possessives
+zéro	A1	numbers
+deux	A1	numbers
+trois	A1	numbers
+quatre	A1	numbers
+cinq	A1	numbers
+six	A1	numbers
+sept	A1	numbers
+huit	A1	numbers
+neuf	A1	numbers
+dix	A1	numbers
+onze	A1	numbers
+douze	A1	numbers
+treize	A1	numbers
+quatorze	A1	numbers
+quinze	A1	numbers
+seize	A1	numbers
+dix-sept	A1	numbers
+dix-huit	A1	numbers
+dix-neuf	A1	numbers
+vingt	A1	numbers
+vingt et un	A1	numbers
+trente	A1	numbers
+quarante	A1	numbers
+cinquante	A1	numbers
+soixante	A1	numbers
+soixante-dix	A1	numbers
+quatre-vingts	A1	numbers
+quatre-vingt-dix	A1	numbers
+cent	A1	numbers
+mille	A1	numbers
+numéro	A1	numbers
+premier	A1	numbers
+deuxième	A1	numbers
+troisième	A1	numbers
+temps	A1	time
+heure	A1	time
+minute	A1	time
+jour	A1	time
+semaine	A1	time
+mois	A1	time
+an	A1	time
+année	A1	time
+matin	A1	time
+après-midi	A1	time
+soir	A1	time
+nuit	A1	time
+midi	A1	time
+aujourd'hui	A1	time
+hier	A1	time
+demain	A1	time
+tôt	A1	time
+tard	A1	time
+fois	A1	time
+demi	A1	time
+quart	A1	time
+anniversaire	A1	time
+montre	A1	time
+date	A1	time
+lundi	A1	days
+mardi	A1	days
+mercredi	A1	days
+jeudi	A1	days
+vendredi	A1	days
+samedi	A1	days
+dimanche	A1	days
+week-end	A1	days
+janvier	A1	months
+février	A1	months
+mars	A1	months
+avril	A1	months
+mai	A1	months
+juin	A1	months
+juillet	A1	months
+août	A1	months
+septembre	A1	months
+octobre	A1	months
+novembre	A1	months
+décembre	A1	months
+printemps	A1	seasons
+été	A1	seasons
+automne	A1	seasons
+hiver	A1	seasons
+saison	A1	seasons
+famille	A1	family
+père	A1	family
+mère	A1	family
+papa	A1	family
+maman	A1	family
+parent	A1	family
+fils	A1	family
+fille	A1	family
+frère	A1	family
+sœur	A1	family
+grand-père	A1	family
+grand-mère	A1	family
+oncle	A1	family
+tante	A1	family
+cousin	A1	family
+cousine	A1	family
+mari	A1	family
+femme	A1	family
+enfant	A1	family
+bébé	A1	family
+garçon	A1	family
+homme	A1	family
+ami	A1	family
+amie	A1	family
+copain	A1	family
+copine	A1	family
+gens	A1	family
+petit ami	A1	family
+petite amie	A1	family
+nom	A1	introductions
+prénom	A1	introductions
+âge	A1	introductions
+pays	A1	introductions
+nationalité	A1	introductions
+adresse	A1	introductions
+téléphone	A1	introductions
+e-mail	A1	introductions
+langue	A1	introductions
+français	A1	introductions
+anglais	A1	introductions
+allemand	A1	introductions
+espagnol	A1	introductions
+italien	A1	introductions
+habiter	A1	introductions
+vivre	A1	introductions
+s'appeler	A1	introductions
+être	A1	introductions
+avoir	A1	introductions
+marié	A1	introductions
+célibataire	A1	introductions
+étudiant	A1	introductions
+corps	A1	body
+tête	A1	body
+visage	A1	body
+œil	A1	body
+nez	A1	body
+bouche	A1	body
+oreille	A1	body
+cheveu	A1	body
+main	A1	body
+bras	A1	body
+jambe	A1	body
+pied	A1	body
+doigt	A1	body
+dent	A1	body
+dos	A1	body
+ventre	A1	body
+couleur	A1	colours
+blanc	A1	colours
+noir	A1	colours
+rouge	A1	colours
+bleu	A1	colours
+vert	A1	colours
+jaune	A1	colours
+gris	A1	colours
+marron	A1	colours
+orange	A1	colours
+rose	A1	colours
+violet	A1	colours
+bon	A1	adjectives-basic
+mauvais	A1	adjectives-basic
+grand	A1	adjectives-basic
+petit	A1	adjectives-basic
+nouveau	A1	adjectives-basic
+vieux	A1	adjectives-basic
+jeune	A1	adjectives-basic
+beau	A1	adjectives-basic
+joli	A1	adjectives-basic
+laid	A1	adjectives-basic
+long	A1	adjectives-basic
+court	A1	adjectives-basic
+haut	A1	adjectives-basic
+bas	A1	adjectives-basic
+cher	A1	adjectives-basic
+chaud	A1	adjectives-basic
+froid	A1	adjectives-basic
+facile	A1	adjectives-basic
+difficile	A1	adjectives-basic
+gros	A1	adjectives-basic
+mince	A1	adjectives-basic
+gentil	A1	adjectives-basic
+sympathique	A1	adjectives-basic
+important	A1	adjectives-basic
+intéressant	A1	adjectives-basic
+ouvert	A1	adjectives-basic
+fermé	A1	adjectives-basic
+propre	A1	adjectives-basic
+sale	A1	adjectives-basic
+rapide	A1	adjectives-basic
+lent	A1	adjectives-basic
+blond	A1	adjectives-basic
+brun	A1	adjectives-basic
+super	A1	adjectives-basic
+vrai	A1	adjectives-basic
+faux	A1	adjectives-basic
+bienvenu	A1	adjectives-basic
+content	A1	feelings
+heureux	A1	feelings
+triste	A1	feelings
+fatigué	A1	feelings
+malade	A1	feelings
+aimer	A1	feelings
+adorer	A1	feelings
+détester	A1	feelings
+préférer	A1	feelings
+vouloir	A1	feelings
+faim	A1	feelings
+soif	A1	feelings
+sommeil	A1	feelings
+peur	A1	feelings
+nourriture	A1	food
+petit déjeuner	A1	food
+déjeuner	A1	food
+dîner	A1	food
+repas	A1	food
+eau	A1	food
+lait	A1	food
+café	A1	food
+thé	A1	food
+jus	A1	food
+bière	A1	food
+vin	A1	food
+pain	A1	food
+beurre	A1	food
+fromage	A1	food
+viande	A1	food
+poisson	A1	food
+poulet	A1	food
+œuf	A1	food
+fruit	A1	food
+légume	A1	food
+pomme	A1	food
+banane	A1	food
+tomate	A1	food
+pomme de terre	A1	food
+frite	A1	food
+salade	A1	food
+riz	A1	food
+pâtes	A1	food
+soupe	A1	food
+sandwich	A1	food
+chocolat	A1	food
+gâteau	A1	food
+glace	A1	food
+sucre	A1	food
+sel	A1	food
+croissant	A1	food
+baguette	A1	food
+jambon	A1	food
+pizza	A1	food
+verre	A1	food
+assiette	A1	food
+tasse	A1	food
+boulangerie	A1	food
+restaurant	A1	restaurant
+addition	A1	restaurant
+serveur	A1	restaurant
+menu	A1	restaurant
+carte	A1	restaurant
+plat	A1	restaurant
+dessert	A1	restaurant
+couteau	A1	restaurant
+fourchette	A1	restaurant
+cuillère	A1	restaurant
+maison	A1	house
+appartement	A1	house
+chambre	A1	house
+pièce	A1	house
+cuisine	A1	house
+salle de bain	A1	house
+salon	A1	house
+toilettes	A1	house
+fenêtre	A1	house
+porte	A1	house
+table	A1	house
+chaise	A1	house
+lit	A1	house
+canapé	A1	house
+armoire	A1	house
+jardin	A1	house
+douche	A1	house
+réfrigérateur	A1	house
+télévision	A1	house
+télé	A1	house
+clé	A1	house
+ville	A1	city
+rue	A1	city
+place	A1	city
+magasin	A1	city
+supermarché	A1	city
+banque	A1	city
+hôpital	A1	city
+pharmacie	A1	city
+musée	A1	city
+parc	A1	city
+cinéma	A1	city
+hôtel	A1	city
+gare	A1	city
+aéroport	A1	city
+marché	A1	city
+plage	A1	city
+montagne	A1	city
+mer	A1	city
+arrêt	A1	city
+poste	A1	city
+voiture	A1	transport
+bus	A1	transport
+métro	A1	transport
+train	A1	transport
+avion	A1	transport
+taxi	A1	transport
+vélo	A1	transport
+billet	A1	transport
+ticket	A1	transport
+voyage	A1	transport
+vacance	A1	transport
+soleil	A1	weather
+pluie	A1	weather
+pleuvoir	A1	weather
+neige	A1	weather
+neiger	A1	weather
+vent	A1	weather
+vêtement	A1	clothes
+chemise	A1	clothes
+tee-shirt	A1	clothes
+pantalon	A1	clothes
+robe	A1	clothes
+jupe	A1	clothes
+chaussure	A1	clothes
+manteau	A1	clothes
+veste	A1	clothes
+pull	A1	clothes
+chapeau	A1	clothes
+lunettes	A1	clothes
+sac	A1	clothes
+école	A1	school
+université	A1	school
+classe	A1	school
+professeur	A1	school
+élève	A1	school
+livre	A1	school
+stylo	A1	school
+crayon	A1	school
+papier	A1	school
+cahier	A1	school
+examen	A1	school
+question	A1	school
+réponse	A1	school
+mot	A1	school
+exercice	A1	school
+leçon	A1	school
+cours	A1	school
+phrase	A1	school
+travail	A1	work
+bureau	A1	work
+médecin	A1	work
+docteur	A1	work
+policier	A1	work
+ordinateur	A1	work
+portable	A1	work
+argent	A1	work
+euro	A1	work
+musique	A1	leisure
+film	A1	leisure
+sport	A1	leisure
+football	A1	leisure
+jeu	A1	leisure
+fête	A1	leisure
+photo	A1	leisure
+chien	A1	nature
+chat	A1	nature
+prix	A1	shopping
+courses	A1	shopping
+chose	A1	nouns-basic
+problème	A1	nouns-basic
+aller	A1	verbs-basic
+faire	A1	verbs-basic
+pouvoir	A1	verbs-basic
+devoir	A1	verbs-basic
+savoir	A1	verbs-basic
+connaître	A1	verbs-basic
+dire	A1	verbs-basic
+voir	A1	verbs-basic
+regarder	A1	verbs-basic
+entendre	A1	verbs-basic
+écouter	A1	verbs-basic
+parler	A1	verbs-basic
+manger	A1	verbs-basic
+boire	A1	verbs-basic
+travailler	A1	verbs-basic
+étudier	A1	verbs-basic
+lire	A1	verbs-basic
+écrire	A1	verbs-basic
+acheter	A1	verbs-basic
+payer	A1	verbs-basic
+coûter	A1	verbs-basic
+ouvrir	A1	verbs-basic
+fermer	A1	verbs-basic
+entrer	A1	verbs-basic
+sortir	A1	verbs-basic
+arriver	A1	verbs-basic
+partir	A1	verbs-basic
+rentrer	A1	verbs-basic
+revenir	A1	verbs-basic
+venir	A1	verbs-basic
+commencer	A1	verbs-basic
+finir	A1	verbs-basic
+dormir	A1	verbs-basic
+lever	A1	verbs-basic
+réveiller	A1	verbs-basic
+laver	A1	verbs-basic
+coucher	A1	verbs-basic
+habiller	A1	verbs-basic
+jouer	A1	verbs-basic
+danser	A1	verbs-basic
+chanter	A1	verbs-basic
+cuisiner	A1	verbs-basic
+voyager	A1	verbs-basic
+prendre	A1	verbs-basic
+donner	A1	verbs-basic
+mettre	A1	verbs-basic
+porter	A1	verbs-basic
+chercher	A1	verbs-basic
+trouver	A1	verbs-basic
+penser	A1	verbs-basic
+croire	A1	verbs-basic
+comprendre	A1	verbs-basic
+demander	A1	verbs-basic
+aider	A1	verbs-basic
+attendre	A1	verbs-basic
+descendre	A1	verbs-basic
+monter	A1	verbs-basic
+courir	A1	verbs-basic
+nager	A1	verbs-basic
+apprendre	A1	verbs-basic
+appeler	A1	verbs-basic
+téléphoner	A1	verbs-basic
+rester	A1	verbs-basic
+falloir	A1	verbs-basic
+marcher	A1	verbs-basic
+tourner	A1	verbs-basic
+répondre	A1	verbs-basic
+visiter	A1	verbs-basic
+piscine	A1	leisure
+tennis	A1	leisure
+répéter	A1	school
+épeler	A1	school
+devoirs	A1	school
+du	A1	function-words
+des	A1	function-words
+au	A1	function-words
+aux	A1	function-words
+excusez-moi	A1	greetings
+excuse-moi	A1	greetings
+à pied	A1	transport
+en haut	A1	function-words
+en bas	A1	function-words
+à droite	A1	function-words
+à gauche	A1	function-words
+pain au chocolat	A1	food
+# A2
+vie	A2	nouns-basic
+partie	A2	nouns-basic
+bout	A2	nouns-basic
+besoin	A2	nouns-basic
+aide	A2	nouns-basic
+police	A2	nouns-basic
+vérité	A2	nouns-basic
+raison	A2	nouns-basic
+façon	A2	nouns-basic
+manière	A2	nouns-basic
+sorte	A2	nouns-basic
+genre	A2	nouns-basic
+côté	A2	nouns-basic
+endroit	A2	nouns-basic
+moitié	A2	nouns-basic
+reste	A2	nouns-basic
+groupe	A2	nouns-basic
+siècle	A2	time
+minuit	A2	time
+seconde	A2	time
+journée	A2	time
+matinée	A2	time
+soirée	A2	time
+moment	A2	time
+passé	A2	time
+futur	A2	time
+présent	A2	time
+prochain	A2	time
+dernier	A2	time
+retard	A2	time
+rendez-vous	A2	time
+horaire	A2	time
+fin	A2	time
+début	A2	time
+Noël	A2	time
+Pâques	A2	time
+avant-hier	A2	time
+après-demain	A2	time
+bientôt	A2	time
+longtemps	A2	time
+réveil	A2	time
+centre commercial	A2	shopping
+carte de crédit	A2	shopping
+carte bancaire	A2	shopping
+solde	A2	shopping
+réduction	A2	shopping
+monnaie	A2	shopping
+caisse	A2	shopping
+client	A2	shopping
+vendeur	A2	shopping
+vendeuse	A2	shopping
+vendre	A2	shopping
+dépenser	A2	shopping
+économiser	A2	shopping
+cadeau	A2	shopping
+offrir	A2	shopping
+taille	A2	shopping
+pointure	A2	shopping
+pâtisserie	A2	shopping
+boucherie	A2	shopping
+épicerie	A2	shopping
+librairie	A2	shopping
+gratuit	A2	shopping
+liste	A2	shopping
+course	A2	shopping
+santé	A2	health
+maladie	A2	health
+douleur	A2	health
+fièvre	A2	health
+grippe	A2	health
+rhume	A2	health
+toux	A2	health
+tousser	A2	health
+médicament	A2	health
+comprimé	A2	health
+ordonnance	A2	health
+dentiste	A2	health
+infirmier	A2	health
+infirmière	A2	health
+urgence	A2	health
+ambulance	A2	health
+accident	A2	health
+blessure	A2	health
+blesser	A2	health
+sain	A2	health
+respirer	A2	health
+cœur	A2	health
+cou	A2	health
+épaule	A2	health
+genou	A2	health
+gorge	A2	health
+peau	A2	health
+sang	A2	health
+lèvre	A2	health
+estomac	A2	health
+joue	A2	health
+barbe	A2	health
+pourboire	A2	restaurant
+commander	A2	restaurant
+réserver	A2	restaurant
+entrée	A2	restaurant
+cuisinier	A2	restaurant
+végétarien	A2	restaurant
+goût	A2	restaurant
+salé	A2	restaurant
+sucré	A2	restaurant
+épicé	A2	restaurant
+délicieux	A2	restaurant
+cuire	A2	restaurant
+couper	A2	restaurant
+ajouter	A2	restaurant
+serveuse	A2	restaurant
+bouteille	A2	restaurant
+serviette	A2	restaurant
+goûter	A2	restaurant
+bon appétit	A2	restaurant
+salle à manger	A2	house
+étage	A2	house
+escalier	A2	house
+mur	A2	house
+lampe	A2	house
+miroir	A2	house
+garage	A2	house
+balcon	A2	house
+ascenseur	A2	house
+couloir	A2	house
+sol	A2	house
+toit	A2	house
+meuble	A2	house
+machine à laver	A2	house
+lave-vaisselle	A2	house
+micro-ondes	A2	house
+four	A2	house
+frigo	A2	house
+couverture	A2	house
+savon	A2	house
+louer	A2	house
+loyer	A2	house
+déménager	A2	house
+nettoyer	A2	house
+ranger	A2	house
+poubelle	A2	house
+lumière	A2	house
+bruit	A2	house
+bois	A2	house
+immeuble	A2	house
+plante	A2	house
+fauteuil	A2	house
+sortie	A2	house
+voisin	A2	house
+voisine	A2	house
+nuage	A2	weather
+nuageux	A2	weather
+orage	A2	weather
+température	A2	weather
+degré	A2	weather
+ciel	A2	weather
+étoile	A2	weather
+lune	A2	weather
+terre	A2	weather
+air	A2	weather
+feu	A2	weather
+humide	A2	weather
+sec	A2	weather
+météo	A2	weather
+chaleur	A2	weather
+sembler	A2	verbs
+passer	A2	verbs
+laisser	A2	verbs
+essayer	A2	verbs
+réussir	A2	verbs
+se souvenir	A2	verbs
+souvenir	A2	travel
+rappeler	A2	verbs
+oublier	A2	verbs
+changer	A2	verbs
+utiliser	A2	verbs
+envoyer	A2	verbs
+recevoir	A2	verbs
+rendre	A2	verbs
+prêter	A2	verbs
+montrer	A2	verbs
+asseoir	A2	verbs
+grandir	A2	verbs
+fêter	A2	verbs
+arrêter	A2	verbs
+sauter	A2	verbs
+tomber	A2	verbs
+intéresser	A2	verbs
+déranger	A2	verbs
+préparer	A2	verbs
+choisir	A2	verbs
+décider	A2	verbs
+manquer	A2	verbs
+continuer	A2	verbs
+durer	A2	verbs
+imaginer	A2	verbs
+rêver	A2	verbs
+permettre	A2	verbs
+allumer	A2	verbs
+éteindre	A2	verbs
+casser	A2	verbs
+réparer	A2	verbs
+enlever	A2	verbs
+tenir	A2	verbs
+bouger	A2	verbs
+toucher	A2	verbs
+fumer	A2	verbs
+reposer	A2	verbs
+promener	A2	verbs
+présenter	A2	verbs
+accompagner	A2	verbs
+partager	A2	verbs
+organiser	A2	verbs
+participer	A2	verbs
+découvrir	A2	verbs
+remplir	A2	verbs
+servir	A2	verbs
+amuser	A2	verbs
+ennuyer	A2	verbs
+marier	A2	verbs
+inquiéter	A2	verbs
+dépêcher	A2	verbs
+rencontrer	A2	verbs
+devenir	A2	verbs
+espérer	A2	verbs
+remercier	A2	verbs
+plaire	A2	verbs
+mourir	A2	verbs
+naître	A2	verbs
+perdre	A2	verbs
+gagner	A2	verbs
+garder	A2	verbs
+retrouver	A2	verbs
+compter	A2	verbs
+sentir	A2	verbs
+emmener	A2	verbs
+amener	A2	verbs
+apporter	A2	verbs
+quitter	A2	verbs
+voler	A2	verbs
+conduire	A2	verbs
+garer	A2	verbs
+doucher	A2	verbs
+brosser	A2	verbs
+s'en aller	A2	verbs
+expliquer	A2	verbs
+pousser	A2	verbs
+vérifier	A2	verbs
+terminer	A2	verbs
+accepter	A2	verbs
+refuser	A2	verbs
+proposer	A2	verbs
+inviter	A2	verbs
+retourner	A2	verbs
+crier	A2	verbs
+mentir	A2	verbs
+rire	A2	verbs
+sourire	A2	verbs
+pleurer	A2	verbs
+embrasser	A2	verbs
+construire	A2	verbs
+raconter	A2	communication
+message	A2	communication
+conversation	A2	communication
+discuter	A2	communication
+opinion	A2	communication
+avis	A2	communication
+idée	A2	communication
+nouvelle	A2	communication
+information	A2	communication
+bavarder	A2	communication
+appel	A2	communication
+lettre	A2	communication
+courrier	A2	communication
+carte postale	A2	communication
+timbre	A2	communication
+enveloppe	A2	communication
+texto	A2	communication
+parole	A2	communication
+demande	A2	communication
+discussion	A2	communication
+mail	A2	communication
+écran	A2	communication
+internet	A2	communication
+par exemple	A2	function-words
+même si	A2	function-words
+quand même	A2	function-words
+tout de suite	A2	function-words
+tout à coup	A2	function-words
+d'abord	A2	function-words
+ensuite	A2	function-words
+enfin	A2	function-words
+finalement	A2	function-words
+environ	A2	function-words
+presque	A2	function-words
+seulement	A2	function-words
+ensemble	A2	function-words
+autour	A2	function-words
+dedans	A2	function-words
+dehors	A2	function-words
+partout	A2	function-words
+au-dessus	A2	function-words
+contre	A2	function-words
+pendant	A2	function-words
+vers	A2	function-words
+depuis	A2	function-words
+jusque	A2	function-words
+jusqu'à	A2	function-words
+sauf	A2	function-words
+à cause de	A2	function-words
+grâce à	A2	function-words
+car	A2	function-words
+donc	A2	function-words
+tellement	A2	function-words
+vraiment	A2	function-words
+lentement	A2	function-words
+doucement	A2	function-words
+heureusement	A2	function-words
+malheureusement	A2	function-words
+normalement	A2	function-words
+d'habitude	A2	function-words
+surtout	A2	function-words
+plutôt	A2	function-words
+mieux	A2	function-words
+pire	A2	function-words
+meilleur	A2	function-words
+même	A2	function-words
+seul	A2	function-words
+quelque	A2	function-words
+chaque	A2	function-words
+chacun	A2	function-words
+plusieurs	A2	function-words
+assez	A2	function-words
+certain	A2	function-words
+aucun	A2	function-words
+lequel	A2	function-words
+celui	A2	function-words
+ceci	A2	function-words
+c'est-à-dire	A2	function-words
+exactement	A2	function-words
+sans doute	A2	function-words
+probablement	A2	function-words
+simplement	A2	function-words
+en retard	A2	function-words
+à l'heure	A2	function-words
+parfois	A2	function-words
+là-haut	A2	function-words
+passager	A2	travel
+valise	A2	travel
+passeport	A2	travel
+bagage	A2	travel
+plan	A2	travel
+touriste	A2	travel
+étranger	A2	travel
+vol	A2	travel
+réservation	A2	travel
+excursion	A2	travel
+randonnée	A2	travel
+moto	A2	travel
+bateau	A2	travel
+visite	A2	travel
+départ	A2	travel
+arrivée	A2	travel
+retour	A2	travel
+aller-retour	A2	travel
+autobus	A2	travel
+tram	A2	travel
+camion	A2	travel
+bicyclette	A2	travel
+essence	A2	travel
+station-service	A2	travel
+ceinture	A2	travel
+panne	A2	travel
+autoroute	A2	travel
+route	A2	travel
+chemin	A2	travel
+guide	A2	travel
+séjour	A2	travel
+camping	A2	travel
+tente	A2	travel
+pièce d'identité	A2	travel
+carte d'identité	A2	travel
+demi-heure	A2	travel
+match	A2	leisure
+équipe	A2	leisure
+joueur	A2	leisure
+chanson	A2	leisure
+concert	A2	leisure
+théâtre	A2	leisure
+programme	A2	leisure
+émission	A2	leisure
+série	A2	leisure
+journal	A2	leisure
+magazine	A2	leisure
+roman	A2	leisure
+dessin	A2	leisure
+dessiner	A2	leisure
+peindre	A2	leisure
+guitare	A2	leisure
+piano	A2	leisure
+loisir	A2	leisure
+promenade	A2	leisure
+danse	A2	leisure
+radio	A2	leisure
+boîte	A2	leisure
+vidéo	A2	leisure
+jeu vidéo	A2	leisure
+ski	A2	leisure
+skier	A2	leisure
+ballon	A2	leisure
+exposition	A2	leisure
+spectacle	A2	leisure
+temps libre	A2	leisure
+invitation	A2	leisure
+appareil photo	A2	leisure
+foot	A2	leisure
+basket	A2	leisure
+marche	A2	leisure
+natation	A2	leisure
+chanteur	A2	leisure
+chanteuse	A2	leisure
+acteur	A2	leisure
+actrice	A2	leisure
+histoire	A2	leisure
+jouet	A2	leisure
+centre-ville	A2	city
+centre	A2	city
+quartier	A2	city
+pont	A2	city
+coin	A2	city
+carrefour	A2	city
+avenue	A2	city
+boulevard	A2	city
+trottoir	A2	city
+parking	A2	city
+circulation	A2	city
+campagne	A2	city
+village	A2	city
+lac	A2	city
+forêt	A2	city
+île	A2	city
+côte	A2	city
+rivière	A2	city
+bibliothèque	A2	city
+stade	A2	city
+commissariat	A2	city
+mairie	A2	city
+église	A2	city
+château	A2	city
+station	A2	city
+capitale	A2	city
+traverser	A2	city
+suivre	A2	city
+kilomètre	A2	city
+mètre	A2	city
+usine	A2	city
+coucou	A2	greetings
+bonne chance	A2	greetings
+félicitation	A2	greetings
+bravo	A2	greetings
+joyeux anniversaire	A2	greetings
+bonne année	A2	greetings
+bisou	A2	greetings
+saluer	A2	greetings
+attention	A2	greetings
+chance	A2	greetings
+plaisir	A2	greetings
+dommage	A2	greetings
+volontiers	A2	greetings
+à tout à l'heure	A2	greetings
+à plus tard	A2	greetings
+au secours	A2	greetings
+matière	A2	school
+mathématiques	A2	school
+maths	A2	school
+géographie	A2	school
+science	A2	school
+note	A2	school
+dictionnaire	A2	school
+tableau	A2	school
+gomme	A2	school
+règle	A2	school
+lycée	A2	school
+collège	A2	school
+diplôme	A2	school
+faute	A2	school
+erreur	A2	school
+exemple	A2	school
+page	A2	school
+texte	A2	school
+signifier	A2	school
+traduire	A2	school
+enseigner	A2	school
+sujet	A2	school
+silence	A2	school
+décrire	A2	school
+rentrée	A2	school
+prof	A2	school
+salle de classe	A2	school
+vocabulaire	A2	school
+grammaire	A2	school
+chaussette	A2	clothes
+botte	A2	clothes
+costume	A2	clothes
+cravate	A2	clothes
+écharpe	A2	clothes
+gant	A2	clothes
+pyjama	A2	clothes
+jean	A2	clothes
+chemisier	A2	clothes
+bague	A2	clothes
+collier	A2	clothes
+boucle d'oreille	A2	clothes
+parapluie	A2	clothes
+sac à dos	A2	clothes
+portefeuille	A2	clothes
+mode	A2	clothes
+maillot de bain	A2	clothes
+short	A2	clothes
+casquette	A2	clothes
+colère	A2	feelings
+nerveux	A2	feelings
+inquiet	A2	feelings
+calme	A2	feelings
+tranquille	A2	feelings
+joyeux	A2	feelings
+fâché	A2	feelings
+surprise	A2	feelings
+surprendre	A2	feelings
+amoureux	A2	feelings
+amour	A2	feelings
+honte	A2	feelings
+envie	A2	feelings
+conseil	A2	feelings
+tort	A2	feelings
+fier	A2	feelings
+ravi	A2	feelings
+déçu	A2	feelings
+stressé	A2	feelings
+curieux	A2	feelings
+timide	A2	feelings
+malheureux	A2	feelings
+bonheur	A2	feelings
+joie	A2	feelings
+câlin	A2	feelings
+rêve	A2	feelings
+métier	A2	work
+profession	A2	work
+entreprise	A2	work
+patron	A2	work
+chef	A2	work
+collègue	A2	work
+employé	A2	work
+salaire	A2	work
+réunion	A2	work
+avocat	A2	work
+ingénieur	A2	work
+secrétaire	A2	work
+chauffeur	A2	work
+coiffeur	A2	work
+journaliste	A2	work
+pompier	A2	work
+boulanger	A2	work
+agriculteur	A2	work
+écrivain	A2	work
+artiste	A2	work
+musicien	A2	work
+directeur	A2	work
+contrat	A2	work
+entretien	A2	work
+expérience	A2	work
+retraite	A2	work
+chômage	A2	work
+ouvrier	A2	work
+boulot	A2	work
+emploi	A2	work
+stage	A2	work
+souris	A2	work
+mécanicien	A2	work
+facteur	A2	work
+deux cents	A2	numbers
+million	A2	numbers
+quatrième	A2	numbers
+cinquième	A2	numbers
+sixième	A2	numbers
+septième	A2	numbers
+huitième	A2	numbers
+neuvième	A2	numbers
+dixième	A2	numbers
+second	A2	numbers
+douzaine	A2	numbers
+paire	A2	numbers
+nombre	A2	numbers
+animal	A2	nature
+oiseau	A2	nature
+cheval	A2	nature
+vache	A2	nature
+poule	A2	nature
+cochon	A2	nature
+mouton	A2	nature
+lapin	A2	nature
+lion	A2	nature
+ours	A2	nature
+éléphant	A2	nature
+singe	A2	nature
+arbre	A2	nature
+fleur	A2	nature
+herbe	A2	nature
+pierre	A2	nature
+nature	A2	nature
+nord	A2	nature
+sud	A2	nature
+est	A2	nature
+ouest	A2	nature
+monde	A2	nature
+feuille	A2	nature
+canard	A2	nature
+océan	A2	nature
+neveu	A2	family
+nièce	A2	family
+petit-fils	A2	family
+petite-fille	A2	family
+beau-père	A2	family
+belle-mère	A2	family
+beau-frère	A2	family
+belle-sœur	A2	family
+époux	A2	family
+épouse	A2	family
+fiancé	A2	family
+couple	A2	family
+mariage	A2	family
+mariée	A2	family
+divorcer	A2	family
+divorcé	A2	family
+naissance	A2	family
+mort	A2	family
+amitié	A2	family
+adolescent	A2	family
+adulte	A2	family
+grand-parent	A2	family
+papi	A2	family
+mamie	A2	family
+dame	A2	family
+boisson	A2	food
+confiture	A2	food
+carotte	A2	food
+citron	A2	food
+fraise	A2	food
+raisin	A2	food
+poire	A2	food
+pêche	A2	food
+ananas	A2	food
+melon	A2	food
+cerise	A2	food
+oignon	A2	food
+ail	A2	food
+huile	A2	food
+poivre	A2	food
+crème	A2	food
+yaourt	A2	food
+miel	A2	food
+biscuit	A2	food
+bonbon	A2	food
+tarte	A2	food
+crêpe	A2	food
+porc	A2	food
+bœuf	A2	food
+saucisse	A2	food
+thon	A2	food
+saumon	A2	food
+haricot	A2	food
+petit pois	A2	food
+champignon	A2	food
+eau minérale	A2	food
+kilo	A2	food
+gramme	A2	food
+litre	A2	food
+morceau	A2	food
+paquet	A2	food
+frais	A2	food
+steak	A2	food
+hamburger	A2	food
+omelette	A2	food
+méchant	A2	adjectives
+intelligent	A2	adjectives
+bête	A2	adjectives
+stupide	A2	adjectives
+idiot	A2	adjectives
+sérieux	A2	adjectives
+poli	A2	adjectives
+honnête	A2	adjectives
+généreux	A2	adjectives
+courageux	A2	adjectives
+fort	A2	adjectives
+faible	A2	adjectives
+pauvre	A2	adjectives
+riche	A2	adjectives
+célèbre	A2	adjectives
+dangereux	A2	adjectives
+sûr	A2	adjectives
+confortable	A2	adjectives
+bruyant	A2	adjectives
+clair	A2	adjectives
+foncé	A2	adjectives
+plein	A2	adjectives
+vide	A2	adjectives
+léger	A2	adjectives
+lourd	A2	adjectives
+dur	A2	adjectives
+doux	A2	adjectives
+large	A2	adjectives
+rond	A2	adjectives
+énorme	A2	adjectives
+différent	A2	adjectives
+pareil	A2	adjectives
+normal	A2	adjectives
+bizarre	A2	adjectives
+étrange	A2	adjectives
+spécial	A2	adjectives
+possible	A2	adjectives
+impossible	A2	adjectives
+nécessaire	A2	adjectives
+parfait	A2	adjectives
+terrible	A2	adjectives
+horrible	A2	adjectives
+magnifique	A2	adjectives
+merveilleux	A2	adjectives
+formidable	A2	adjectives
+fantastique	A2	adjectives
+incroyable	A2	adjectives
+excellent	A2	adjectives
+juste	A2	adjectives
+libre	A2	adjectives
+occupé	A2	adjectives
+prêt	A2	adjectives
+unique	A2	adjectives
+ancien	A2	adjectives
+moderne	A2	adjectives
+public	A2	adjectives
+privé	A2	adjectives
+populaire	A2	adjectives
+naturel	A2	adjectives
+simple	A2	adjectives
+compliqué	A2	adjectives
+préféré	A2	adjectives
+chinois	A2	adjectives
+japonais	A2	adjectives
+européen	A2	adjectives
+américain	A2	adjectives
+africain	A2	adjectives
+fou	A2	adjectives
+utile	A2	adjectives
+agréable	A2	adjectives
+désagréable	A2	adjectives
+drôle	A2	adjectives
+amusant	A2	adjectives
+ennuyeux	A2	adjectives
+génial	A2	adjectives
+sympa	A2	adjectives
+roux	A2	adjectives
+mignon	A2	adjectives
+élégant	A2	adjectives
+sportif	A2	adjectives
+patient	A2	adjectives
+créer	A2	verbs
+protéger	A2	verbs
+comparer	A2	verbs
+corriger	A2	verbs
+remplacer	A2	verbs
+conseiller	A2	verbs
+rouler	A2	verbs
+atterrir	A2	verbs
+décoller	A2	verbs
+rater	A2	verbs
+annuler	A2	verbs
+occuper	A2	verbs
+recommencer	A2	verbs
+jeter	A2	verbs
+cacher	A2	verbs
+souhaiter	A2	verbs
+deviner	A2	verbs
+frapper	A2	verbs
+tiroir	A2	house
+placard	A2	house
+rideau	A2	house
+oreiller	A2	house
+drap	A2	house
+propriétaire	A2	house
+chauffage	A2	house
+coude	A2	health
+ongle	A2	health
+front	A2	health
+soigner	A2	health
+bouton	A2	clothes
+poche	A2	clothes
+blouson	A2	clothes
+porte-monnaie	A2	clothes
+sandale	A2	clothes
+bijou	A2	clothes
+cuir	A2	clothes
+laine	A2	clothes
+coton	A2	clothes
+insecte	A2	nature
+serpent	A2	nature
+loup	A2	nature
+mouche	A2	nature
+abeille	A2	nature
+sable	A2	nature
+colline	A2	nature
+vallée	A2	nature
+environnement	A2	nature
+farine	A2	food
+sauce	A2	food
+chou	A2	food
+crevette	A2	food
+agneau	A2	food
+port	A2	city
+région	A2	city
+banlieue	A2	city
+monument	A2	city
+habitant	A2	city
+fleuve	A2	city
+photographe	A2	work
+pilote	A2	work
+architecte	A2	work
+soldat	A2	work
+projet	A2	work
+dossier	A2	work
+sûrement	A2	function-words
+complètement	A2	function-words
+étroit	A2	adjectives
+typique	A2	adjectives
+traditionnel	A2	adjectives
+international	A2	adjectives
+prudent	A2	adjectives
+principal	A2	adjectives
+sombre	A2	adjectives
+charmant	A2	adjectives
+sage	A2	adjectives
+gourmand	A2	adjectives
+paresseux	A2	adjectives
+affaires	A2	nouns-basic
+salle	A2	house
+bain	A2	house
+rez-de-chaussée	A2	house
+grave	A2	adjectives
+âgé	A2	adjectives
+moche	A2	adjectives
+habitude	A2	nouns-basic
+service	A2	nouns-basic
+cas	A2	function-words
+milieu	A2	function-words
+choix	A2	shopping
+boutique	A2	shopping
+centime	A2	shopping
+tour	A2	leisure
+club	A2	leisure
+bar	A2	city
+terrasse	A2	restaurant
+ligne	A2	travel
+bord	A2	travel
+permis	A2	travel
+voix	A2	communication
+image	A2	communication
+sonner	A2	communication
+site	A2	communication
+application	A2	communication
+télécharger	A2	communication
+mot de passe	A2	communication
+cigarette	A2	health
+forme	A2	health
+pause	A2	work
+calendrier	A2	time
+brouillard	A2	weather
+ressembler	A2	verbs
+emprunter	A2	verbs
+poser	A2	verbs
+non plus	A2	function-words
+rarement	A2	function-words
+quelquefois	A2	function-words
+croque-monsieur	A2	food
+bol	A2	food
+eau gazeuse	A2	food
+brosse à dents	A2	house
+dentifrice	A2	house
+casserole	A2	house
+étagère	A2	house
+tapis	A2	house
+baignoire	A2	house
+pharmacien	A2	health
+grand magasin	A2	shopping
+bon marché	A2	shopping
+quai	A2	travel
+aller simple	A2	travel
+bonnet	A2	clothes
+office de tourisme	A2	city
+chiffre	A2	numbers
+dizaine	A2	numbers
+trousse	A2	school
+cartable	A2	school
+ciseaux	A2	school
+cantine	A2	school
+belge	A2	introductions
+suisse	A2	introductions
+canadien	A2	introductions
+portugais	A2	introductions
+vue	A2	nouns-basic
+ferme	A2	nature
+pratique	A2	adjectives
+achat	A2	shopping
+queue	A2	shopping
+parfum	A2	shopping
+chèque	A2	shopping
+facture	A2	shopping
+distributeur	A2	shopping
+réception	A2	travel
+à l'étranger	A2	travel
+studio	A2	house
+poêle	A2	house
+shampooing	A2	house
+peigne	A2	house
+brosse	A2	house
+nappe	A2	house
+vinaigre	A2	food
+abricot	A2	food
+concombre	A2	food
+courgette	A2	food
+poivron	A2	food
+cathédrale	A2	city
+tablette	A2	communication
+clavier	A2	communication
+imprimante	A2	communication
+tigre	A2	nature
+papillon	A2	nature
+en fait	A2	function-words
+tout à fait	A2	function-words
+pas du tout	A2	function-words
+de temps en temps	A2	function-words
+tant pis	A2	function-words
+quelque part	A2	function-words
+à peu près	A2	function-words
+pas mal	A2	function-words
+au moins	A2	function-words
+à mon avis	A2	function-words
+de plus en plus	A2	function-words
+en ce moment	A2	function-words
+en plus	A2	function-words
+à partir de	A2	function-words
+tout le temps	A2	function-words
+en avance	A2	function-words
+en train de	A2	function-words
+# B1: words whose written form the counts give to a verb (garde, prise, rencontre: garder's, prendre's, rencontrer's forms), and phrases the one-word counts cannot rank
+rencontre	B1	nouns
+garde	B1	nouns
+parti	B1	nouns
+limite	B1	nouns
+allée	B1	nouns
+prise	B1	nouns
+revenu	B1	nouns
+critique	B1	nouns
+panique	B1	nouns
+fait	B1	nouns
+point de vue	B1	phrases
+à la fois	B1	phrases
+en effet	B1	phrases
+d'ailleurs	B1	phrases
+nulle part	B1	phrases
+de nouveau	B1	phrases
+en tout cas	B1	phrases
+de toute façon	B1	phrases
+au lieu de	B1	phrases
+au fond	B1	phrases
+avoir lieu	B1	phrases
+y compris	B1	phrases
+sans cesse	B1	phrases
+quant à	B1	phrases
+à travers	B1	phrases
+faire semblant	B1	phrases
+auprès de	B1	phrases
+lors de	B1	phrases
+# B2: words the subtitle counts put too low (genre and police shows, informal speech)
+dollar	B2	genre
+capitaine	B2	genre
+seigneur	B2	genre
+sergent	B2	genre
+lieutenant	B2	genre
+shérif	B2	genre
+majesté	B2	genre
+altesse	B2	genre
+vaisseau	B2	genre
+inspecteur	B2	genre
+colonel	B2	genre
+commandant	B2	genre
+meurtre	B2	genre
+flingue	B2	genre
+démon	B2	genre
+procureur	B2	genre
+détective	B2	genre
+amiral	B2	genre
+révérend	B2	genre
+sénateur	B2	genre
+flic	B2	informal
+fric	B2	informal
+bouffer	B2	informal
+bagnole	B2	informal
+gueule	B2	informal
+foirer	B2	informal
+taré	B2	informal
+tandis que	B2	phrases
+
+# Kept out of every level: elided pieces, contractions, forms whose word is the card, phrases, spellings, names, English, regional and vulgar words, in the order of fr-frequency
+j'	-	elided form; je is the card
+n'	-	elided form; ne is the card
+t'	-	elided form; te (and tu) is the card
+m'	-	elided form; me is the card
+s'	-	elided form; se (and si) is the card
+sa	-	feminine form; son is the card
+tous	-	plural form; tout is the card
+ta	-	feminine form; ton is the card
+mes	-	plural form; mon is the card
+parce	-	only in parce que; parce que is the card
+ses	-	plural form; son is the card
+vos	-	plural form; votre is the card
+bonne	-	feminine form; bon is the card (the noun "maid" is rare)
+tes	-	plural form; ton is the card
+cet	-	form of ce before a vowel; ce is the card
+hé	-	interjection, subtitle noise
+première	-	feminine form; premier is the card
+belle	-	feminine form; beau is the card
+vas-y	-	phrase of aller + y; aller and y are the cards
+abord	-	mostly in d'abord; d'abord is the card
+allons-y	-	phrase of aller + y; aller and y are the cards
+meilleure	-	feminine form; meilleur is the card
+nouvelles	-	plural form; nouvelle is the card
+puis-je	-	inverted form of je peux; pouvoir is the card
+baiser	-	vulgar (the verb now means to have sex; embrasser and bisou are the cards)
+noël	-	the carol; Noël is the card
+armes	-	plural form; arme is the card
+celui-là	-	celui + là; celui is the card
+allez-y	-	phrase of aller + y; aller and y are the cards
+grosse	-	feminine form; gros is the card
+monte	-	verb form; monter is the card
+folle	-	feminine form; fou is the card
+celui-ci	-	celui + ci; celui is the card
+moi-même	-	pronoun + même; moi and même are the cards
+change	-	verb form; changer is the card
+foutu	-	vulgar
+connerie	-	vulgar
+présente	-	verb form; présenter is the card
+cassé	-	participle; casser is the card
+chère	-	feminine form; cher is the card
+henry	-	a name in subtitles
+blanche	-	feminine form; blanc is the card
+bob	-	a name in subtitles
+bill	-	a name in subtitles
+histoires	-	plural form; histoire is the card
+richard	-	a name in subtitles
+to	-	regional (West Africa); its count is the English to
+robert	-	a name in subtitles
+ci	-	only in compounds (celui-ci, ci-dessous); ici is the card
+mark	-	a name in subtitles
+couché	-	participle; the infinitive is the card
+lui-même	-	pronoun + même; lui and même are the cards
+mariner	-	rare verb; its count is marié and Marine
+sais-tu	-	inverted phrase; savoir and tu are the cards
+frappe	-	verb form; frapper is the card
+amène	-	verb form; amener is the card
+parer	-	rare verb; its count is par and pare-
+hmm	-	interjection, subtitle noise
+rempli	-	participle; the infinitive is the card
+lettres	-	plural form; lettre is the card
+vendu	-	participle; the infinitive is the card
+martin	-	a name in subtitles
+noire	-	feminine form; noir is the card
+toi-même	-	pronoun + même; toi and même are the cards
+lance	-	verb form; lancer is the card
+caché	-	participle; the infinitive is the card
+van	-	mostly names in subtitles (Van)
+brisé	-	participle; the infinitive is the card
+carter	-	a name in subtitles
+san	-	a name in subtitles (San Francisco, San Diego)
+man	-	English
+lis	-	verb form; lire is the card
+dan	-	a name in subtitles
+pisser	-	vulgar
+bosse	-	verb form; bosser is the card
+forcé	-	participle; the infinitive is the card
+connaitre	-	the 1990 spelling; connaître is the card
+respire	-	verb form; respirer is the card
+humaine	-	feminine form; humain is the card
+haute	-	feminine form; haut is the card
+pousse	-	verb form; pousser is the card
+réfléchi	-	participle; the infinitive is the card
+déconner	-	vulgar
+rigole	-	verb form; rigoler is the card
+allo	-	the 1990 spelling; allô is the card
+louis	-	a name in subtitles
+américaine	-	feminine form; américain is the card
+vivante	-	feminine form; vivant is the card
+moque	-	verb form; moquer is the card
+normale	-	feminine form; normal is the card
+sous-titrage	-	subtitle credits
+1er	-	abbreviation of premier
+laurer	-	rare verb; its count is Laura and Laure
+los	-	a name in subtitles (Los Angeles)
+autorisé	-	participle; the infinitive is the card
+vole	-	verb form; voler is the card
+emmerde	-	verb form, vulgar; emmerder is the word
+choir	-	literary verb; its count is chu and other words' forms
+paroles	-	plural form; parole is the card
+échappé	-	participle; the infinitive is the card
+coter	-	rare verb; its count is côté
+anciens	-	plural form; ancien is the card
+monté	-	participle; the infinitive is the card
+vous-même	-	pronoun + même; vous and même are the cards
+remonte	-	verb form; remonter is the card
+ho	-	interjection, subtitle noise
+murs	-	plural form; mur is the card
+attrape	-	verb form; attraper is the card
+trompe	-	its count is tromper's forms
+karen	-	a name in subtitles
+surveille	-	verb form; surveiller is the card
+jenny	-	a name in subtitles
+réglé	-	participle; the infinitive is the card
+rompu	-	participle; the infinitive is the card
+tape	-	its count is taper's forms
+rêvé	-	participle; the infinitive is the card
+saisi	-	participle; the infinitive is the card
+saute	-	verb form; sauter is the card
+chiner	-	rare verb; its count is Chine
+parties	-	plural form; the singular is the card
+nationale	-	feminine form; the masculine is the card
+black	-	English
+lady	-	English
+piper	-	rare verb; its count is pipe and Piper
+enculé	-	vulgar
+éteint	-	participle; the infinitive is the card
+bloqué	-	participle; the infinitive is the card
+poussé	-	participle; the infinitive is the card
+suivante	-	feminine form; the masculine is the card
+lover	-	rare verb; its count is the English lover
+blonde	-	feminine form; blond is the card
+brûlé	-	participle; the infinitive is the card
+sauté	-	participle; the infinitive is the card
+dames	-	plural form; dame is the card
+robin	-	a name in subtitles
+daller	-	rare verb; its count is dalle and Dallas
+girl	-	English
+sainte	-	feminine form; the masculine is the card
+urgences	-	plural form; the singular is the card
+charlotte	-	a name in subtitles
+boite	-	the 1990 spelling; boîte is the card
+catherine	-	a name in subtitles
+conclu	-	participle; the infinitive is the card
+crie	-	verb form; crier is the card
+boy	-	English
+ravoir	-	regional (North America)
+diner	-	the 1990 spelling; dîner is the card
+abattu	-	participle; the infinitive is the card
+bâtard	-	vulgar
+embrasse	-	verb form; the infinitive is the card
+elle-même	-	pronoun + même; elle and même are the cards
+parker	-	regional (North America)
+dépassé	-	participle; the infinitive is the card
+informé	-	participle; the infinitive is the card
+voyez-vous	-	inverted phrase; voir and vous are the cards
+libéré	-	participle; the infinitive is the card
+roy	-	old spelling of roi
+boston	-	a name in subtitles
+porno	-	vulgar
+gâché	-	participle; the infinitive is the card
+japon	-	Japanese porcelain; its count is Japon, a name
+garce	-	vulgar
+sire	-	archaic form of address
+khan	-	a name in subtitles
+t-shirt	-	alternative spelling; tee-shirt is the card
+baise	-	vulgar
+for	-	English (the French noun is obsolete)
+petit-déjeuner	-	alternative spelling; petit déjeuner is the card
+ouah	-	interjection, subtitle noise
+arrangé	-	participle; the infinitive is the card
+clef	-	alternative spelling; clé is the card
+french	-	English
+oeuf	-	spelling without the ligature; œuf is the card
+diane	-	a name in subtitles
+indique	-	verb form; the infinitive is the card
+repéré	-	participle; the infinitive is the card
+centrale	-	feminine form; the masculine is the card
+exposé	-	participle; the infinitive is the card
+sachant	-	verb form; the infinitive is the card
+spencer	-	a name in subtitles
+salopard	-	vulgar
+sure	-	alternative spelling; sûr is the card
+baby	-	English
+river	-	English
+basé	-	participle; the infinitive is the card
+aimé	-	participle; the infinitive is the card
+allumé	-	participle; the infinitive is the card
+cuit	-	participle; the infinitive is the card
+gus	-	a name in subtitles
+ken	-	a name in subtitles
+soeur	-	spelling without the ligature; sœur is the card
+stone	-	English
+manager	-	regional
+paraitre	-	the 1990 spelling; paraître is the card
+embrassé	-	participle; the infinitive is the card
+se tirer	-	slang use of tirer (to leave); tirer is the card
+traîne	-	verb form; traîner is the card
+chatte	-	vulgar
+louise	-	a name in subtitles
+professionnelle	-	feminine form; the masculine is the card
+penny	-	a name in subtitles
+pige	-	verb form; piger is the card
+se barrer	-	slang use of barrer (to leave); s'en aller is the card
+surement	-	the 1990 spelling; sûrement is the card
+pédé	-	vulgar, a slur
+trainer	-	the 1990 spelling; traîner is the card
+nan	-	colloquial spelling of non
+halloween	-	Halloween, a name
+césar	-	a name in subtitles
+green	-	English
+mérité	-	participle; the infinitive is the card
+sécurisé	-	participle; the infinitive is the card
+jules	-	a name in subtitles
+crève	-	verb form; crever is the card
+retenu	-	participle; the infinitive is the card
+baseball	-	the 1990 spelling; base-ball is the card
+nègre	-	a slur
+harper	-	a name in subtitles
+house	-	English
+art.	-	abbreviation
+habillé	-	participle; the infinitive is the card
+piqué	-	participle; the infinitive is the card
+suicidé	-	participle; the infinitive is the card
+familiale	-	feminine form; the masculine is the card
+dorer	-	rare verb; its count is dort (dormir)
+ô	-	literary interjection
+maya	-	a name in subtitles
+mordu	-	participle; the infinitive is the card
+se casser	-	slang use of casser (to leave); s'en aller is the card
+vues	-	plural form; vue is the card (the noun is the Quebec "cinema")
+jersey	-	mostly the name (New Jersey)
+déposé	-	participle; the infinitive is the card
+filé	-	participle; the infinitive is the card
+1ère	-	abbreviation of première
+éloigné	-	participle; the infinitive is the card
+cuber	-	rare verb; its count is Cuba
+tit	-	colloquial clipping of petit; petit is the card
+éveillé	-	participle; the infinitive is the card
+tarer	-	rare verb; its count is taré
+comparé	-	participle; the infinitive is the card
+look	-	English
+valises	-	plural form; valise is the card
+vôtres	-	plural form; vôtre is the card
+chiant	-	vulgar
+inconnue	-	feminine form; the masculine is the card
+c.	-	abbreviation
+deal	-	English
+sèche	-	feminine form; sec is the card
+hello	-	English
+branler	-	vulgar
+frites	-	plural form; the singular is the card
+da	-	particle; its count is names and Italian
+rapporté	-	participle; the infinitive is the card
+are	-	the unit; its count is the English are
+refait	-	participle; the infinitive is the card
+marc	-	a name in subtitles
+ais	-	rare noun; its count is other words' forms
+faîte	-	rare noun; its count is fait
+colin	-	a name in subtitles
+benjamin	-	a name in subtitles
+satan	-	Satan, a name
+évènement	-	the 1990 spelling; événement is the card
+like	-	English
+téléphoné	-	participle; the infinitive is the card
+perturbé	-	participle; the infinitive is the card
+came	-	its count is the English came
+svp	-	abbreviation of s'il vous plaît
+çà	-	archaic
+recherché	-	participle; the infinitive is the card
+nous-mêmes	-	pronoun + même; nous and même are the cards
+eux-mêmes	-	pronoun + même; eux and même are the cards
+pété	-	participle; the infinitive is the card
+ris	-	its count is rire's forms
+pat	-	a name in subtitles
+débarrassé	-	participle; the infinitive is the card
+vois-tu	-	inverted phrase; voir and tu are the cards
+largué	-	participle; the infinitive is the card
+jacques	-	a name in subtitles
+sous-vêtements	-	plural form; the singular is the card
+beach	-	regional (Congo); its count is English
+demie	-	feminine form; the masculine is the card
+blair	-	a name in subtitles
+roser	-	rare verb; its count is another word's forms
+rosir	-	rare verb; its count is another word's forms
+arraché	-	participle; the infinitive is the card
+emmerder	-	vulgar
+wallace	-	a name in subtitles
+sacrifié	-	participle; the infinitive is the card
+croisé	-	participle; the infinitive is the card
+normer	-	rare verb; its count is another word's forms
+trempé	-	participle; the infinitive is the card
+guéri	-	participle; the infinitive is the card
+crevé	-	participle; the infinitive is the card
+ouïr	-	archaic
+li	-	Chinese unit; its count is other words
+emprunté	-	participle; the infinitive is the card
+tanner	-	a name in subtitles
+brandon	-	a name in subtitles
+us	-	English
+connaissances	-	plural form; the singular is the card
+won	-	English
+relâché	-	participle; the infinitive is the card
+emballé	-	participle; the infinitive is the card
+voeu	-	spelling without the ligature; vœu is the card
+post	-	English
+kid	-	English
+ve	-	abbreviation of veuve
+économies	-	plural form; the singular is the card
+lester	-	a name in subtitles
+papy	-	alternative spelling; papi is the card
+clean	-	English
+appeller	-	misspelling of appeler
+espionne	-	feminine form; the masculine is the card
+tremble	-	verb form; the infinitive is the card
+barré	-	participle; the infinitive is the card
+s'infiltrer	-	reflexive phrase; infiltrer is the card
+marcel	-	a name in subtitles
+coeur	-	spelling without the ligature; cœur is the card
+cal	-	a name in subtitles
+cassie	-	a name in subtitles
+isabelle	-	a name in subtitles
+entrainer	-	the 1990 spelling; entraîner is the card
+if	-	English
+lourde	-	feminine form; the masculine is the card
+versé	-	participle; the infinitive is the card
+glisse	-	verb form; the infinitive is the card
+ados	-	plural form; the singular is the card
+localisé	-	participle; the infinitive is the card
+développé	-	participle; the infinitive is the card
+enseigné	-	participle; the infinitive is the card
+craché	-	participle; the infinitive is the card
+rené	-	a name in subtitles
+initiale	-	feminine form; the masculine is the card
+claude	-	a name in subtitles
+back	-	regional (Louisiana); English
+entrainement	-	the 1990 spelling; entraînement is the card
+ex.	-	abbreviation
+weekend	-	the 1990 spelling; week-end is the card
+yes	-	regional (North America); English
+soi-même	-	pronoun + même; soi and même are the cards
+l'	-	elided form; le and la are the cards
+qu'	-	elided form; que is the card
+d'	-	elided form; de is the card
+c'	-	elided form; ce is the card
+jusqu'	-	elided form; jusque is the card
+lorsqu'	-	elided form; lorsque is the card
+puisqu'	-	elided form; puisque is the card
+quoiqu'	-	elided form; quoique is the card
+presqu'	-	elided form; presque is the card
+quelle	-	feminine form; quel is the card
+une	-	feminine form; un is the card (the noun une, a newspaper's front page, is rare)
+les	-	plural form; le is the card
+directrice	-	the entry's sense is geometry (directrix); directeur is the card
+fiancée	-	the entry's sense is a moth (large yellow underwing); fiancé is the card
+let	-	English (let's); the tennis let is rare
+life	-	English
+gray	-	a name in subtitles (Gray); the unit is rare
+hart	-	a name in subtitles (Hart); the hangman's rope is archaic
+yang	-	a name in subtitles (Yang)
+cam	-	a name in subtitles (Cam); the clipping of caméra is rare
+mi	-	the note mi; its count is names and mi- compounds
+brésil	-	the country written in lower case; brésil, the wood, is rare
+klingon	-	a name (Star Trek)
+superman	-	a name (Superman)
+dit	-	the medieval tale is rare; its count is dire's forms
+pétasse	-	vulgar, an insult
+pis	-	only in tant pis (and the colloquial pis for puis); tant pis is the card, the udder is rare
+nicher	-	rare verb; its count is nichons and niche
+terrer	-	rare verb (se terrer); its count is terre
+mousser	-	rare verb (faire mousser); its count is mousse
+luire	-	literary verb; its count is the name Luis and lui
+parader	-	rare verb; its count is parade
+solder	-	rare verb; its count is solde and soldes
+rider	-	rare verb; its count is ride (wrinkle) and the English rider
+écosser	-	rare verb; its count is Écosse (Scotland) and écossais
+pâque	-	its count is Pâques (Easter); Pâques is the card
+cesse	-	only in sans cesse (the noun is dated); sans cesse is the card
+quant	-	only in quant à; quant à is the card
+travers	-	mostly in à travers and de travers; à travers is the card
+semblant	-	mostly in faire semblant; faire semblant is the card
+auprès	-	the adverb is archaic; auprès de is the card
+lors	-	literary alone; lors de is the card
+tandis	-	the entry is archaic and poetic; tandis que is the card
+lesquels	-	plural form; lequel is the card
+conclusions	-	the entry's sense is EU law (opinion); conclusion is the card
+zombie	-	alternative spelling; zombi is the card
+soûl	-	the entry is a cross-reference (alternative spelling of saoul); saoul is the card
+waouh	-	interjection, subtitle noise
+hot	-	English
+merdique	-	vulgar
+gonzesse	-	vulgar, derogatory

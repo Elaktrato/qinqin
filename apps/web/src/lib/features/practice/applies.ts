@@ -21,6 +21,8 @@ export const SOUND_PAIR_LANGUAGES: readonly string[] = ['de', 'es', 'ja', 'ko', 
 
 /** The languages with similar-word data (similarWords/data.ts, SIMILAR_WORD_FILES; a test checks the two lists match). */
 export const SIMILAR_WORD_LANGUAGES: readonly string[] = ['de', 'en', 'es', 'ja', 'ko', 'lt', 'ms', 'pt', 'ru', 'zh'];
+/** The primary languages with a bundled collocation pack (server/tools/collocationpacks). */
+export const COLLOCATION_LANGUAGES: readonly string[] = ['de', 'ja', 'zh'];
 
 /** The sample drill's id: the test harness, offered only behind the developer flag (drills.ts). */
 export const SAMPLE_DRILL = 'sample';
@@ -69,6 +71,8 @@ export const DRILL_LANGUAGES: Readonly<Record<string, (language: string) => bool
 	'adjective-endings': (language: string) => profileOf(language).grammarDrills.includes('adjective-endings'),
 	'separable-verbs': (language: string) => profileOf(language).grammarDrills.includes('separable-verbs'),
 	'word-order': (language: string) => profileOf(language).grammarDrills.includes('word-order'),
+	// The languages with a bundled collocation pack (zh-, ja-, de-collocations; docs/contracts/collocations/).
+	collocations: (language: string) => COLLOCATION_LANGUAGES.includes(primaryLanguage(language)),
 	[SAMPLE_DRILL]: () => true
 });
 

@@ -34,10 +34,14 @@ func strippedMark(r rune) bool {
 	return false
 }
 
+// ligatures are the Latin ligatures StripDiacritics writes as two letters.
+var ligatures = map[rune]string{'œ': "oe", 'Œ': "Oe", 'æ': "ae", 'Æ': "Ae"}
+
 // StripDiacritics removes the acute, grave, circumflex, tilde, diaeresis,
 // cedilla, ogonek, caron, dot above and macron of every Latin letter, composed or written after it (café,
-// cafe + U+0301 and ç all lose them); case is kept, marks on other scripts
-// stay (ё, й). The result is NFC.
+// cafe + U+0301 and ç all lose them), and writes the ligatures œ and æ as
+// the two letters a learner types (French cœur is coeur, ex æquo ex aequo);
+// case is kept, marks on other scripts stay (ё, й). The result is NFC.
 func StripDiacritics(s string) string {
 	var b strings.Builder
 	latin := false // the base letter the next marks belong to is Latin
@@ -48,6 +52,10 @@ func StripDiacritics(s string) string {
 			}
 		} else {
 			latin = unicode.Is(unicode.Latin, r)
+			if two, ok := ligatures[r]; ok {
+				b.WriteString(two)
+				continue
+			}
 		}
 		b.WriteRune(r)
 	}

@@ -43,11 +43,12 @@ time order (a stable sort on the time; a review with an unreadable time or a gra
 | `es` | 0, 2, 4 | 3 |
 | `lt` | 0, 2, 4 | 3 |
 | `de` | 0, 2, 4 | 3 |
+| `en` | 0, 2, 4 | 3 |
 
 `justAdvanced` is true when the stage after the card's last review is higher than the stage before it: the card shows
 a one-time "New: now with hiragana" note (derived, nothing stored: the next review clears it).
 
-The profile of a language is `ja`, `zh`, `ru`, `pt`, `ms`, `ko`, `es`, `lt` or `de` (a language tag's first subtag); a language without one has no Starter
+The profile of a language is `ja`, `zh`, `ru`, `pt`, `ms`, `ko`, `es`, `lt`, `de` or `en` (a language tag's first subtag); a language without one has no Starter
 mode until its language profile (#199) defines stages.
 
 ## What the front shows
@@ -81,7 +82,9 @@ pronunciation (a loanword such as 버스) shows alone. There is no romanisation 
 Lithuanian (#206) has Russian's stages, its reading the word with its accent marks (the entry's `stress` reading:
 vaĩkas, rankà), falling back to the written word where the dictionary has none. German has Russian's stages too; its reading is a noun
 with the first article of its first `article` reading (die Katze; der/das Tee gives der Tee, the line's first
-gender being the standard one; `deArticles` in `stages.json`), every other word as written.
+gender being the standard one; `deArticles` in `stages.json`), every other word as written. English has Russian's stages
+too; its reading is the word as it is written, as Malay's (an English front never shows IPA, and English has no
+gendered article to learn with a noun).
 
 - **Kana are shown as the dictionary stores them.** A loanword's reading is katakana (コーヒー) and stays katakana: the
   "hiragana" stages show the entry's first `kana` reading, never a conversion.
@@ -109,7 +112,7 @@ apart): the server takes the live word entry with that key first; without a key,
 it, it resolves the form and reading with the starter-deck rule (a kana row takes the kana-only word first), falls back to the
 **character entry** of a single hanzi (CC-CEDICT's one-character lines are character entries), leaves out a word no
 installed dictionary has and an entry an earlier word already took. `picture` is the picture the word is expected to
-have in an images pack (`target` is the mapping's target when it is not the form: a Japanese `j:<ent_seq>` key, or a ru-words, pt-words, enwiktionary-ms-en, ko-words, lt-words or lt-words-ai key, such as `krdict:18779` or `katė|noun`); a Go
+have in an images pack (`target` is the mapping's target when it is not the form: a Japanese `j:<ent_seq>` key, or a ru-words, pt-words, enwiktionary-ms-en, ko-words, lt-words, lt-words-ai or en-words key, such as `krdict:18779`, `katė|noun` or `cat|noun`); a Go
 test checks every promise against the committed mapping in `scripts/images/<pack>/map.tsv`. `humanReviewed: false`
 says no person has read the set yet; a shipped set with `false` names its review in `attribution` (the shipped ones:
 "reviewed by agents acting as native-speaker teachers, not yet by a person", #275, checked by `TestShippedSets`), and the

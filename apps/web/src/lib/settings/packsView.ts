@@ -50,7 +50,8 @@ export const PACK_TYPE_LABELS: Readonly<Record<PackType, string>> = labelRecord(
 	exam: 'packs.type.exam',
 	families: 'packs.type.families',
 	phrasebook: 'packs.type.phrasebook',
-	sayings: 'packs.type.sayings'
+	sayings: 'packs.type.sayings',
+	collocations: 'packs.type.collocations'
 });
 
 // The server's list order (docs/contracts/packages/pack-types.json).
@@ -77,7 +78,8 @@ const TYPE_ORDER: PackType[] = [
 	'exam',
 	'families',
 	'phrasebook',
-	'sayings'
+	'sayings',
+	'collocations'
 ];
 
 /** packLanguages is the languages a listed pack covers: a strokes pack's list, else its one language. */
@@ -198,7 +200,8 @@ const UNINSTALL: Record<PackType, MessageKey> = {
 	exam: 'packs.uninstall.exam',
 	families: 'packs.uninstall.families',
 	phrasebook: 'packs.uninstall.phrasebook',
-	sayings: 'packs.uninstall.sayings'
+	sayings: 'packs.uninstall.sayings',
+	collocations: 'packs.uninstall.collocations'
 };
 
 /** uninstallWarning says what an uninstall removes and what stays. */

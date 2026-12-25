@@ -23,6 +23,7 @@ import {
 	ptPrune,
 	ptRekey,
 	ltTargets,
+	enTargets,
 	msTargets,
 	ptTargets,
 	ptWordInfo,
@@ -563,6 +564,29 @@ test('ltTargets: A1-B1 placements in level then file order, one item per entry k
 		[1, 2, 3, 4]
 	);
 	assert.ok(t.every((w) => w.picture.length === 0));
+	assert.deepEqual(t[0].senses, []);
+});
+
+test('enTargets: A1-B1 placements in level then file order, keyed by the first en-words entry of the form', () => {
+	const placements = '# comment\neat\tA2\nbook\tA1\nsociety\tB2\nbook\tA2\nfortnight\tA1\nread\tB1\n';
+	const entries = [
+		{ written: 'book', key: 'book|noun' },
+		{ written: 'book', key: 'book|verb' },
+		{ written: 'eat', key: 'eat|verb' },
+		{ written: 'read', key: 'read|verb' },
+		{ written: 'society', key: 'society|noun' }
+	];
+	const senses = new Map([['eat|verb', ['to consume', 'to dine', 'to corrode', 'to bother', 'to absorb']]]);
+	const t = enTargets(placements, entries, senses, ['A1', 'A2', 'B1']);
+	assert.deepEqual(
+		t.map((w) => w.key),
+		['book|noun', 'eat|verb', 'read|verb']
+	);
+	assert.equal(t[1].pos, 'verb');
+	assert.deepEqual(
+		t[1].senses.map((s) => s.n),
+		[1, 2, 3, 4]
+	);
 	assert.deepEqual(t[0].senses, []);
 });
 

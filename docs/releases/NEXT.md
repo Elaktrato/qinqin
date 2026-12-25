@@ -25,7 +25,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   only once.
 - **French as a study language (first step).** A French workspace reads its texts word by word with the French flag
   and a voice of France, and a lookup of an elided word reads each piece: *l'homme* gives *l'* (the) and *homme* (man),
-  *qu'il* gives *qu'* and *il*, while *aujourd'hui* stays one word. The Reader's free libraries list Project Gutenberg's French books. The French dictionaries (about 107,000 words with
+  *qu'il* gives *qu'* and *il*, while *aujourd'hui* stays one word. The Reader's free libraries list Project Gutenberg's French books. A pronoun joined by a hyphen is looked up
+  on its own (*dit-il*: *dit* and *il*; *qu'est-ce*), and *coeur* typed without the ligature finds *cœur*
+  (a dictionary kept offline on a device before this update does so once it is downloaded again). The French dictionaries (about 107,000 words with
   France's pronunciation, verb tables, English and German meanings, and a form index that leads *allait* to *aller*)
   install under Server admin → Packs; a word used only in Quebec, Canada, Louisiana, Belgium, Switzerland or Africa is labelled regional.
 - **Phrasebook.** Courses has a **Phrasebook** for each study language: about 300 travel sentences in 14 situations
@@ -81,12 +83,29 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   for word, what it means, examples and where it comes from, searchable and ready to add to a deck. Entry pages show
   the sayings that use the word. From English Wiktionary (CC BY-SA 4.0); run `qinqin seed` once after the update to
   install the saying packs.
+- **Words that go together.** Chinese, Japanese and German entries show the word's typical phrases (打电话,
+  電話を切る, *eine Entscheidung treffen*) with the partner in bold, and Practice gets a drill that hides one part of
+  a phrase and asks for it. The phrases come from Wiktionary and JMdict (CC BY-SA 4.0). Run `qinqin seed` once after
+  the update (Docker: `docker compose exec qinqin qinqin seed`) to install the collocation packs.
 - **English word frequency and example sentences.** The pack `en-frequency` (from FrequencyWords, CC BY-SA 4.0) ranks
   English words for the new-card order and the Top 500/1000/2000 starter decks, which leave out words of North
   America only; Tatoeba's English sentences with German or Croatian translations (CC BY 2.0 FR) come as
   `en-sentences-tatoeba-de` and `en-sentences-tatoeba-hr`. About 3,400 entries of frequent words (some 3,160 words) that
   Wiktionary gives no Croatian translation for get Croatian meanings written by an AI and checked once by teacher agents (`en-hr-ai`, labelled
   AI-written).
+- **English levels.** About 6,000 English words placed at estimated levels ≈ A1 to B2 (not an official CEFR list:
+  qinqin's own estimate, made by agents acting as teachers of British English) give an English workspace level decks
+  under Ready-made decks and a level check (`en-levels`, bundled). The English packs move to the `data-2026-12-25`
+  release, with the everyday meaning first in German and Croatian.
+- **English course.** A course of British English for German and Croatian speakers, from the first sounds (th, w and
+  v, vowel length, the British r, stress and weak forms) to about B1: 39 units with every A1–B1 grammar lesson and a
+  short reading text in each, translated into German and Croatian. Reviewed by agents acting as teachers, not yet by
+  a person.
+- **English theme decks.** Ten ready-made English decks under Ready-made decks: survival words and phrases,
+  numbers and time, family and people, food and drink, home and town, everyday verbs, describing words in pairs,
+  British and American words, and false friends for German and for Croatian speakers (become is not bekommen,
+  eventually is not eventualno), each explained in English, German and Croatian. Reviewed by agents acting as teachers,
+  not yet by a person.
 - **English grammar.** 113 grammar lessons for British English, explained in German or in Croatian (the same lessons
   and examples, so a workspace shows them in its explanation language): seven pronunciation lessons with British IPA,
   then ≈ A1 to B2, with fill-the-gap and word-order exercises. Written by an AI model and reviewed by agents acting as
@@ -121,12 +140,16 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **English as a study language (first step).** An English workspace now has an EN badge and prefers a British voice,
   and is ready to read words whole, show IPA with the answer and find café when you type cafe once English
   dictionaries are installed. British
-  English is taught; American spellings and pronunciations will be shown with a US label. The dictionaries, levels,
-  grammar and course follow.
+  English is taught; American spellings and pronunciations will be shown with a US label.
 - **Starter words for German.** A German workspace gets the Starter set: 161 everyday words with pictures (die
   Katze, das Brot, der Bahnhof, schlafen...), each shown first with its picture and, for a noun, its article, then with
   the picture as a hint, then as a normal card. It works with English or Croatian meanings. Chosen for qinqin and
   reviewed by agents acting as teachers of German for English and Croatian speakers, not yet by a person.
+- **Starter words for English.** An English workspace gets the Starter set: 163 everyday words with pictures (cat,
+  bread, trousers, railway station, sleep...), each shown first with its picture and the word as written, then with
+  the picture as a hint, then as a normal card. British English is taught (biscuit, autumn, mobile phone). It works
+  with English definitions or German or Croatian meanings. Chosen for qinqin and reviewed by agents acting as teachers of British English
+  for German and Croatian speakers, not yet by a person.
 - **Picture hints for many more beginner words, in every study language.** About 4,700 common words got a picture,
   each chosen by two teacher reviews: German now has pictures, and Korean, Spanish, Portuguese, Russian, Lithuanian
   and Malay have them well beyond their Starter words (Korean beginner words from 6% to 29%, Spanish A1 from 20% to

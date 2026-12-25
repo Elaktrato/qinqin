@@ -813,6 +813,7 @@ export interface ApiAnswers {
 	'PUT /api/challenges/{id}/me': void;
 	'POST /api/challenges/{id}/seen': void;
 	'POST /api/client-errors': void;
+	'GET /api/collocation-packs': CollocationPackBody[];
 	'GET /api/component-packs': ComponentPackBody[];
 	'GET /api/corrections/mine': {
 		corrections: CorrectionsItem[];
@@ -830,6 +831,7 @@ export interface ApiAnswers {
 		sentences: DictationSentence[];
 	};
 	'GET /api/dictionaries': DictionaryBody[];
+	'POST /api/drills/collocations/words': CollocationDrillAnswer;
 	'POST /api/drills/conjugation/words': {
 		words: DrillWord[];
 	};
@@ -845,6 +847,7 @@ export interface ApiAnswers {
 	'GET /api/entries/{id}': EntryResponse;
 	'PUT /api/entries/{id}': EntryResponse;
 	'GET /api/entries/{id}/chars': EntryBase[];
+	'GET /api/entries/{id}/collocations': CollocationsAnswer;
 	'GET /api/entries/{id}/compounds': {
 		compounds: CompoundGroup[];
 	};
@@ -1874,6 +1877,9 @@ export interface ApiBodies {
 		notice: string;
 	};
 	'POST /api/client-errors': ClienterrorReport;
+	'POST /api/drills/collocations/words': {
+		ids: number[];
+	};
 	'POST /api/drills/conjugation/words': {
 		ids: number[];
 	};
@@ -3071,6 +3077,48 @@ export interface CoachAnswer {
 	provider: string;
 	model: string;
 	text: string;
+}
+
+export interface CollocationBody {
+	phrase: string;
+	partner: string;
+	reading: string;
+	meaning: string;
+}
+
+export interface CollocationDrillAnswer {
+	words: CollocationDrillWord[];
+}
+
+export interface CollocationDrillPhrase {
+	phrase: string;
+	partner: string;
+	reading: string;
+	meaning: string;
+	choices: string[];
+}
+
+export interface CollocationDrillWord {
+	id: number;
+	word: string;
+	language: string;
+	collocations: CollocationDrillPhrase[];
+}
+
+export interface CollocationPackBody {
+	packId: string;
+	name: string;
+	version: string;
+	language: string;
+	license: string;
+	attribution: string;
+	notice: string;
+}
+
+export interface CollocationsAnswer {
+	collocations: CollocationBody[];
+	total: number;
+	source: PackCredit | null;
 }
 
 export interface Colors {
@@ -5211,6 +5259,12 @@ export interface OwnThemeBody {
 export interface OwnThemesBody {
 	themes: OwnThemeBody[];
 	limit: number;
+}
+
+export interface PackCredit {
+	packId: string;
+	name: string;
+	license: string;
 }
 
 export interface PackInfo {

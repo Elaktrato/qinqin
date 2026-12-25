@@ -82,7 +82,7 @@ func TestShippedSetsResolveInTheCommittedDictionaries(t *testing.T) {
 	for _, fx := range []struct {
 		language, dir string
 		packs         []struct{ dir, file string }
-	}{{"ru", ruFixture, ruFixturePacks}, {"pt", ptFixture, ptFixturePacks}, {"ms", msFixture, msFixturePacks}, {"es", esFixture, esFixturePacks}, {"ko", koFixture, koFixturePacks}, {"lt", ltFixture, ltFixturePacks}, {"de", deFixture, deFixturePacks}} {
+	}{{"ru", ruFixture, ruFixturePacks}, {"pt", ptFixture, ptFixturePacks}, {"ms", msFixture, msFixturePacks}, {"es", esFixture, esFixturePacks}, {"ko", koFixture, koFixturePacks}, {"lt", ltFixture, ltFixturePacks}, {"de", deFixture, deFixturePacks}, {"en", enFixture, enFixturePacks}} {
 		if words[fx.language] == nil {
 			continue
 		}

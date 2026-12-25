@@ -373,6 +373,9 @@ type formCount struct {
 type freqStats struct {
 	lines, bad                        int
 	exact, respelled, listed, clitic  int
+	pieces                            int
+	piecesCount                       int64
+	piecesExamples                    []string
 	unmapped                          int
 	exactCount, respelledCount        int64
 	listedCount, cliticCount          int64
@@ -431,6 +434,9 @@ func (ix *index) resolve(form string, sp spellings) ([]int, string) {
 		if hs := ix.wordsOf(h); len(hs) > 0 {
 			return hs, "clitic"
 		}
+	}
+	if ws := ix.hyphenPieces(form, sp); len(ws) > 0 {
+		return ws, "pieces"
 	}
 	return nil, ""
 }
@@ -494,6 +500,12 @@ func (ix *index) rank(r io.Reader, stop stoplist, sp spellings, br brazilian, st
 			if len(st.cliticExamples) < maxExamples {
 				st.cliticExamples = append(st.cliticExamples, form+" → "+ix.words[ws[0]].written)
 			}
+		case "pieces":
+			st.pieces++
+			st.piecesCount += n
+			if len(st.piecesExamples) < maxExamples {
+				st.piecesExamples = append(st.piecesExamples, form)
+			}
 		default:
 			st.unmapped++
 			st.unmappedCount += n
@@ -502,7 +514,11 @@ func (ix *index) rank(r io.Reader, stop stoplist, sp spellings, br brazilian, st
 			}
 			ws = nil // no word: unaccented may still find the word it is written without its accents
 		}
-		mapped = append(mapped, listedForm{form, n, ws})
+		m := listedForm{form: form, count: n, words: ws}
+		if how == "pieces" {
+			m.groups = ix.hyphenGroups(form, sp)
+		}
+		mapped = append(mapped, m)
 	}
 	if err := sc.Err(); err != nil {
 		return nil, err
@@ -524,18 +540,26 @@ func (ix *index) rank(r io.Reader, stop stoplist, sp spellings, br brazilian, st
 	st.formsOf = ix.markFormsOf(evidence, headCount)
 	counts := map[int]int64{}
 	for _, m := range mapped {
-		top := int64(0)
-		for _, i := range m.words {
-			top = max(top, evidence[i])
+		groups := m.groups
+		if groups == nil {
+			groups = [][]int{m.words}
 		}
-		for _, i := range m.words {
-			if ix.words[i].noCount != "" {
-				continue
+		counted := map[int]bool{}
+		for _, g := range groups {
+			top := int64(0)
+			for _, i := range g {
+				top = max(top, evidence[i])
 			}
-			if 2*evidence[i] >= top || ix.formless(i) || (ix.isHead(i, m.form) && homographShare*evidence[i] >= top) {
-				counts[i] += m.count
-			} else {
-				st.notEstablished++
+			for _, i := range g {
+				if ix.words[i].noCount != "" || counted[i] {
+					continue
+				}
+				if 2*evidence[i] >= top || ix.formless(i) || (ix.isHead(i, m.form) && homographShare*evidence[i] >= top) {
+					counted[i] = true
+					counts[i] += m.count
+				} else {
+					st.notEstablished++
+				}
 			}
 		}
 	}
@@ -714,6 +738,9 @@ func frequencyReport(c config, pin listPin, ix *index, stop stoplist, st freqSta
 	fmt.Fprintf(&b, "- %s counted for today's word: %d (%s%%): %s\n", lg.oldWords, st.respelled, pct(st.respelledCount), strings.Join(st.respelledExamples, ", "))
 	fmt.Fprintf(&b, "- forms spellings.tsv leads to a word: %d (%s%%)\n", st.listed, pct(st.listedCount))
 	fmt.Fprintf(&b, "- verbs with clitic pronouns counted for the verb: %d (%s%%): %s\n", st.clitic, pct(st.cliticCount), strings.Join(st.cliticExamples, ", "))
+	if lg.hyphenPieces {
+		fmt.Fprintf(&b, "- hyphenated forms counted for the words of their pieces (hyphen.go): %d (%s%%): %s\n", st.pieces, pct(st.piecesCount), strings.Join(st.piecesExamples, ", "))
+	}
 	fmt.Fprintf(&b, "- listed forms kept out by the stoplist: %d (%s)\n", len(st.stoppedForms), strings.Join(st.stoppedForms, ", "))
 	fmt.Fprintf(&b, "- listed forms of a stoplisted name, kept out (a lower-case word written alike takes no name's count): %d (%s)\n", len(st.stoppedNames), first(st.stoppedNames, 40))
 	fmt.Fprintf(&b, "- entries that are a form of another word and take no count of their own (formentries.go; their form counts for that word): %s; the most frequent: %s\n", ix.formEntryCounts(), first(st.formEntries, 80))

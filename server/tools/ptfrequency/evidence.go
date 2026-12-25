@@ -5,6 +5,9 @@ type listedForm struct {
 	form  string
 	count int64
 	words []int
+	// groups: the words of each piece of a hyphenated form (hyphen.go); the evidence rule holds within a piece, not
+	// across pieces. Nil for any other form.
+	groups [][]int
 }
 
 // homographShare: a headword several entries share (quarto, the room and the ordinal) is their evidence only when

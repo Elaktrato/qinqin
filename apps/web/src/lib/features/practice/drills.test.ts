@@ -83,7 +83,8 @@ describe('the drill registry', () => {
 			'cases',
 			'adjective-endings',
 			'separable-verbs',
-			'word-order'
+			'word-order',
+			'collocations'
 		]);
 		expect(availableDrillIds('de-AT', null)).toContain('sentence-dictation');
 		expect(availableDrillIds('nl', null)).toEqual([]);
