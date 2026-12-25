@@ -817,7 +817,7 @@ are built by `server/tools/romancepacks`, the tool shared by the Romance languag
 only in some regions is labelled "regional" on its word page, and a regional form names the word it stands for, linked to its entry (Quebec *y*: *il*).
 The frequency list `fr-frequency` and the estimated levels `fr-levels` (A1–B2, not official DELF or DALF levels) come
 from `server/tools/ptfrequency --language fr` (FrequencyWords; a hyphenated form that is no word, such as *avez-vous*,
-counts for the words of its pieces, the verb's first, and the *t* of *a-t-il* for nothing). Example sentences:
+counts for the words of its pieces, the verb's first, and the *t* of *mange-t-il* for nothing). Example sentences:
 `fr-sentences-tatoeba-en` and `fr-sentences-tatoeba-de` from Tatoeba (CC BY 2.0 FR), filed under the `fr-words`
 entries by `server/tools/tatoeba french` (an elided word keeps its apostrophe; *aujourd'hui*, *quelqu'un* and the
 forms of hyphenated words such as *grands-mères* stay whole; *dit-il* is filed under *dit* and *il*). These four

@@ -36,7 +36,7 @@ type language struct {
 	// counts for that word (Italian farlo, dimmi, far, buon: finalaccent.go shortFormOf).
 	shortForms bool
 	// hyphenPieces: a hyphenated form that is no word counts for the words of its pieces (French avez-vous,
-	// a-t-il: hyphen.go).
+	// mange-t-il: hyphen.go).
 	hyphenPieces bool
 	// The default paths of the files that steer the count (from server/); "" for none.
 	rules, stoplist, spellings, otherList, listPin, placements, levelKeys string

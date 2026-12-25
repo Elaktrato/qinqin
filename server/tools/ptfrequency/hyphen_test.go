@@ -18,7 +18,7 @@ const frenchDict = `{"entries":[
 ]}`
 
 // TestFrenchHyphenPieces: a hyphenated form that is no word counts for the words of its pieces (avez-vous: avoir and
-// vous), the t that joins a verb to its pronoun takes none (a-t-il), a hyphenated headword keeps its own count
+// vous), the t that joins a verb to its pronoun takes none (a-t-il, no headword here), a hyphenated headword keeps its own count
 // (peut-être), a form with a piece that is no word counts for nothing (jean-claude), and the first piece counts for
 // its verb, not for a noun written alike, even when spellings.tsv gives the lone form to the noun (aide-moi,
 // excuse-moi).

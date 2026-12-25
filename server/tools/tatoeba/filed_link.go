@@ -436,6 +436,13 @@ func (l *wordLinker) link(toks []wordToken, i int) (entryWord, linkKind, []strin
 		return pairs
 	}
 	pairs := pairsOf(rows)
+	if l.rules.StandardFirst && len(pairs) > 1 {
+		// A regional word or another spelling (French a, the regional elle;
+		// connaitre beside connaître) never takes a form a standard word has.
+		if std := slices.DeleteFunc(slices.Clone(pairs), l.secondary); len(std) > 0 {
+			pairs = std
+		}
+	}
 	ambiguous := func() (entryWord, linkKind, []string) {
 		var lemmas []string
 		for _, p := range pairs {
@@ -608,4 +615,19 @@ func preferPOS[T any](xs []T, order []string, pos func(T) string) []T {
 		}
 	}
 	return xs
+}
+
+// secondary: every entry of the pair is a regional word or another spelling of
+// a word (attr variety or spelling), never the standard word (standardFirst).
+func (l *wordLinker) secondary(p pair) bool {
+	ws := l.words.byLemma[p.lemma+"\t"+p.pos]
+	if len(ws) == 0 {
+		return false
+	}
+	for _, w := range ws {
+		if w.variety == "" && w.spelling == "" {
+			return false
+		}
+	}
+	return true
 }

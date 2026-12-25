@@ -135,6 +135,11 @@ type FiledRules struct {
 	// "volume"; настоящее: the adjective настоящий, not the noun "the
 	// present"; #842). A word with one reading is filed as before.
 	PreferLemmas map[string]string `json:"preferLemmas,omitempty"`
+	// StandardFirst: a form of several words is never filed under a regional
+	// word or another spelling of a word (attr variety or spelling) when a
+	// standard word has it too (French: a is avoir's, not the regional
+	// pronoun a; connais is connaître's, not connaitre's).
+	StandardFirst bool `json:"standardFirst,omitempty"`
 	// PreferReadings: a word written so (lower case) that still has several
 	// readings is filed under the one of the part of speech named, when it
 	// has one (Spanish más: the adverb, not the conjunction of mathematics;

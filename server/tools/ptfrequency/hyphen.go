@@ -6,12 +6,12 @@ import (
 )
 
 // The hyphen split (French): a listed form written with hyphens that is no word of fr-words is a verb with its
-// subject or object pronouns after it (est-ce, avez-vous, laisse-moi, dis-lui, a-t-il, va-t'en) or another run of
+// subject or object pronouns after it (est-ce, avez-vous, laisse-moi, dis-lui, mange-t-il, va-t'en) or another run of
 // words joined by hyphens. Each piece counts for its own words, as the Reader reads them (lookup's hyphen pieces):
 // the verb for the verb, the pronoun for the pronoun. The evidence rule holds within a piece (excuse-moi counts for
 // excuser, not for the noun excuse beside it), not across pieces (listedForm.groups). The first piece of several
 // counts for its verbs when it has any, whatever spellings.tsv says of the piece alone (aide-moi is aider's, though a
-// lone aide is the noun's); the t that joins a-t-il is no word and takes no count. A form with a piece that is no word
+// lone aide is the noun's); the t that joins mange-t-il is no word (the t' of va-t'en is te, a word) and takes no count. A form with a piece that is no word
 // (jean-claude) counts for nothing.
 
 // hyphenGroups returns the words of each piece of a hyphenated form, or nil when the language has no hyphen split,
@@ -22,7 +22,7 @@ func (ix *index) hyphenGroups(form string, sp spellings) [][]int {
 	}
 	var pieces []string
 	for _, p := range strings.Split(form, "-") {
-		if p != "t" && p != "t'" {
+		if p != "t" {
 			pieces = append(pieces, p)
 		}
 	}

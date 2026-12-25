@@ -1,5 +1,5 @@
 Tatoeba Lithuanian sentences (#206), downloaded 2026-12-23, version tatoeba@2026-12-23+qinqin@fixture
-rules SHA-256 f0424e47611447cc4ae3aab5617c6e3832b03e5f8f6ebd5773867fa09b891970, max 5 per word, 4 to 200 characters
+rules SHA-256 8c77a1efb21f7043217ced6fd3a12de21f00c8af23fd4c1712c780f992659386, max 5 per word, 4 to 200 characters
 words: lt-words fixture, lt-words-ai fixture; form index: lt-forms fixture, lt-forms-ai fixture (15 rows read)
 licence statement as read: These files are released under CC BY 2.0 FR. A part of our sentences are also available under CC0 1.0.
 

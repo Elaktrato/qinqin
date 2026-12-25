@@ -8,7 +8,7 @@ import (
 
 // TestFrenchPieces: an elided word keeps its apostrophe (l', qu'), an elided word and the next that are one headword
 // together stay one word (aujourd'hui, quelqu'un), a hyphenated word that is no headword is read by its pieces without
-// the t between a verb and its pronoun (dit-il, a-t-il, va-t'en), and a hyphenated headword (peut-être) or a form of
+// the t between a verb and its pronoun (dit-il, mange-t-il; va-t'en keeps t', the pronoun), and a hyphenated headword (peut-être) or a form of
 // one (grands-mères) stays whole.
 func TestFrenchPieces(t *testing.T) {
 	words := &wordIndex{byLemma: map[string][]entryWord{}, headwords: map[string][]formRow{}, language: "fr"}
@@ -28,7 +28,7 @@ func TestFrenchPieces(t *testing.T) {
 		"Aujourd'hui, quelqu'un vient.": {"Aujourd'hui", "quelqu'un", "vient"},
 		"« Oui », dit-il.":              {"Oui", "dit", "il"},
 		"Y a-t-il du pain ?":            {"Y", "a", "il", "du", "pain"},
-		"Va-t'en !":                     {"Va", "en"},
+		"Va-t'en !":                     {"Va", "t'", "en"},
 		"C'est peut-être vrai.":         {"C'", "est", "peut-être", "vrai"},
 		"Mes grands-mères dansent.":     {"Mes", "grands-mères", "dansent"},
 	} {
@@ -60,6 +60,50 @@ func TestFrenchTexts(t *testing.T) {
 		for _, bad := range []string{"Italian", "skip-it", "dell'", "it-words"} {
 			if strings.Contains(text, bad) {
 				t.Errorf("French text has %q", bad)
+			}
+		}
+	}
+}
+
+// TestFrenchLinks: the French rules file the auxiliaries under the verb, not under the regional pronoun a, the noun a,
+// the adjective est (eastern) or the noun été (summer) written alike (preferLemmas), and a form of a standard word
+// and of another spelling of it under the standard word (standardFirst: connais is connaître's, not connaitre's).
+func TestFrenchLinks(t *testing.T) {
+	rr, err := loadRules("rules.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	words := &wordIndex{byLemma: map[string][]entryWord{}, headwords: map[string][]formRow{}, language: "fr"}
+	add := func(written, pos, variety, spelling string) {
+		words.byLemma[written+"\t"+pos] = append(words.byLemma[written+"\t"+pos], entryWord{key: written + "|" + pos, written: written, pos: pos, variety: variety, spelling: spelling})
+		words.headwords[strings.ToLower(written)] = append(words.headwords[strings.ToLower(written)], formRow{form: written, lemma: written, pos: pos})
+	}
+	add("avoir", "verb", "", "")
+	add("a", "pronoun", "regional", "elle")
+	add("a", "noun", "", "")
+	add("être", "verb", "", "")
+	add("est", "adjective", "", "")
+	add("été", "noun", "", "")
+	add("connaître", "verb", "", "")
+	add("connaitre", "verb", "", "connaître")
+	add("tu", "pronoun", "", "")
+	add("il", "pronoun", "", "")
+	forms := &formIndex{byKey: map[string][]formRow{
+		"a":       {{form: "a", lemma: "avoir", pos: "verb"}},
+		"est":     {{form: "est", lemma: "être", pos: "verb"}},
+		"été":     {{form: "été", lemma: "être", pos: "verb"}},
+		"connais": {{form: "connais", lemma: "connaître", pos: "verb"}, {form: "connais", lemma: "connaitre", pos: "verb"}},
+	}}
+	l := &wordLinker{forms: forms, words: words, names: newNameCounts(), rules: rr.French, skip: map[string]bool{}, headwords: true, held: map[string]bool{}}
+	for text, want := range map[string][]string{
+		"Il a été là.":    {"il|pronoun", "avoir|verb", "être|verb"},
+		"Il est connu.":   {"il|pronoun", "être|verb"},
+		"Tu connais Ana.": {"tu|pronoun", "connaître|verb"},
+	} {
+		toks := joinPieces(splitWords(text, frenchLang), frenchLang, words)
+		for i, w := range want {
+			if got, _, _ := l.link(toks, i); got.key != w {
+				t.Errorf("%q word %d (%s): %q, want %q", text, i, toks[i].text, got.key, w)
 			}
 		}
 	}

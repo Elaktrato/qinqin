@@ -18,9 +18,9 @@ import (
 // command files the Italian ones. An elided word keeps its apostrophe (l'homme:
 // l' and homme; qu'il: qu' and il), as fr-words writes it, unless the whole is
 // a headword (aujourd'hui, quelqu'un, d'accord). A word joined by hyphens that
-// is no headword is read by its pieces (dit-il: dit and il; a-t-il: a and il,
-// the t between them no word; va-t'en: va and en), as the Reader reads it;
-// peut-être and grand-mère stay whole.
+// is no headword is read by its pieces (dit-il: dit and il; mange-t-il: mange and
+// il, the t between them no word; va-t'en: va, t' and en), as the Reader reads
+// it; peut-être, a-t-il and grand-mère stay whole.
 
 const frenchUsage = `  go run ./tools/tatoeba french --sentences fra.tsv --sentences eng.tsv --sentences deu.tsv
       [--cc0 fra_cc0.tsv ...] --links fra-eng_links.tsv [--links fra-deu_links.tsv] --tags tags.tsv --user-languages user_languages.tsv --reviews users_sentences.tsv
@@ -55,7 +55,7 @@ func buildFrench(c filedConfig) error {
 // the form index together are one word (aujourd'hui, quelqu'un, quelqu'une,
 // d'accord), and a hyphenated word that is neither (grands-mères, a form of
 // grand-mère, stays whole) is its pieces, without the t that joins a verb to its pronoun
-// (a-t-il, va-t'en). Words of other languages pass unchanged.
+// (mange-t-il). Words of other languages pass unchanged.
 func joinPieces(toks []wordToken, l *filedLang, words *wordIndex) []wordToken {
 	if !l.pieces || words == nil {
 		return toks
@@ -78,7 +78,7 @@ func joinPieces(toks []wordToken, l *filedLang, words *wordIndex) []wordToken {
 		}
 		first := true
 		for _, p := range strings.FieldsFunc(t.text, func(r rune) bool { return r == '-' || r == '\u2011' }) {
-			if p == "t" || p == "t'" || p == "T" {
+			if p == "t" || p == "T" {
 				continue
 			}
 			r, _ := utf8.DecodeRuneInString(p)
