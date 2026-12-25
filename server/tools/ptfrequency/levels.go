@@ -32,6 +32,8 @@ import (
 	"strconv"
 	"strings"
 	"unicode/utf8"
+
+	"qinqin/tools/internal/packkit"
 )
 
 const (
@@ -250,8 +252,8 @@ func readFrequencyRows(r io.Reader) ([]freqEntry, error) {
 }
 
 // readFrequencyPack checks that dir is a pt-frequency pack and reads its rows.
-func readFrequencyPack(dir string) (manifest, []freqEntry, error) {
-	var m manifest
+func readFrequencyPack(dir string) (packkit.Manifest, []freqEntry, error) {
+	var m packkit.Manifest
 	b, err := os.ReadFile(filepath.Join(dir, "manifest.json"))
 	if err != nil {
 		return m, nil, err
@@ -471,8 +473,8 @@ func levelsJSON(words map[string]leveled, keys map[string]string, st *levelsStat
 	return b.Bytes(), nil
 }
 
-func levelsManifest(version string, freq manifest, words, byHand int) manifest {
-	return manifest{
+func levelsManifest(version string, freq packkit.Manifest, words, byHand int) packkit.Manifest {
+	return packkit.Manifest{
 		ID: lg.levelsPack, Name: lg.levelsName, Version: version, Type: "levels",
 		Language: lg.code, License: "CC BY-SA 4.0", Format: "json",
 		Attribution: "qinqin contributors (the level placements, " + projectRepo + "); the frequency ranks of the " + lg.freqPack + " pack (" +
@@ -529,9 +531,9 @@ func buildLevels(c levelsConfig, out io.Writer) error {
 	if err := os.MkdirAll(c.out, 0o755); err != nil {
 		return err
 	}
-	if err := writePack(filepath.Join(c.out, lg.levelsPack), m, map[string][]byte{
+	if err := packkit.WritePack(filepath.Join(c.out, lg.levelsPack), m, map[string][]byte{
 		"levels.json": data,
-		"LICENSE": []byte(bySALicence("the word levels in this directory (levels.json): qinqin's placements (server/" + lg.placements +
+		"LICENSE": []byte(packkit.BySALicence("the word levels in this directory (levels.json): qinqin's placements (server/" + lg.placements +
 			") and the ranks of the " + lg.freqPack + " pack, from Hermit Dave's FrequencyWords (" + freqURL + ").")),
 		"ATTRIBUTION.md": []byte(attribution(m,
 			fmt.Sprintf("Input: %s %s (%d rows), %s, server/%s (%d lines) and %s", lg.freqPack, freq.Version, len(rows), lg.wordsPack, lg.placements, len(ps), filepath.Base(lg.otherList)),

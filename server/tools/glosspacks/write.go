@@ -6,62 +6,18 @@ import (
 	"bytes"
 	"compress/gzip"
 	_ "embed"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
 	"os"
-	"path/filepath"
-	"slices"
 	"strings"
 
-	"qinqin/internal/pack"
+	"qinqin/tools/internal/packkit"
 )
-
-// ccBySA4 is the CC BY-SA 4.0 legal code, the same file the other CC BY-SA
-// packs ship as LICENSE (a test compares it with the wiktionary tool's copy
-// and with plugins/data/jmdict/LICENSE when that is fetched).
-//
-//go:embed templates/CC-BY-SA-4.0.txt
-var ccBySA4 string
-
-// manifest is a pack manifest in a fixed field order.
-type manifest struct {
-	ID            string `json:"id"`
-	Name          string `json:"name"`
-	Version       string `json:"version"`
-	Type          string `json:"type"`
-	Language      string `json:"language"`
-	GlossLanguage string `json:"glossLanguage"`
-	License       string `json:"license"`
-	Attribution   string `json:"attribution"`
-	Notice        string `json:"notice,omitempty"`
-	Format        string `json:"format"`
-}
-
-// encode validates m as the server would load it and returns its JSON.
-func (m manifest) encode() ([]byte, error) {
-	var buf bytes.Buffer
-	enc := json.NewEncoder(&buf)
-	enc.SetEscapeHTML(false)
-	enc.SetIndent("", "  ")
-	if err := enc.Encode(m); err != nil {
-		return nil, err
-	}
-	var pm pack.Manifest
-	if err := json.Unmarshal(buf.Bytes(), &pm); err != nil {
-		return nil, err
-	}
-	pm.Normalize()
-	if err := pm.Validate(); err != nil {
-		return nil, err
-	}
-	return buf.Bytes(), nil
-}
 
 // packFiles is what a pack directory holds besides its data file.
 type packFiles struct {
-	manifest             manifest
+	manifest             packkit.Manifest
 	license, attribution string
 	report               string
 	dataName             string // e.g. jmdict.xml.gz
@@ -72,36 +28,12 @@ type packFiles struct {
 // nothing stale (a plain jmdict.xml beside the new .gz, which the
 // importer would read first) survives.
 func writePack(dir string, p packFiles) error {
-	if entries, err := os.ReadDir(dir); err == nil && len(entries) > 0 {
-		return fmt.Errorf("%s is not empty; remove it first", dir)
-	} else if err != nil && !errors.Is(err, os.ErrNotExist) {
-		return err
-	}
-	raw, err := p.manifest.encode()
-	if err != nil {
-		return fmt.Errorf("%s: %w", p.manifest.ID, err)
-	}
-	if err := os.MkdirAll(dir, 0o755); err != nil {
-		return err
-	}
-	files := map[string][]byte{
-		"manifest.json":  raw,
+	return packkit.WritePack(dir, p.manifest, map[string][]byte{
 		"LICENSE":        []byte(p.license),
 		"ATTRIBUTION.md": []byte(p.attribution),
 		"REPORT.md":      []byte(p.report),
 		p.dataName:       p.data,
-	}
-	names := make([]string, 0, len(files))
-	for name := range files {
-		names = append(names, name)
-	}
-	slices.Sort(names)
-	for _, name := range names {
-		if err := os.WriteFile(filepath.Join(dir, name), files[name], 0o644); err != nil {
-			return err
-		}
-	}
-	return nil
+	})
 }
 
 // gzipWriter compresses into a buffer with no file name and no time in

@@ -54,6 +54,7 @@ import (
 	"regexp"
 
 	"qinqin/internal/lemma"
+	"qinqin/tools/internal/packkit"
 )
 
 func main() {
@@ -198,7 +199,7 @@ func buildAI(gapsPath, glossesPath, fixesPath, version, dir string, out io.Write
 	if st.entries == 0 {
 		return errors.New("aipack: no AI answer matched a gap")
 	}
-	data, err := entriesFile(lines)
+	data, err := packkit.EntriesFile(lines)
 	if err != nil {
 		return err
 	}
@@ -207,9 +208,9 @@ func buildAI(gapsPath, glossesPath, fixesPath, version, dir string, out io.Write
 		len(gaps), st.entries, st.senses, st.formLines, st.noAnswer, st.unknown)
 	report += fmt.Sprintf("croatian-fixes.tsv lines that match nothing (review them): %v\n", fixes[idAI].unused())
 	fmt.Fprint(out, report)
-	return writePack(dir, m, map[string][]byte{
+	return packkit.WritePack(dir, m, map[string][]byte{
 		"dictionary.json": data,
-		"LICENSE":         []byte(bySALicence("the Croatian meanings in this directory (dictionary.json), written by an AI model for qinqin from German Wiktionary's definitions (" + wiktURL + ").")),
+		"LICENSE":         []byte(packkit.BySALicence("the Croatian meanings in this directory (dictionary.json), written by an AI model for qinqin from German Wiktionary's definitions (" + wiktURL + ").")),
 		"ATTRIBUTION.md":  []byte(attribution(m, "Source list: the gaps.tsv of the germanpacks build, "+filepath.Base(gapsPath)+"; "+report)),
 	})
 }

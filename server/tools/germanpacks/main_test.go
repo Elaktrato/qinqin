@@ -9,6 +9,8 @@ import (
 	"slices"
 	"strings"
 	"testing"
+
+	"qinqin/tools/internal/packkit"
 )
 
 const rulesPath = "../../../plugins/data/de-lemma/rules.json"
@@ -156,7 +158,7 @@ func TestAIPack(t *testing.T) {
 	if !strings.Contains(log.String(), "1 gaps without an answer, 1 answers for unknown words") {
 		t.Errorf("report: %s", log.String())
 	}
-	var m manifest
+	var m packkit.Manifest
 	b, _ := os.ReadFile(filepath.Join(dir, "manifest.json"))
 	if err := json.Unmarshal(b, &m); err != nil || m.GlossLanguage != "hr" || m.Language != "de" {
 		t.Errorf("manifest: %s", b)
@@ -168,14 +170,6 @@ func TestSenseKeys(t *testing.T) {
 		if got := senseKeys(in); !slices.Equal(got, want) {
 			t.Errorf("senseKeys(%q) = %v, want %v", in, got, want)
 		}
-	}
-}
-
-func TestLicenceTemplateMatchesGlosspacks(t *testing.T) {
-	a, _ := os.ReadFile("templates/CC-BY-SA-4.0.txt")
-	b, _ := os.ReadFile("../glosspacks/templates/CC-BY-SA-4.0.txt")
-	if len(a) == 0 || !bytes.Equal(a, b) {
-		t.Error("templates/CC-BY-SA-4.0.txt differs from glosspacks' copy")
 	}
 }
 

@@ -454,14 +454,6 @@ func TestBuildRefusesAnotherExtract(t *testing.T) {
 	}
 }
 
-func TestTemplateMatchesGermanpacks(t *testing.T) {
-	a, _ := os.ReadFile("../internal/packkit/templates/CC-BY-SA-4.0.txt")
-	b, _ := os.ReadFile("../germanpacks/templates/CC-BY-SA-4.0.txt")
-	if len(a) == 0 || !bytes.Equal(a, b) {
-		t.Error("packkit's CC-BY-SA-4.0.txt differs from germanpacks' copy")
-	}
-}
-
 // FuzzReadExtract: any extract line reads without a panic, through every step of the build.
 func FuzzReadExtract(f *testing.F) {
 	for _, p := range []string{sampleEN, sampleDE} {
