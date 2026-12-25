@@ -711,5 +711,14 @@ Junge, Wasser, Sonne, Apfel, Mund, Schlüssel, Zug, Fuß, Fahrrad, Kirche, Stra�
 Auto, Schwein, Kaffee, trinken, Geld, Brief, Glas) became lines in `server/tools/romancepacks/gloss-overrides-fr.tsv`.
 They reach the packs and `testdata/fr` with the next build.
 
+**Second review (2026-12-25).** A fresh agent acting as a native-speaker teacher of French (France) for adult English-
+and German-speaking beginners checked every word, gender, article, gloss and picture again. One fix: bleu showed
+Mulberry's `blue_dark` (taken over from the Italian set, where blu is the darker blue beside azzurro); French bleu is
+plain blue, so it shows `blue`, as the English and German sets do. Everything else stands: every noun's gender and
+elided article is right (homme, hôtel, hôpital and hiver have a mute h), no picture is a near thing or a look-alike of
+another word's (neige keeps the snowflake, so it does not look like pluie's rain cloud), and ballon keeps the football
+(the Italian palla's tennis ball would be une balle).
+
 **Follow-ups.** Many German first meanings are definitions (das Tier jener Gattung…); the lines above fix the Starter
-words only.
+words only. cinéma's first German meaning in the pack is the art (Film (Kunstrichtung und Industriezweig)), not Kino;
+it wants a line in `gloss-overrides-fr.tsv`.

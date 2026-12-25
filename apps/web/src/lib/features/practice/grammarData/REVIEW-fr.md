@@ -6,7 +6,7 @@ person, and the skip lists. The words, their genders, plurals, tables and meanin
 from the installed `fr-words` and meaning packs (Wiktionary via kaikki.org, CC BY-SA 4.0). Licence: CC BY-SA 4.0
 (`NOTICE`).
 
-**Status: reviewed by agents, round 1.** The file was written for qinqin, checked against real data and reviewed in two
+**Status: reviewed by agents, rounds 1 and 2.** The file was written for qinqin, checked against real data and reviewed in two
 teacher roles, not yet by a person (`humanReviewed: false`). The review follows the Italian one (`REVIEW-it.md`). No
 fresh review agents could be started in the session that built it, so the building agent played both teachers in two
 separate passes; a review by fresh agents or a person is still open.
@@ -83,3 +83,20 @@ obsolete or odd (voiture "(historical) car", cochon "(obsolete) piglet", questio
 labelled ones (archaic, obsolete, dated, historical, or of a region outside France). pouvoir's present 1s lists a
 second "form" pø. Plural forms are listed as nouns without plural-only (lunettes, ciseaux), and the aspirated h is not
 marked anywhere in the data.
+
+## Round 2 (2026-12-25)
+
+A fresh agent acting as a native teacher of French (France) for adult beginners ran the drill code (`genderItems`,
+`pluralItems`, `verbFormItems`) over the same pack and read every question: 1,348 gender questions, 89 plural
+questions (and 57 from the ≈ B2 words) and 671 verbs. The plural rules (`frenchPlurals.ts`) and the plural sample held
+up; the fixes are in the skip lists and the aspirated-h list.
+
+- **Gender skips** (+2): coach and guide (the person), used as un or une for both sexes like pilote and journaliste.
+- **Verb skips** (+8): verbs met only or almost only as pronominal verbs, whose bare forms the drill would ask
+  (j'avère, je soucie): s'avérer, se débrouiller, s'effondrer, s'envoler, se rebeller, se soucier, se suicider; and
+  sommer, which the list has from nous sommes (être) and whose table (je somme) would only confuse.
+- **Aspirated h** (`frenchHAspire`, +16): every h-word of the level list was checked; handicapé was missing (le
+  handicapé), and common words were added for the Starter front and the je cue: hachis, hargne, hobby, hochet,
+  hold-up, hollandais, hongrois, hors (hors-jeu, hors-d'œuvre), houblon, hourra, handicaper, hagard, haineux, hautain.
+  No word on the list has a mute h. The h-verbs the drill asks get the right cue (je hais, je hurle; j'habite,
+  j'hésite, j'honore, j'humilie).

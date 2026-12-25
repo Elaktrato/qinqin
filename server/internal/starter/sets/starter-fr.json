@@ -44,7 +44,7 @@
   {"form": "pluie", "key": "pluie|noun", "gloss": "rain", "glossDe": "Regen", "picture": {"pack": "images-openmoji", "concept": "1F327", "target": "pluie|noun"}},
   {"form": "fils", "key": "fils|noun", "gloss": "son", "glossDe": "Sohn", "picture": {"pack": "images-mulberry", "concept": "son", "target": "fils|noun"}},
   {"form": "rouge", "key": "rouge|adjective", "gloss": "red", "glossDe": "rot", "picture": {"pack": "images-mulberry", "concept": "red", "target": "rouge|adjective"}},
-  {"form": "bleu", "key": "bleu|adjective", "gloss": "blue", "glossDe": "blau", "picture": {"pack": "images-mulberry", "concept": "blue_dark", "target": "bleu|adjective"}},
+  {"form": "bleu", "key": "bleu|adjective", "gloss": "blue", "glossDe": "blau", "picture": {"pack": "images-mulberry", "concept": "blue", "target": "bleu|adjective"}},
   {"form": "vert", "key": "vert|adjective", "gloss": "green", "glossDe": "grün", "picture": {"pack": "images-mulberry", "concept": "green", "target": "vert|adjective"}},
   {"form": "jaune", "key": "jaune|adjective", "gloss": "yellow", "glossDe": "gelb", "picture": {"pack": "images-mulberry", "concept": "yellow", "target": "jaune|adjective"}},
   {"form": "bateau", "key": "bateau|noun", "gloss": "boat, ship", "glossDe": "Schiff", "picture": {"pack": "images-openmoji", "concept": "1F6A2", "target": "bateau|noun"}},
