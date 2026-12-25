@@ -46,6 +46,7 @@
 		{ "name": "a search in the reading", "language": "zh", "q": "huàlóng", "texts": ["画龙点睛"], "total": 1, "kinds": { "chengyu": 1 } },
 		{ "name": "a reading typed without tone marks", "language": "zh", "q": "hualong", "texts": ["画龙点睛"], "total": 1, "kinds": { "chengyu": 1 } },
 		{ "name": "a reading typed in syllables, without tone marks", "language": "zh", "q": "Hua She", "texts": ["画蛇添足"], "total": 1, "kinds": { "chengyu": 1 } },
+		{ "name": "only a reading matches without its spaces", "language": "de", "q": "Ki nd", "texts": [], "total": 0, "kinds": {} },
 		{ "name": "a word typed without its umlaut", "language": "de", "q": "ausschutten", "texts": ["das Kind mit dem Bade ausschütten"], "total": 1, "kinds": { "idiom": 1 } },
 		{ "name": "kana keep their voicing marks (ぎ is not き)", "language": "ja", "q": "ぎから", "texts": [], "total": 0, "kinds": {} },
 		{ "name": "a search in a variant", "language": "zh", "q": "畫蛇", "texts": ["画蛇添足"], "total": 1, "kinds": { "chengyu": 1 } },

@@ -33,6 +33,8 @@ CREATE TABLE sayings (
     rude INTEGER NOT NULL,
     words TEXT NOT NULL,
     search TEXT NOT NULL,
+    -- the reading folded and without its spaces (huashetianzu), which a search without spaces also matches
+    reading_key TEXT NOT NULL,
     PRIMARY KEY (pack_id, ord)
 );
 

@@ -1,5 +1,5 @@
 {
-	"doc": "GET /api/sayings and GET /api/entries/{id}/sayings (README 'The answer'). The packs are installed, the entries stored in a dictionary (kind word or character); each case is a request and its whole answer, with entryId written as the entry's text (the test maps it to the stored id, null when none). Go: server/internal/api/handlers_sayings_test.go; web: apps/web/src/lib/sayings/answer.test.ts decodes every answer.",
+	"doc": "GET /api/sayings and GET /api/entries/{id}/sayings (README 'The answer'). The packs are installed, the entries stored in a dictionary (kind word or character); each case is a request and its whole answer, with entryId written as the entry's text (the test maps it to the stored id, null when none). Go: server/internal/api/handlers_sayings_test.go; web: apps/web/src/lib/sayings/sayings.test.ts decodes every answer.",
 	"packs": [
 		{
 			"id": "zh-sayings",

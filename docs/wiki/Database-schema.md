@@ -2537,6 +2537,7 @@ Created by [`151_saying_packs`](https://github.com/Elaktrato/qinqin/blob/develop
 | rude | `INTEGER` | no | — |  |  |
 | words | `TEXT` | no | — |  |  |
 | search | `TEXT` | no | — |  |  |
+| reading_key | `TEXT` | no | — |  |  |
 
 Indexes:
 

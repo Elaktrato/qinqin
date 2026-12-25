@@ -118,6 +118,9 @@ export const KIND_LABELS: Readonly<Record<SayingKind, MessageKey>> = {
 	idiom: 'search.sayings.kind.idiom'
 };
 
+/** MAX_QUERY is the longest search the server takes, in characters (longer is a 400). */
+export const MAX_QUERY = 100;
+
 /** PAGE_SIZE is how many sayings the page loads at a time. */
 export const PAGE_SIZE = 30;
 

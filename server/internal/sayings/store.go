@@ -128,17 +128,18 @@ func Import(ctx context.Context, sqlDB *sql.DB, p pack.Pack) (Result, error) {
 	}
 	for start := 0; start < len(list); start += insertBatch {
 		end := min(start+insertBatch, len(list))
-		args := make([]any, 0, 13*(end-start))
+		args := make([]any, 0, 14*(end-start))
 		for i := start; i < end; i++ {
 			s := list[i]
 			variants, _ := json.Marshal(nonNil(s.Variants))
 			meanings, _ := json.Marshal(s.Meanings)
 			examples, _ := json.Marshal(nonNil(s.Examples))
 			args = append(args, m.ID, i, s.Text, string(variants), s.Reading, s.Kind, s.Literal, string(meanings),
-				string(examples), s.Origin, boolInt(s.Rude), wordsOf(s), searchOf(s))
+				string(examples), s.Origin, boolInt(s.Rude), wordsOf(s), searchOf(s),
+				strings.ReplaceAll(Fold(s.Reading), " ", ""))
 		}
-		q := "INSERT INTO sayings (pack_id, ord, text, variants, reading, kind, literal, meanings, examples, origin, rude, words, search) VALUES " +
-			pack.Tuples(end-start, 13)
+		q := "INSERT INTO sayings (pack_id, ord, text, variants, reading, kind, literal, meanings, examples, origin, rude, words, search, reading_key) VALUES " +
+			pack.Tuples(end-start, 14)
 		if _, err := tx.ExecContext(ctx, q, args...); err != nil {
 			return Result{}, fmt.Errorf("import saying pack %s: %w", m.ID, err)
 		}
@@ -178,15 +179,14 @@ func wordsOf(s Saying) string {
 	return b.String()
 }
 
-// searchOf is everything a search matches, one field per line: by Key, by
-// Fold, and the reading folded without spaces (huashetianzu), so a search
-// typed without tone marks or accents finds it too.
+// searchOf is everything a search matches, one field per line: by Key and
+// by Fold, so a search typed without tone marks or accents finds it too.
 func searchOf(s Saying) string {
 	parts := append([]string{s.Text}, s.Variants...)
 	parts = append(parts, s.Reading, s.Literal)
 	parts = append(parts, s.Meanings...)
 	all := strings.Join(parts, "\n")
-	return Key(all) + "\n" + Fold(all) + "\n" + strings.ReplaceAll(Fold(s.Reading), " ", "")
+	return Key(all) + "\n" + Fold(all)
 }
 
 // Uninstall soft-deletes the pack with manifest id packID and removes its
@@ -257,8 +257,8 @@ func Search(ctx context.Context, sqlDB *sql.DB, q Query) (Page, error) {
 	where := `p.language = ? AND p.deleted_at IS NULL`
 	args := []any{language}
 	if key := Fold(strings.TrimSpace(q.Q)); key != "" {
-		// Folded, as typed and without its spaces (hua she finds huàshétiānzú).
-		where += ` AND (instr(s.search, ?) > 0 OR instr(s.search, ?) > 0)`
+		// Folded as typed, or the reading without its spaces (hua she finds huàshétiānzú).
+		where += ` AND (instr(s.search, ?) > 0 OR instr(s.reading_key, ?) > 0)`
 		args = append(args, key, strings.ReplaceAll(key, " ", ""))
 	}
 	out := Page{Kinds: map[string]int{}, Items: []Item{}}

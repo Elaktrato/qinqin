@@ -9,7 +9,7 @@
 	import { t } from '#lib/i18n/index.ts';
 	import { Button, PageHead, SearchField, Skeleton, StateNote, Tabs } from '#lib/ui/index.ts';
 	import SayingCard from './SayingCard.svelte';
-	import { KIND_LABELS, type Saying, type SayingKind, type SayingsPage } from './sayings';
+	import { KIND_LABELS, MAX_QUERY, type Saying, type SayingKind, type SayingsPage } from './sayings';
 
 	let { initialQuery = '' }: { initialQuery?: string } = $props();
 
@@ -35,7 +35,8 @@
 	let kindLanguage: string | null = null;
 
 	$effect(() => {
-		const q = typed.trim();
+		// Clipped to what the server takes (a link's ?q= can be longer than the field allows).
+		const q = [...typed.trim()].slice(0, MAX_QUERY).join('');
 		const timer = setTimeout(() => (query = q), 300);
 		return () => clearTimeout(timer);
 	});
@@ -135,6 +136,7 @@
 			label={t('search.sayings.search')}
 			placeholder={t('search.sayings.search')}
 			bind:value={typed}
+			maxlength={MAX_QUERY}
 			data-testid="sayings-search"
 		/>
 		{#if tabs.length > 1}
