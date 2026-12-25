@@ -39,3 +39,11 @@ qinqin by the project and released under the same licence (CC BY-SA 4.0): credit
 https://github.com/Elaktrato/qinqin". It copies no dictionary or textbook: the case and plural drills read each noun's
 article line and table at run time from the installed dictionary, which keeps its own licence. It was reviewed by
 agents acting as native German teachers, not yet by a person (REVIEW-de.md).
+
+it.json (the data of the Italian grammar drills, Italian plan I6: the person cues and tenses of the verb-form drill and
+the words the drills leave out; the articles of the gender and plural drills follow the noun's first sound,
+italianArticles.ts) is chosen and written for qinqin by the project and released under the same licence (CC BY-SA 4.0):
+credit "qinqin contributors, CC BY-SA 4.0 — https://github.com/Elaktrato/qinqin". The file holds no word's meaning,
+gender, plural or table: the drills read those at run time from the installed dictionary (it-words, Wiktionary via
+kaikki.org, CC BY-SA 4.0), which keeps its own licence. It was reviewed by agents acting as native teachers of Italian,
+not yet by a person (REVIEW-it.md).

@@ -69,6 +69,14 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   and, where the word order is fixed, word-order practice. Standard Italian is taught; regional forms are named as
   regional. Written for qinqin by an AI model and reviewed by agents acting as native teachers; no person has reviewed
   them yet.
+- **Italian Starter words.** Starter mode now covers Italian: 150 everyday words with pictures, each starting as a
+  picture with the word and its article (il gatto, lo zaino, l'acqua), so you learn the gender with the noun. Chosen and
+  reviewed by agents acting as teachers of Italian.
+- **Italian practice drills.** Practice in an Italian workspace gets Noun gender (il or la, lo or la, un or un' by the
+  noun's first sound), Plurals (amici, amiche, camicie, problemi, città, uomini), Verb forms (present, imperfetto and
+  futuro semplice) and the conjugation trainer (present, imperfetto and futuro on at the start; passato remoto,
+  condizionale and congiuntivo to switch on). The word page names the Italian tenses (passato remoto, futuro semplice)
+  and writes the negative imperative with non. The word lists were reviewed by agents acting as native teachers.
 - **English dictionary packs.** English can be installed as a study language with about 90,000 words: British spelling
   and Received Pronunciation IPA, American words and spellings labelled ("American spelling · in Britain: colour")
   with the American IPA beside the British one, English definitions, German and Croatian meanings, and a form index
@@ -93,7 +101,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **English levels.** About 6,000 English words placed at estimated levels ≈ A1 to B2 (not an official CEFR list:
   qinqin's own estimate, made by agents acting as teachers of British English) give an English workspace level decks
   under Ready-made decks and a level check (`en-levels`, bundled). The English packs move to the `data-2026-12-25`
-  release, with the everyday meaning first in German and Croatian.
+  release, with the everyday meaning first in German and Croatian; the dictionary packs then to `data-2026-12-25.1`,
+  with the meaning fixes of the deck, course and topic reviews (British senses first, a word's usual part of speech
+  first: *daily*, *fur*, *sum*, *submarine*).
 - **English course.** A course of British English for German and Croatian speakers, from the first sounds (th, w and
   v, vowel length, the British r, stress and weak forms) to about B1: 39 units with every A1–B1 grammar lesson and a
   short reading text in each, translated into German and Croatian. Reviewed by agents acting as teachers, not yet by

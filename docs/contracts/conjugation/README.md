@@ -15,7 +15,7 @@ Owner code: `server/internal/conjugation` (Go). The server conjugates; a client 
 | `families.json` | the families (`id`, `forms`, `default`), the families of each class, the word `exclusions` | Go: `server/internal/conjugation/contract_test.go`; web: `apps/web/src/lib/exercises/conjugationSettings.test.ts` (ids and defaults) |
 | `forms.json` | `classify` (parts of speech → class), `conjugate` (a word → its families and forms), `ineligible`, `lemmaGaps` | Go: `server/internal/conjugation/contract_test.go`, `lemma_test.go` |
 | `settings.json` | the workspace-settings key `conjugation` (`parse`, `patch`) | web: `apps/web/src/lib/exercises/conjugationSettings.test.ts` |
-| `tables.json` | the drill in German, Spanish, Portuguese, Russian and Lithuanian: the tenses per language and their defaults, the typed check, the verbs read from their tables, the next question; `korean`: the drill in Korean (families, forms by class, a word's class, the typed check, the slots asked) | web: `apps/web/src/lib/features/practice/conjugation/tables.test.ts`, `korean.test.ts` |
+| `tables.json` | the drill in German, Spanish, Portuguese, Italian, Russian and Lithuanian: the tenses per language and their defaults, the typed check, the verbs read from their tables, the next question; `korean`: the drill in Korean (families, forms by class, a word's class, the typed check, the slots asked) | web: `apps/web/src/lib/features/practice/conjugation/tables.test.ts`, `korean.test.ts` |
 | `words.json` | the route's answer for a few entries | Go: `server/internal/api/handlers_conjugation_test.go`; web: `apps/web/src/lib/features/practice/conjugation/words.test.ts` |
 
 ## Classes

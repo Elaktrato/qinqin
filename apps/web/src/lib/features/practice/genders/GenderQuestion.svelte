@@ -28,6 +28,8 @@
 		n: () => t('practice.genders.neuter')
 	};
 	const byArticle = $derived(data.articles[data.gender] !== undefined);
+	// An elided article joins the noun without a space (Italian l'amico, un'amica).
+	const elided = $derived(/['’]$/u.test(data.articles[data.gender] ?? ''));
 	const choices = $derived(
 		data.genders.map((value) => {
 			const article = data.articles[value];
@@ -38,7 +40,7 @@
 
 <div class="question">
 	<p class="prompt" {lang}>
-		{#if answer.done && byArticle}{data.articles[data.gender]}{' '}{/if}<GenderWord
+		{#if answer.done && byArticle}{data.articles[data.gender]}{#if !elided}{' '}{/if}{/if}<GenderWord
 			text={data.written}
 			stressed={data.stressed}
 			gender={answer.done ? SLOT[data.gender] : null}
