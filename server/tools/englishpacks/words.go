@@ -612,8 +612,13 @@ func (lx *lexicon) finish() {
 		kept = append(kept, l)
 	}
 	lx.lemmas = kept
+	// A word's entries come main part of speech first, by its senses and German and Croatian translation lines (go,
+	// time: the verb, the noun, not the adjective or interjection): entry ids follow this order, and a lookup or a
+	// starter deck row without a part of speech takes the first. firstPos names the main one of a few frequent words
+	// where the count misleads (well: the adverb, not the water well).
 	slices.SortStableFunc(lx.lemmas, func(a, b *lemma) int {
-		return cmp.Or(cmp.Compare(strings.ToLower(a.word), strings.ToLower(b.word)), cmp.Compare(a.word, b.word), cmp.Compare(a.pos, b.pos))
+		return cmp.Or(cmp.Compare(strings.ToLower(a.word), strings.ToLower(b.word)), cmp.Compare(a.word, b.word),
+			cmp.Compare(firstPosRank(b), firstPosRank(a)), cmp.Compare(lemmaWeight(b), lemmaWeight(a)), cmp.Compare(a.pos, b.pos))
 	})
 	// Wiktionary often gives the sounds on one part of speech only (fight the verb, not the noun): the others of the
 	// same word take them.
@@ -782,4 +787,30 @@ func dictionary(lx *lexicon) []dictLine {
 		out = append(out, d)
 	}
 	return out
+}
+
+// lemmaWeight is how much an entry has to say: its English senses and German and Croatian translation lines.
+func lemmaWeight(l *lemma) int { return len(l.senses) + len(l.translations) }
+
+// firstPos is the main part of speech of frequent words whose senses and lines point elsewhere.
+var firstPos = map[string]string{
+	"well": "adverb", "up": "adverb", "down": "adverb", "off": "adverb", "back": "adverb", "out": "adverb",
+	"one": "numeral", "kind": "noun", "help": "verb", "love": "verb", "this": "determiner", "what": "pronoun",
+	"over": "preposition", "after": "preposition", "before": "preposition", "since": "conjunction", "as": "conjunction",
+	"no": "determiner", "all": "determiner", "much": "determiner", "more": "determiner", "some": "determiner",
+	"need": "verb", "must": "verb", "might": "verb", "talk": "verb", "stop": "verb", "show": "verb", "stay": "verb",
+	"watch": "verb", "really": "adverb", "even": "adverb", "still": "adverb", "first": "adjective", "name": "noun",
+	"phone": "noun", "mine": "pronoun", "inside": "preposition", "yeah": "interjection", "okay": "interjection",
+	"uh": "interjection", "nobody": "pronoun",
+	"two": "numeral", "three": "numeral", "four": "numeral", "five": "numeral", "six": "numeral", "seven": "numeral",
+	"eight": "numeral", "nine": "numeral", "ten": "numeral", "hundred": "numeral", "thousand": "numeral",
+	"million": "numeral",
+}
+
+// firstPosRank puts firstPos's part of speech first.
+func firstPosRank(l *lemma) int {
+	if firstPos[l.word] == l.pos {
+		return 1
+	}
+	return 0
 }

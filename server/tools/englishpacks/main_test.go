@@ -5,6 +5,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"regexp"
 	"slices"
 	"strings"
 	"testing"
@@ -63,8 +64,8 @@ func TestWords(t *testing.T) {
 		keys = append(keys, k)
 	}
 	slices.Sort(keys)
-	want := []string{"January|name", "anaesthetise|verb", "anaesthetize|verb", "anesthetize|verb", "color|noun", "colour|noun", "draught|noun", "favorite|adjective", "favourite|adjective", "go|verb", "gray|noun", "grey|noun", "house|noun",
-		"plaintiff|noun", "realise|verb", "realize|verb", "sidewalk|noun", "species|noun", "storey|noun", "story|noun", "tire|noun", "tyre|noun", "zorbleflux|noun"}
+	want := []string{"January|name", "anaesthetise|verb", "anaesthetize|verb", "anesthetize|verb", "color|noun", "colour|noun", "draught|noun", "favorite|adjective", "favourite|adjective", "go|adjective", "go|verb", "gray|noun", "grey|noun", "house|noun",
+		"plaintiff|noun", "realise|verb", "realize|verb", "sidewalk|noun", "species|noun", "storey|noun", "story|noun", "tire|noun", "tyre|noun", "well|adverb", "well|noun", "zorbleflux|noun"}
 	if !slices.Equal(keys, want) {
 		t.Fatalf("keys %v, want %v", keys, want)
 	}
@@ -493,5 +494,22 @@ func TestBestSpelling(t *testing.T) {
 		if got := bestSpelling(c.sp, c.weight); got != c.want {
 			t.Errorf("bestSpelling(%v) = %q, want %q", c.sp, got, c.want)
 		}
+	}
+}
+
+func TestMainPartOfSpeechFirst(t *testing.T) {
+	out := buildFixture(t)
+	b, err := os.ReadFile(filepath.Join(out, idWords, "dictionary.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	first := map[string]string{}
+	for _, m := range regexp.MustCompile(`"key":\s*"([^"|]+)\|([^"]+)"`).FindAllStringSubmatch(string(b), -1) {
+		if _, ok := first[m[1]]; !ok {
+			first[m[1]] = m[2]
+		}
+	}
+	if first["go"] != "verb" || first["well"] != "adverb" {
+		t.Errorf("first entries go %q, well %q: want the verb (more senses) and the adverb (firstPos)", first["go"], first["well"])
 	}
 }
