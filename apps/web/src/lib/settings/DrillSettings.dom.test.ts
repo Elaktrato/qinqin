@@ -64,6 +64,16 @@ describe('Settings → Features, Practice drills', () => {
 		expect(screen.getByRole('switch', { name: 'Measure words' })).toBeTruthy();
 	});
 
+	it('shows the AI drills as soon as a key arrives, without a new render', async () => {
+		setAi(ctx.session, false);
+		render(DrillSettings, { context: ctx.context });
+		expect(screen.queryByRole('switch', { name: TRANSLATION })).toBeNull();
+		setAi(ctx.session, true);
+		expect(await screen.findByRole('switch', { name: TRANSLATION })).toBeTruthy();
+		setAi(ctx.session, false);
+		await waitFor(() => expect(screen.queryByRole('switch', { name: TRANSLATION })).toBeNull());
+	});
+
 	it('shows nothing for a language without drills', () => {
 		const fr = { id: 14, language: 'fr', name: '', settings: {} } as Workspace;
 		updateWorkspaces(ctx.session.workspaces, () => ({ list: [fr], current: fr }));

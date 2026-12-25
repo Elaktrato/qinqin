@@ -450,3 +450,26 @@ describe('Settings → AI', () => {
 		expect(screen.queryByLabelText('Provider')).toBeNull();
 	});
 });
+
+describe('Settings → AI hands its status to the session', () => {
+	it("a saved key's returned status reaches session.ai, so the AI features show at once", async () => {
+		const ctx = testContext();
+		m.getAiStatus.mockResolvedValue(status());
+		m.getAiProviders.mockResolvedValue(providers());
+		render(AiSettings, { context: ctx.context });
+		await fireEvent.change(await screen.findByLabelText('Provider'), { target: { value: 'deepseek' } });
+		await waitFor(() => expect(ctx.session.ai.settled).toBe(true));
+		expect(ctx.session.ai.available).toBe(false);
+		await fireEvent.input(screen.getByLabelText('API key'), { target: { value: 'sk-fake-deepseek-key-0001' } });
+		m.saveAiKey.mockResolvedValue(
+			status({
+				keys: [key('deepseek', 'deepseek-flash')],
+				active: active('deepseek', 'DeepSeek', 'deepseek-flash'),
+				available: true,
+				reason: ''
+			})
+		);
+		await fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+		await waitFor(() => expect(ctx.session.ai.available).toBe(true));
+	});
+});

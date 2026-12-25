@@ -267,8 +267,9 @@ export class Session {
 		this.speakingStrictness = new SpeakingStrictness({ local, user: () => this.#user });
 		this.aiVoice = new AiVoice({
 			settings: () => this.workspaces.current?.settings,
-			// A key known to be missing keeps the AI voice silent; before the status is in, it may try.
-			allowed: () => aiOn(this.features.list) && !this.ai.unavailable,
+			// A key known to be missing keeps the AI voice silent; before the status is in, or when it could not be
+			// had (offline), it may try, so saved clips still play.
+			allowed: () => aiOn(this.features.list) && !this.ai.knownNoKey,
 			clips: this.caches.clips,
 			notify: (device) =>
 				this.notices.show(

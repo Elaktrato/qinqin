@@ -184,7 +184,7 @@
 </section>
 
 <div class="actions">
-	{#if aiAvailable !== false}
+	{#if aiAvailable === true}
 		<Button variant="primary" wide href={practiceHref({ view: 'translate' })}>
 			{t('practice.translation.another')}
 		</Button>

@@ -50,6 +50,14 @@ export class AiAvailability {
 		return this.settled && !this.available;
 	}
 
+	/**
+	 * Known to have no AI key: an answer came and said not available. A failed load (offline) is not that, so what
+	 * needs only a key already used (the AI voice's saved clips) keeps working offline.
+	 */
+	get knownNoKey(): boolean {
+		return this.status?.available === false;
+	}
+
 	/** whenSettled resolves once the status is known (fetching it if no one has yet), with whether AI is available. */
 	async whenSettled(): Promise<boolean> {
 		this.#start();

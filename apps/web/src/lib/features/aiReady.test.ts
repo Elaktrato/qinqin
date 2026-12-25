@@ -1,5 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { AiStatus } from '#lib/api/ai.ts';
+
+// The session's own status load (GET /api/ai/status) fails as if offline; a test that needs an answer uses setAi.
+vi.mock('#lib/api/ai.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/api/ai.ts')>()),
+	getAiStatus: vi.fn(() => Promise.reject(new TypeError('offline')))
+}));
 import type { EventSource } from '#lib/context/deps.ts';
 import { setAi, testContext, updateWorkspaces } from '#lib/testing/context.ts';
 import { AiAvailability, aiReady } from './aiReady.svelte';
@@ -39,6 +45,7 @@ describe('AiAvailability', () => {
 		const stop = ai.watch(win);
 		expect(await ai.whenSettled()).toBe(false);
 		expect(ai.unavailable).toBe(true);
+		expect(ai.knownNoKey).toBe(false);
 		expect(ai.status).toBeNull();
 		win.online();
 		await vi.waitFor(() => expect(ai.available).toBe(true));
@@ -59,6 +66,7 @@ describe('AiAvailability', () => {
 		void ai.available;
 		ai.set(status(false));
 		expect(ai.unavailable).toBe(true);
+		expect(ai.knownNoKey).toBe(true);
 		answer(status(true));
 		await Promise.resolve();
 		expect(ai.available).toBe(false);
@@ -106,5 +114,20 @@ describe('aiReady', () => {
 		expect(ctx.session.aiVoice.on).toBe(true);
 		setAi(ctx.session, false);
 		expect(ctx.session.aiVoice.on).toBe(false);
+	});
+
+	it('keeps the AI voice on when the status could not be had (offline), so saved clips still play', async () => {
+		const ctx = testContext();
+		const ws = {
+			id: 1,
+			language: 'zh',
+			name: 'Chinese',
+			settings: { aiVoice: { enabled: true, provider: 'openai' } }
+		};
+		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws as never], current: ws as never }));
+		expect(await ctx.session.ai.whenSettled()).toBe(false);
+		expect(ctx.session.ai.unavailable).toBe(true);
+		expect(ctx.session.ai.knownNoKey).toBe(false);
+		expect(ctx.session.aiVoice.on).toBe(true);
 	});
 });

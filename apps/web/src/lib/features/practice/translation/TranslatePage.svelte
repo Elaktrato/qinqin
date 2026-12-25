@@ -195,7 +195,7 @@
 
 <PageHead title={t('practice.translation.pageTitle')} back={practiceHref({ view: 'list' })} />
 <!-- Without AI (no key, or the switch off) nothing new can be checked: only the exercises made before show. -->
-{#if aiAvailable !== false}<section aria-labelledby="tr-source">
+{#if aiAvailable === true}<section aria-labelledby="tr-source">
 		<h2 id="tr-source" class="visually-hidden">{t('practice.translation.chooseSource')}</h2>
 		<InlineChoice
 			label={t('practice.translation.from')}
@@ -244,7 +244,7 @@
 		{/if}
 	</section>{/if}
 
-{#if picked && aiAvailable !== false}
+{#if picked && aiAvailable === true}
 	<form class="answer" onsubmit={send} aria-labelledby="tr-picked">
 		<SectionHeading id="tr-picked" text={t('practice.translation.translateThis')} />
 		<p class="prompt" lang={picked.prompt.language || undefined}>{picked.prompt.text}</p>
@@ -280,7 +280,7 @@
 
 <section aria-labelledby="tr-history">
 	<SectionHeading id="tr-history" text={t('practice.translation.history')} />
-	{#if again > 0 && aiAvailable !== false}
+	{#if again > 0 && aiAvailable === true}
 		<Row
 			href={practiceHref({ view: 'drill', drill: 'translation' })}
 			label={t('practice.translation.again')}

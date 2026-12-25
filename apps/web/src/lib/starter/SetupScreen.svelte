@@ -423,7 +423,8 @@
 				if (session.features.status !== 'ready') await session.features.load();
 				if (session.features.status !== 'ready') throw new Error('feature switches not loaded');
 				takeStored();
-				const choice = modeChoice(modes, goals, ownModes);
+				// Without an AI key the AI drills are not offered (SetupModes), so they keep Practice on no more.
+				const choice = modeChoice(modes, goals, ownModes, await session.ai.whenSettled());
 				const current: Record<string, boolean> = {};
 				for (const id of Object.keys(choice.areas)) current[id] = featureEnabled(id, session.features.account);
 				await runWrites(
