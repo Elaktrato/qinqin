@@ -5,13 +5,18 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## English Starter words (contract 322)
+## English Starter words and an English course (contract 322)
 
 - **`starter/stages.json`**: `thresholds`, `finalStage` and `stages` gain `en` (English) with Russian's three stages;
   the reading is the word as it is written, as Malay's (an English front never shows IPA). Two new histories cover
   it.
 - The server's Starter sets gain `starter-en` (163 words of British English, each naming its `en-words` key, with a
   German and a Croatian review gloss).
+- **`courses/pack.json`**: an English course (`language` `en`) translates its texts, examples and sentences to build
+  into other languages only: such a translation has no `en` and at least one other language (four new cases). A
+  client with an English interface shows no translation there; a sentence to build takes its first translation as
+  the prompt.
+
 ## Words that go together (contract 321)
 
 - **`collocations/`** (new): the `collocations` pack type (format `collocations-tsv`: word, phrase, partner, reading,

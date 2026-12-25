@@ -26,7 +26,7 @@ describe('readingTag', () => {
 	});
 });
 
-describe('translationText and uiTranslation (an English course, contract 315)', () => {
+describe('translationText and uiTranslation (an English course, contract 322)', () => {
 	const none = (s: string) => `[${s}]`;
 	it('gives the interface language, else English, else nothing', () => {
 		expect(translationText({ de: 'Hallo!', hr: 'Bok!' }, 'hr')).toBe('Bok!');

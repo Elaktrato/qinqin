@@ -1003,7 +1003,7 @@ German or Croatian line:
   --out ../plugins/data`.
 - `en-course` (project, `course`; committed in `plugins/data/en-course`, CC BY-SA 4.0): the English [course](Courses)
   ≈ A1–B1 with a sounds-and-spelling start and 39 reading texts with German and Croatian translations (an English
-  course translates into other languages only, contract 315); it names no words (the server fills the units from
+  course translates into other languages only, contract 322); it names no words (the server fills the units from
   `en-levels` by the English topic labels, `server/internal/topics/labels/en.json`). Reviewed by agents acting as
   teachers of British English, not yet by a person (`REVIEW.md`).
 - `en-decks` (project, `decks`; committed in `plugins/data/en-decks`, CC BY-SA 4.0): ten theme decks under Ready-made

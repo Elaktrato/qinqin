@@ -62,7 +62,7 @@ Unknown members are refused, and so are `words` in a unit of a levelled section:
   trainer (`hiragana` …), at most 6.
 - **`text`**: the unit's reading text in the course's language (body at most 8000 bytes), with optional translations
   (`{language code: text}`, `en` required, each at most 8000 bytes like the body).
-- **An English course** (`language` `en`, contract 315): its text's, examples' and sentences' translations are into other
+- **An English course** (`language` `en`, contract 322): its text's, examples' and sentences' translations are into other
   languages only: no `en`, at least one other language (an English line needs no English translation). A client with
   an English interface shows no translation there (a sentence to build then shows its first translation as the prompt).
   Words of the text the learner has not reached show a reading and a gloss (plan §4, #224); the client works that out

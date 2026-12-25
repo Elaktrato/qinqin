@@ -184,7 +184,7 @@ const isInt = (v: unknown): v is number => typeof v === 'number' && Number.isInt
 const isStrs = (v: unknown): v is string[] => Array.isArray(v) && v.every(isStr);
 const isTitle = (v: unknown): v is CourseTitle => isObj(v) && isStr(v.en) && Object.values(v).every(isStr);
 // A translation of a line or a text in the course's language: a title, but an English course's has no English (contract
-// 315), only other languages: at least one.
+// 322), only other languages: at least one.
 const isTranslation = (v: unknown): v is CourseTitle =>
 	isObj(v) && Object.keys(v).length > 0 && Object.values(v).every(isStr);
 // A word's own meaning (contract 295): a title whose texts are never empty, as the server checks them.

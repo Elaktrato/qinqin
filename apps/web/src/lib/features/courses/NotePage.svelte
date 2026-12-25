@@ -78,7 +78,9 @@
 					</div>
 					{#if reading}<span class="reading" lang={readingTag(reading, language)}>{reading}</span>{/if}
 					{#if bopomofo}<span class="reading" lang={readingLang('bopomofo', language)}>{bopomofo}</span>{/if}
-					{#if uiTranslation(e.translation, ui, shown) !== null}<span class="translation">{uiTranslation(e.translation, ui, shown)}</span>{/if}
+					{#if uiTranslation(e.translation, ui, shown) !== null}<span class="translation">
+							{uiTranslation(e.translation, ui, shown)}
+						</span>{/if}
 				</li>
 			{/each}
 		</ul>

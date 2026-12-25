@@ -322,7 +322,7 @@ export function buildLessonFlow(input: FlowInput & { unit: string; lesson: FlowL
 						id,
 						type: 'build',
 						word: id,
-						// an English course's sentence has no English translation (contract 315): another one then
+						// an English course's sentence has no English translation (contract 322): another one then
 						prompt: item.translation[ui] ?? item.translation.en ?? Object.values(item.translation)[0],
 						answer,
 						choices: [],
