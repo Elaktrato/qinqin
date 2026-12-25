@@ -29,6 +29,8 @@ function onset(word: string): 'vowel' | 'lo' | 'other' {
 export function italianArticleUnsure(word: string): boolean {
 	const w = word.normalize('NFC');
 	if (/[^\p{L}\s-]/u.test(w) || /\p{Lu}.*\p{Lu}/u.test(w)) return true;
+	// A phrase that begins with an article (la notte dei tempi, una tantum) would get a second one.
+	if (/^(?:il|lo|la|i|gli|le|un|uno|una)[\s-]/iu.test(w)) return true;
 	return /^(?:[hwykjx]|ps|pn|gn)/u.test(w.toLowerCase());
 }
 
