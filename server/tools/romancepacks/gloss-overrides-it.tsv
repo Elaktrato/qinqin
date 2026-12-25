@@ -4,3 +4,406 @@
 # the reason. The rules are spanishpacks/gloss-overrides.tsv's (tools/internal/packkit). A line that finds no gloss is
 # listed in REPORT.md.
 lang	key	gloss	new	reason
+# 2026-12-25 teacher review of the first meanings of the A1–B1 words (it-levels), agents acting as teachers of Italian.
+de	che|pronoun	+	was	A1-B1 review: relative-pronoun note first; everyday interrogative is was
+de	di|preposition	+	von	A1-B1 review: grammar description, no translation
+de	il|article	+	der	A1-B1 review: grammar description, no translation
+en	lo|article	+	the	A1-B1 review: long usage note first; translation is the
+de	lo|article	+	der	A1-B1 review: grammar description, no translation
+de	le|article	+	die	A1-B1 review: grammar description, no translation
+en	dovere|verb	+	(auxiliary) to have to do something (must)	A1-B1 review: owe first; everyday meaning is must
+de	dovere|verb	+	müssen	A1-B1 review: everyday meaning is müssen
+en	dovere|interjection	+	don't mention it (it was my duty)	A1-B1 review: usage description, no translation
+de	questo|determiner	+	dieser, diese, dieses	A1-B1 review: description, no translation
+de	questo|pronoun	+	dieser, diese, dieses	A1-B1 review: grammar label, no translation
+en	dire|verb	+	to say, tell, utter	A1-B1 review: utter first; everyday meaning is say
+de	dire|verb	+	sagen	A1-B1 review: everyday meaning is sagen
+de	sapere|verb	+	wissen	A1-B1 review: schmecken first; core meaning wissen missing
+de	no|adverb	+	nicht	A1-B1 review: description first, no translation
+en	no|noun	+	no (refusal)	A1-B1 review: Noh drama first; everyday is the noun no
+de	quello|determiner	+	jener, jene, jenes	A1-B1 review: description, no translation
+de	quello|pronoun	+	jener, jene, jenes	A1-B1 review: grammar label, no translation
+de	tutto|pronoun	+	alles	A1-B1 review: description, no translation
+de	tutto|noun	+	das Ganze	A1-B1 review: description, no translation
+en	più|adverb	+	more	A1-B1 review: negative-construction sense first; core meaning is more
+de	così|adverb	+	so	A1-B1 review: so ein first; adverb means so
+en	sì|adverb	+	so, thus, thuswise	A1-B1 review: literary alternative-form note first
+de	in|preposition	+	in	A1-B1 review: only bei; core meaning in missing
+de	prendere|verb	+	nehmen	A1-B1 review: gehen, fahren first; core meaning nehmen missing
+de	signora|noun	+	höfliche Anrede für eine Frau; Frau	A1-B1 review: Herrscherin first; everyday is Frau/Dame
+de	lui|pronoun	+	er	A1-B1 review: long description first
+de	ancora|adverb	+	noch	A1-B1 review: wieder first; most common meaning noch missing
+de	bello|noun	+	das Schöne	A1-B1 review: description, no translation
+de	mettere|verb	+	stellen	A1-B1 review: führen first; core meaning is stellen/legen
+de	uomo|noun	+	männlicher, erwachsener Vertreter der Menschen; Mann	A1-B1 review: Mensch first; everyday meaning is Mann
+de	figlio|noun	+	der Sohn	A1-B1 review: description, no translation
+de	bambino|noun	+	das Kind	A1-B1 review: male-only sense first; everyday is Kind
+en	fuori|preposition	+	out, outside, outwards (towards the outside)	A1-B1 review: usage description first
+en	grande|adjective	+	big, large (in size or quantity)	A1-B1 review: definition, not a translation
+de	dispiacere|verb	+	leidtun	A1-B1 review: reuen is dated; mi dispiace = es tut mir leid
+de	tanto|pronoun	+	viel	A1-B1 review: solch is wrong for the pronoun
+de	tanto|conjunction	+	sowieso	A1-B1 review: desto is a wrong translation
+de	quale|determiner	+	welcher, welche, welches	A1-B1 review: description, no translation
+de	quale|pronoun	+	welcher, welche, welches	A1-B1 review: description, no translation
+de	prego|interjection	+	bitte; gern geschehen	A1-B1 review: label Höflichkeitsformel, no translation
+de	nome|noun	+	der Name	A1-B1 review: grammar-noun definition first
+de	secondo|adjective	+	zweiter, zweite, zweites	A1-B1 review: description, no translation
+en	gente|noun	+	people	A1-B1 review: Roman gens first; everyday meaning is people
+en	mangiare|noun	+	food	A1-B1 review: usage note first
+en	porta|noun	+	door	A1-B1 review: gate first; everyday meaning is door
+en	macchina|noun	+	(informal) car, motorcar	A1-B1 review: at A1 macchina is mainly car
+de	macchina|noun	+	das Auto, der Wagen	A1-B1 review: at A1 macchina is mainly car
+de	domani|adverb	+	morgen	A1-B1 review: wrong first gloss; domani = morgen
+de	domani|adverb	am Morgen	-	A1-B1 review: wrong: am Morgen means in the morning
+de	presto|adverb	+	bald	A1-B1 review: früh first; main meaning is bald
+de	dormire|verb	+	schlafen	A1-B1 review: description, no plain translation
+de	scuola|noun	+	die Schule	A1-B1 review: description, no translation
+de	stasera|adverb	+	heute Abend	A1-B1 review: abends is imprecise; means heute Abend
+de	caro|noun	+	der Liebe, der Schatz	A1-B1 review: description, no translation
+en	ufficio|noun	+	office	A1-B1 review: archaic sense first; everyday meaning is office
+de	cane|noun	+	der Hund	A1-B1 review: description, no translation
+en	guidare|verb	+	(ambitransitive) to drive	A1-B1 review: at A1 guidare means drive
+de	guidare|verb	+	fahren, lenken	A1-B1 review: at A1 guidare means drive
+de	zio|noun	+	der Onkel	A1-B1 review: description, no translation
+de	buongiorno|interjection	+	guten Tag	A1-B1 review: label Begrüßungsformel, no translation
+en	scendere|verb	+	(intransitive) to descend, move downward; go down	A1-B1 review: nonstandard transitive use first
+en	signore|noun	+	gentleman; sir, Mr	A1-B1 review: archaic lord first; everyday is gentleman/sir
+de	rosso|adjective	+	rot	A1-B1 review: description, no translation
+en	bambina|noun	+	little girl, child	A1-B1 review: slang babe first; everyday is little girl
+de	terzo|adjective	+	dritte	A1-B1 review: description, no translation
+de	fame|noun	+	der Hunger	A1-B1 review: description, no translation
+de	sette|noun	+	die Sieben	A1-B1 review: Lattenkreuz is a rare football sense
+de	inglese|noun|2	+	die englische Sprache, das Englisch	A1-B1 review: language entry shows Engländer first
+de	abitare|verb	+	wohnen, leben	A1-B1 review: bewohnen first; everyday is wohnen
+de	computer|noun	+	der Computer	A1-B1 review: description, no translation
+de	tavolo|noun	+	der Tisch	A1-B1 review: description, no translation
+en	treno|noun	+	train (railway)	A1-B1 review: first gloss is train of things, not railway train
+de	gatto|noun	+	die Katze	A1-B1 review: description, no translation
+de	prezzo|noun	+	der Preis	A1-B1 review: description, no translation
+de	zia|noun	+	die Tante	A1-B1 review: description, no translation
+de	indirizzo|noun	+	die Adresse	A1-B1 review: description, no translation
+de	francese|noun|2	+	Französisch, die französische Sprache	A1-B1 review: language entry shows Franzose
+en	stazione|noun	+	station (railway, bus)	A1-B1 review: posture first; everyday meaning is station
+de	orecchio|noun	+	das Ohr	A1-B1 review: description, no translation
+de	calcio|noun|2	+	Calcium	A1-B1 review: calcium entry shows Tritt first
+en	università|noun	+	university	A1-B1 review: obsolete senses first
+de	tedesco|adjective	+	deutsch	A1-B1 review: description, no translation
+de	tedesco|noun	+	deutsche Sprache, das Deutsche	A1-B1 review: language entry shows ein Deutscher
+de	sedia|noun	+	der Stuhl	A1-B1 review: description, no translation
+de	uovo|noun	+	das Ei	A1-B1 review: description, no translation
+de	quarto|noun	+	das Viertel	A1-B1 review: description, no translation
+de	sabato|noun	+	der Samstag	A1-B1 review: description, no translation
+de	autobus|noun	+	der Bus	A1-B1 review: description, no translation
+de	neve|noun	+	der Schnee	A1-B1 review: description, no translation
+de	giallo|noun	+	das Gelb: vom menschlichen Auge wahrgenommene Farbe bei einer Wellenlänge zwischen 565 und 590 Nanometer	A1-B1 review: Krimi first; basic meaning is yellow
+de	spagnolo|adjective	+	spanisch	A1-B1 review: description, no translation
+de	spagnolo|noun	+	der Spanier	A1-B1 review: description, no translation
+en	penna|noun	+	pen	A1-B1 review: feather first; everyday meaning is pen
+de	penna|noun	+	der Stift, der Kugelschreiber	A1-B1 review: Feder first; everyday meaning is pen
+de	martedì|noun	+	der Dienstag	A1-B1 review: description, no translation
+de	giovedì|noun	+	der Donnerstag	A1-B1 review: description, no translation
+de	mercoledì|noun	+	der Mittwoch	A1-B1 review: description, no translation
+de	frutta|noun	+	das Obst	A1-B1 review: everyday word is Obst
+de	settembre|noun	+	der September	A1-B1 review: description, no translation
+de	bicicletta|noun	+	das Fahrrad	A1-B1 review: description, no translation
+de	undici|numeral	+	elf	A1-B1 review: description, no translation
+en	pasta|noun	+	pasta, noodles	A1-B1 review: paste first; everyday meaning is pasta
+de	pasta|noun	+	Teigwaren, Nudeln	A1-B1 review: Teig first; everyday meaning is pasta
+de	luglio|noun	+	der Juli	A1-B1 review: description, no translation
+de	maggio|noun	+	der Mai	A1-B1 review: description, no translation
+en	studentessa|noun	+	female student	A1-B1 review: grammar note, no translation
+de	ottobre|noun	+	der Oktober	A1-B1 review: description, no translation
+de	agosto|noun	+	der August	A1-B1 review: description, no translation
+de	marzo|noun	+	der März	A1-B1 review: description, no translation
+de	dicembre|noun	+	der Dezember	A1-B1 review: description, no translation
+de	prosciutto|noun	+	der Schinken	A1-B1 review: description, no translation
+de	biondo|adjective	+	blond	A1-B1 review: description, no translation
+de	febbraio|noun	+	der Februar	A1-B1 review: description, no translation
+en	cappuccino|noun	+	cappuccino	A1-B1 review: Capuchin friar first; everyday is the coffee
+de	novanta|numeral	+	neunzig	A1-B1 review: description, no translation
+en	cornetto|noun	+	croissant (pastry)	A1-B1 review: amulet first; everyday is croissant
+en	professoressa|noun	+	female teacher, professor	A1-B1 review: grammar note, no translation
+en	c'è|verb	+	there is	A1-B1 review: usage note, no translation
+en	amica|noun	+	(female) friend	A1-B1 review: girlfriend misleads; amica is a female friend
+en	conto|noun	+	bill (for a meal, hotel, etc.)	A1-B1 review: calculation first; A1 meaning is bill
+en	fermata|noun	+	(travel) stop (place where passengers get on and off)	A1-B1 review: music fermata first; everyday is stop
+en	un'|article	+	a, an	A1-B1 review: grammar note, no translation
+de	ehi|interjection	+	he!	A1-B1 review: hoho is a wrong translation
+en	succedere|verb	+	to happen	A1-B1 review: succeed first; everyday meaning happen missing
+de	quindi|adverb	+	aus diesem Grund	A1-B1 review: später first; main meaning is therefore
+de	ricordare|verb	+	sich erinnern	A1-B1 review: only rare senses listed; everyday meaning is remember
+de	ogni|determiner	+	jeder, jede, jedes	A1-B1 review: first gloss is a description, not a translation
+en	cambiare|verb	+	(transitive) to change	A1-B1 review: exchange first; everyday meaning is change
+de	pronto|interjection	+	hallo (am Telefon)	A1-B1 review: zack is wrong; phone greeting
+de	usare|verb	+	gebrauchen, benutzen	A1-B1 review: phrase first; everyday meaning is use
+de	tesoro|noun	+	Schatz	A1-B1 review: Tresor is a false friend; meaning is treasure
+en	sposare|verb	+	to marry	A1-B1 review: causative sense first; everyday meaning is marry
+en	polizia|noun	+	police	A1-B1 review: archaic sense first
+de	mentre|conjunction	+	während	A1-B1 review: archaic derweil first; everyday is während
+en	scoprire|verb	+	to discover, find out	A1-B1 review: uncover first; everyday meaning is discover
+de	però|conjunction	+	aber, doch, jedoch	A1-B1 review: interjection note first; conjunction means but
+en	magari|adverb	+	maybe, perhaps	A1-B1 review: even first; everyday meaning is maybe
+de	magari|adverb	+	vielleicht	A1-B1 review: auch is misleading; everyday meaning is vielleicht
+en	cuore|noun	+	heart	A1-B1 review: first gloss is a definition, not a translation
+de	cuore|noun	+	das Herz	A1-B1 review: first gloss is a definition, not a translation
+de	diverso|noun	Monster	-	A1-B1 review: wrong translation
+de	sangue|noun	+	das Blut	A1-B1 review: first gloss is a definition
+en	festa|noun	+	party	A1-B1 review: feast first; everyday meaning is party
+de	veramente|adverb	+	wirklich	A1-B1 review: descriptions instead of translation
+de	probabilmente|adverb	+	wahrscheinlich	A1-B1 review: description instead of translation
+en	squadra|noun	+	(sports) team, squad, group, side	A1-B1 review: tool sense first; everyday meaning is team
+de	vendere|verb	+	verkaufen	A1-B1 review: reflexive first; everyday meaning is verkaufen
+de	cielo|noun	+	der Himmel	A1-B1 review: first gloss is a definition
+en	incidente|noun	+	accident, crash	A1-B1 review: everyday meaning is accident
+en	servizio|noun	+	service	A1-B1 review: sports sense first
+de	maggiore|noun	+	der Ältere	A1-B1 review: Dur (music) first; noun means elder/major
+de	futuro|adjective	+	zukünftig	A1-B1 review: rare nachmalig first
+de	affari|noun	+	die Geschäfte	A1-B1 review: vague Belang; everyday meaning is business
+en	insieme|noun	+	whole, ensemble, group	A1-B1 review: math sense first
+de	palla|noun	+	der Ball	A1-B1 review: first gloss is a definition
+en	arrabbiato|adjective	+	mad, angry (of a person)	A1-B1 review: rabid animal first; everyday meaning is angry
+de	presente|noun	+	die Gegenwart	A1-B1 review: die Anwesende first; noun is the present
+en	dottoressa|noun	+	doctor (female)	A1-B1 review: usage note, no translation
+de	ballo|noun	+	der Tanz	A1-B1 review: colloquial Schwof first
+en	ospite|noun	+	guest	A1-B1 review: host first; everyday meaning is guest
+de	ospite|noun	+	Gast	A1-B1 review: description of host first; everyday meaning is Gast
+de	chiesa|noun	+	die Kirche	A1-B1 review: first gloss is a definition
+en	luna|noun	+	moon	A1-B1 review: technical definition first
+de	luna|noun	+	der Mond	A1-B1 review: first gloss is a definition
+de	rumore|noun	+	das Geräusch, der Lärm	A1-B1 review: first gloss is a definition
+de	uccello|noun	+	der Vogel	A1-B1 review: first gloss is a definition
+de	scala|noun	+	die Treppe	A1-B1 review: Skala first; everyday meaning is stairs
+de	contratto|noun	+	der Vertrag	A1-B1 review: first gloss is a definition
+en	costa|noun	+	coast	A1-B1 review: first gloss is a usage note
+de	osso|noun	+	der Knochen	A1-B1 review: first gloss is a definition
+de	angolo|noun	+	die Ecke	A1-B1 review: first gloss is a geometric definition
+de	premio|noun	+	der Preis	A1-B1 review: Prämie first; everyday meaning is prize
+en	sincero|adjective	+	sincere, honest	A1-B1 review: archaic sense first
+de	corso|noun	+	Kurs m, Unterricht m	A1-B1 review: Korso first; everyday meaning is course
+en	comune|noun|2	+	comune, municipality	A1-B1 review: historical sense first
+en	sveglia|noun	+	alarm clock	A1-B1 review: everyday meaning is alarm clock
+en	palazzo|noun	+	building, apartment block	A1-B1 review: royal palace first; everyday meaning is building
+de	palazzo|noun	+	das Gebäude	A1-B1 review: Palast first; everyday meaning is building
+de	ghiaccio|noun	+	das Eis	A1-B1 review: first gloss is a definition
+de	fresco|noun	+	die Kühle	A1-B1 review: Fresko is a different word (affresco)
+en	togliersi|verb	+	to take off (clothes)	A1-B1 review: everyday meaning is take off
+de	riparare|verb	+	reparieren, ausbessern	A1-B1 review: abhelfen first; everyday meaning is repair
+de	artista|noun	+	der Künstler	A1-B1 review: Artistin means circus performer
+de	bosco|noun	+	der Wald	A1-B1 review: first gloss is a definition
+de	ginocchio|noun	+	das Knie	A1-B1 review: first gloss is a definition
+de	velocemente|adverb	+	schnell	A1-B1 review: description instead of translation
+de	quadro|noun	+	das Bild, das Gemälde	A1-B1 review: square definition first; everyday meaning is picture
+de	moto|noun	+	das Motorrad	A1-B1 review: Italian word instead of German translation
+de	moto|noun	motocicletta	-	A1-B1 review: not a German gloss
+en	anziano|noun	+	elderly person	A1-B1 review: rare official sense first
+de	lago|noun	+	der See	A1-B1 review: first gloss is a definition
+de	argomento|noun	+	das Thema, der Gegenstand	A1-B1 review: Argument first; everyday meaning is topic
+de	orso|noun	+	der Bär	A1-B1 review: first gloss is a definition
+de	mappa|noun	+	die Karte, der Plan	A1-B1 review: first gloss is a definition
+de	frase|noun	+	der Satz	A1-B1 review: Phrase first; everyday meaning is sentence
+de	rivista|noun	+	die Zeitschrift	A1-B1 review: Wiedersehen is wrong; meaning is magazine
+de	autista|noun	Autistin	-	A1-B1 review: wrong translation (autistic person)
+de	scimmia|noun	+	der Affe	A1-B1 review: first gloss is a definition
+en	fotografia|noun	+	photograph, photo and also, with the same meaning: picture, snapshot, snap	A1-B1 review: everyday meaning is photo
+en	voto|noun	+	mark, grade	A1-B1 review: vow first; everyday meaning is grade/vote
+en	minore|adjective	+	smaller, younger	A1-B1 review: usage note, no translation
+en	cintura|noun	+	belt, girdle	A1-B1 review: anatomy sense first; everyday meaning is belt
+de	abbraccio|noun	+	die Umarmung	A1-B1 review: description instead of translation
+de	guanto|noun	+	der Handschuh	A1-B1 review: first gloss is a definition
+de	estero|noun	+	das Ausland	A1-B1 review: first gloss is a definition
+en	spazzatura|noun	+	rubbish	A1-B1 review: act of sweeping first; everyday meaning is rubbish
+en	sentirsi|verb	+	to feel, to be	A1-B1 review: everyday meaning is to feel
+de	volentieri|adverb	+	gern	A1-B1 review: description instead of translation
+de	fiore|noun	+	die Blume	A1-B1 review: botanical definition first
+de	patente|noun	+	der Führerschein	A1-B1 review: everyday meaning is driving licence
+en	segretaria|noun	+	secretary (female)	A1-B1 review: usage note, no translation
+en	ricetta|noun	+	(cooking) recipe	A1-B1 review: prescription first; everyday meaning is recipe
+de	cuoco|noun	+	der Koch	A1-B1 review: first gloss is a definition
+de	cassetto|noun	+	die Schublade	A1-B1 review: first gloss is a definition
+de	lenzuolo|noun	+	das Bettlaken	A1-B1 review: first gloss is a definition
+de	zaino|noun	+	der Rucksack	A1-B1 review: first gloss is a definition
+de	passeggiare|verb	+	spazieren gehen	A1-B1 review: first gloss is a definition
+de	salotto|noun	+	Wohnzimmer	A1-B1 review: Salon first; everyday meaning is living room
+de	compilare|verb	+	ausfüllen	A1-B1 review: everyday meaning is fill in (a form)
+de	elefante|noun	+	der Elefant	A1-B1 review: first gloss is a definition
+de	pigiama|noun	+	der Schlafanzug	A1-B1 review: first gloss is a definition
+en	sacchetto|noun	+	small bag, bag	A1-B1 review: small amount is wrong; meaning is bag
+de	piccante|adjective	+	scharf (gewürzt)	A1-B1 review: wrong sense of scharf (contour)
+de	piccante|adjective	scharf (deutlich konturiert, mit klarem Umriss)	-	A1-B1 review: wrong sense
+de	pianoforte|noun	+	das Klavier	A1-B1 review: first gloss is a definition
+de	soffitto|noun	+	die Zimmerdecke	A1-B1 review: first gloss is a definition
+de	hobby|noun	+	das Hobby	A1-B1 review: first gloss is a definition
+de	sapone|noun	+	die Seife	A1-B1 review: first gloss is a definition
+en	distributore|noun|2	+	petrol station, gas station	A1-B1 review: everyday meaning is petrol station
+de	matita|noun	+	der Bleistift	A1-B1 review: first gloss is a definition
+de	marmellata|noun	+	die Marmelade	A1-B1 review: first gloss is a definition
+de	puntuale|adjective	+	pünktlich	A1-B1 review: description instead of translation
+de	ombrello|noun	+	der Regenschirm	A1-B1 review: first gloss is a definition
+de	discoteca|noun	+	die Diskothek	A1-B1 review: first gloss is a definition
+de	gambero|noun	+	die Garnele	A1-B1 review: Krebs first; meaning is prawn
+en	microonde|noun	+	microwave (oven)	A1-B1 review: usage note, no translation
+en	lavagna|noun	+	writing board, blackboard, whiteboard	A1-B1 review: mineral sense first; everyday meaning is blackboard
+de	lavagna|noun	+	die Schiefertafel, die Schultafel, die Tafel	A1-B1 review: mineral sense first
+en	hamburger|noun	+	hamburger	A1-B1 review: patty first; everyday meaning is hamburger
+de	liscio|adjective	+	glatt	A1-B1 review: schlicht first; everyday meaning is smooth
+en	suocera|noun	+	mother-in-law	A1-B1 review: pejorative sense only; everyday meaning is mother-in-law
+en	impiegata|noun	+	employee, clerk (female)	A1-B1 review: grammar note, no translation
+en	maestra|noun	+	teacher (female), schoolmistress	A1-B1 review: grammar note, no translation
+en	testo|noun	+	text	A1-B1 review: rare earthenware sense first; everyday meaning is text
+en	Pasqua|noun	+	(religion, Christianity) Easter	A1-B1 review: Passover first; everyday meaning is Easter
+en	etto|noun	+	hundred grams	A1-B1 review: usage note first; plain meaning 100 g
+en	motorino|noun	+	(familiar) moped	A1-B1 review: everyday meaning is moped
+en	contorno|noun	+	(side dish, usually in the plural) vegetables (when served with a meal)	A1-B1 review: A2 food word: side dish
+de	contorno|noun	+	die Beilage	A1-B1 review: A2 food word: side dish
+en	saldo|noun	+	sale (bargain event)	A1-B1 review: A2 meaning is sales (saldi)
+de	saldo|noun	+	der Schlussverkauf	A1-B1 review: A2 meaning is sales; Abgleich is technical
+de	telefonino|noun	+	das Handy	A1-B1 review: grammar note first; plain translation
+de	buon appetito|interjection	+	guten Appetit	A1-B1 review: description, no translation
+de	cui|pronoun	+	der, die, das (nach Präposition)	A1-B1 review: dessen (whose) is wrong for the pronoun
+de	modo|noun	+	die Art, die Weise, die Art und Weise	A1-B1 review: grammar term Modus first; everyday is way/manner
+en	caso|noun	+	case, circumstance, matter, affair	A1-B1 review: everyday meaning is case
+de	preoccupare|verb	+	beunruhigen, Sorgen machen	A1-B1 review: archaic anfechten first
+de	rendere|verb	+	zurückgeben	A1-B1 review: erwidern first; everyday give back
+de	motivo|noun	+	der Grund	A1-B1 review: everyday meaning is reason
+de	pistola|noun	+	die Pistole	A1-B1 review: description, no translation
+en	spiacere|verb	+	to displease; (mi spiace) to be sorry	A1-B1 review: spelling note, no translation
+de	spiacere|verb	+	leidtun	A1-B1 review: spelling note, no translation
+de	umano|noun	+	der Mensch	A1-B1 review: abstract sense first; noun means human being
+en	divertire|verb	+	to amuse, to entertain	A1-B1 review: literary sense first; everyday is amuse
+de	cura|noun	+	Pflege, Sorge	A1-B1 review: Kur (spa cure) first; everyday is care
+de	oddio|interjection	+	oh Gott	A1-B1 review: je is not a translation
+de	assolutamente|adverb	+	absolut, völlig	A1-B1 review: description, no translation
+de	pubblicare|verb	+	veröffentlichen	A1-B1 review: description, no translation
+de	richiedere|verb	+	verlangen	A1-B1 review: wieder fragen first; everyday is request/demand
+en	diritto|noun	+	right (legal or moral entitlement)	A1-B1 review: right side first; everyday meaning is a right
+en	guaio|noun	+	(by extension) trouble, difficulty, mess, pickle, fix, woe, jam	A1-B1 review: archaic lament first; everyday is trouble
+en	base|noun	+	basis	A1-B1 review: chemistry sense first; everyday is base/basis
+de	laggiù|adverb	+	dort unten	A1-B1 review: dorthin is wrong; means down there
+en	cervello|noun	+	(common language) brain	A1-B1 review: anatomical cerebrum first; everyday is brain
+de	soldato|noun	+	der Soldat	A1-B1 review: description, no translation
+de	addosso|adverb	+	am Körper, auf sich	A1-B1 review: verb glosses do not translate the adverb
+en	puntare|verb	+	(transitive) to point, direct, aim, sight, set	A1-B1 review: everyday meaning is to point/aim
+en	droga|noun	+	drug	A1-B1 review: cooking spice first; everyday meaning is drug
+en	licenziare|verb	+	to fire, to give the sack, to give someone the boot	A1-B1 review: dismiss a guest first; everyday is fire
+en	ex|noun	+	ex (former partner or spouse)	A1-B1 review: usage note, no translation
+de	fronte|noun	+	die Stirn	A1-B1 review: military Front first; noun means forehead
+de	assumere|verb	transitiv:	-	A1-B1 review: grammar label, not a gloss
+de	ritrovare|verb	transitiv:	-	A1-B1 review: grammar label, not a gloss
+en	dirigere|verb	+	to run, manage or direct	A1-B1 review: address a letter first; everyday is direct/manage
+de	esercito|noun	+	das Heer, die Armee	A1-B1 review: description, no translation
+de	richiamare|verb	+	zurückrufen	A1-B1 review: abberufen first; everyday is call back
+de	dunque|conjunction	+	also	A1-B1 review: weshalb is wrong; means so
+de	responsabile|noun	Korrespondent	-	A1-B1 review: wrong translation
+en	affatto|adverb	+	(with a negative) not at all	A1-B1 review: learners meet non... affatto = not at all
+de	figliolo|noun	+	der Sohn, das Söhnchen	A1-B1 review: slang Stift first
+de	libertà|noun	+	die Freiheit	A1-B1 review: definition, no translation
+en	rimettere|verb	+	(transitive) to put again, put back, replace	A1-B1 review: formal remit first; everyday is put back
+de	stringere|verb	+	drücken, zudrücken	A1-B1 review: drängen is misleading; means squeeze/tighten
+de	maledizione|noun	+	Fluch, Verwünschung	A1-B1 review: description first; means curse
+de	comando|noun	+	der Befehl	A1-B1 review: everyday meaning is command
+de	accidente|noun	+	der Unfall, das Missgeschick	A1-B1 review: music term first; means mishap
+de	scaricare|verb	+	abladen, entladen	A1-B1 review: computing sense first; everyday is unload
+de	recuperare|verb	+	zurückholen, wiedererlangen	A1-B1 review: erlösen is wrong; means recover
+de	condividere|verb	+	teilen	A1-B1 review: vertreten first; means share
+de	reggere|verb	+	halten, tragen	A1-B1 review: only durchstehen; main sense hold/bear
+en	impegnato|adjective	+	busy, occupied	A1-B1 review: pawned first; everyday is busy
+en	riferire|verb	+	to report, tell	A1-B1 review: rare wound again first; everyday is report
+en	augurare|verb	+	(transitive) to wish	A1-B1 review: historical augur sense first; everyday is wish
+de	superiore|adjective	+	höher, oberer, Ober-	A1-B1 review: descriptions, no translation
+en	minimo|adjective	+	very small, very little, tiny, very low, minimum	A1-B1 review: grammar note first
+de	battuta|noun	+	der Witz, die witzige Bemerkung	A1-B1 review: sports serve first; everyday is quip
+en	figo|adjective	+	cool, great, good-looking	A1-B1 review: spelling note, no translation
+de	figo|adjective	+	cool, geil, toll	A1-B1 review: spelling note, no translation
+en	figo|noun	+	cool guy, hunk	A1-B1 review: spelling note, no translation
+de	figo|noun	+	der coole Typ	A1-B1 review: spelling note, no translation
+de	termine|noun	+	das Ende, der Schluss	A1-B1 review: false friend Termin first
+en	capace|adjective	+	able, capable, clever	A1-B1 review: capacious first; everyday is able
+de	persino|adverb	+	sogar	A1-B1 review: auch is wrong; means even
+de	nudo|noun	+	der Akt	A1-B1 review: description, no translation
+en	soluzione|noun	+	solution, answer, agreement, settlement (answer to a problem)	A1-B1 review: chemistry sense first
+en	esplodere|verb	+	(intransitive, also figurative) to explode, to blow up [auxiliary essere]	A1-B1 review: fire a weapon first; everyday is explode
+de	proiettile|noun	+	das Geschoss, die Kugel	A1-B1 review: description, no translation
+de	frequentare|verb	+	besuchen	A1-B1 review: verkehren first; everyday is attend
+de	codice|noun	+	der Code	A1-B1 review: Kodex first; everyday is code
+de	confrontare|verb	+	gegenüberstellen, vergleichen	A1-B1 review: everyday meaning is compare, not confront
+en	chiusa|noun	+	conclusion, closing	A1-B1 review: field enclosure is rare; everyday is ending/closing
+de	debito|noun	+	die Schulden	A1-B1 review: first gloss is a definition; give the word
+de	principessa|noun	+	die Prinzessin	A1-B1 review: first gloss is a definition; give the word
+en	ritenere|verb	+	to think, to believe, to consider	A1-B1 review: rare sense first; everyday is to think/consider
+de	ritenere|verb	+	annehmen, glauben, meinen	A1-B1 review: everyday meaning is to think/believe
+en	rose|noun	+	roses	A1-B1 review: playing-card sense first; plural of rosa
+en	arrendere|verb	+	to surrender, to give up	A1-B1 review: only an archaic note; everyday sense (arrendersi) surrender
+en	braccia|noun	+	arms	A1-B1 review: measure of length first; plural of braccio = arms
+de	disposto|adjective	+	bereit	A1-B1 review: everyday meaning is willing/ready
+de	capitare|verb	+	passieren	A1-B1 review: everyday meaning is to happen
+de	isolare|verb	+	isolieren	A1-B1 review: abdichten is a narrow technical sense
+en	talento|noun	+	talent, gift	A1-B1 review: archaic 'desire' sense first; everyday is talent
+en	talento|noun|2	+	(figurative) talent (marked natural ability or skill)	A1-B1 review: historical unit first; everyday is talent
+en	tiro|noun	+	throw, cast	A1-B1 review: pull/draught first; everyday is throw/shot
+de	tiro|noun	+	der Wurf	A1-B1 review: Streich (trick) first; everyday is throw/shot
+de	vomitare|verb	+	brechen (sich übergeben; sich erbrechen)	A1-B1 review: vulgar kotzen first
+de	badare|verb	+	aufpassen	A1-B1 review: gaumen is regional/obscure
+en	terza|noun	+	third (gear, class, year)	A1-B1 review: music interval first; everyday is third gear/class
+en	scattare|verb	+	to go off, to click; to take (a photo)	A1-B1 review: technical description first; everyday is go off / take a photo
+de	familiare|noun|2	eine Familienangehörige f	-	A1-B1 review: wrong for this key (station wagon)
+en	sito|noun	+	website	A1-B1 review: garbled 'site, specifically'; everyday is website
+de	realizzare|verb	+	verwirklichen, realisieren	A1-B1 review: German glosses belong to recuperare (wrong)
+en	complimento|noun	+	compliment	A1-B1 review: plural-only sense first; everyday is compliment
+en	grato|adjective	+	grateful	A1-B1 review: everyday meaning is grateful
+de	rapire|verb	+	entführen	A1-B1 review: German glosses belong to rappresentare (wrong)
+de	scomparire|verb	intransitiv:	-	A1-B1 review: grammar label, not a translation
+de	legame|noun	+	die Verbindung, die Bindung	A1-B1 review: Nexus is technical/rare
+de	banda|noun|2	+	Bande	A1-B1 review: everyday meaning is band/gang, not stripe
+de	donare|verb	+	schenken, verleihen	A1-B1 review: legal phrase first; everyday is schenken
+de	reagire|verb	+	reagieren	A1-B1 review: German glosses belong to realizzare (wrong)
+en	assegno|noun	+	cheque/check, draft	A1-B1 review: everyday meaning is cheque
+de	agenzia|noun	+	die Agentur	A1-B1 review: Bankfiliale is too narrow
+en	crollare|verb	+	(intransitive) to collapse, to cave in, to slump [auxiliary essere]	A1-B1 review: rare 'to shake' first; everyday is collapse
+en	puzza|noun	+	stink, stench	A1-B1 review: spelling note only, no translation
+de	puzza|noun	+	der Gestank	A1-B1 review: spelling note only, no translation
+en	assomigliare|verb	+	(intransitive) to resemble or look like [auxiliary essere or avere]	A1-B1 review: rare 'compare' first; everyday is resemble
+de	parente|noun	+	der Verwandte, die Verwandte	A1-B1 review: first gloss is a definition; give the word
+en	testare|verb	+	to test	A1-B1 review: legal 'be testate' first; everyday is to test
+de	raggio|noun	+	der Strahl	A1-B1 review: radius first; everyday is ray/beam
+en	convenire|verb	+	(intransitive) to suit, to be fitting [auxiliary essere]	A1-B1 review: 'gather' first; everyday is to suit / be worth it
+de	convenire|verb	+	sich lohnen, ratsam sein	A1-B1 review: zugeben first; everyday is to be worth it
+en	saggio|noun|2	+	essay (written composition of moderate length)	A1-B1 review: assay first; everyday is essay
+en	alieno|adjective	+	alien	A1-B1 review: 'averse' is literary; everyday is alien
+en	rimuovere|verb	+	to remove	A1-B1 review: 'move again' first; everyday is remove
+en	includere|verb	+	to include	A1-B1 review: everyday meaning is include
+de	magazzino|noun	+	das Lager	A1-B1 review: Magazin misleads (German = magazine)
+de	file|noun	+	die Datei	A1-B1 review: first gloss is a definition; give the word
+de	virus|noun	+	Virus	A1-B1 review: first gloss is a definition
+en	pubblicità|noun	+	advertising	A1-B1 review: everyday meaning is advertising
+de	pubblicità|noun	+	Werbung, Reklame	A1-B1 review: Öffentlichkeit first; everyday is advertising
+de	ripulire|verb	+	säubern, reinigen	A1-B1 review: sich bereinigen is wrong
+en	clinica|noun	+	clinic	A1-B1 review: discipline sense first; everyday is clinic
+de	disco|noun	+	die Scheibe	A1-B1 review: first gloss is discoteca (disco club); disco = disc/record
+de	salto|noun	+	der Sprung	A1-B1 review: Salto misleads (German = somersault)
+de	fattoria|noun	+	der Bauernhof	A1-B1 review: first gloss is a definition; give the word
+de	sorveglianza|noun	+	Überwachung	A1-B1 review: Obsorge is Austrian legal term
+de	pilota|noun	+	der Pilot	A1-B1 review: feminine form first for a masculine-default key
+de	ruota|noun	+	das Rad	A1-B1 review: first gloss is a definition; give the word
+en	perfino|adverb	+	even	A1-B1 review: synonym note only, no translation
+en	malapena|adverb	+	barely, hardly (in a malapena)	A1-B1 review: usage note only, no translation
+de	annoiare|verb	transitiv:	-	A1-B1 review: grammar label, not a translation
+en	rivolgere|verb	+	to turn, to address, to direct, to focus (towards some object or goal)	A1-B1 review: 'turn again' first; everyday is turn/address
+de	frenare|verb	+	bremsen	A1-B1 review: aufhalten first; everyday is to brake
+de	comunicazione|noun	+	die Kommunikation	A1-B1 review: phone-call sense first; everyday is communication
+en	supporto|noun	+	support	A1-B1 review: 'helper' first; everyday is support
+de	lacrima|noun	+	die Träne	A1-B1 review: first gloss is a definition; give the word
+de	registrazione|noun	+	Registrierung	A1-B1 review: Vermerk is odd first; everyday is registration
+de	rinforzare|verb	+	verstärken	A1-B1 review: abstützen is narrow; everyday is strengthen
+en	atterrare|verb	+	(intransitive) to land (of an aircraft, ship, spaceship, etc.) [auxiliary avere or (rarely) essere]	A1-B1 review: 'knock down' first; everyday is to land
+de	chiarire|verb	+	klären	A1-B1 review: 'remove dirt' sense first; everyday is clarify
+de	amen|interjection	+	amen	A1-B1 review: description, not a translation
+de	leader|noun	+	Leader	A1-B1 review: Führer is loaded/misleading in German
+de	botta|noun	+	der Schlag	A1-B1 review: Haue is colloquial/regional
+en	compiti|noun	+	homework	A1-B1 review: wrong: compiti = (school) homework
+en	fiero|adjective	+	proud	A1-B1 review: literary 'fierce' first; everyday is proud
+de	comandare|verb	+	befehlen	A1-B1 review: bevormunden (patronize) is wrong
+en	scadere|verb	+	to expire (of a document, etc.)	A1-B1 review: 'decline' first; everyday is expire
+de	cartello|noun|2	+	Kartell	A1-B1 review: Schild belongs to the other key (sign); this key is cartel
+de	posare|verb	+	hinlegen, ablegen	A1-B1 review: intransitive 'ruhen' first; everyday is put down
+en	traslocare|verb	+	(intransitive) to move, to relocate [auxiliary avere]	A1-B1 review: 'transfer' first; everyday is to move house
+de	dato|noun	+	die Angaben, die Daten	A1-B1 review: Tatsache first; everyday is data

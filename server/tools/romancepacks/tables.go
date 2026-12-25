@@ -185,17 +185,22 @@ var auxiliaryRe = regexp.MustCompile(`(\S+) \+ past participle$`) // the last wo
 
 // verbForm is a verb form as a table cell: its clean text without the object pronouns a pronominal verb's table puts
 // before it (French s'absenter: "m'absente", "nous absentons", "s'absentant"; s'en aller: "m'en vais"; y aller: "y
-// vais"), "" when no table keeps it.
+// vais"), "" when no table keeps it. Without its pronoun the form is spelled again: Italian si fà is fa, a word of one
+// vowel losing the mark the whole cell kept on its last letter.
 func (lg *language) verbForm(f kForm) string {
 	form := lg.formOK(f)
+	trimmed := false
 	for cut := true; cut; {
 		cut = false
 		for _, p := range lg.PronounPrefixes {
 			if rest, ok := strings.CutPrefix(form, p); ok && rest != "" {
-				form, cut = rest, true // s'en vais: s', then en
+				form, cut, trimmed = rest, true, true // s'en vais: s', then en
 				break
 			}
 		}
+	}
+	if trimmed {
+		return lg.spelling(form)
 	}
 	return form
 }
