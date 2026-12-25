@@ -486,8 +486,8 @@ func tableLabelWords(label string) map[string]bool {
 var genericWords = map[string]bool{"person": true, "people": true, "thing": true, "things": true, "act": true, "state": true, "quality": true, "kind": true, "type": true, "part": true, "used": true, "any": true}
 
 // firstPlainSense is the index of the page's first sense the words keep and show first: not a form, an alternative
-// spelling or a misspelling, with a gloss (words.go), and not dated (obsolete, archaic and the like, which the words
-// drop: finish) unless every such sense is; len(senses) when there is none.
+// spelling or a misspelling, with a gloss (words.go), and not dated (obsolete, archaic and the like: datedTags, which
+// finish drops); when every plain sense is dated, the first of them; len(senses) when there is none.
 func firstPlainSense(senses []kSense) int {
 	plain := len(senses)
 	for i, s := range senses {

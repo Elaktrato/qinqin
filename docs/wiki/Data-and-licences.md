@@ -939,9 +939,8 @@ German or Croatian line:
   everyday sense has no German or Croatian table, the page's German or Croatian table whose label shares the most
   words with it (not counting generic words such as *person*) stands there: *son*'s "a male person in relation to his
   parents" before the adopted son's, *green*'s "having green as its colour" before "unripe"; the first sense is the
-  first the words keep, not an obsolete or archaic one or a form, and the tables of the senses before it come right
-  after its own); a word with no German
-  line there takes German Wiktionary's meanings. The Croatian lines are the Serbo-Croatian ones in Latin script,
+  first the words keep, not an obsolete, archaic, rare or other dated one, nor a form or spelling of another word,
+  and the tables of the senses before it come right after its own); a word with no German line there takes German Wiktionary's meanings. The Croatian lines are the Serbo-Croatian ones in Latin script,
   without the tone marks (*kȕća*: *kuća*) and without the lines marked Serbian, Bosnian or ekavian (*smjer*, not
   *smer*). The teacher review's meaning fixes go in `server/tools/englishpacks/gloss-overrides.tsv`, applied by the
   build as Portuguese's are.

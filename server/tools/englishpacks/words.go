@@ -89,7 +89,8 @@ func newLexicon() *lexicon { return &lexicon{byKey: map[string]*lemma{}, names: 
 
 func wpKey(word, pos string) string { return word + "|" + pos }
 
-// datedTags are the sense tags of meanings a learner never needs: they are left out unless the entry has nothing else.
+// datedTags are the sense tags of meanings a learner never needs: finish drops them, and a word left
+// with nothing else gets no entry.
 var datedTags = []string{"obsolete", "archaic", "dated", "rare", "dialectal", "nonstandard"}
 
 func dated(tags []string) bool {
