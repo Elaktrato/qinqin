@@ -40,7 +40,7 @@ export class AiAvailability {
 		this.#deps = deps;
 	}
 
-	/** The last status (null before the first answer and after a failed load). */
+	/** The last status (null before the first answer, and while no load has ever succeeded). */
 	get status(): AiStatus | null {
 		this.#start();
 		return this.#value.status;
@@ -87,7 +87,7 @@ export class AiAvailability {
 		this.#value = { status, settled: true };
 	}
 
-	/** refresh fetches the status again; never throws. A failure counts as no AI. */
+	/** refresh fetches the status again; never throws. A failure keeps the last answer, or counts as no AI if none came. */
 	refresh(): Promise<void> {
 		this.#requested = true;
 		this.#asked = this.#deps.now();
@@ -108,7 +108,9 @@ export class AiAvailability {
 			if (!this.#deps.alive() || seq !== this.#seq) return;
 			this.#loading = false;
 			this.#failed = true;
-			this.#value = { status: null, settled: true };
+			// A failed refresh keeps a good answer from before (a network blip on coming back to the page must not
+			// hide every AI control); only a first load that fails counts as no AI.
+			this.#value = { status: this.#value.status, settled: true };
 		}
 	}
 

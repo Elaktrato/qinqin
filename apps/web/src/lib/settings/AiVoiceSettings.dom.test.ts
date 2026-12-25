@@ -143,6 +143,28 @@ describe('AiVoiceSettings', () => {
 		expect(onChange).toHaveBeenCalledWith({ aiVoice: { enabled: false } });
 	});
 
+	it('one switched on earlier stays shown when the groups deny AI (#319), so it can be switched off', async () => {
+		m.getAiStatus.mockResolvedValue({ ...status([]), available: false, reason: 'permission_denied' });
+		const onChange = vi.fn(async () => undefined);
+		const settings = { aiVoice: { enabled: true, provider: 'openai' } };
+		render(AiVoiceSettings, { props: { settings, language: 'zh', onChange }, context: ctx.context });
+		const box = await screen.findByRole('checkbox', { name: 'Use an AI voice where there is no recording' });
+		await fireEvent.click(box);
+		expect(onChange).toHaveBeenCalledWith({ aiVoice: { enabled: false } });
+	});
+
+	it('follows a key added in Settings → AI on the same page', async () => {
+		setup({}, ['anthropic']);
+		await waitFor(() => expect(m.getAiStatus).toHaveBeenCalled());
+		await Promise.resolve();
+		await Promise.resolve();
+		expect(screen.queryByRole('checkbox', { name: 'Use an AI voice where there is no recording' })).toBeNull();
+		ctx.session.ai.set(status(['anthropic', 'openai']));
+		expect(
+			await screen.findByRole('checkbox', { name: 'Use an AI voice where there is no recording' })
+		).toBeTruthy();
+	});
+
 	it('offers the provider of the server key when it can speak (#342), and no own key without aiOwnKey', async () => {
 		ctx.session.permissions.set({ aiOwnKey: { allowed: false, reason: 'group' } });
 		m.getAiStatus.mockResolvedValue(

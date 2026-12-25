@@ -110,6 +110,22 @@ describe('AiAvailability', () => {
 		expect(fetch).toHaveBeenCalledTimes(2);
 	});
 
+	it('keeps a good answer when a refresh on coming back to the page fails', async () => {
+		let clock = 0;
+		const fetch = vi.fn<() => Promise<AiStatus>>(async () => status(true));
+		const ai = new AiAvailability({ status: fetch, alive: () => true, now: () => clock });
+		const doc = fakeDocument();
+		ai.watch(null, doc);
+		expect(await ai.whenSettled()).toBe(true);
+		fetch.mockImplementationOnce(() => Promise.reject(new Error('500')));
+		clock += AI_VISIBLE_REFRESH_MS;
+		doc.show();
+		await vi.waitFor(() => expect(fetch).toHaveBeenCalledTimes(2));
+		await Promise.resolve();
+		expect(ai.available).toBe(true);
+		expect(ai.unavailable).toBe(false);
+	});
+
 	it('does not fetch on a return to the page before anything read the status', () => {
 		const fetch = vi.fn(async () => status(true));
 		const ai = new AiAvailability({ status: fetch, alive: () => true, now: () => 0 });

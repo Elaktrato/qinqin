@@ -40,15 +40,29 @@
 	let pending = $state<Partial<AiVoiceSettings>>({});
 	const shown = $derived<AiVoiceSettings>({ ...current, ...pending });
 
-	let providers = $state.raw<ProviderInfo[]>([]);
+	// Every provider the server knows (loaded once); which of them can speak follows the live AI status below.
+	let all = $state.raw<ProviderInfo[] | null>(null);
 	let loaded = $state(false);
 	let usage = $state<SpeechUsage | null>(null);
 	let saving = $state(false);
 	let busy = $state(false);
-	let denied = $state(false);
+	// Read live, so a key changed in Settings → AI on the same page updates the list.
+	const st = $derived(session.ai.status);
+	// #319: the caller's groups do not allow AI: no provider can speak.
+	const denied = $derived(st?.reason === 'permission_denied');
 	// #342: the providers the person's own readable keys speak for, and the server key's provider.
-	let ownKeyed = $state.raw<Set<string>>(new Set());
-	let serverProvider = $state('');
+	const ownKeyed = $derived(
+		new Set(
+			st !== null && session.permissions.can('aiOwnKey')
+				? st.keys.filter((k) => k.state === 'ok').map((k) => k.provider)
+				: []
+		)
+	);
+	const serverProvider = $derived(st?.server?.speech ? st.server.provider : '');
+	const providers = $derived.by<ProviderInfo[]>(() => {
+		if (all === null || st === null || denied) return [];
+		return all.filter((p) => p.speech !== undefined && (ownKeyed.has(p.id) || p.id === serverProvider));
+	});
 	let error = $state('');
 	let status = $state('');
 
@@ -57,27 +71,16 @@
 	// The server's key speaks with the provider's default model: no model to choose then.
 	const onServer = $derived(provider !== null && !ownKeyed.has(provider.id) && provider.id === serverProvider);
 	const sample = $derived(aiVoiceSample(language));
-	// No provider can speak (none keyed, or the groups do not allow AI): the section is left out, no hint.
-	const offered = $derived(loaded && !denied && (providers.length > 0 || shown.enabled));
+	// No provider can speak (none keyed, or the groups do not allow AI): the section is left out, no hint, unless
+	// the voice is on, so it can be switched off.
+	const offered = $derived(loaded && (shown.enabled || (!denied && providers.length > 0)));
 
 	onMount(async () => {
 		try {
 			const [list] = await Promise.all([getAiProviders(), session.ai.whenSettled()]);
-			const st = session.ai.status;
-			if (st === null) throw new Error('no AI status');
-			// #342: the server's key speaks too when its provider can; own keys only with aiOwnKey.
-			const own = session.permissions.can('aiOwnKey') ? st.keys.filter((k) => k.state === 'ok') : [];
-			const keyed = new Set(own.map((k) => k.provider));
-			ownKeyed = new Set(keyed);
-			if (st.server?.speech) {
-				keyed.add(st.server.provider);
-				serverProvider = st.server.provider;
-			}
-			// #319: the caller's groups do not allow AI: no provider can speak.
-			denied = st.reason === 'permission_denied';
-			providers = denied ? [] : list.providers.filter((p) => p.speech !== undefined && keyed.has(p.id));
+			all = list.providers;
 		} catch {
-			providers = [];
+			all = null;
 		}
 		loaded = true;
 		await refreshUsage();
