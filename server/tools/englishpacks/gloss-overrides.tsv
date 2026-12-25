@@ -423,3 +423,14 @@ hr	note|noun	+	bilješka	deck review: zabeleška is Serbian (ekavian)
 hr	will|verb	+	(future) ću, ćeš, će	deck review: will is mainly the future auxiliary, as the ff-de note says
 hr	brand|noun	+	marka, robna marka	deck review: everyday sense first
 hr	undertaker|noun	+	pogrebnik	deck review: no meaning shown
+# The topic labelling (server/internal/topics/labels/en.json): words whose English first meaning was a rare one or none
+# that a learner looks for (the page of the capitalised or everyday word was another).
+en	mr|noun	+	(UK: Mr, US: Mr.) Mister: the title before a man's family name.	only "one thousandth of a rem"
+en	cafe|noun	+	A small restaurant selling coffee, tea, cakes and light meals.	only a South African sense
+en	ad|noun	+	An advertisement.	only the tennis and debating senses
+en	blonde|noun	+	A woman or girl with fair or golden hair.	only a film lamp
+en	blonde|adjective	+	(of hair) Pale yellow or golden; (of a person) having hair of that colour.	only an offensive sense
+en	cd|noun	A flexible sleeve made of latex or other impermeable material such as polyurethane or sheepskin, worn over an erect penis during sexual intercourse as a contraceptive or as a way to prevent the spread of STIs during PIV, anal, or oral.	-	a condom's definition under cd
+en	cd|noun	(loosely) Any of various forms of flexible sleeve or barrier, variously shaped for either penetrative or receptive body parts, made of latex or other impermeable material such as polyurethane or sheepskin, worn (by anyone with) during sexual activity to prevent pregnancy or the spread of STIs.	-	a condom's definition under cd
+en	cd|noun	+	(UK: CD) A compact disc: a small plastic disc on which music or data is stored.	a condom's definition under cd
+en	panda|noun	+	A large black-and-white bear of the mountains of China that eats bamboo; also the smaller red panda.	only a Hindu priest
