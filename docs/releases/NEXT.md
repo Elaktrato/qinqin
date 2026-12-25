@@ -15,6 +15,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **Your year in review.** Progress → **Your 2026 in review** looks back at a calendar year: days studied, time,
+  reviews, new cards, words known and the longest streak, a chart of time, reviews, new cards, reading or points by
+  day, week or month (tap a column to read it), your weekly rhythm, every day of the year shaded, when in the day you
+  study, how you answered, your hardest words, records and most read books. It fits a few weeks of data too.
 - **English dictionary packs.** English can be installed as a study language with about 90,000 words: British spelling
   and Received Pronunciation IPA, American words and spellings labelled ("American spelling · in Britain: colour")
   with the American IPA beside the British one, English definitions, German and Croatian meanings, and a form index
