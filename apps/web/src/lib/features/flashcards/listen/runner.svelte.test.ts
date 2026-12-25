@@ -313,3 +313,40 @@ describe('ListenRunner', () => {
 		expect(r.status).toBe('paused');
 	});
 });
+
+describe('a new word', () => {
+	const fresh = {
+		entryId: 7,
+		written: 'w7',
+		deck: { id: 'd', name: 'D', source: 'course' as const }
+	};
+
+	it('is introduced without an answer pause, said twice, and told to the page as heard', async () => {
+		const intro: ListenItem = { entryId: 7, due: false, fresh: { word: fresh, step: 'intro' } };
+		const f = fakeDeps({ 7: { ...word(7), item: intro } });
+		const heard: ListenItem[] = [];
+		const r = new ListenRunner([intro], { ...f.deps, heard: (i) => heard.push(i) }, () => ({
+			pause: 5,
+			repeatWord: false,
+			sentences: false
+		}));
+		r.play();
+		await settle();
+		expect(f.log).toEqual([`say zh:w7`, `wait ${SHORT_GAP_MS}`, `say en:m7`, `wait ${SHORT_GAP_MS}`, `say zh:w7`]);
+		expect(heard).toEqual([intro]);
+		expect(r.status).toBe('done');
+	});
+
+	it('counts once when introduced and heard again', async () => {
+		const intro: ListenItem = { entryId: 7, due: false, fresh: { word: fresh, step: 'intro' } };
+		const recall: ListenItem = { entryId: 7, due: false, fresh: { word: fresh, step: 'recall' } };
+		const f = fakeDeps({ 7: word(7) });
+		f.deps.prepare = async (i) => ({ ...word(7), item: i });
+		const r = new ListenRunner([intro, recall], f.deps, () => ({ pause: 3, repeatWord: false, sentences: false }));
+		r.play();
+		await settle();
+		// The second hearing has the answer pause, like a reviewed word.
+		expect(f.log).toContain('wait 3000');
+		expect(r.heard).toBe(1);
+	});
+});

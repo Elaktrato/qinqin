@@ -23,7 +23,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Listen hands-free.** Flashcards → **Listen hands-free** reads your words out one after the other, the due
   ones first: the word, a pause to answer in your head, then its meaning, read in the language it is written in,
   optionally the word again and an example sentence with its translation. Play, pause and skip from the page or the
-  lock-screen controls; the screen stays on while it plays. Nothing is graded.
+  lock-screen controls; the screen stays on while it plays. Nothing is graded. Each session can also introduce 3 or
+  5 new words from your course (or the Starter set): each is heard twice, then left as a new card.
 - **A natural voice for German, English, Spanish, Portuguese and Russian.** Server admin → Packs → Available to
   install now offers Piper voices: Kerstin (female) and Thorsten (male) for German, Cori (female, British) for English,
   Davefx (male) for Spanish, Tugão (female) for European Portuguese, Natasha (female) and Denis (male) for Russian, one

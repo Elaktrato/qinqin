@@ -1,5 +1,5 @@
 // The words and voices of hands-free listening: the workspace's reviewed cards with their schedules, picked by
-// playlist.ts; each word made ready (its entry, recordings, meaning and sentence) just before it plays; and what one
+// playlist.ts, and the new words it may introduce (newWords.ts); each word made ready (its entry, recordings, meaning and sentence) just before it plays; and what one
 // step says, through the session's shared player and its voice order (recording, AI voice, the server's natural
 // voice, the device voice: lib/audio/player.ts).
 
@@ -19,12 +19,28 @@ import { scheduleIndex } from '#lib/studycore/scheduler.ts';
 import { isSuspended } from '#lib/studycore/suspend.ts';
 import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
 import { buildVocabFaces, cardDictionaries } from '../cards/cardView';
-import { pickListenItems, type ListenCard, type ListenItem } from './playlist';
+import { loadNewWords } from './newWords';
+import { pickListenItems, type ListenCard, type ListenItem, type NewWord } from './playlist';
 import type { PreparedWord, SayRequest } from './runner.svelte';
 import { spokenMeaning, spokenSentence, spokenWord } from './spoken';
 
-/** loadListenItems: the words of the workspace a listening session plays (playlist.ts), at most max. */
-export async function loadListenItems(session: Session, workspaceId: number, max: number): Promise<ListenItem[]> {
+/** The words a listening session may play: the reviewed ones (playlist.ts) and the new ones it may introduce. */
+export interface ListenWords {
+	reviewed: ListenItem[];
+	fresh: NewWord[];
+}
+
+/**
+ * loadListenItems: the workspace's reviewed words a listening session plays (playlist.ts), at most max, and up to
+ * maxNew new words (newWords.ts; none when they cannot be read).
+ */
+export async function loadListenItems(
+	session: Session,
+	workspace: { id: number; language: string },
+	max: number,
+	maxNew: number
+): Promise<ListenWords> {
+	const workspaceId = workspace.id;
 	const data = await loadStudyHistory(session.study, workspaceId, {});
 	const weights = activeWeights(data) ?? DEFAULT_W;
 	const now = Date.now();
@@ -44,7 +60,7 @@ export async function loadListenItems(session: Session, workspaceId: number, max
 			buried: isBuriedOn(card, today)
 		});
 	}
-	return pickListenItems(cards, now, max);
+	return { reviewed: pickListenItems(cards, now, max), fresh: await loadNewWords(session, workspace, data, maxNew) };
 }
 
 /**

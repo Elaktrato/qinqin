@@ -2,7 +2,8 @@
 	// Hands-free listening (/flashcards/listen): the workspace's due words read out one after the other (the word, a
 	// pause to answer in the head, the meaning in its own language, optionally the word again and an example
 	// sentence), for studying while walking or cooking. Big play, pause, next and previous buttons, the lock-screen
-	// controls (mediaControls.ts), the screen kept on while it plays. Nothing is graded or stored (runner.svelte.ts).
+	// controls (mediaControls.ts), the screen kept on while it plays. Nothing is graded (runner.svelte.ts). A few new
+	// words from the course or the Starter set are introduced and, once heard, left as new cards (newWords.ts).
 	import { untrack } from 'svelte';
 	import { useApp, useSession } from '#lib/context/context.ts';
 	import { errorText } from '#lib/api/apiErrors.ts';
@@ -16,10 +17,11 @@
 	import WorkspaceLabel from '#lib/workspace/WorkspaceLabel.svelte';
 	import { voiceReady } from '../cards/listening';
 	import { flashcardsHref } from '../route';
-	import { loadListenItems, prepareListenWord, sayWith } from './loadPlaylist';
+	import { loadListenItems, prepareListenWord, sayWith, type ListenWords } from './loadPlaylist';
+	import { addNewWordCard } from './newWords';
 	import { listenStorage, loadListenPrefs, saveListenPrefs, type ListenPrefs } from './listenPrefs';
 	import { bindMediaControls } from './mediaControls';
-	import { LISTEN_LENGTHS, type ListenItem } from './playlist';
+	import { LISTEN_LENGTHS, NEW_WORD_COUNTS, sessionPlaylist } from './playlist';
 	import { ANSWER_PAUSES, ListenRunner, type ListenPhase } from './runner.svelte';
 
 	const app = useApp();
@@ -33,7 +35,14 @@
 	$effect(() => saveListenPrefs(storage, $state.snapshot(prefs)));
 
 	/** null while the cards are read. */
-	let items = $state<ListenItem[] | null>(null);
+	let words = $state<ListenWords | null>(null);
+	/** The session the setup would start: its playlist, and how many words and new words it has. */
+	const planned = $derived.by(() => {
+		if (words === null) return null;
+		const list = sessionPlaylist(words, prefs.length, prefs.newWords);
+		const fresh = list.filter((item) => item.fresh?.step === 'intro').length;
+		return { list, count: list.length - fresh, fresh };
+	});
 	let loadError = $state('');
 	let runner = $state<ListenRunner | null>(null);
 	/** Set when the study language has no voice at all on this device and server. */
@@ -41,16 +50,22 @@
 
 	$effect(() => {
 		const id = workspaceId;
-		if (id === undefined) return;
+		const language = untrack(() => session.workspaces.current?.language);
+		if (id === undefined || language === undefined) return;
 		let live = true;
-		items = null;
+		words = null;
 		loadError = '';
 		// A workspace switch ends the session that was open (untracked: starting one must not reload the words).
 		untrack(() => runner?.stop());
 		runner = null;
-		loadListenItems(session, id, LISTEN_LENGTHS[LISTEN_LENGTHS.length - 1]).then(
+		loadListenItems(
+			session,
+			{ id, language },
+			LISTEN_LENGTHS[LISTEN_LENGTHS.length - 1],
+			NEW_WORD_COUNTS[NEW_WORD_COUNTS.length - 1]
+		).then(
 			(got) => {
-				if (live) items = got;
+				if (live) words = got;
 			},
 			(err) => {
 				if (live) loadError = errorText(err, t('flashcards.listen.loadFailed'));
@@ -90,8 +105,8 @@
 
 	function start(): void {
 		const ws = workspace;
-		if (!ws || !items || items.length === 0) return;
-		const chosen = items.slice(0, prefs.length);
+		if (!ws || !planned || planned.list.length === 0) return;
+		const chosen = planned.list;
 		const online = () => app.offline.online;
 		runner?.stop();
 		runner = new ListenRunner(
@@ -112,7 +127,13 @@
 							resolve();
 						}, ms);
 						signal.addEventListener('abort', onAbort, { once: true });
-					})
+					}),
+				// A new word heard to the end of its introduction stays as a new card (a failed write is not retried:
+				// the word comes up again in a later session).
+				heard: (item) => {
+					if (item.fresh?.step === 'intro')
+						void addNewWordCard(session, ws.id, item.fresh.word).catch(() => {});
+				}
 			},
 			() => prefs
 		);
@@ -125,6 +146,8 @@
 	const playing = $derived(runner?.status === 'playing' || runner?.status === 'loading');
 	const current = $derived(runner?.current ?? null);
 	const phase = $derived<ListenPhase>(runner?.phase ?? 'word');
+	/** A new word's introduction. */
+	const introducing = $derived(current?.item.fresh?.step === 'intro');
 	/** The meaning shows once the answer pause is over. */
 	const meaningShown = $derived(phase !== 'word' && phase !== 'answer');
 
@@ -178,9 +201,9 @@
 		<p class="hint">{t('flashcards.listen.chooseWorkspace')}</p>
 	{:else if loadError}
 		<p class="error" role="alert">{loadError}</p>
-	{:else if items === null}
+	{:else if planned === null}
 		<p class="hint" role="status">{t('flashcards.listen.loading')}</p>
-	{:else if items.length === 0}
+	{:else if words !== null && words.reviewed.length === 0 && words.fresh.length === 0}
 		<p class="hint">{t('flashcards.listen.empty')}</p>
 	{:else if runner === null}
 		<p class="hint">{t('flashcards.listen.intro')}</p>
@@ -203,6 +226,18 @@
 					label: t('flashcards.listen.words', { count: n })
 				}))}
 			/>
+			{#if words !== null && words.fresh.length > 0}
+				<Select
+					label={t('flashcards.listen.newWords')}
+					value={String(prefs.newWords)}
+					onchange={(e) => (prefs.newWords = Number(e.currentTarget.value))}
+					options={NEW_WORD_COUNTS.map((n) => ({
+						value: String(n),
+						label:
+							n === 0 ? t('flashcards.listen.newWordsNone') : t('flashcards.listen.words', { count: n })
+					}))}
+				/>
+			{/if}
 			<SwitchRow label={t('flashcards.listen.repeatWord')} bind:checked={prefs.repeatWord} />
 			<SwitchRow
 				label={t('flashcards.listen.sentences')}
@@ -210,9 +245,12 @@
 				bind:checked={prefs.sentences}
 			/>
 		</div>
+		{#if planned.fresh > 0}
+			<p class="hint" data-testid="listen-new-note">{t('flashcards.listen.newNote', { count: planned.fresh })}</p>
+		{/if}
 		<p class="hint">{t('flashcards.listen.screenNote')}</p>
-		<Button onclick={start} data-testid="listen-start">
-			{t('flashcards.listen.start', { count: Math.min(prefs.length, items.length) })}
+		<Button onclick={start} disabled={planned.list.length === 0} data-testid="listen-start">
+			{t('flashcards.listen.start', { count: planned.count })}
 		</Button>
 	{:else if runner.status === 'done'}
 		<p class="done" role="status">{t('flashcards.listen.done', { count: runner.heard })}</p>
@@ -236,7 +274,9 @@
 				<p class="meaning" lang={current.meaning?.lang} class:hidden={!meaningShown}>
 					{meaningShown ? (current.meaning?.text ?? '') : ''}
 				</p>
-				<p class="phase">{t(PHASE_LABELS[phase])}</p>
+				<p class="phase">
+					{t(introducing && phase === 'word' ? 'flashcards.listen.phase.new' : PHASE_LABELS[phase])}
+				</p>
 			{:else}
 				<p class="phase">{t('flashcards.listen.loadingWord')}</p>
 			{/if}

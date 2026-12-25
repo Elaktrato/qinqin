@@ -1,7 +1,8 @@
 // Which words hands-free listening plays (/flashcards/listen): the learner's reviewed cards, one item a word (its
-// entry, with the reading its vocab card is pinned to), the due ones first, soonest due first, then the ones due next, at most `max`. A
-// suspended card, a card buried today and a card never reviewed are left out: listening goes over what the learner
-// has met, it never introduces a word. Pure; loadPlaylist.ts feeds it.
+// entry, with the reading its vocab card is pinned to), the due ones first, soonest due first, then the ones due next,
+// at most `max`. A suspended card, a card buried today and a card never reviewed are left out. A few new words
+// (newWords.ts) are mixed in, each twice: introduced, then heard again a few words later like a reviewed word
+// (mixNewWords). Pure; loadPlaylist.ts feeds it.
 
 /** The most words one listening session plays. */
 export const MAX_LISTEN_WORDS = 40;
@@ -25,6 +26,74 @@ export interface ListenItem {
 	written?: string;
 	reading?: string;
 	due: boolean;
+	/** A new word: its introduction (word, meaning, word again, no answer pause) or its second hearing. */
+	fresh?: { word: NewWord; step: 'intro' | 'recall' };
+}
+
+/** A word the learner has not met, from the course or the Starter set, and the deck its card goes to once heard. */
+export interface NewWord {
+	entryId: number;
+	written: string;
+	/** The reading the course or set names, the new card's pin. */
+	pin?: string;
+	deck: { id: string; name: string; source: 'course' | 'starter' };
+}
+
+/** The new-word counts the page offers per session; the second is the default. */
+export const NEW_WORD_COUNTS: readonly number[] = [0, 3, 5];
+
+/** How many other words come between a new word's introduction and its second hearing. */
+export const NEW_WORD_SPACING = 3;
+
+function freshItem(word: NewWord, step: 'intro' | 'recall'): ListenItem {
+	return {
+		entryId: word.entryId,
+		written: word.written,
+		...(word.pin ? { reading: word.pin } : {}),
+		due: false,
+		fresh: { word, step }
+	};
+}
+
+/**
+ * sessionPlaylist: the playlist of a session of `length` words with up to `newWords` of them new: the new words first
+ * claim their places, the reviewed words fill the rest, mixed by mixNewWords.
+ */
+export function sessionPlaylist(
+	words: { reviewed: readonly ListenItem[]; fresh: readonly NewWord[] },
+	length: number,
+	newWords: number
+): ListenItem[] {
+	const fresh = words.fresh.slice(0, Math.max(0, Math.min(newWords, length)));
+	return mixNewWords(words.reviewed.slice(0, Math.max(0, length - fresh.length)), fresh);
+}
+
+/**
+ * mixNewWords: the session's playlist: the reviewed words with each new word introduced (every other place while new
+ * words remain) and heard again NEW_WORD_SPACING places after its introduction, or as soon as possible once nothing
+ * else is left.
+ */
+export function mixNewWords(reviewed: readonly ListenItem[], fresh: readonly NewWord[]): ListenItem[] {
+	const out: ListenItem[] = [];
+	const pending: { word: NewWord; at: number }[] = [];
+	let r = 0;
+	let f = 0;
+	while (r < reviewed.length || f < fresh.length || pending.length > 0) {
+		const dueAt = pending.findIndex((p) => p.at <= out.length);
+		if (dueAt >= 0) {
+			out.push(freshItem(pending.splice(dueAt, 1)[0].word, 'recall'));
+		} else if (f < fresh.length && (r >= reviewed.length || out.length % 2 === 0)) {
+			out.push(freshItem(fresh[f], 'intro'));
+			pending.push({ word: fresh[f], at: out.length + NEW_WORD_SPACING });
+			f += 1;
+		} else if (r < reviewed.length) {
+			out.push(reviewed[r]);
+			r += 1;
+		} else {
+			out.push(freshItem(pending.shift()!.word, 'recall'));
+		}
+	}
+	return out;
 }
 
 /**

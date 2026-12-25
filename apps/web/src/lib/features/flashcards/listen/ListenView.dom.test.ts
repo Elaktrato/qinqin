@@ -8,11 +8,13 @@ vi.mock('./loadPlaylist', () => ({
 	sayWith: vi.fn()
 }));
 vi.mock('../cards/listening', () => ({ voiceReady: vi.fn(() => Promise.resolve(true)) }));
+vi.mock('./newWords', () => ({ addNewWordCard: vi.fn(() => Promise.resolve()) }));
 
 import { setUrl } from '#lib/testing/appState.svelte.ts';
 import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { voiceReady } from '../cards/listening';
 import { loadListenItems, prepareListenWord, sayWith } from './loadPlaylist';
+import { addNewWordCard } from './newWords';
 import ListenView from './ListenView.svelte';
 
 let ctx: TestContext;
@@ -25,10 +27,13 @@ beforeEach(() => {
 		current: { id: 1, language: 'zh', name: 'Chinese', settings: {} } as never
 	});
 	setUrl('/flashcards/listen');
-	vi.mocked(loadListenItems).mockResolvedValue([
-		{ entryId: 1, written: '猫', due: true },
-		{ entryId: 2, written: '狗', due: true }
-	]);
+	vi.mocked(loadListenItems).mockResolvedValue({
+		reviewed: [
+			{ entryId: 1, written: '猫', due: true },
+			{ entryId: 2, written: '狗', due: true }
+		],
+		fresh: []
+	});
 	vi.mocked(prepareListenWord).mockImplementation(async (_s, _o, _w, item) => ({
 		item,
 		written: item.written ?? '',
@@ -80,9 +85,34 @@ describe('ListenView', () => {
 	});
 
 	it('says when there is nothing to listen to yet', async () => {
-		vi.mocked(loadListenItems).mockResolvedValue([]);
+		vi.mocked(loadListenItems).mockResolvedValue({ reviewed: [], fresh: [] });
 		render(ListenView, { context: ctx.context });
 		expect(await screen.findByText(/nothing to listen to yet/)).toBeTruthy();
+	});
+
+	it('introduces a new word and leaves it as a new card once heard', async () => {
+		const fresh = {
+			entryId: 3,
+			written: '鱼',
+			deck: { id: 'd-course-zh', name: 'Chinese', source: 'course' as const }
+		};
+		vi.mocked(loadListenItems).mockResolvedValue({ reviewed: [], fresh: [fresh] });
+		vi.mocked(prepareListenWord).mockImplementation(async (_s, _o, _w, item) => ({
+			item,
+			written: item.written ?? '',
+			word: { text: item.written ?? '', lang: 'zh', clips: [] },
+			meaning: { text: 'fish', lang: 'en' },
+			sentence: null
+		}));
+		vi.mocked(sayWith).mockResolvedValue(undefined);
+		render(ListenView, { context: ctx.context });
+		expect(await screen.findByTestId('listen-new-note')).toBeTruthy();
+		await fireEvent.click(await screen.findByRole('button', { name: 'Listen to 1 word' }));
+		// Introduced, then heard once more: the session has two items for one word.
+		await waitFor(() => expect(addNewWordCard).toHaveBeenCalledWith(expect.anything(), 1, fresh), {
+			timeout: 5000
+		});
+		expect(addNewWordCard).toHaveBeenCalledTimes(1);
 	});
 
 	it('warns when nothing can read the study language aloud', async () => {
