@@ -22,7 +22,7 @@ const (
 	// MaxExplainSentenceRunes caps the sentence: one sentence, a long one included.
 	MaxExplainSentenceRunes = 400
 	// MaxExplainLessons caps the grammar lessons listed for the model.
-	MaxExplainLessons      = 400
+	MaxExplainLessons      = 200
 	maxExplainLessonRunes  = 100
 	explainMaxTokens       = 4000
 	explainLessonSeparator = " — "

@@ -268,3 +268,35 @@ func LoadFormIndex(ctx context.Context, sqlDB *sql.DB, language string) (*FormIn
 	}
 	return NewFormIndex(language, points), nil
 }
+
+// Within returns the points whose form text holds (every part, in order),
+// sorted, except a form contained in another form text holds: the lessons a
+// sentence most likely uses, for Explain this sentence.
+func (ix *FormIndex) Within(text string) []string {
+	var hit []indexedForm
+	for _, f := range ix.forms {
+		if hasInOrder(text, f.parts) {
+			hit = append(hit, f)
+		}
+	}
+	var out []string
+	for _, f := range hit {
+		inner := false
+		for _, g := range hit {
+			if g.joined != f.joined && strings.Contains(g.joined, f.joined) {
+				inner = true
+				break
+			}
+		}
+		if inner {
+			continue
+		}
+		for _, p := range f.points {
+			if !slices.Contains(out, p) {
+				out = append(out, p)
+			}
+		}
+	}
+	slices.Sort(out)
+	return out
+}

@@ -1920,6 +1920,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "POST /api/reader/explain",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/reader/story",
 		"access": "user"
 	},
