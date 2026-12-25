@@ -524,6 +524,13 @@ func TestSenseOrder(t *testing.T) {
 			},
 			Translations: []kTranslation{{Code: "de", Word: "Kellner", Sense: "waiter or servant at table"}},
 		}, []string{"Junge", "Kellner"}},
+		{"a dated sense's table comes after the first sense's", kEntry{
+			Senses: []kSense{
+				{Glosses: []string{"A young unmarried male servant."}, Tags: []string{"obsolete"}, Translations: []kTranslation{{Code: "de", Word: "Knappe"}}},
+				{Glosses: []string{"A male child."}},
+			},
+			Translations: []kTranslation{{Code: "de", Word: "Junge", Sense: "male child, young male"}},
+		}, []string{"Junge", "Knappe"}},
 		{"a generic head noun is no shared word", kEntry{
 			Senses:       []kSense{{Glosses: []string{"A person who fishes."}}, {Glosses: []string{"(slang) A gullible person."}, Translations: []kTranslation{{Code: "de", Word: "Trottel"}}}},
 			Translations: []kTranslation{{Code: "de", Word: "Gimpel", Sense: "gullible person"}},

@@ -375,7 +375,8 @@ func (lx *lexicon) readGerman(e kEntry) {
 // genericWords; the first in page order on a tie) moves there, wherever the label's match had put it, so a rare
 // meaning does not come first: son's "a male person in relation to his parents" (matched to the adopted son's sense),
 // star's "celestial body", green's "having green as its colour". Measured on the 3,000 most frequent words, this
-// gives the everyday meaning more often than leaving a label at the sense its match chose.
+// gives the everyday meaning more often than leaving a label at the sense its match chose. The tables of the senses
+// before the first one (dated senses, forms) come right after the first sense's.
 func senseOrder(e kEntry) []kTranslation {
 	type placed struct{ i, score int }
 	at := make([][]kTranslation, len(e.Senses)+1)
@@ -392,7 +393,8 @@ func senseOrder(e kEntry) []kTranslation {
 			wanted[t.Sense] = true
 		}
 	}
-	if f := firstPlainSense(e.Senses); f < len(e.Senses) && !hasWantedTable(e.Senses[f]) {
+	f := firstPlainSense(e.Senses)
+	if f < len(e.Senses) && !hasWantedTable(e.Senses[f]) {
 		first, top := "", 0
 		gloss := labelWords(glossOf(e.Senses[f]))
 		for w := range genericWords {
@@ -422,8 +424,21 @@ func senseOrder(e kEntry) []kTranslation {
 	for _, ts := range at {
 		slices.SortStableFunc(ts, func(a, b kTranslation) int { return best[b.Sense].score - best[a.Sense].score })
 	}
+	// The senses before the first one (dated, or forms) come after it: their tables are no everyday meaning.
+	order := make([]int, 0, len(e.Senses))
+	for i := range e.Senses {
+		if i >= f || f == len(e.Senses) {
+			order = append(order, i)
+		}
+		if i == f {
+			for j := range f {
+				order = append(order, j)
+			}
+		}
+	}
 	var trs []kTranslation
-	for i, s := range e.Senses {
+	for _, i := range order {
+		s := e.Senses[i]
 		for _, t := range s.Translations {
 			if t.Sense == "" {
 				t.Sense = glossOf(s)
