@@ -478,6 +478,18 @@ unverified facts marked unverified) must stay the same in both places.
   under CC BY-SA 4.0** (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin;
   `plugins/data/ja-culture` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). Its words are looked up in
   JMdict; no level list is copied. **Reviewed by agents acting as native-speaker teachers, not yet by a person**.
+- **Role language in Japanese fiction** (`ja-yakuwarigo`, type `course`, `kind: "special"`; bundled): a specialised course beside
+  the Japanese course (役割語: how old professors, young ladies, samurai, tough guys and dialect characters talk in manga, anime and games, each beside the everyday form): notes, quick checks, the words chosen for each unit,
+  sentences to build and short invented reading texts; every character and line is invented and nothing is quoted from a real work (the term is credited to Kinsui Satoshi) with English translations, **written for qinqin by the project and released
+  under CC BY-SA 4.0** (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/ja-yakuwarigo` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). Its words are looked up in
+  JMdict; no level list is copied. **Reviewed by agents acting as native-speaker teachers, not yet by a person**.
+- **Number wordplay (goroawase)** (`ja-goroawase`, type `course`, `kind: "special"`; bundled): a specialised course beside
+  the Japanese course (語呂合わせ: reading numbers as words, 4649 and friends, days of the year, phone numbers and pager codes, history dates and maths mnemonics): notes, quick checks, the words chosen for each unit,
+  sentences to build and short reading texts; the well-known mnemonics are common knowledge, checked against several web sources (listed in `REVIEW.md`) with English translations, **written for qinqin by the project and released
+  under CC BY-SA 4.0** (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/ja-goroawase` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). Its words are looked up in
+  JMdict; no level list is copied. **Reviewed by agents acting as native-speaker teachers, not yet by a person**.
 - **Chinese culture** (`zh-culture`, type `course`, `kind: "special"`; bundled): a specialised culture course beside
   the Chinese course (people, everyday life, the country): notes, quick checks, the words chosen for each unit,
   sentences to build and short reading texts with English translations, **written for qinqin by the project and released
@@ -739,7 +751,7 @@ Licence checks done at the time of writing (2026-11-26), for sources that were l
 
 ## Starter sets (Starter mode, #214)
 
-`server/internal/starter/sets/starter-zh.json`, `starter-ja.json`, `starter-ru.json`, `starter-pt.json`, `starter-ms.json`, `starter-es.json`, `starter-ko.json`, `starter-lt.json`, `starter-de.json` and `starter-en.json`
+`server/internal/starter/sets/starter-zh.json`, `starter-ja.json`, `starter-ru.json`, `starter-pt.json`, `starter-ms.json`, `starter-es.json`, `starter-ko.json`, `starter-lt.json`, `starter-de.json`, `starter-en.json` and `starter-it.json`
 (embedded in the server) are short word lists for Starter mode: a written form, an optional
 reading, a one-word English gloss and the picture each word should have in an
 images pack. The Russian list (#724) also names each word's `ru-words` entry by its key and carries a German
@@ -776,11 +788,15 @@ biscuit, autumn, mobile phone, railway station, fridge; never a word `en-words` 
 written, never IPA), and carries an English review gloss with a German (`glossDe`) and a Croatian (`glossHr`) one,
 because English is learnt here with German meanings (`dewiktionary-en-de`) or Croatian ones (`enwiktionary-en-hr`,
 `en-hr-ai`), or English definitions (`enwiktionary-en-en`); its 163 words come from the German list's meanings and
-pictures, with the cup and the lorry added. The **project wrote them**: the choice and order of words, the
+pictures, with the cup and the lorry added. The Italian list teaches standard Italian (never a word `it-words` marks
+`regional` or `old`): it names each word's `it-words` entry by its key (`gatto|noun`, `riso|noun|2` for the rice),
+writes no reading (its front shows the noun with its article by its first sound, il gatto, lo zaino, l'acqua, never
+IPA) and carries an English and a German review gloss; its 150 words come from the Spanish list's pictures. The
+**project wrote them**: the choice and order of words, the
 glosses and the picture pairing. They copy no third-party text; the dictionary
 entries and the pictures they point at stay under their own licences (see
 "Pictures"), and each file's `license` is **CC BY-SA 4.0** (credit "qinqin contributors, CC BY-SA 4.0";
-the owner decided on 2026-11-26 against a CC0 exception, `LICENSING.md`). They hold 146 (Chinese), 145 (Japanese), 150 (Russian, #724), 151 (European Portuguese, #748), 158 (Malay, #210), 151 (Spanish, #207), 153 (Korean, #209), 148 (Lithuanian, #206), 161 (German) and 163 (English) words (#275; the owner's
+the owner decided on 2026-11-26 against a CC0 exception, `LICENSING.md`). They hold 146 (Chinese), 145 (Japanese), 150 (Russian, #724), 151 (European Portuguese, #748), 158 (Malay, #210), 151 (Spanish, #207), 153 (Korean, #209), 148 (Lithuanian, #206), 161 (German), 163 (English) and 150 (Italian) words (#275; the owner's
 target was about 150), each with the picture the server serves for it. They were
 **reviewed by agents acting as native-speaker teachers, not yet by a person**: two
 teacher agents per language and an adjudicator (for Malay and Lithuanian one teacher agent) read every word, its dictionary entry
@@ -789,7 +805,8 @@ reviewer agents the German glosses; for Lithuanian one teacher agent of Standard
 pictures and both glosses in two rounds; for Korean the first two rounds were played by the agent that built the set and
 the third by two independent agents, a Korean and a German teacher, without an adjudicator; for German two teacher
 agents, one for English-speaking and one for Croatian-speaking learners, and an adjudicator; for English two teacher agents
-of British English, one for German-speaking and one for Croatian-speaking learners, and the builder as adjudicator) (notes: `server/internal/starter/sets/REVIEW.md`); `humanReviewed` stays
+of British English, one for German-speaking and one for Croatian-speaking learners, and the builder as adjudicator; for
+Italian one agent acting as two teachers of Italian, for English-speaking and for German-speaking learners) (notes: `server/internal/starter/sets/REVIEW.md`); `humanReviewed` stays
 `false` until the owner has read them, and each file's `attribution` says so. The Spanish list was chosen by one agent
 acting as a native-speaker teacher of the Spanish of Spain, then reviewed the same way (two teacher agents, one of them
 German-speaking, and an adjudicator); its `attribution` says so.
@@ -3403,8 +3420,8 @@ the device keeps under the pack's licence and notice). Licence evidence checked 
 
 | Pack | Upstream | Licence | Pictures | Word mappings |
 |---|---|---|---|---|
-| `images-openmoji` | [OpenMoji](https://openmoji.org) 17.0.0, black-outline SVGs (`openmoji-svg-black.zip`, 3,702,558 bytes) | CC BY-SA 4.0 (README and `LICENSE.txt`) | 1,185 (2.1 MB of SVG) | 6,786 (zh 1,949, ja 1,318, ko 911, ms 533, de 496, lt 464, pt 405, es 394, ru 207, en 109) |
-| `images-mulberry` | [Mulberry Symbols](https://mulberrysymbols.org) v3.6.1 by Steve Lee (`mulberry-symbols.zip`, 52,347,398 bytes; 3,435 symbols) | CC BY-SA 4.0 (website and `LICENSE.txt`: "Copyright 2018-2026 Steve Lee ... Creative Commons Attribution-Share Alike License", link to `by-sa/4.0`), not 2.0 UK as an older note said | 782 (5.2 MB of SVG, in colour) | 3,491 (ja 1,159, ko 669, zh 370, lt 258, ms 216, de 215, es 198, pt 193, ru 159, en 54) |
+| `images-openmoji` | [OpenMoji](https://openmoji.org) 17.0.0, black-outline SVGs (`openmoji-svg-black.zip`, 3,702,558 bytes) | CC BY-SA 4.0 (README and `LICENSE.txt`) | 1,185 (2.1 MB of SVG) | 6,888 (zh 1,949, ja 1,318, ko 911, ms 533, de 496, lt 464, pt 405, es 394, ru 207, en 109, it 102) |
+| `images-mulberry` | [Mulberry Symbols](https://mulberrysymbols.org) v3.6.1 by Steve Lee (`mulberry-symbols.zip`, 52,347,398 bytes; 3,435 symbols) | CC BY-SA 4.0 (website and `LICENSE.txt`: "Copyright 2018-2026 Steve Lee ... Creative Commons Attribution-Share Alike License", link to `by-sa/4.0`), not 2.0 UK as an older note said | 782 (5.2 MB of SVG, in colour) | 3,539 (ja 1,159, ko 669, zh 370, lt 258, ms 216, de 215, es 198, pt 193, ru 159, en 54, it 48) |
 
 - **Credit** (shown on the Sources page and in each pack's `ATTRIBUTION.md`): OpenMoji's own wording, "All emojis
   designed by OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0"; Mulberry's, "Mulberry Symbols
@@ -3420,12 +3437,12 @@ the device keeps under the pack's licence and notice). Licence evidence checked 
   own pack directory with its licence text, is never `go:embed`ded (a Dockerfile test checks this), and is not part of
   the web build. Whether pictures inside an Android APK's assets would be more than a collection is unsettled (see
   the v0.8.0 data-sources audit); the APK's web assets carry none, it asks the server.
-- **The mapping** (`scripts/images/<pack>/map.tsv`, committed, 383 kB and 187 kB) is derived data: the Unicode CLDR
+- **The mapping** (`scripts/images/<pack>/map.tsv`, committed, 389 kB and 190 kB) is derived data: the Unicode CLDR
   emoji annotations of the study languages (CLDR 49.0.0, Copyright Unicode, Inc., [Unicode License v3](https://www.unicode.org/license.txt);
   the annotations' names and keywords), the English glosses of the bundled dictionaries, OpenMoji's English annotations
   and tags, and Mulberry's English symbol names; it is distributed with the packs under CC BY-SA 4.0 and carries the
   Unicode notice. `scripts/build-picture-map.mjs` makes it (rules in `scripts/picture-match.mjs`, tested); `manual.tsv`
-  holds the hand-checked and reviewed rows (4,097 OpenMoji and 2,050 Mulberry, most from the review below). Before the 2026-12-24 review below, only words an unambiguous match covers had a
+  holds the hand-checked and reviewed rows (4,199 OpenMoji and 2,098 Mulberry, most from the review below). Before the 2026-12-24 review below, only words an unambiguous match covers had a
   picture. The doubtful automatic rows of the Starter words, HSK 1-2 and ≈ N5-N4 (532) were reviewed by teacher
   agents (#274, `scripts/images/review/`, not yet by a person): 262 removed (`scripts/images/<pack>/removed.tsv`), 14
   changed to another OpenMoji picture (manual rows), 256 kept. For Chinese, Mulberry covers only words of the HSK 3.0 word list (a
@@ -3441,6 +3458,7 @@ the device keeps under the pack's licence and notice). Licence evidence checked 
   **German** likewise: the 161 Starter words by their written form (`Katze`, the key of every German dictionary), 107
   OpenMoji and 54 Mulberry rows (Messer's is the picture review's row).
   **English** likewise: the 163 Starter words by their `en-words` key (`cat|noun`), 109 OpenMoji and 54 Mulberry rows.
+  **Italian** likewise: the 150 Starter words by their `it-words` key (`gatto|noun`), 102 OpenMoji and 48 Mulberry rows.
   **The 2026-12-24 review and expansion** (`scripts/images/review/<lang>-check-NN.json` and `<lang>-expand-NN.json`,
   agents acting as two teachers and an adjudicator per language, `reviewers.json`; not yet by a person): every
   automatic Chinese and Japanese row no earlier batch had reviewed (4,961, Starter words aside) was checked, 1,134

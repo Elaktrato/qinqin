@@ -31,7 +31,7 @@
 	import { PRACTICE_DRILLS_KEY, drillsPatch } from '#lib/features/practice/drillSwitches.ts';
 	import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
 	import type { Mode as ThemeMode } from '#lib/theme/appearance.ts';
-	import { DEFAULT_GOALS, modeChoice, setupModes, type Goal } from './modes';
+	import { DEFAULT_GOALS, aiModeOn, modeChoice, setupModes, type Goal } from './modes';
 	import { applyChange, lookChange, lookOf, setupLooks } from './looks';
 	import SetupModes from './SetupModes.svelte';
 	import SetupLook from './SetupLook.svelte';
@@ -423,7 +423,10 @@
 				if (session.features.status !== 'ready') await session.features.load();
 				if (session.features.status !== 'ready') throw new Error('feature switches not loaded');
 				takeStored();
-				const choice = modeChoice(modes, goals, ownModes);
+				// Without an AI key the AI drills are not offered (SetupModes), so they keep Practice on no more. With the
+				// screen's AI switch off the key does not matter: the status is not asked.
+				const aiKey = aiModeOn(ownModes) ? await session.ai.whenSettled() : false;
+				const choice = modeChoice(modes, goals, ownModes, aiKey);
 				const current: Record<string, boolean> = {};
 				for (const id of Object.keys(choice.areas)) current[id] = featureEnabled(id, session.features.account);
 				await runWrites(

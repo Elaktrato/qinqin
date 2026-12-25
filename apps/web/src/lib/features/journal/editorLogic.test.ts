@@ -30,55 +30,48 @@ function ann(id: string): Annotation {
 }
 
 describe('aiButtonGate', () => {
-	it('with the AI switch off hides the control: no hint, no settings link, whatever the server says', () => {
+	it('with the AI switch off hides the control: no hint, whatever the server says', () => {
 		for (const available of [true, false, null])
-			expect(aiButtonGate({ available, banner: 'x', chars: 10, forReview: true, off: true })).toEqual({
+			expect(aiButtonGate({ available, chars: 10, forReview: true, off: true })).toEqual({
 				enabled: false,
 				hint: null,
-				settingsLink: false,
 				off: true
 			});
 	});
 
 	it('enables Review when AI works and the text fits', () => {
-		expect(aiButtonGate({ available: true, banner: null, chars: 100, forReview: true })).toEqual({
+		expect(aiButtonGate({ available: true, chars: 100, forReview: true })).toEqual({
 			enabled: true,
-			hint: null,
-			settingsLink: false
+			hint: null
 		});
 	});
 
-	it('uses the banner as the hint when AI is unavailable', () => {
-		const gate = aiButtonGate({ available: false, banner: 'AI features are off: x', chars: 1, forReview: true });
-		expect(gate.enabled).toBe(false);
-		expect(gate.hint).toBe('AI features are off: x');
-		expect(gate.settingsLink).toBe(true);
-	});
-
-	it('asks for a key when there is no banner', () => {
-		const gate = aiButtonGate({ available: false, banner: null, chars: 1, forReview: false });
-		expect(gate.hint).toBe('Add an API key in Settings → AI');
-		expect(gate.settingsLink).toBe(true);
+	it('hides the control without an AI key, as with the switch off: no hint', () => {
+		for (const forReview of [true, false])
+			expect(aiButtonGate({ available: false, chars: 1, forReview })).toEqual({
+				enabled: false,
+				hint: null,
+				off: true
+			});
 	});
 
 	it('limits Review, but not Ideas, to 5,000 code points', () => {
-		const long = { available: true, banner: null, chars: 5001 };
+		const long = { available: true, chars: 5001 };
 		const review = aiButtonGate({ ...long, forReview: true });
 		expect(review.enabled).toBe(false);
 		expect(review.hint).toBe('Shorten the entry to 5,000 characters to review it');
-		expect(review.settingsLink).toBe(false);
 		expect(aiButtonGate({ ...long, forReview: false }).enabled).toBe(true);
-		expect(aiButtonGate({ available: true, banner: null, chars: 5000, forReview: true }).enabled).toBe(true);
+		expect(aiButtonGate({ available: true, chars: 5000, forReview: true }).enabled).toBe(true);
 	});
 
 	it('does not review an empty entry', () => {
-		const gate = aiButtonGate({ available: true, banner: null, chars: 0, forReview: true });
+		const gate = aiButtonGate({ available: true, chars: 0, forReview: true });
 		expect(gate.enabled).toBe(false);
 		expect(gate.hint).toBe('Write something first');
 	});
 
 	it('waits while capabilities are unknown', () => {
-		const gate = aiButtonGate({ available: null, banner: null, chars: 10, forReview: true });
+		const gate = aiButtonGate({ available: null, chars: 10, forReview: true });
 		expect(gate.enabled).toBe(false);
 		expect(gate.hint).toBeNull();
 	});

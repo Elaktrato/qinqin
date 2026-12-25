@@ -102,6 +102,8 @@ func TestCommittedPackNotices(t *testing.T) {
 		"lt-phrasebook":      {"CC BY-SA 4.0", "phrasebook", "reviewed by agents acting as native-speaker teachers", "check locally"},
 		"ms-phrasebook":      {"CC BY-SA 4.0", "phrasebook", "reviewed by agents acting as native-speaker teachers", "check locally"},
 		"ja-culture":         {"CC BY-SA 4.0", "specialised course", "looked up in the dictionary", "reviewed by agents acting as native-speaker teachers"},
+		"ja-yakuwarigo":      {"CC BY-SA 4.0", "specialised course", "looked up in the dictionary", "reviewed by agents acting as native-speaker teachers"},
+		"ja-goroawase":       {"CC BY-SA 4.0", "specialised course", "looked up in the dictionary", "reviewed by agents acting as native-speaker teachers"},
 		"zh-culture":         {"CC BY-SA 4.0", "specialised course", "looked up in the dictionary", "reviewed by agents acting as native-speaker teachers"},
 		"zh-business":        {"CC BY-SA 4.0", "specialised course", "looked up in the dictionary", "reviewed by agents acting as native-speaker teachers"},
 		"es-culture":         {"CC BY-SA 4.0", "specialised course", "looked up in the dictionary", "reviewed by agents acting as native-speaker teachers"},

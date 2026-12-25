@@ -244,7 +244,9 @@ const PRONOUN_LISTS: Readonly<Record<string, Readonly<Partial<Record<Person, str
 		'1p': 'nosotros/nosotras',
 		'2p': 'vosotros/vosotras',
 		'3p': 'ellos/ellas/ustedes'
-	}
+	},
+	// Standard Italian (Italian plan I6): Lei is the formal you, Loro its plural.
+	it: { '1s': 'io', '2s': 'tu', '3s': 'lui/lei/Lei', '1p': 'noi', '2p': 'voi', '3p': 'loro' }
 };
 
 /** pronounsOf: the pronoun list of a study language (its primary subtag); empty for a language without one. */
@@ -258,8 +260,20 @@ export function pronounsOf(language: string): Readonly<Partial<Record<Person, st
  */
 const IMPERATIVE_PRONOUNS: Readonly<Record<string, Readonly<Partial<Record<Person, string>>>>> = {
 	pt: { '3s': 'você', '3p': 'vocês' },
-	es: { '3s': 'usted', '3p': 'ustedes' }
+	es: { '3s': 'usted', '3p': 'ustedes' },
+	it: { '3s': 'Lei', '3p': 'Loro' }
 };
+
+/**
+ * The word a study language's negative imperative puts before the forms its tables list without it: Italian non
+ * (non parlare, non parliamo), which English Wiktionary's tables leave out (Italian plan I6).
+ */
+const NEGATIONS: Readonly<Record<string, string>> = { it: 'non' };
+
+/** negationOf: the word before a study language's negative imperative forms, or '' where they hold it. */
+export function negationOf(language: string): string {
+	return NEGATIONS[primaryLanguage(language)] ?? '';
+}
 
 /** imperativePronounsOf: the pronoun shown beside each imperative form of a study language. */
 export function imperativePronounsOf(language: string): Readonly<Partial<Record<Person, string>>> {

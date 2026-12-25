@@ -1,4 +1,4 @@
-import { testContext, type TestContext } from '#lib/testing/context.ts';
+import { setAi, testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Capabilities } from './types';
@@ -19,6 +19,7 @@ import { transcribe } from './api';
 let ctx: TestContext = testContext();
 beforeEach(() => {
 	ctx = testContext();
+	setAi(ctx.session);
 	vi.mocked(transcribe).mockClear();
 	URL.revokeObjectURL = vi.fn();
 });
@@ -59,6 +60,15 @@ describe('PhotoImport: Read with (#362 part 2)', () => {
 		expect(screen.getByText('AI is not available. Set it up in Settings → AI.')).toBeTruthy();
 		expect(screen.queryByRole('button', { name: 'Read offline' })).toBeNull();
 		await fireEvent.click(screen.getByRole('radio', { name: 'Offline' }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Read offline' }));
+		expect(transcribe).toHaveBeenCalledWith(1, 'p1', 'offline', undefined);
+	});
+
+	it('offers no AI engine without an AI key: the page is read offline, with no hint about AI', async () => {
+		setAi(ctx.session, false);
+		await pickPhoto('zh', caps('zh'));
+		expect(screen.queryByRole('radiogroup', { name: 'Read it with' })).toBeNull();
+		expect(screen.queryByText(/Settings → AI/)).toBeNull();
 		await fireEvent.click(screen.getByRole('button', { name: 'Read offline' }));
 		expect(transcribe).toHaveBeenCalledWith(1, 'p1', 'offline', undefined);
 	});

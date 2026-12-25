@@ -10,7 +10,10 @@
 	import { deviceStorage } from './applies';
 	import { availableDrills } from './drills';
 	import { AI_DRILLS, shownDrills } from './drillSwitches';
+	import { aiReady } from '#lib/features/aiReady.svelte.ts';
 	import { aiOn } from '#lib/features/index.ts';
+	import { listExercises } from './translation/api';
+	import { TRANSLATION_DRILL } from './translation/exercise';
 	import { loadPractice, type PracticeData } from './load';
 	import { drillSummary, roundOf, weakestRound } from './overview';
 	import PracticeList from './PracticeList.svelte';
@@ -28,22 +31,27 @@
 	const workspace = $derived(session.workspaces.current);
 	// The drills of the language, and the ones the workspace does not hide (`practiceDrills`, drillSwitches.ts): a
 	// hidden one is neither listed nor asked in the weakest round, but its own address (the mistake notebook's link)
-	// still opens its round. With the AI switch off the AI drills are not there at all, address included.
-	const ai = $derived(aiOn(session.features.list));
-	const every = $derived(
-		workspace === null
-			? []
-			: availableDrills(workspace.language, deviceStorage()).filter((d) => ai || !AI_DRILLS.includes(d.id))
+	// still opens its round. Without AI (the switch off or no AI key) the AI drills are not there at all, address included.
+	const ai = $derived(aiReady(session));
+	const applying = $derived(workspace === null ? [] : availableDrills(workspace.language, deviceStorage()));
+	const every = $derived(applying.filter((d) => ai || !AI_DRILLS.includes(d.id)));
+	// With the AI switch on but no AI key the translation exercises made before stay readable: the translation pages
+	// open (with no start controls, TranslatePage), the drill's round does not.
+	const pastTranslation = $derived(
+		!ai && aiOn(session.features.list) && applying.some((d) => d.id === TRANSLATION_DRILL)
 	);
 	const shown = $derived(workspace === null ? [] : shownDrills(every, workspace.settings));
 	// Every drill of the language hidden: the list says so, not that there are none.
 	const allHidden = $derived(shown.length === 0 && every.length > 0);
-	const route = $derived(
-		parsePracticeRoute(
+	const route = $derived.by(() => {
+		const parsed = parsePracticeRoute(
 			rest,
 			every.map((d) => d.id)
-		)
-	);
+		);
+		if (parsed.view !== 'list' || !pastTranslation) return parsed;
+		const past = parsePracticeRoute(rest, [TRANSLATION_DRILL]);
+		return past.view === 'translate' || past.view === 'exercise' ? past : parsed;
+	});
 	const drill = $derived(
 		route.view === 'drill' || route.view === 'drillWeakest' ? every.find((d) => d.id === route.drill) : undefined
 	);
@@ -75,12 +83,34 @@
 		);
 	});
 
+	// Without an AI key the list offers the translation exercises made before when there are any (asked only once the
+	// status says no key; none when it fails).
+	let pastExercises = $state(0);
+	$effect(() => {
+		const id = workspace?.id;
+		pastExercises = 0;
+		if (id === undefined || route.view !== 'list' || !pastTranslation || !session.ai.unavailable) return;
+		let live = true;
+		listExercises(id).then(
+			(list) => {
+				if (live) pastExercises = list.length;
+			},
+			() => {}
+		);
+		return () => {
+			live = false;
+		};
+	});
+
 	$effect(() => {
 		const ws = workspace;
 		const list = drills;
 		void rest;
 		void generation;
 		if (ws === null || translationView || examView) return;
+		// With the AI switch on, the drills hang on the AI status: wait for it, so a cold load does not load twice (once
+		// without the AI drills, again when the status says there is a key) and reset a round opened in between.
+		if (aiOn(session.features.list) && !session.ai.settled) return;
 		const mine = ++seq;
 		data = null;
 		error = '';
@@ -201,6 +231,7 @@
 			states={data.states}
 			{now}
 			exams={examLevels}
+			{pastExercises}
 		/>
 	{:else}
 		{#key `${rest}:${generation}`}

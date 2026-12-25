@@ -11,7 +11,8 @@ import {
 	type StarterProfile,
 	type StarterReview,
 	withArticle,
-	withGermanArticle
+	withGermanArticle,
+	withItalianArticle
 } from './starter';
 import type { ReviewGrade } from '#lib/studycore/types.ts';
 
@@ -95,6 +96,15 @@ describe('starter contract: a Spanish noun with its article (#207)', () => {
 			const attrs = 'grammar' in row && row.grammar !== undefined ? { grammar: row.grammar } : undefined;
 			const readings = 'ipa' in row && row.ipa !== undefined ? [{ type: 'ipa', value: row.ipa }] : [];
 			expect(withArticle({ language: 'es', written: row.written, readings, attrs })).toBe(row.reading);
+		});
+	}
+});
+
+describe('starter contract: an Italian noun with its article (Italian plan I7)', () => {
+	for (const row of fixture.itArticles) {
+		it(row.name, () => {
+			const attrs = { grammar: row.grammar };
+			expect(withItalianArticle({ language: 'it', written: row.written, readings: [], attrs })).toBe(row.reading);
 		});
 	}
 });

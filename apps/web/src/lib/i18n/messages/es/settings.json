@@ -300,8 +300,6 @@
 	"settings.audio.ai.listen": "Escuchar",
 	"settings.audio.ai.madeByAi": "Generado por IA: una voz de IA puede pronunciar mal alguna palabra de vez en cuando. Una grabación de un paquete de audio siempre tiene prioridad.",
 	"settings.audio.ai.model": "Modelo",
-	"settings.audio.ai.noKey": "Para usar una voz de IA, añade en los ajustes de IA una clave de API de un proveedor con voces (OpenAI o Google Gemini).",
-	"settings.audio.ai.openAi": "Abrir ajustes de IA",
 	"settings.audio.ai.playing": "Reproduciendo una oración de muestra…",
 	"settings.audio.ai.privacy": "Solo se envía a {provider} el texto que se va a pronunciar, con tu clave. No se envía nada más sobre ti ni sobre tu estudio.",
 	"settings.audio.ai.privacyServer": "Solo se envía a {provider} el texto que se va a pronunciar, con la clave de la administración. No se envía nada más sobre ti ni sobre tu estudio.",

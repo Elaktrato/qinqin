@@ -178,8 +178,9 @@ export function getAiProviders(): Promise<ProvidersResponse> {
 }
 
 /** GET /api/ai/status: the person's stored keys, models and active provider. */
-export function getAiStatus(): Promise<AiStatus> {
-	return api<AiStatus, 'GET /api/ai/status'>('/api/ai/status');
+export function getAiStatus(signal?: AbortSignal): Promise<AiStatus> {
+	if (signal === undefined) return api<AiStatus, 'GET /api/ai/status'>('/api/ai/status');
+	return api<AiStatus, 'GET /api/ai/status'>('/api/ai/status', { signal });
 }
 
 /** Stores the key (when given) and model for a provider, then returns the fresh status. */

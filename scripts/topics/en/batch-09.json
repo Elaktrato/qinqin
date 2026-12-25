@@ -19,7 +19,7 @@
   {"i":1209,"key":"quietly|adverb","form":"quietly"},
   {"i":1210,"key":"lend|verb","form":"lend"},
   {"i":1211,"key":"recommend|verb","form":"recommend"},
-  {"i":1212,"key":"daily|noun","form":"daily"},
+  {"i":1212,"key":"daily|adjective","form":"daily"},
   {"i":1213,"key":"wallet|noun","form":"wallet"},
   {"i":1214,"key":"classic|adjective","form":"classic"},
   {"i":1215,"key":"tradition|noun","form":"tradition"},
@@ -628,5 +628,8 @@
   {"i":1321,"t":["hobbies"],"n":"Fishing is taught as a hobby; animals is loose."},
   {"i":1337,"t":["food"],"n":"The spice and the vegetable, both taught as food."},
   {"i":1343,"t":["travel"],"n":"Going or living abroad is taught in the travel unit."}
+ ],
+ "round2": [
+  {"i":1212,"t":["time"],"by":["en-adjudicator"],"n":"rekeyed after the en-words main part-of-speech fix: the entry is now the adjective (every day), which the batch's teachers named as the time sense"}
  ]
 }

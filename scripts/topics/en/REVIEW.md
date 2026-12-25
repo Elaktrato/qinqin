@@ -33,8 +33,9 @@ the 162 words where they disagreed (`scripts/topics/reviewers.json`). Result: 3,
   words; loose qualities and actions on nouns (*stick*, *handle*, *symbol*, *powder*) went.
 - Fruit and vegetables are food only (*onion*, *garlic*, *olive*), as in the other languages.
 
-**Dictionary follow-ups** (the next English data build): the definitions the agents saw were wrong or missing for
-*Mr* (a radiation unit), *cafe* (a South African sense only), *ad* (the tennis sense), *blonde* (a film lamp), *CD*,
-*panda* (a priest); and the level forms *sum*, *fur*, *daily* and *submarine* resolve to a rare part of speech
-(determiner, preposition, noun, adjective). The englishpacks build now puts their usual one first; the labels of those
-four are rekeyed with the build that does.
+**Dictionary follow-ups**, fixed in the data build of data-2026-12-25.1: the definitions the agents saw were wrong or
+missing for *Mr* (a radiation unit), *cafe* (a South African sense only), *ad* (the tennis sense), *blonde* (a film
+lamp), *CD*, *panda* (a priest), which now have their everyday meaning first (`server/tools/englishpacks/gloss-overrides.tsv`);
+and the level forms *sum*, *fur*, *daily* and *submarine* resolved to a rare part of speech (determiner, preposition,
+noun, adjective). With that build they resolve to the usual one, so their labels are rekeyed (each batch's `round2`):
+*sum* stays numbers, *fur* is animals and clothing, *daily* time, *submarine* transport.

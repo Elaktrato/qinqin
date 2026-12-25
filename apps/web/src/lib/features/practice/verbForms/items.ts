@@ -8,7 +8,9 @@
 // different forms and the words the drill data leaves out (verbs said of no person: chover) are not asked.
 //
 // Spanish (#207, Spanish plan S6) is asked the same way from es-words' tables, with the six persons Spain teaches (yo,
-// tú, él, nosotros, vosotros, ellos), so a question offers up to six forms.
+// tú, él, nosotros, vosotros, ellos), so a question offers up to six forms. Italian (Italian plan I6) asks the present,
+// the imperfetto and the futuro semplice from it-words' tables with io, tu, lui/lei, noi, voi, loro, and leaves out its
+// pronominal verbs (chiamarsi), whose tables hold the forms without the pronoun.
 //
 // The items are spread as the case drill's: in the first pass each verb asks its own slot (the first verb the present's
 // eu, the next the present's tu, …), in the next pass each one slot further on.
@@ -20,7 +22,7 @@ import { GAP, stableOrder } from '../grammarData/drillData';
 import {
 	drillGloss,
 	romanceKey,
-	romanceSkipped,
+	romanceVerbSkipped,
 	type RomanceDrillData,
 	type RomancePerson,
 	type RomanceTense
@@ -50,7 +52,7 @@ type Slot = { tense: RomanceTense; person: RomancePerson };
 
 function verbItems(id: number, base: EntryBaseRow, data: RomanceDrillData): Map<string, DrillItem<VerbFormItemData>> {
 	const out = new Map<string, DrillItem<VerbFormItemData>>();
-	if (/[\s-]/u.test(base.written) || romanceSkipped(data, VERB_FORMS_DRILL, base.written)) return out;
+	if (/[\s-]/u.test(base.written) || romanceVerbSkipped(data, base.written)) return out;
 	const g = wordGrammarOf(base.attrs);
 	if (g !== null && g.pos !== null && g.pos !== 'verb') return out;
 	const table = parseConjugation(base.attrs.conjugation);

@@ -83,7 +83,6 @@
 	"journal.followup.waiting": "Vis dar laukiama atsakymo…",
 	"journal.followup.you": "Jūs",
 	"journal.gate.empty": "Pirmiausia ką nors parašykite",
-	"journal.gate.noKey": "Pridėkite API raktą skiltyje „Nustatymai → DI“",
 	"journal.gate.tooLong": "Kad įrašą būtų galima peržiūrėti, sutrumpinkite jį iki 5 000 simbolių",
 	"journal.ideas.from": "Gauta {date}",
 	"journal.ideas.get": "Gauti idėjų",

@@ -27,6 +27,7 @@
 	import {
 		hasInflection,
 		imperativePronounsOf,
+		negationOf,
 		inflectionOf,
 		pronounsOf,
 		pastAgreementOf,
@@ -107,6 +108,13 @@
 	// Spanish labels name the tense as Spain's grammar does (#207, Spanish plan S6: pretérito indefinido, not
 	// Portugal's pretérito perfeito); its imperative, gerund and participle have labels of their own too.
 	const spanish = $derived(primary === 'es');
+	// Italian names the imperative, the gerund and the participle with the same words (imperativo, gerundio,
+	// participio), so it takes the Spanish labels of those three.
+	const romanceNames = $derived(spanish || primary === 'it');
+	// Italian's negative imperative is non and the forms (non parlare): the tables list the forms alone.
+	const negation = $derived(negationOf(language));
+	const negated = (rows: readonly PersonForms[]): PersonForms[] =>
+		negation === '' ? [...rows] : rows.map((r) => ({ ...r, forms: r.forms.map((f) => `${negation} ${f}`) }));
 	const tenseLabel = (tense: Tense): string => tenseLabelOf(language, tense);
 </script>
 
@@ -231,7 +239,7 @@
 						<dl class="facts">
 							{#if c.imperative.length > 0}
 								<dt>
-									{spanish
+									{romanceNames
 										? t('entry.inflection.imperativeEs')
 										: portuguese
 											? t('entry.inflection.imperativePt')
@@ -241,15 +249,15 @@
 							{/if}
 							{#if c.negativeImperative.length > 0}
 								<dt>{t('entry.inflection.negativeImperative')}</dt>
-								<dd>{@render imperative(c.negativeImperative)}</dd>
+								<dd>{@render imperative(negated(c.negativeImperative))}</dd>
 							{/if}
 							{#if c.gerund.length > 0}
-								<dt>{spanish ? t('entry.inflection.gerundEs') : t('entry.inflection.gerund')}</dt>
+								<dt>{romanceNames ? t('entry.inflection.gerundEs') : t('entry.inflection.gerund')}</dt>
 								<dd>{@render forms(c.gerund)}</dd>
 							{/if}
 							{#if c.participle.length > 0}
 								<dt>
-									{spanish
+									{romanceNames
 										? t('entry.inflection.participleEs')
 										: portuguese
 											? t('entry.inflection.participlePt')

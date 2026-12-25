@@ -87,7 +87,7 @@ through their RSS or Atom feeds, in Chinese, Japanese, Korean, German, Russian, 
 
 ## A story from your words
 
-**Story** (a tile on the library page, `/reader/story`) has your AI provider write a short story around the words you
+**Story** (a tile on the library page, `/reader/story`, shown only when you have an AI key) has your AI provider write a short story around the words you
 review next, so you meet them in context before their cards come up.
 
 - The page lists up to 12 words: those of your reviewed cards, soonest due first (due now, then the next ones), one

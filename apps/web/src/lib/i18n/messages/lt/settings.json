@@ -300,8 +300,6 @@
 	"settings.audio.ai.listen": "Klausyti",
 	"settings.audio.ai.madeByAi": "Sukurta DI: DI balsas kartais gali neteisingai ištarti žodį. Įrašas iš garso paketo visada grojamas pirmiausia.",
 	"settings.audio.ai.model": "Modelis",
-	"settings.audio.ai.noKey": "Norėdami naudoti DI balsą, DI nustatymuose pridėkite teikėjo su balsais (OpenAI arba Google Gemini) API raktą.",
-	"settings.audio.ai.openAi": "Atidaryti DI nustatymus",
 	"settings.audio.ai.playing": "Grojamas pavyzdinis sakinys…",
 	"settings.audio.ai.privacy": "Teikėjui {provider}, naudojant jūsų raktą, siunčiamas tik tekstas, kurį reikia ištarti. Nieko kito apie jus ar jūsų mokymąsi nesiunčiama.",
 	"settings.audio.ai.privacyServer": "Teikėjui {provider}, naudojant jūsų administratoriaus raktą, siunčiamas tik tekstas, kurį reikia ištarti. Nieko kito apie jus ar jūsų mokymąsi nesiunčiama.",

@@ -5,9 +5,9 @@ flashcards. The drills of v0.9.0 are the conjugation trainer (Japanese verbs and
 and counters, tone pairs (Mandarin) and look-alike characters. Practice shows in the navigation once a drill applies
 to your workspace's language (today: Chinese, with tone pairs, hear the tones, measure words and look-alike characters,
 Japanese, with conjugation, counters, counter readings, hear the pitch and look-alike characters, German, with
-[der, die or das](#der-die-or-das-german), [cases, plurals, adjective endings, separable verbs and word order](#german-grammar-drills), [conjugation](#conjugation-in-german-spanish-portuguese-russian-and-lithuanian) and translation, Russian, with
+[der, die or das](#der-die-or-das-german), [cases, plurals, adjective endings, separable verbs and word order](#german-grammar-drills), [conjugation](#conjugation-in-german-spanish-portuguese-russian-lithuanian-and-italian) and translation, Russian, with
 [noun gender, aspect pairs and case endings](#russian-grammar-drills), conjugation and translation, Portuguese, with [noun gender, plurals and verb forms](#portuguese-grammar-drills), conjugation and translation, Spanish, with
-[noun gender, plurals and verb forms](#spanish-grammar-drills), conjugation and translation, Lithuanian with conjugation and translation, Malay, with [verb prefixes and counting words](#malay-grammar-drills) and translation, Korean, with [particles, polite forms and numbers](#korean-drills), [conjugation](#conjugation-in-korean) and translation, and Chinese, Japanese, German, Spanish, Korean, Russian, Portuguese, Lithuanian and Malay
+[noun gender, plurals and verb forms](#spanish-grammar-drills), conjugation and translation, Italian, with [noun gender, plurals and verb forms](#italian-grammar-drills), conjugation and translation, Lithuanian with conjugation and translation, Malay, with [verb prefixes and counting words](#malay-grammar-drills) and translation, Korean, with [particles, polite forms and numbers](#korean-drills), [conjugation](#conjugation-in-korean) and translation, and Chinese, Japanese, German, Spanish, Korean, Russian, Portuguese, Lithuanian and Malay
 with [sentence dictation](#sentence-dictation), and Korean, German, Russian, Spanish, Portuguese and Japanese with
 [sound pairs](#sound-pairs), and Chinese, Japanese, German, Spanish, Portuguese, Russian, Korean, English,
 Lithuanian and Malay with [similar words](#similar-words), and Chinese, Japanese and German with
@@ -129,7 +129,7 @@ through its forms.
   JMdict's part of speech, so a dictionary without parts of speech gives no conjugation items. The forms were reviewed
   by agents acting as Japanese teachers, not yet by a person.
 
-### Conjugation in German, Spanish, Portuguese, Russian and Lithuanian
+### Conjugation in German, Spanish, Portuguese, Russian, Lithuanian and Italian
 
 In these workspaces **Conjugation** drills the verbs you study, read from their conjugation tables (the ones the word
 page shows; a verb without a table is not asked), then up to 500 verbs you marked known without a card. Each verb has an item per **tense** you switch on in Settings →
@@ -142,6 +142,7 @@ Study → More study options → Conjugation; at the start these are on:
 | Portuguese | present, preterite (pretérito perfeito) | imperfect, future, conditional, present, imperfect and future subjunctive |
 | Russian | present, future (a perfective verb's), past | |
 | Lithuanian | present, past, future | past frequentative, conditional |
+| Italian | present, imperfect (imperfetto), future (futuro semplice) | past historic (passato remoto), conditional, present and imperfect subjunctive |
 
 Within a tense the questions take turns through its persons (European Portuguese vós is never asked; Spanish asks
 vosotros). A **new** item, or one you just got wrong, shows a form (hablaste) and asks whose it is: tap the pronoun
@@ -149,7 +150,7 @@ vosotros). A **new** item, or one you just got wrong, shows a form (hablaste) an
 answer names both). After that you **type the form** for
 the pronoun shown (tú ___) and press Enter or **Check**; **Show choices** offers up to four forms, one per spelling (Hard when right). Case,
 extra spaces and a final full stop do not count. Russian stress marks are optional and е is right for ё; Lithuanian
-accent marks are optional too. Spanish and Portuguese accents are spelling, so hablo is not habló. Where a cell has
+accent marks are optional too. Spanish, Portuguese and Italian accents are spelling, so hablo is not habló and parlo is not parlò. Where a cell has
 two forms (Lithuanian einame and einam), the second is right and the answer names the first.
 
 German has tables only for the verbs of the German Wiktionary dictionary (German with Croatian meanings), so a German
@@ -239,7 +240,10 @@ Japanese teachers, not yet by a person.
 ## Translation (Chinese, Japanese, German, Russian and Portuguese)
 
 **Translation** (#307) asks you to translate a sentence into the language you study and has your own AI check it
-(Settings → AI; the [journal's](Journal-and-AI) explanation language and guidance apply). The **Translation** row on the Practice page opens
+(Settings → AI; the [journal's](Journal-and-AI) explanation language and guidance apply). Without an AI key the drill is
+left out of Practice, the drill settings, the mistake notebook and the study page; the exercises made before stay readable:
+while there are any, Practice shows a plain **Translation** row (**Your exercises** and how many) that opens their list,
+with no way to start a new exercise or the drill's round. With an AI key the **Translation** row on the Practice page opens
 the exercise page, **Translate a sentence**:
 
 - Under **Sentences from**, choose a sentence from three sources: **Tatoeba sentences** (English translations of the Tatoeba example
@@ -411,6 +415,36 @@ Latin America's (tomar is not shown as "chiefly Latin America"). The articles, p
 `apps/web/src/lib/features/practice/grammarData/es.json` (CC BY-SA 4.0), reviewed by AI agents acting as native teachers
 of the Spanish of Spain (`REVIEW-es.md`), not yet by a person; the words, their forms and meanings come from your
 Spanish dictionary (`es-words`).
+
+## Italian grammar drills
+
+The same three drills for an Italian workspace (standard Italian), built from the words of your cards.
+
+- **Noun gender** shows a noun you study and two buttons with the articles it would take: **il** or **la**, **lo** or
+  **la** before s + consonant, z, gn and the like (lo studente), and **un** or **un'** where both definite articles
+  would be l' (acqua). After the answer the noun is shown with its article (l'acqua, lo studente). Loanwords that
+  begin with h, w, y, k, j or x, nouns beginning with ps, pn or gn and abbreviations (SMS, said l'SMS) are not
+  asked, as their article varies; nor are
+  nouns used only in the plural (soldi), nouns whose gender changes the meaning (il fine, la fine), person nouns used
+  for both sexes (il or la medico), months and words the dictionary also lists as nouns (lunga).
+- **Plurals** shows a noun you study whose plural is not just -o to -i, -a to -e or -e to -i, with its article
+  (l'amico), and asks its plural (gli ___) among three or four forms: -ci or -chi (amici, laghi), -che or -ce
+  (amiche), -cie or -ce (camicie, arance), -i or -ii (negozi, zii), a masculine noun in -a (problemi), the nouns that
+  do not change (le città, i film) and irregular plurals (gli uomini, le uova). The wrong choices keep the noun's
+  gender (amichi, not the feminine amiche; il duca, i duchi, not duche). Loanwords stay unchanged (i manager), so one
+  whose dictionary lists an English plural is not asked; nor are nouns used only in the plural, abbreviations,
+  shortened forms (il signor, po'), nouns with two accepted plurals, and the uncountable nouns the word list names
+  (il coraggio, il nord, lo stress).
+- **Verb forms** shows a verb you study, a tense (present, imperfetto, futuro semplice) and a person (io ___, tu ___,
+  lui/lei ___, noi ___, voi ___, loro ___), and you choose the form among the tense's six forms. The lui form is also
+  the form of lei and the formal Lei. Verbs said of no person (piovere), verbs used in the third person (succedere,
+  bastare) and pronominal verbs (chiamarsi, andarsene, esservi) are left out.
+
+The meaning shown under a word is its first one that the dictionary does not label archaic, obsolete or dated. The
+person cues and word lists are in `apps/web/src/lib/features/practice/grammarData/it.json` (CC BY-SA 4.0), reviewed by
+AI agents acting as native teachers of Italian (`REVIEW-it.md`), not yet by a person; the articles follow the noun's
+first sound (`italianArticles.ts`); the words, their forms and meanings come from your Italian dictionary
+(`it-words`).
 
 ## Malay grammar drills
 

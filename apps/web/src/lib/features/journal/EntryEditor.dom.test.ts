@@ -2,7 +2,7 @@ import { StudyDays } from '#lib/time/studyDays.ts';
 import { studyDay as studyDayOf } from '#lib/time/studyDay.ts';
 /** One rule object, as the session's StudyDays caches it. */
 const SHARED_DAY = studyDayOf([]);
-import { testContext, type TestContext } from '#lib/testing/context.ts';
+import { setAi, testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { JournalEntry, Review } from './types';
@@ -49,6 +49,7 @@ beforeEach(() => {
 let ctx: TestContext = testContext();
 beforeEach(() => {
 	ctx = testContext();
+	setAi(ctx.session);
 });
 
 const text = '我昨天去学校。';
@@ -100,7 +101,6 @@ async function renderEditor(over: Record<string, unknown> = {}) {
 			entryId: 'e1',
 			initialTitle: '',
 			aiAvailable: true,
-			aiBanner: null,
 			language: 'zh',
 			...over
 		},
@@ -119,9 +119,13 @@ describe('EntryEditor in three columns (#103)', () => {
 		expect(screen.getByLabelText('Entry')).toBeTruthy();
 	});
 
-	it('renders one review hint and tags the entry field with the study lang', async () => {
+	it('without an AI key shows no Review, Ideas or hint, and tags the entry field with the study lang', async () => {
+		setAi(ctx.session, false);
 		await renderEditor({ aiAvailable: false });
-		expect(document.querySelectorAll('#review-hint')).toHaveLength(1);
+		expect(screen.queryByRole('button', { name: 'Review' })).toBeNull();
+		expect(screen.queryByRole('button', { name: 'Ideas' })).toBeNull();
+		expect(document.querySelectorAll('#review-hint')).toHaveLength(0);
+		expect(screen.queryByRole('link', { name: /AI settings/ })).toBeNull();
 		expect(screen.getByLabelText('Entry').getAttribute('lang')).toBe('zh-Hans');
 	});
 

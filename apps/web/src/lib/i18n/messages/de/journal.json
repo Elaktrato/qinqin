@@ -83,7 +83,6 @@
 	"journal.followup.waiting": "Die Antwort steht noch aus…",
 	"journal.followup.you": "Du",
 	"journal.gate.empty": "Schreib zuerst etwas",
-	"journal.gate.noKey": "Füge unter Einstellungen → KI einen API-Schlüssel hinzu",
 	"journal.gate.tooLong": "Kürze den Eintrag auf 5.000 Zeichen, um ihn durchsehen zu lassen",
 	"journal.ideas.from": "Vom {date}",
 	"journal.ideas.get": "Ideen holen",

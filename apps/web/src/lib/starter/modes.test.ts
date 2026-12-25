@@ -101,7 +101,7 @@ describe('study modes (Setup step 4)', () => {
 	it('writes the areas, Practice while a drill is on, the card types and each language’s drills', () => {
 		const modes = setupModes(['zh', 'ja'], every);
 		const goals: Goal[] = ['words'];
-		const choice = modeChoice(modes, goals, { 'drill:translation': true, 'area:stats': false });
+		const choice = modeChoice(modes, goals, { 'drill:translation': true, 'area:stats': false }, true);
 		expect(choice.areas).toEqual({
 			reader: false,
 			journal: false,
@@ -139,26 +139,34 @@ describe('study modes (Setup step 4)', () => {
 
 	it('AI starts on whatever the goals, and the learner’s own switch wins', () => {
 		const zh = setupModes(['zh'], every);
-		expect(modeChoice(zh, [], {}).areas.ai).toBe(true);
-		expect(modeChoice(zh, ['listening'], { [AI_MODE]: false }).areas.ai).toBe(false);
+		expect(modeChoice(zh, [], {}, true).areas.ai).toBe(true);
+		expect(modeChoice(zh, ['listening'], { [AI_MODE]: false }, true).areas.ai).toBe(false);
 		// AI off still writes the AI drills as the goals say (Practice hides them while AI is off).
-		expect(modeChoice(zh, ['words'], { [AI_MODE]: false }).drills('zh').translation).toBe(false);
-		expect(modeChoice(zh, ['reading'], {}).drills('zh').translation).toBe(true);
+		expect(modeChoice(zh, ['words'], { [AI_MODE]: false }, true).drills('zh').translation).toBe(false);
+		expect(modeChoice(zh, ['reading'], {}, true).drills('zh').translation).toBe(true);
 		// Nor do they keep Practice on: Reading's only Chinese drill is translation.
-		expect(modeChoice(zh, ['reading'], { [AI_MODE]: false }).areas.practice).toBe(false);
-		expect(modeChoice(zh, ['reading'], {}).areas.practice).toBe(true);
+		expect(modeChoice(zh, ['reading'], { [AI_MODE]: false }, true).areas.practice).toBe(false);
+		expect(modeChoice(zh, ['reading'], {}, true).areas.practice).toBe(true);
+	});
+
+	it('without an AI key the AI drills do not keep Practice on, and AI stays as the learner set it', () => {
+		const zh = setupModes(['zh'], every);
+		expect(modeChoice(zh, ['reading'], {}, false).areas.practice).toBe(false);
+		expect(modeChoice(zh, ['reading'], {}, false).areas.ai).toBe(true);
+		expect(modeChoice(zh, ['reading'], {}, false).drills('zh').translation).toBe(true);
+		expect(modeChoice(zh, ['words'], {}, false).areas.practice).toBe(true);
 	});
 
 	it('a stored Practice switch wins over the drills', () => {
 		const zh = setupModes(['zh'], every);
-		expect(modeChoice(zh, ['words'], { 'area:practice': false }).areas.practice).toBe(false);
+		expect(modeChoice(zh, ['words'], { 'area:practice': false }, true).areas.practice).toBe(false);
 	});
 
 	it('Practice is off when no drill is on, and not written when no drill applies', () => {
 		const zh = setupModes(['zh'], every);
-		expect(modeChoice(zh, ['writing'], { 'drill:look-alikes': false }).areas.practice).toBe(false);
+		expect(modeChoice(zh, ['writing'], { 'drill:look-alikes': false }, true).areas.practice).toBe(false);
 		// Sentence dictation applies to every profiled language: only an unprofiled one has no drill.
 		const fr = setupModes(['nl'], every);
-		expect('practice' in modeChoice(fr, ['words'], {}).areas).toBe(false);
+		expect('practice' in modeChoice(fr, ['words'], {}, true).areas).toBe(false);
 	});
 });

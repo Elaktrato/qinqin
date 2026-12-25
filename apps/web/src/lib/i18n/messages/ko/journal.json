@@ -83,7 +83,6 @@
 	"journal.followup.waiting": "아직 답을 기다리는 중…",
 	"journal.followup.you": "나",
 	"journal.gate.empty": "먼저 내용을 써 주세요",
-	"journal.gate.noKey": "‘설정 → AI’에서 API 키를 추가해 주세요",
 	"journal.gate.tooLong": "첨삭을 받으려면 일기를 5,000자 이하로 줄여 주세요",
 	"journal.ideas.from": "{date}에 생성",
 	"journal.ideas.get": "아이디어 받기",

@@ -83,7 +83,6 @@
 	"journal.followup.waiting": "Odgovor još nije stigao…",
 	"journal.followup.you": "Ti",
 	"journal.gate.empty": "Najprije nešto napiši",
-	"journal.gate.noKey": "Dodaj API ključ u „Postavke → AI“",
 	"journal.gate.tooLong": "Za osvrt skrati zapis na 5.000 znakova",
 	"journal.ideas.from": "Datum: {date}",
 	"journal.ideas.get": "Predloži ideje",

@@ -1,7 +1,8 @@
 // AI voices (#301), on a 360 px phone, with the server's fake provider and the learner's own key: Settings →
 // Workspaces → Audio has the AI voice switched off by default; switching it on picks the provider with voices, says
 // what is sent and kept, plays a sample (made once, then from the cache) and clears the AI audio. A listening card on
-// a device without a voice speaks with the AI voice instead of saying it has no sound.
+// a device without a voice speaks with the AI voice instead of saying it has no sound. Without an AI key the AI voice
+// is not offered at all.
 
 import type { Page } from '@playwright/test';
 import { expect, seedRandom, test, type Learner } from '../support/fixtures';
@@ -75,12 +76,16 @@ test('the AI voice is off by default; switched on it plays a sample from the lea
 	expect((await usage(learner)).clips).toBe(0);
 });
 
-test('without a key for a provider with voices, the AI voice points to the AI settings', async ({ page, learner }) => {
-	await openAudioSettings(page);
-	await expect(page.getByText(/add an API key for a provider with voices/)).toBeVisible();
-	await expect(page.getByRole('link', { name: 'Open AI settings' })).toHaveAttribute('href', '/settings?tab=ai');
-	await expect(page.getByRole('checkbox', { name: 'Use an AI voice where there is no recording' })).toBeDisabled();
-	await expectNoSidewaysScroll(page, 'the AI voice settings without a key');
+test('without an AI key the AI voice is not offered, and nothing points to the AI settings', async ({
+	page,
+	learner
+}) => {
+	await page.goto('/settings?tab=sound');
+	await expect(page.getByTestId('speaking-settings')).toBeVisible();
+	await expect(page.getByRole('heading', { name: 'AI voice' })).toHaveCount(0);
+	await expect(page.getByRole('checkbox', { name: 'Use an AI voice where there is no recording' })).toHaveCount(0);
+	await expect(page.getByRole('link', { name: 'Open AI settings' })).toHaveCount(0);
+	await expectNoSidewaysScroll(page, 'the sound settings without an AI key');
 	expect((await usage(learner)).clips).toBe(0);
 });
 

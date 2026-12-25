@@ -36,14 +36,25 @@ const TENSE_LABEL_ES: Partial<Record<Tense, () => string>> = {
 	'future-subjunctive': () => t('entry.inflection.tense.futureSubjunctiveEs')
 };
 
+// Italian labels name the tense as Italy's grammar does (Italian plan I6: passato remoto, futuro semplice).
+const TENSE_LABEL_IT: Partial<Record<Tense, () => string>> = {
+	present: () => t('entry.inflection.tense.presentIt'),
+	preterite: () => t('entry.inflection.tense.preteriteIt'),
+	imperfect: () => t('entry.inflection.tense.imperfectIt'),
+	future: () => t('entry.inflection.tense.futureIt'),
+	conditional: () => t('entry.inflection.tense.conditionalIt'),
+	'present-subjunctive': () => t('entry.inflection.tense.presentSubjunctiveIt'),
+	'imperfect-subjunctive': () => t('entry.inflection.tense.imperfectSubjunctiveIt')
+};
+
 /**
  * tenseLabel: a tense's name for a study language. The German simple past keeps its German name (Präteritum), another
  * language's past is just the past; Portuguese names its present and future as Portugal's grammar does (#736).
  */
 export function tenseLabel(language: string, tense: Tense): string {
 	const primary = primaryLanguage(language);
-	const es = primary === 'es' ? TENSE_LABEL_ES[tense] : undefined;
-	if (es !== undefined) return es();
+	const own = primary === 'es' ? TENSE_LABEL_ES[tense] : primary === 'it' ? TENSE_LABEL_IT[tense] : undefined;
+	if (own !== undefined) return own();
 	if (tense === 'past' && primary !== 'de') return t('entry.inflection.tense.pastPlain');
 	if (primary === 'pt' && tense === 'present') return t('entry.inflection.tense.presentPt');
 	if (primary === 'pt' && tense === 'future') return t('entry.inflection.tense.futurePt');

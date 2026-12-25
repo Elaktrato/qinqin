@@ -75,6 +75,14 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   fill-the-gap practice and, where the word order is fixed, word-order practice. The French of France is taught;
   Belgian and Swiss forms are named as regional. Written for qinqin by an AI model and reviewed by agents
   acting as native teachers; no person has reviewed them yet.
+- **Italian Starter words.** Starter mode now covers Italian: 150 everyday words with pictures, each starting as a
+  picture with the word and its article (il gatto, lo zaino, l'acqua), so you learn the gender with the noun. Chosen and
+  reviewed by agents acting as teachers of Italian.
+- **Italian practice drills.** Practice in an Italian workspace gets Noun gender (il or la, lo or la, un or un' by the
+  noun's first sound), Plurals (amici, amiche, camicie, problemi, città, uomini), Verb forms (present, imperfetto and
+  futuro semplice) and the conjugation trainer (present, imperfetto and futuro on at the start; passato remoto,
+  condizionale and congiuntivo to switch on). The word page names the Italian tenses (passato remoto, futuro semplice)
+  and writes the negative imperative with non. The word lists were reviewed by agents acting as native teachers.
 - **English dictionary packs.** English can be installed as a study language with about 90,000 words: British spelling
   and Received Pronunciation IPA, American words and spellings labelled ("American spelling · in Britain: colour")
   with the American IPA beside the British one, English definitions, German and Croatian meanings, and a form index
@@ -99,7 +107,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **English levels.** About 6,000 English words placed at estimated levels ≈ A1 to B2 (not an official CEFR list:
   qinqin's own estimate, made by agents acting as teachers of British English) give an English workspace level decks
   under Ready-made decks and a level check (`en-levels`, bundled). The English packs move to the `data-2026-12-25`
-  release, with the everyday meaning first in German and Croatian.
+  release, with the everyday meaning first in German and Croatian; the dictionary packs then to `data-2026-12-25.1`,
+  with the meaning fixes of the deck, course and topic reviews (British senses first, a word's usual part of speech
+  first: *daily*, *fur*, *sum*, *submarine*).
 - **English course.** A course of British English for German and Croatian speakers, from the first sounds (th, w and
   v, vowel length, the British r, stress and weak forms) to about B1: 39 units with every A1–B1 grammar lesson and a
   short reading text in each, translated into German and Croatian. Reviewed by agents acting as teachers, not yet by
@@ -178,6 +188,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   the SNS, residence papers, renting, the bank and bills; explained in English and German). The keigo course gains
   two units: internal email and chat, and 報連相 with seating order (上座・下座). Reviewed by agents acting as native
   teachers, not yet by a person.
+- **Two Japanese wordplay and fiction courses.** **Role language in Japanese fiction** (役割語, N4–N3): how old
+  professors (わしは…じゃ), young ladies (〜ですわ), samurai (拙者…でござる), tough guys and dialect characters talk in
+  manga, anime and games, always beside what a real person says. **Number wordplay** (語呂合わせ): reading numbers as
+  words, from 4649 (よろしく) and 39 (サンキュー) to the days of the year, phone numbers, old pager codes and the
+  mnemonics for history dates and √2. Reviewed by agents acting as native teachers, not yet by a person.
 - **Dictionary corrections are shared under CC BY-SA 4.0** when the corrected dictionary is not itself share-alike
   (it was CC BY 4.0). A correction of a share-alike dictionary such as CC-CEDICT keeps that dictionary's licence.
 - **Travel courses.** Japanese, Chinese, Spanish, German, Korean, European Portuguese, Russian, Lithuanian and Malay
@@ -535,6 +550,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   as added.
 
 ## Fixes
+
+- **AI features show only when you have an AI key.** The AI buttons, panels and drills (journal review, ideas and
+  *Talk it through*, follow-up questions, AI examples and sentence translations, the comprehension check, stories from
+  your words, the translation drill, the exam tutor, the weekly coach's note, AI photo and PDF reading, automatic
+  subtitles, the AI voice and **Check if it was understood**) are left out until you have a key: your own, or one
+  your administrator provides. They no longer show with a "set up a key in Settings → AI" hint; Settings → AI, where a
+  key is added, is always there, and what the AI made before stays.
 
 - **Copy text in the Reader on a phone.** Selecting text with a finger opened the lookup straight away, which took
   the selection away, so nothing could be copied. A finger selection now stays selected, with a bar at the foot of the

@@ -10,7 +10,7 @@
 	import { importText } from '#lib/api/library.ts';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { useApp, useSession } from '#lib/context/context.ts';
-	import { aiOn } from '#lib/features/index.ts';
+	import { aiReady } from '#lib/features/aiReady.svelte.ts';
 	import { bookPhotoStore, deviceIndexedDB } from '#lib/features/reader/bookPhotos.ts';
 	import { bookHref } from '#lib/features/reader/route.ts';
 	import PhotoPick from '#lib/ui/PhotoPick.svelte';
@@ -52,8 +52,8 @@
 	let readSeq = 0;
 
 	let engine = $state<Engine>('offline');
-	// With the learner's AI switch off (Settings → Features) only the offline reader is offered.
-	const ai = $derived(aiOn(session.features.list));
+	// Without AI (the switch off or no AI key, aiReady) only the offline reader is offered.
+	const ai = $derived(aiReady(session));
 	$effect(() => {
 		if (!ai) engine = 'offline';
 	});

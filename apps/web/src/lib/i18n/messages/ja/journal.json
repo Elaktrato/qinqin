@@ -83,7 +83,6 @@
 	"journal.followup.waiting": "回答を待っています…",
 	"journal.followup.you": "あなた",
 	"journal.gate.empty": "先に何か書いてください",
-	"journal.gate.noKey": "「設定 → AI」でAPIキーを追加してください",
 	"journal.gate.tooLong": "添削するには日記を5,000文字以内にしてください",
 	"journal.ideas.from": "{date}のアイデア",
 	"journal.ideas.get": "アイデアをもらう",

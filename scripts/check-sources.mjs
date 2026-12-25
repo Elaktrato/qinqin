@@ -121,6 +121,8 @@ export const PROJECT_PACKS = [
 	'lt-travel',
 	'ms-travel',
 	'ja-culture',
+	'ja-yakuwarigo',
+	'ja-goroawase',
 	'zh-culture',
 	'zh-business',
 	'es-culture',

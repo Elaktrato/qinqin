@@ -300,8 +300,6 @@
 	"settings.audio.ai.listen": "Poslušaj",
 	"settings.audio.ai.madeByAi": "Izradio AI: AI glas ponekad može pogrešno izgovoriti riječ. Snimka iz zvučnog paketa uvijek ima prednost.",
 	"settings.audio.ai.model": "Model",
-	"settings.audio.ai.noKey": "Za AI glas dodaj u AI postavkama API ključ pružatelja usluge s glasovima (OpenAI ili Google Gemini).",
-	"settings.audio.ai.openAi": "Otvori AI postavke",
 	"settings.audio.ai.playing": "Reprodukcija primjera rečenice…",
 	"settings.audio.ai.privacy": "Pružatelju {provider} šalje se samo tekst za izgovor, s tvojim ključem. Ništa drugo o tebi ni o tvom učenju ne šalje se.",
 	"settings.audio.ai.privacyServer": "Pružatelju {provider} šalje se samo tekst za izgovor, s ključem tvoje administracije. Ništa drugo o tebi ni o tvom učenju ne šalje se.",

@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, describe, expect, it } from 'vitest';
 import { textHash } from '../textHash';
-import { testContext } from '#lib/testing/context.ts';
+import { setAi, testContext } from '#lib/testing/context.ts';
 import FollowupThread from './FollowupThread.svelte';
 import source from './FollowupThread.svelte?raw';
 import { FollowupsState, type FollowupsIo } from './followupsState.svelte';
@@ -76,7 +76,6 @@ const props = {
 	kind: 'mistake' as const,
 	currentText: TEXT,
 	available: true,
-	banner: null,
 	studyLang: 'zh-Hans',
 	explanationLang: 'en'
 };
@@ -105,10 +104,20 @@ describe("FollowupThread with the learner's AI switch off", () => {
 	});
 });
 
+/** A signed-in context whose person has an AI key (aiReady). */
+function withAi(available = true): Map<unknown, unknown> {
+	const ctx = testContext();
+	setAi(ctx.session, available);
+	return ctx.context;
+}
+
 describe('FollowupThread (#298)', () => {
 	it('asks, shows the answer as text marked as AI, keeps focus in the field and offers Not a mistake', async () => {
 		const fu = state();
-		render(FollowupThread, { ...props, state: fu, providerNames: new Map([['anthropic', 'Anthropic']]) });
+		render(FollowupThread, {
+			props: { ...props, state: fu, providerNames: new Map([['anthropic', 'Anthropic']]) },
+			context: withAi()
+		});
 		await fireEvent.click(screen.getByRole('button', { name: 'Ask' }));
 		const field = screen.getByRole('textbox', { name: 'Your question' });
 		await waitFor(() => expect(document.activeElement).toBe(field));
@@ -136,7 +145,7 @@ describe('FollowupThread (#298)', () => {
 					(resolve) => (finish = () => resolve(answeredDoc(body.annotationId, body.turnId)))
 				)
 		});
-		render(FollowupThread, { ...props, state: fu });
+		render(FollowupThread, { props: { ...props, state: fu }, context: withAi() });
 		await fireEvent.click(screen.getByRole('button', { name: 'Ask' }));
 		const field = screen.getByRole('textbox', { name: 'Your question' }) as HTMLTextAreaElement;
 		await fireEvent.input(field, { target: { value: 'Why?' } });
@@ -150,18 +159,19 @@ describe('FollowupThread (#298)', () => {
 	it('marks an answer about an older version of the text; a suggestion has no Not a mistake', async () => {
 		const fu = state();
 		fu.set(answeredDoc('a1', 't1', 'an older text'));
-		render(FollowupThread, { ...props, kind: 'suggestion', state: fu });
+		render(FollowupThread, { props: { ...props, kind: 'suggestion', state: fu }, context: withAi() });
 		expect(screen.getByText(/About an earlier version of the entry/)).toBeTruthy();
 		expect(screen.queryByRole('button', { name: 'Not a mistake' })).toBeNull();
 		expect(screen.getByRole('button', { name: /Ask \(1 question\)/ })).toBeTruthy();
 	});
 
-	it('without a key Ask says why and links to the settings', async () => {
+	it('without a key keeps the answers readable, with no Ask, hint or settings link', async () => {
 		const fu = state();
-		render(FollowupThread, { ...props, available: false, state: fu });
-		await fireEvent.click(screen.getByRole('button', { name: 'Ask' }));
-		expect(screen.getByText('Add an API key in Settings → AI')).toBeTruthy();
-		expect(screen.getByRole('link', { name: 'Open Settings → AI' })).toBeTruthy();
+		fu.set(answeredDoc('a1', 't1'));
+		render(FollowupThread, { props: { ...props, state: fu }, context: withAi(false) });
+		expect(screen.getByText('Yes, <b>both</b> work.')).toBeTruthy();
+		expect(screen.queryByRole('button', { name: /^Ask/ })).toBeNull();
+		expect(screen.queryByRole('link', { name: 'Open Settings → AI' })).toBeNull();
 	});
 
 	it('renders model text only as text', () => {

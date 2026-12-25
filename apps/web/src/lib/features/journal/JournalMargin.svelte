@@ -67,7 +67,6 @@
 			kind={correction.kind}
 			currentText={ask.textOf(correction.annotation.id)}
 			available={ask.available}
-			banner={ask.banner}
 			providerNames={ask.providerNames}
 			{studyLang}
 			{explanationLang}

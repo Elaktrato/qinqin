@@ -2,11 +2,10 @@
 	// Your week's coach (coach.ts, docs/contracts/weekly/ "The coach"): at the end of the current week, a short plan
 	// for next week, each point with where to act on it. With an AI provider, "Write it up with AI" turns the same
 	// points into a short note in the interface language (nothing stored; it is gone with the page).
-	import { getAiStatus } from '#lib/api/ai.ts';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { writeCoachNote, type CoachNote } from '#lib/api/coach.ts';
 	import { useSession } from '#lib/context/context.ts';
-	import { aiOn } from '#lib/features/index.ts';
+	import { aiReady } from '#lib/features/aiReady.svelte.ts';
 	import { getLanguage, t } from '#lib/i18n/index.ts';
 	import { onStudyChange, touches } from '#lib/studycore/data.ts';
 	import Button from '#lib/ui/Button.svelte';
@@ -21,7 +20,6 @@
 	const features = $derived(session.features.status === 'ready' ? session.features.list : []);
 
 	let lines = $state.raw<CoachLine[] | null>(null);
-	let available = $state(false);
 	let note = $state.raw<CoachNote | null>(null);
 	let writing = $state(false);
 	let error = $state('');
@@ -83,12 +81,6 @@
 			offWrite();
 		};
 	});
-	$effect(() => {
-		getAiStatus().then(
-			(s) => (available = s.available),
-			() => (available = false) // signed out, offline or an old server: no button
-		);
-	});
 
 	async function write(): Promise<void> {
 		const ws = workspace;
@@ -133,7 +125,7 @@
 				</figure>
 			{/if}
 		</div>
-		{#if note === null && available && aiOn(session.features.list)}
+		{#if note === null && aiReady(session)}
 			<div>
 				<Button busy={writing} onclick={() => void write()}>
 					{writing ? t('weekly.coach.writing') : t('weekly.coach.write')}
