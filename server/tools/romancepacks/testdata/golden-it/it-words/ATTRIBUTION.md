@@ -6,5 +6,5 @@ Italian words with their part of speech, gender, plural and feminine forms, conj
 - Credit: English Wiktionary contributors (https://en.wiktionary.org), via kaikki.org's wiktextract extract (https://kaikki.org); German Wiktionary contributors (https://de.wiktionary.org), via kaikki.org's wiktextract extract (https://kaikki.org)
 - English Wiktionary extract: https://kaikki.org/dictionary/Italian/ (141736 bytes, sha256 525df6591aae74e5324891afc18b42041719d3f9b59b2891ac89d1e6d2ed2c2b)
 - German Wiktionary extract: https://kaikki.org/dewiktionary/Italienisch/ (13598 bytes, sha256 4460cceeec3ee78839ad2855767eeb5115c2e830fbfe508a48e6e7e5e7963628)
-- 61 entries (common 59, regional 2)
+- 58 entries (common 56, regional 2)
 - Built by server/tools/romancepacks (docs/wiki/Data-and-licences.md).

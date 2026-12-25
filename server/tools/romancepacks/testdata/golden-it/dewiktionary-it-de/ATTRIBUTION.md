@@ -5,5 +5,5 @@ The German meanings of Italian words from [German Wiktionary](https://de.wiktion
 - Licence: CC BY-SA 4.0 (see LICENSE)
 - Credit: German Wiktionary contributors (https://de.wiktionary.org), via kaikki.org's wiktextract extract (https://kaikki.org)
 - German Wiktionary extract: https://kaikki.org/dewiktionary/Italienisch/ (13598 bytes, sha256 4460cceeec3ee78839ad2855767eeb5115c2e830fbfe508a48e6e7e5e7963628)
-- 33 words with 84 senses, and 0 other spellings with the line naming their headword
+- 34 words with 84 senses, and 0 other spellings with the line naming their headword
 - Built by server/tools/romancepacks (docs/wiki/Data-and-licences.md).

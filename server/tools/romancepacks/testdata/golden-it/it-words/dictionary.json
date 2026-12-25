@@ -57,9 +57,6 @@
     {"written":"c'","key":"c'|conjunction","kind":"word","pos":["conjunction"],"attrs":{"grammar":"{\"pos\":\"other\"}"}},
     {"written":"c'","key":"c'|pronoun","kind":"word","pos":["pronoun"],"attrs":{"grammar":"{\"pos\":\"other\"}"}},
     {"written":"da'","key":"da'|contraction","kind":"word","pos":["contraction"],"readings":[{"type":"ipa","value":"/da/"}],"attrs":{"grammar":"{\"pos\":\"other\"}","variety":"regional"}},
-    {"written":"il","key":"il|determiner","kind":"word","pos":["determiner"],"readings":[{"type":"ipa","value":"[il]"}],"attrs":{"grammar":"{\"pos\":\"other\"}"}},
-    {"written":"la","key":"la|determiner","kind":"word","pos":["determiner"],"readings":[{"type":"ipa","value":"[la]"}],"attrs":{"grammar":"{\"pos\":\"other\"}"}},
-    {"written":"poco","key":"poco|adjective","kind":"word","pos":["adjective"],"attrs":{"grammar":"{\"pos\":\"adjective\"}"}},
-    {"written":"lo","key":"lo|determiner","kind":"word","pos":["determiner"],"readings":[{"type":"ipa","value":"[lo]"}],"attrs":{"grammar":"{\"pos\":\"other\"}"}}
+    {"written":"parlare","key":"parlare|noun","kind":"word","pos":["noun"],"readings":[{"type":"ipa","value":"[par.ˈla.re]"}],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"m\"}"}}
   ]
 }
