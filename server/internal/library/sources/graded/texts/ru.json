@@ -35,7 +35,66 @@
     "Берлина",
     "Москве"
    ],
-   "glosses": []
+   "glosses": [],
+   "questions": [
+    {
+     "question": "Откуда Анна?",
+     "meaning": "Where is Anna from?",
+     "options": [
+      {
+       "text": "Из Берлина.",
+       "meaning": "From Berlin."
+      },
+      {
+       "text": "Из Москвы.",
+       "meaning": "From Moscow."
+      },
+      {
+       "text": "Из Петербурга.",
+       "meaning": "From Petersburg."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Где работает Анна?",
+     "meaning": "Where does Anna work?",
+     "options": [
+      {
+       "text": "В ресторане.",
+       "meaning": "In a restaurant."
+      },
+      {
+       "text": "В гостинице.",
+       "meaning": "In a hotel."
+      },
+      {
+       "text": "В магазине.",
+       "meaning": "In a shop."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Где работает Иван?",
+     "meaning": "Where does Ivan work?",
+     "options": [
+      {
+       "text": "В гостинице.",
+       "meaning": "In a hotel."
+      },
+      {
+       "text": "В аптеке.",
+       "meaning": "In a pharmacy."
+      },
+      {
+       "text": "В ресторане.",
+       "meaning": "In a restaurant."
+      }
+     ],
+     "answer": 2
+    }
+   ]
   },
   {
    "id": "ru-a1-cafe",
@@ -59,6 +118,65 @@
      "word": "вот",
      "reading": "вот",
      "meaning": "here is, here are"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Что хочет человек?",
+     "meaning": "What does the person want?",
+     "options": [
+      {
+       "text": "Чай.",
+       "meaning": "Tea."
+      },
+      {
+       "text": "Кофе.",
+       "meaning": "Coffee."
+      },
+      {
+       "text": "Вино.",
+       "meaning": "Wine."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Какой чай хочет человек?",
+     "meaning": "What kind of tea does the person want?",
+     "options": [
+      {
+       "text": "С молоком.",
+       "meaning": "With milk."
+      },
+      {
+       "text": "Без молока.",
+       "meaning": "Without milk."
+      },
+      {
+       "text": "С мёдом.",
+       "meaning": "With honey."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Что ещё хочет человек?",
+     "meaning": "What else does the person want?",
+     "options": [
+      {
+       "text": "Кофе.",
+       "meaning": "Coffee."
+      },
+      {
+       "text": "Молоко.",
+       "meaning": "Milk."
+      },
+      {
+       "text": "Хлеб.",
+       "meaning": "Bread."
+      }
+     ],
+     "answer": 2
     }
    ]
   },
@@ -84,6 +202,65 @@
      "reading": "друг",
      "meaning": "friend"
     }
+   ],
+   "questions": [
+    {
+     "question": "Где живёт Олег?",
+     "meaning": "Where does Oleg live?",
+     "options": [
+      {
+       "text": "В Петербурге.",
+       "meaning": "In Petersburg."
+      },
+      {
+       "text": "В Москве.",
+       "meaning": "In Moscow."
+      },
+      {
+       "text": "В Берлине.",
+       "meaning": "In Berlin."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Что Олег очень любит?",
+     "meaning": "What does Oleg love?",
+     "options": [
+      {
+       "text": "Чай и хлеб.",
+       "meaning": "Tea and bread."
+      },
+      {
+       "text": "Книги и кофе.",
+       "meaning": "Books and coffee."
+      },
+      {
+       "text": "Вино и музыку.",
+       "meaning": "Wine and music."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Где сегодня Олег и Антон?",
+     "meaning": "Where are Oleg and Anton today?",
+     "options": [
+      {
+       "text": "Дома.",
+       "meaning": "At home."
+      },
+      {
+       "text": "В Москве.",
+       "meaning": "In Moscow."
+      },
+      {
+       "text": "В ресторане.",
+       "meaning": "In a restaurant."
+      }
+     ],
+     "answer": 2
+    }
    ]
   },
   {
@@ -107,6 +284,65 @@
      "word": "пьют",
      "reading": "пить",
      "meaning": "to drink"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Чего нет в магазине?",
+     "meaning": "What isn't there in the shop?",
+     "options": [
+      {
+       "text": "Вина.",
+       "meaning": "Wine."
+      },
+      {
+       "text": "Хлеба.",
+       "meaning": "Bread."
+      },
+      {
+       "text": "Молока.",
+       "meaning": "Milk."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Где супермаркет?",
+     "meaning": "Where is the supermarket?",
+     "options": [
+      {
+       "text": "Налево.",
+       "meaning": "To the left."
+      },
+      {
+       "text": "Направо.",
+       "meaning": "To the right."
+      },
+      {
+       "text": "Тут.",
+       "meaning": "Here."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Кто сегодня у Маши дома?",
+     "meaning": "Who is at Masha's home today?",
+     "options": [
+      {
+       "text": "Олег и Антон.",
+       "meaning": "Oleg and Anton."
+      },
+      {
+       "text": "Мама и папа.",
+       "meaning": "Mum and dad."
+      },
+      {
+       "text": "Иван и Анна.",
+       "meaning": "Ivan and Anna."
+      }
+     ],
+     "answer": 2
     }
    ]
   },
@@ -137,6 +373,65 @@
      "word": "столица",
      "reading": "столи́ца",
      "meaning": "capital (city)"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Что такое Москва?",
+     "meaning": "What is Moscow?",
+     "options": [
+      {
+       "text": "Столица России.",
+       "meaning": "The capital of Russia."
+      },
+      {
+       "text": "Маленький город.",
+       "meaning": "A small town."
+      },
+      {
+       "text": "Река в России.",
+       "meaning": "A river in Russia."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Какая погода часто бывает в Москве?",
+     "meaning": "What is the weather often like in Moscow?",
+     "options": [
+      {
+       "text": "Тёплая.",
+       "meaning": "Warm."
+      },
+      {
+       "text": "Холодная.",
+       "meaning": "Cold."
+      },
+      {
+       "text": "Жаркая.",
+       "meaning": "Hot."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Вы не знаете, где аптека. Что делать?",
+     "meaning": "You don't know where the pharmacy is. What should you do?",
+     "options": [
+      {
+       "text": "Позвонить домой.",
+       "meaning": "Call home."
+      },
+      {
+       "text": "Ждать такси.",
+       "meaning": "Wait for a taxi."
+      },
+      {
+       "text": "Спросить.",
+       "meaning": "Ask."
+      }
+     ],
+     "answer": 2
     }
    ]
   },
@@ -175,6 +470,65 @@
      "reading": "обра́тно",
      "meaning": "back"
     }
+   ],
+   "questions": [
+    {
+     "question": "Куда ездит семья Димы летом?",
+     "meaning": "Where does Dima's family go in summer?",
+     "options": [
+      {
+       "text": "На дачу.",
+       "meaning": "To the dacha."
+      },
+      {
+       "text": "На море.",
+       "meaning": "To the sea."
+      },
+      {
+       "text": "К бабушке.",
+       "meaning": "To grandma's."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Что делают папа и Дима в субботу утром?",
+     "meaning": "What do dad and Dima do on Saturday morning?",
+     "options": [
+      {
+       "text": "Работают в саду.",
+       "meaning": "They work in the garden."
+      },
+      {
+       "text": "Ловят рыбу.",
+       "meaning": "They fish."
+      },
+      {
+       "text": "Гуляют в лесу.",
+       "meaning": "They walk in the forest."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Что делает сестра Димы в воскресенье?",
+     "meaning": "What does Dima's sister do on Sunday?",
+     "options": [
+      {
+       "text": "Играет с собакой.",
+       "meaning": "She plays with the dog."
+      },
+      {
+       "text": "Готовит обед.",
+       "meaning": "She cooks lunch."
+      },
+      {
+       "text": "Читает книгу.",
+       "meaning": "She reads a book."
+      }
+     ],
+     "answer": 2
+    }
    ]
   },
   {
@@ -212,6 +566,65 @@
      "reading": "лека́рство",
      "meaning": "medicine"
     }
+   ],
+   "questions": [
+    {
+     "question": "Что болит у человека?",
+     "meaning": "What hurts?",
+     "options": [
+      {
+       "text": "Голова и горло.",
+       "meaning": "The head and throat."
+      },
+      {
+       "text": "Живот и спина.",
+       "meaning": "The stomach and back."
+      },
+      {
+       "text": "Нога и рука.",
+       "meaning": "The leg and arm."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Что говорит врач?",
+     "meaning": "What does the doctor say?",
+     "options": [
+      {
+       "text": "Это грипп.",
+       "meaning": "It's flu."
+      },
+      {
+       "text": "Это простуда.",
+       "meaning": "It's a cold."
+      },
+      {
+       "text": "Это не болезнь.",
+       "meaning": "It's not an illness."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Как пить лекарство?",
+     "meaning": "How should the medicine be taken?",
+     "options": [
+      {
+       "text": "Один раз в день утром.",
+       "meaning": "Once a day in the morning."
+      },
+      {
+       "text": "Два раза в день до еды.",
+       "meaning": "Twice a day before meals."
+      },
+      {
+       "text": "Три раза в день после еды.",
+       "meaning": "Three times a day after meals."
+      }
+     ],
+     "answer": 2
+    }
    ]
   },
   {
@@ -242,6 +655,65 @@
      "word": "москвичи",
      "reading": "москви́ч",
      "meaning": "Muscovite"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Почему туристы ездят по станциям метро?",
+     "meaning": "Why do tourists ride around the metro stations?",
+     "options": [
+      {
+       "text": "Станции очень красивые.",
+       "meaning": "The stations are very beautiful."
+      },
+      {
+       "text": "Там дешёвые магазины.",
+       "meaning": "There are cheap shops there."
+      },
+      {
+       "text": "Там тепло зимой.",
+       "meaning": "It's warm there in winter."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "До какого часа работает метро?",
+     "meaning": "Until what time does the metro run?",
+     "options": [
+      {
+       "text": "До двенадцати часов ночи.",
+       "meaning": "Until midnight."
+      },
+      {
+       "text": "До часа ночи.",
+       "meaning": "Until one in the morning."
+      },
+      {
+       "text": "До трёх часов ночи.",
+       "meaning": "Until three in the morning."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Как часто ходят поезда утром?",
+     "meaning": "How often do the trains run in the morning?",
+     "options": [
+      {
+       "text": "Каждые десять минут.",
+       "meaning": "Every ten minutes."
+      },
+      {
+       "text": "Каждые пять минут.",
+       "meaning": "Every five minutes."
+      },
+      {
+       "text": "Каждые две минуты.",
+       "meaning": "Every two minutes."
+      }
+     ],
+     "answer": 2
     }
    ]
   },
@@ -281,6 +753,65 @@
      "reading": "пойти́",
      "meaning": "to go (пойдём: let's go)"
     }
+   ],
+   "questions": [
+    {
+     "question": "Когда у мамы день рождения?",
+     "meaning": "When is mum's birthday?",
+     "options": [
+      {
+       "text": "В субботу.",
+       "meaning": "On Saturday."
+      },
+      {
+       "text": "В воскресенье.",
+       "meaning": "On Sunday."
+      },
+      {
+       "text": "В пятницу.",
+       "meaning": "On Friday."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Что мама очень хочет?",
+     "meaning": "What does mum really want?",
+     "options": [
+      {
+       "text": "Новую книгу.",
+       "meaning": "A new book."
+      },
+      {
+       "text": "Новую сумку.",
+       "meaning": "A new bag."
+      },
+      {
+       "text": "Новое платье.",
+       "meaning": "A new dress."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Когда они купят цветы?",
+     "meaning": "When will they buy the flowers?",
+     "options": [
+      {
+       "text": "Завтра после школы.",
+       "meaning": "Tomorrow after school."
+      },
+      {
+       "text": "В пятницу вечером.",
+       "meaning": "On Friday evening."
+      },
+      {
+       "text": "В субботу утром.",
+       "meaning": "On Saturday morning."
+      }
+     ],
+     "answer": 2
+    }
    ]
   },
   {
@@ -314,6 +845,65 @@
      "word": "приехать",
      "reading": "прие́хать",
      "meaning": "to come (by transport)"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Какая зима в этом году?",
+     "meaning": "What is winter like this year?",
+     "options": [
+      {
+       "text": "Очень холодная.",
+       "meaning": "Very cold."
+      },
+      {
+       "text": "Очень тёплая.",
+       "meaning": "Very warm."
+      },
+      {
+       "text": "Без снега.",
+       "meaning": "Without snow."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Что делали Саша и брат в парке?",
+     "meaning": "What did Sasha and his brother do in the park?",
+     "options": [
+      {
+       "text": "Катались на лыжах.",
+       "meaning": "They went skiing."
+      },
+      {
+       "text": "Лепили снеговика.",
+       "meaning": "They made a snowman."
+      },
+      {
+       "text": "Кормили птиц.",
+       "meaning": "They fed the birds."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Что Саша хочет делать летом?",
+     "meaning": "What does Sasha want to do in summer?",
+     "options": [
+      {
+       "text": "Ездить на дачу.",
+       "meaning": "Go to the dacha."
+      },
+      {
+       "text": "Читать книги дома.",
+       "meaning": "Read books at home."
+      },
+      {
+       "text": "Ходить на море.",
+       "meaning": "Go to the sea."
+      }
+     ],
+     "answer": 2
     }
    ]
   },
@@ -354,6 +944,65 @@
      "word": "попробовать",
      "reading": "попро́бовать",
      "meaning": "to try"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Почему Лена боялась ехать в Новосибирск?",
+     "meaning": "Why was Lena afraid to go to Novosibirsk?",
+     "options": [
+      {
+       "text": "Она боялась, что будет одна.",
+       "meaning": "She was afraid she would be alone."
+      },
+      {
+       "text": "Она боялась холодной зимы.",
+       "meaning": "She was afraid of the cold winter."
+      },
+      {
+       "text": "Она не хотела новую работу.",
+       "meaning": "She didn't want a new job."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Куда пригласил её коллега?",
+     "meaning": "Where did a colleague invite her?",
+     "options": [
+      {
+       "text": "В клуб любителей театра.",
+       "meaning": "To a theatre club."
+      },
+      {
+       "text": "В клуб любителей кино.",
+       "meaning": "To a film club."
+      },
+      {
+       "text": "В клуб любителей музыки.",
+       "meaning": "To a music club."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Что Лена делает теперь по выходным?",
+     "meaning": "What does Lena do at weekends now?",
+     "options": [
+      {
+       "text": "Сидит дома и звонит маме.",
+       "meaning": "She sits at home and calls her mum."
+      },
+      {
+       "text": "Работает в офисе.",
+       "meaning": "She works at the office."
+      },
+      {
+       "text": "Ходит в театр с друзьями.",
+       "meaning": "She goes to the theatre with friends."
+      }
+     ],
+     "answer": 2
     }
    ]
   },
@@ -398,6 +1047,65 @@
      "reading": "по́вод",
      "meaning": "occasion, reason (to get together)"
     }
+   ],
+   "questions": [
+    {
+     "question": "Что русские пьют больше всего?",
+     "meaning": "What do Russians drink the most?",
+     "options": [
+      {
+       "text": "Чай.",
+       "meaning": "Tea."
+      },
+      {
+       "text": "Водку.",
+       "meaning": "Vodka."
+      },
+      {
+       "text": "Кофе.",
+       "meaning": "Coffee."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Откуда чай пришёл в Россию?",
+     "meaning": "Where did tea come to Russia from?",
+     "options": [
+      {
+       "text": "Из Индии.",
+       "meaning": "From India."
+      },
+      {
+       "text": "Из Китая.",
+       "meaning": "From China."
+      },
+      {
+       "text": "Из Англии.",
+       "meaning": "From England."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Где сегодня обычно можно увидеть самовар?",
+     "meaning": "Where can you usually see a samovar today?",
+     "options": [
+      {
+       "text": "В каждом доме.",
+       "meaning": "In every home."
+      },
+      {
+       "text": "В ресторане.",
+       "meaning": "In a restaurant."
+      },
+      {
+       "text": "В музее.",
+       "meaning": "In a museum."
+      }
+     ],
+     "answer": 2
+    }
    ]
   },
   {
@@ -438,6 +1146,65 @@
      "word": "волнуйтесь",
      "reading": "волнова́ться",
      "meaning": "to worry"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Сколько стоит квартира в месяц?",
+     "meaning": "How much is the flat per month?",
+     "options": [
+      {
+       "text": "Тридцать тысяч рублей.",
+       "meaning": "Thirty thousand roubles."
+      },
+      {
+       "text": "Двадцать тысяч рублей.",
+       "meaning": "Twenty thousand roubles."
+      },
+      {
+       "text": "Сорок тысяч рублей.",
+       "meaning": "Forty thousand roubles."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "На каком этаже квартира?",
+     "meaning": "Which floor is the flat on?",
+     "options": [
+      {
+       "text": "На третьем.",
+       "meaning": "On the third."
+      },
+      {
+       "text": "На пятом.",
+       "meaning": "On the fifth."
+      },
+      {
+       "text": "На десятом.",
+       "meaning": "On the tenth."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Когда можно прийти посмотреть квартиру?",
+     "meaning": "When can the caller come to see the flat?",
+     "options": [
+      {
+       "text": "Завтра утром.",
+       "meaning": "Tomorrow morning."
+      },
+      {
+       "text": "В субботу днём.",
+       "meaning": "On Saturday afternoon."
+      },
+      {
+       "text": "Сегодня в семь часов.",
+       "meaning": "Today at seven."
+      }
+     ],
+     "answer": 2
     }
    ]
   },
@@ -485,6 +1252,65 @@
      "reading": "испуга́ться",
      "meaning": "to get frightened"
     }
+   ],
+   "questions": [
+    {
+     "question": "Где они нашли собаку?",
+     "meaning": "Where did they find the dog?",
+     "options": [
+      {
+       "text": "В парке под деревом.",
+       "meaning": "In the park under a tree."
+      },
+      {
+       "text": "На улице у магазина.",
+       "meaning": "In the street by a shop."
+      },
+      {
+       "text": "У дома под машиной.",
+       "meaning": "By the house under a car."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Что они сделали на следующий день?",
+     "meaning": "What did they do the next day?",
+     "options": [
+      {
+       "text": "Отвезли собаку к врачу.",
+       "meaning": "They took the dog to the vet."
+      },
+      {
+       "text": "Повесили объявление в парке.",
+       "meaning": "They put up a notice in the park."
+      },
+      {
+       "text": "Купили собаке еду.",
+       "meaning": "They bought the dog food."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Почему собака убежала из дома?",
+     "meaning": "Why did the dog run away from home?",
+     "options": [
+      {
+       "text": "Она была голодная.",
+       "meaning": "It was hungry."
+      },
+      {
+       "text": "Хозяйка её забыла.",
+       "meaning": "Its owner forgot it."
+      },
+      {
+       "text": "Она испугалась громкой машины.",
+       "meaning": "It was scared by a loud car."
+      }
+     ],
+     "answer": 2
+    }
    ]
   },
   {
@@ -530,6 +1356,65 @@
      "reading": "ско́льзко",
      "meaning": "slippery"
     }
+   ],
+   "questions": [
+    {
+     "question": "Когда в Москве обычно начинается и заканчивается зима?",
+     "meaning": "When does winter usually start and end in Moscow?",
+     "options": [
+      {
+       "text": "С конца ноября до конца марта.",
+       "meaning": "From late November to late March."
+      },
+      {
+       "text": "С начала октября до конца апреля.",
+       "meaning": "From early October to late April."
+      },
+      {
+       "text": "С конца декабря до конца февраля.",
+       "meaning": "From late December to late February."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Какой самый любимый праздник в России?",
+     "meaning": "What is the favourite holiday in Russia?",
+     "options": [
+      {
+       "text": "Рождество.",
+       "meaning": "Christmas."
+      },
+      {
+       "text": "Новый год.",
+       "meaning": "New Year."
+      },
+      {
+       "text": "Масленица.",
+       "meaning": "Maslenitsa."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Когда особенно много людей купаются в холодной воде?",
+     "meaning": "When do especially many people swim in cold water?",
+     "options": [
+      {
+       "text": "В декабре.",
+       "meaning": "In December."
+      },
+      {
+       "text": "В марте.",
+       "meaning": "In March."
+      },
+      {
+       "text": "В январе.",
+       "meaning": "In January."
+      }
+     ],
+     "answer": 2
+    }
    ]
   },
   {
@@ -559,6 +1444,65 @@
        "reading": "проспе́кт",
        "meaning": "avenue"
       }
+     ],
+     "questions": [
+      {
+       "question": "Когда подруги решили поехать в Петербург?",
+       "meaning": "When did the friends decide to go to Petersburg?",
+       "options": [
+        {
+         "text": "После последнего экзамена.",
+         "meaning": "After their last exam."
+        },
+        {
+         "text": "Перед экзаменами.",
+         "meaning": "Before their exams."
+        },
+        {
+         "text": "В конце зимы.",
+         "meaning": "At the end of winter."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Сколько идёт поезд из Москвы в Петербург?",
+       "meaning": "How long does the train take from Moscow to Petersburg?",
+       "options": [
+        {
+         "text": "Два часа.",
+         "meaning": "Two hours."
+        },
+        {
+         "text": "Четыре часа.",
+         "meaning": "Four hours."
+        },
+        {
+         "text": "Восемь часов.",
+         "meaning": "Eight hours."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Что такое Невский проспект?",
+       "meaning": "What is Nevsky Prospect?",
+       "options": [
+        {
+         "text": "Большой парк.",
+         "meaning": "A big park."
+        },
+        {
+         "text": "Старый музей.",
+         "meaning": "An old museum."
+        },
+        {
+         "text": "Главная улица.",
+         "meaning": "The main street."
+        }
+       ],
+       "answer": 2
+      }
      ]
     },
     {
@@ -581,6 +1525,65 @@
        "word": "золото",
        "reading": "зо́лото",
        "meaning": "gold"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Сколько подруги ждали в очереди?",
+       "meaning": "How long did the friends wait in the queue?",
+       "options": [
+        {
+         "text": "Почти час.",
+         "meaning": "Almost an hour."
+        },
+        {
+         "text": "Почти три часа.",
+         "meaning": "Almost three hours."
+        },
+        {
+         "text": "Десять минут.",
+         "meaning": "Ten minutes."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Кто раньше жил в Эрмитаже?",
+       "meaning": "Who used to live in the Hermitage?",
+       "options": [
+        {
+         "text": "Писатели.",
+         "meaning": "Writers."
+        },
+        {
+         "text": "Русские цари.",
+         "meaning": "Russian tsars."
+        },
+        {
+         "text": "Студенты.",
+         "meaning": "Students."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Почему они пошли в кафе?",
+       "meaning": "Why did they go to a café?",
+       "options": [
+        {
+         "text": "Музей закрылся.",
+         "meaning": "The museum closed."
+        },
+        {
+         "text": "Они хотели есть.",
+         "meaning": "They were hungry."
+        },
+        {
+         "text": "У них болели ноги.",
+         "meaning": "Their feet hurt."
+        }
+       ],
+       "answer": 2
       }
      ]
     },
@@ -616,6 +1619,65 @@
        "reading": "кора́бль",
        "meaning": "ship"
       }
+     ],
+     "questions": [
+      {
+       "question": "Как было на улице в одиннадцать часов вечера?",
+       "meaning": "What was it like outside at eleven at night?",
+       "options": [
+        {
+         "text": "Светло, почти как днём.",
+         "meaning": "Light, almost like daytime."
+        },
+        {
+         "text": "Темно и тихо.",
+         "meaning": "Dark and quiet."
+        },
+        {
+         "text": "Пусто и холодно.",
+         "meaning": "Empty and cold."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Чего ждали люди на берегу?",
+       "meaning": "What were the people on the bank waiting for?",
+       "options": [
+        {
+         "text": "Когда начнётся салют.",
+         "meaning": "For the fireworks to start."
+        },
+        {
+         "text": "Когда откроется мост.",
+         "meaning": "For the bridge to open."
+        },
+        {
+         "text": "Когда придёт последний автобус.",
+         "meaning": "For the last bus to come."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Почему Аня волнуется?",
+       "meaning": "Why is Anya worried?",
+       "options": [
+        {
+         "text": "Она потеряла телефон.",
+         "meaning": "She lost her phone."
+        },
+        {
+         "text": "Ей очень холодно.",
+         "meaning": "She is very cold."
+        },
+        {
+         "text": "Гостиница на другом берегу.",
+         "meaning": "The hotel is on the other bank."
+        }
+       ],
+       "answer": 2
+      }
      ]
     },
     {
@@ -638,6 +1700,65 @@
        "word": "скамейке",
        "reading": "скаме́йка",
        "meaning": "bench"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Когда можно будет пройти по мосту?",
+       "meaning": "When will they be able to cross the bridge?",
+       "options": [
+        {
+         "text": "В пять часов утра.",
+         "meaning": "At five in the morning."
+        },
+        {
+         "text": "В два часа ночи.",
+         "meaning": "At two in the morning."
+        },
+        {
+         "text": "В семь часов утра.",
+         "meaning": "At seven in the morning."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Кто сидел рядом с ними?",
+       "meaning": "Who was sitting next to them?",
+       "options": [
+        {
+         "text": "Молодой турист.",
+         "meaning": "A young tourist."
+        },
+        {
+         "text": "Старик с собакой.",
+         "meaning": "An old man with a dog."
+        },
+        {
+         "text": "Женщина с ребёнком.",
+         "meaning": "A woman with a child."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Сколько лет Павел Иванович приходит сюда летом?",
+       "meaning": "For how many years has Pavel Ivanovich been coming here in summer?",
+       "options": [
+        {
+         "text": "Десять лет.",
+         "meaning": "Ten years."
+        },
+        {
+         "text": "Двадцать лет.",
+         "meaning": "Twenty years."
+        },
+        {
+         "text": "Пятьдесят лет.",
+         "meaning": "Fifty years."
+        }
+       ],
+       "answer": 2
       }
      ]
     },
@@ -666,6 +1787,65 @@
        "word": "поднимается",
        "reading": "поднима́ться",
        "meaning": "to rise, to go up"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Что самое известное в Петергофе?",
+       "meaning": "What is Peterhof most famous for?",
+       "options": [
+        {
+         "text": "Фонтаны.",
+         "meaning": "Its fountains."
+        },
+        {
+         "text": "Картины.",
+         "meaning": "Its paintings."
+        },
+        {
+         "text": "Мосты.",
+         "meaning": "Its bridges."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Сколько там фонтанов?",
+       "meaning": "How many fountains are there?",
+       "options": [
+        {
+         "text": "Около двадцати.",
+         "meaning": "About twenty."
+        },
+        {
+         "text": "Больше ста.",
+         "meaning": "More than a hundred."
+        },
+        {
+         "text": "Больше тысячи.",
+         "meaning": "More than a thousand."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Что Аня хочет сделать в следующий раз?",
+       "meaning": "What does Anya want to do next time?",
+       "options": [
+        {
+         "text": "Остаться дольше.",
+         "meaning": "Stay longer."
+        },
+        {
+         "text": "Приехать зимой.",
+         "meaning": "Come in winter."
+        },
+        {
+         "text": "Спать ночью.",
+         "meaning": "Sleep at night."
+        }
+       ],
+       "answer": 2
       }
      ]
     }
@@ -713,6 +1893,65 @@
        "reading": "ве́село",
        "meaning": "(more) fun, merry"
       }
+     ],
+     "questions": [
+      {
+       "question": "Откуда приехал Том?",
+       "meaning": "Where did Tom come from?",
+       "options": [
+        {
+         "text": "Из Англии.",
+         "meaning": "From England."
+        },
+        {
+         "text": "Из Америки.",
+         "meaning": "From America."
+        },
+        {
+         "text": "Из Германии.",
+         "meaning": "From Germany."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Что будет делать бабушка?",
+       "meaning": "What is grandma going to do?",
+       "options": [
+        {
+         "text": "Готовить суп.",
+         "meaning": "Make soup."
+        },
+        {
+         "text": "Печь блины.",
+         "meaning": "Bake pancakes."
+        },
+        {
+         "text": "Делать пирожки.",
+         "meaning": "Make pies."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Как Маша и Том едут в деревню?",
+       "meaning": "How do Masha and Tom get to the village?",
+       "options": [
+        {
+         "text": "На поезде.",
+         "meaning": "By train."
+        },
+        {
+         "text": "На автобусе.",
+         "meaning": "By bus."
+        },
+        {
+         "text": "На машине.",
+         "meaning": "By car."
+        }
+       ],
+       "answer": 2
+      }
      ]
     },
     {
@@ -741,6 +1980,65 @@
        "reading": "провожа́ть",
        "meaning": "to see off"
       }
+     ],
+     "questions": [
+      {
+       "question": "Как зовут бабушку Маши?",
+       "meaning": "What is Masha's grandmother called?",
+       "options": [
+        {
+         "text": "Нина Петровна.",
+         "meaning": "Nina Petrovna."
+        },
+        {
+         "text": "Анна Ивановна.",
+         "meaning": "Anna Ivanovna."
+        },
+        {
+         "text": "Мария Павловна.",
+         "meaning": "Maria Pavlovna."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Почему на Масленицу едят блины?",
+       "meaning": "Why are pancakes eaten at Maslenitsa?",
+       "options": [
+        {
+         "text": "Они очень дешёвые.",
+         "meaning": "They are very cheap."
+        },
+        {
+         "text": "Они похожи на солнце.",
+         "meaning": "They look like the sun."
+        },
+        {
+         "text": "Их любят дети.",
+         "meaning": "Children love them."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Сколько блинов съел Том?",
+       "meaning": "How many pancakes did Tom eat?",
+       "options": [
+        {
+         "text": "Три.",
+         "meaning": "Three."
+        },
+        {
+         "text": "Пять.",
+         "meaning": "Five."
+        },
+        {
+         "text": "Восемь.",
+         "meaning": "Eight."
+        }
+       ],
+       "answer": 2
+      }
      ]
     },
     {
@@ -758,6 +2056,65 @@
        "word": "крепость",
        "reading": "кре́пость",
        "meaning": "fortress"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Что делают дети из снега?",
+       "meaning": "What do the children make out of snow?",
+       "options": [
+        {
+         "text": "Большую крепость.",
+         "meaning": "A big fort."
+        },
+        {
+         "text": "Большого снеговика.",
+         "meaning": "A big snowman."
+        },
+        {
+         "text": "Маленький дом.",
+         "meaning": "A little house."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Что случилось с Томом?",
+       "meaning": "What happened to Tom?",
+       "options": [
+        {
+         "text": "Он потерял шапку.",
+         "meaning": "He lost his hat."
+        },
+        {
+         "text": "Он упал в снег.",
+         "meaning": "He fell in the snow."
+        },
+        {
+         "text": "Он заболел.",
+         "meaning": "He got ill."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Что говорит Том?",
+       "meaning": "What does Tom say?",
+       "options": [
+        {
+         "text": "Это очень холодный день.",
+         "meaning": "It's a very cold day."
+        },
+        {
+         "text": "Это трудный день.",
+         "meaning": "It's a hard day."
+        },
+        {
+         "text": "Это лучший день года.",
+         "meaning": "It's the best day of the year."
+        }
+       ],
+       "answer": 2
       }
      ]
     },
@@ -786,6 +2143,65 @@
        "word": "горит",
        "reading": "горе́ть",
        "meaning": "to burn, to be on fire"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Что стоит в центре деревни?",
+       "meaning": "What stands in the middle of the village?",
+       "options": [
+        {
+         "text": "Большая кукла.",
+         "meaning": "A big doll."
+        },
+        {
+         "text": "Высокая ёлка.",
+         "meaning": "A tall fir tree."
+        },
+        {
+         "text": "Старая церковь.",
+         "meaning": "An old church."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Почему куклу сжигают?",
+       "meaning": "Why is the doll burned?",
+       "options": [
+        {
+         "text": "Чтобы пришла зима.",
+         "meaning": "So that winter comes."
+        },
+        {
+         "text": "Чтобы ушла зима.",
+         "meaning": "So that winter leaves."
+        },
+        {
+         "text": "Чтобы приготовить блины.",
+         "meaning": "To cook pancakes."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Что делают люди, когда кукла горит?",
+       "meaning": "What do people do while the doll burns?",
+       "options": [
+        {
+         "text": "Едят блины.",
+         "meaning": "They eat pancakes."
+        },
+        {
+         "text": "Идут домой.",
+         "meaning": "They go home."
+        },
+        {
+         "text": "Держат друг друга за руки.",
+         "meaning": "They hold each other's hands."
+        }
+       ],
+       "answer": 2
       }
      ]
     },
@@ -820,6 +2236,65 @@
        "word": "простите",
        "reading": "прости́ть",
        "meaning": "to forgive"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Как называется последний день Масленицы?",
+       "meaning": "What is the last day of Maslenitsa called?",
+       "options": [
+        {
+         "text": "Прощёное воскресенье.",
+         "meaning": "Forgiveness Sunday."
+        },
+        {
+         "text": "Новый год.",
+         "meaning": "New Year."
+        },
+        {
+         "text": "Чистый понедельник.",
+         "meaning": "Clean Monday."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "За что Том просит прощения?",
+       "meaning": "What does Tom apologise for?",
+       "options": [
+        {
+         "text": "За то, что упал в снег.",
+         "meaning": "For falling in the snow."
+        },
+        {
+         "text": "За то, что ел так много блинов.",
+         "meaning": "For eating so many pancakes."
+        },
+        {
+         "text": "За то, что плохо говорит по-русски.",
+         "meaning": "For speaking Russian badly."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Что бабушка даёт Тому в дорогу?",
+       "meaning": "What does grandma give Tom for the journey?",
+       "options": [
+        {
+         "text": "Банку мёда.",
+         "meaning": "A jar of honey."
+        },
+        {
+         "text": "Тёплую шапку.",
+         "meaning": "A warm hat."
+        },
+        {
+         "text": "Сумку блинов.",
+         "meaning": "A bag of pancakes."
+        }
+       ],
+       "answer": 2
       }
      ]
     }
@@ -873,6 +2348,65 @@
        "reading": "весёлый",
        "meaning": "cheerful"
       }
+     ],
+     "questions": [
+      {
+       "question": "Кем хочет стать Дима?",
+       "meaning": "What does Dima want to become?",
+       "options": [
+        {
+         "text": "Журналистом.",
+         "meaning": "A journalist."
+        },
+        {
+         "text": "Учителем.",
+         "meaning": "A teacher."
+        },
+        {
+         "text": "Врачом.",
+         "meaning": "A doctor."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Как долго Дима будет работать в Казани?",
+       "meaning": "How long will Dima work in Kazan?",
+       "options": [
+        {
+         "text": "Две недели.",
+         "meaning": "Two weeks."
+        },
+        {
+         "text": "Два месяца.",
+         "meaning": "Two months."
+        },
+        {
+         "text": "Целый год.",
+         "meaning": "A whole year."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Что Рустам просит Диму сделать?",
+       "meaning": "What does Rustam ask Dima to do?",
+       "options": [
+        {
+         "text": "Переводить статьи.",
+         "meaning": "Translate articles."
+        },
+        {
+         "text": "Отвечать на звонки.",
+         "meaning": "Answer the phone."
+        },
+        {
+         "text": "Гулять по городу и писать.",
+         "meaning": "Walk around the city and write."
+        }
+       ],
+       "answer": 2
+      }
      ]
     },
     {
@@ -904,6 +2438,65 @@
        "word": "татарский",
        "reading": "тата́рский",
        "meaning": "Tatar (adj.)"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Что Дима видит в Кремле?",
+       "meaning": "What does Dima see in the Kremlin?",
+       "options": [
+        {
+         "text": "Мечеть и церковь рядом.",
+         "meaning": "A mosque and a church side by side."
+        },
+        {
+         "text": "Большой музей и парк.",
+         "meaning": "A big museum and a park."
+        },
+        {
+         "text": "Старый дворец и фонтаны.",
+         "meaning": "An old palace and fountains."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "На каких языках всё написано на улицах?",
+       "meaning": "In which languages is everything written in the streets?",
+       "options": [
+        {
+         "text": "На русском и английском.",
+         "meaning": "In Russian and English."
+        },
+        {
+         "text": "На русском и татарском.",
+         "meaning": "In Russian and Tatar."
+        },
+        {
+         "text": "Только на русском.",
+         "meaning": "Only in Russian."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Что говорит Айгуль Диме?",
+       "meaning": "What does Aigul tell Dima?",
+       "options": [
+        {
+         "text": "Что он должен учить татарский.",
+         "meaning": "That he must learn Tatar."
+        },
+        {
+         "text": "Что ей нужно на работу.",
+         "meaning": "That she has to go to work."
+        },
+        {
+         "text": "Что она ему поможет.",
+         "meaning": "That she'll help him."
+        }
+       ],
+       "answer": 2
       }
      ]
     },
@@ -938,6 +2531,65 @@
        "reading": "рахма́т",
        "meaning": "thank you (Tatar)"
       }
+     ],
+     "questions": [
+      {
+       "question": "Что в эчпочмаке?",
+       "meaning": "What is in an echpochmak?",
+       "options": [
+        {
+         "text": "Мясо и картошка.",
+         "meaning": "Meat and potatoes."
+        },
+        {
+         "text": "Рыба и рис.",
+         "meaning": "Fish and rice."
+        },
+        {
+         "text": "Мёд и орехи.",
+         "meaning": "Honey and nuts."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Когда готовят чак-чак?",
+       "meaning": "When is chak-chak made?",
+       "options": [
+        {
+         "text": "Каждое утро.",
+         "meaning": "Every morning."
+        },
+        {
+         "text": "На праздники и свадьбы.",
+         "meaning": "For holidays and weddings."
+        },
+        {
+         "text": "Только зимой.",
+         "meaning": "Only in winter."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Что значит «рахмат»?",
+       "meaning": "What does \"rahmat\" mean?",
+       "options": [
+        {
+         "text": "Привет.",
+         "meaning": "Hello."
+        },
+        {
+         "text": "Пока.",
+         "meaning": "Bye."
+        },
+        {
+         "text": "Спасибо.",
+         "meaning": "Thank you."
+        }
+       ],
+       "answer": 2
+      }
      ]
     },
     {
@@ -971,6 +2623,65 @@
        "reading": "бара́н",
        "meaning": "ram"
       }
+     ],
+     "questions": [
+      {
+       "question": "Когда в Казани Сабантуй?",
+       "meaning": "When is Sabantuy in Kazan?",
+       "options": [
+        {
+         "text": "В конце июня.",
+         "meaning": "At the end of June."
+        },
+        {
+         "text": "В начале мая.",
+         "meaning": "At the beginning of May."
+        },
+        {
+         "text": "В конце августа.",
+         "meaning": "At the end of August."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Что самое главное на празднике?",
+       "meaning": "What is the most important part of the festival?",
+       "options": [
+        {
+         "text": "Музыка.",
+         "meaning": "The music."
+        },
+        {
+         "text": "Борьба.",
+         "meaning": "Wrestling."
+        },
+        {
+         "text": "Еда.",
+         "meaning": "The food."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Что получит самый сильный?",
+       "meaning": "What will the strongest get?",
+       "options": [
+        {
+         "text": "Большой торт.",
+         "meaning": "A big cake."
+        },
+        {
+         "text": "Новую машину.",
+         "meaning": "A new car."
+        },
+        {
+         "text": "Живого барана.",
+         "meaning": "A live ram."
+        }
+       ],
+       "answer": 2
+      }
      ]
     },
     {
@@ -994,6 +2705,65 @@
        "word": "татарское",
        "reading": "тата́рский",
        "meaning": "Tatar (adj.)"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Сколько вечеров Дима писал текст?",
+       "meaning": "How many evenings did Dima spend writing?",
+       "options": [
+        {
+         "text": "Три.",
+         "meaning": "Three."
+        },
+        {
+         "text": "Пять.",
+         "meaning": "Five."
+        },
+        {
+         "text": "Семь.",
+         "meaning": "Seven."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Когда текст будет в газете?",
+       "meaning": "When will the text be in the newspaper?",
+       "options": [
+        {
+         "text": "В пятницу.",
+         "meaning": "On Friday."
+        },
+        {
+         "text": "В воскресенье.",
+         "meaning": "On Sunday."
+        },
+        {
+         "text": "В понедельник.",
+         "meaning": "On Monday."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Сколько газет купил Дима?",
+       "meaning": "How many newspapers did Dima buy?",
+       "options": [
+        {
+         "text": "Две.",
+         "meaning": "Two."
+        },
+        {
+         "text": "Три.",
+         "meaning": "Three."
+        },
+        {
+         "text": "Четыре.",
+         "meaning": "Four."
+        }
+       ],
+       "answer": 2
       }
      ]
     }
