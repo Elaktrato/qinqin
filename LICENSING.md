@@ -423,7 +423,7 @@ hand-written CC0 demo dictionary `es-demo`, which is retired.
 ### French data: CC BY-SA 4.0
 
 The packs for the French of France are recorded, with every source, in `docs/sources.md`, "French", and follow the
-Spanish (Portuguese) rules above: one language pair per dictionary pack (fr→en or fr→de), the shared data in language-only packs
+Spanish rules above: one language pair per dictionary pack (fr→en or fr→de), the shared data in language-only packs
 with no meanings.
 
 | Packs | Licence | From |

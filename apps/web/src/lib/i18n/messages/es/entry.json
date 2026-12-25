@@ -349,7 +349,7 @@
 	"entry.translation.saveFailed": "No se pudo guardar la traducción.",
 	"entry.translation.tooLong": "Una traducción puede tener como máximo {max} caracteres.",
 	"entry.word.ipaUS": "pronunciación estadounidense: <word>{ipa}</word>",
-	"entry.word.spelling.for": "por <word>{word}</word>",
+	"entry.word.spelling.for": "en lugar de <word>{word}</word>",
 	"entry.word.spelling.inBritain": "en el Reino Unido: <word>{word}</word>",
 	"entry.word.spelling.inSpain": "en España: <word>{word}</word>",
 	"entry.word.variety.americanSpelling": "grafía estadounidense",

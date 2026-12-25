@@ -404,7 +404,7 @@
 	"entry.word.variety.otherSpelling": "別の綴り",
 	"entry.word.variety.pre1990": "1990年正書法協定前の綴り",
 	"entry.word.variety.regional": "地域語",
-	"entry.word.variety.regionalSpelling": "地域の形",
+	"entry.word.variety.regionalSpelling": "地域形",
 	"entry.wordsWith.hanjaLabel": "漢字表記に{char}を含む単語",
 	"entry.wordsWith.label": "{char}で始まる単語",
 	"entry.wordsWith.title": "単語"

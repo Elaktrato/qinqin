@@ -13,7 +13,7 @@
 //
 // French (written by server/tools/romancepacks): the French of France is taught, so a word used only in other regions
 // (`regional`: Quebec, Canada, Louisiana, Belgium, Switzerland, Africa) is labelled, a regional form naming the word it
-// stands for (Quebec y: il), linked when that word is not regional itself.
+// stands for (Quebec y: il), linked to its entry.
 
 import { goLower } from '#lib/languages/diacritics.ts';
 
@@ -57,7 +57,7 @@ export interface SpellingHit {
 	attrs?: Readonly<Record<string, string>>;
 }
 
-const OTHER_SPELLINGS = new Set(['BR', 'pre1990', 'old', 'US', 'regional']);
+const OTHER_SPELLINGS = new Set(['BR', 'pre1990', 'old', 'US']);
 
 /**
  * spellingHref: the address of the headword `spelling` names (a search hit written so, not itself another spelling),

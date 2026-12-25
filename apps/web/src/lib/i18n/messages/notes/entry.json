@@ -225,7 +225,7 @@
 	"entry.word.partner.perfective": "Before the links to an imperfective verb's perfective partners (сказа́ть for говори́ть), in the line under the headword.",
 	"entry.word.pluralOnly": "A noun without a singular (но́жницы).",
 	"entry.word.singularOnly": "A noun without a plural (молоко́).",
-	"entry.word.spelling.for": "Word page, after the regional form label: the word this regional form stands for (Quebec y for il; tabarnac for tabarnak, which may itself be regional), linked to its entry when that entry is not regional. Keep the <word> tags and {word}.",
+	"entry.word.spelling.for": "Word page, after the regional form label: the word this regional form stands for (Quebec y for il), linked to its entry. Keep the <word> tags and {word}.",
 	"entry.word.spelling.inBritain": "Word page, after the American spelling label: the British headword, linked to its entry. Keep the <word> tags and {word}.",
 	"entry.word.spelling.inPortugal": "After 'Brazilian spelling' under a headword (#745): the spelling used in Portugal; <word> is the Portuguese word, a link to its entry.",
 	"entry.word.spelling.inSpain": "Word page, after the Latin American spelling label: the headword Spain uses, linked to its entry. Keep the <word> tags and {word}.",

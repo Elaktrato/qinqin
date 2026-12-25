@@ -7,7 +7,8 @@
 	// for both genders says so), and leads with its variety: a word or spelling of Brazil, or a spelling from before 1990,
 	// with the headword of Portugal it names linked to its entry (variety.ts). A Spanish word (#207) does the same with
 	// es-words' forms and a word or spelling of Latin America or an old spelling, an English word with a word or spelling
-	// of North America and, last, its American IPA where it differs from the British one (en-words' attr ipaUS). A language whose gender aid is not
+	// of North America and, last, its American IPA where it differs from the British one (en-words' attr ipaUS), and a
+	// French word with a regional label, a regional form naming the word it stands for. A language whose gender aid is not
 	// `grammar` (German: its article line) or a word without grammar or variety draws nothing.
 	import { genderOf } from '#lib/aids/genders.ts';
 	import { useVisualAids } from '#lib/aids/useAids.ts';
