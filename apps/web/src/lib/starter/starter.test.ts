@@ -508,3 +508,18 @@ describe('Spanish Starter fronts (#207)', () => {
 		expect(starterSetDeckId('es')).toBe('d-starter-es');
 	});
 });
+
+describe('English Starter fronts', () => {
+	const word = { usuallyKana: false };
+	const cat = { language: 'en', written: 'cat', readings: [{ type: 'ipa', value: '/kæt/' }] };
+	it('stages 1 and 2 show the word as it is written, never its IPA', () => {
+		expect(starterProfile('en-GB')).toBe('en');
+		for (const stage of [1, 2]) expect(starterFront('en', stage, word, cat)?.main).toBe('cat');
+	});
+	it('the third stage is the normal card, the picture on the front, then a hint', () => {
+		expect(starterFront('en', 3, word, cat)).toBeNull();
+		expect(starterForcedHints('en', 1, word)).toEqual({ picture: 'always', reading: 'never' });
+		expect(starterForcedHints('en', 2, word)).toEqual({ picture: 'hint', reading: 'never' });
+		expect([1, 2, 3].map((s) => stageNote('en', s, word))).toEqual([null, 'pictureHint', 'normal']);
+	});
+});

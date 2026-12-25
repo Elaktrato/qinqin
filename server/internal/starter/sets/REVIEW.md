@@ -613,3 +613,34 @@ pack carries their articles.
 out for their dictionary entries: English Wiktionary now leads with "white" and "knife", and gives Teller its article
 line (der Teller). Still out: Eis (both dictionaries list "ice", led, first, so the ice-cream picture would contradict
 the card's first meaning) and Lehrer (English Wiktionary still has no article line for it).
+
+## English (2026-12-25)
+
+`starter-en.json`: 163 everyday words of British English, each named by its `en-words` key (`cat|noun`) and written as
+the key gives it, with no reading (the Starter front shows the word as written, never IPA), and with an English review
+gloss, a German (`glossDe`) and a Croatian one (`glossHr`): English is learnt here with German meanings
+(`dewiktionary-en-de`), Croatian ones (`enwiktionary-en-hr`, `en-hr-ai`) or English definitions
+(`enwiktionary-en-en`). No word is one `en-words` marks `US`. Pictures: 109 OpenMoji and 54 Mulberry rows, keyed by the
+same keys.
+
+**How it was made.** The builder drafted 161 words from the German set's concepts and pictures, in British forms
+(trousers, biscuit, autumn, mobile phone, railway station, fridge). Two teacher agents reviewed it independently: a
+British English teacher of German-speaking adults (forms, pictures, the German gloss and first German meaning, the
+English definition, order), and a bilingual teacher of British English to Croatian speakers (the Croatian gloss and
+first meaning, false friends, non-standard Croatian). The builder adjudicated.
+
+**What the review changed.** `glossDe`: watch → Armbanduhr, run → rennen. `glossHr`: run → trčati, watch → ručni sat,
+tree → stablo (drvo), hand → ruka (šaka). The numbers eight to ten and the colours spread out. Added: cup and lorry
+(163 words). Kept: hear (the German reviewer wanted read instead, but no picture for read exists in the packs).
+
+**Meanings fixed in the packs.** Many first meanings named the wrong thing: German dog "der Rüde", train "die
+Schleppe" (and Croatian "šlep"), Croatian biscuit "biskvit", Serbian forms such as hljeb and kafa first, and English
+definitions that led with the wrong sense (duck's caving passage, hotel's town house, train's back of a dress). They
+became 160 lines in `server/tools/englishpacks/gloss-overrides.tsv` (a separate pull request, "fix(englishpacks)",
+which also fixed how the build orders Wiktionary's translation tables); fridge got its German meaning, trousers and
+glasses their Croatian ones that way.
+
+**Follow-ups** (data work, not set changes; the full reviews are the teachers' notes): chips (en-words has no British
+`chip|noun` line for "chips", so the word is out); IPA gaps (cow, mobile phone, railway station and police officer have
+no IPA; two is /tu/, four is in brackets, hat /hat/, dress /dɹes/, city /sɪtɪ/); pejorative and colloquial meanings
+still after the first word of some meaning lines (das Weib under woman, pare under money).

@@ -214,6 +214,60 @@ de	zwanzig	0	twenty	100	manual	pictures review: zwanzig = twenty
 de	zwei	0	two	100	manual	German Starter: two
 de	zwischen	0	between	100	manual	pictures review: zwischen = between
 de	zwölf	0	twelve	100	manual	pictures review: zwölf = twelve
+en	autumn|noun	0	autumn	100	manual	English Starter: autumn
+en	black|adjective	0	black	100	manual	English Starter: black
+en	blue|adjective	0	blue	100	manual	English Starter: blue
+en	breakfast|noun	0	breakfast_1	100	manual	English Starter: breakfast
+en	brother|noun	0	brother	100	manual	English Starter: brother
+en	brown|adjective	0	brown	100	manual	English Starter: brown
+en	coffee|noun	0	coffee	100	manual	English Starter: coffee (the drink)
+en	cook|verb	0	cook_to	100	manual	English Starter: to cook
+en	daughter|noun	0	daughter	100	manual	English Starter: daughter
+en	doctor|noun	0	doctor_1a	100	manual	English Starter: doctor
+en	drink|verb	0	drink_to	100	manual	English Starter: to drink
+en	eight|numeral	0	eight	100	manual	English Starter: eight
+en	father|noun	0	dad_parent	100	manual	English Starter: father
+en	five|numeral	0	five	100	manual	English Starter: five
+en	fork|noun	0	fork	100	manual	English Starter: fork (for eating)
+en	four|numeral	0	four	100	manual	English Starter: four
+en	fridge|noun	0	fridge	100	manual	English Starter: fridge
+en	glass|noun	0	glass_drinking	100	manual	English Starter: glass (for drinking)
+en	grandma|noun	0	grandmother	100	manual	English Starter: grandma
+en	grandpa|noun	0	grandfather	100	manual	English Starter: grandpa
+en	green|adjective	0	green	100	manual	English Starter: green
+en	head|noun	0	head	100	manual	English Starter: head
+en	hear|verb	0	hear_to	100	manual	English Starter: to hear
+en	jacket|noun	0	jacket	100	manual	English Starter: jacket
+en	milk|noun	0	milk_bottle	100	manual	English Starter: milk
+en	money|noun	0	money	100	manual	English Starter: money
+en	mother|noun	0	mum_parent	100	manual	English Starter: mother
+en	night|noun	0	night	100	manual	English Starter: night
+en	nine|numeral	0	nine	100	manual	English Starter: nine
+en	one|numeral	0	one	100	manual	English Starter: one
+en	pink|adjective	0	pink	100	manual	English Starter: pink
+en	plate|noun	0	plate_lipped	100	manual	English Starter: plate
+en	red|adjective	0	red	100	manual	English Starter: red
+en	run|verb	0	run_to	100	manual	English Starter: to run
+en	seven|numeral	0	seven	100	manual	English Starter: seven
+en	shirt|noun	0	shirt	100	manual	English Starter: shirt
+en	sister|noun	0	sister	100	manual	English Starter: sister
+en	six|numeral	0	six	100	manual	English Starter: six
+en	son|noun	0	son	100	manual	English Starter: son
+en	soup|noun	0	soup	100	manual	English Starter: soup
+en	spring|noun	0	spring	100	manual	English Starter: spring (season)
+en	summer|noun	0	summer	100	manual	English Starter: summer
+en	swim|verb	0	swim_to	100	manual	English Starter: to swim
+en	table|noun	0	table	100	manual	English Starter: table
+en	tea|noun	0	teapot	100	manual	English Starter: tea (the drink)
+en	ten|numeral	0	ten	100	manual	English Starter: ten
+en	three|numeral	0	three	100	manual	English Starter: three
+en	trousers|noun	0	trousers	100	manual	English Starter: trousers
+en	two|numeral	0	two	100	manual	English Starter: two
+en	white|adjective	0	white	100	manual	English Starter: white
+en	winter|noun	0	winter	100	manual	English Starter: winter
+en	work|verb	0	work_to	100	manual	English Starter: to work
+en	yellow|adjective	0	yellow	100	manual	English Starter: yellow
+en	zero|numeral	0	Zero	100	manual	English Starter: zero
 es	abierto|adjective	0	open	100	manual	pictures review: abierto = open
 es	abuela|noun	0	grandmother	100	manual	#207 Starter: grandmother
 es	abuelo|noun	0	grandfather	100	manual	#207 Starter: grandfather

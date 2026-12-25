@@ -5,6 +5,14 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## English Starter words (contract 312)
+
+- **`starter/stages.json`**: `thresholds`, `finalStage` and `stages` gain `en` (English) with Russian's three stages;
+  the reading is the word as it is written, as Malay's (an English front never shows IPA). Two new histories cover
+  it.
+- The server's Starter sets gain `starter-en` (163 words of British English, each naming its `en-words` key, with a
+  German and a Croatian review gloss).
+
 ## Your year (contract 311)
 
 - **`stats/year.json`** (new): Progress → Your year counts one calendar year of a workspace from the local history,

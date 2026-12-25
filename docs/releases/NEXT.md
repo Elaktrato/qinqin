@@ -83,6 +83,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Katze, das Brot, der Bahnhof, schlafen...), each shown first with its picture and, for a noun, its article, then with
   the picture as a hint, then as a normal card. It works with English or Croatian meanings. Chosen for qinqin and
   reviewed by agents acting as teachers of German for English and Croatian speakers, not yet by a person.
+- **Starter words for English.** An English workspace gets the Starter set: 163 everyday words with pictures (cat,
+  bread, trousers, railway station, sleep...), each shown first with its picture and the word as written, then with
+  the picture as a hint, then as a normal card. British English is taught (biscuit, autumn, mobile phone). It works
+  with German or Croatian meanings. Chosen for qinqin and reviewed by agents acting as teachers of British English
+  for German and Croatian speakers, not yet by a person.
 - **Picture hints for many more beginner words, in every study language.** About 4,700 common words got a picture,
   each chosen by two teacher reviews: German now has pictures, and Korean, Spanish, Portuguese, Russian, Lithuanian
   and Malay have them well beyond their Starter words (Korean beginner words from 6% to 29%, Spanish A1 from 20% to

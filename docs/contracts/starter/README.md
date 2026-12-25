@@ -43,11 +43,12 @@ time order (a stable sort on the time; a review with an unreadable time or a gra
 | `es` | 0, 2, 4 | 3 |
 | `lt` | 0, 2, 4 | 3 |
 | `de` | 0, 2, 4 | 3 |
+| `en` | 0, 2, 4 | 3 |
 
 `justAdvanced` is true when the stage after the card's last review is higher than the stage before it: the card shows
 a one-time "New: now with hiragana" note (derived, nothing stored: the next review clears it).
 
-The profile of a language is `ja`, `zh`, `ru`, `pt`, `ms`, `ko`, `es`, `lt` or `de` (a language tag's first subtag); a language without one has no Starter
+The profile of a language is `ja`, `zh`, `ru`, `pt`, `ms`, `ko`, `es`, `lt`, `de` or `en` (a language tag's first subtag); a language without one has no Starter
 mode until its language profile (#199) defines stages.
 
 ## What the front shows
@@ -81,7 +82,9 @@ pronunciation (a loanword such as 버스) shows alone. There is no romanisation 
 Lithuanian (#206) has Russian's stages, its reading the word with its accent marks (the entry's `stress` reading:
 vaĩkas, rankà), falling back to the written word where the dictionary has none. German has Russian's stages too; its reading is a noun
 with the first article of its first `article` reading (die Katze; der/das Tee gives der Tee, the line's first
-gender being the standard one; `deArticles` in `stages.json`), every other word as written.
+gender being the standard one; `deArticles` in `stages.json`), every other word as written. English has Russian's stages
+too; its reading is the word as it is written, as Malay's (an English front never shows IPA, and English has no
+gendered article to learn with a noun).
 
 - **Kana are shown as the dictionary stores them.** A loanword's reading is katakana (コーヒー) and stays katakana: the
   "hiragana" stages show the entry's first `kana` reading, never a conversion.
