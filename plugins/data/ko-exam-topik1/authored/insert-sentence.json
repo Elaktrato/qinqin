@@ -1,0 +1,212 @@
+[
+  {
+    "id": "topik1-insert-sentence-0001",
+    "section": "reading",
+    "type": "insert-sentence",
+    "passage": {
+      "texts": [
+        {
+          "text": "저는 작년 겨울에 동물 병원 앞에서 작은 강아지를 봤습니다. ( ㉠ ) 그날은 날씨가 아주 추웠습니다. ( ㉡ ) 저는 강아지를 안고 병원에 들어갔습니다. 의사 선생님께서 \"이 강아지는 주인이 없어요.\"라고 말씀하셨습니다. ( ㉢ ) 저는 강아지에게 '보리'라는 이름을 지어 주었습니다. ( ㉣ ) 지금은 매일 저녁 보리와 같이 공원에서 산책합니다."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-insert-sentence-0001-1",
+        "stem": "다음 문장이 들어갈 곳으로 가장 알맞은 것은 무엇입니까?\n<그래서 저는 주인이 없는 그 강아지를 집에 데리고 왔습니다.>",
+        "choices": [
+          "㉠",
+          "㉡",
+          "㉢",
+          "㉣"
+        ],
+        "answer": 2,
+        "explanation": {
+          "en": "The writer can only take home the dog 'with no owner' after the doctor says it has no owner, and the naming comes after that, so the sentence goes at ㉢."
+        }
+      },
+      {
+        "id": "topik1-insert-sentence-0001-2",
+        "stem": "내용과 같은 것은 무엇입니까?",
+        "choices": [
+          "이 사람은 동물 병원에서 일합니다.",
+          "이 사람은 저녁마다 강아지와 산책합니다.",
+          "이 사람은 여름에 강아지를 만났습니다.",
+          "강아지의 주인이 병원에 있었습니다."
+        ],
+        "answer": 1,
+        "explanation": {
+          "en": "The writer walks Bori in the park every evening. The writer only went into the clinic, found the dog in winter, and the dog had no owner."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-insert-sentence-0002",
+    "section": "reading",
+    "type": "insert-sentence",
+    "passage": {
+      "texts": [
+        {
+          "text": "저는 한국어로 말하는 것이 어려웠습니다. ( ㉠ ) 그 선생님과 저는 수업 시간마다 한국 노래를 하나씩 같이 불렀습니다. ( ㉡ ) 처음에는 노래가 빨라서 부르기 어려웠습니다. ( ㉢ ) 하지만 같은 노래를 여러 번 부르니까 조금씩 쉬워졌습니다. ( ㉣ ) 요즘은 한국 친구들이 제 말을 잘 이해합니다."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-insert-sentence-0002-1",
+        "stem": "다음 문장이 들어갈 곳으로 가장 알맞은 것은 무엇입니까?\n<그래서 석 달 전에 말하기를 가르쳐 주는 선생님을 찾았습니다.>",
+        "choices": [
+          "㉠",
+          "㉡",
+          "㉢",
+          "㉣"
+        ],
+        "answer": 0,
+        "explanation": {
+          "en": "The next sentence talks about 'that teacher' (그 선생님), who has not been mentioned yet, so the sentence that introduces the teacher must come right before it, at ㉠."
+        }
+      },
+      {
+        "id": "topik1-insert-sentence-0002-2",
+        "stem": "내용과 같은 것은 무엇입니까?",
+        "choices": [
+          "처음에는 노래를 부르기가 어려웠습니다.",
+          "이 사람은 혼자 노래를 불렀습니다.",
+          "이 사람은 노래를 한 번씩만 불렀습니다.",
+          "이 사람은 처음부터 한국어를 잘했습니다."
+        ],
+        "answer": 0,
+        "explanation": {
+          "en": "At first the songs were too fast to sing. The writer sang with the teacher, sang the same song many times, and found speaking hard at first."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-insert-sentence-0003",
+    "section": "reading",
+    "type": "insert-sentence",
+    "passage": {
+      "texts": [
+        {
+          "text": "지난달에 우리 동네에서 달리기 대회가 있었습니다. ( ㉠ ) 저는 친구와 같이 5킬로미터 달리기에 나갔습니다. ( ㉡ ) 대회 한 달 전부터 우리는 매일 아침 공원에서 달렸습니다. ( ㉢ ) 대회 날에는 날씨가 좋아서 많은 사람들이 왔습니다. ( ㉣ ) 다음에는 10킬로미터 달리기에 나가고 싶습니다."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-insert-sentence-0003-1",
+        "stem": "다음 문장이 들어갈 곳으로 가장 알맞은 것은 무엇입니까?\n<사람들이 많아서 조금 힘들었지만 저는 처음으로 쉬지 않고 끝까지 달렸습니다.>",
+        "choices": [
+          "㉠",
+          "㉡",
+          "㉢",
+          "㉣"
+        ],
+        "answer": 3,
+        "explanation": {
+          "en": "The crowd (사람들이 많아서) is only mentioned in the race-day sentence, and running to the end happens in the race itself, so the sentence follows that sentence at ㉣, before the plan for next time."
+        }
+      },
+      {
+        "id": "topik1-insert-sentence-0003-2",
+        "stem": "내용과 같은 것은 무엇입니까?",
+        "choices": [
+          "이 사람은 대회 전에 공원에서 연습했습니다.",
+          "이 사람은 혼자 대회에 나갔습니다.",
+          "대회 날에는 비가 왔습니다.",
+          "이 사람은 이번 대회에서 10킬로미터를 달렸습니다."
+        ],
+        "answer": 0,
+        "explanation": {
+          "en": "The writer ran in the park every morning for a month before the race. They ran with a friend, the weather was good, and they ran 5 km."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-insert-sentence-0004",
+    "section": "reading",
+    "type": "insert-sentence",
+    "passage": {
+      "texts": [
+        {
+          "text": "저는 회사에 자전거를 타고 갑니다. ( ㉠ ) 전에는 버스를 탔지만 버스에 사람이 너무 많았습니다. ( ㉡ ) 자전거로 가면 버스보다 시간이 조금 더 걸립니다. ( ㉢ ) 그래도 아침에 운동을 할 수 있어서 몸이 건강해졌습니다. ( ㉣ ) 하지만 비가 오는 날에는 지하철을 탑니다."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-insert-sentence-0004-1",
+        "stem": "다음 문장이 들어갈 곳으로 가장 알맞은 것은 무엇입니까?\n<그래서 지난달부터 자전거를 타기 시작했습니다.>",
+        "choices": [
+          "㉠",
+          "㉡",
+          "㉢",
+          "㉣"
+        ],
+        "answer": 1,
+        "explanation": {
+          "en": "The crowded buses are the reason (그래서) the writer started cycling, so the sentence comes right after them, at ㉡."
+        }
+      },
+      {
+        "id": "topik1-insert-sentence-0004-2",
+        "stem": "내용과 같은 것은 무엇입니까?",
+        "choices": [
+          "이 사람은 비가 와도 자전거를 탑니다.",
+          "버스에는 사람이 별로 없었습니다.",
+          "이 사람은 자전거를 탄 후에 더 건강해졌습니다.",
+          "자전거로 가면 버스보다 빠릅니다."
+        ],
+        "answer": 2,
+        "explanation": {
+          "en": "Cycling made the writer healthier. On rainy days the writer takes the subway, the buses were crowded, and cycling takes a little longer than the bus."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-insert-sentence-0005",
+    "section": "reading",
+    "type": "insert-sentence",
+    "passage": {
+      "texts": [
+        {
+          "text": "우리 학교에서는 매년 5월에 축제가 있습니다. ( ㉠ ) 올해 축제에서 우리 반은 핫도그를 팔았습니다. ( ㉡ ) 핫도그는 한 개에 2,000원이었습니다. ( ㉢ ) 핫도그가 인기가 많아서 오후 한 시쯤 모두 팔렸습니다. ( ㉣ ) 우리는 그 돈으로 반 친구들과 같이 피자를 먹었습니다."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-insert-sentence-0005-1",
+        "stem": "다음 문장이 들어갈 곳으로 가장 알맞은 것은 무엇입니까?\n<다 팔고 나서 돈을 세어 보니까 모두 10만 원이었습니다.>",
+        "choices": [
+          "㉠",
+          "㉡",
+          "㉢",
+          "㉣"
+        ],
+        "answer": 3,
+        "explanation": {
+          "en": "다 팔고 나서 ('after selling everything') must follow the sentence about the hot dogs selling out, and the last sentence's 그 돈으로 ('with that money') needs the 100,000 won just before it, so only ㉣ fits."
+        }
+      },
+      {
+        "id": "topik1-insert-sentence-0005-2",
+        "stem": "내용과 같은 것은 무엇입니까?",
+        "choices": [
+          "축제는 매년 가을에 있습니다.",
+          "우리 반은 피자를 팔았습니다.",
+          "핫도그는 오후에 다 팔렸습니다.",
+          "핫도그 한 개는 만 원이었습니다."
+        ],
+        "answer": 2,
+        "explanation": {
+          "en": "The hot dogs sold out around 1 p.m. The festival is in May, the class sold hot dogs (they ate pizza), and one cost 2,000 won."
+        }
+      }
+    ]
+  }
+]

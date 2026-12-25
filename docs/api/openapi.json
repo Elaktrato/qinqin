@@ -7035,6 +7035,15 @@
 						},
 						"type": "array"
 					},
+					"questions": {
+						"items": {
+							"items": {
+								"$ref": "#/components/schemas/GradedQuestion"
+							},
+							"type": "array"
+						},
+						"type": "array"
+					},
 					"humanReviewed": {
 						"type": "boolean"
 					}
@@ -7052,7 +7061,34 @@
 					"chapters",
 					"names",
 					"glosses",
+					"questions",
 					"humanReviewed"
+				],
+				"type": "object"
+			},
+			"GradedQuestion": {
+				"properties": {
+					"question": {
+						"type": "string"
+					},
+					"meaning": {
+						"type": "string"
+					},
+					"options": {
+						"items": {
+							"$ref": "#/components/schemas/Option"
+						},
+						"type": "array"
+					},
+					"answer": {
+						"type": "number"
+					}
+				},
+				"required": [
+					"question",
+					"meaning",
+					"options",
+					"answer"
 				],
 				"type": "object"
 			},
@@ -10349,6 +10385,21 @@
 					"environment",
 					"status",
 					"runs"
+				],
+				"type": "object"
+			},
+			"Option": {
+				"properties": {
+					"text": {
+						"type": "string"
+					},
+					"meaning": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"text",
+					"meaning"
 				],
 				"type": "object"
 			},

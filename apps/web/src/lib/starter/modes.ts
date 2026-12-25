@@ -48,7 +48,8 @@ export const GOAL_MODES: Readonly<Record<Goal, readonly string[]>> = Object.free
 		'drill:aspect-pairs',
 		'drill:plurals',
 		'drill:classifiers',
-		'drill:number-readings'
+		'drill:number-readings',
+		'drill:similar-words'
 	],
 	// Read real texts: the reader (and its news feeds), grammar, sentences with a gap, translating, conjugating (also
 	// Portuguese's and Spanish's verb forms, Malay's verb prefixes, Korean's polite forms), putting nouns into their case
@@ -63,7 +64,11 @@ export const GOAL_MODES: Readonly<Record<Goal, readonly string[]>> = Object.free
 		'drill:verb-forms',
 		'drill:affixes',
 		'drill:particles',
-		'drill:polite-forms'
+		'drill:polite-forms',
+		'drill:cases',
+		'drill:adjective-endings',
+		'drill:separable-verbs',
+		'drill:word-order'
 	],
 	// Listen and speak: cards by ear and out loud, the tone and pitch drills, dictation, talking with the AI partner.
 	listening: [

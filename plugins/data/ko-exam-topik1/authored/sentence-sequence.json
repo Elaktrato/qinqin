@@ -1,0 +1,282 @@
+[
+  {
+    "id": "topik1-sentence-sequence-0001",
+    "section": "reading",
+    "type": "sentence-sequence",
+    "passage": {
+      "texts": [
+        {
+          "text": "(가) 그래서 가게에 전화해서 \"더 큰 운동화로 바꾸고 싶어요.\"라고 말했습니다.\n(나) 저는 지난주에 인터넷으로 운동화를 샀습니다.\n(다) 오늘 새 운동화가 왔는데 이번에는 발에 잘 맞습니다.\n(라) 그런데 신어 보니까 운동화가 조금 작았습니다."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-sentence-sequence-0001-1",
+        "stem": "순서대로 맞게 나열한 것은 무엇입니까?",
+        "choices": [
+          "(다)-(나)-(라)-(가)",
+          "(나)-(가)-(라)-(다)",
+          "(나)-(라)-(가)-(다)",
+          "(다)-(라)-(가)-(나)"
+        ],
+        "answer": 2,
+        "explanation": {
+          "en": "The right order is (나)-(라)-(가)-(다). (다) cannot open: 새 운동화 and 이번에는 ('this time') presuppose a first pair that did not fit. Buying the shoes comes first; 그런데 introduces the problem (too small), 그래서 the call to exchange them, and the new pair ends the story."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-sentence-sequence-0002",
+    "section": "reading",
+    "type": "sentence-sequence",
+    "passage": {
+      "texts": [
+        {
+          "text": "(가) 그래서 아침에 일어나서 시계를 보니까 벌써 8시 반이었습니다.\n(나) 그래서 9시 수업 전에 학교에 도착할 수 있었습니다.\n(다) 어젯밤에 늦게까지 숙제를 했습니다.\n(라) 버스를 타면 수업에 늦을 것 같아서 택시를 탔습니다."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-sentence-sequence-0002-1",
+        "stem": "순서대로 맞게 나열한 것은 무엇입니까?",
+        "choices": [
+          "(라)-(가)-(다)-(나)",
+          "(다)-(가)-(라)-(나)",
+          "(다)-(나)-(가)-(라)",
+          "(라)-(나)-(가)-(다)"
+        ],
+        "answer": 1,
+        "explanation": {
+          "en": "The right order is (다)-(가)-(라)-(나). Taking the taxi (라) cannot come first, because the fear of being late only follows from waking up at 8:30. Studying late explains (그래서) the late waking; then the taxi is taken, and so (그래서) the student reaches school in time."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-sentence-sequence-0003",
+    "section": "reading",
+    "type": "sentence-sequence",
+    "passage": {
+      "texts": [
+        {
+          "text": "(가) 그 영화는 생각보다 재미있어서 기분이 좋았습니다.\n(나) 우리가 보고 싶었던 영화는 표가 벌써 다 팔렸습니다.\n(다) 그래서 우리는 다른 영화를 봤습니다.\n(라) 토요일에 친구와 같이 영화관에 갔습니다."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-sentence-sequence-0003-1",
+        "stem": "순서대로 맞게 나열한 것은 무엇입니까?",
+        "choices": [
+          "(라)-(다)-(나)-(가)",
+          "(나)-(다)-(라)-(가)",
+          "(나)-(가)-(라)-(다)",
+          "(라)-(나)-(다)-(가)"
+        ],
+        "answer": 3,
+        "explanation": {
+          "en": "The right order is (라)-(나)-(다)-(가). The sold-out tickets (나) are found at the cinema, so going there (라) comes first; the sold-out film is why (그래서) they see another one, and 그 영화 refers back to that other film."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-sentence-sequence-0004",
+    "section": "reading",
+    "type": "sentence-sequence",
+    "passage": {
+      "texts": [
+        {
+          "text": "(가) 저는 거기에서 먹을 김밥을 만들 겁니다.\n(나) 그래서 오늘 저녁에 마트에 가서 김과 채소를 샀습니다.\n(다) 지금은 집에 와서 채소를 씻고 있습니다.\n(라) 내일은 친구들과 같이 공원에 놀러 갑니다."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-sentence-sequence-0004-1",
+        "stem": "순서대로 맞게 나열한 것은 무엇입니까?",
+        "choices": [
+          "(라)-(가)-(나)-(다)",
+          "(라)-(다)-(가)-(나)",
+          "(다)-(가)-(나)-(라)",
+          "(다)-(나)-(라)-(가)"
+        ],
+        "answer": 0,
+        "explanation": {
+          "en": "The right order is (라)-(가)-(나)-(다). (다) cannot open: 지금은 집에 와서 comes after the shopping trip. 거기에서 needs the park to be named first; the gimbap plan leads (그래서) to shopping, and washing the vegetables at home comes last."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-sentence-sequence-0005",
+    "section": "reading",
+    "type": "sentence-sequence",
+    "passage": {
+      "texts": [
+        {
+          "text": "(가) 그동안 휴대폰이 없어서 조금 불편할 것 같습니다.\n(나) 그래서 오늘 점심시간에 서비스 센터에 갔습니다.\n(다) 어제부터 제 휴대폰이 고장 나서 전화를 할 수 없습니다.\n(라) 서비스 센터 직원이 휴대폰을 보고 \"이틀 후에 오세요.\"라고 말했습니다."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-sentence-sequence-0005-1",
+        "stem": "순서대로 맞게 나열한 것은 무엇입니까?",
+        "choices": [
+          "(라)-(다)-(나)-(가)",
+          "(다)-(나)-(라)-(가)",
+          "(다)-(가)-(라)-(나)",
+          "(라)-(가)-(다)-(나)"
+        ],
+        "answer": 1,
+        "explanation": {
+          "en": "The right order is (다)-(나)-(라)-(가). The clerk (라) can only speak after the writer has gone to the service centre, so the broken phone comes first, 그래서 the visit, then 'come back in two days', and 그동안 refers to those two days."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-sentence-sequence-0006",
+    "section": "reading",
+    "type": "sentence-sequence",
+    "passage": {
+      "texts": [
+        {
+          "text": "(가) 그런데 저는 우산이 없었습니다.\n(나) 우리는 우산 하나를 같이 쓰고 지하철역까지 걸어갔습니다.\n(다) 그때 같은 반 친구 유나 씨가 \"제 우산을 같이 써요.\"라고 말했습니다.\n(라) 수업이 끝나고 밖에 나가니까 비가 오고 있었습니다."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-sentence-sequence-0006-1",
+        "stem": "순서대로 맞게 나열한 것은 무엇입니까?",
+        "choices": [
+          "(라)-(나)-(다)-(가)",
+          "(라)-(가)-(다)-(나)",
+          "(나)-(라)-(가)-(다)",
+          "(나)-(다)-(가)-(라)"
+        ],
+        "answer": 1,
+        "explanation": {
+          "en": "The right order is (라)-(가)-(다)-(나). Walking under one umbrella (나) is the result of the story, so it cannot open it. Rain comes first, 그런데 the writer has no umbrella, 그때 Yuna offers hers, and they walk to the station sharing it."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-sentence-sequence-0007",
+    "section": "reading",
+    "type": "sentence-sequence",
+    "passage": {
+      "texts": [
+        {
+          "text": "(가) 그런데 다 자르고 거울을 보니까 머리가 너무 짧았습니다.\n(나) 그래서 오늘은 모자를 쓰고 학교에 왔습니다.\n(다) 저는 \"조금만 잘라 주세요.\"라고 말했습니다.\n(라) 저는 머리가 길어서 어제 미용실에 갔습니다."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-sentence-sequence-0007-1",
+        "stem": "순서대로 맞게 나열한 것은 무엇입니까?",
+        "choices": [
+          "(라)-(다)-(가)-(나)",
+          "(라)-(가)-(다)-(나)",
+          "(다)-(가)-(나)-(라)",
+          "(다)-(라)-(나)-(가)"
+        ],
+        "answer": 0,
+        "explanation": {
+          "en": "The right order is (라)-(다)-(가)-(나). Asking for 'just a little off' (다) happens at the salon, so going there (라) comes first; 그런데 the hair turns out too short, 그래서 the hat today."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-sentence-sequence-0008",
+    "section": "reading",
+    "type": "sentence-sequence",
+    "passage": {
+      "texts": [
+        {
+          "text": "(가) 오늘 아침에 우체국에 가서 선생님께 쓴 편지를 보냈습니다.\n(나) 그래서 어제 선생님께 오랜만에 편지를 썼습니다.\n(다) 고등학교 때 박 선생님께서 저를 많이 도와주셨습니다.\n(라) 그런데 졸업한 후에는 한 번도 연락을 못 드렸습니다."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-sentence-sequence-0008-1",
+        "stem": "순서대로 맞게 나열한 것은 무엇입니까?",
+        "choices": [
+          "(가)-(나)-(라)-(다)",
+          "(다)-(나)-(라)-(가)",
+          "(가)-(라)-(나)-(다)",
+          "(다)-(라)-(나)-(가)"
+        ],
+        "answer": 3,
+        "explanation": {
+          "en": "The right order is (다)-(라)-(나)-(가). Sending the letter (가) cannot come first: the letter is written yesterday and sent this morning. The teacher's help comes first, 그런데 no contact after graduating, 그래서 writing the letter (오랜만에), and sending it last."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-sentence-sequence-0009",
+    "section": "reading",
+    "type": "sentence-sequence",
+    "passage": {
+      "texts": [
+        {
+          "text": "(가) 빨래방 주인이 친절하게 가르쳐 줘서 빨래를 쉽게 할 수 있었습니다.\n(나) 우리 집 세탁기가 어제 고장 났습니다.\n(다) 그래서 오늘은 빨래를 가지고 동네 빨래방에 갔습니다.\n(라) 그런데 거기에 있는 세탁기를 쓰는 방법을 몰라서 주인에게 물어보았습니다."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-sentence-sequence-0009-1",
+        "stem": "순서대로 맞게 나열한 것은 무엇입니까?",
+        "choices": [
+          "(나)-(다)-(라)-(가)",
+          "(나)-(라)-(다)-(가)",
+          "(가)-(나)-(다)-(라)",
+          "(가)-(다)-(나)-(라)"
+        ],
+        "answer": 0,
+        "explanation": {
+          "en": "The right order is (나)-(다)-(라)-(가). The owner's help (가) answers the question in (라), so it cannot open. The broken washing machine leads (그래서) to the laundromat; 거기 needs the laundromat named, and the owner's help comes after the question."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-sentence-sequence-0010",
+    "section": "reading",
+    "type": "sentence-sequence",
+    "passage": {
+      "texts": [
+        {
+          "text": "(가) 우리 집 앞에는 작은 빵집이 하나 있습니다.\n(나) 그래서 오늘 아침에 저도 일찍 가서 어머니께서 좋아하시는 빵을 샀습니다.\n(다) 어머니께서 제가 사 온 빵을 드시고 아주 기뻐하셨습니다.\n(라) 이 빵집의 빵이 맛있어서 아침마다 사람들이 일찍부터 줄을 섭니다."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-sentence-sequence-0010-1",
+        "stem": "순서대로 맞게 나열한 것은 무엇입니까?",
+        "choices": [
+          "(다)-(라)-(가)-(나)",
+          "(가)-(나)-(라)-(다)",
+          "(가)-(라)-(나)-(다)",
+          "(다)-(나)-(가)-(라)"
+        ],
+        "answer": 2,
+        "explanation": {
+          "en": "The right order is (가)-(라)-(나)-(다). The mother eating the bread (다) needs the bread to be bought first, so it cannot open. 이 빵집 needs the bakery introduced; people queuing early explains why (그래서) the writer also (저도) went early, and the mother's joy ends the story."
+        }
+      }
+    ]
+  }
+]

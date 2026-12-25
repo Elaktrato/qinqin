@@ -215,6 +215,15 @@ unverified facts marked unverified) must stay the same in both places.
   official HSK exam: scores are estimates. Written by an AI model and checked by AI agents acting as native-speaker
   teachers and as test takers: blind solvers matched the key on every question. Version 1.0 holds 648 questions,
   about 18 full exams. It **has not been reviewed by a native speaker**.
+- **Korean practice exam (≈ TOPIK I)** (`ko-exam-topik1`, type `exam`; bundled): practice-exam questions for the
+  reading part of TOPIK I (levels 1 and 2, #659) and the exam's layout (`paper.json`), **written for qinqin by the
+  project and released under CC BY-SA 4.0** (credit: "qinqin contributors, CC BY-SA 4.0",
+  https://github.com/Elaktrato/qinqin; `plugins/data/ko-exam-topik1`, with `LICENSE`, `ATTRIBUTION.md` and
+  `AUTHORING.md`). It follows the kinds of questions of the TOPIK I reading paper; no question, text or instruction is
+  taken from a TOPIK paper, a preparation book or other published material. Not an official TOPIK exam: scores are
+  estimates. Written by an AI model and checked by AI agents acting as native-speaker teachers and as test takers:
+  blind solvers matched the key on every question. Version 0.1 holds 200 questions, about five full exams. It **has
+  not been reviewed by a native speaker**.
 - **Chinese practice exam (≈ HSK 6)** (`zh-exam-hsk6`, type `exam`; bundled): practice-exam questions for the
   reading part of level 6 of the new HSK (HSK 3.0, #659; cloze texts, sentences to put into a text and long texts), and the exam's layout (`paper.json`),
   **written for qinqin by the project and released under CC BY-SA 4.0** (credit: "qinqin contributors, CC BY-SA 4.0",
@@ -224,6 +233,24 @@ unverified facts marked unverified) must stay the same in both places.
   official HSK exam: scores are estimates. Written by an AI model and checked by AI agents acting as native-speaker
   teachers and as test takers: blind solvers matched the key on every question. Version 1.0 holds 712 questions,
   about 17 full exams. It **has not been reviewed by a native speaker**.
+- **German practice exam (≈ A1)** (`de-exam-a1`, type `exam`; bundled): practice-exam questions for German at about
+  CEFR level A1 (#659; words and grammar in sentences and a short text, short messages, notices matched to situations
+  and a longer text), and the exam's layout (`paper.json`), **written for qinqin by the project and released under
+  CC BY-SA 4.0** (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/de-exam-a1`, with `LICENSE`, `ATTRIBUTION.md` and `AUTHORING.md`). It follows the kinds of tasks of
+  common A1 German exams; no question, text or instruction is taken from an exam paper, a model test, a preparation
+  book or other published material, and the pack is not connected with the Goethe-Institut, telc, ÖSD or any other
+  exam provider. Not an official exam: scores are estimates. Written by an AI model and checked by AI agents acting as
+  native-speaker teachers and as test takers. It **has not been reviewed by a native speaker**.
+- **German practice exam (≈ A2)** (`de-exam-a2`, type `exam`; bundled): practice-exam questions for German at about
+  CEFR level A2 (#659; words and grammar in sentences and a short text, short messages, notices matched to situations
+  and a longer text), and the exam's layout (`paper.json`), **written for qinqin by the project and released under
+  CC BY-SA 4.0** (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/de-exam-a2`, with `LICENSE`, `ATTRIBUTION.md` and `AUTHORING.md`). It follows the kinds of tasks of
+  common A2 German exams; no question, text or instruction is taken from an exam paper, a model test, a preparation
+  book or other published material, and the pack is not connected with the Goethe-Institut, telc, ÖSD or any other
+  exam provider. Not an official exam: scores are estimates. Written by an AI model and checked by AI agents acting as
+  native-speaker teachers and as test takers. It **has not been reviewed by a native speaker**.
 - **Njemačka gramatika na hrvatskom (≈ A1–B2)** (`de-grammar-hr`, type `grammar`; bundled): German grammar
   lessons explained in Croatian, for Croatian speakers, in four levels (≈ A1 to B2), each grammar point taught with
   4–8 example sentences, Croatian translations and exercise answers, **written for qinqin by an AI model (Claude,
@@ -780,6 +807,18 @@ and the number drill's counters with the system they take (native or Sino-Korean
 textbook: the frames, word lists and forms are written from the rules of Korean grammar. **Reviewed by agents acting as native-speaker teachers, not yet by a person** (two rounds by the authoring agent acting as a Seoul teacher, then an independent teacher agent and an independent code review) (notes: `grammarData/REVIEW-ko.md`); `humanReviewed` stays `false`. Credited on the Sources
 page under Practice.
 
+## Practice: the German drills
+
+`apps/web/src/lib/features/practice/grammarData/de.json` (bundled in the web app, loaded when a drill needs it) is the
+data of the German drills: the case drill's sentence frames and the nouns it leaves out or never asks in the plural,
+the adjective-ending drill's frames and phrases, the separable-verb drill's verbs with the parts of their sentences and
+their English and Croatian meanings, and the word-order drill's sentences in blocks with English and Croatian
+translations. The **project chose and wrote it** (CC BY-SA 4.0, credit "qinqin contributors, CC BY-SA 4.0"); it
+copies no dictionary or textbook. The case and plural drills read each noun's article line and table at run time from
+the installed dictionary, which keeps its own licence. **Reviewed by agents acting as native German teachers (one
+teaching English speakers, one Croatian speakers), not yet by a person** (notes: `grammarData/REVIEW-de.md`);
+`humanReviewed` stays `false`. Credited on the Sources page under Practice.
+
 ## Practice: the sound pairs
 
 `apps/web/src/lib/features/practice/soundPairs/{ko,de,ru,es,pt,ja}.json` (bundled in the web app, loaded when the
@@ -791,6 +830,18 @@ dictionary or textbook. **Reviewed by agents acting as native-speaker teachers, 
 `soundPairs/REVIEW.md`); `humanReviewed` stays `false`. The words are played by the app's usual voices (the AI
 voice, the server's natural voice, the device voice); nothing is recorded for the drill. Credited on the Sources
 page under Practice.
+
+## Practice: the similar words
+
+`apps/web/src/lib/features/practice/similarWords/{zh,ja,de,es,pt,ru,ko,en,lt,ms}.json` (bundled in the web app, loaded
+when the drill or an entry page needs it) is the data of the similar-words drill and the entry page's Similar words
+section: per study language groups of two to four words with a similar meaning that learners mix up (知道 · 认识,
+wissen · kennen, ser · estar …), each word's gloss, a note on when to use which and example sentences with a gap that
+one word fills, with their translations (German also explained in Croatian). The **project chose and wrote it** (CC
+BY-SA 4.0, credit "qinqin contributors, CC BY-SA 4.0"); it copies no dictionary or textbook. The traditional Chinese
+forms were converted with OpenCC (Apache-2.0, a tool used once, nothing of it is shipped). **Reviewed by agents acting
+as native-speaker teachers, not yet by a person** (notes: `similarWords/REVIEW.md`); `humanReviewed` stays `false`.
+Credited on the Sources page under Practice.
 
 ## Topic labels (courses, #220)
 
@@ -1698,7 +1749,7 @@ owner's local session, which record what they read)
 
 Korean as a study language with English meanings (German meanings written by an AI, Spanish from the same dictionary):
 the plan is `docs/superpowers/plans/2026-12-22-korean-plan.md` (#209; its §3 is the survey this section records). The
-standard taught is South Korea's (표준어, 한글 맞춤법). **Bundled (committed):** `ko-lemma` (`plugins/data/ko-lemma`, K3), the Hanja packs `ko-hanja-chars` and `ko-hanja` (K9), the grammar packs `ko-grammar` and `ko-grammar-de` (K14, above), the theme decks `ko-decks` (`plugins/data/ko-decks`, K17) and the course `ko-course` (`plugins/data/ko-course`, K16, above). **Remote packs** (pinned in `plugins/data/remote-packs.tsv`, data release `data-2026-12-23`): `ko-words`, `krdict-en`, `krdict-es`, `ko-words-wiktionary`, `enwiktionary-ko-en`, `ko-frequency`, `ko-levels`, `ko-sentences-tatoeba-en` and `ko-sentences-tatoeba-de`, and the AI German meanings `ko-de-ai` (data release `data-2026-12-24`, like the refreshed `krdict-en` and `krdict-es`). The rows below are the
+standard taught is South Korea's (표준어, 한글 맞춤법). **Bundled (committed):** `ko-lemma` (`plugins/data/ko-lemma`, K3), the Hanja packs `ko-hanja-chars` and `ko-hanja` (K9), the grammar packs `ko-grammar` and `ko-grammar-de` (K14, above), the theme decks `ko-decks` (`plugins/data/ko-decks`, K17) and the course `ko-course` (`plugins/data/ko-course`, K16, above) and the practice exam `ko-exam-topik1` (`plugins/data/ko-exam-topik1`, "Korean practice exam (≈ TOPIK I)" above). **Remote packs** (pinned in `plugins/data/remote-packs.tsv`, data release `data-2026-12-23`): `ko-words`, `krdict-en`, `krdict-es`, `ko-words-wiktionary`, `enwiktionary-ko-en`, `ko-frequency`, `ko-levels`, `ko-sentences-tatoeba-en` and `ko-sentences-tatoeba-de`, and the AI German meanings `ko-de-ai` (data release `data-2026-12-24`, like the refreshed `krdict-en` and `krdict-es`). The rows below are the
 packs and their licences as read on 2026-12-22; every licence is read again from the source's own page when it is
 pinned, and the pin, the pack's `LICENSE`, `ATTRIBUTION.md` and manifest notice say what it read. The rules of the
 Russian and Portuguese packs apply: **one language pair per dictionary pack** (ko→en, ko→es or ko→de; sentence packs one
@@ -1793,6 +1844,7 @@ pinned.
 | **Korean culture** (`ko-culture`, committed in `plugins/data/ko-culture`) | project | A specialised culture course beside `ko-course`: 12 units on people, everyday life and the country of South Korea, its own words looked up in the installed Korean dictionary, sentences to build and reading texts with English and German translations; written by an AI model, reviewed by agents acting as native-speaker teachers and an adjudicator, not yet by a person (`REVIEW.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin | specialised course (bundled) |
 | **Korean phrasebook** (`ko-phrasebook`, committed in `plugins/data/ko-phrasebook`) | project | About 300 travel phrases in 14 situations for the Phrasebook page, each with its English and German translation, from the travel course's phrases and new ones; written by an AI model, reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 (qinqin contributors) | written for qinqin | phrasebook (bundled) |
 | **Korean theme decks** (`ko-decks`, committed in `plugins/data/ko-decks`) | project | Eight ready-made decks of `ko-words` entries by key (`krdict:<id>`, so homographs stay apart): survival words and phrases, numbers and counters, family and forms of address, food and the restaurant, 57 irregular verbs, particles, loanwords and Konglish, false friends for English and German speakers (404 words); titles and notes in English and German; pronunciation and meanings come from the installed krdict packs (the deck words whose English equivalent is only a romanization, or misled, get a meaning in `server/tools/koreanpacks/overrides.tsv`). Drafted by an AI model, then **reviewed by agents acting as native-speaker teachers, not yet by a person** (`REVIEW.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin from `server/tools/koreanpacks/theme-decks.json`; `go run ./tools/koreanpacks decks --words <build>/ko-words` checks every key | K17 |
+| **Korean practice exam (≈ TOPIK I)** (`ko-exam-topik1`, committed in `plugins/data/ko-exam-topik1`) | project | Practice-exam questions in the style of the reading part of TOPIK I (levels 1–2): 200 questions, about five full exams, written by an AI model for qinqin and checked by agents acting as native-speaker teachers and blind test takers, not yet by a person; none taken from a TOPIK paper or book (`ATTRIBUTION.md`, `AUTHORING.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin | #659 |
 | **Korean recordings** (`commons-audio-ko`) | local-only | Recordings of Korean words | per file | Lingua Libre on Wikimedia Commons; local-only, never in git or a release | — |
 
 **Considered and not used**

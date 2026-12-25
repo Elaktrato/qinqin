@@ -108,13 +108,13 @@ func describe(rs []lookup.Result) []string {
 
 // startOf is the code-point offset where the word holding offset starts.
 func startOf(text string, offset int) int {
-	start, _ := lookup.WordSpan([]rune(text), offset)
+	start, _ := lookup.WordSpan("pt", []rune(text), offset)
 	return start
 }
 
 // wholeWord keeps the results that matched the whole word holding offset.
 func wholeWord(rs []lookup.Result, text string, offset int) []lookup.Result {
-	start, end := lookup.WordSpan([]rune(text), offset)
+	start, end := lookup.WordSpan("pt", []rune(text), offset)
 	var out []lookup.Result
 	for _, r := range rs {
 		if r.Start == start && r.End == end {
@@ -179,7 +179,7 @@ func FuzzPortugueseWordProbes(f *testing.F) {
 	}
 	f.Fuzz(func(t *testing.T, s string) {
 		runes := []rune(s)
-		start, end := lookup.WordSpan(runes, 0)
+		start, end := lookup.WordSpan("pt", runes, 0)
 		if start == end {
 			return
 		}
