@@ -5,6 +5,14 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Italian grammar drills (contract 324)
+
+- **`languages/profiles.json`**: `it` lists `grammarDrills` `genders`, `plurals` and `verb-forms`.
+- **`conjugation/tables.json`**: the `it` families (present, imperfect, future on at the start; preterite,
+  conditional, present and imperfect subjunctive), so an Italian workspace gets the conjugation drill.
+- **`drills/README.md`** "Grammar drills": the Italian rules (articles by the noun's first sound, the plural
+  candidates, invariable nouns, pronominal verbs left out).
+
 ## French hyphenated words and the œ ligature (contract 323)
 
 - **`lemma/README.md`** "Elided words": in a language with `elision` a word no entry matches whole is also cut at each
