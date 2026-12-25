@@ -191,7 +191,7 @@
 				"body": [
 					"The subjonctif is the mood of a clause that is not stated as a fact but seen through a need, a will or a feeling. The first group is necessity: il faut que, il est nécessaire que, il est important que, il vaut mieux que. Il faut que je parte means I must leave, said of a particular person; for a general rule French uses the infinitive: il faut partir, we have to go. The second group is will: vouloir, souhaiter, aimer (j'aimerais que), préférer, demander, exiger, accepter, refuser, attendre que. Je voudrais que tu m'aides; le directeur exige que tout soit prêt lundi.",
 					"The third group is feelings, whatever the feeling: être content, heureux, ravi, triste, désolé, surpris que; avoir peur que; regretter que; c'est dommage que; ça m'étonne que. Je suis désolé que tu sois malade. The fact may be perfectly real (you are ill), but it is presented through the speaker's reaction, and that is enough. After avoir peur que and craindre que, careful written French adds a ne that does not negate anything: j'ai peur qu'il ne pleuve. You only need to recognise it; in speech it is left out.",
-					"The subjonctif needs two different subjects. When the person who wants or feels is the same as the person who acts, French uses the infinitive: je veux partir (never je veux que je parte), je suis content d'être ici, j'ai peur de me tromper, je regrette de ne pas être venu. Verbs and adjectives that take de before a noun keep it before the infinitive; vouloir, aimer, préférer and souhaiter take the bare infinitive. Watch espérer: it takes the indicative, usually the future: j'espère que tu viendras, j'espère qu'il fera beau.",
+					"The subjonctif needs two different subjects. When the person who wants or feels is the same as the person who acts, French uses the infinitive: je veux partir (never je veux que je parte), je suis content d'être ici, j'ai peur de me tromper, je regrette de ne pas être venu. Expressions of feeling take de before the infinitive (content de, avoir peur de, regretter de); vouloir, aimer, préférer and souhaiter take the bare infinitive. Watch espérer: it takes the indicative, usually the future: j'espère que tu viendras, j'espère qu'il fera beau.",
 					"English often says I want you to come, with an object and an infinitive; French cannot copy this (never je veux toi venir) and needs que + subjonctif: je veux que tu viennes. The same goes for I'd like you to, I need him to, I'm waiting for them to. German speakers say ich will, dass du kommst with the indicative; French has the same que-clause, but the verb goes into the subjonctif. The commonest mistake of learners is to forget it after il faut que, which every French speaker uses many times a day."
 				],
 				"examples": [
@@ -575,7 +575,7 @@
 						"translation": "Could you close the window, please?",
 						"focus": "Pourriez",
 						"distractors": [
-							"Pouviez",
+							"Pourrais",
 							"Pourrions",
 							"Pouvoir"
 						],
@@ -644,7 +644,7 @@
 						"focus": "accepterais",
 						"distractors": [
 							"accepterai",
-							"acceptais",
+							"accepterait",
 							"accepter"
 						],
 						"noOrder": true,
@@ -731,7 +731,7 @@
 						"distractors": [
 							"dirai",
 							"dis",
-							"disais"
+							"dirait"
 						],
 						"noOrder": true,
 						"contrast": false,
@@ -780,7 +780,7 @@
 						"translation": "If she spoke French, she would find work more easily.",
 						"focus": "trouverait",
 						"distractors": [
-							"trouvait",
+							"trouverais",
 							"trouvera",
 							"trouve"
 						],
@@ -1135,7 +1135,7 @@
 						"translation": "According to witnesses, the fire reportedly started around midnight.",
 						"focus": "aurait commencé",
 						"distractors": [
-							"serait commencé",
+							"aurait commencée",
 							"aurait commencer",
 							"aurais commencé"
 						],
@@ -1153,7 +1153,7 @@
 						"focus": "serais",
 						"distractors": [
 							"aurais",
-							"étais",
+							"serait",
 							"serai"
 						],
 						"noOrder": true,
@@ -1895,7 +1895,7 @@
 						"translation": "He told me he had seen that film the day before.",
 						"focus": "avait vu",
 						"distractors": [
-							"a vu",
+							"avait vue",
 							"avais vu",
 							"avait voir"
 						],

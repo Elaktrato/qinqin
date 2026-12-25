@@ -630,7 +630,7 @@
             "text": "Le sel ? Passe-le-moi, s'il te plaît.",
             "translation": "The salt? Pass it to me, please.",
             "focus": "Passe-le-moi",
-            "distractors": ["Passe-moi-le", "Passe-le-me", "Me le passe"],
+            "distractors": ["Passes-le-moi", "Passe-le-me", "Me le passe"],
             "noOrder": true,
             "contrast": true,
             "kinds": ["similar", "clearly-wrong"]
@@ -767,7 +767,7 @@
           "verbs with de: J'en ai besoin. On en parle. But: je parle de lui."
         ],
         "body": [
-          "En replaces a noun introduced by de in its many forms: the partitive du, de la, de l', des, and the plain de after a quantity or a verb. Tu veux du thé ? Oui, j'en veux. Il y a des pommes ? Oui, il y en a. Le pronoun le cannot do this job, because le refers to one particular, known thing: Le thé que j'ai acheté ? Je le bois ce soir. Du thé, some tea, is replaced by en.",
+          "En replaces a noun introduced by de in its many forms: the partitive du, de la, de l', des, and the plain de after a quantity or a verb. Tu veux du thé ? Oui, j'en veux. Il y a des pommes ? Oui, il y en a. The pronoun le cannot do this job, because le refers to one particular, known thing: Le thé que j'ai acheté ? Je le bois ce soir. Du thé, some tea, is replaced by en.",
           "With numbers and quantities, en replaces the noun and the number or quantity stays at the end of the sentence: Tu as des frères ? J'en ai deux. Combien de pain ? J'en prends une baguette. Vous avez des amis ici ? Oui, j'en ai beaucoup. This en cannot be left out. English says I have two, German ich habe zwei, but j'ai deux is not correct French: you must say j'en ai deux.",
           "En also replaces de + a thing after verbs and expressions built with de: parler de, avoir besoin de, avoir envie de, avoir peur de, s'occuper de, se souvenir de, être content de. Tu as besoin de la voiture ? Oui, j'en ai besoin. Ton voyage ? J'en parle tout le temps. For a person, standard French prefers de + stressed pronoun: Tu parles de ton frère ? Oui, je parle souvent de lui.",
           "En takes the usual position, always last in a group of pronouns: je n'en veux pas, je vais en acheter, il y en a, donne-m'en. In the passé composé the participle does not agree with en: des pommes, j'en ai mangé trois. In the affirmative imperative the tu form of -er verbs adds an s before en: manges-en, achètes-en, with a liaison /z/. En is /ɑ̃/, and it links to a following vowel: j'en‿ai /ʒɑ̃n‿e/, il y en a /iljɑ̃na/."
@@ -1059,7 +1059,7 @@
           "le meilleur, la meilleure, les meilleurs; verb + le mieux, le plus, le moins"
         ],
         "body": [
-          "The superlative uses the comparative words plus and moins with the definite article: le plus grand, la moins chère, les plus beaux. The article and the adjective agree with the noun: la plus grande, les plus grands. The group you compare with is introduced by de, not by en: le plus jeune de la famille, la plus haute montagne d'Europe, le meilleur restaurant du quartier. German im and English in both tempt learners into dans, which is at best colloquial here: use de.",
+          "The superlative uses the comparative words plus and moins with the definite article: le plus grand, la moins chère, les plus beaux. The article and the adjective agree with the noun: la plus grande, les plus grands. The group you compare with is normally introduced by de: le plus jeune de la famille, la plus haute montagne d'Europe, le meilleur restaurant du quartier. German im and English in both tempt learners into dans, which is at best colloquial here: use de.",
           "The adjective keeps its usual place. If it normally goes before the noun, so does the superlative: le plus beau jour, la plus petite chambre. If it normally follows, the superlative follows too, and the article appears twice: la ville la plus touristique, les chaussures les moins chères, l'exercice le plus difficile. Forgetting the second article (la ville plus touristique) is the commonest mistake, and it changes the meaning to a comparative.",
           "Bon and bien are irregular, as in the comparative. Bon gives le meilleur, la meilleure, les meilleurs, les meilleures: c'est la meilleure pizza de la ville. Bien gives le mieux, which never changes: c'est elle qui danse le mieux. With a verb, le plus and le moins are invariable too: c'est Marc qui travaille le plus. With a noun, use le plus de: c'est lui qui a le plus d'amis.",
           "English most, best and German am meisten, am besten match le plus and le mieux after a verb, but before an adjective French needs the article: the most expensive is le plus cher, la plus chère. Note also le pire (the worst) and le moindre (the slightest), which you will meet in fixed phrases such as le pire, c'est que... and je n'en ai pas la moindre idée."
@@ -1402,7 +1402,7 @@
             "text": "La maison où ils habitent a un grand jardin.",
             "translation": "The house they live in has a big garden.",
             "focus": "où",
-            "distractors": ["que", "dont", "qui"],
+            "distractors": ["quand", "dont", "qui"],
             "noOrder": false,
             "contrast": false,
             "kinds": ["similar", "clearly-wrong"]

@@ -681,7 +681,7 @@
 							"une",
 							"des"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -697,7 +697,7 @@
 							"un",
 							"des"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -713,7 +713,7 @@
 							"de",
 							"un"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": true,
 						"kinds": [
 							"similar",
@@ -1322,7 +1322,7 @@
 							"sommes",
 							"ont"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -1471,7 +1471,7 @@
 					"nous mangeons, nous commençons; j'achète, je préfère, j'appelle"
 				],
 				"body": [
-					"Nine French verbs in ten end in -er, and all of them but aller are regular. Take off -er and add -e, -es, -e, -ons, -ez, -ent: je parle, tu parles, il parle, nous parlons, vous parlez, ils parlent. The -ent of ils parlent is silent, so parle, parles and parlent all sound /paʁl/: only nous and vous forms have an ending you hear. Je becomes j' before a vowel or a mute h: j'aime, j'habite. Before a vowel there is a liaison: nous‿aimons /nuz‿ɛmɔ̃/, ils‿habitent /ilz‿abit/.",
+					"Nine French verbs in ten end in -er, and almost all of them are regular; aller is the one real exception. Take off -er and add -e, -es, -e, -ons, -ez, -ent: je parle, tu parles, il parle, nous parlons, vous parlez, ils parlent. The -ent of ils parlent is silent, so parle, parles and parlent all sound /paʁl/: only nous and vous forms have an ending you hear. Je becomes j' before a vowel or a mute h: j'aime, j'habite. Before a vowel there is a liaison: nous‿aimons /nuz‿ɛmɔ̃/, ils‿habitent /ilz‿abit/.",
 					"French has one present tense for both English forms: je travaille is I work and I'm working; tu regardes la télé? is do you watch TV? or are you watching TV? Never build the English -ing form with être: je suis travaille is wrong. German speakers already work this way (ich arbeite).",
 					"Some verbs change their spelling to keep the sound of the stem. Verbs in -ger keep an e before -ons, so the g stays soft: nous mangeons, nous voyageons. Verbs in -cer write ç before -ons: nous commençons. Verbs with e or é in the last syllable of the stem change it to è when the ending is silent: acheter → j'achète, ils achètent, but nous achetons; préférer → je préfère, but vous préférez. Appeler and jeter double the consonant instead: j'appelle, je jette, but nous appelons.",
 					"Verbs in -yer change y to i before a silent ending: payer → je paie, envoyer → j'envoie, nettoyer → je nettoie, but nous payons. For payer, je paye is also correct."
@@ -1634,7 +1634,7 @@
 				"body": [
 					"A negative sentence puts ne before the conjugated verb and pas after it: Je ne parle pas allemand. Nous ne travaillons pas le dimanche. Ne becomes n' before a vowel or a mute h: Il n'habite pas ici. Elle n'aime pas le froid. When the verb is followed by an infinitive, ne and pas go around the conjugated verb: Je ne vais pas sortir. In c'est, ne... pas goes around est: ce n'est pas. English uses do not and German nicht in one place; French needs both words.",
 					"After a negative, un, une, des and the partitive du, de la, de l' become de, or d' before a vowel, when the meaning is no or not any: J'ai une voiture → Je n'ai pas de voiture. Il y a du lait → Il n'y a pas de lait. Nous avons des enfants → Nous n'avons pas d'enfants. This is German kein: Ich habe kein Auto. The definite article does not change: Je n'aime pas le poisson (fish in general). After être, un and une stay too, because nothing is being denied to exist: Ce n'est pas un problème.",
-					"In everyday speech, people of every age and class drop ne: Je sais pas /ʃe pa/. C'est pas grave. J'aime pas ça. You will hear it all the time, and you can use it in relaxed conversation, but write ne and keep it in careful speech. Pas also works on its own: pas moi (not me), pas encore (not yet), pas du tout (not at all), pas de problème.",
+					"In everyday speech, people of every age and class drop ne: Je sais pas /ʃɛ pa/. C'est pas grave. J'aime pas ça. You will hear it all the time, and you can use it in relaxed conversation, but write ne and keep it in careful speech. Pas also works on its own: pas moi (not me), pas encore (not yet), pas du tout (not at all), pas de problème.",
 					"To answer yes to a negative question, French uses si, not oui: Tu ne viens pas? Si, je viens. German speakers know this as doch. Other negatives such as ne... jamais, ne... rien and ne... plus follow the same pattern (see the A2 lesson)."
 				],
 				"examples": [
@@ -1695,7 +1695,7 @@
 							"un",
 							"des"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -1973,7 +1973,7 @@
 						"focus": "Qu'est-ce que",
 						"distractors": [
 							"Quoi est-ce que",
-							"Qui est-ce que"
+							"Que est-ce que"
 						],
 						"noOrder": true,
 						"contrast": false,
@@ -2153,7 +2153,7 @@
 							"sept-dix",
 							"soixante-et-dix"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": true,
 						"kinds": [
 							"similar",
@@ -2233,7 +2233,7 @@
 							"milles",
 							"millier"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -2421,10 +2421,10 @@
 					"Ce soir, je vais regarder un film. Je ne vais pas sortir."
 				],
 				"body": [
-					"Aller is the one irregular -er verb, and a very common one: je vais, tu vas, il va, nous allons, vous allez, ils vont. Nous allons and vous allez have a liaison: /nuz‿alɔ̃/, /vuz‿ale/. Ils vont is never ils allent. It is also the verb of greetings: Comment allez-vous? Ça va? Ça va bien, merci.",
+					"Aller is the one truly irregular -er verb, and a very common one: je vais, tu vas, il va, nous allons, vous allez, ils vont. Nous allons and vous allez have a liaison: /nuz‿alɔ̃/, /vuz‿ale/. Ils vont is never ils allent. It is also the verb of greetings: Comment allez-vous? Ça va? Ça va bien, merci.",
 					"Aller needs a destination: French does not say je vais on its own. With a place it takes à (je vais à Paris, à la plage, à l'école) and à + le becomes au (au cinéma, au marché); with a person or a shop named after a person it takes chez (je vais chez Julie, chez le médecin). Feminine countries take en: je vais en France (see the lessons on contractions and on places). When the place has just been mentioned, y replaces it: On y va? (Shall we go?) Allons-y! The means of transport: à pied, à vélo, en voiture, en train.",
 					"Aller in the present + an infinitive is the near future, the everyday way to talk about what is going to happen: Je vais partir demain. Ce soir, nous allons regarder un film. Attention, tu vas tomber! It is used far more in speech than the futur simple. In the negative, ne... pas goes around aller, not the infinitive: Je ne vais pas sortir. Je vais aller (I'm going to go) is perfectly correct French.",
-					"English has the same construction (I'm going to work). German has none, and uses the present or werden: Ich gehe heute Abend ins Kino or Ich werde arbeiten. The infinitive after aller ends in -er, -ir or -re; do not write the conjugated form: je vais regarder, not je vais regarde."
+					"English has the same construction (I'm going to work). German has none, and uses the present or werden: Ich gehe heute Abend ins Kino or Ich werde arbeiten. The infinitive after aller ends in -er, -ir, -oir or -re (pleuvoir, faire); do not write the conjugated form: je vais regarder, not je vais regarde."
 				],
 				"examples": [
 					{
@@ -2517,7 +2517,7 @@
 							"va",
 							"vais"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -2704,7 +2704,7 @@
 							"fais",
 							"faite"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",

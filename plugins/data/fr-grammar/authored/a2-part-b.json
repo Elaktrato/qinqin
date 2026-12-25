@@ -267,7 +267,7 @@
 							"depuis",
 							"pour"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -318,7 +318,7 @@
 							"il y a",
 							"avant"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -349,7 +349,7 @@
 					"past: je venais de... / j'étais en train de... quand... · aller + infinitive: soon"
 				],
 				"body": [
-					"The recent past is built with venir in the present, de (d' before a vowel) and an infinitive: je viens de finir, tu viens de partir, il vient d'arriver, nous venons de manger, vous venez de voir, ils viennent de rentrer. It means has just or have just: Le train vient de partir (The train has just left). Object pronouns go before the infinitive: Je viens de le voir; Elle vient de me l'expliquer. It is the mirror of aller + infinitive, the near future: je vais manger (I'm about to eat), je viens de manger (I've just eaten).",
+					"The recent past is built with venir in the present, de (d' before a vowel) and an infinitive: je viens de finir, tu viens de partir, il vient d'arriver, nous venons de manger, vous venez de voir, ils viennent de rentrer. It means has just or have just: Le train vient de partir (The train has just left). Object pronouns go before the infinitive: Je viens de le voir; Elle vient de me l'expliquer. It is the mirror of aller + infinitive, the near future: je vais manger (I'm going to eat), je viens de manger (I've just eaten).",
 					"In a story in the past, venir goes into the imparfait: je venais de, nous venions de. It then means had just and often sets the scene for what happened next: Nous venions de nous coucher quand le téléphone a sonné. Without de, venir keeps its normal meaning, come: Il vient manger ce soir means He's coming to eat tonight, while Il vient de manger means He's just eaten. One small word changes the whole sentence, so listen for it.",
 					"Être en train de + infinitive says that an action is going on right now, at this very moment: Ne le dérange pas, il est en train de travailler. The French present already covers the English -ing form (je travaille is both I work and I'm working), so use en train de only when you want to stress that something is in progress, often to explain why someone cannot do something else. In the past it takes the imparfait and is often interrupted by a passé composé: J'étais en train de cuisiner quand tu as appelé.",
 					"English speakers often look for a word for just and say j'ai juste mangé, which means I only ate. Use venir de; in speech you will also hear je viens juste de, which adds emphasis. Do not build an -ing form with être: je suis travailler does not exist, and je suis en train de is not needed every time English uses -ing. German speakers can think of gerade: Ich habe gerade gegessen is Je viens de manger, and Ich bin gerade dabei zu arbeiten is Je suis en train de travailler."
@@ -382,7 +382,7 @@
 							"en",
 							"du"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -416,7 +416,7 @@
 							"venons",
 							"viendrons"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": true,
 						"kinds": [
 							"similar",
@@ -450,7 +450,7 @@
 							"avons été",
 							"avions"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -794,7 +794,7 @@
 							"toutes",
 							"chaque"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": true,
 						"kinds": [
 							"similar",
@@ -1025,7 +1025,7 @@
 							"celles-là",
 							"cela"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -1189,7 +1189,7 @@
 							"vouderais",
 							"voudrai"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": true,
 						"kinds": [
 							"similar",
@@ -1308,7 +1308,7 @@
 							"falloirait",
 							"faudraient"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -1355,7 +1355,7 @@
 							"fallu",
 							"faudre"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -1372,7 +1372,7 @@
 							"devoir",
 							"faut"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -1622,7 +1622,7 @@
 							"Elle est une",
 							"Elle c'est"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -1855,7 +1855,7 @@
 							"avant que",
 							"après de"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": true,
 						"kinds": [
 							"similar",
@@ -1953,7 +1953,7 @@
 						"translation": "You look very handsome in this photo.",
 						"focus": "sur",
 						"distractors": [
-							"dans",
+							"par",
 							"en",
 							"à"
 						],

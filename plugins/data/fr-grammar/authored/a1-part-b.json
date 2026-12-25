@@ -355,7 +355,7 @@
 				],
 				"body": [
 					"The three modal verbs are irregular, so learn them as blocks. Pouvoir: je peux, tu peux, il peut, nous pouvons, vous pouvez, ils peuvent. Vouloir: je veux, tu veux, il veut, nous voulons, vous voulez, ils veulent. Devoir: je dois, tu dois, il doit, nous devons, vous devez, ils doivent. The singular forms end in -x, -x, -t (or -s, -s, -t for devoir), and the vowel changes in the ils form: peuvent, veulent, doivent. All three are followed directly by an infinitive, with no preposition: Je peux ouvrir la fenêtre ? Nous voulons apprendre l'allemand. Je veux de manger or je dois à partir are wrong.",
-					"Pouvoir covers both being able and being allowed: Je ne peux pas venir ce soir (I can't come tonight), Je peux entrer ? (May I come in?). Vouloir can also take a noun: Je veux un café. In a shop, a café or with strangers, je veux sounds blunt; the French say je voudrais (I would like), the conditional of vouloir: Je voudrais un verre d'eau, s'il vous plaît. Learn je voudrais as a set phrase for now; the conditional itself comes at A2. Devoir means must or have to: Je dois travailler demain. English to have to is not avoir to in French, and German müssen is simply devoir here.",
+					"Pouvoir covers both being able and being allowed: Je ne peux pas venir ce soir (I can't come tonight), Je peux entrer ? (May I come in?). Vouloir can also take a noun: Je veux un café. In a shop, a café or with strangers, je veux sounds blunt; the French say je voudrais (I would like), the conditional of vouloir: Je voudrais un verre d'eau, s'il vous plaît. Learn je voudrais as a set phrase for now; the conditional itself comes at A2. Devoir means must or have to: Je dois travailler demain. English to have to is usually devoir in French, not avoir: avoir à + infinitive exists but is rarer and more formal. German müssen is simply devoir here.",
 					"For a skill you have learnt, such as swimming, driving, reading or playing an instrument, French uses savoir, not pouvoir: Je sais nager (I can swim), Ma fille sait déjà lire (My daughter can already read). Je peux nager means that nothing stops you right now: the pool is open, or the doctor allows it. German speakers must not copy können for every case. Also keep savoir apart from connaître, which means to know a person or a place and is never followed by an infinitive: je connais nager is wrong.",
 					"In questions, spoken French simply raises the voice: Tu peux m'aider ? Vous pouvez répéter ? The inverted form Pouvez-vous répéter ? is more formal, and the very polite Puis-je entrer ? uses an old form of je peux that survives only in this inverted question. The contrast examples show savoir for a skill (Ma fille sait déjà nager) and the polite je voudrais in place of je veux."
 				],
@@ -619,7 +619,7 @@
 						"distractors": [
 							"de les",
 							"du",
-							"de"
+							"aux"
 						],
 						"noOrder": false,
 						"contrast": false,
@@ -1433,7 +1433,7 @@
 						"translation": "It's a quarter to eight.",
 						"focus": "moins le quart",
 						"distractors": [
-							"moins quart",
+							"moins quarte",
 							"moins la quart",
 							"moins de quart"
 						],
@@ -1450,7 +1450,7 @@
 						"translation": "See you at a quarter past one.",
 						"focus": "et quart",
 						"distractors": [
-							"et le quart",
+							"et la quart",
 							"et quarte",
 							"plus quart"
 						],
@@ -2362,7 +2362,7 @@
 				],
 				"body": [
 					"The basic connectors work much as in English. Et (and) joins words and sentences: un thé et un croissant. Ou (or) offers a choice: Tu veux du thé ou du café ? Mais (but) introduces a contrast: Il est fatigué, mais il travaille. Watch the spelling: ou (or) has no accent, while où (where) has a grave accent; they sound the same, /u/. Et /e/ is never pronounced with its t, and must not be confused with est (is).",
-					"Parce que (because) gives a reason and is followed by a full sentence with a verb: Je reste à la maison parce qu'il pleut. Before a vowel, que loses its e: parce qu'il, parce qu'elle, parce qu'on. Parce que il is wrong. Parce que is also the answer to pourquoi ? (why?): Pourquoi tu apprends le français ? Parce que j'aime la France. Car also means because, but it belongs to writing and never answers pourquoi.",
+					"Parce que (because) gives a reason and is followed by a full sentence with a verb: Je reste à la maison parce qu'il pleut. Before a vowel, que loses its e: parce qu'il, parce qu'elle, parce qu'on. Parce que il is wrong. Parce que is also the answer to pourquoi ? (why?): Pourquoi tu apprends le français ? Parce que j'aime la France. Car also means because, but it is more formal, mostly written, and never answers pourquoi.",
 					"Donc (so, therefore) gives a result: Il pleut, donc nous restons ici. In speech, alors (so, then) is more common for a result: Il fait beau, alors on va à la plage. Aussi means also or too. It comes after the verb, or after a stressed pronoun: Ma sœur parle aussi italien, Moi aussi. At the start of a written sentence, aussi means therefore, which is formal; to say also at the start, use et aussi or put aussi after the verb.",
 					"German speakers should note that French word order does not change after these connectors: parce que is followed by subject + verb like any main clause (parce qu'il pleut), unlike weil, which sends the verb to the end. The contrast examples show ou against où, and parce qu' before a vowel."
 				],
@@ -2460,7 +2460,7 @@
 						"distractors": [
 							"aussi que",
 							"non plus",
-							"autant"
+							"autant que"
 						],
 						"noOrder": true,
 						"contrast": false,
@@ -2641,7 +2641,7 @@
 					{
 						"id": "a1-passe-compose-avoir-7",
 						"text": "Vous avez déjà visité Paris ?",
-						"translation": "Have you already visited Paris?",
+						"translation": "Have you ever visited Paris?",
 						"focus": "avez déjà visité",
 						"distractors": [
 							"avez visité déjà",
