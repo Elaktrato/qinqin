@@ -25,7 +25,7 @@ const (
 	maxPrior = 100.0
 )
 
-// minNameLines is how many German and Croatian translation lines a lower-case word spelled like a personal name needs
+// minNameLines is how many German and Croatian translation lines a lower-case word spelled like a first name needs
 // to take the list's count of that spelling.
 const minNameLines = 3
 
