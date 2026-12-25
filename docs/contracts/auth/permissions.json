@@ -982,6 +982,12 @@
 			"owner": "server"
 		},
 		{
+			"pattern": "GET /api/collocation-packs",
+			"access": "public",
+			"token": null,
+			"owner": "server"
+		},
+		{
 			"pattern": "GET /api/component-packs",
 			"access": "public",
 			"token": {
@@ -1072,6 +1078,12 @@
 				"scope": "read",
 				"workspace": "any"
 			},
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/entries/{id}/collocations",
+			"access": "user",
+			"token": null,
 			"owner": "server"
 		},
 		{
@@ -2692,6 +2704,12 @@
 		{
 			"pattern": "POST /api/csp-report",
 			"access": "public",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "POST /api/drills/collocations/words",
+			"access": "user",
 			"token": null,
 			"owner": "server"
 		},

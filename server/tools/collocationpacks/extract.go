@@ -19,8 +19,12 @@ func newExtraction() *extraction {
 	return &extraction{have: map[[2]string]bool{}, vias: map[string]int{}, drops: map[string]int{}}
 }
 
-// add keeps row once per word and phrase, counted under via.
+// add keeps row once per word and phrase, counted under via; a row that breaks the file's layout is left out.
 func (ex *extraction) add(row collocations.Row, via string) {
+	if err := row.Check(); err != nil {
+		ex.drop("not a word with a partner")
+		return
+	}
 	k := [2]string{row.Word, row.Phrase}
 	if ex.have[k] {
 		return

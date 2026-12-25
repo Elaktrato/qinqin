@@ -94,6 +94,11 @@ func familiesPack(t *testing.T) pack.Pack {
 		map[string]string{"families.tsv": "panadero\tpan\npanadería\tpan\n"})
 }
 
+func collocationsPack(t *testing.T) pack.Pack {
+	return buildPack(t, "collocations", "es-collocations", "Collocations", "CC BY-SA 4.0", "collocations-tsv",
+		map[string]string{"collocations.tsv": "perro\tperro callejero\tcallejero\t\tstray dog\nhuevo\tponer un huevo\tponer\t\t\n"})
+}
+
 func dictPack(t *testing.T) pack.Pack {
 	return buildPack(t, "dictionary", "es-test", "Zeta dictionary", "CC0-1.0", "json", map[string]string{"dictionary.json": esDict})
 }

@@ -87,7 +87,7 @@ func ParseRows(r io.Reader) ([]Row, error) {
 			return nil, fmt.Errorf("line %d: want 5 tab-separated columns, got %d", line, len(cols))
 		}
 		row := Row{Word: cols[0], Phrase: cols[1], Partner: cols[2], Reading: cols[3], Meaning: cols[4]}
-		if err := row.check(); err != nil {
+		if err := row.Check(); err != nil {
 			return nil, fmt.Errorf("line %d: %v", line, err)
 		}
 		k := key{row.Word, row.Phrase}
@@ -112,8 +112,8 @@ func ParseRows(r io.Reader) ([]Row, error) {
 	return out, nil
 }
 
-// check is a row's layout rule (ParseRows).
-func (r Row) check() error {
+// Check is a row's layout rule (ParseRows).
+func (r Row) Check() error {
 	switch {
 	case !validText(r.Word, MaxWordBytes, false):
 		return fmt.Errorf("bad word %q", r.Word)
@@ -149,7 +149,7 @@ func WriteRows(w io.Writer, rows []Row) error {
 		return err
 	}
 	for _, r := range rows {
-		if err := r.check(); err != nil {
+		if err := r.Check(); err != nil {
 			return fmt.Errorf("collocations: %v", err)
 		}
 		if _, err := fmt.Fprintf(bw, "%s\t%s\t%s\t%s\t%s\n", r.Word, r.Phrase, r.Partner, r.Reading, r.Meaning); err != nil {

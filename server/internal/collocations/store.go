@@ -1,0 +1,248 @@
+package collocations
+
+import (
+	"compress/gzip"
+	"context"
+	"crypto/sha256"
+	"database/sql"
+	"encoding/hex"
+	"errors"
+	"fmt"
+	"io"
+	"os"
+	"path/filepath"
+
+	"qinqin/internal/dbx"
+	"qinqin/internal/lang"
+	"qinqin/internal/pack"
+)
+
+// The store of installed collocation packs: the registry collocation_packs and one collocations row per phrase
+// (migration 151).
+
+// insertBatch is the rows per INSERT: 9 columns each stays under SQLite's 999-variable default limit.
+const insertBatch = 100
+
+// ErrNotFound reports an uninstall of an unknown or already uninstalled collocation pack.
+var ErrNotFound = pack.NotFound("collocations: pack not found")
+
+// Result counts an import's phrases.
+type Result struct{ Rows int }
+
+// PackInfo is an installed collocation pack with its credits.
+type PackInfo struct {
+	PackID, Name, Version, Language, License, Attribution, Notice, UpdatedAt string
+}
+
+// open returns the pack's data file: collocations.tsv.gz (gunzipped) when present, else collocations.tsv.
+func open(dir string) (io.ReadCloser, error) {
+	f, err := os.Open(filepath.Join(dir, FileGz))
+	if err == nil {
+		gz, err := gzip.NewReader(f)
+		if err != nil {
+			f.Close()
+			return nil, fmt.Errorf("%s: %w", FileGz, err)
+		}
+		return struct {
+			io.Reader
+			io.Closer
+		}{io.LimitReader(gz, MaxFileBytes+1), f}, nil
+	}
+	if !errors.Is(err, os.ErrNotExist) {
+		return nil, err
+	}
+	return os.Open(filepath.Join(dir, File))
+}
+
+// Import installs the collocation pack p (type collocations, format collocations-tsv): the data file is parsed
+// completely (ParseRows), then ONE transaction upserts the collocation_packs row (clearing an uninstall) and, when it
+// changed, replaces the pack's rows. The language is stored as its primary subtag. A malformed pack is
+// pack.ErrInvalidPack and leaves nothing behind.
+func Import(ctx context.Context, sqlDB *sql.DB, p pack.Pack) (Result, error) {
+	m := p.Manifest
+	if err := m.Validate(); err != nil {
+		return Result{}, fmt.Errorf("%w: %v", pack.ErrInvalidPack, err)
+	}
+	if m.Type != Type {
+		return Result{}, fmt.Errorf("%w: %q is a %s pack, not a collocation pack", pack.ErrInvalidPack, m.ID, m.Type)
+	}
+	if m.Format != Format {
+		return Result{}, fmt.Errorf("%w: collocation pack %s: format %q is not %s", pack.ErrInvalidPack, m.ID, m.Format, Format)
+	}
+	f, err := open(p.Dir)
+	if err != nil {
+		return Result{}, fmt.Errorf("%w: collocation pack %s: %v", pack.ErrInvalidPack, m.ID, err)
+	}
+	rows, err := ParseRows(f)
+	f.Close()
+	if err != nil {
+		return Result{}, fmt.Errorf("%w: collocation pack %s: %v", pack.ErrInvalidPack, m.ID, err)
+	}
+	h := sha256.New()
+	for _, r := range rows {
+		fmt.Fprintf(h, "%s\t%s\t%s\t%s\t%s\n", r.Word, r.Phrase, r.Partner, r.Reading, r.Meaning)
+	}
+	hash := hex.EncodeToString(h.Sum(nil))
+	res := Result{Rows: len(rows)}
+
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
+	if err != nil {
+		return Result{}, fmt.Errorf("import collocation pack %s: %w", m.ID, err)
+	}
+	defer tx.Rollback()
+	language := lang.Primary(m.Language)
+	_, changed, err := pack.UpsertRegistry(ctx, tx, pack.Registry{Table: "collocation_packs", PackID: m.ID, Stamp: pack.Now(),
+		Columns: pack.ManifestColumns(m, pack.Column{Name: "language", Value: language}, pack.Column{Name: "content_hash", Value: hash})})
+	if err != nil {
+		return Result{}, fmt.Errorf("import collocation pack %s: %w", m.ID, err)
+	}
+	if !changed {
+		return res, nil
+	}
+	if _, err := tx.ExecContext(ctx, `DELETE FROM collocations WHERE pack_id = ?`, m.ID); err != nil {
+		return Result{}, fmt.Errorf("import collocation pack %s: %w", m.ID, err)
+	}
+	for start := 0; start < len(rows); start += insertBatch {
+		end := min(start+insertBatch, len(rows))
+		args := make([]any, 0, 9*(end-start))
+		for i := start; i < end; i++ {
+			r := rows[i]
+			args = append(args, m.ID, i, r.Word, Key(r.Word), r.Phrase, r.Partner, Key(r.Partner), r.Reading, r.Meaning)
+		}
+		q := "INSERT INTO collocations (pack_id, ord, word, word_key, phrase, partner, partner_key, reading, meaning) VALUES " +
+			pack.Tuples(end-start, 9)
+		if _, err := tx.ExecContext(ctx, q, args...); err != nil {
+			return Result{}, fmt.Errorf("import collocation pack %s: %w", m.ID, err)
+		}
+	}
+	if err := tx.Commit(); err != nil {
+		return Result{}, fmt.Errorf("import collocation pack %s: %w", m.ID, err)
+	}
+	return res, nil
+}
+
+// Uninstall soft-deletes the pack with manifest id packID and removes its rows, in one transaction. An unknown or
+// already uninstalled pack returns ErrNotFound.
+func Uninstall(ctx context.Context, sqlDB *sql.DB, packID string) error {
+	tx, err := dbx.BeginWrite(ctx, sqlDB)
+	if err != nil {
+		return fmt.Errorf("uninstall collocation pack %s: %w", packID, err)
+	}
+	defer tx.Rollback()
+	stamp := pack.Now()
+	res, err := tx.ExecContext(ctx, `
+		UPDATE collocation_packs SET deleted_at = ?, updated_at = ? WHERE pack_id = ? AND deleted_at IS NULL`, stamp, stamp, packID)
+	if err != nil {
+		return fmt.Errorf("uninstall collocation pack %s: %w", packID, err)
+	}
+	if n, _ := res.RowsAffected(); n == 0 {
+		return ErrNotFound
+	}
+	if _, err := tx.ExecContext(ctx, `DELETE FROM collocations WHERE pack_id = ?`, packID); err != nil {
+		return fmt.Errorf("uninstall collocation pack %s: %w", packID, err)
+	}
+	return tx.Commit()
+}
+
+// List returns the installed packs by pack id.
+func List(ctx context.Context, sqlDB *sql.DB) ([]PackInfo, error) {
+	rows, err := sqlDB.QueryContext(ctx, `
+		SELECT pack_id, name, version, language, license, attribution, notice, updated_at
+		FROM collocation_packs WHERE deleted_at IS NULL ORDER BY pack_id`)
+	if err != nil {
+		return nil, fmt.Errorf("collocations: list: %w", err)
+	}
+	defer rows.Close()
+	out := []PackInfo{}
+	for rows.Next() {
+		var p PackInfo
+		if err := rows.Scan(&p.PackID, &p.Name, &p.Version, &p.Language, &p.License, &p.Attribution, &p.Notice, &p.UpdatedAt); err != nil {
+			return nil, fmt.Errorf("collocations: list: %w", err)
+		}
+		out = append(out, p)
+	}
+	return out, rows.Err()
+}
+
+// Found is a word's phrases from one pack, in the pack's order.
+type Found struct {
+	Rows []Row
+	Pack PackInfo
+}
+
+// Lookup finds the phrases of word in language (README "How a word's phrases are found"): in the first installed
+// pack of the language (by pack id) that lists the word by its exact spelling, else in the first that lists it by its
+// Key. A word no pack lists has none (Rows empty, ok false).
+func Lookup(ctx context.Context, sqlDB *sql.DB, language, word string) (Found, bool, error) {
+	if word == "" {
+		return Found{}, false, nil
+	}
+	language = lang.Primary(language)
+	all, err := List(ctx, sqlDB)
+	if err != nil {
+		return Found{}, false, err
+	}
+	var mine []PackInfo
+	for _, p := range all {
+		if p.Language == language {
+			mine = append(mine, p)
+		}
+	}
+	for _, byKey := range []bool{false, true} {
+		for _, p := range mine {
+			col, val := "word", word
+			if byKey {
+				col, val = "word_key", Key(word)
+			}
+			rows, err := rowsWhere(ctx, sqlDB, p.PackID, col, val)
+			if err != nil {
+				return Found{}, false, err
+			}
+			if len(rows) > 0 {
+				return Found{Rows: rows, Pack: p}, true, nil
+			}
+		}
+	}
+	return Found{}, false, nil
+}
+
+// rowsWhere is the pack's rows whose col (word or word_key) is val, in file order.
+func rowsWhere(ctx context.Context, sqlDB *sql.DB, packID, col, val string) ([]Row, error) {
+	if col != "word" && col != "word_key" {
+		return nil, fmt.Errorf("collocations: bad column %q", col)
+	}
+	rows, err := sqlDB.QueryContext(ctx, `
+		SELECT word, phrase, partner, reading, meaning FROM collocations WHERE pack_id = ? AND `+col+` = ? ORDER BY ord`, packID, val)
+	if err != nil {
+		return nil, fmt.Errorf("collocations: lookup: %w", err)
+	}
+	defer rows.Close()
+	var out []Row
+	for rows.Next() {
+		var r Row
+		if err := rows.Scan(&r.Word, &r.Phrase, &r.Partner, &r.Reading, &r.Meaning); err != nil {
+			return nil, fmt.Errorf("collocations: lookup: %w", err)
+		}
+		out = append(out, r)
+	}
+	return out, rows.Err()
+}
+
+// PackRows is every row of the pack, in file order: the pool a drill's wrong choices come from.
+func PackRows(ctx context.Context, sqlDB *sql.DB, packID string) ([]Row, error) {
+	rows, err := sqlDB.QueryContext(ctx, `
+		SELECT word, phrase, partner, reading, meaning FROM collocations WHERE pack_id = ? ORDER BY ord`, packID)
+	if err != nil {
+		return nil, fmt.Errorf("collocations: rows: %w", err)
+	}
+	defer rows.Close()
+	var out []Row
+	for rows.Next() {
+		var r Row
+		if err := rows.Scan(&r.Word, &r.Phrase, &r.Partner, &r.Reading, &r.Meaning); err != nil {
+			return nil, fmt.Errorf("collocations: rows: %w", err)
+		}
+		out = append(out, r)
+	}
+	return out, rows.Err()
+}

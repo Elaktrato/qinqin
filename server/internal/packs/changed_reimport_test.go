@@ -184,6 +184,11 @@ var typeChanges = map[string][]change{
 		{"language", both(setManifest("language", "pt"), replaceIn("exam.json", `"language":"es"`, `"language":"pt"`),
 			replaceIn("exam.json", `{"es":"Elige."}`, `{"pt":"Escolhe."}`)), registryColumn(pack.TypeExam, "language"), "pt", false},
 	},
+	pack.TypeCollocations: {
+		{"language", setManifest("language", "pt"), registryColumn(pack.TypeCollocations, "language"), "pt", false},
+		{"a phrase", replaceIn("collocations.tsv", "perro callejero\tcallejero", "perro ladrador\tladrador"),
+			`SELECT group_concat(phrase, '|') FROM collocations WHERE pack_id = ? ORDER BY ord`, "perro ladrador|poner un huevo", true},
+	},
 	pack.TypeFamilies: {
 		{"language", setManifest("language", "pt"), registryColumn(pack.TypeFamilies, "language"), "pt", false},
 		{"a link", replaceIn("families.tsv", "panadería\tpan", "panecillo\tpan"),
