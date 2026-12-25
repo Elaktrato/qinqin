@@ -79,7 +79,7 @@ func TestLevels(t *testing.T) {
 		Unit   string
 		Levels []struct {
 			Name    string
-			Entries []levelsEntry
+			Entries []packkit.LevelsEntry
 		}
 	}
 	if err := json.Unmarshal(b, &f); err != nil {
@@ -141,13 +141,13 @@ func TestCommittedLevelsPlacements(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer f.Close()
-	ps, err := readPlacements(f, "levels-placements.tsv")
+	ps, err := packkit.ReadPlacements(f, "levels-placements.tsv")
 	if err != nil {
 		t.Fatal(err)
 	}
 	want := map[string]string{}
 	for _, p := range ps {
-		want[p.word] = levelDeckNames[p.level]
+		want[p.Word] = packkit.LevelDeckNames[p.Level]
 	}
 	b, err := os.ReadFile("../../../plugins/data/de-levels/levels.json")
 	if err != nil {
@@ -156,7 +156,7 @@ func TestCommittedLevelsPlacements(t *testing.T) {
 	var lf struct {
 		Levels []struct {
 			Name    string
-			Entries []levelsEntry
+			Entries []packkit.LevelsEntry
 		}
 	}
 	if err := json.Unmarshal(b, &lf); err != nil {

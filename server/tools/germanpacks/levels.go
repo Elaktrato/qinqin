@@ -15,40 +15,23 @@ package main
 // decks under Ready-made decks.
 
 import (
-	"bufio"
-	"bytes"
-	"cmp"
-	"encoding/csv"
 	"encoding/json"
 	"errors"
 	"flag"
 	"fmt"
 	"io"
-	"math"
 	"os"
 	"path/filepath"
-	"slices"
 	"strconv"
 	"strings"
-	"unicode/utf8"
 
 	"qinqin/tools/internal/packkit"
 )
 
 const (
-	idLevels   = "de-levels"
-	levelsName = "German levels, estimated (not official Goethe levels)"
-	// maxPlacementField bounds a field of levels-placements.tsv.
-	maxPlacementField = 200
-	projectRepo       = "https://github.com/Elaktrato/qinqin"
-)
-
-// levelCodes are the levels in order, easiest first, as the placements
-// name them; levelDeckNames the names the pack gives them (≈, as the
-// estimated levels of pt-levels and jlpt-words).
-var (
-	levelCodes     = []string{"A1", "A2", "B1", "B2"}
-	levelDeckNames = []string{"≈ A1", "≈ A2", "≈ B1", "≈ B2"}
+	idLevels    = "de-levels"
+	levelsName  = "German levels, estimated (not official Goethe levels)"
+	projectRepo = "https://github.com/Elaktrato/qinqin"
 )
 
 type levelsConfig struct {
@@ -85,50 +68,6 @@ func runLevels(args []string, out io.Writer) error {
 	return buildLevels(c, out)
 }
 
-// placement is a line of levels-placements.tsv: a word as the dictionary
-// packs write it, and its level index.
-type placement struct {
-	word  string
-	level int
-	line  int
-}
-
-// readPlacements reads levels-placements.tsv: tab-separated word and level
-// (A1–B2); # starts a comment; each word once.
-func readPlacements(r io.Reader, name string) ([]placement, error) {
-	var out []placement
-	seen := map[string]int{}
-	sc := bufio.NewScanner(r)
-	n := 0
-	for sc.Scan() {
-		n++
-		line := strings.TrimRight(sc.Text(), "\r")
-		if strings.TrimSpace(line) == "" || strings.HasPrefix(line, "#") {
-			continue
-		}
-		cols := strings.Split(line, "\t")
-		if len(cols) != 2 || strings.TrimSpace(cols[0]) == "" {
-			return nil, fmt.Errorf("%s:%d: want the word and the level (A1–B2), tab-separated", name, n)
-		}
-		for _, f := range cols {
-			if len(f) > maxPlacementField || !utf8.ValidString(f) {
-				return nil, fmt.Errorf("%s:%d: a field over %d bytes or not UTF-8", name, n, maxPlacementField)
-			}
-		}
-		word := strings.TrimSpace(cols[0])
-		lv := slices.Index(levelCodes, strings.TrimSpace(cols[1]))
-		if lv < 0 {
-			return nil, fmt.Errorf("%s:%d: level %q, want one of %s", name, n, cols[1], strings.Join(levelCodes, ", "))
-		}
-		if prev, dup := seen[word]; dup {
-			return nil, fmt.Errorf("%s:%d: %s is on line %d too", name, n, word, prev)
-		}
-		seen[word] = n
-		out = append(out, placement{word: word, level: lv, line: n})
-	}
-	return out, sc.Err()
-}
-
 // readHeadwords is the written forms of a German dictionary pack.
 func readHeadwords(dir string, into map[string]bool) error {
 	var m packkit.Manifest
@@ -158,104 +97,6 @@ func readHeadwords(dir string, into map[string]bool) error {
 	return nil
 }
 
-// readFrequencyRanks checks that dir is a de-frequency pack and reads each
-// term's first rank.
-func readFrequencyRanks(dir string) (packkit.Manifest, map[string]int, error) {
-	var m packkit.Manifest
-	b, err := os.ReadFile(filepath.Join(dir, "manifest.json"))
-	if err != nil {
-		return m, nil, err
-	}
-	if err := json.Unmarshal(b, &m); err != nil {
-		return m, nil, fmt.Errorf("%s: %w", dir, err)
-	}
-	if m.ID != idFrequency || m.Type != "frequency" || m.Language != "de" {
-		return m, nil, fmt.Errorf("%s: %s (%s, %s) is not a de-frequency pack", dir, m.ID, m.Type, m.Language)
-	}
-	f, err := os.Open(filepath.Join(dir, "freq.csv"))
-	if err != nil {
-		return m, nil, err
-	}
-	defer f.Close()
-	cr := csv.NewReader(bufio.NewReader(f))
-	cr.FieldsPerRecord = 3
-	head, err := cr.Read()
-	if err != nil {
-		return m, nil, fmt.Errorf("freq.csv header: %w", err)
-	}
-	if strings.Join(head, ",") != "term,reading,rank" {
-		return m, nil, fmt.Errorf("freq.csv header is %q, want term,reading,rank", strings.Join(head, ","))
-	}
-	ranks := map[string]int{}
-	for {
-		rec, err := cr.Read()
-		if errors.Is(err, io.EOF) {
-			break
-		}
-		if err != nil {
-			return m, nil, fmt.Errorf("freq.csv: %w", err)
-		}
-		rank, err := strconv.Atoi(rec[2])
-		if err != nil || rank <= 0 {
-			line, _ := cr.FieldPos(0)
-			return m, nil, fmt.Errorf("freq.csv line %d: rank %q", line, rec[2])
-		}
-		if _, ok := ranks[rec[0]]; !ok {
-			ranks[rec[0]] = rank
-		}
-	}
-	return m, ranks, nil
-}
-
-// levelsEntry is an entry of levels.json: the written form, no reading.
-type levelsEntry struct {
-	Form    string `json:"form"`
-	Reading string `json:"reading"`
-}
-
-// levelsJSON writes each level's words by frequency rank (unranked words
-// last), then written form, one entry per line.
-func levelsJSON(ps []placement, ranks map[string]int) ([]byte, [4]int, error) {
-	var counts [4]int
-	byLevel := make([][]string, len(levelCodes))
-	for _, p := range ps {
-		byLevel[p.level] = append(byLevel[p.level], p.word)
-	}
-	rank := func(w string) int {
-		if r, ok := ranks[w]; ok {
-			return r
-		}
-		return math.MaxInt32
-	}
-	var b bytes.Buffer
-	b.WriteString("{\n\t\"unit\": \"word\",\n\t\"levels\": [\n")
-	for i, name := range levelDeckNames {
-		ws := byLevel[i]
-		slices.SortFunc(ws, func(a, c string) int { return cmp.Or(cmp.Compare(rank(a), rank(c)), cmp.Compare(a, c)) })
-		counts[i] = len(ws)
-		fmt.Fprintf(&b, "\t\t{\n\t\t\t\"name\": %q,\n\t\t\t\"entries\": [\n", name)
-		for j, w := range ws {
-			e, err := packkit.Marshal(levelsEntry{Form: w}, "")
-			if err != nil {
-				return nil, counts, err
-			}
-			b.WriteString("\t\t\t\t")
-			b.Write(bytes.TrimSuffix(e, []byte("\n")))
-			if j < len(ws)-1 {
-				b.WriteByte(',')
-			}
-			b.WriteByte('\n')
-		}
-		b.WriteString("\t\t\t]\n\t\t}")
-		if i < len(levelDeckNames)-1 {
-			b.WriteByte(',')
-		}
-		b.WriteByte('\n')
-	}
-	b.WriteString("\t]\n}\n")
-	return b.Bytes(), counts, nil
-}
-
 func levelsManifest(version string, freq packkit.Manifest, words int) packkit.Manifest {
 	return packkit.Manifest{
 		ID: idLevels, Name: levelsName, Version: version, Type: "levels",
@@ -278,7 +119,7 @@ func buildLevels(c levelsConfig, out io.Writer) error {
 			return err
 		}
 	}
-	freq, ranks, err := readFrequencyRanks(c.frequency)
+	freq, ranks, err := packkit.ReadFrequencyRanks(c.frequency, idFrequency, "de")
 	if err != nil {
 		return err
 	}
@@ -287,17 +128,17 @@ func buildLevels(c levelsConfig, out io.Writer) error {
 		return err
 	}
 	defer pf.Close()
-	ps, err := readPlacements(pf, c.placements)
+	ps, err := packkit.ReadPlacements(pf, c.placements)
 	if err != nil {
 		return err
 	}
 	var unknown []string
 	unranked := 0
 	for _, p := range ps {
-		if !heads[p.word] {
-			unknown = append(unknown, fmt.Sprintf("%s (line %d)", p.word, p.line))
+		if !heads[p.Word] {
+			unknown = append(unknown, fmt.Sprintf("%s (line %d)", p.Word, p.Line))
 		}
-		if _, ok := ranks[p.word]; !ok {
+		if _, ok := ranks[p.Word]; !ok {
 			unranked++
 		}
 	}
@@ -307,7 +148,7 @@ func buildLevels(c levelsConfig, out io.Writer) error {
 	if len(ps) == 0 {
 		return errors.New("no word got a level")
 	}
-	data, counts, err := levelsJSON(ps, ranks)
+	data, counts, err := packkit.WordLevelsJSON(ps, ranks)
 	if err != nil {
 		return err
 	}
