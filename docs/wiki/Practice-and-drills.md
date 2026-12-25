@@ -397,10 +397,11 @@ Good, a wrong one Again, and missed items go into the [mistake notebook](Mistake
 The sentences, verbs with their classes and forms, and counters are in
 `apps/web/src/lib/features/practice/grammarData/ko.json` (CC BY-SA 4.0), reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW-ko.md`).
 
-## Practice exams (Japanese and Chinese)
+## Practice exams (Japanese, Chinese and Korean)
 
-**Practice → Practice exams** offers an exam in the style of the JLPT or the HSK when the server has an exam pack for
-the workspace's language (bundled: JLPT N1 to N5, `ja-exam-n1` to `ja-exam-n5`; HSK 1 to 6, `zh-exam-hsk1` to `zh-exam-hsk6`). For Japanese: Pick a **full exam** (vocabulary, grammar and reading; 110 minutes at N1, 105 at N2, 100 at N3, 80 at N4, 60 at N5),
+**Practice → Practice exams** offers an exam in the style of the JLPT, the HSK or the TOPIK when the server has an exam pack for
+the workspace's language (bundled: JLPT N1 to N5, `ja-exam-n1` to `ja-exam-n5`; HSK 1 to 6, `zh-exam-hsk1` to `zh-exam-hsk6`;
+the reading part of TOPIK I, `ko-exam-topik1`). For Japanese: Pick a **full exam** (vocabulary, grammar and reading; 110 minutes at N1, 105 at N2, 100 at N3, 80 at N4, 60 at N5),
 a **short exam** (the same parts, fewer questions, 30 minutes) or **one part only**. There is no listening part.
 
 - Every exam is drawn at random from the pack's questions, type by type; questions you have not had come first. A
@@ -432,6 +433,12 @@ once at most. There is no listening and no free writing. The pack is
 written in simplified characters; a workspace that reads traditional sees each exam converted, and a typed character
 counts in either script. The **report** scores each section taken out of 100 and estimates a pass at 60% of their
 total.
+
+For Korean, the exam follows the reading part of TOPIK I (levels 1 and 2), 60 minutes for 40 questions with four
+choices marked ①–④: what a text is about, a word or form for the gap, a notice to check, a text to match, the
+writer's main idea, sentences to put in order, a sentence to place in a text, and texts with two questions. There is
+no listening. TOPIK has no pass mark but levels set by the score, so the **report** scores reading out of 100 and
+shows the level it reaches: level 1 from 40 and level 2 from 70, the real marks scaled to the reading points.
 
 A handed-in exam is a study event (`exam`) that keeps a copy of its questions, so its report stays the same when the
 pack changes; it counts one point on the heatmap. For developers: `docs/contracts/exam-packs/README.md`.

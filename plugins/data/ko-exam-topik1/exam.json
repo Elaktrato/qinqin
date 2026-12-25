@@ -1,0 +1,4819 @@
+{
+	"version": 1,
+	"language": "ko",
+	"level": "topik1",
+	"paper": {
+		"scoring": "topik",
+		"minutes": 60,
+		"shortMinutes": 15,
+		"types": [
+			{
+				"type": "topic",
+				"items": 3,
+				"short": 1,
+				"instruction": {
+					"ko": "무엇에 대한 내용입니까? 알맞은 것을 고르십시오.",
+					"en": "What is it about? Choose the right answer.",
+					"de": "Worum geht es? Wähle die richtige Antwort.",
+					"es": "¿De qué trata? Elige la respuesta correcta.",
+					"hr": "O čemu je riječ? Odaberi točan odgovor.",
+					"ja": "何についての内容ですか。正しいものを選んでください。",
+					"zh-Hans": "这是关于什么的内容？请选出正确答案。",
+					"ms": "Tentang apakah teks ini? Pilih jawapan yang betul."
+				}
+			},
+			{
+				"type": "blank",
+				"items": 6,
+				"short": 2,
+				"instruction": {
+					"ko": "（　　）에 들어갈 가장 알맞은 것을 고르십시오.",
+					"en": "Choose the best word or form for the gap.",
+					"de": "Wähle das passende Wort oder die passende Form für die Lücke.",
+					"es": "Elige la palabra o forma más adecuada para el hueco.",
+					"hr": "Odaberi riječ ili oblik koji najbolje pristaje u prazninu.",
+					"ja": "（　　）に入る最も適切なものを選んでください。",
+					"zh-Hans": "请选出最适合填入（　　）的一项。",
+					"ms": "Pilih perkataan atau bentuk yang paling sesuai untuk tempat kosong."
+				}
+			},
+			{
+				"type": "info-search",
+				"items": 3,
+				"short": 1,
+				"instruction": {
+					"ko": "다음을 읽고 맞지 않는 것을 고르십시오.",
+					"en": "Read the text and choose the statement that does NOT match it.",
+					"de": "Lies den Text und wähle die Aussage, die NICHT dazu passt.",
+					"es": "Lee el texto y elige la afirmación que NO coincide con él.",
+					"hr": "Pročitaj tekst i odaberi tvrdnju koja mu NE odgovara.",
+					"ja": "次を読んで、内容と合わないものを選んでください。",
+					"zh-Hans": "阅读下文，选出与内容不符的一项。",
+					"ms": "Baca teks itu dan pilih kenyataan yang TIDAK sepadan dengannya."
+				}
+			},
+			{
+				"type": "short-text",
+				"items": 3,
+				"short": 1,
+				"instruction": {
+					"ko": "다음의 내용과 같은 것을 고르십시오.",
+					"en": "Choose the statement that matches the text.",
+					"de": "Wähle die Aussage, die zum Text passt.",
+					"es": "Elige la afirmación que coincide con el texto.",
+					"hr": "Odaberi tvrdnju koja odgovara tekstu.",
+					"ja": "次の内容と同じものを選んでください。",
+					"zh-Hans": "请选出与下文内容一致的一项。",
+					"ms": "Pilih kenyataan yang sepadan dengan teks."
+				}
+			},
+			{
+				"type": "main-idea",
+				"items": 3,
+				"short": 1,
+				"instruction": {
+					"ko": "다음을 읽고 중심 생각을 고르십시오.",
+					"en": "Read the text and choose the writer's main idea.",
+					"de": "Lies den Text und wähle den Hauptgedanken des Verfassers.",
+					"es": "Lee el texto y elige la idea principal del autor.",
+					"hr": "Pročitaj tekst i odaberi glavnu misao pisca.",
+					"ja": "次を読んで、筆者の中心となる考えを選んでください。",
+					"zh-Hans": "阅读下文，选出作者的中心思想。",
+					"ms": "Baca teks itu dan pilih idea utama penulis."
+				}
+			},
+			{
+				"type": "medium-text",
+				"items": 4,
+				"short": 1,
+				"instruction": {
+					"ko": "다음을 읽고 물음에 답하십시오.",
+					"en": "Read the text and answer the questions.",
+					"de": "Lies den Text und beantworte die Fragen.",
+					"es": "Lee el texto y responde a las preguntas.",
+					"hr": "Pročitaj tekst i odgovori na pitanja.",
+					"ja": "次を読んで、質問に答えてください。",
+					"zh-Hans": "阅读下文，回答问题。",
+					"ms": "Baca teks itu dan jawab soalan-soalannya."
+				}
+			},
+			{
+				"type": "sentence-sequence",
+				"items": 2,
+				"short": 1,
+				"instruction": {
+					"ko": "다음을 순서대로 맞게 나열한 것을 고르십시오.",
+					"en": "Choose the order that puts the sentences in the right sequence.",
+					"de": "Wähle die Reihenfolge, in der die Sätze richtig aufeinander folgen.",
+					"es": "Elige el orden correcto de las frases.",
+					"hr": "Odaberi redoslijed u kojem rečenice pravilno slijede jedna za drugom.",
+					"ja": "次の文を正しい順番に並べたものを選んでください。",
+					"zh-Hans": "请选出句子排列顺序正确的一项。",
+					"ms": "Pilih susunan ayat yang betul."
+				}
+			},
+			{
+				"type": "insert-sentence",
+				"items": 1,
+				"short": 0,
+				"instruction": {
+					"ko": "다음을 읽고 물음에 답하십시오.",
+					"en": "Read the text and answer the questions.",
+					"de": "Lies den Text und beantworte die Fragen.",
+					"es": "Lee el texto y responde a las preguntas.",
+					"hr": "Pročitaj tekst i odgovori na pitanja.",
+					"ja": "次を読んで、質問に答えてください。",
+					"zh-Hans": "阅读下文，回答问题。",
+					"ms": "Baca teks itu dan jawab soalan-soalannya."
+				}
+			},
+			{
+				"type": "long-text",
+				"items": 5,
+				"short": 1,
+				"instruction": {
+					"ko": "다음을 읽고 물음에 답하십시오.",
+					"en": "Read the text and answer the questions.",
+					"de": "Lies den Text und beantworte die Fragen.",
+					"es": "Lee el texto y responde a las preguntas.",
+					"hr": "Pročitaj tekst i odgovori na pitanja.",
+					"ja": "次を読んで、質問に答えてください。",
+					"zh-Hans": "阅读下文，回答问题。",
+					"ms": "Baca teks itu dan jawab soalan-soalannya."
+				}
+			}
+		]
+	},
+	"items": [
+		{
+			"id": "topik1-topic-0001",
+			"section": "reading",
+			"type": "topic",
+			"passage": {
+				"texts": [
+					{
+						"text": "저는 의사입니다. 병원에서 일합니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-topic-0001-1",
+					"stem": "무엇에 대한 내용입니까?",
+					"choices": [
+						"나이",
+						"직업",
+						"계절",
+						"가족"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "A doctor working at a hospital: both sentences are about a job (직업)."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-topic-0002",
+			"section": "reading",
+			"type": "topic",
+			"passage": {
+				"texts": [
+					{
+						"text": "봄에는 꽃이 핍니다. 겨울에는 눈이 옵니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-topic-0002-1",
+					"stem": "무엇에 대한 내용입니까?",
+					"choices": [
+						"계절",
+						"음식",
+						"주말",
+						"이름"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "Spring and winter are seasons (계절)."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-topic-0003",
+			"section": "reading",
+			"type": "topic",
+			"passage": {
+				"texts": [
+					{
+						"text": "오늘은 비가 옵니다. 바람도 붑니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-topic-0003-1",
+					"stem": "무엇에 대한 내용입니까?",
+					"choices": [
+						"쇼핑",
+						"생일",
+						"날씨",
+						"운동"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "Rain and wind describe the weather (날씨)."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-topic-0004",
+			"section": "reading",
+			"type": "topic",
+			"passage": {
+				"texts": [
+					{
+						"text": "김 선생님은 마흔 살이십니다. 저는 열아홉 살입니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-topic-0004-1",
+					"stem": "무엇에 대한 내용입니까?",
+					"choices": [
+						"날씨",
+						"시간",
+						"공부",
+						"나이"
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "Forty and nineteen years old: both sentences give ages (나이)."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-topic-0005",
+			"section": "reading",
+			"type": "topic",
+			"passage": {
+				"texts": [
+					{
+						"text": "저는 형하고 누나가 있습니다. 형은 저보다 두 살 많습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-topic-0005-1",
+					"stem": "무엇에 대한 내용입니까?",
+					"choices": [
+						"가족",
+						"직업",
+						"장소",
+						"요일"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "An older brother and an older sister, and the age gap between siblings: both sentences are about family (가족)."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-topic-0006",
+			"section": "reading",
+			"type": "topic",
+			"passage": {
+				"texts": [
+					{
+						"text": "저는 중국에서 왔습니다. 지금은 일본에서 삽니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-topic-0006-1",
+					"stem": "무엇에 대한 내용입니까?",
+					"choices": [
+						"나이",
+						"직업",
+						"나라",
+						"계절"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "China and Japan: the sentences say which countries (나라) the writer comes from and lives in."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-topic-0007",
+			"section": "reading",
+			"type": "topic",
+			"passage": {
+				"texts": [
+					{
+						"text": "지하철을 탑니다. 버스도 자주 탑니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-topic-0007-1",
+					"stem": "무엇에 대한 내용입니까?",
+					"choices": [
+						"가족",
+						"교통",
+						"운동",
+						"음식"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "The subway and the bus are means of transport (교통)."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-topic-0008",
+			"section": "reading",
+			"type": "topic",
+			"passage": {
+				"texts": [
+					{
+						"text": "저는 시간이 있을 때 그림을 그립니다. 노래도 자주 부릅니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-topic-0008-1",
+					"stem": "무엇에 대한 내용입니까?",
+					"choices": [
+						"공부",
+						"계절",
+						"가격",
+						"취미"
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "Drawing and singing in free time are hobbies (취미)."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-topic-0009",
+			"section": "reading",
+			"type": "topic",
+			"passage": {
+				"texts": [
+					{
+						"text": "친구가 케이크를 사 왔습니다. 선물도 받았습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-topic-0009-1",
+					"stem": "무엇에 대한 내용입니까?",
+					"choices": [
+						"생일",
+						"시험",
+						"여행",
+						"날씨"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "A cake and a present point to a birthday (생일); nothing is said about a test, a trip or the weather."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-topic-0010",
+			"section": "reading",
+			"type": "topic",
+			"passage": {
+				"texts": [
+					{
+						"text": "백화점에서 옷을 샀습니다. 구두도 샀습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-topic-0010-1",
+					"stem": "무엇에 대한 내용입니까?",
+					"choices": [
+						"여행",
+						"쇼핑",
+						"직업",
+						"공부"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "Buying clothes and shoes at a department store is shopping (쇼핑)."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-topic-0011",
+			"section": "reading",
+			"type": "topic",
+			"passage": {
+				"texts": [
+					{
+						"text": "비빔밥을 자주 먹습니다. 불고기도 맛있습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-topic-0011-1",
+					"stem": "무엇에 대한 내용입니까?",
+					"choices": [
+						"장소",
+						"가족",
+						"음식",
+						"운동"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "Bibimbap and bulgogi are dishes: both sentences are about food (음식)."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-topic-0012",
+			"section": "reading",
+			"type": "topic",
+			"passage": {
+				"texts": [
+					{
+						"text": "여기는 우체국입니다. 저기는 은행입니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-topic-0012-1",
+					"stem": "무엇에 대한 내용입니까?",
+					"choices": [
+						"가격",
+						"나라",
+						"계절",
+						"장소"
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "A post office and a bank are places (장소)."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-topic-0013",
+			"section": "reading",
+			"type": "topic",
+			"passage": {
+				"texts": [
+					{
+						"text": "지금은 세 시입니다. 수업은 다섯 시에 끝납니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-topic-0013-1",
+					"stem": "무엇에 대한 내용입니까?",
+					"choices": [
+						"시간",
+						"나이",
+						"날씨",
+						"가격"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "Three o'clock and five o'clock tell the time (시간)."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-topic-0014",
+			"section": "reading",
+			"type": "topic",
+			"passage": {
+				"texts": [
+					{
+						"text": "이 모자는 만 원입니다. 저 가방은 삼만 원입니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-topic-0014-1",
+					"stem": "무엇에 대한 내용입니까?",
+					"choices": [
+						"이름",
+						"계절",
+						"공부",
+						"가격"
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "10,000 won and 30,000 won are prices (가격)."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-topic-0015",
+			"section": "reading",
+			"type": "topic",
+			"passage": {
+				"texts": [
+					{
+						"text": "토요일에는 영화를 봅니다. 일요일에는 집에서 쉽니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-topic-0015-1",
+					"stem": "무엇에 대한 내용입니까?",
+					"choices": [
+						"계절",
+						"이름",
+						"주말",
+						"고향"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "Saturday and Sunday make up the weekend (주말)."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-blank-0001",
+			"section": "reading",
+			"type": "blank",
+			"stem": "책을 빌리고 싶습니다. 그래서 （　　）에 갑니다.",
+			"choices": [
+				"수영장",
+				"우체국",
+				"도서관",
+				"미용실"
+			],
+			"answer": 2,
+			"explanation": {
+				"en": "You borrow books at a library (도서관)."
+			},
+			"tests": {
+				"word": {
+					"form": "도서관"
+				}
+			}
+		},
+		{
+			"id": "topik1-blank-0002",
+			"section": "reading",
+			"type": "blank",
+			"stem": "손이 너무 차갑습니다. （　　）을 끼세요.",
+			"choices": [
+				"장갑",
+				"신발",
+				"양말",
+				"우산"
+			],
+			"answer": 0,
+			"explanation": {
+				"en": "Cold hands call for gloves (장갑); 끼다 is also the verb used for gloves, not for shoes, socks or an umbrella."
+			},
+			"tests": {
+				"word": {
+					"form": "장갑"
+				}
+			}
+		},
+		{
+			"id": "topik1-blank-0003",
+			"section": "reading",
+			"type": "blank",
+			"stem": "이 가방은 너무 （　　）. 더 싼 가방을 보여 주세요.",
+			"choices": [
+				"싸요",
+				"작아요",
+				"가벼워요",
+				"비싸요"
+			],
+			"answer": 3,
+			"explanation": {
+				"en": "The speaker asks for a cheaper bag, so this one is too expensive (비싸요)."
+			},
+			"tests": {
+				"word": {
+					"form": "비싸다"
+				}
+			}
+		},
+		{
+			"id": "topik1-blank-0004",
+			"section": "reading",
+			"type": "blank",
+			"stem": "수업에 늦었어요. （　　） 가야 해요.",
+			"choices": [
+				"천천히",
+				"빨리",
+				"가끔",
+				"늦게"
+			],
+			"answer": 1,
+			"explanation": {
+				"en": "Someone who is late for class has to go quickly (빨리), not slowly or late."
+			},
+			"tests": {
+				"word": {
+					"form": "빨리"
+				}
+			}
+		},
+		{
+			"id": "topik1-blank-0005",
+			"section": "reading",
+			"type": "blank",
+			"stem": "저는 매일 아침 공원（　　） 운동을 합니다. 공원이 집 앞에 있습니다.",
+			"choices": [
+				"에서",
+				"에",
+				"을",
+				"의"
+			],
+			"answer": 0,
+			"explanation": {
+				"en": "에서 marks the place where an action (exercising) happens; 에 marks a destination or location of existence."
+			},
+			"tests": {
+				"grammar": "ko-grammar:l1-eseo"
+			}
+		},
+		{
+			"id": "topik1-blank-0006",
+			"section": "reading",
+			"type": "blank",
+			"stem": "오늘은 시장에서 생선이 아주 쌌어요. 그래서 생선（　　） 두 마리 샀어요.",
+			"choices": [
+				"이",
+				"에",
+				"을",
+				"의"
+			],
+			"answer": 2,
+			"explanation": {
+				"en": "생선 is the object of 샀어요, so it takes the object particle 을."
+			},
+			"tests": {
+				"grammar": "ko-grammar:l1-object"
+			}
+		},
+		{
+			"id": "topik1-blank-0007",
+			"section": "reading",
+			"type": "blank",
+			"stem": "목이 마릅니다. 시원한 （　　）을 마시고 싶습니다.",
+			"choices": [
+				"빵",
+				"물",
+				"밥",
+				"옷"
+			],
+			"answer": 1,
+			"explanation": {
+				"en": "A thirsty person wants to drink water (물); bread, rice and clothes are not drunk."
+			},
+			"tests": {
+				"word": {
+					"form": "물"
+				}
+			}
+		},
+		{
+			"id": "topik1-blank-0008",
+			"section": "reading",
+			"type": "blank",
+			"stem": "내일 제주도에 가요. 비행기를 타러 아침 일찍 （　　）에 가요.",
+			"choices": [
+				"시장",
+				"학교",
+				"서점",
+				"공항"
+			],
+			"answer": 3,
+			"explanation": {
+				"en": "You go to the airport (공항) to take a plane."
+			},
+			"tests": {
+				"word": {
+					"form": "공항"
+				}
+			}
+		},
+		{
+			"id": "topik1-blank-0009",
+			"section": "reading",
+			"type": "blank",
+			"stem": "어제 늦게 잤어요. 그래서 오늘 아침에 아주 （　　）.",
+			"choices": [
+				"피곤했어요",
+				"기뻤어요",
+				"시원했어요",
+				"깨끗했어요"
+			],
+			"answer": 0,
+			"explanation": {
+				"en": "Going to bed late makes you tired (피곤했어요) the next morning."
+			},
+			"tests": {
+				"word": {
+					"form": "피곤하다"
+				}
+			}
+		},
+		{
+			"id": "topik1-blank-0010",
+			"section": "reading",
+			"type": "blank",
+			"stem": "왕웨이 씨는 커피를 정말 좋아해요. 그래서 커피를 （　　） 마셔요.",
+			"choices": [
+				"아직",
+				"벌써",
+				"자주",
+				"거의"
+			],
+			"answer": 2,
+			"explanation": {
+				"en": "Someone who loves coffee drinks it often (자주); 아직 and 벌써 do not fit a habit, and 거의 goes with a negative verb."
+			},
+			"tests": {
+				"word": {
+					"form": "자주"
+				}
+			}
+		},
+		{
+			"id": "topik1-blank-0011",
+			"section": "reading",
+			"type": "blank",
+			"stem": "어제는 날씨가 （　　） 오늘은 따뜻해요. 그래서 공원에 가려고 해요.",
+			"choices": [
+				"추워서",
+				"추웠으면",
+				"추웠으니까",
+				"추웠지만"
+			],
+			"answer": 3,
+			"explanation": {
+				"en": "-지만 contrasts two facts: yesterday was cold, but today is warm. -아서/어서 and -(으)니까 would make yesterday's cold the reason for today's warmth, and -(으)면 does not fit a known past fact."
+			},
+			"tests": {
+				"grammar": "ko-grammar:l2-jiman"
+			}
+		},
+		{
+			"id": "topik1-blank-0012",
+			"section": "reading",
+			"type": "blank",
+			"stem": "점심을 （　　） 식당에 갔어요. 그런데 식당이 문을 닫았어요.",
+			"choices": [
+				"먹으면",
+				"먹으러",
+				"먹지만",
+				"먹어야"
+			],
+			"answer": 1,
+			"explanation": {
+				"en": "-(으)러 before 가다 gives the purpose of going: they went to the restaurant to eat lunch."
+			},
+			"tests": {
+				"grammar": "ko-grammar:l2-reo"
+			}
+		},
+		{
+			"id": "topik1-blank-0013",
+			"section": "reading",
+			"type": "blank",
+			"stem": "내일 친구 결혼식에 가요. 그래서 오늘 （　　）에 가서 머리를 할 거예요.",
+			"choices": [
+				"미용실",
+				"빵집",
+				"꽃집",
+				"약국"
+			],
+			"answer": 0,
+			"explanation": {
+				"en": "Before a friend's wedding you get your hair done (머리를 하다) at a hair salon (미용실)."
+			},
+			"tests": {
+				"word": {
+					"form": "미용실"
+				}
+			}
+		},
+		{
+			"id": "topik1-blank-0014",
+			"section": "reading",
+			"type": "blank",
+			"stem": "다음 주에 시험이 있습니다. 그래서 요즘 열심히 （　　）를 합니다.",
+			"choices": [
+				"청소",
+				"요리",
+				"공부",
+				"빨래"
+			],
+			"answer": 2,
+			"explanation": {
+				"en": "Before a test you study (공부) hard."
+			},
+			"tests": {
+				"word": {
+					"form": "공부"
+				}
+			}
+		},
+		{
+			"id": "topik1-blank-0015",
+			"section": "reading",
+			"type": "blank",
+			"stem": "방이 너무 더워요. 창문을 좀 （　　）.",
+			"choices": [
+				"닫아 주세요",
+				"열어 주세요",
+				"씻어 주세요",
+				"찾아 주세요"
+			],
+			"answer": 1,
+			"explanation": {
+				"en": "When a room is hot you ask someone to open (열어 주세요) the window, not close it."
+			},
+			"tests": {
+				"word": {
+					"form": "열다"
+				}
+			}
+		},
+		{
+			"id": "topik1-blank-0016",
+			"section": "reading",
+			"type": "blank",
+			"stem": "선생님, 말씀이 너무 빨라요. （　　） 말씀해 주세요.",
+			"choices": [
+				"빨리",
+				"벌써",
+				"아직",
+				"천천히"
+			],
+			"answer": 3,
+			"explanation": {
+				"en": "If the teacher speaks too fast, you ask for slowly (천천히); 빨리 says the opposite."
+			},
+			"tests": {
+				"word": {
+					"form": "천천히"
+				}
+			}
+		},
+		{
+			"id": "topik1-blank-0017",
+			"section": "reading",
+			"type": "blank",
+			"stem": "지금 길이 많이 （　　） 지하철을 타세요. 지하철이 더 빨라요.",
+			"choices": [
+				"막혀서",
+				"막히지만",
+				"막히니까",
+				"막히러"
+			],
+			"answer": 2,
+			"explanation": {
+				"en": "Before a request like -(으)세요 the reason takes -(으)니까; -아서/어서 cannot go with a request, and -지만 and -(으)러 do not give a reason."
+			},
+			"tests": {
+				"grammar": "ko-grammar:l2-nikka"
+			}
+		},
+		{
+			"id": "topik1-blank-0018",
+			"section": "reading",
+			"type": "blank",
+			"stem": "이번 주말에 시간이 （　　） 연락하세요. 같이 영화를 봐요.",
+			"choices": [
+				"있으면",
+				"있지만",
+				"있어서",
+				"있고"
+			],
+			"answer": 0,
+			"explanation": {
+				"en": "-(으)면 gives the condition: call me if you have time. -아서/어서 and -고 cannot be followed by a request here, and -지만 makes no sense."
+			},
+			"tests": {
+				"grammar": "ko-grammar:l2-myeon"
+			}
+		},
+		{
+			"id": "topik1-blank-0019",
+			"section": "reading",
+			"type": "blank",
+			"stem": "저는 음악 듣는 것을 좋아해요. 그래서 새 （　　）를 샀어요.",
+			"choices": [
+				"냉장고",
+				"의자",
+				"시계",
+				"라디오"
+			],
+			"answer": 3,
+			"explanation": {
+				"en": "Someone who likes listening to music buys a new radio (라디오); a fridge, a chair or a clock is not for music."
+			},
+			"tests": {
+				"word": {
+					"form": "라디오"
+				}
+			}
+		},
+		{
+			"id": "topik1-blank-0020",
+			"section": "reading",
+			"type": "blank",
+			"stem": "이 동네의 길을 잘 몰라요. 그래서 （　　）를 보면서 걸어요.",
+			"choices": [
+				"시계",
+				"지도",
+				"우유",
+				"의자"
+			],
+			"answer": 1,
+			"explanation": {
+				"en": "When you do not know the streets you walk looking at a map (지도)."
+			},
+			"tests": {
+				"word": {
+					"form": "지도"
+				}
+			}
+		},
+		{
+			"id": "topik1-blank-0021",
+			"section": "reading",
+			"type": "blank",
+			"stem": "제 동생은 키가 아주 （　　）. 그래서 농구를 잘해요.",
+			"choices": [
+				"작아요",
+				"많아요",
+				"커요",
+				"짧아요"
+			],
+			"answer": 2,
+			"explanation": {
+				"en": "Being tall (키가 커요) helps at basketball; 키 goes with 크다/작다, not with 많다 or 짧다."
+			},
+			"tests": {
+				"word": {
+					"form": "크다"
+				}
+			}
+		},
+		{
+			"id": "topik1-blank-0022",
+			"section": "reading",
+			"type": "blank",
+			"stem": "밥을 먹기 전에 （　　） 손을 씻으세요. 그리고 식탁에 앉으세요.",
+			"choices": [
+				"먼저",
+				"나중에",
+				"아직",
+				"벌써"
+			],
+			"answer": 0,
+			"explanation": {
+				"en": "Before eating you wash your hands first (먼저); 나중에 (later) contradicts 먹기 전에."
+			},
+			"tests": {
+				"word": {
+					"form": "먼저"
+				}
+			}
+		},
+		{
+			"id": "topik1-blank-0023",
+			"section": "reading",
+			"type": "blank",
+			"stem": "여기는 수영장입니다. 물에 （　　） 샤워를 하세요.",
+			"choices": [
+				"들어간 후에",
+				"들어가기 전에",
+				"들어가러",
+				"들어가지만"
+			],
+			"answer": 1,
+			"explanation": {
+				"en": "You shower before getting into the pool: -기 전에 means 'before'. A shower after getting into the water makes no sense."
+			},
+			"tests": {
+				"grammar": "ko-grammar:l2-before-after"
+			}
+		},
+		{
+			"id": "topik1-blank-0024",
+			"section": "reading",
+			"type": "blank",
+			"stem": "동생이 지금 다른 도시에 살아요. 그래서 저는 매주 동생（　　） 전화를 해요.",
+			"choices": [
+				"에서",
+				"의",
+				"을",
+				"에게"
+			],
+			"answer": 3,
+			"explanation": {
+				"en": "에게 marks the person you call (to my younger sibling)."
+			},
+			"tests": {
+				"grammar": "ko-grammar:l2-ege"
+			}
+		},
+		{
+			"id": "topik1-blank-0025",
+			"section": "reading",
+			"type": "blank",
+			"stem": "오늘 오후에 비가 많이 올 거예요. （　　）을 가지고 가세요.",
+			"choices": [
+				"우산",
+				"사진",
+				"가방",
+				"신문"
+			],
+			"answer": 0,
+			"explanation": {
+				"en": "If it is going to rain, take an umbrella (우산)."
+			},
+			"tests": {
+				"word": {
+					"form": "우산"
+				}
+			}
+		},
+		{
+			"id": "topik1-blank-0026",
+			"section": "reading",
+			"type": "blank",
+			"stem": "편지를 쓰고 싶어요. 그런데 （　　）이 없어요. 좀 빌려 주세요.",
+			"choices": [
+				"이불",
+				"얼음",
+				"볼펜",
+				"시간"
+			],
+			"answer": 2,
+			"explanation": {
+				"en": "To write a letter you need a pen (볼펜), and a pen is something you can borrow."
+			},
+			"tests": {
+				"word": {
+					"form": "볼펜"
+				}
+			}
+		},
+		{
+			"id": "topik1-blank-0027",
+			"section": "reading",
+			"type": "blank",
+			"stem": "저는 노래를 잘 못 불러요. 하지만 춤은 잘 （　　）.",
+			"choices": [
+				"써요",
+				"읽어요",
+				"타요",
+				"춰요"
+			],
+			"answer": 3,
+			"explanation": {
+				"en": "The verb for dancing is 추다: 춤을 춰요."
+			},
+			"tests": {
+				"word": {
+					"form": "추다"
+				}
+			}
+		},
+		{
+			"id": "topik1-blank-0028",
+			"section": "reading",
+			"type": "blank",
+			"stem": "민수 씨는 열 시에 회사에 왔어요. 그런데 회의는 아홉 시 반에 （　　） 끝났어요.",
+			"choices": [
+				"아직",
+				"벌써",
+				"자주",
+				"천천히"
+			],
+			"answer": 1,
+			"explanation": {
+				"en": "The meeting had already (벌써) ended when Minsu arrived; 아직 needs a negative verb."
+			},
+			"tests": {
+				"word": {
+					"form": "벌써"
+				}
+			}
+		},
+		{
+			"id": "topik1-blank-0029",
+			"section": "reading",
+			"type": "blank",
+			"stem": "이 수박은 저 수박（　　） 더 커요. 그래서 이것을 살게요.",
+			"choices": [
+				"처럼",
+				"의",
+				"보다",
+				"을"
+			],
+			"answer": 2,
+			"explanation": {
+				"en": "보다 marks what is compared: bigger than that watermelon."
+			},
+			"tests": {
+				"grammar": "ko-grammar:l2-boda"
+			}
+		},
+		{
+			"id": "topik1-blank-0030",
+			"section": "reading",
+			"type": "blank",
+			"stem": "은행은 오전 9시（　　） 오후 4시까지 문을 열어요. 토요일에는 문을 닫아요.",
+			"choices": [
+				"에게",
+				"부터",
+				"처럼",
+				"보다"
+			],
+			"answer": 1,
+			"explanation": {
+				"en": "부터 ... 까지 means 'from ... until': open from 9 a.m. until 4 p.m."
+			},
+			"tests": {
+				"grammar": "ko-grammar:l2-buteo-kkaji"
+			}
+		},
+		{
+			"id": "topik1-info-search-0001",
+			"section": "reading",
+			"type": "info-search",
+			"passage": {
+				"texts": [
+					{
+						"text": "푸른체육관 이용 안내\n| 요일 | 시간 |\n| 월요일~금요일 | 오전 6시~오후 10시 |\n| 토요일 | 오전 8시~오후 6시 |\n| 일요일 | 쉽니다 |\n※ 한 달에 30,000원입니다.\n※ 운동화는 꼭 가지고 오세요."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-info-search-0001-1",
+					"stem": "맞지 않는 것은 무엇입니까?",
+					"choices": [
+						"평일에는 아침 6시에 문을 엽니다.",
+						"토요일에는 저녁 6시에 문을 닫습니다.",
+						"일요일에도 운동할 수 있습니다.",
+						"운동화를 가지고 가야 합니다."
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "The gym is closed on Sundays, so you cannot exercise there then. The other choices restate the weekday opening, the Saturday closing time and the shoe rule."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-info-search-0002",
+			"section": "reading",
+			"type": "info-search",
+			"passage": {
+				"texts": [
+					{
+						"text": "자전거 팝니다\n작년 봄에 샀습니다.\n두세 번만 탔습니다.\n색깔: 파란색\n가격: 50,000원 (처음 가격 150,000원)\n학교 앞에서 만날 수 있습니다.\n연락: 010-1234-5678 (저녁에만 전화 주세요.)"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-info-search-0002-1",
+					"stem": "맞지 않는 것은 무엇입니까?",
+					"choices": [
+						"아침에 전화하면 됩니다.",
+						"자전거는 파란색입니다.",
+						"자전거를 많이 타지 않았습니다.",
+						"처음 가격보다 싸게 팝니다."
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "The seller asks for calls only in the evening, so calling in the morning contradicts the ad."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-info-search-0003",
+			"section": "reading",
+			"type": "info-search",
+			"passage": {
+				"texts": [
+					{
+						"text": "하나영화관\n영화: 우리 집 고양이\n날짜: 12월 26일 (토)\n시간: 오후 3:30~5:20\n자리: 7관 F열 12번\n가격: 12,000원\n※ 영화가 시작된 후에는 들어갈 수 없습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-info-search-0003-1",
+					"stem": "맞지 않는 것은 무엇입니까?",
+					"choices": [
+						"토요일 오후에 보는 영화입니다.",
+						"영화는 저녁 6시 전에 끝납니다.",
+						"표는 만 이천 원입니다.",
+						"늦게 와도 들어갈 수 있습니다."
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "The ticket says you cannot enter after the film starts, so a latecomer cannot go in. The film ends at 5:20, before 6."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-info-search-0004",
+			"section": "reading",
+			"type": "info-search",
+			"passage": {
+				"texts": [
+					{
+						"text": "지영 씨에게\n다음 주 금요일이 제 생일이에요.\n그래서 우리 집에서 작은 파티를 하려고 해요.\n날짜: 3월 13일 금요일 저녁 7시\n장소: 우리 집 (학교 앞 하늘아파트 302호)\n선물은 가지고 오지 마세요.\n음식은 제가 다 준비할게요.\n- 유진 -"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-info-search-0004-1",
+					"stem": "맞지 않는 것은 무엇입니까?",
+					"choices": [
+						"유진 씨가 지영 씨를 초대했습니다.",
+						"지영 씨는 음식을 가지고 가야 합니다.",
+						"파티는 금요일 저녁에 합니다.",
+						"파티는 학교 앞 유진 씨 집에서 합니다."
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "Yujin says she will prepare all the food herself, so Jiyeong does not need to bring any."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-info-search-0005",
+			"section": "reading",
+			"type": "info-search",
+			"passage": {
+				"texts": [
+					{
+						"text": "바다 카페 메뉴\n| 마실 것 | 가격 |\n| 커피 | 3,000원 |\n| 녹차 | 3,500원 |\n| 우유 | 2,500원 |\n| 딸기 주스 | 4,500원 |\n※ 케이크와 같이 사면 1,000원 쌉니다.\n※ 월요일은 쉽니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-info-search-0005-1",
+					"stem": "맞지 않는 것은 무엇입니까?",
+					"choices": [
+						"마실 것 중에서는 딸기 주스가 가장 비쌉니다.",
+						"이 카페는 월요일에 문을 엽니다.",
+						"우유는 커피보다 쌉니다.",
+						"이 카페에서 케이크도 팝니다."
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "The café is closed on Mondays. Cake is sold, since buying a drink with cake makes it 1,000 won cheaper."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-info-search-0006",
+			"section": "reading",
+			"type": "info-search",
+			"passage": {
+				"texts": [
+					{
+						"text": "공항버스 시간표 (시청 → 공항)\n| 시청 출발 | 공항 도착 |\n| 06:00 | 07:10 |\n| 08:30 | 09:40 |\n| 11:00 | 12:10 |\n| 14:30 | 15:40 |\n요금: 어른 15,000원 / 어린이 8,000원"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-info-search-0006-1",
+					"stem": "맞지 않는 것은 무엇입니까?",
+					"choices": [
+						"버스는 하루에 네 번 있습니다.",
+						"공항까지 한 시간 십 분 걸립니다.",
+						"어린이는 어른보다 요금이 쌉니다.",
+						"오후에는 버스가 없습니다."
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "There is a bus at 14:30, which is in the afternoon. Every trip takes 1 hour 10 minutes and there are four a day."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-info-search-0007",
+			"section": "reading",
+			"type": "info-search",
+			"passage": {
+				"texts": [
+					{
+						"text": "마이클 씨, 오늘 약속 기억하지요?\n그런데 서점 앞이 아니라 서점 옆 커피숍에서 만나요.\n밖이 너무 추워요.\n시간은 그대로 저녁 6시예요.\n저는 조금 일찍 가서 기다릴게요.\n- 수미 -"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-info-search-0007-1",
+					"stem": "맞지 않는 것은 무엇입니까?",
+					"choices": [
+						"수미 씨는 약속 시간보다 늦게 갈 겁니다.",
+						"두 사람은 오늘 저녁에 만납니다.",
+						"수미 씨는 만나는 곳을 커피숍으로 바꿨습니다.",
+						"두 사람은 6시에 만납니다."
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "Sumi says she will go a little early and wait, so she will not be late. She moved the meeting from the front of the bookshop to the café next to it."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-info-search-0008",
+			"section": "reading",
+			"type": "info-search",
+			"passage": {
+				"texts": [
+					{
+						"text": "박물관 안에서는\n· 조용히 이야기해 주세요.\n· 물건을 만지지 마세요.\n· 사진은 찍을 수 있습니다.\n· 음식은 1층 식당에서만 드세요.\n· 큰 가방은 입구에 두고 들어가세요."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-info-search-0008-1",
+					"stem": "맞지 않는 것은 무엇입니까?",
+					"choices": [
+						"박물관 안에서는 큰 소리로 말하면 안 됩니다.",
+						"박물관 물건을 만지면 안 됩니다.",
+						"박물관 안에서 사진을 찍으면 안 됩니다.",
+						"음식은 1층에서 먹을 수 있습니다."
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "The sign says photos are allowed, so saying they are forbidden contradicts it. Food is allowed only in the 1st-floor restaurant."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-info-search-0009",
+			"section": "reading",
+			"type": "info-search",
+			"passage": {
+				"texts": [
+					{
+						"text": "한국대학교 가을 축제\n날짜: 10월 15일 (목)~10월 17일 (토)\n장소: 학교 운동장\n· 낮: 여러 나라 음식 팔기\n· 밤: 노래 대회 (7시부터)\n모든 사람이 올 수 있습니다. 표는 필요 없습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-info-search-0009-1",
+					"stem": "맞지 않는 것은 무엇입니까?",
+					"choices": [
+						"축제는 목요일부터 삼 일 동안 합니다.",
+						"축제는 학교 운동장에서 합니다.",
+						"노래 대회는 저녁에 있습니다.",
+						"축제에 가려면 표를 사야 합니다."
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "The poster says no ticket is needed. The festival runs Thursday to Saturday, three days."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-info-search-0010",
+			"section": "reading",
+			"type": "info-search",
+			"passage": {
+				"texts": [
+					{
+						"text": "알려 드립니다\n엘리베이터를 고칩니다.\n날짜: 5월 20일 (수)\n시간: 오전 10시~오후 2시\n이 시간에는 엘리베이터를 탈 수 없습니다.\n계단을 이용해 주세요.\n- 행복아파트 사무실 -"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-info-search-0010-1",
+					"stem": "맞지 않는 것은 무엇입니까?",
+					"choices": [
+						"그날은 엘리베이터를 하루 종일 못 탑니다.",
+						"5월 20일 수요일에 엘리베이터를 고칩니다.",
+						"네 시간 동안 엘리베이터를 탈 수 없습니다.",
+						"오후 3시에는 엘리베이터를 탈 수 있습니다."
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "The lift is out of use only from 10 a.m. to 2 p.m., not all day, so at 3 p.m. it works again. The work is on Wednesday 20 May and lasts four hours."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-info-search-0011",
+			"section": "reading",
+			"type": "info-search",
+			"passage": {
+				"texts": [
+					{
+						"text": "한국어 교실 학생을 찾습니다\n· 한국어를 처음 배우는 외국인\n· 화요일, 목요일 저녁 7시~9시\n· 장소: 시민 센터 3층\n· 돈은 내지 않습니다.\n· 책은 센터에서 드립니다.\n전화: 02-345-6789"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-info-search-0011-1",
+					"stem": "맞지 않는 것은 무엇입니까?",
+					"choices": [
+						"일주일에 두 번 수업이 있습니다.",
+						"수업은 3층에서 합니다.",
+						"책은 학생이 사야 합니다.",
+						"무료로 배울 수 있습니다."
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "The centre gives the books, so students do not buy them. Classes are on Tuesdays and Thursdays, twice a week."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-info-search-0012",
+			"section": "reading",
+			"type": "info-search",
+			"passage": {
+				"texts": [
+					{
+						"text": "기차표\n서울 → 부산\n날짜: 2026년 8월 3일 (월)\n출발: 09:15\n도착: 11:50\n4호차 15A\n어른 1명 59,800원"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-info-search-0012-1",
+					"stem": "맞지 않는 것은 무엇입니까?",
+					"choices": [
+						"이 사람은 서울에서 부산에 갑니다.",
+						"기차는 오후 1시에 부산에 도착합니다.",
+						"기차는 아침 아홉 시쯤 출발합니다.",
+						"이 표로 한 사람이 탈 수 있습니다."
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "The train reaches Busan at 11:50, before noon, not at 1 p.m. It leaves at 9:15 and the ticket is for one adult."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-info-search-0013",
+			"section": "reading",
+			"type": "info-search",
+			"passage": {
+				"texts": [
+					{
+						"text": "결혼식에 초대합니다\n김민준 · 이수진\n저희 두 사람이 결혼합니다.\n오셔서 축하해 주세요.\n날짜: 10월 18일 일요일 낮 12시\n장소: 하늘호텔 2층\n지하철역 1번 출구에서 걸어서 3분"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-info-search-0013-1",
+					"stem": "맞지 않는 것은 무엇입니까?",
+					"choices": [
+						"결혼식은 호텔 3층에서 합니다.",
+						"결혼식은 주말에 있습니다.",
+						"결혼식은 낮에 합니다.",
+						"호텔은 지하철역에서 가깝습니다."
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "The wedding is on the 2nd floor of the hotel, not the 3rd. It is on a Sunday at noon, three minutes' walk from the station."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-info-search-0014",
+			"section": "reading",
+			"type": "info-search",
+			"passage": {
+				"texts": [
+					{
+						"text": "하늘시장 이용 안내\n| | 여는 시간 | 닫는 시간 |\n| 평일 | 오전 8시 | 오후 9시 |\n| 토요일 | 오전 8시 | 오후 10시 |\n| 일요일 | 오전 10시 | 오후 6시 |\n※ 주차장은 시장 뒤에 있습니다.\n※ 매달 둘째 주 일요일은 쉽니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-info-search-0014-1",
+					"stem": "맞지 않는 것은 무엇입니까?",
+					"choices": [
+						"토요일에는 밤 10시까지 문을 엽니다.",
+						"일요일에는 다른 날보다 일찍 닫습니다.",
+						"시장은 한 달에 한 번 쉽니다.",
+						"주차장은 시장 앞에 있습니다."
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "The car park is behind the market, not in front. The market closes on the second Sunday of each month, once a month."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-info-search-0015",
+			"section": "reading",
+			"type": "info-search",
+			"passage": {
+				"texts": [
+					{
+						"text": "민호야,\n엄마는 할머니 댁에 가. 밤 9시쯤 돌아올 거야.\n저녁은 냉장고에 있어. 꺼내서 먹어.\n숙제 다 하고 텔레비전 봐.\n꽃에 물도 꼭 줘.\n- 엄마가 -"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-info-search-0015-1",
+					"stem": "맞지 않는 것은 무엇입니까?",
+					"choices": [
+						"엄마는 오늘 밤에 집에 돌아옵니다.",
+						"저녁 음식은 냉장고 안에 있습니다.",
+						"민호는 텔레비전을 먼저 봐도 됩니다.",
+						"민호는 꽃에 물을 줘야 합니다."
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "Mum says to watch TV only after finishing the homework, so watching it first goes against the note."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-short-text-0001",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "민수 씨는 매일 밤 자기 전에 일기를 씁니다. 일기는 한국어로 씁니다. 처음에는 두세 줄만 썼지만 지금은 열 줄쯤 씁니다. 주말에는 한국 친구가 일기를 읽고 틀린 곳을 고쳐 줍니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-short-text-0001-1",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"민수 씨는 아침에 일기를 씁니다.",
+						"민수 씨는 전보다 일기를 길게 씁니다.",
+						"민수 씨는 영어로 일기를 씁니다.",
+						"한국 친구가 매일 일기를 고쳐 줍니다."
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "Minsu went from two or three lines to about ten, so his diary is longer than before. He writes at night, in Korean, and his friend corrects it only at weekends."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-short-text-0002",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "제 남동생은 고등학생입니다. 동생은 그림 그리기를 아주 좋아합니다. 그래서 주말마다 미술관에 갑니다. 나중에 화가가 되고 싶어 합니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-short-text-0002-1",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"동생은 대학교에 다니는 학생입니다.",
+						"동생은 노래 부르기를 아주 좋아합니다.",
+						"동생은 선생님이 되고 싶어 합니다.",
+						"동생은 주말에 미술관에 자주 갑니다."
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "The brother goes to art museums every weekend, so he goes often at weekends. He is a high-school student who likes drawing and wants to be a painter."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-short-text-0003",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "마이클 씨는 토요일마다 도서관에 갑니다. 도서관에서 한국 어린이 책을 읽습니다. 어린이 책은 쉽고 그림이 많아서 재미있습니다. 마이클 씨는 지금까지 열 권을 읽었습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-short-text-0003-1",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"마이클 씨가 읽는 책에는 그림이 많습니다.",
+						"마이클 씨는 일요일마다 도서관에 갑니다.",
+						"마이클 씨는 어려운 책을 읽습니다.",
+						"마이클 씨는 지금까지 다섯 권을 읽었습니다."
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "The children's books Michael reads have many pictures. He goes on Saturdays, the books are easy, and he has read ten."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-short-text-0004",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "왕웨이 씨는 할머니와 같이 삽니다. 할머니는 다리가 아프셔서 밖에 자주 나가지 않으십니다. 그래서 왕웨이 씨가 매주 수요일에 시장에서 장을 봅니다. 그날 저녁에는 할머니가 좋아하시는 음식을 만듭니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-short-text-0004-1",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"할머니께서 시장에서 음식을 사 오십니다.",
+						"왕웨이 씨는 부모님과 같이 삽니다.",
+						"왕웨이 씨는 일주일에 한 번 시장에 갑니다.",
+						"왕웨이 씨는 매주 금요일에 시장에서 장을 봅니다."
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "Wang Wei shops at the market every Wednesday, once a week. The grandmother rarely goes out, he lives with her, not his parents, and the shopping is on Wednesday, not Friday."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-short-text-0005",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "지난 일요일에 조카와 같이 동물원에 갔습니다. 조카는 다섯 살입니다. 우리는 버스를 타고 한 시간쯤 갔습니다. 조카는 동물원에서 코끼리를 제일 좋아했습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-short-text-0005-1",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"조카는 코끼리를 다른 동물보다 좋아했습니다.",
+						"저는 토요일에 동물원에 갔습니다.",
+						"저는 지하철을 타고 동물원에 갔습니다.",
+						"조카는 올해 일곱 살이 되었습니다."
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "The nephew liked the elephants best. The trip was on Sunday, by bus, and the child is five."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-short-text-0006",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "사토 씨는 은행에서 일합니다. 매일 지하철을 타고 출근합니다. 일은 저녁 6시에 끝납니다. 금요일에는 일이 끝난 후에 같이 일하는 사람들과 저녁을 먹습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-short-text-0006-1",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"사토 씨는 매일 버스를 타고 회사에 출근합니다.",
+						"사토 씨는 금요일에 회사 사람들과 식사합니다.",
+						"사토 씨는 병원에서 일합니다.",
+						"사토 씨의 일은 매일 오후 다섯 시에 끝납니다."
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "Sato has dinner with his co-workers after work on Fridays. He goes by subway, works at a bank and finishes at 6, not 5."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-short-text-0007",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "제 취미는 사진 찍기입니다. 주말에는 카메라를 가지고 산에 갑니다. 봄에는 꽃 사진을 많이 찍고, 가을에는 단풍 사진을 찍습니다. 다음 달에는 친구들에게 제 사진을 보여 주려고 합니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-short-text-0007-1",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"저는 평일에 산에 갑니다.",
+						"저는 바다 사진을 많이 찍습니다.",
+						"저는 지난달에 친구들에게 사진을 보여 줬습니다.",
+						"저는 봄과 가을에 다른 사진을 찍습니다."
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "The writer takes flowers in spring and autumn leaves in autumn, so the photos differ between the two seasons. The trips are at weekends and the showing is planned for next month."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-short-text-0008",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "우리 옆집에는 미국에서 온 제니 씨가 삽니다. 제니 씨는 고등학교에서 영어를 가르칩니다. 저는 일요일마다 제니 씨에게 영어를 배웁니다. 그리고 제니 씨는 저에게 한국어를 배웁니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-short-text-0008-1",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"제니 씨는 중학교에서 영어를 가르칩니다.",
+						"저는 토요일마다 제니 씨에게 영어를 배웁니다.",
+						"저와 제니 씨는 서로 말을 가르쳐 줍니다.",
+						"제니 씨는 영국에서 왔습니다."
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "The writer learns English from Jenny and Jenny learns Korean from the writer, so they teach each other. Jenny teaches at a high school, the lessons are on Sundays, and she is from America."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-short-text-0009",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "지난 월요일 아침에 계단에서 넘어져서 다리를 다쳤습니다. 다리가 너무 아파서 걸을 수 없었습니다. 그래서 회사에 가지 않고 병원에 갔습니다. 지금은 조금 좋아졌지만 아직 오래 걸을 수 없습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-short-text-0009-1",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"저는 팔을 많이 다쳤습니다.",
+						"저는 다쳐서 회사를 쉬었습니다.",
+						"저는 지난 금요일에 다리를 다쳤습니다.",
+						"저는 지금 오래 걸을 수 있습니다."
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "The writer hurt a leg and went to hospital instead of work, so they missed work. It was the leg, not an arm, it happened on Monday, and the writer still cannot walk for long."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-short-text-0010",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "제 언니는 간호사입니다. 언니는 병원에서 밤에 일할 때가 많습니다. 그래서 낮에 자주 잡니다. 쉬는 날에는 저와 같이 영화를 봅니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-short-text-0010-1",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"언니는 낮에 자는 날이 많습니다.",
+						"언니는 병원에서 일하는 의사입니다.",
+						"언니는 주로 낮에 병원에서 일합니다.",
+						"언니는 쉬는 날에 혼자 영화를 봅니다."
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "Because she often works nights, the sister often sleeps during the day. She is a nurse, not a doctor, and she watches films with the writer."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-short-text-0011",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "김 선생님은 중학교에서 음악을 가르치십니다. 선생님은 피아노를 아주 잘 치십니다. 수업 시간에는 피아노를 치면서 학생들과 같이 노래를 부르십니다. 학생들은 김 선생님의 수업을 좋아합니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-short-text-0011-1",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"김 선생님은 초등학교 선생님이십니다.",
+						"김 선생님은 기타를 잘 치십니다.",
+						"학생들은 김 선생님의 수업을 싫어합니다.",
+						"김 선생님은 수업 때 학생들과 노래하십니다."
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "Mr Kim sings with his students in class. He teaches at a middle school, plays the piano, and the students like his class."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-short-text-0012",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "저는 지금 한국에서 혼자 살고 있습니다. 부모님은 베트남에 계십니다. 저는 한 달에 한 번 부모님께 편지를 씁니다. 어머니께서는 전화보다 편지를 더 좋아하십니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-short-text-0012-1",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"저는 일주일에 한 번 편지를 씁니다.",
+						"부모님은 한국에 계십니다.",
+						"저는 부모님과 같이 살지 않습니다.",
+						"어머니께서는 편지보다 전화를 더 좋아하십니다."
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "The writer lives alone in Korea while the parents are in Vietnam. Letters go once a month, and the mother prefers letters to calls."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-short-text-0013",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "저는 어제 처음 치과에 갔습니다. 며칠 전부터 이가 아파서 밥을 잘 먹을 수 없었습니다. 의사 선생님은 30분쯤 제 이를 보셨습니다. 다음 주 화요일에 한 번 더 가야 합니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-short-text-0013-1",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"저는 치과에 자주 갑니다.",
+						"의사 선생님은 한 시간쯤 이를 보셨습니다.",
+						"저는 다음 주 목요일에 치과에 갑니다.",
+						"저는 치과에 또 가야 합니다."
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "The writer must go back next Tuesday, so another visit is needed. It was the first visit, it took 30 minutes, and the next one is on Tuesday."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-short-text-0014",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "저는 일요일마다 아버지와 배드민턴을 칩니다. 집 앞 공원에서 한 시간쯤 칩니다. 처음에는 아버지가 항상 이겼습니다. 그런데 요즘은 제가 자주 이깁니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-short-text-0014-1",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"요즘은 아버지가 저에게 자주 집니다.",
+						"저는 토요일마다 배드민턴을 칩니다.",
+						"저는 체육관에서 배드민턴을 칩니다.",
+						"처음부터 제가 아버지를 자주 이겼습니다."
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "These days the father often loses to the writer (the writer often wins). They play on Sundays in the park, and at first the father always won."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-short-text-0015",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "우리 아버지는 매일 아침 6시에 일어나서 신문을 읽으십니다. 그리고 어머니와 같이 아침을 드십니다. 아버지 회사는 집에서 가까워서 걸어서 출근하십니다. 저녁에는 텔레비전으로 뉴스를 보십니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-short-text-0015-1",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"아버지는 저녁에 신문을 읽으십니다.",
+						"아버지는 회사에 걸어서 가십니다.",
+						"아버지는 혼자 아침을 드십니다.",
+						"아버지 회사는 집에서 멉니다."
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "The father's office is close, so he walks to work. He reads the paper in the morning, not the evening, and eats breakfast with the mother."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-main-idea-0001",
+			"section": "reading",
+			"type": "main-idea",
+			"passage": {
+				"texts": [
+					{
+						"text": "저는 아직 운전을 못 합니다. 부모님은 나이가 많으셔서 먼 곳에 가는 것을 힘들어하십니다. 내년에는 운전을 배워서 부모님과 같이 여행을 가고 싶습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-main-idea-0001-1",
+					"stem": "중심 생각은 무엇입니까?",
+					"choices": [
+						"부모님은 여행을 싫어하십니다.",
+						"운전은 아주 어렵습니다.",
+						"부모님이 운전을 배우시면 좋겠습니다.",
+						"부모님과 같이 여행을 가고 싶습니다."
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "The writer wants to learn to drive so as to travel together with the parents. The parents find long trips tiring, which does not mean they dislike travel."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-main-idea-0002",
+			"section": "reading",
+			"type": "main-idea",
+			"passage": {
+				"texts": [
+					{
+						"text": "저는 작년에 일본어를 배웠습니다. 그때는 시험 전에만 공부를 많이 해서 배운 것을 금방 잊어버렸습니다. 그래서 올해는 한국어를 매일 30분씩 공부합니다. 외국어는 매일 조금씩 공부해야 합니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-main-idea-0002-1",
+					"stem": "중심 생각은 무엇입니까?",
+					"choices": [
+						"일본어는 한국어보다 어렵습니다.",
+						"외국어는 매일 조금씩 하는 것이 좋습니다.",
+						"시험 전에 공부를 많이 해야 합니다.",
+						"한국어를 하루에 두 시간 공부하고 싶습니다."
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "The writer concludes that a foreign language should be studied a little every day. Cramming before exams is what failed, so it is not the advice."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-main-idea-0003",
+			"section": "reading",
+			"type": "main-idea",
+			"passage": {
+				"texts": [
+					{
+						"text": "우리 집 근처에 큰 공원이 있습니다. 저녁마다 많은 사람들이 공원에서 산책을 합니다. 그런데 공원에 앉을 의자가 별로 없습니다. 의자가 더 많으면 할아버지, 할머니들도 쉬면서 산책할 수 있을 것입니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-main-idea-0003-1",
+					"stem": "중심 생각은 무엇입니까?",
+					"choices": [
+						"공원에서 산책하는 사람이 많지 않습니다.",
+						"공원이 집에서 더 가까우면 좋겠습니다.",
+						"공원에 의자가 더 있으면 좋겠습니다.",
+						"저녁에 공원에서 운동해야 합니다."
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "The writer wishes the park had more benches so older people could rest. Many people walk there, and the park is already near the house."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-main-idea-0004",
+			"section": "reading",
+			"type": "main-idea",
+			"passage": {
+				"texts": [
+					{
+						"text": "저는 도시에서 태어나서 지금까지 도시에서 살았습니다. 도시는 편하지만 차가 많고 시끄럽습니다. 지난여름에 시골에 사는 삼촌 집에 갔는데 아주 조용하고 하늘이 맑았습니다. 나중에 시골에서 살고 싶습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-main-idea-0004-1",
+					"stem": "중심 생각은 무엇입니까?",
+					"choices": [
+						"조용한 시골에서 살고 싶습니다.",
+						"도시는 편해서 좋습니다.",
+						"삼촌 집에 자주 가고 싶습니다.",
+						"도시는 차가 많아서 위험합니다."
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "The writer's central wish is to live in the countryside later. The city being convenient is only a detail set against its noise."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-main-idea-0005",
+			"section": "reading",
+			"type": "main-idea",
+			"passage": {
+				"texts": [
+					{
+						"text": "길에서 휴대폰을 보면서 걷는 사람이 많습니다. 이런 사람들은 앞을 잘 보지 않습니다. 그래서 길에서 넘어지거나 오는 차를 보지 못할 때가 있습니다. 길을 걸을 때는 휴대폰을 보지 말아야 합니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-main-idea-0005-1",
+					"stem": "중심 생각은 무엇입니까?",
+					"choices": [
+						"휴대폰을 너무 자주 쓰면 안 됩니다.",
+						"차를 운전할 때 조심해야 합니다.",
+						"걸을 때는 휴대폰을 보면 안 됩니다.",
+						"길에 차가 너무 많습니다."
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "The writer's point is not to look at a phone while walking. Using a phone too often in general goes beyond what the text says, and drivers are not the subject."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-main-idea-0006",
+			"section": "reading",
+			"type": "main-idea",
+			"passage": {
+				"texts": [
+					{
+						"text": "저는 시험공부를 할 때 도서관에 갑니다. 집에서는 텔레비전도 보고 싶고 잠도 자고 싶어서 공부를 잘 못 합니다. 도서관은 조용하고 다른 사람들도 열심히 공부해서 저도 공부가 잘됩니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-main-idea-0006-1",
+					"stem": "중심 생각은 무엇입니까?",
+					"choices": [
+						"집에서 텔레비전을 보고 싶습니다.",
+						"도서관에 사람이 너무 많습니다.",
+						"시험공부는 아주 어렵습니다.",
+						"도서관이 집보다 공부하기 좋습니다."
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "The writer thinks the library is a better place to study than home. Wanting to watch TV at home is a reason, not the main thought."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-main-idea-0007",
+			"section": "reading",
+			"type": "main-idea",
+			"passage": {
+				"texts": [
+					{
+						"text": "저는 석 달 전에 한국에 왔습니다. 학교에서 한국어를 배우지만 한국 친구가 없어서 한국어로 이야기할 기회가 적습니다. 그래서 한국 친구를 많이 사귀고 싶습니다. 다음 주부터 학교 축구 모임에 들어가려고 합니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-main-idea-0007-1",
+					"stem": "중심 생각은 무엇입니까?",
+					"choices": [
+						"한국어 공부는 재미가 없습니다.",
+						"한국 친구가 많이 생기면 좋겠습니다.",
+						"축구를 잘하고 싶습니다.",
+						"학교에서 한국어를 더 배우고 싶습니다."
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "The writer wants Korean friends; joining the football group is a way to meet them, not the goal itself."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-main-idea-0008",
+			"section": "reading",
+			"type": "main-idea",
+			"passage": {
+				"texts": [
+					{
+						"text": "지난 생일에 친구가 직접 만든 컵을 선물했습니다. 비싼 선물은 아니었지만 저는 정말 기뻤습니다. 친구가 저를 생각하면서 만들었기 때문입니다. 선물은 값보다 마음이 더 중요합니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-main-idea-0008-1",
+					"stem": "중심 생각은 무엇입니까?",
+					"choices": [
+						"선물은 비싼 것보다 마음이 중요합니다.",
+						"생일에는 컵을 선물해야 합니다.",
+						"비싼 선물을 받고 싶습니다.",
+						"저도 친구에게 컵을 만들어 주고 싶습니다."
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "The writer concludes that the thought behind a gift matters more than its price."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-main-idea-0009",
+			"section": "reading",
+			"type": "main-idea",
+			"passage": {
+				"texts": [
+					{
+						"text": "우리 가족은 방에서 나갈 때 불을 끄지 않을 때가 많습니다. 그래서 지난달에 전기 요금이 많이 나왔습니다. 쓰지 않는 불은 꼭 꺼야 합니다. 작은 일이지만 모두 같이 하면 요금을 많이 줄일 수 있습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-main-idea-0009-1",
+					"stem": "중심 생각은 무엇입니까?",
+					"choices": [
+						"필요 없는 불은 끄는 것이 좋습니다.",
+						"지난달에 돈을 많이 썼습니다.",
+						"우리 가족은 방에 자주 있습니다.",
+						"전기 요금이 싸지면 좋겠습니다."
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "The writer's point is that lights not in use must be switched off. The big bill last month is the reason, not the main thought."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-main-idea-0010",
+			"section": "reading",
+			"type": "main-idea",
+			"passage": {
+				"texts": [
+					{
+						"text": "제 동생은 컴퓨터 게임을 아주 좋아합니다. 학교에서 돌아오면 밤늦게까지 게임만 합니다. 그래서 숙제도 잘 안 하고 아침에 늦게 일어납니다. 동생이 게임을 조금만 하면 좋겠습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-main-idea-0010-1",
+					"stem": "중심 생각은 무엇입니까?",
+					"choices": [
+						"동생과 같이 게임을 하고 싶습니다.",
+						"동생은 아침마다 일찍 일어납니다.",
+						"동생이 게임하는 시간을 줄이면 좋겠습니다.",
+						"컴퓨터 게임은 아주 재미있습니다."
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "The writer wishes the younger sibling would play games less. The sibling gets up late, not early."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-main-idea-0011",
+			"section": "reading",
+			"type": "main-idea",
+			"passage": {
+				"texts": [
+					{
+						"text": "다음 달에 긴 연휴가 있습니다. 저는 일 때문에 2년 동안 고향에 가지 못했습니다. 고향에는 부모님께서 계십니다. 이번 연휴에는 꼭 고향에 가서 부모님을 뵙고 싶습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-main-idea-0011-1",
+					"stem": "중심 생각은 무엇입니까?",
+					"choices": [
+						"일이 너무 많아서 힘듭니다.",
+						"고향에서 부모님을 뵙고 싶습니다.",
+						"부모님께서 제 집에 오시면 좋겠습니다.",
+						"연휴에도 회사에서 일해야 합니다."
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "The writer wants to go home during the holidays to see the parents. The writer wants to go to them, not to have them come."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-main-idea-0012",
+			"section": "reading",
+			"type": "main-idea",
+			"passage": {
+				"texts": [
+					{
+						"text": "저는 작년까지 혼자 운동을 했습니다. 그런데 혼자 하니까 재미가 없어서 자주 쉬었습니다. 올해부터는 친구들과 같이 테니스를 칩니다. 같이 운동하면 더 재미있고 오래 할 수 있습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-main-idea-0012-1",
+					"stem": "중심 생각은 무엇입니까?",
+					"choices": [
+						"테니스를 더 잘 치고 싶습니다.",
+						"운동은 매일 조금씩 꼭 해야 합니다.",
+						"혼자 운동하면 건강에 나쁩니다.",
+						"운동은 친구들과 같이 하면 좋습니다."
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "The writer thinks exercising with friends is better: more fun and easier to keep up. Nothing is said about health or daily exercise."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-main-idea-0013",
+			"section": "reading",
+			"type": "main-idea",
+			"passage": {
+				"texts": [
+					{
+						"text": "여름에는 땀을 많이 흘립니다. 그런데 물을 자주 마시지 않으면 머리가 아프고 쉽게 피곤해집니다. 저는 작년 여름에 물을 잘 안 마셔서 아팠습니다. 더운 날에는 목이 마르지 않아도 물을 자주 마셔야 합니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-main-idea-0013-1",
+					"stem": "중심 생각은 무엇입니까?",
+					"choices": [
+						"여름에는 운동을 하면 안 됩니다.",
+						"작년 여름은 아주 더웠습니다.",
+						"여름에는 물을 자주 마셔야 합니다.",
+						"물을 많이 마시면 머리가 아픕니다."
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "The writer says to drink water often in summer, on hot days. Headaches come from drinking too little, not too much."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-main-idea-0014",
+			"section": "reading",
+			"type": "main-idea",
+			"passage": {
+				"texts": [
+					{
+						"text": "저는 어릴 때부터 아이들을 좋아했습니다. 주말에는 동네 아이들에게 영어를 가르칩니다. 아이들이 웃는 얼굴을 보면 저도 행복합니다. 나중에 초등학교 선생님이 되고 싶습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-main-idea-0014-1",
+					"stem": "중심 생각은 무엇입니까?",
+					"choices": [
+						"아이들을 가르치는 일을 하고 싶습니다.",
+						"주말에 영어를 배우고 싶습니다.",
+						"아이들의 웃는 얼굴은 예쁩니다.",
+						"우리 동네에 아이들이 많으면 좋겠습니다."
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "The writer wants to work teaching children, as a primary-school teacher. The writer teaches English at weekends rather than learning it."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-main-idea-0015",
+			"section": "reading",
+			"type": "main-idea",
+			"passage": {
+				"texts": [
+					{
+						"text": "우리 집 앞에는 버스 정류장이 있습니다. 그런데 이 버스는 30분에 한 번만 옵니다. 아침에 버스를 못 타면 30분을 기다려야 합니다. 그래서 학교에 자주 늦습니다. 버스가 더 자주 오면 좋겠습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-main-idea-0015-1",
+					"stem": "중심 생각은 무엇입니까?",
+					"choices": [
+						"학교 근처로 이사하고 싶습니다.",
+						"아침에 일찍 일어나야 합니다.",
+						"버스 정류장이 집에서 멀어서 불편합니다.",
+						"버스가 지금보다 자주 오면 좋겠습니다."
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "The writer wishes the bus came more often than every 30 minutes. The stop is right in front of the house, so it is not far."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-medium-text-0001",
+			"section": "reading",
+			"type": "medium-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "저는 작년까지 수영을 전혀 못 했습니다. 그래서 올해 봄부터 주말마다 수영장에서 수영을 배우고 있습니다. 처음에는 물에 들어가는 것도 （　　）. 하지만 선생님이 친절하게 가르쳐 주셔서 지금은 혼자 수영할 수 있습니다. 내년 여름에는 가족과 같이 바다에 가서 수영하고 싶습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-medium-text-0001-1",
+					"stem": "（　　）에 들어갈 알맞은 말을 고르십시오.",
+					"choices": [
+						"재미있었습니다",
+						"쉬웠습니다",
+						"괜찮았습니다",
+						"무서웠습니다"
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "The next sentence starts with 하지만 and says the teacher helped, so at first going into the water was frightening (무서웠습니다); the other choices are positive and leave nothing to contrast with."
+					}
+				},
+				{
+					"id": "topik1-medium-text-0001-2",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"저는 작년에 수영을 배웠습니다.",
+						"저는 주말에 수영을 배웁니다.",
+						"저는 아직 혼자 수영을 못 합니다.",
+						"저는 지난여름에 가족과 바다에 갔습니다."
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "The writer has been taking swimming lessons every weekend since this spring. Lessons began this year, not last year; the writer can now swim alone; the sea trip is a plan for next summer."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-medium-text-0002",
+			"section": "reading",
+			"type": "medium-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "내일은 할머니의 생신입니다. 그래서 저는 오늘 저녁에 기차를 타고 시골에 계신 할머니 댁에 갑니다. 저는 할머니께 따뜻한 목도리를 （　　）. 제가 직접 만들고 싶어서 지난달부터 어머니께 방법을 배웠습니다. 아직 다 만들지 못해서 오늘 기차 안에서도 만들 겁니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-medium-text-0002-1",
+					"stem": "（　　）에 들어갈 알맞은 말을 고르십시오.",
+					"choices": [
+						"사 드릴 겁니다",
+						"만들어 드릴 겁니다",
+						"배울 겁니다",
+						"받을 겁니다"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "The writer wanted to make the scarf personally and learned how from the mother, so they will give grandmother one they made (만들어 드릴 겁니다). Buying it contradicts 직접 만들고 싶어서, and the writer gives the scarf rather than receiving it."
+					}
+				},
+				{
+					"id": "topik1-medium-text-0002-2",
+					"stem": "왜 할머니 댁에 갑니까?",
+					"choices": [
+						"할머니의 생신이어서",
+						"할머니가 편찮으셔서",
+						"방학이 시작돼서",
+						"목도리 만드는 방법을 배우고 싶어서"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "Tomorrow is grandmother's birthday, and that is why (그래서) the writer takes the train to her house tonight. The scarf-making was learned from the mother."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-medium-text-0003",
+			"section": "reading",
+			"type": "medium-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "마이클 씨는 어제 버스에 우산을 놓고 내렸습니다. 그 우산은 친구에게 받은 생일 선물이라서 마이클 씨가 아주 좋아합니다. 오늘 아침에 마이클 씨는 버스 회사에 전화했습니다. 버스 회사 직원은 \"우산이 여기 있습니다. （　　）\"라고 말했습니다. 그래서 마이클 씨는 오늘 오후에 버스 회사에 갈 겁니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-medium-text-0003-1",
+					"stem": "（　　）에 들어갈 알맞은 말을 고르십시오.",
+					"choices": [
+						"새 우산을 사세요",
+						"버스를 타지 마세요",
+						"다시 전화하지 마세요",
+						"와서 찾아가세요"
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "The umbrella has been found, and because of what the clerk said (그래서) Michael will go to the bus company, so the clerk told him to come and pick it up."
+					}
+				},
+				{
+					"id": "topik1-medium-text-0003-2",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"마이클 씨는 친구에게 우산을 선물했습니다.",
+						"마이클 씨는 어제 버스 회사에 갔습니다.",
+						"마이클 씨는 지하철에서 우산을 잃어버렸습니다.",
+						"마이클 씨는 버스 회사에 연락했습니다."
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "Michael phoned the bus company this morning. The umbrella was a present he received; he goes to the company this afternoon, not yesterday; he left it on a bus."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-medium-text-0004",
+			"section": "reading",
+			"type": "medium-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "응우옌 씨는 지난주에 새집으로 이사했습니다. 새집은 회사에서 가깝고 방도 넓습니다. 그런데 아직 이웃을 잘 모릅니다. 그래서 응우옌 씨는 이번 주말에 쿠키를 만들어서 옆집 사람들에게 （　　）. 이웃과 친하게 지내고 싶기 때문입니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-medium-text-0004-1",
+					"stem": "（　　）에 들어갈 알맞은 말을 고르십시오.",
+					"choices": [
+						"팔 겁니다",
+						"보여 줄 겁니다",
+						"나누어 줄 겁니다",
+						"받을 겁니다"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "He wants to get to know his neighbours, so he will share the cookies he bakes with them (나누어 줄 겁니다); selling them or only showing them would not make friends, and he is the one who makes them."
+					}
+				},
+				{
+					"id": "topik1-medium-text-0004-2",
+					"stem": "응우옌 씨는 왜 쿠키를 만듭니까?",
+					"choices": [
+						"이웃과 가까워지고 싶어서",
+						"쿠키를 아주 좋아해서",
+						"회사 사람들에게 주려고",
+						"생일 파티를 하려고"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "The last sentence says he wants to be on friendly terms with the neighbours; the cookies go to the people next door, not to colleagues."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-medium-text-0005",
+			"section": "reading",
+			"type": "medium-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "사토 씨는 오늘 우체국에 갔습니다. 일본에 계신 어머니께 한국 김과 과자를 보내고 싶었습니다. 비행기로 보내면 3일 걸리고 25,000원입니다. 배로 보내면 3주 걸리고 10,000원입니다. 비행기가 배보다 （　　） 빠릅니다. 사토 씨는 소포를 빨리 보내고 싶어서 비행기로 보냈습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-medium-text-0005-1",
+					"stem": "（　　）에 들어갈 알맞은 말을 고르십시오.",
+					"choices": [
+						"싸지만",
+						"비싸지만",
+						"느리지만",
+						"무겁지만"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "Air mail costs 25,000 won against 10,000 by sea, so it is more expensive but faster (비싸지만). 느리지만 contradicts 빠릅니다, and weight is not mentioned."
+					}
+				},
+				{
+					"id": "topik1-medium-text-0005-2",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"배로 보내면 3일 걸립니다.",
+						"사토 씨의 어머니는 한국에 사십니다.",
+						"사토 씨는 소포를 비행기로 보냈습니다.",
+						"사토 씨는 어머니께 옷을 보냈습니다."
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "Sato chose air mail. Sea mail takes 3 weeks, the mother lives in Japan, and the parcel holds laver and snacks, not clothes."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-medium-text-0006",
+			"section": "reading",
+			"type": "medium-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "저는 지난달에 친구 수빈 씨에게 책을 세 권 빌렸습니다. 그런데 요즘 너무 바빠서 책을 다 읽지 못했습니다. 그리고 책을 돌려주는 날도 잊어버렸습니다. 어제 수빈 씨에게서 메시지가 왔습니다. \"제 책을 빨리 （　　）.\" 그래서 오늘 수업 전에 책을 가지고 수빈 씨를 만나러 갔습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-medium-text-0006-1",
+					"stem": "（　　）에 들어갈 알맞은 말을 고르십시오.",
+					"choices": [
+						"빌리세요",
+						"돌려주세요",
+						"사세요",
+						"읽지 마세요"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "The writer forgot the day to give the books back, and after the message they took the books to Subin, so Subin asked for her books back (돌려주세요)."
+					}
+				},
+				{
+					"id": "topik1-medium-text-0006-2",
+					"stem": "무엇에 대한 이야기입니까?",
+					"choices": [
+						"친구에게 빌린 책을 돌려주는 일",
+						"친구에게 책을 선물한 일",
+						"서점에서 새 책을 산 일",
+						"수업에 늦게 간 일"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "The writer borrowed three books from a friend, forgot the return day, got a message and took them back: the story is about returning a friend's books."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-medium-text-0007",
+			"section": "reading",
+			"type": "medium-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "우리 동네 시장은 저녁 7시에 문을 닫습니다. 그래서 6시쯤 가면 과일과 채소를 （　　） 살 수 있습니다. 어제도 저는 6시에 시장에 가서 딸기를 샀습니다. 딸기가 아침에는 한 상자에 10,000원이었는데 저녁에는 6,000원이었습니다. 저는 앞으로도 저녁에 시장에 갈 겁니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-medium-text-0007-1",
+					"stem": "（　　）에 들어갈 알맞은 말을 고르십시오.",
+					"choices": [
+						"싸게",
+						"비싸게",
+						"새로",
+						"따뜻하게"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "The strawberries cost 10,000 won in the morning but 6,000 in the evening, so near closing time you can buy cheaply (싸게)."
+					}
+				},
+				{
+					"id": "topik1-medium-text-0007-2",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"시장은 저녁 6시에 문을 닫습니다.",
+						"저는 어제 저녁에 딸기를 샀습니다.",
+						"딸기는 아침에 더 쌌습니다.",
+						"저는 이제 아침에 시장에 갈 겁니다."
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "The writer bought strawberries at 6 p.m. yesterday. The market closes at 7, the strawberries were cheaper in the evening, and the writer will keep going in the evening."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-medium-text-0008",
+			"section": "reading",
+			"type": "medium-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "지난 토요일에 회사 사람들과 같이 산에 갔습니다. 가을이라서 산에 나뭇잎이 빨갛고 노랬습니다. 산이 높아서 올라갈 때는 （　　） 위에서 본 경치는 정말 좋았습니다. 산에서 내려와서 다 같이 식당에서 비빔밥을 먹었습니다. 다음에는 가족과 같이 오고 싶습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-medium-text-0008-1",
+					"stem": "（　　）에 들어갈 알맞은 말을 고르십시오.",
+					"choices": [
+						"쉬웠지만",
+						"좋았지만",
+						"즐거웠지만",
+						"힘들었지만"
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "Because the mountain was high (산이 높아서), the climb was hard, which contrasts (-지만) with the fine view at the top. 좋았지만 or 즐거웠지만 leave no contrast with 정말 좋았습니다."
+					}
+				},
+				{
+					"id": "topik1-medium-text-0008-2",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"산에서 내려온 후에 같이 밥을 먹었습니다.",
+						"가족과 같이 산에 갔습니다.",
+						"봄에 산에 갔습니다.",
+						"산 위에서 비빔밥을 먹었습니다."
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "They ate bibimbap at a restaurant after coming down. The writer went with colleagues in autumn, and wants to bring the family next time."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-medium-text-0009",
+			"section": "reading",
+			"type": "medium-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "저는 요즘 친구 하준 씨에게 기타를 배우고 있습니다. 하준 씨는 대학교 때부터 기타를 쳐서 아주 잘 칩니다. 우리는 수요일과 금요일 저녁에 하준 씨 집에서 만납니다. 저는 아직 기타가 （　　） 하준 씨의 기타를 빌려서 연습합니다. 다음 달에 월급을 받으면 제 기타를 살 겁니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-medium-text-0009-1",
+					"stem": "（　　）에 들어갈 알맞은 말을 고르십시오.",
+					"choices": [
+						"있어서",
+						"많아서",
+						"없어서",
+						"좋아서"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "The writer borrows Hajun's guitar and plans to buy one next month, so they do not have a guitar yet (없어서)."
+					}
+				},
+				{
+					"id": "topik1-medium-text-0009-2",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"저는 일주일에 두 번 기타를 배웁니다.",
+						"하준 씨는 요즘 기타를 배우기 시작했습니다.",
+						"우리는 제 집에서 연습합니다.",
+						"저는 지난달에 기타를 샀습니다."
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "Lessons are on Wednesdays and Fridays, twice a week. Hajun has played since university, they meet at his place, and the writer has not bought a guitar yet."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-medium-text-0010",
+			"section": "reading",
+			"type": "medium-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "어제 저녁에 먹은 음식 때문에 밤부터 배가 아팠습니다. 그래서 오늘 아침에 회사에 가기 전에 （　　）에 갔습니다. 약사가 약을 주면서 \"이 약은 하루에 세 번, 밥을 먹은 후에 드세요.\"라고 말했습니다. 그리고 \"오늘은 맵거나 짠 음식을 먹지 마세요.\"라고 했습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-medium-text-0010-1",
+					"stem": "（　　）에 들어갈 알맞은 말을 고르십시오.",
+					"choices": [
+						"은행",
+						"서점",
+						"우체국",
+						"약국"
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "The next sentence says a pharmacist (약사) gave the writer medicine, so the writer went to a pharmacy (약국)."
+					}
+				},
+				{
+					"id": "topik1-medium-text-0010-2",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"약은 하루에 두 번 먹습니다.",
+						"약은 밥을 먹고 나서 먹어야 합니다.",
+						"이 사람은 회사에서 약을 받았습니다.",
+						"이 사람은 오늘 아침부터 배가 아팠습니다."
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "The pharmacist said to take it after meals. It is three times a day, the medicine came from the pharmacy before work, and the stomach ache began last night."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-medium-text-0011",
+			"section": "reading",
+			"type": "medium-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "저는 지난주에 한국에 왔습니다. 어제 처음으로 혼자 지하철을 탔습니다. 시청역에서 내려야 했는데 휴대폰을 보고 있어서 내리지 못했습니다. 그래서 친구와 한 약속에 10분 （　　）. 그렇지만 친구는 웃으면서 \"괜찮아요.\"라고 말했습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-medium-text-0011-1",
+					"stem": "（　　）에 들어갈 알맞은 말을 고르십시오.",
+					"choices": [
+						"일찍 도착했습니다",
+						"먼저 도착했습니다",
+						"늦었습니다",
+						"빨리 갔습니다"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "Missing the station made the writer late (늦었습니다), and the friend saying it was fine only makes sense after being late."
+					}
+				},
+				{
+					"id": "topik1-medium-text-0011-2",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"이 사람은 친구와 같이 지하철을 탔습니다.",
+						"이 사람은 시청역에서 내렸습니다.",
+						"친구는 이 사람에게 화를 냈습니다.",
+						"이 사람은 일주일쯤 전에 한국에 왔습니다."
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "The writer came to Korea only last week. They rode the subway alone, missed City Hall station, and the friend laughed and said it was fine."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-medium-text-0012",
+			"section": "reading",
+			"type": "medium-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "제 남동생은 올해 학교에 갈 나이가 되었습니다. 그래서 다음 주 월요일부터 집 앞 초등학교에 다닙니다. 동생은 1학년이 됩니다. 어제 부모님이 동생에게 새 （　　）과 필통을 사 주셨습니다. 동생은 학교에 빨리 가고 싶어서 매일 새 가방을 메고 집 안을 걸어 다닙니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-medium-text-0012-1",
+					"stem": "（　　）에 들어갈 알맞은 말을 고르십시오.",
+					"choices": [
+						"가방",
+						"우산",
+						"공책",
+						"신발"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "The parents bought something new together with a pencil case, and the brother now walks around the house carrying (메고) his new bag every day, so it is a bag (가방). An umbrella, notebook or shoes are not carried on the back."
+					}
+				},
+				{
+					"id": "topik1-medium-text-0012-2",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"동생은 벌써 학교에 다니고 있습니다.",
+						"제가 동생에게 필통을 사 주었습니다.",
+						"동생은 학교에 가는 날을 기다리고 있습니다.",
+						"동생은 학교에 가기 싫어합니다."
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "He wants to go to school soon and walks around with his bag every day. He starts next Monday, the parents bought the bag and pencil case, and he is eager, not reluctant."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-medium-text-0013",
+			"section": "reading",
+			"type": "medium-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "어젯밤부터 눈이 많이 내렸습니다. 아침에 창문을 여니까 밖이 모두 하얬습니다. 오늘은 눈 때문에 학교 수업이 없었습니다. 그래서 저는 동생과 같이 집 앞에서 눈사람을 만들었습니다. 손이 너무 （　　） 어머니가 따뜻한 차를 끓여 주셨습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-medium-text-0013-1",
+					"stem": "（　　）에 들어갈 알맞은 말을 고르십시오.",
+					"choices": [
+						"뜨거워서",
+						"차가워서",
+						"깨끗해서",
+						"커서"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "After playing in the snow their hands were cold (차가워서), so the mother made a hot drink."
+					}
+				},
+				{
+					"id": "topik1-medium-text-0013-2",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"눈은 오늘 오후부터 내렸습니다.",
+						"오늘은 학교에 가지 않았습니다.",
+						"저는 친구와 눈사람을 만들었습니다.",
+						"어머니가 눈사람을 만들어 주셨습니다."
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "There were no classes because of the snow, so the writer did not go to school. The snow began last night, the snowman was made with a younger sibling, and the mother made tea."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-medium-text-0014",
+			"section": "reading",
+			"type": "medium-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "저는 주말마다 학교 앞 카페에서 아르바이트를 합니다. 주말에는 손님이 많아서 아주 바쁩니다. 그래서 점심을 먹을 시간도 （　　）. 그렇지만 사장님과 같이 일하는 친구들이 친절해서 일이 재미있습니다. 저는 아르바이트로 번 돈을 모아서 겨울 방학에 제주도에 갈 겁니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-medium-text-0014-1",
+					"stem": "（　　）에 들어갈 알맞은 말을 고르십시오.",
+					"choices": [
+						"많습니다",
+						"깁니다",
+						"없습니다",
+						"남습니다"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "There are many customers and it is very busy, so (그래서) there is not even time for lunch (없습니다; 도 also points to a negative)."
+					}
+				},
+				{
+					"id": "topik1-medium-text-0014-2",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"카페는 주말에 손님이 적습니다.",
+						"이 사람은 카페 일이 재미없습니다.",
+						"이 사람은 이번 여름에 제주도에 갈 겁니다.",
+						"이 사람은 토요일과 일요일에 일합니다."
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "The writer works every weekend. The café is crowded at weekends, the work is fun, and the trip is for the winter holidays."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-medium-text-0015",
+			"section": "reading",
+			"type": "medium-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "회사 근처에 새 중국 식당이 생겼습니다. 이번 주에는 모든 음식을 30% 싸게 팝니다. 그래서 점심시간에는 사람이 너무 많아서 30분쯤 （　　）. 저는 오늘 회사 친구와 같이 11시 반에 일찍 가서 바로 짜장면을 먹었습니다. 맛도 좋고 값도 싸서 또 오고 싶습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-medium-text-0015-1",
+					"stem": "（　　）에 들어갈 알맞은 말을 고르십시오.",
+					"choices": [
+						"기다려야 합니다",
+						"앉아야 합니다",
+						"예약해야 합니다",
+						"걸어가야 합니다"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "With so many people at lunchtime you have to wait (기다려야 합니다) about 30 minutes; that is why the writer went early."
+					}
+				},
+				{
+					"id": "topik1-medium-text-0015-2",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"저는 오늘 식당에서 오래 기다렸습니다.",
+						"저는 오늘 점심시간보다 일찍 식당에 갔습니다.",
+						"이 식당은 회사에서 멉니다.",
+						"이 식당은 오래된 식당입니다."
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "The writer went at 11:30, before the lunch rush, and ate straight away. The restaurant is near the office and newly opened."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-medium-text-0016",
+			"section": "reading",
+			"type": "medium-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "지난 방학에 저는 언니와 같이 부산에 여행을 갔습니다. 서울에서 부산까지 기차로 2시간 반쯤 걸렸습니다. 첫째 날에는 바다를 보면서 생선 요리를 먹었습니다. 그런데 둘째 날에는 비가 많이 와서 바다에 （　　）. 그래서 박물관과 시장을 구경했습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-medium-text-0016-1",
+					"stem": "（　　）에 들어갈 알맞은 말을 고르십시오.",
+					"choices": [
+						"들어갔습니다",
+						"자주 갔습니다",
+						"못 갔습니다",
+						"다시 갔습니다"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "Heavy rain (비가 많이 와서) kept them from the sea, so they visited a museum and a market instead: 못 갔습니다."
+					}
+				},
+				{
+					"id": "topik1-medium-text-0016-2",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"둘째 날에는 박물관에 갔습니다.",
+						"우리는 비행기를 타고 부산에 갔습니다.",
+						"저는 친구와 같이 여행했습니다.",
+						"첫째 날에 비가 많이 왔습니다."
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "On the rainy second day they visited a museum and a market. They went by train, with the writer's older sister, and the rain came on day two."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-medium-text-0017",
+			"section": "reading",
+			"type": "medium-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "저는 작년부터 베란다에서 꽃을 키우고 있습니다. 처음에는 물을 매일 줘서 꽃이 죽었습니다. 그 후에 새 꽃을 사고 꽃집 주인에게 물어보았습니다. 주인은 \"이 꽃은 물을 일주일에 한 번만 주세요.\"라고 말했습니다. 지금은 일주일에 한 번만 물을 주니까 꽃이 （　　）."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-medium-text-0017-1",
+					"stem": "（　　）에 들어갈 알맞은 말을 고르십시오.",
+					"choices": [
+						"다 죽었습니다",
+						"잘 자랍니다",
+						"작아졌습니다",
+						"안 핍니다"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "Watering once a week, as the florist advised, fixes the earlier problem, so the new flowers grow well now (잘 자랍니다)."
+					}
+				},
+				{
+					"id": "topik1-medium-text-0017-2",
+					"stem": "처음에 꽃이 왜 죽었습니까?",
+					"choices": [
+						"물을 주지 않아서",
+						"햇빛이 없어서",
+						"물을 너무 자주 줘서",
+						"날씨가 추워서"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "The writer watered the flowers every day, but they need water only once a week: too often. Sunlight and cold are not mentioned."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-medium-text-0018",
+			"section": "reading",
+			"type": "medium-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "저는 퇴근 후에 집 근처 스케이트장에서 스케이트를 탑니다. 스케이트를 타면 운동도 되고 기분도 좋아집니다. 처음에는 스케이트장에서 스케이트를 빌려서 탔습니다. 그런데 매일 빌리면 돈이 많이 들어서 지난달에 （　　）. 이제는 제 스케이트를 가지고 스케이트장에 갑니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-medium-text-0018-1",
+					"stem": "（　　）에 들어갈 알맞은 말을 고르십시오.",
+					"choices": [
+						"스케이트를 샀습니다",
+						"스케이트를 팔았습니다",
+						"스케이트를 빌렸습니다",
+						"스케이트를 잃어버렸습니다"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "Renting every day cost too much, and now the writer takes their own skates (제 스케이트) to the rink, so they bought a pair last month."
+					}
+				},
+				{
+					"id": "topik1-medium-text-0018-2",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"스케이트를 빌리면 돈이 들지 않습니다.",
+						"저는 출근하기 전에 스케이트를 탑니다.",
+						"저는 지금도 스케이트장에서 스케이트를 빌립니다.",
+						"지금은 제 스케이트가 있습니다."
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "The writer now has their own skates. Renting costs money, skating is after work, and they no longer rent."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-medium-text-0019",
+			"section": "reading",
+			"type": "medium-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "우리 한국어 반에는 베트남에서 온 린 씨가 있습니다. 린 씨는 요리를 아주 잘합니다. 지난 금요일에 린 씨가 반 친구들을 집에 초대했습니다. 린 씨는 우리에게 베트남 쌀국수를 만드는 방법을 （　　）. 우리도 린 씨에게 한국 음식인 떡볶이를 만들어 주었습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-medium-text-0019-1",
+					"stem": "（　　）에 들어갈 알맞은 말을 고르십시오.",
+					"choices": [
+						"팔았습니다",
+						"물어보았습니다",
+						"가르쳐 주었습니다",
+						"잊어버렸습니다"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "Linh is a good cook from Vietnam and invited her classmates, so she taught them (가르쳐 주었습니다) how to make Vietnamese rice noodles."
+					}
+				},
+				{
+					"id": "topik1-medium-text-0019-2",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"린 씨는 요리를 잘 못합니다.",
+						"린 씨가 떡볶이를 만들었습니다.",
+						"우리는 지난 토요일에 만났습니다.",
+						"우리는 린 씨의 집에 갔습니다."
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "Linh invited the class to her home. She cooks very well, the classmates made the tteokbokki, and the visit was on Friday."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-medium-text-0020",
+			"section": "reading",
+			"type": "medium-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "이번 주 토요일에 시민 공원에서 콘서트가 있습니다. 오후 4시부터 밤 9시까지 여러 가수들이 노래를 부릅니다. 표는 한 장에 20,000원이고 공원 입구에서 팝니다. 하지만 금요일까지 인터넷으로 사면 5,000원 싸게 살 수 있습니다. 그러니까 표를 （　　） 것이 좋습니다. 그리고 사람이 많이 오니까 일찍 가야 좋은 자리에 앉을 수 있습니다. 공원 안에는 음식을 파는 가게도 있습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-medium-text-0020-1",
+					"stem": "（　　）에 들어갈 알맞은 말을 고르십시오.",
+					"choices": [
+						"입구에서 사는",
+						"토요일에 사는",
+						"한 장만 사는",
+						"미리 사는"
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "Tickets bought online by Friday are 5,000 won cheaper, so it is better to buy them in advance (미리 사는). Buying at the entrance on Saturday costs the full 20,000 won."
+					}
+				},
+				{
+					"id": "topik1-medium-text-0020-2",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"콘서트는 일요일에 있습니다.",
+						"공원 안에서 음식을 살 수 없습니다.",
+						"콘서트는 밤까지 합니다.",
+						"늦게 가도 좋은 자리에 앉을 수 있습니다."
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "The concert runs until 9 p.m. It is on Saturday, food is sold in the park, and you must go early for a good seat."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-sentence-sequence-0001",
+			"section": "reading",
+			"type": "sentence-sequence",
+			"passage": {
+				"texts": [
+					{
+						"text": "(가) 그래서 가게에 전화해서 \"더 큰 운동화로 바꾸고 싶어요.\"라고 말했습니다.\n(나) 저는 지난주에 인터넷으로 운동화를 샀습니다.\n(다) 오늘 새 운동화가 왔는데 이번에는 발에 잘 맞습니다.\n(라) 그런데 신어 보니까 운동화가 조금 작았습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-sentence-sequence-0001-1",
+					"stem": "순서대로 맞게 나열한 것은 무엇입니까?",
+					"choices": [
+						"(다)-(나)-(라)-(가)",
+						"(나)-(가)-(라)-(다)",
+						"(나)-(라)-(가)-(다)",
+						"(다)-(라)-(가)-(나)"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "The right order is (나)-(라)-(가)-(다). (다) cannot open: 새 운동화 and 이번에는 ('this time') presuppose a first pair that did not fit. Buying the shoes comes first; 그런데 introduces the problem (too small), 그래서 the call to exchange them, and the new pair ends the story."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-sentence-sequence-0002",
+			"section": "reading",
+			"type": "sentence-sequence",
+			"passage": {
+				"texts": [
+					{
+						"text": "(가) 그래서 아침에 일어나서 시계를 보니까 벌써 8시 반이었습니다.\n(나) 그래서 9시 수업 전에 학교에 도착할 수 있었습니다.\n(다) 어젯밤에 늦게까지 숙제를 했습니다.\n(라) 버스를 타면 수업에 늦을 것 같아서 택시를 탔습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-sentence-sequence-0002-1",
+					"stem": "순서대로 맞게 나열한 것은 무엇입니까?",
+					"choices": [
+						"(라)-(가)-(다)-(나)",
+						"(다)-(가)-(라)-(나)",
+						"(다)-(나)-(가)-(라)",
+						"(라)-(나)-(가)-(다)"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "The right order is (다)-(가)-(라)-(나). Taking the taxi (라) cannot come first, because the fear of being late only follows from waking up at 8:30. Studying late explains (그래서) the late waking; then the taxi is taken, and so (그래서) the student reaches school in time."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-sentence-sequence-0003",
+			"section": "reading",
+			"type": "sentence-sequence",
+			"passage": {
+				"texts": [
+					{
+						"text": "(가) 그 영화는 생각보다 재미있어서 기분이 좋았습니다.\n(나) 우리가 보고 싶었던 영화는 표가 벌써 다 팔렸습니다.\n(다) 그래서 우리는 다른 영화를 봤습니다.\n(라) 토요일에 친구와 같이 영화관에 갔습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-sentence-sequence-0003-1",
+					"stem": "순서대로 맞게 나열한 것은 무엇입니까?",
+					"choices": [
+						"(라)-(다)-(나)-(가)",
+						"(나)-(다)-(라)-(가)",
+						"(나)-(가)-(라)-(다)",
+						"(라)-(나)-(다)-(가)"
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "The right order is (라)-(나)-(다)-(가). The sold-out tickets (나) are found at the cinema, so going there (라) comes first; the sold-out film is why (그래서) they see another one, and 그 영화 refers back to that other film."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-sentence-sequence-0004",
+			"section": "reading",
+			"type": "sentence-sequence",
+			"passage": {
+				"texts": [
+					{
+						"text": "(가) 저는 거기에서 먹을 김밥을 만들 겁니다.\n(나) 그래서 오늘 저녁에 마트에 가서 김과 채소를 샀습니다.\n(다) 지금은 집에 와서 채소를 씻고 있습니다.\n(라) 내일은 친구들과 같이 공원에 놀러 갑니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-sentence-sequence-0004-1",
+					"stem": "순서대로 맞게 나열한 것은 무엇입니까?",
+					"choices": [
+						"(라)-(가)-(나)-(다)",
+						"(라)-(다)-(가)-(나)",
+						"(다)-(가)-(나)-(라)",
+						"(다)-(나)-(라)-(가)"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "The right order is (라)-(가)-(나)-(다). (다) cannot open: 지금은 집에 와서 comes after the shopping trip. 거기에서 needs the park to be named first; the gimbap plan leads (그래서) to shopping, and washing the vegetables at home comes last."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-sentence-sequence-0005",
+			"section": "reading",
+			"type": "sentence-sequence",
+			"passage": {
+				"texts": [
+					{
+						"text": "(가) 그동안 휴대폰이 없어서 조금 불편할 것 같습니다.\n(나) 그래서 오늘 점심시간에 서비스 센터에 갔습니다.\n(다) 어제부터 제 휴대폰이 고장 나서 전화를 할 수 없습니다.\n(라) 서비스 센터 직원이 휴대폰을 보고 \"이틀 후에 오세요.\"라고 말했습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-sentence-sequence-0005-1",
+					"stem": "순서대로 맞게 나열한 것은 무엇입니까?",
+					"choices": [
+						"(라)-(다)-(나)-(가)",
+						"(다)-(나)-(라)-(가)",
+						"(다)-(가)-(라)-(나)",
+						"(라)-(가)-(다)-(나)"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "The right order is (다)-(나)-(라)-(가). The clerk (라) can only speak after the writer has gone to the service centre, so the broken phone comes first, 그래서 the visit, then 'come back in two days', and 그동안 refers to those two days."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-sentence-sequence-0006",
+			"section": "reading",
+			"type": "sentence-sequence",
+			"passage": {
+				"texts": [
+					{
+						"text": "(가) 그런데 저는 우산이 없었습니다.\n(나) 우리는 우산 하나를 같이 쓰고 지하철역까지 걸어갔습니다.\n(다) 그때 같은 반 친구 유나 씨가 \"제 우산을 같이 써요.\"라고 말했습니다.\n(라) 수업이 끝나고 밖에 나가니까 비가 오고 있었습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-sentence-sequence-0006-1",
+					"stem": "순서대로 맞게 나열한 것은 무엇입니까?",
+					"choices": [
+						"(라)-(나)-(다)-(가)",
+						"(라)-(가)-(다)-(나)",
+						"(나)-(라)-(가)-(다)",
+						"(나)-(다)-(가)-(라)"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "The right order is (라)-(가)-(다)-(나). Walking under one umbrella (나) is the result of the story, so it cannot open it. Rain comes first, 그런데 the writer has no umbrella, 그때 Yuna offers hers, and they walk to the station sharing it."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-sentence-sequence-0007",
+			"section": "reading",
+			"type": "sentence-sequence",
+			"passage": {
+				"texts": [
+					{
+						"text": "(가) 그런데 다 자르고 거울을 보니까 머리가 너무 짧았습니다.\n(나) 그래서 오늘은 모자를 쓰고 학교에 왔습니다.\n(다) 저는 \"조금만 잘라 주세요.\"라고 말했습니다.\n(라) 저는 머리가 길어서 어제 미용실에 갔습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-sentence-sequence-0007-1",
+					"stem": "순서대로 맞게 나열한 것은 무엇입니까?",
+					"choices": [
+						"(라)-(다)-(가)-(나)",
+						"(라)-(가)-(다)-(나)",
+						"(다)-(가)-(나)-(라)",
+						"(다)-(라)-(나)-(가)"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "The right order is (라)-(다)-(가)-(나). Asking for 'just a little off' (다) happens at the salon, so going there (라) comes first; 그런데 the hair turns out too short, 그래서 the hat today."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-sentence-sequence-0008",
+			"section": "reading",
+			"type": "sentence-sequence",
+			"passage": {
+				"texts": [
+					{
+						"text": "(가) 오늘 아침에 우체국에 가서 선생님께 쓴 편지를 보냈습니다.\n(나) 그래서 어제 선생님께 오랜만에 편지를 썼습니다.\n(다) 고등학교 때 박 선생님께서 저를 많이 도와주셨습니다.\n(라) 그런데 졸업한 후에는 한 번도 연락을 못 드렸습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-sentence-sequence-0008-1",
+					"stem": "순서대로 맞게 나열한 것은 무엇입니까?",
+					"choices": [
+						"(가)-(나)-(라)-(다)",
+						"(다)-(나)-(라)-(가)",
+						"(가)-(라)-(나)-(다)",
+						"(다)-(라)-(나)-(가)"
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "The right order is (다)-(라)-(나)-(가). Sending the letter (가) cannot come first: the letter is written yesterday and sent this morning. The teacher's help comes first, 그런데 no contact after graduating, 그래서 writing the letter (오랜만에), and sending it last."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-sentence-sequence-0009",
+			"section": "reading",
+			"type": "sentence-sequence",
+			"passage": {
+				"texts": [
+					{
+						"text": "(가) 빨래방 주인이 친절하게 가르쳐 줘서 빨래를 쉽게 할 수 있었습니다.\n(나) 우리 집 세탁기가 어제 고장 났습니다.\n(다) 그래서 오늘은 빨래를 가지고 동네 빨래방에 갔습니다.\n(라) 그런데 거기에 있는 세탁기를 쓰는 방법을 몰라서 주인에게 물어보았습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-sentence-sequence-0009-1",
+					"stem": "순서대로 맞게 나열한 것은 무엇입니까?",
+					"choices": [
+						"(나)-(다)-(라)-(가)",
+						"(나)-(라)-(다)-(가)",
+						"(가)-(나)-(다)-(라)",
+						"(가)-(다)-(나)-(라)"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "The right order is (나)-(다)-(라)-(가). The owner's help (가) answers the question in (라), so it cannot open. The broken washing machine leads (그래서) to the laundromat; 거기 needs the laundromat named, and the owner's help comes after the question."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-sentence-sequence-0010",
+			"section": "reading",
+			"type": "sentence-sequence",
+			"passage": {
+				"texts": [
+					{
+						"text": "(가) 우리 집 앞에는 작은 빵집이 하나 있습니다.\n(나) 그래서 오늘 아침에 저도 일찍 가서 어머니께서 좋아하시는 빵을 샀습니다.\n(다) 어머니께서 제가 사 온 빵을 드시고 아주 기뻐하셨습니다.\n(라) 이 빵집의 빵이 맛있어서 아침마다 사람들이 일찍부터 줄을 섭니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-sentence-sequence-0010-1",
+					"stem": "순서대로 맞게 나열한 것은 무엇입니까?",
+					"choices": [
+						"(다)-(라)-(가)-(나)",
+						"(가)-(나)-(라)-(다)",
+						"(가)-(라)-(나)-(다)",
+						"(다)-(나)-(가)-(라)"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "The right order is (가)-(라)-(나)-(다). The mother eating the bread (다) needs the bread to be bought first, so it cannot open. 이 빵집 needs the bakery introduced; people queuing early explains why (그래서) the writer also (저도) went early, and the mother's joy ends the story."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-insert-sentence-0001",
+			"section": "reading",
+			"type": "insert-sentence",
+			"passage": {
+				"texts": [
+					{
+						"text": "저는 작년 겨울에 동물 병원 앞에서 작은 강아지를 봤습니다. ( ㉠ ) 그날은 날씨가 아주 추웠습니다. ( ㉡ ) 저는 강아지를 안고 병원에 들어갔습니다. 의사 선생님께서 \"이 강아지는 주인이 없어요.\"라고 말씀하셨습니다. ( ㉢ ) 저는 강아지에게 '보리'라는 이름을 지어 주었습니다. ( ㉣ ) 지금은 매일 저녁 보리와 같이 공원에서 산책합니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-insert-sentence-0001-1",
+					"stem": "다음 문장이 들어갈 곳으로 가장 알맞은 것은 무엇입니까?\n<그래서 저는 주인이 없는 그 강아지를 집에 데리고 왔습니다.>",
+					"choices": [
+						"㉠",
+						"㉡",
+						"㉢",
+						"㉣"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "The writer can only take home the dog 'with no owner' after the doctor says it has no owner, and the naming comes after that, so the sentence goes at ㉢."
+					}
+				},
+				{
+					"id": "topik1-insert-sentence-0001-2",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"이 사람은 동물 병원에서 일합니다.",
+						"이 사람은 저녁마다 강아지와 산책합니다.",
+						"이 사람은 여름에 강아지를 만났습니다.",
+						"강아지의 주인이 병원에 있었습니다."
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "The writer walks Bori in the park every evening. The writer only went into the clinic, found the dog in winter, and the dog had no owner."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-insert-sentence-0002",
+			"section": "reading",
+			"type": "insert-sentence",
+			"passage": {
+				"texts": [
+					{
+						"text": "저는 한국어로 말하는 것이 어려웠습니다. ( ㉠ ) 그 선생님과 저는 수업 시간마다 한국 노래를 하나씩 같이 불렀습니다. ( ㉡ ) 처음에는 노래가 빨라서 부르기 어려웠습니다. ( ㉢ ) 하지만 같은 노래를 여러 번 부르니까 조금씩 쉬워졌습니다. ( ㉣ ) 요즘은 한국 친구들이 제 말을 잘 이해합니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-insert-sentence-0002-1",
+					"stem": "다음 문장이 들어갈 곳으로 가장 알맞은 것은 무엇입니까?\n<그래서 석 달 전에 말하기를 가르쳐 주는 선생님을 찾았습니다.>",
+					"choices": [
+						"㉠",
+						"㉡",
+						"㉢",
+						"㉣"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "The next sentence talks about 'that teacher' (그 선생님), who has not been mentioned yet, so the sentence that introduces the teacher must come right before it, at ㉠."
+					}
+				},
+				{
+					"id": "topik1-insert-sentence-0002-2",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"처음에는 노래를 부르기가 어려웠습니다.",
+						"이 사람은 혼자 노래를 불렀습니다.",
+						"이 사람은 노래를 한 번씩만 불렀습니다.",
+						"이 사람은 처음부터 한국어를 잘했습니다."
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "At first the songs were too fast to sing. The writer sang with the teacher, sang the same song many times, and found speaking hard at first."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-insert-sentence-0003",
+			"section": "reading",
+			"type": "insert-sentence",
+			"passage": {
+				"texts": [
+					{
+						"text": "지난달에 우리 동네에서 달리기 대회가 있었습니다. ( ㉠ ) 저는 친구와 같이 5킬로미터 달리기에 나갔습니다. ( ㉡ ) 대회 한 달 전부터 우리는 매일 아침 공원에서 달렸습니다. ( ㉢ ) 대회 날에는 날씨가 좋아서 많은 사람들이 왔습니다. ( ㉣ ) 다음에는 10킬로미터 달리기에 나가고 싶습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-insert-sentence-0003-1",
+					"stem": "다음 문장이 들어갈 곳으로 가장 알맞은 것은 무엇입니까?\n<사람들이 많아서 조금 힘들었지만 저는 처음으로 쉬지 않고 끝까지 달렸습니다.>",
+					"choices": [
+						"㉠",
+						"㉡",
+						"㉢",
+						"㉣"
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "The crowd (사람들이 많아서) is only mentioned in the race-day sentence, and running to the end happens in the race itself, so the sentence follows that sentence at ㉣, before the plan for next time."
+					}
+				},
+				{
+					"id": "topik1-insert-sentence-0003-2",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"이 사람은 대회 전에 공원에서 연습했습니다.",
+						"이 사람은 혼자 대회에 나갔습니다.",
+						"대회 날에는 비가 왔습니다.",
+						"이 사람은 이번 대회에서 10킬로미터를 달렸습니다."
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "The writer ran in the park every morning for a month before the race. They ran with a friend, the weather was good, and they ran 5 km."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-insert-sentence-0004",
+			"section": "reading",
+			"type": "insert-sentence",
+			"passage": {
+				"texts": [
+					{
+						"text": "저는 회사에 자전거를 타고 갑니다. ( ㉠ ) 전에는 버스를 탔지만 버스에 사람이 너무 많았습니다. ( ㉡ ) 자전거로 가면 버스보다 시간이 조금 더 걸립니다. ( ㉢ ) 그래도 아침에 운동을 할 수 있어서 몸이 건강해졌습니다. ( ㉣ ) 하지만 비가 오는 날에는 지하철을 탑니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-insert-sentence-0004-1",
+					"stem": "다음 문장이 들어갈 곳으로 가장 알맞은 것은 무엇입니까?\n<그래서 지난달부터 자전거를 타기 시작했습니다.>",
+					"choices": [
+						"㉠",
+						"㉡",
+						"㉢",
+						"㉣"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "The crowded buses are the reason (그래서) the writer started cycling, so the sentence comes right after them, at ㉡."
+					}
+				},
+				{
+					"id": "topik1-insert-sentence-0004-2",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"이 사람은 비가 와도 자전거를 탑니다.",
+						"버스에는 사람이 별로 없었습니다.",
+						"이 사람은 자전거를 탄 후에 더 건강해졌습니다.",
+						"자전거로 가면 버스보다 빠릅니다."
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "Cycling made the writer healthier. On rainy days the writer takes the subway, the buses were crowded, and cycling takes a little longer than the bus."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-insert-sentence-0005",
+			"section": "reading",
+			"type": "insert-sentence",
+			"passage": {
+				"texts": [
+					{
+						"text": "우리 학교에서는 매년 5월에 축제가 있습니다. ( ㉠ ) 올해 축제에서 우리 반은 핫도그를 팔았습니다. ( ㉡ ) 핫도그는 한 개에 2,000원이었습니다. ( ㉢ ) 핫도그가 인기가 많아서 오후 한 시쯤 모두 팔렸습니다. ( ㉣ ) 우리는 그 돈으로 반 친구들과 같이 피자를 먹었습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-insert-sentence-0005-1",
+					"stem": "다음 문장이 들어갈 곳으로 가장 알맞은 것은 무엇입니까?\n<다 팔고 나서 돈을 세어 보니까 모두 10만 원이었습니다.>",
+					"choices": [
+						"㉠",
+						"㉡",
+						"㉢",
+						"㉣"
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "다 팔고 나서 ('after selling everything') must follow the sentence about the hot dogs selling out, and the last sentence's 그 돈으로 ('with that money') needs the 100,000 won just before it, so only ㉣ fits."
+					}
+				},
+				{
+					"id": "topik1-insert-sentence-0005-2",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"축제는 매년 가을에 있습니다.",
+						"우리 반은 피자를 팔았습니다.",
+						"핫도그는 오후에 다 팔렸습니다.",
+						"핫도그 한 개는 만 원이었습니다."
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "The hot dogs sold out around 1 p.m. The festival is in May, the class sold hot dogs (they ate pizza), and one cost 2,000 won."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-long-text-0001",
+			"section": "reading",
+			"type": "long-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "김 선생님께\n선생님, 안녕하세요? 저는 2반 투이입니다. 다음 주 수요일에 베트남에서 언니의 대학교 졸업식이 있습니다. 우리 가족은 모두 그 졸업식에 갑니다. 그래서 저도 다음 주 화요일에 베트남에 가서 금요일 아침에 한국에 돌아옵니다. 그동안 수업에 갈 수 없어서 죄송합니다. 숙제는 미리 해서 월요일에 선생님께 드리겠습니다. 다음 주 금요일 오후에 있는 시험은 볼 수 있습니다.\n투이 드림"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-long-text-0001-1",
+					"stem": "이 글을 쓴 이유는 무엇입니까?",
+					"choices": [
+						"수업에 못 가는 것을 말하려고",
+						"졸업식에 선생님을 초대하려고",
+						"베트남 여행을 소개하려고",
+						"숙제가 무엇인지 물어보려고"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "Thuy writes to tell the teacher she will miss classes next week because she is going to her sister's graduation in Vietnam."
+					}
+				},
+				{
+					"id": "topik1-long-text-0001-2",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"언니는 한국에서 대학교를 졸업합니다.",
+						"투이 씨는 월요일에 선생님께 숙제를 드릴 겁니다.",
+						"투이 씨는 다음 주 월요일에 베트남에 갑니다.",
+						"졸업식은 다음 주 금요일에 있습니다."
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "She will hand in her homework on Monday. The graduation is in Vietnam on Wednesday, and she leaves on Tuesday."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-long-text-0002",
+			"section": "reading",
+			"type": "long-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "[쓰레기 버리는 날 안내]\n우리 아파트에서는 쓰레기마다 버리는 날이 다릅니다. 음식 쓰레기는 매일 버릴 수 있습니다. 종이와 병, 플라스틱은 수요일과 일요일에만 버릴 수 있습니다. 종이 상자는 접어서 버려 주십시오. 병은 안을 물로 씻은 후에 버려 주십시오. 다른 날에 버리면 쓰레기를 가지고 가지 않습니다. 그러니까 꼭 （　　） 버려 주십시오. 모두 같이 깨끗한 아파트를 만듭시다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-long-text-0002-1",
+					"stem": "（　　）에 들어갈 알맞은 말을 고르십시오.",
+					"choices": [
+						"밤늦게",
+						"아무 날에나",
+						"요일을 지켜서",
+						"다른 아파트에"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "Rubbish put out on the wrong day is not collected, so residents must keep to (지켜서) the right days."
+					}
+				},
+				{
+					"id": "topik1-long-text-0002-2",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"병은 매일 버릴 수 있습니다.",
+						"병은 씻지 않고 버려도 됩니다.",
+						"음식 쓰레기는 월요일에도 버릴 수 있습니다.",
+						"종이는 토요일에 버립니다."
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "Food waste can go out every day, so Monday too. Bottles and paper only go out on Wednesday and Sunday, and bottles must be rinsed."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-long-text-0003",
+			"section": "reading",
+			"type": "long-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "5월 8일은 한국의 어버이날입니다. 저는 올해 어버이날에 처음으로 부모님께 저녁을 만들어 드렸습니다. 어머니께서 좋아하시는 잡채와 아버지께서 좋아하시는 김치찌개를 만들었습니다. 그런데 요리를 해 본 적이 별로 없어서 잡채가 너무 짰습니다. 저는 부모님께 정말 죄송했습니다. 하지만 부모님은 웃으시면서 음식을 다 드셨습니다. 아버지께서는 \"다음에 또 만들어 줘.\"라고 말씀하셨습니다. 그 말을 듣고 저는 아주 기뻤습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-long-text-0003-1",
+					"stem": "이 사람은 왜 부모님께 죄송했습니까?",
+					"choices": [
+						"저녁을 늦게 만들어서",
+						"김치찌개를 못 만들어서",
+						"부모님이 음식을 남기셔서",
+						"잡채가 너무 짜서"
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "The writer had rarely cooked, so the japchae came out too salty, and that is why they felt sorry. The parents ate everything."
+					}
+				},
+				{
+					"id": "topik1-long-text-0003-2",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"이 사람은 요리를 자주 합니다.",
+						"어머니는 김치찌개를 좋아하십니다.",
+						"이 사람은 부모님께 점심을 만들어 드렸습니다.",
+						"부모님은 음식을 남기지 않으셨습니다."
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "The parents ate all the food, smiling, so they left nothing. The writer had rarely cooked, the kimchi stew was the father's favourite, and the meal was dinner."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-long-text-0004",
+			"section": "reading",
+			"type": "long-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "아침을 먹지 않는 사람이 많습니다. 아침에 시간이 없거나 배가 고프지 않기 때문입니다. 하지만 아침을 먹으면 좋은 점이 많습니다. 아침을 먹은 사람은 오전에 공부나 일을 할 때 힘이 납니다. 그리고 점심때 너무 많이 먹지 않습니다. 아침을 （　　） 바나나나 우유 같은 간단한 음식도 괜찮습니다. 매일 조금씩 아침을 먹는 것이 좋습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-long-text-0004-1",
+					"stem": "（　　）에 들어갈 알맞은 말을 고르십시오.",
+					"choices": [
+						"다 먹은 후에",
+						"먹지 않으려고",
+						"만들 시간이 없으면",
+						"많이 만들어서"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "Simple food like a banana or milk is offered as a solution for people who have no time to make breakfast."
+					}
+				},
+				{
+					"id": "topik1-long-text-0004-2",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"아침을 먹으면 점심을 많이 먹습니다.",
+						"아침에는 간단한 음식을 먹으면 안 됩니다.",
+						"아침을 안 먹는 사람은 별로 없습니다.",
+						"아침을 먹으면 오전에 힘이 납니다."
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "The text says people who eat breakfast have energy in the morning. It also says they do not overeat at lunch, simple food is fine, and many people skip breakfast."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-long-text-0005",
+			"section": "reading",
+			"type": "long-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "김민호 아저씨, 이수미 아주머니께\n안녕하세요? 저는 류양입니다. 저는 지난주에 중국에 잘 도착했습니다. 한국에 있던 여섯 달 동안 두 분 집에서 지낼 수 있어서 정말 행복했습니다. 아주머니께서 만들어 주신 된장찌개 맛을 잊을 수 없습니다. 아저씨께서는 주말마다 저와 같이 여러 곳에 가 주셨습니다. 두 분 덕분에 한국 생활이 즐거웠습니다. 정말 감사합니다. 내년 봄에 꼭 다시 한국에 가겠습니다.\n류양 올림"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-long-text-0005-1",
+					"stem": "이 글을 쓴 이유는 무엇입니까?",
+					"choices": [
+						"한국에 가는 날을 물어보려고",
+						"고마운 마음을 말하려고",
+						"된장찌개 만드는 방법을 배우려고",
+						"중국 여행을 소개하려고"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "Liu Yang writes after going home to thank the couple he stayed with for six months."
+					}
+				},
+				{
+					"id": "topik1-long-text-0005-2",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"류양 씨는 한국에서 1년 동안 살았습니다.",
+						"류양 씨는 지금 중국에 있습니다.",
+						"아저씨가 된장찌개를 만들어 주셨습니다.",
+						"류양 씨는 내년 가을에 한국에 갑니다."
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "He arrived in China last week. He stayed six months, the wife (아주머니) made the stew, and he plans to come back next spring."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-long-text-0006",
+			"section": "reading",
+			"type": "long-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "[한빛도서관 안내]\n다음 달 1일부터 도서관 문을 여는 시간이 바뀝니다. 평일에는 오전 9시부터 오후 10시까지, 주말에는 오전 10시부터 오후 6시까지 엽니다. 월요일은 쉬는 날입니다. 도서관이 문을 닫은 후에 책을 돌려주고 싶으면 정문 옆에 있는 책 상자에 넣으십시오. 책은 한 사람이 다섯 권까지 （　　）. 빌린 책은 2주 안에 돌려주어야 합니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-long-text-0006-1",
+					"stem": "（　　）에 들어갈 알맞은 말을 고르십시오.",
+					"choices": [
+						"빌릴 수 있습니다",
+						"돌려줄 수 있습니다",
+						"읽을 수 있습니다",
+						"넣을 수 있습니다"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "The next sentence is about books you have borrowed (빌린 책) and when to return them, so the limit of five books per person is for borrowing (빌릴 수 있습니다)."
+					}
+				},
+				{
+					"id": "topik1-long-text-0006-2",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"토요일에는 밤 10시까지 엽니다.",
+						"월요일에는 도서관이 문을 열지 않습니다.",
+						"책은 한 달 동안 빌릴 수 있습니다.",
+						"문을 닫은 후에는 책을 돌려줄 수 없습니다."
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "Monday is the closing day. Weekends end at 6 p.m., books are lent for two weeks, and books can be returned in the box after closing."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-long-text-0007",
+			"section": "reading",
+			"type": "long-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "저는 커피를 아주 좋아해서 하루에 네 잔쯤 마셨습니다. 아침에 한 잔, 점심을 먹은 후에 한 잔, 오후에 두 잔을 마셨습니다. 그런데 몇 달 전부터 밤에 잠을 잘 못 잤습니다. 그래서 낮에도 피곤하고 일을 할 때 자주 실수를 했습니다. 병원에 가니까 의사 선생님께서 \"커피를 너무 많이 마셔서 잠을 못 자는 거예요.\"라고 하셨습니다. 그래서 요즘은 아침에만 커피를 한 잔 마시고 오후에는 따뜻한 차를 마십니다. 이제는 밤에 잘 자고 아침에도 일찍 일어납니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-long-text-0007-1",
+					"stem": "이 사람은 왜 밤에 잠을 잘 못 잤습니까?",
+					"choices": [
+						"일이 너무 많아서",
+						"따뜻한 차를 마셔서",
+						"커피를 자주 마셔서",
+						"아침에 늦게 일어나서"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "The doctor says the writer could not sleep because of drinking too much coffee; four cups a day is drinking it often (자주)."
+					}
+				},
+				{
+					"id": "topik1-long-text-0007-2",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"이 사람은 요즘 오후에 차를 마십니다.",
+						"이 사람은 요즘도 커피를 하루에 네 잔 마십니다.",
+						"이 사람은 요즘도 밤에 잠을 잘 못 잡니다.",
+						"이 사람은 예전에 점심을 먹기 전에 커피를 두 잔 마셨습니다."
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "Now the writer drinks warm tea in the afternoon. They have cut down to one coffee, sleep well now, and used to have only one cup before lunch."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-long-text-0008",
+			"section": "reading",
+			"type": "long-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "받는 사람: 바다호텔\n제목: 방에 대해 질문이 있습니다\n\n안녕하세요? 저는 다음 달 7일부터 이틀 동안 이 호텔에서 자려고 합니다. 우리 가족은 어른 두 명과 아이 두 명입니다. 네 사람이 한 방에서 잘 수 있습니까? 그리고 바다가 보이는 방이 있으면 좋겠습니다. 우리는 차를 가지고 갈 겁니다. 그래서 호텔에 주차장이 있는지도 알고 싶습니다. 아직 방을 예약하지 않았습니다. 답장을 받으면 바로 예약하겠습니다.\n제임스 브라운"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-long-text-0008-1",
+					"stem": "이 글을 쓴 이유는 무엇입니까?",
+					"choices": [
+						"예약한 방을 바꾸려고",
+						"호텔에서 일하고 싶어서",
+						"바다 사진을 보내려고",
+						"호텔 방에 대해 물어보려고"
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "James has not booked yet; he writes to ask questions about the rooms (four people in one room, sea view, parking)."
+					}
+				},
+				{
+					"id": "topik1-long-text-0008-2",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"이 가족은 차를 타고 호텔에 갈 겁니다.",
+						"이 가족은 모두 세 명입니다.",
+						"이 사람은 벌써 방을 예약했습니다.",
+						"이 사람은 산이 보이는 방이 좋습니다."
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "The family will come by car. There are four of them, they have not booked yet, and they would like a sea view."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-long-text-0009",
+			"section": "reading",
+			"type": "long-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "지난주 월요일은 제 생일이었습니다. 아침에 한국 친구 지수 씨가 미역국을 끓여 주었습니다. 저는 미역국을 처음 먹어 봐서 지수 씨에게 \"왜 생일에 미역국을 먹어요?\"라고 물어보았습니다. 지수 씨는 \"옛날부터 한국에서는 아기를 낳은 엄마들이 미역국을 많이 먹었어요. 미역국이 몸에 좋기 때문이에요. 그래서 생일에 미역국을 먹으면서 （　　） 어머니께 감사해요.\"라고 말했습니다. 그날 저녁에 저는 고향에 계신 어머니께 전화를 했습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-long-text-0009-1",
+					"stem": "（　　）에 들어갈 알맞은 말을 고르십시오.",
+					"choices": [
+						"요리를 잘하시는",
+						"멀리 계신",
+						"자기를 낳아 주신",
+						"생일이 같은"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "Mothers ate seaweed soup after giving birth, so (그래서) on a birthday people thank the mother who gave birth to them (자기를 낳아 주신). The writer's mother lives far away, but Jisu is explaining the custom, not the writer's family."
+					}
+				},
+				{
+					"id": "topik1-long-text-0009-2",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"이 사람은 생일 저녁에 미역국을 먹었습니다.",
+						"이 사람은 생일에 어머니께 전화했습니다.",
+						"이 사람은 전에도 미역국을 자주 먹었습니다.",
+						"이 사람이 지수 씨에게 미역국을 끓여 주었습니다."
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "That evening the writer phoned their mother. The soup was eaten in the morning, it was the writer's first time, and Jisu cooked it for the writer."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-long-text-0010",
+			"section": "reading",
+			"type": "long-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "저는 일본에서 온 다나카 유이입니다. 저는 석 달 전부터 태권도를 배우고 있습니다. 처음에는 한국 문화를 더 알고 싶어서 태권도 학원에 갔습니다. 태권도 학원에는 초등학생들이 많아서 조금 부끄러웠습니다. 하지만 아이들이 저에게 태권도를 친절하게 가르쳐 주었습니다. 지금은 아이들과 아주 친해졌습니다. 운동을 하면서 한국어도 많이 배울 수 있어서 좋습니다. 다음 달에는 처음으로 태권도 시험을 봅니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-long-text-0010-1",
+					"stem": "다나카 씨는 왜 태권도를 배우기 시작했습니까?",
+					"choices": [
+						"건강해지고 싶어서",
+						"한국 문화에 관심이 있어서",
+						"아이들을 가르치고 싶어서",
+						"일본에서 배운 적이 있어서"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "Tanaka says she first went to the taekwondo school because she wanted to know more about Korean culture, that is, she was interested in it (관심이 있어서)."
+					}
+				},
+				{
+					"id": "topik1-long-text-0010-2",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"다나카 씨는 태권도 학원에서 아이들과 친해졌습니다.",
+						"태권도 학원에는 어른들이 많습니다.",
+						"다나카 씨는 1년 전부터 태권도를 배웠습니다.",
+						"다나카 씨는 지난달에 시험을 봤습니다."
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "She became close to the children. The school is full of primary pupils, she started three months ago, and her first test is next month."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-long-text-0011",
+			"section": "reading",
+			"type": "long-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "[행복시장 가을 행사]\n행복시장이 문을 열고 올해로 20년이 되었습니다. 그래서 이번 주 금요일부터 일요일까지 3일 동안 행사를 합니다. 행사 동안 과일과 채소를 20% 싸게 팝니다. 그리고 3만 원 넘게 사시는 분께는 시장 가방을 선물로 드립니다. 토요일 오후 2시에는 시장 앞에서 가수들이 노래를 부릅니다. 시장 주차장이 좁으니까 버스나 지하철을 （　　）. 많이 와 주십시오."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-long-text-0011-1",
+					"stem": "（　　）에 들어갈 알맞은 말을 고르십시오.",
+					"choices": [
+						"타고 오십시오",
+						"기다리십시오",
+						"내리십시오",
+						"갈아타십시오"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "Because the car park is small, visitors are asked to come by (타고 오십시오) bus or subway instead of by car; the other choices say nothing about how to get to the market."
+					}
+				},
+				{
+					"id": "topik1-long-text-0011-2",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"행사는 일주일 동안 합니다.",
+						"고기를 20% 싸게 팝니다.",
+						"시장 주차장은 아주 넓습니다.",
+						"토요일에 시장에서 노래를 들을 수 있습니다."
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "Singers perform on Saturday afternoon. The event lasts three days, the discount is on fruit and vegetables, and the car park is small."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-long-text-0012",
+			"section": "reading",
+			"type": "long-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "주인 아저씨께\n안녕하세요? 저는 301호에 사는 제이슨입니다. 어제 저녁부터 방이 아주 춥습니다. 보일러를 켰는데 따뜻한 물이 나오지 않고 방도 따뜻해지지 않습니다. 밤에는 너무 추워서 잠을 잘 못 잤습니다. 그래서 오늘은 친구 집에서 자려고 합니다. 바쁘시겠지만 내일 오전에 보일러를 고쳐 주실 수 있을까요? 저는 내일 아침 9시부터 오후 1시까지 집에 있습니다.\n제이슨 드림"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-long-text-0012-1",
+					"stem": "이 글을 쓴 이유는 무엇입니까?",
+					"choices": [
+						"보일러를 고치는 것을 부탁하려고",
+						"다른 집으로 이사를 가려고",
+						"친구 집을 주인에게 소개하려고",
+						"다음 달 방값을 물어보려고"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "The boiler does not heat the room or the water, so Jason asks the landlord to come and fix it tomorrow morning."
+					}
+				},
+				{
+					"id": "topik1-long-text-0012-2",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"제이슨 씨는 오늘 친구 집에서 잘 겁니다.",
+						"보일러를 켜니까 방이 따뜻해졌습니다.",
+						"제이슨 씨는 어젯밤에 잘 잤습니다.",
+						"제이슨 씨는 내일 하루 종일 집에 있습니다."
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "He will sleep at a friend's tonight. The room stayed cold, he slept badly, and he is home only until 1 p.m. tomorrow."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-long-text-0013",
+			"section": "reading",
+			"type": "long-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "지난주 한국어 수업에서 처음으로 발표를 했습니다. 저는 제 고향의 음식에 대해서 발표했습니다. 일주일 동안 열심히 준비했습니다. 하지만 발표하기 전에는 걱정이 많이 돼서 손에 땀이 났습니다. 반 친구들 앞에 서니까 준비한 말이 잘 생각나지 않았습니다. 그때 선생님께서 웃으시면서 \"천천히 하세요.\"라고 말씀하셨습니다. 그래서 저는 천천히 발표를 끝냈습니다. 친구들이 박수를 쳐 줘서 정말 기뻤습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-long-text-0013-1",
+					"stem": "발표하기 전에 이 사람의 기분은 어땠습니까?",
+					"choices": [
+						"기뻤습니다",
+						"걱정되었습니다",
+						"심심했습니다",
+						"화가 났습니다"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "Before the presentation the writer was so worried that their hands sweated; the happiness came at the end, after the applause."
+					}
+				},
+				{
+					"id": "topik1-long-text-0013-2",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"이 사람은 고향의 노래에 대해서 발표했습니다.",
+						"이 사람은 일주일 동안 발표를 준비했습니다.",
+						"이 사람은 발표를 끝내지 못했습니다.",
+						"이 사람은 전에도 발표를 많이 했습니다."
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "The writer prepared for a week. The talk was about food, it was finished slowly, and it was the writer's first presentation."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-long-text-0014",
+			"section": "reading",
+			"type": "long-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "걷기는 누구나 쉽게 할 수 있는 운동입니다. 걷기를 할 때는 돈이 많이 들지 않습니다. 하루에 30분쯤 걸으면 몸과 마음이 건강해집니다. 걸을 때는 조금 빠르게 걷는 것이 좋습니다. 그리고 （　　） 운동화를 신는 것이 좋습니다. 처음부터 너무 오래 걸으면 다리가 아플 수 있습니다. 그러니까 10분부터 시작해서 조금씩 더 오래 걸으십시오."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-long-text-0014-1",
+					"stem": "（　　）에 들어갈 알맞은 말을 고르십시오.",
+					"choices": [
+						"예쁜",
+						"작은",
+						"편한",
+						"비싼"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "The text warns that your legs can hurt and that walking should cost little, so it advises comfortable shoes (편한); expensive, small or merely pretty shoes go against that."
+					}
+				},
+				{
+					"id": "topik1-long-text-0014-2",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"하루에 세 시간쯤 걸어야 합니다.",
+						"걸을 때는 천천히 걷는 것이 좋습니다.",
+						"처음에는 오래 걷는 것이 좋습니다.",
+						"걷기는 돈이 별로 들지 않는 운동입니다."
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "Walking costs little. The text suggests about 30 minutes, walking a little fast, and starting with 10 minutes."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-long-text-0015",
+			"section": "reading",
+			"type": "long-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "[3학년 봄 소풍 안내]\n3학년 학생들은 4월 24일 금요일에 서울숲으로 봄 소풍을 갑니다. 아침 8시 30분까지 학교 운동장으로 오십시오. 학교에서 같이 버스를 타고 출발합니다. 점심은 학교에서 준비하지 않으니까 먹을 것을 가지고 오십시오. 오후에는 공원에서 여러 가지 게임을 하니까 편한 신발을 신고 오십시오. 비가 오면 소풍을 가지 않고 학교에서 수업을 합니다. 학교에는 오후 3시에 돌아옵니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-long-text-0015-1",
+					"stem": "학생들은 왜 먹을 것을 가지고 와야 합니까?",
+					"choices": [
+						"공원에 식당이 없어서",
+						"버스에서 점심을 먹어서",
+						"오후에 게임을 해서",
+						"학교에서 점심을 주지 않아서"
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "The notice says the school does not prepare lunch, which is why pupils must bring food. Nothing is said about restaurants or eating on the bus."
+					}
+				},
+				{
+					"id": "topik1-long-text-0015-2",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"학생들은 서울숲에서 만납니다.",
+						"학생들은 학교에서 같이 버스를 탑니다.",
+						"비가 와도 소풍을 갑니다.",
+						"소풍은 4월 24일 토요일입니다."
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "Pupils meet at the school and leave together by bus. If it rains the trip is cancelled, and 24 April is a Friday."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-long-text-0016",
+			"section": "reading",
+			"type": "long-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "한국 사람들은 집에 들어갈 때 신발을 벗습니다. 옛날부터 한국 사람들은 바닥에 앉아서 밥을 먹고 바닥에서 잤습니다. 그래서 바닥이 늘 깨끗해야 했습니다. 그리고 한국의 집은 겨울에 바닥이 따뜻합니다. 이것을 '온돌'이라고 합니다. 바닥이 따뜻해서 사람들은 집 안에서 양말도 벗고 지내는 것을 좋아합니다. 요즘은 침대와 식탁을 쓰는 집이 많지만 지금도 집 안에서는 신발을 신지 않습니다. 한국 친구 집에 가면 꼭 문 앞에서 신발을 벗으십시오."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-long-text-0016-1",
+					"stem": "옛날 한국 사람들은 왜 바닥을 늘 깨끗하게 했습니까?",
+					"choices": [
+						"바닥이 따뜻해서",
+						"침대와 식탁이 많아서",
+						"손님이 자주 와서",
+						"바닥에서 밥을 먹고 잠을 자서"
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "People ate sitting on the floor and slept on it, so it always had to be clean. The warm floor is a separate point about ondol."
+					}
+				},
+				{
+					"id": "topik1-long-text-0016-2",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"한국의 집은 여름에 바닥이 따뜻합니다.",
+						"요즘은 침대를 쓰는 한국 집이 많습니다.",
+						"요즘 한국 사람들은 집 안에서 신발을 신습니다.",
+						"한국 친구 집에서는 신발을 신고 들어가도 됩니다."
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "Many homes now have beds. The floor is warm in winter, and shoes are still taken off indoors."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-long-text-0017",
+			"section": "reading",
+			"type": "long-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "지난 토요일에 한국 친구 준서 씨와 같이 처음으로 야구장에 갔습니다. 야구장에는 사람이 정말 많았습니다. 우리는 야구를 보면서 치킨을 먹었습니다. 야구장에서는 사람들이 모두 같이 노래를 （　　） 불렀습니다. 그래서 야구장이 아주 시끄러웠습니다. 저도 준서 씨에게 노래를 배워서 같이 불렀습니다. 그날 준서 씨가 좋아하는 팀이 이겨서 우리는 아주 기뻤습니다. 다음에는 다른 친구들과도 같이 가고 싶습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-long-text-0017-1",
+					"stem": "（　　）에 들어갈 알맞은 말을 고르십시오.",
+					"choices": [
+						"조용히",
+						"슬프게",
+						"천천히",
+						"크게"
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "The stadium was very noisy because (그래서) everyone sang loudly (크게)."
+					}
+				},
+				{
+					"id": "topik1-long-text-0017-2",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"이 사람은 야구장에 자주 갑니다.",
+						"야구장에는 사람이 별로 없었습니다.",
+						"이 사람은 혼자 노래를 배웠습니다.",
+						"준서 씨가 좋아하는 팀이 이겼습니다."
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "Junseo's team won. It was the writer's first visit, the stadium was crowded, and Junseo taught the writer the song."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-long-text-0018",
+			"section": "reading",
+			"type": "long-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "받는 사람: 초급 2반 학생들\n제목: 다음 주 수업 교실이 바뀝니다\n\n여러분, 안녕하세요? 다음 주 월요일부터 수요일까지 우리 교실인 305호의 에어컨을 고칩니다. 그래서 그동안 우리 반은 2층 201호에서 수업을 합니다. 수업 시간은 똑같이 오전 9시부터 12시까지입니다. 201호는 엘리베이터 바로 옆에 있습니다. 목요일부터는 다시 305호에서 수업을 합니다. 질문이 있으면 이메일을 보내 주세요.\n김수진 드림"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-long-text-0018-1",
+					"stem": "이 글을 쓴 이유는 무엇입니까?",
+					"choices": [
+						"수업 시간을 바꾸려고",
+						"수업 교실이 바뀐 것을 알리려고",
+						"에어컨을 고칠 사람을 찾으려고",
+						"새 학생을 소개하려고"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "The teacher writes to tell the class that lessons move to room 201 for three days; the time stays the same."
+					}
+				},
+				{
+					"id": "topik1-long-text-0018-2",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"다음 주에는 수업이 오후에 있습니다.",
+						"201호는 3층에 있습니다.",
+						"목요일에는 305호에서 수업을 합니다.",
+						"다음 주 월요일에는 수업이 없습니다."
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "From Thursday the class is back in room 305. Lessons stay 9 to 12, room 201 is on the 2nd floor, and Monday's lesson takes place in 201."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-long-text-0019",
+			"section": "reading",
+			"type": "long-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "지난 11월에 저는 처음으로 김장을 했습니다. 김장은 겨울 동안 먹을 김치를 한 번에 많이 만드는 것입니다. 옆집 할머니께서 \"우리 집에서 같이 김장해요.\"라고 말씀하셔서 할머니 댁에 갔습니다. 할머니 댁에는 이웃 사람들이 벌써 많이 와 있었습니다. 우리는 아침부터 오후까지 같이 김치를 만들었습니다. 처음에는 어려웠지만 할머니께서 천천히 가르쳐 주셨습니다. 일이 끝나고 다 같이 고기와 새 김치를 먹었습니다. 할머니께서 저에게 김치를 큰 통으로 두 개 주셔서 이번 겨울에는 김치를 （　　）."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-long-text-0019-1",
+					"stem": "（　　）에 들어갈 알맞은 말을 고르십시오.",
+					"choices": [
+						"사지 않을 겁니다",
+						"더 만들 겁니다",
+						"이웃에게 팔 겁니다",
+						"많이 사야 합니다"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "The neighbour gave the writer two big tubs of kimchi, so (-아서) the writer will not need to buy kimchi this winter (사지 않을 겁니다)."
+					}
+				},
+				{
+					"id": "topik1-long-text-0019-2",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"이웃 사람들도 같이 김치를 만들었습니다.",
+						"이 사람은 전에도 김장을 해 봤습니다.",
+						"김장은 할머니 혼자 하셨습니다.",
+						"이 사람은 여름에 김장을 했습니다."
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "Many neighbours came and made kimchi together. It was the writer's first kimjang, the grandmother did not work alone, and it was in November."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-long-text-0020",
+			"section": "reading",
+			"type": "long-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "저는 거의 매일 학교 앞 카페에서 주스를 하루에 두 잔씩 사 마십니다. 전에는 주스를 살 때마다 종이컵을 받아서 하루에 컵을 두 개씩 버렸습니다. 그런데 어느 날 학교 쓰레기통에 종이컵이 아주 많이 있는 것을 봤습니다. 그래서 저는 지난달부터 제 컵을 가지고 다닙니다. 제 컵을 가지고 가면 카페에서 주스를 300원 싸게 팝니다. 컵을 씻는 것은 조금 힘들지만 쓰레기를 줄일 수 있어서 기분이 좋습니다. 요즘은 제 친구들도 컵을 가지고 다닙니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-long-text-0020-1",
+					"stem": "이 사람은 왜 자기 컵을 가지고 다니기 시작했습니까?",
+					"choices": [
+						"카페에 컵이 없어서",
+						"친구들이 가지고 다녀서",
+						"쓰레기통에 종이컵이 많아서",
+						"컵을 씻는 것을 좋아해서"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "Seeing so many paper cups in the bin made the writer start (그래서) carrying a cup. The friends started later."
+					}
+				},
+				{
+					"id": "topik1-long-text-0020-2",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"이 사람은 카페에서 커피를 삽니다.",
+						"이 사람은 작년부터 컵을 가지고 다닙니다.",
+						"이 사람은 컵을 씻는 것을 좋아합니다.",
+						"자기 컵을 가지고 가면 주스값이 조금 쌉니다."
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "With your own cup the juice is 300 won cheaper. The writer buys juice, started last month, and finds washing the cup a little hard."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-long-text-0021",
+			"section": "reading",
+			"type": "long-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "[고양이를 찾습니다]\n12월 20일 저녁에 우리 집 고양이 '나비'가 집을 나가서 돌아오지 않았습니다. 나비는 두 살이고 흰색과 검은색 털이 있는 작은 고양이입니다. 목에 빨간 리본을 하고 있습니다. 나비는 사람을 무서워해서 （　　） 바로 뛰어서 멀리 갑니다. 나비를 보시면 잡지 마시고 사진을 찍어서 저에게 연락해 주십시오. 나비를 찾아 주시면 작은 선물을 드리겠습니다.\n연락처: 010-9876-5432"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-long-text-0021-1",
+					"stem": "（　　）에 들어갈 알맞은 말을 고르십시오.",
+					"choices": [
+						"밥을 먹으면",
+						"집에 있으면",
+						"잠을 자면",
+						"가까이 가면"
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "Nabi is afraid of people, so if you go near her she runs far away at once; that is also why you should not try to catch her."
+					}
+				},
+				{
+					"id": "topik1-long-text-0021-2",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"나비는 아주 큰 고양이입니다.",
+						"나비를 보면 바로 잡아야 합니다.",
+						"나비를 보면 사진을 찍어서 연락하면 됩니다.",
+						"나비는 12월 20일 아침에 나갔습니다."
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "The owner asks people to take a photo and call. Nabi is small, should not be caught, and left in the evening."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-long-text-0022",
+			"section": "reading",
+			"type": "long-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "받는 사람: 한국대학교 1학년 학생들\n제목: 사진 모임 '찰칵'에서 새 친구를 찾습니다\n\n안녕하세요? 저희는 사진 모임 '찰칵'입니다. 저희는 매주 수요일 오후 5시에 학생 식당 2층에서 모입니다. 한 달에 한 번은 같이 사진을 찍으러 공원이나 바다에 갑니다. 사진을 잘 찍지 못해도 괜찮습니다. 선배들이 （　　） 가르쳐 줄 겁니다. 카메라가 없으면 휴대폰으로 찍어도 됩니다. 들어오고 싶은 학생은 3월 15일까지 이메일을 보내 주세요."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-long-text-0022-1",
+					"stem": "（　　）에 들어갈 알맞은 말을 고르십시오.",
+					"choices": [
+						"어렵게",
+						"짧게",
+						"무섭게",
+						"친절하게"
+					],
+					"answer": 3,
+					"explanation": {
+						"en": "The notice tells beginners not to worry about taking poor photos, because older members will teach them kindly (친절하게); teaching in a hard way, briefly or in a scary way would not reassure them."
+					}
+				},
+				{
+					"id": "topik1-long-text-0022-2",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"모임은 매주 금요일에 있습니다.",
+						"사진을 잘 찍는 학생만 들어갈 수 있습니다.",
+						"휴대폰으로 사진을 찍어도 됩니다.",
+						"매주 바다에 사진을 찍으러 갑니다."
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "Members without a camera may use a phone. Meetings are on Wednesdays, beginners are welcome, and trips are once a month."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-long-text-0023",
+			"section": "reading",
+			"type": "long-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "지난 주말에 우리 가족은 처음으로 캠핑을 갔습니다. 산 아래에 있는 캠핑장에 도착해서 아버지와 저는 텐트를 쳤습니다. 그런데 저녁을 준비할 때 갑자기 비가 많이 오기 시작했습니다. 우리는 고기를 굽지 못하고 텐트 안에서 라면을 끓여 먹었습니다. 처음에는 고기를 못 먹어서 기분이 안 좋았습니다. 하지만 텐트 안에서 빗소리를 들으면서 가족과 이야기하니까 아주 즐거웠습니다. 다음 날 아침에는 비가 그치고 하늘이 맑았습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-long-text-0023-1",
+					"stem": "고기를 못 먹었을 때 이 사람은 어땠습니까?",
+					"choices": [
+						"아주 즐거웠습니다",
+						"기분이 안 좋았습니다",
+						"무서웠습니다",
+						"피곤했습니다"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "At first, unable to grill the meat, the writer was in a bad mood; the fun came later, while talking with the family in the tent."
+					}
+				},
+				{
+					"id": "topik1-long-text-0023-2",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"이 가족은 텐트 안에서 라면을 먹었습니다.",
+						"이 가족은 저녁에 고기를 구워 먹었습니다.",
+						"다음 날 아침에도 비가 왔습니다.",
+						"이 가족은 캠핑을 자주 갑니다."
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "They cooked ramyeon in the tent. They could not grill the meat, the rain stopped the next morning, and it was their first camping trip."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-long-text-0024",
+			"section": "reading",
+			"type": "long-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "지난 일요일에 저는 친구 두 명과 같이 경복궁에 갔습니다. 경복궁 근처에는 한복을 빌려주는 가게가 많습니다. 우리는 거기에서 한복을 빌려 입었습니다. 한복을 입고 가면 경복궁에 돈을 내지 않고 들어갈 수 있기 때문입니다. 저는 분홍색 한복을 골랐습니다. 한복은 예뻤지만 치마가 길어서 걷기가 조금 불편했습니다. 우리는 경복궁 안에서 사진을 많이 찍었습니다. 한국 사람들도 우리를 보고 웃으면서 \"예뻐요!\"라고 말해 주었습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-long-text-0024-1",
+					"stem": "이 사람들은 왜 한복을 입었습니까?",
+					"choices": [
+						"경복궁에 돈을 안 내고 들어갈 수 있어서",
+						"한복 가게에서 일해서",
+						"한복을 선물로 받아서",
+						"날씨가 추워서"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "They wore hanbok because people in hanbok can enter Gyeongbokgung without paying (기 때문입니다)."
+					}
+				},
+				{
+					"id": "topik1-long-text-0024-2",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"이 사람은 혼자 경복궁에 갔습니다.",
+						"이 사람은 한복을 샀습니다.",
+						"이 사람은 분홍색 한복을 입었습니다.",
+						"한복을 입으니까 걷기가 편했습니다."
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "The writer chose a pink hanbok. They went with two friends, rented the hanbok, and found it a little hard to walk in."
+					}
+				}
+			]
+		},
+		{
+			"id": "topik1-long-text-0025",
+			"section": "reading",
+			"type": "long-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "추석은 한국의 큰 명절입니다. 추석은 보통 9월이나 10월에 있습니다. 추석에는 많은 사람들이 고향에 가서 가족을 만납니다. 그래서 추석 하루 전에는 （　　）. 추석에 사람들은 송편이라는 떡을 만들어 먹습니다. 밤에는 가족과 함께 하늘에 있는 크고 둥근 달을 봅니다. 요즘은 추석 때 다른 나라로 여행을 가는 사람도 많습니다."
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "topik1-long-text-0025-1",
+					"stem": "（　　）에 들어갈 알맞은 말을 고르십시오.",
+					"choices": [
+						"가게가 모두 문을 닫습니다",
+						"기차표가 아주 쌉니다",
+						"길에 차가 아주 많습니다",
+						"사람들이 회사에 일찍 갑니다"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "Many people travel to their hometowns for Chuseok, so (그래서) the roads are full of cars the day before. Nothing in the text supports closed shops, cheap tickets or going to work early."
+					}
+				},
+				{
+					"id": "topik1-long-text-0025-2",
+					"stem": "내용과 같은 것은 무엇입니까?",
+					"choices": [
+						"추석은 보통 봄에 있습니다.",
+						"추석에는 고향에 가는 사람이 많습니다.",
+						"추석에는 보통 떡국을 먹습니다.",
+						"요즘은 추석에 여행을 가는 사람이 없습니다."
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "Many people go to their hometowns. Chuseok is in September or October, the rice cake eaten is songpyeon, and many people now travel abroad."
+					}
+				}
+			]
+		}
+	]
+}

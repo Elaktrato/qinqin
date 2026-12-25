@@ -1,14 +1,15 @@
 # Exam packs
 
 Practice exams for one level of one language (#659): `ja-exam-n1` to `ja-exam-n5` hold questions at about JLPT N1 to N5, `zh-exam-hsk1` to
-`zh-exam-hsk6` questions at about HSK 1 to 6 (the new HSK, in force from July 2026). An exam pack
+`zh-exam-hsk6` questions at about HSK 1 to 6 (the new HSK, in force from July 2026), `ko-exam-topik1` questions in the
+style of the reading part of TOPIK I (levels 1 and 2). An exam pack
 is a collection of questions, each tagged with its section, its question type and, optionally, the dictionary word
 or grammar lesson it tests, and the paper the level's exam follows. A practice exam draws its questions from the
 collection at random, type by type, as many as the paper asks; a reading text and its questions are one item, so
 they are always drawn together and shown on one screen. There is no listening part.
 
-Nothing in a pack is taken from a JLPT or HSK paper, a preparation book or other published material
-(`plugins/data/ja-exam-n1/AUTHORING.md`, `plugins/data/ja-exam-n2/AUTHORING.md`, `plugins/data/ja-exam-n3/AUTHORING.md`, `plugins/data/ja-exam-n4/AUTHORING.md`, `plugins/data/ja-exam-n5/AUTHORING.md`, `plugins/data/zh-exam-hsk1/AUTHORING.md` to `plugins/data/zh-exam-hsk6/AUTHORING.md`).
+Nothing in a pack is taken from a JLPT, HSK or TOPIK paper, a preparation book or other published material
+(`plugins/data/ja-exam-n1/AUTHORING.md`, `plugins/data/ja-exam-n2/AUTHORING.md`, `plugins/data/ja-exam-n3/AUTHORING.md`, `plugins/data/ja-exam-n4/AUTHORING.md`, `plugins/data/ja-exam-n5/AUTHORING.md`, `plugins/data/zh-exam-hsk1/AUTHORING.md` to `plugins/data/zh-exam-hsk6/AUTHORING.md`, `plugins/data/ko-exam-topik1/AUTHORING.md`).
 
 ## Authored files and the build
 
@@ -57,6 +58,20 @@ The HSK types (sections `reading` and `writing`):
 | `cloze` | `reading` | a text with questions | as `text-grammar`: the text marks its blanks `[1]`, `[2]`, …, each question offers the words for its blank; stems may be empty |
 | `paragraph-order` | `reading` | a bank with questions | none needed: the bank holds the parts of a text out of order; question 1 asks which part comes first, question 2 which comes second, … |
 | `write-character` | `writing` | one question | the sentence with one gap holding the pinyin of the character to write, `（yě）` |
+
+The TOPIK types (section `reading`; a TOPIK paper may also use `short-text`, `medium-text`, `long-text`, `info-search`
+and `cloze`):
+
+| Type | Section | Item | Stem |
+|---|---|---|---|
+| `topic` | `reading` | a text with questions | the question (what the text is about) |
+| `blank` | `reading` | one question | one or two sentences with one gap `（　　）` |
+| `similar-meaning` | `reading` | one question | the sentence, the part to match in meaning underlined once as `__…__` |
+| `main-idea` | `reading` | a text with questions | the question (the writer's main idea) |
+| `sentence-sequence` | `reading` | a text with questions | the text holds the sentences `(가)` … `(라)` shuffled, one a line; the choices are orders such as `(나)-(가)-(라)-(다)` |
+| `insert-sentence` | `reading` | a text with questions | the text marks its places `㉠` … `㉣`; the first question's stem ends in the sentence to place, `<…>` |
+| `headline` | `reading` | a text with questions | the text is a newspaper headline; the question asks what it says |
+| `cloze-long` | `reading` | a text with questions | as `cloze`, a longer text (TOPIK II has both) |
 
 A gap is `（` and `）` with only spaces (ASCII or U+3000) between them. An underline is two underscores on each side
 of text holding no underscore. A blank is exactly `＿＿＿` (three U+FF3F) or `＿★＿`. A pinyin gap is `（` and `）`
@@ -198,7 +213,7 @@ The exam a level follows:
 ```
 
 - `level`: 1 to 8 of `a-z` and `0-9`, the prefix of every id (`n1`, `hsk3`).
-- `scoring` (optional): `jlpt` (the default) or `hsk`, how a report scores the exam ("Scores"). Only an absent
+- `scoring` (optional): `jlpt` (the default), `hsk` or `topik`, how a report scores the exam ("Scores"). Only an absent
   `scoring` or `choices` means the default; an empty, zero or null one is refused, and so is a member in another letter
   case.
 - `choices` (optional): 3 or 4 (the default), the choices of every choice question but `sentence-order`.
@@ -207,7 +222,7 @@ The exam a level follows:
 - `minutes` (1 to 300) is the full exam's time, `shortMinutes` the short exam's, no longer.
 - `types`: known types, each once, in exam order (the paper's own order, but each section's types together and the
   sections in the order vocab, grammar, reading, writing); an `hsk` paper has only reading and writing types, a `jlpt`
-  paper no writing types; `items` (1 to 100) is how many items a full exam draws of the type,
+  paper no writing types, a `topik` paper only reading types; `items` (1 to 100) is how many items a full exam draws of the type,
   `short` (0 to `items`) how many a short exam draws; `instruction` is the line printed above the type, in the
   pack's language (required) and optionally others.
 
@@ -234,7 +249,7 @@ above holds, unknown members included (also a null member or one spelled in anot
 ## Routes
 
 - `GET /api/exam-packs?language=` (public): the installed exam packs of a language, by pack id, each with its credits,
-  `hash`, `level`, `minutes`, `shortMinutes`, `scoring` (`jlpt` or `hsk`) and `types` (the paper's types in exam order: `type`, `section`, `items`,
+  `hash`, `level`, `minutes`, `shortMinutes`, `scoring` (`jlpt`, `hsk` or `topik`) and `types` (the paper's types in exam order: `type`, `section`, `items`,
   `short`, `instruction`, and `available`, the items the pack holds of the type).
 - `GET /api/exam-packs/{id}` (signed in): the same pack and its `items` as exam.json writes them, answers and
   explanations included. 404 for an unknown pack.
@@ -266,7 +281,7 @@ A handed-in exam is one `exam` study event (`events/README.md`), through the out
  "answers": {"n1-context-0001": 2}}
 ```
 
-An HSK exam writes `"scoring": "hsk"` after `level` (absent means `jlpt`). `mode` is `full`, `short` or `part`; a
+An HSK exam writes `"scoring": "hsk"` after `level`, a TOPIK exam `"scoring": "topik"` (absent means `jlpt`). `mode` is `full`, `short` or `part`; a
 part names its `part` (a section) after `mode`. `items` copies each drawn item
 (a single question as one question with no `texts`), so a report reads the same after the pack changes. The copied
 questions keep their explanation in English and the interface language only. The payload stays at or under 60 KiB
@@ -300,6 +315,14 @@ exam passes at 60% of the sections' total (the real HSK 1–4 pass at 60% of the
 the new HSK 5 and 6 publish no pass mark, so they use the same 60%). A
 part alone is out of 100 and on track at 60. Listening and the free writing tasks are not part of practice exams, so
 the score is an estimate.
+
+`topik` scoring: as on the TOPIK, whose level comes from the total score of a paper, the exam is read as the level its
+score reaches. Practice exams take reading alone, right ÷ questions × 100, rounded, every question alike (the real
+paper weights its questions 2 to 4 points). The level marks are the real ones scaled to the reading points, rounded
+up: TOPIK I (listening and reading, 200 points) level 1 from 80 → 40, level 2 from 140 → 70; TOPIK II (listening,
+writing and reading, 300 points) level 3 from 120 → 40, 4 from 150 → 50, 5 from 190 → 64, 6 from 230 → 77. A pack of
+level `topik1` uses the TOPIK I marks, any other level the TOPIK II ones. Under the lowest mark the exam reaches no
+level. A TOPIK paper marks its choices ①–④, as the real one does. The score is an estimate.
 
 ## The tutor's note
 

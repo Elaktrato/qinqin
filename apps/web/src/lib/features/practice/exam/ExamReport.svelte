@@ -32,7 +32,7 @@
 	import type { ExamNote, ExamRecord } from './exam';
 	import ExamPassage from './ExamPassage.svelte';
 	import ExamStem from './ExamStem.svelte';
-	import { choiceMark, examTitle, sectionLabel, typeLabel } from './labels';
+	import { choiceMark, examTitle, markStyle, sectionLabel, typeLabel } from './labels';
 	import {
 		COMBINED_MAX,
 		HSK_PART_MAX,
@@ -75,8 +75,8 @@
 	const wrong = $derived(missedQuestions(record));
 	const words = $derived(missedWords(record));
 	const grammar = $derived(missedGrammar(record));
-	const letters = $derived(record.scoring === 'hsk');
-	const mark = (i: number) => choiceMark(i, letters);
+	const marks = $derived(markStyle(record.scoring));
+	const mark = (i: number) => choiceMark(i, marks);
 	// The line under a missed question: what was chosen or written, and the answer.
 	function missedSub(m: Missed): string {
 		const answer = m.q.accept !== undefined ? m.q.accept[0] : mark(m.q.answer);
@@ -86,14 +86,18 @@
 	}
 
 	const title = $derived(
-		t(
-			s.passed
-				? s.partOnly
-					? 'practice.exam.report.onTrack'
-					: 'practice.exam.report.likelyPass'
-				: 'practice.exam.report.notYet',
-			{ score: s.total, max: s.max }
-		)
+		s.scoring === 'topik'
+			? s.topikLevel !== null
+				? t('practice.exam.report.topikLevel', { level: s.topikLevel, score: s.total, max: s.max })
+				: t('practice.exam.report.topikBelow', { level: s.topikMarks[0].level, score: s.total, max: s.max })
+			: t(
+					s.passed
+						? s.partOnly
+							? 'practice.exam.report.onTrack'
+							: 'practice.exam.report.likelyPass'
+						: 'practice.exam.report.notYet',
+					{ score: s.total, max: s.max }
+				)
 	);
 	const underMinimum = $derived(
 		!s.partOnly && !s.combined && s.total >= s.passMark && !s.passed
@@ -103,13 +107,22 @@
 			: ''
 	);
 	const line = $derived(
-		underMinimum ||
-			t('practice.exam.report.line', {
-				mark: s.passMark,
-				right: s.right,
-				questions: s.questions,
-				minutes: minutesOf(record.seconds)
-			})
+		s.scoring === 'topik'
+			? t('practice.exam.report.topikLine', {
+					marks: s.topikMarks
+						.map((m) => t('practice.exam.report.topikMark', { level: m.level, mark: m.mark }))
+						.join(' · '),
+					right: s.right,
+					questions: s.questions,
+					minutes: minutesOf(record.seconds)
+				})
+			: underMinimum ||
+					t('practice.exam.report.line', {
+						mark: s.passMark,
+						right: s.right,
+						questions: s.questions,
+						minutes: minutesOf(record.seconds)
+					})
 	);
 
 	// Grammar lesson titles, from the installed grammar packs (the lesson id until they load or when it is gone).
@@ -247,13 +260,15 @@
 		score={{ value: s.total, max: s.max, text: t('practice.exam.report.points', { score: s.total, max: s.max }) }}
 	/>
 	<p class="estimate">
-		{s.scoring === 'hsk'
-			? t('practice.exam.report.estimateHsk')
-			: s.partOnly
-				? t('practice.exam.report.estimatePart')
-				: s.combined
-					? t('practice.exam.report.estimateCombined')
-					: t('practice.exam.report.estimate')}
+		{s.scoring === 'topik'
+			? t('practice.exam.report.estimateTopik')
+			: s.scoring === 'hsk'
+				? t('practice.exam.report.estimateHsk')
+				: s.partOnly
+					? t('practice.exam.report.estimatePart')
+					: s.combined
+						? t('practice.exam.report.estimateCombined')
+						: t('practice.exam.report.estimate')}
 	</p>
 
 	<Section title={t('practice.exam.report.byPart')}>

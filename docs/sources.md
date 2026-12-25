@@ -215,6 +215,15 @@ unverified facts marked unverified) must stay the same in both places.
   official HSK exam: scores are estimates. Written by an AI model and checked by AI agents acting as native-speaker
   teachers and as test takers: blind solvers matched the key on every question. Version 1.0 holds 648 questions,
   about 18 full exams. It **has not been reviewed by a native speaker**.
+- **Korean practice exam (≈ TOPIK I)** (`ko-exam-topik1`, type `exam`; bundled): practice-exam questions for the
+  reading part of TOPIK I (levels 1 and 2, #659) and the exam's layout (`paper.json`), **written for qinqin by the
+  project and released under CC BY-SA 4.0** (credit: "qinqin contributors, CC BY-SA 4.0",
+  https://github.com/Elaktrato/qinqin; `plugins/data/ko-exam-topik1`, with `LICENSE`, `ATTRIBUTION.md` and
+  `AUTHORING.md`). It follows the kinds of questions of the TOPIK I reading paper; no question, text or instruction is
+  taken from a TOPIK paper, a preparation book or other published material. Not an official TOPIK exam: scores are
+  estimates. Written by an AI model and checked by AI agents acting as native-speaker teachers and as test takers:
+  blind solvers matched the key on every question. Version 0.1 holds 200 questions, about five full exams. It **has
+  not been reviewed by a native speaker**.
 - **Chinese practice exam (≈ HSK 6)** (`zh-exam-hsk6`, type `exam`; bundled): practice-exam questions for the
   reading part of level 6 of the new HSK (HSK 3.0, #659; cloze texts, sentences to put into a text and long texts), and the exam's layout (`paper.json`),
   **written for qinqin by the project and released under CC BY-SA 4.0** (credit: "qinqin contributors, CC BY-SA 4.0",
@@ -1650,7 +1659,7 @@ owner's local session, which record what they read)
 
 Korean as a study language with English meanings (German meanings written by an AI, Spanish from the same dictionary):
 the plan is `docs/superpowers/plans/2026-12-22-korean-plan.md` (#209; its §3 is the survey this section records). The
-standard taught is South Korea's (표준어, 한글 맞춤법). **Bundled (committed):** `ko-lemma` (`plugins/data/ko-lemma`, K3), the Hanja packs `ko-hanja-chars` and `ko-hanja` (K9), the grammar packs `ko-grammar` and `ko-grammar-de` (K14, above), the theme decks `ko-decks` (`plugins/data/ko-decks`, K17) and the course `ko-course` (`plugins/data/ko-course`, K16, above). **Remote packs** (pinned in `plugins/data/remote-packs.tsv`, data release `data-2026-12-23`): `ko-words`, `krdict-en`, `krdict-es`, `ko-words-wiktionary`, `enwiktionary-ko-en`, `ko-frequency`, `ko-levels`, `ko-sentences-tatoeba-en` and `ko-sentences-tatoeba-de`, and the AI German meanings `ko-de-ai` (data release `data-2026-12-24`, like the refreshed `krdict-en` and `krdict-es`). The rows below are the
+standard taught is South Korea's (표준어, 한글 맞춤법). **Bundled (committed):** `ko-lemma` (`plugins/data/ko-lemma`, K3), the Hanja packs `ko-hanja-chars` and `ko-hanja` (K9), the grammar packs `ko-grammar` and `ko-grammar-de` (K14, above), the theme decks `ko-decks` (`plugins/data/ko-decks`, K17) and the course `ko-course` (`plugins/data/ko-course`, K16, above) and the practice exam `ko-exam-topik1` (`plugins/data/ko-exam-topik1`, "Korean practice exam (≈ TOPIK I)" above). **Remote packs** (pinned in `plugins/data/remote-packs.tsv`, data release `data-2026-12-23`): `ko-words`, `krdict-en`, `krdict-es`, `ko-words-wiktionary`, `enwiktionary-ko-en`, `ko-frequency`, `ko-levels`, `ko-sentences-tatoeba-en` and `ko-sentences-tatoeba-de`, and the AI German meanings `ko-de-ai` (data release `data-2026-12-24`, like the refreshed `krdict-en` and `krdict-es`). The rows below are the
 packs and their licences as read on 2026-12-22; every licence is read again from the source's own page when it is
 pinned, and the pin, the pack's `LICENSE`, `ATTRIBUTION.md` and manifest notice say what it read. The rules of the
 Russian and Portuguese packs apply: **one language pair per dictionary pack** (ko→en, ko→es or ko→de; sentence packs one

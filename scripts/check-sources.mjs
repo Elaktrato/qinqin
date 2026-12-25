@@ -136,6 +136,7 @@ export const PROJECT_PACKS = [
 	'zh-exam-hsk4',
 	'zh-exam-hsk5',
 	'zh-exam-hsk6',
+	'ko-exam-topik1',
 	'ru-course',
 	'de-course',
 	'pt-course',
@@ -619,6 +620,7 @@ export const KOREAN_PACKS = {
 	'ko-travel': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ko-culture': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ko-decks': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ko-exam-topik1': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'commons-audio-ko': { kind: 'local', gloss: 'en', licence: 'per file' }
 };
 

@@ -50,7 +50,16 @@ export const TYPES = [
 	{ id: 'passage-sentences', section: 'reading', shape: 'bank-blanks', minTexts: 1 },
 	{ id: 'cloze', section: 'reading', shape: 'blanks', minTexts: 1 },
 	{ id: 'paragraph-order', section: 'reading', shape: 'bank-order' },
-	{ id: 'write-character', section: 'writing', shape: 'pinyin' }
+	{ id: 'write-character', section: 'writing', shape: 'pinyin' },
+	// The TOPIK types (reading only; the paper sets their order).
+	{ id: 'topic', section: 'reading', shape: 'text', minTexts: 1 },
+	{ id: 'blank', section: 'reading', shape: 'gap' },
+	{ id: 'similar-meaning', section: 'reading', shape: 'underline' },
+	{ id: 'main-idea', section: 'reading', shape: 'text', minTexts: 1 },
+	{ id: 'sentence-sequence', section: 'reading', shape: 'text', minTexts: 1 },
+	{ id: 'insert-sentence', section: 'reading', shape: 'text', minTexts: 1 },
+	{ id: 'headline', section: 'reading', shape: 'text', minTexts: 1 },
+	{ id: 'cloze-long', section: 'reading', shape: 'blanks', minTexts: 1 }
 ];
 const isBank = (type) => ['bank', 'bank-gap', 'bank-blanks', 'bank-order'].includes(type.shape);
 
@@ -363,8 +372,8 @@ export function checkPinyin(item, pinyin) {
 export function checkPaper(paper, language) {
 	if (!isObject(paper)) fail('paper.json: want an object');
 	onlyKeys(paper, ['level', 'scoring', 'choices', 'pinyin', 'minutes', 'shortMinutes', 'types'], 'paper.json');
-	if (paper.scoring !== undefined && paper.scoring !== 'jlpt' && paper.scoring !== 'hsk')
-		fail('paper.json: scoring is jlpt or hsk');
+	if (paper.scoring !== undefined && !['jlpt', 'hsk', 'topik'].includes(paper.scoring))
+		fail('paper.json: scoring is jlpt, hsk or topik');
 	if (paper.choices !== undefined && paper.choices !== 3 && paper.choices !== 4)
 		fail('paper.json: choices is 3 or 4');
 	if (paper.pinyin !== undefined && typeof paper.pinyin !== 'boolean') fail('paper.json: pinyin is true or false');
@@ -390,9 +399,14 @@ export function checkPaper(paper, language) {
 		onlyKeys(pt, ['type', 'items', 'short', 'instruction'], `paper.json: ${pt.type}`);
 		const t = TYPES.find((x) => x.id === pt.type);
 		if (t === undefined) fail(`paper.json: unknown question type ${JSON.stringify(pt.type)}`);
-		// The HSK scores reading and writing, the JLPT language knowledge and reading: no other section is scored.
+		// The HSK scores reading and writing, the JLPT language knowledge and reading, the TOPIK practice exam reading
+		// only (its writing is free writing): no other section is scored.
 		const hskSection = t.section === 'reading' || t.section === 'writing';
-		if ((scoring === 'hsk' && !hskSection) || (scoring === 'jlpt' && t.section === 'writing'))
+		if (
+			(scoring === 'hsk' && !hskSection) ||
+			(scoring === 'jlpt' && t.section === 'writing') ||
+			(scoring === 'topik' && t.section !== 'reading')
+		)
 			fail(`paper.json: ${pt.type}: a ${scoring} paper has no ${t.section} section`);
 		if (order.indexOf(t.section) < last)
 			fail(`paper.json: ${pt.type}: the ${t.section} section comes before the ones above it`);

@@ -4,16 +4,16 @@
 	import { t } from '#lib/i18n/index.ts';
 	import { Panel } from '#lib/ui/index.ts';
 	import ExamStem from './ExamStem.svelte';
-	import { choiceMark } from './labels';
+	import { choiceMark, type MarkStyle } from './labels';
 
-	let { bank, lang, letters }: { bank: readonly string[]; lang: string; letters: boolean } = $props();
+	let { bank, lang, marks }: { bank: readonly string[]; lang: string; marks: MarkStyle } = $props();
 </script>
 
 <Panel raised class="exam-bank">
 	<ul class="bank" aria-label={t('practice.exam.run.bank')} {lang}>
 		{#each bank as option, i (i)}
 			<li>
-				<span class="mark">{choiceMark(i, letters)}</span><span class="text">
+				<span class="mark">{choiceMark(i, marks)}</span><span class="text">
 					<ExamStem text={option} {lang} size="inline" />
 				</span>
 			</li>

@@ -1,0 +1,422 @@
+[
+  {
+    "id": "topik1-topic-0001",
+    "section": "reading",
+    "type": "topic",
+    "passage": {
+      "texts": [
+        {
+          "text": "저는 의사입니다. 병원에서 일합니다."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-topic-0001-1",
+        "stem": "무엇에 대한 내용입니까?",
+        "choices": [
+          "나이",
+          "직업",
+          "계절",
+          "가족"
+        ],
+        "answer": 1,
+        "explanation": {
+          "en": "A doctor working at a hospital: both sentences are about a job (직업)."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-topic-0002",
+    "section": "reading",
+    "type": "topic",
+    "passage": {
+      "texts": [
+        {
+          "text": "봄에는 꽃이 핍니다. 겨울에는 눈이 옵니다."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-topic-0002-1",
+        "stem": "무엇에 대한 내용입니까?",
+        "choices": [
+          "계절",
+          "음식",
+          "주말",
+          "이름"
+        ],
+        "answer": 0,
+        "explanation": {
+          "en": "Spring and winter are seasons (계절)."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-topic-0003",
+    "section": "reading",
+    "type": "topic",
+    "passage": {
+      "texts": [
+        {
+          "text": "오늘은 비가 옵니다. 바람도 붑니다."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-topic-0003-1",
+        "stem": "무엇에 대한 내용입니까?",
+        "choices": [
+          "쇼핑",
+          "생일",
+          "날씨",
+          "운동"
+        ],
+        "answer": 2,
+        "explanation": {
+          "en": "Rain and wind describe the weather (날씨)."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-topic-0004",
+    "section": "reading",
+    "type": "topic",
+    "passage": {
+      "texts": [
+        {
+          "text": "김 선생님은 마흔 살이십니다. 저는 열아홉 살입니다."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-topic-0004-1",
+        "stem": "무엇에 대한 내용입니까?",
+        "choices": [
+          "날씨",
+          "시간",
+          "공부",
+          "나이"
+        ],
+        "answer": 3,
+        "explanation": {
+          "en": "Forty and nineteen years old: both sentences give ages (나이)."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-topic-0005",
+    "section": "reading",
+    "type": "topic",
+    "passage": {
+      "texts": [
+        {
+          "text": "저는 형하고 누나가 있습니다. 형은 저보다 두 살 많습니다."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-topic-0005-1",
+        "stem": "무엇에 대한 내용입니까?",
+        "choices": [
+          "가족",
+          "직업",
+          "장소",
+          "요일"
+        ],
+        "answer": 0,
+        "explanation": {
+          "en": "An older brother and an older sister, and the age gap between siblings: both sentences are about family (가족)."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-topic-0006",
+    "section": "reading",
+    "type": "topic",
+    "passage": {
+      "texts": [
+        {
+          "text": "저는 중국에서 왔습니다. 지금은 일본에서 삽니다."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-topic-0006-1",
+        "stem": "무엇에 대한 내용입니까?",
+        "choices": [
+          "나이",
+          "직업",
+          "나라",
+          "계절"
+        ],
+        "answer": 2,
+        "explanation": {
+          "en": "China and Japan: the sentences say which countries (나라) the writer comes from and lives in."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-topic-0007",
+    "section": "reading",
+    "type": "topic",
+    "passage": {
+      "texts": [
+        {
+          "text": "지하철을 탑니다. 버스도 자주 탑니다."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-topic-0007-1",
+        "stem": "무엇에 대한 내용입니까?",
+        "choices": [
+          "가족",
+          "교통",
+          "운동",
+          "음식"
+        ],
+        "answer": 1,
+        "explanation": {
+          "en": "The subway and the bus are means of transport (교통)."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-topic-0008",
+    "section": "reading",
+    "type": "topic",
+    "passage": {
+      "texts": [
+        {
+          "text": "저는 시간이 있을 때 그림을 그립니다. 노래도 자주 부릅니다."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-topic-0008-1",
+        "stem": "무엇에 대한 내용입니까?",
+        "choices": [
+          "공부",
+          "계절",
+          "가격",
+          "취미"
+        ],
+        "answer": 3,
+        "explanation": {
+          "en": "Drawing and singing in free time are hobbies (취미)."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-topic-0009",
+    "section": "reading",
+    "type": "topic",
+    "passage": {
+      "texts": [
+        {
+          "text": "친구가 케이크를 사 왔습니다. 선물도 받았습니다."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-topic-0009-1",
+        "stem": "무엇에 대한 내용입니까?",
+        "choices": [
+          "생일",
+          "시험",
+          "여행",
+          "날씨"
+        ],
+        "answer": 0,
+        "explanation": {
+          "en": "A cake and a present point to a birthday (생일); nothing is said about a test, a trip or the weather."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-topic-0010",
+    "section": "reading",
+    "type": "topic",
+    "passage": {
+      "texts": [
+        {
+          "text": "백화점에서 옷을 샀습니다. 구두도 샀습니다."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-topic-0010-1",
+        "stem": "무엇에 대한 내용입니까?",
+        "choices": [
+          "여행",
+          "쇼핑",
+          "직업",
+          "공부"
+        ],
+        "answer": 1,
+        "explanation": {
+          "en": "Buying clothes and shoes at a department store is shopping (쇼핑)."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-topic-0011",
+    "section": "reading",
+    "type": "topic",
+    "passage": {
+      "texts": [
+        {
+          "text": "비빔밥을 자주 먹습니다. 불고기도 맛있습니다."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-topic-0011-1",
+        "stem": "무엇에 대한 내용입니까?",
+        "choices": [
+          "장소",
+          "가족",
+          "음식",
+          "운동"
+        ],
+        "answer": 2,
+        "explanation": {
+          "en": "Bibimbap and bulgogi are dishes: both sentences are about food (음식)."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-topic-0012",
+    "section": "reading",
+    "type": "topic",
+    "passage": {
+      "texts": [
+        {
+          "text": "여기는 우체국입니다. 저기는 은행입니다."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-topic-0012-1",
+        "stem": "무엇에 대한 내용입니까?",
+        "choices": [
+          "가격",
+          "나라",
+          "계절",
+          "장소"
+        ],
+        "answer": 3,
+        "explanation": {
+          "en": "A post office and a bank are places (장소)."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-topic-0013",
+    "section": "reading",
+    "type": "topic",
+    "passage": {
+      "texts": [
+        {
+          "text": "지금은 세 시입니다. 수업은 다섯 시에 끝납니다."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-topic-0013-1",
+        "stem": "무엇에 대한 내용입니까?",
+        "choices": [
+          "시간",
+          "나이",
+          "날씨",
+          "가격"
+        ],
+        "answer": 0,
+        "explanation": {
+          "en": "Three o'clock and five o'clock tell the time (시간)."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-topic-0014",
+    "section": "reading",
+    "type": "topic",
+    "passage": {
+      "texts": [
+        {
+          "text": "이 모자는 만 원입니다. 저 가방은 삼만 원입니다."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-topic-0014-1",
+        "stem": "무엇에 대한 내용입니까?",
+        "choices": [
+          "이름",
+          "계절",
+          "공부",
+          "가격"
+        ],
+        "answer": 3,
+        "explanation": {
+          "en": "10,000 won and 30,000 won are prices (가격)."
+        }
+      }
+    ]
+  },
+  {
+    "id": "topik1-topic-0015",
+    "section": "reading",
+    "type": "topic",
+    "passage": {
+      "texts": [
+        {
+          "text": "토요일에는 영화를 봅니다. 일요일에는 집에서 쉽니다."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "topik1-topic-0015-1",
+        "stem": "무엇에 대한 내용입니까?",
+        "choices": [
+          "계절",
+          "이름",
+          "주말",
+          "고향"
+        ],
+        "answer": 2,
+        "explanation": {
+          "en": "Saturday and Sunday make up the weekend (주말)."
+        }
+      }
+    ]
+  }
+]
