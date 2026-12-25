@@ -68,7 +68,6 @@
 		"routes/sources/+page.svelte": 3
 	},
 	"radius": {
-		"lib/admin/DashboardAdmin.svelte": 1,
 		"lib/admin/UserOverviewDetail.svelte": 1,
 		"lib/components/Flag.svelte": 1,
 		"lib/features/flashcards/FlashcardsWidget.svelte": 1,
@@ -106,7 +105,6 @@
 		"lib/activity/ActivityHeatmap.svelte": 4,
 		"lib/activity/HeatmapGarden.svelte": 2,
 		"lib/activity/HeatmapMonth.svelte": 1,
-		"lib/admin/DashboardAdmin.svelte": 1,
 		"lib/admin/UserOverviewDetail.svelte": 1,
 		"lib/aids/ToneText.svelte": 1,
 		"lib/entry/EntryEditForm.svelte": 1,
