@@ -109,6 +109,16 @@ describe('the mistake notebook', () => {
 		).toBe('/practice/sample');
 	});
 
+	it('with the AI switch off, does not ask for the AI status', async () => {
+		ctx.session.features.set({ list: [{ id: 'ai', enabled: false }], status: 'ready' });
+		const settled = vi.spyOn(ctx.session.ai, 'whenSettled');
+		const status = vi.spyOn(ctx.session.ai, 'refresh');
+		show();
+		expect(await screen.findByRole('list')).toBeTruthy();
+		expect(settled).not.toHaveBeenCalled();
+		expect(status).not.toHaveBeenCalled();
+	});
+
 	it('says so when there is nothing to go over', async () => {
 		useHistory([]);
 		show();

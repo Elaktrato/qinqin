@@ -90,12 +90,16 @@
 		const id = workspace?.id;
 		pastExercises = 0;
 		if (id === undefined || route.view !== 'list' || !pastTranslation || !session.ai.unavailable) return;
+		let live = true;
 		listExercises(id).then(
 			(list) => {
-				if (workspace?.id === id) pastExercises = list.length;
+				if (live) pastExercises = list.length;
 			},
 			() => {}
 		);
+		return () => {
+			live = false;
+		};
 	});
 
 	$effect(() => {

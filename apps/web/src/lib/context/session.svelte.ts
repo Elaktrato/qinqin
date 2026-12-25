@@ -157,7 +157,12 @@ export class Session {
 		this.onDispose(() => this.inbox.dispose());
 		this.warnings = new Warnings({ api, alive: () => this.alive });
 		this.permissions = new Permissions({ api, alive: () => this.alive });
-		this.ai = new AiAvailability({ status: () => getAiStatus(), alive: () => this.alive, now });
+		this.ai = new AiAvailability({
+			status: (signal) => getAiStatus(signal),
+			timers: deps.timers,
+			alive: () => this.alive,
+			now
+		});
 		this.onDispose(this.ai.watch(deps.window, deps.document));
 		// The interface language is the page catalogue's (a change of language reloads the page, record 0009).
 		this.dictionaries = new InstalledDictionaries({ api, alive: () => this.alive, language: getLanguage });

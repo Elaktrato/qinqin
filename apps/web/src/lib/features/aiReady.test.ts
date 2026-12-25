@@ -7,8 +7,8 @@ vi.mock('#lib/api/ai.ts', async (importOriginal) => ({
 	getAiStatus: vi.fn(() => Promise.reject(new TypeError('offline')))
 }));
 import type { EventSource, VisibilitySource } from '#lib/context/deps.ts';
-import { setAi, testContext, updateWorkspaces } from '#lib/testing/context.ts';
-import { AI_RETRY_MS, AI_VISIBLE_REFRESH_MS, AiAvailability, aiReady } from './aiReady.svelte';
+import { manualTimers, setAi, testContext, updateWorkspaces } from '#lib/testing/context.ts';
+import { AI_RETRY_MS, AI_STATUS_TIMEOUT_MS, AI_VISIBLE_REFRESH_MS, AiAvailability, aiReady } from './aiReady.svelte';
 
 const status = (available: boolean): AiStatus => ({ available, reason: available ? '' : 'no_key' }) as AiStatus;
 
@@ -46,7 +46,7 @@ function fakeDocument(): VisibilitySource & { show(): void; hide(): void } {
 describe('AiAvailability', () => {
 	it('fetches the status once, on the first read, and is not available until it is in', async () => {
 		const fetch = vi.fn(async () => status(true));
-		const ai = new AiAvailability({ status: fetch, alive: () => true, now: () => 0 });
+		const ai = new AiAvailability({ timers: manualTimers(), status: fetch, alive: () => true, now: () => 0 });
 		expect(fetch).not.toHaveBeenCalled();
 		expect(ai.available).toBe(false);
 		expect(ai.settled).toBe(false);
@@ -61,7 +61,7 @@ describe('AiAvailability', () => {
 	it('whenSettled waits for a refresh that replaced the first load, not only for the load it found', async () => {
 		const answers: Array<(s: AiStatus) => void> = [];
 		const fetch = vi.fn(() => new Promise<AiStatus>((resolve) => answers.push(resolve)));
-		const ai = new AiAvailability({ status: fetch, alive: () => true, now: () => 0 });
+		const ai = new AiAvailability({ timers: manualTimers(), status: fetch, alive: () => true, now: () => 0 });
 		const settled = ai.whenSettled();
 		void ai.refresh();
 		let done = false;
@@ -80,7 +80,7 @@ describe('AiAvailability', () => {
 	it('counts a failed load as no AI, and asks again when the browser is back online', async () => {
 		const fetch = vi.fn<() => Promise<AiStatus>>().mockRejectedValueOnce(new TypeError('offline'));
 		fetch.mockResolvedValue(status(true));
-		const ai = new AiAvailability({ status: fetch, alive: () => true, now: () => 0 });
+		const ai = new AiAvailability({ timers: manualTimers(), status: fetch, alive: () => true, now: () => 0 });
 		const win = onlineWindow();
 		const stop = ai.watch(win);
 		expect(await ai.whenSettled()).toBe(false);
@@ -101,7 +101,7 @@ describe('AiAvailability', () => {
 		let clock = 1_000;
 		const fetch = vi.fn<() => Promise<AiStatus>>().mockResolvedValueOnce(status(true));
 		fetch.mockResolvedValue(status(false));
-		const ai = new AiAvailability({ status: fetch, alive: () => true, now: () => clock });
+		const ai = new AiAvailability({ timers: manualTimers(), status: fetch, alive: () => true, now: () => clock });
 		const doc = fakeDocument();
 		const stop = ai.watch(null, doc);
 		expect(await ai.whenSettled()).toBe(true);
@@ -132,7 +132,7 @@ describe('AiAvailability', () => {
 	it('keeps a good answer when a refresh on coming back to the page fails', async () => {
 		let clock = 0;
 		const fetch = vi.fn<() => Promise<AiStatus>>(async () => status(true));
-		const ai = new AiAvailability({ status: fetch, alive: () => true, now: () => clock });
+		const ai = new AiAvailability({ timers: manualTimers(), status: fetch, alive: () => true, now: () => clock });
 		const doc = fakeDocument();
 		ai.watch(null, doc);
 		expect(await ai.whenSettled()).toBe(true);
@@ -147,7 +147,7 @@ describe('AiAvailability', () => {
 
 	it('does not fetch on a return to the page before anything read the status', () => {
 		const fetch = vi.fn(async () => status(true));
-		const ai = new AiAvailability({ status: fetch, alive: () => true, now: () => 0 });
+		const ai = new AiAvailability({ timers: manualTimers(), status: fetch, alive: () => true, now: () => 0 });
 		const doc = fakeDocument();
 		ai.watch(null, doc);
 		doc.show();
@@ -158,7 +158,7 @@ describe('AiAvailability', () => {
 		let clock = 0;
 		const fetch = vi.fn<() => Promise<AiStatus>>().mockRejectedValueOnce(new Error('500'));
 		fetch.mockResolvedValue(status(true));
-		const ai = new AiAvailability({ status: fetch, alive: () => true, now: () => clock });
+		const ai = new AiAvailability({ timers: manualTimers(), status: fetch, alive: () => true, now: () => clock });
 		expect(await ai.whenSettled()).toBe(false);
 		// Within the wait: reads ask nothing.
 		clock = AI_RETRY_MS - 1;
@@ -179,6 +179,7 @@ describe('AiAvailability', () => {
 	it('takes a fresh status from Settings → AI over an answer still on its way', async () => {
 		let answer: (s: AiStatus) => void = () => undefined;
 		const ai = new AiAvailability({
+			timers: manualTimers(),
 			status: () => new Promise<AiStatus>((resolve) => (answer = resolve)),
 			alive: () => true,
 			now: () => 0
@@ -192,10 +193,37 @@ describe('AiAvailability', () => {
 		expect(ai.available).toBe(false);
 	});
 
+	it('gives up a load with no answer after the timeout: it counts as failed and the request is aborted', async () => {
+		const timers = manualTimers();
+		let signal: AbortSignal | null = null;
+		const fetch = vi.fn((s: AbortSignal) => {
+			signal = s;
+			return new Promise<AiStatus>(() => undefined);
+		});
+		const ai = new AiAvailability({ timers, status: fetch, alive: () => true, now: () => 0 });
+		const settled = ai.whenSettled();
+		expect(ai.settled).toBe(false);
+		timers.advance(AI_STATUS_TIMEOUT_MS - 1);
+		await Promise.resolve();
+		expect(ai.settled).toBe(false);
+		timers.advance(1);
+		expect(await settled).toBe(false);
+		expect(ai.unavailable).toBe(true);
+		expect((signal as AbortSignal | null)?.aborted).toBe(true);
+	});
+
+	it('clears the timeout once the answer is in', async () => {
+		const timers = manualTimers();
+		const ai = new AiAvailability({ timers, status: async () => status(true), alive: () => true, now: () => 0 });
+		expect(await ai.whenSettled()).toBe(true);
+		expect(timers.pending()).toBe(0);
+	});
+
 	it('sets nothing once the session ended', async () => {
 		let alive = true;
 		let answer: (s: AiStatus) => void = () => undefined;
 		const ai = new AiAvailability({
+			timers: manualTimers(),
 			status: () => new Promise<AiStatus>((resolve) => (answer = resolve)),
 			alive: () => alive,
 			now: () => 0

@@ -3,15 +3,18 @@
 // One per session (record 0009): the first read fetches the status, Settings → AI hands over every fresh status it
 // gets, and the page coming back into view asks again (at most once a minute), so a key changed by the
 // administrator or on another device, or a budget run out, shows without a reload. A load that failed (offline, an
-// error) counts as no AI; it is asked again when the browser is online again, and on a read after a short wait.
+// error, or no answer within AI_STATUS_TIMEOUT_MS) counts as no AI; it is asked again when the browser is online
+// again, and on a read after a short wait.
 import type { AiStatus } from '#lib/api/ai.ts';
-import type { EventSource, VisibilitySource } from '#lib/context/deps.ts';
+import type { EventSource, Timers, VisibilitySource } from '#lib/context/deps.ts';
 import { aiOn } from './index.ts';
 import type { FeatureSwitch } from './switches.svelte.ts';
 
 export interface AiAvailabilityDeps {
-	/** GET /api/ai/status. */
-	status(): Promise<AiStatus>;
+	/** GET /api/ai/status; the signal aborts it when it takes too long. */
+	status(signal: AbortSignal): Promise<AiStatus>;
+	/** The timers: a load with no answer after AI_STATUS_TIMEOUT_MS counts as failed. */
+	timers: Pick<Timers, 'set' | 'clear'>;
 	/** False once the session ended: a late answer then sets nothing. */
 	alive(): boolean;
 	/** The clock (ms): spaces out the refresh on a return to the page and the retry after a failure. */
@@ -20,6 +23,8 @@ export interface AiAvailabilityDeps {
 
 /** The page coming back into view asks again at most this often (ms). */
 export const AI_VISIBLE_REFRESH_MS = 60_000;
+/** A load with no answer after this long (ms) is given up and counts as failed (a connection up but not answering). */
+export const AI_STATUS_TIMEOUT_MS = 8_000;
 /** A read asks again this long (ms) after a failed load. */
 export const AI_RETRY_MS = 15_000;
 
@@ -104,7 +109,7 @@ export class AiAvailability {
 
 	async #load(seq: number): Promise<void> {
 		try {
-			const status = await this.#deps.status();
+			const status = await this.#fetch();
 			if (!this.#deps.alive() || seq !== this.#seq) return;
 			this.#loading = false;
 			this.#failed = false;
@@ -116,6 +121,24 @@ export class AiAvailability {
 			// A failed refresh keeps a good answer from before (a network blip on coming back to the page must not
 			// hide every AI control); only a first load that fails counts as no AI.
 			this.#value = { status: this.#value.status, settled: true };
+		}
+	}
+
+	// One GET /api/ai/status, given up (aborted, and rejected even if the fetch ignores the signal) after the timeout.
+	async #fetch(): Promise<AiStatus> {
+		const { timers } = this.#deps;
+		const controller = new AbortController();
+		let handle: unknown;
+		const timeout = new Promise<never>((_, reject) => {
+			handle = timers.set(() => {
+				controller.abort();
+				reject(new Error('AI status timed out'));
+			}, AI_STATUS_TIMEOUT_MS);
+		});
+		try {
+			return await Promise.race([this.#deps.status(controller.signal), timeout]);
+		} finally {
+			timers.clear(handle);
 		}
 	}
 

@@ -142,6 +142,11 @@ export interface ModeChoice {
  * registered drills of its language, each shown or hidden. `aiKey`: the learner has an AI key now (aiReady); without
  * one the AI drills are not offered, so they keep Practice on no more than with AI switched off.
  */
+/** aiModeOn: the AI switch of the setup screen, on unless the learner switched it off. */
+export function aiModeOn(own: Readonly<Record<string, boolean>>): boolean {
+	return own[AI_MODE] ?? true;
+}
+
 export function modeChoice(
 	modes: readonly Mode[],
 	goals: readonly Goal[],
@@ -154,7 +159,7 @@ export function modeChoice(
 	const drillModes = modes.filter((m) => m.group === 'drill');
 	// Practice follows its drills, unless the account stored its own Practice switch (always kept: not listed here).
 	// The AI switch belongs to no goal: on unless the learner switched it off (SetupModes shows it under the goals).
-	areas[AI_ID] = own[AI_MODE] ?? true;
+	areas[AI_ID] = aiModeOn(own);
 	// With AI off, or no AI key, the AI drills are hidden, so they do not keep Practice on.
 	const counted = (m: Mode): boolean => (areas[AI_ID] && aiKey) || !AI_DRILLS.includes(m.id);
 	if (drillModes.length > 0) areas.practice = own['area:practice'] ?? drillModes.some((m) => counted(m) && on(m));

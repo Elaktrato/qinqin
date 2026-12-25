@@ -324,10 +324,13 @@ describe('Setup', () => {
 		show();
 		const ai = screen.getByRole('switch', { name: /^Use AI features/ });
 		expect(ai.getAttribute('aria-checked')).toBe('true');
+		const settled = vi.spyOn(ctx.session.ai, 'whenSettled');
 		await fireEvent.click(ai);
 		await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
 		await waitFor(() => expect(goto).toHaveBeenCalledWith('/setup?step=5&ws=12'));
 		expect(deps.saveFeature.mock.calls).toContainEqual(['ai', false]);
+		// With the screen's AI switch off the key does not matter: the AI status is not waited for.
+		expect(settled).not.toHaveBeenCalled();
 	});
 
 	it('step 4: the AI translation drill is offered only with an AI key', async () => {
