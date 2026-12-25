@@ -167,4 +167,12 @@ describe('the conjugation drill in a table language', () => {
 		await fireEvent.click(screen.getByRole('button', { name: 'говори́шь' }));
 		await waitFor(() => expect(recorded[0]?.payload).toEqual({ item: '5:present', mode: 'produce', grade: 2 }));
 	});
+
+	it('drills the verbs marked known without a card too', async () => {
+		open('es', [], { conjugation: { families: { preterite: false } } });
+		vi.mocked(loadStudyHistory).mockResolvedValue({ ...history([], []), known: [3] } as never);
+		show('conjugation');
+		expect(await screen.findByText('Whose form is this?')).toBeTruthy();
+		expect(document.querySelector('.form')?.textContent?.trim()).toBe('hablo');
+	});
 });

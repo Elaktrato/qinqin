@@ -1,7 +1,7 @@
 // Hands-free listening's choices as the learner left them (answer pause, say the word again, example sentences,
-// session length), remembered in this browser's localStorage only: a convenience, every access guarded, the page
+// session length, new words per session), remembered in this browser's localStorage only: a convenience, every access guarded, the page
 // works without it.
-import { LISTEN_LENGTHS } from './playlist';
+import { LISTEN_LENGTHS, NEW_WORD_COUNTS } from './playlist';
 import { ANSWER_PAUSES } from './runner.svelte';
 
 export interface ListenPrefs {
@@ -9,6 +9,8 @@ export interface ListenPrefs {
 	repeatWord: boolean;
 	sentences: boolean;
 	length: number;
+	/** New words introduced per session (0: none). */
+	newWords: number;
 }
 
 /** The storage the choices are kept in (localStorage's two calls). */
@@ -23,7 +25,8 @@ export const DEFAULT_LISTEN_PREFS: ListenPrefs = {
 	pause: ANSWER_PAUSES[0],
 	repeatWord: false,
 	sentences: false,
-	length: LISTEN_LENGTHS[1]
+	length: LISTEN_LENGTHS[1],
+	newWords: NEW_WORD_COUNTS[1]
 };
 
 /** loadListenPrefs: the stored choices; the defaults for anything missing, malformed or unreadable. */
@@ -37,7 +40,8 @@ export function loadListenPrefs(storage: ListenStorage | null): ListenPrefs {
 			pause: typeof r.pause === 'number' && ANSWER_PAUSES.includes(r.pause) ? r.pause : d.pause,
 			repeatWord: typeof r.repeatWord === 'boolean' ? r.repeatWord : d.repeatWord,
 			sentences: typeof r.sentences === 'boolean' ? r.sentences : d.sentences,
-			length: typeof r.length === 'number' && LISTEN_LENGTHS.includes(r.length) ? r.length : d.length
+			length: typeof r.length === 'number' && LISTEN_LENGTHS.includes(r.length) ? r.length : d.length,
+			newWords: typeof r.newWords === 'number' && NEW_WORD_COUNTS.includes(r.newWords) ? r.newWords : d.newWords
 		};
 	} catch {
 		return { ...DEFAULT_LISTEN_PREFS };

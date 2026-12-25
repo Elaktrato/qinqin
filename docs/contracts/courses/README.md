@@ -104,7 +104,9 @@ Unknown members are refused, and so are `words` in a unit of a levelled section:
   `translation`.
 - **`kind`** (#specialised courses): `base` (the default) is the language's course along its levels; `special` is a
   **specialised course** for one scenario or use (keigo and business Japanese) beside it: it has no `levels` and no
-  levelled section, so no section exam and no placement. **`about`**: one line on what the course is for, a title (its
+  levelled section, so no section exam and no placement. A client opens every unit of a specialised course (its fill's `source` is `listed`; each
+  as the derivation opens a unit before the learner's position: its first unfinished lesson next), so a learner goes
+  straight to the unit they need; the derivation itself is the same for both kinds. **`about`**: one line on what the course is for, a title (its
   card shows it). **`mark`**: a short word in the course's language (at most 24 bytes) the course's card shows while it
   has no picture.
 - **`words`** (a unit of a section without a level, at most 40): words the course chose itself, in teaching order, each

@@ -3,6 +3,7 @@
 // characters first, by mastery, then the most common (the server's order); a query that is one character (a radical
 // or another part) shows the Characters section, which the page fills with the characters built with it. Pure.
 
+import { primaryLanguage } from '#lib/languages/primary.ts';
 import { shortScheme } from '#lib/entry/badgeText.ts';
 import type { SearchHit } from '#lib/api/types.ts';
 import type { Tone } from '#lib/exercises/tones.ts';
@@ -26,7 +27,7 @@ export function queryShape(query: string, language: string): QueryShape {
 	const q = query.trim();
 	const glyphs = [...q];
 	if (glyphs.length === 1 && isHan(q)) return { kind: 'character', char: q };
-	if (language.toLowerCase().split('-')[0] === 'zh') {
+	if (primaryLanguage(language) === 'zh') {
 		const read = readPinyinQuery(q);
 		if (read !== null && read.length === 1) return { kind: 'syllable', syllables: [read[0]] };
 		if (read !== null && read.length > 1) return { kind: 'pinyinWord', syllables: read };

@@ -7,6 +7,7 @@
 	import { getGroupDashboard, type DashboardDays, type GroupDashboardAnswer } from '#lib/api/dashboard.ts';
 	import { usageBars, usageTotal } from '#lib/admin/dashboardView.ts';
 
+	import UsageChart from '#lib/admin/UsageChart.svelte';
 	import { t } from '#lib/i18n/index.ts';
 	import { formatDateTime, formatNumber, formatBytes } from '#lib/i18n/format.ts';
 	import { SectionHeading, Select, Stat } from '#lib/ui/index.ts';
@@ -90,14 +91,7 @@
 			<p class="hint" data-testid="group-dashboard-too-few">{t('groups.dashboard.tooFew')}</p>
 		{:else}
 			<p data-testid="group-dashboard-total">{usageTotal(answer.usage, metric)}</p>
-			<ol class="chart" style:--days={bars.length} aria-label={GROUP_METRIC_LABELS[metric]}>
-				{#each bars as b (b.day)}
-					<li title={b.label}>
-						<span class="bar" class:some={b.value > 0} style:height="{Math.max(b.height * 100, 1)}%"></span>
-						<span class="visually-hidden">{b.label}</span>
-					</li>
-				{/each}
-			</ol>
+			<UsageChart {bars} label={GROUP_METRIC_LABELS[metric]} />
 			<p class="hint">{t('groups.dashboard.closedDays')} {t('admin.dashboard.utcNote')}</p>
 		{/if}
 		{#if answer.dictionaryBytes > 0}<p class="hint">
@@ -120,30 +114,5 @@
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
 		gap: var(--space-3);
-	}
-	.chart {
-		list-style: none;
-		margin: var(--space-2) 0 0;
-		padding: 0;
-		display: grid;
-		grid-template-columns: repeat(var(--days), minmax(0, 1fr));
-		gap: 1px;
-		align-items: end;
-		height: 6rem;
-		border-bottom: 1px solid var(--line);
-	}
-	.chart li {
-		height: 100%;
-		display: flex;
-		align-items: end;
-	}
-	.bar {
-		display: block;
-		width: 100%;
-		background: var(--line);
-		border-radius: 2px 2px 0 0;
-	}
-	.bar.some {
-		background: var(--accent);
 	}
 </style>

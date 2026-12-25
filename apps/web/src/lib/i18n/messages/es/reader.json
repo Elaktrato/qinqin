@@ -88,7 +88,7 @@
 	"reader.book.highlightsLoading": "Los resaltados aún se están cargando.",
 	"reader.book.loading": "Cargando libro…",
 	"reader.book.loadingChapter": "Cargando capítulo…",
-	"reader.book.nextChapter": "Capítulo siguiente",
+	"reader.book.nextChapterOf": "Capítulo siguiente ({n} de {count})",
 	"reader.book.original": "Original",
 	"reader.book.photo.alt": "La foto de la que se leyó este texto",
 	"reader.book.photo.hide": "Ocultar la foto",

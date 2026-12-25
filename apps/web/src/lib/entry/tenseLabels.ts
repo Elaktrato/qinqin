@@ -2,6 +2,7 @@
 // word page's tables (EntryInflection.svelte) and the conjugation drill (Practice) say the same. Literal keys, so the
 // catalogue lint sees each one.
 
+import { primaryLanguage } from '#lib/languages/primary.ts';
 import { t } from '#lib/i18n/index.ts';
 import type { Tense } from './inflection';
 
@@ -40,7 +41,7 @@ const TENSE_LABEL_ES: Partial<Record<Tense, () => string>> = {
  * language's past is just the past; Portuguese names its present and future as Portugal's grammar does (#736).
  */
 export function tenseLabel(language: string, tense: Tense): string {
-	const primary = language.toLowerCase().split('-')[0];
+	const primary = primaryLanguage(language);
 	const es = primary === 'es' ? TENSE_LABEL_ES[tense] : undefined;
 	if (es !== undefined) return es();
 	if (tense === 'past' && primary !== 'de') return t('entry.inflection.tense.pastPlain');

@@ -2,7 +2,8 @@
 	import { onMount, untrack } from 'svelte';
 	import type { CharOutcome } from '#lib/exercises/writing.ts';
 	import { joinPaths } from '#lib/writing/geometry.ts';
-	import { appendInk, createPalmGate, morphPath, toPadUnit } from '#lib/writing/ink.ts';
+	import { morphPath } from '#lib/writing/ink.ts';
+	import { createInkPointer } from '#lib/writing/inkPointer.ts';
 	import { matchStroke } from '#lib/writing/matcher.ts';
 	import { applyResult, hintsOf, outcomeOf, requestHint, startQuiz } from '#lib/writing/quiz.ts';
 	import type { CharStrokes, Pt } from '#lib/writing/strokes.ts';
@@ -56,9 +57,12 @@
 		/** Stay fully visible for the duration instead of fading (reduced motion). */
 		hold?: boolean;
 	}
-	const acceptsDown = createPalmGate();
-	let live: Pt[] = [];
-	let activePointer: number | null = null;
+	const pen = createInkPointer({
+		surface: () => canvas,
+		enabled: () => !finished,
+		onStroke: (ink) => judge(ink),
+		onInk: () => schedule()
+	});
 	let fades: Fade[] = [];
 	const timers = new Set<ReturnType<typeof setTimeout>>();
 
@@ -102,7 +106,7 @@
 		const style = getComputedStyle(canvas);
 		const base = style.getPropertyValue('--accent').trim() || style.color;
 		const miss = style.getPropertyValue('--bad').trim() || style.color;
-		stroke(ctx, live, base, 1);
+		stroke(ctx, pen.live, base, 1);
 		fades = fades.filter((f) => now - f.start < f.duration);
 		for (const f of fades) {
 			const t = (now - f.start) / f.duration;
@@ -115,59 +119,11 @@
 			}
 		}
 		ctx.globalAlpha = 1;
-		if (live.length > 0 || fades.length > 0) raf = requestAnimationFrame(draw);
+		if (pen.live.length > 0 || fades.length > 0) raf = requestAnimationFrame(draw);
 	}
 
 	function schedule(): void {
 		if (raf === 0) raf = requestAnimationFrame(draw);
-	}
-
-	function down(e: PointerEvent): void {
-		if (finished || canvas === null) return;
-		// A pointer whose up/cancel never arrived (failed capture) must not wedge the pad.
-		if (activePointer !== null) {
-			if (e.pointerId !== activePointer) return;
-			activePointer = null;
-			live = [];
-		}
-		if (!acceptsDown(e)) return;
-		e.preventDefault();
-		activePointer = e.pointerId;
-		try {
-			canvas.setPointerCapture(e.pointerId);
-		} catch {
-			// Synthetic or already-released pointer: drawing still works.
-		}
-		live = [];
-		appendInk(live, toPadUnit(e.clientX, e.clientY, canvas.getBoundingClientRect()));
-		schedule();
-	}
-
-	function move(e: PointerEvent): void {
-		if (e.pointerId !== activePointer || canvas === null) return;
-		const rect = canvas.getBoundingClientRect();
-		const batch = typeof e.getCoalescedEvents === 'function' ? e.getCoalescedEvents() : [];
-		for (const c of batch.length > 0 ? batch : [e]) {
-			appendInk(live, toPadUnit(c.clientX, c.clientY, rect));
-		}
-		schedule();
-	}
-
-	function up(e: PointerEvent): void {
-		if (e.pointerId !== activePointer || canvas === null) return;
-		activePointer = null;
-		appendInk(live, toPadUnit(e.clientX, e.clientY, canvas.getBoundingClientRect()));
-		const ink = live;
-		live = [];
-		judge(ink);
-		schedule();
-	}
-
-	function cancel(e: PointerEvent): void {
-		if (e.pointerId !== activePointer) return;
-		activePointer = null;
-		live = [];
-		schedule();
 	}
 
 	function judge(ink: Pt[]): void {
@@ -210,8 +166,7 @@
 
 	function finish(revealed: boolean, delay: number): void {
 		finished = true;
-		activePointer = null;
-		live = [];
+		pen.reset();
 		const report = () => onComplete(outcomeOf(strokes.char, quiz, revealed), hintsOf(quiz));
 		if (delay <= 0) report();
 		else later(report, delay);
@@ -220,8 +175,7 @@
 	function reveal(): void {
 		if (finished) return;
 		finished = true;
-		activePointer = null;
-		live = [];
+		pen.reset();
 		const missing = strokes.medians.map((_, i) => i).filter((i) => !filled.includes(i));
 		const step = reduced() ? 0 : REVEAL_STEP_MS;
 		const report = () => onComplete(outcomeOf(strokes.char, quiz, true), hintsOf(quiz));
@@ -327,11 +281,11 @@
 	<canvas
 		bind:this={canvas}
 		class="layer ink"
-		onpointerdown={down}
-		onpointermove={move}
-		onpointerup={up}
-		onpointercancel={cancel}
-		onlostpointercapture={cancel}
+		onpointerdown={pen.down}
+		onpointermove={pen.move}
+		onpointerup={pen.up}
+		onpointercancel={pen.cancel}
+		onlostpointercapture={pen.cancel}
 	></canvas>
 </div>
 

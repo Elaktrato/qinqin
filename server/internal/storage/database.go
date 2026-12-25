@@ -91,67 +91,107 @@ func share(bytes, part, whole int64) float64 {
 	return float64(bytes) * float64(part) / float64(whole)
 }
 
+// tableSizes is every table of the database with the bytes of its b-trees (an index counts for its table) and its
+// rows.
+type tableSizes struct {
+	names []string
+	bytes map[string]int64
+	rows  map[string]int64
+}
+
+// share is the part of table's bytes that n of its rows hold.
+func (ts tableSizes) share(table string, n int64) float64 {
+	return share(ts.bytes[table], n, ts.rows[table])
+}
+
 func measureDB(ctx context.Context, db *sql.DB, live map[packKey]*Pack) (*dbSizes, error) {
 	out := &dbSizes{users: map[int64]Share{}, search: map[int64]Share{}, packs: map[packKey]Share{},
 		packAudio: map[packKey]Usage{}, packFonts: map[packKey]map[string]bool{}}
-	var pageSize, pageCount int64
-	if err := db.QueryRowContext(ctx, `PRAGMA page_size`).Scan(&pageSize); err != nil {
+	var err error
+	if out.pageBytes, err = measurePages(ctx, db); err != nil {
 		return nil, err
 	}
-	if err := db.QueryRowContext(ctx, `PRAGMA page_count`).Scan(&pageCount); err != nil {
-		return nil, err
-	}
-	out.pageBytes = pageSize * pageCount
-
-	// Every b-tree's table: an index counts for its table.
-	owner := map[string]string{}
-	var tables []string
-	rows, err := db.QueryContext(ctx, `SELECT type, name, tbl_name FROM sqlite_schema WHERE type IN ('table', 'index')`)
+	ts, err := measureTables(ctx, db)
 	if err != nil {
 		return nil, err
+	}
+	cl := newClassifier()
+	groupBytes := out.addGroups(ts, cl)
+	if err := out.addUserShares(ctx, db, ts, cl, groupBytes[GroupSearchIndex]); err != nil {
+		return nil, err
+	}
+	if err := out.addPackShares(ctx, db, ts, live); err != nil {
+		return nil, err
+	}
+	if err := out.addPackBlobs(ctx, db); err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// measurePages is the size of the database file's pages.
+func measurePages(ctx context.Context, db *sql.DB) (int64, error) {
+	var pageSize, pageCount int64
+	if err := db.QueryRowContext(ctx, `PRAGMA page_size`).Scan(&pageSize); err != nil {
+		return 0, err
+	}
+	if err := db.QueryRowContext(ctx, `PRAGMA page_count`).Scan(&pageCount); err != nil {
+		return 0, err
+	}
+	return pageSize * pageCount, nil
+}
+
+// measureTables reads every b-tree's size from dbstat and counts every table's rows.
+func measureTables(ctx context.Context, db *sql.DB) (tableSizes, error) {
+	ts := tableSizes{bytes: map[string]int64{}, rows: map[string]int64{}}
+	owner := map[string]string{}
+	rows, err := db.QueryContext(ctx, `SELECT type, name, tbl_name FROM sqlite_schema WHERE type IN ('table', 'index')`)
+	if err != nil {
+		return ts, err
 	}
 	for rows.Next() {
 		var typ, name, tbl string
 		if err := rows.Scan(&typ, &name, &tbl); err != nil {
 			rows.Close()
-			return nil, err
+			return ts, err
 		}
 		owner[name] = tbl
 		if typ == "table" {
-			tables = append(tables, name)
+			ts.names = append(ts.names, name)
 		}
 	}
 	rows.Close()
 	if err := rows.Err(); err != nil {
-		return nil, err
+		return ts, err
 	}
 	pages, err := counts[string](ctx, db, `SELECT name, pgsize FROM dbstat WHERE aggregate = TRUE`)
 	if err != nil {
-		return nil, err
+		return ts, err
 	}
-	tableBytes := map[string]int64{}
 	for name, size := range pages {
 		tbl := owner[name]
 		if tbl == "" {
 			tbl = name // sqlite_schema
 		}
-		tableBytes[tbl] += size
+		ts.bytes[tbl] += size
 	}
-	rowCount := map[string]int64{}
-	for _, t := range tables {
+	for _, t := range ts.names {
 		var n int64
 		if err := db.QueryRowContext(ctx, `SELECT COUNT(*) FROM `+quote(t)).Scan(&n); err == nil {
-			rowCount[t] = n
+			ts.rows[t] = n
 		}
 		if err := ctx.Err(); err != nil {
-			return nil, err
+			return ts, err
 		}
 	}
+	return ts, nil
+}
 
-	cl := newClassifier()
+// addGroups fills the groups (free pages included) and the largest tables, and answers each group's bytes.
+func (out *dbSizes) addGroups(ts tableSizes, cl classifier) map[string]int64 {
 	groupBytes := map[string]int64{}
 	var used int64
-	for t, b := range tableBytes {
+	for t, b := range ts.bytes {
 		groupBytes[cl.group(t)] += b
 		used += b
 	}
@@ -159,20 +199,23 @@ func measureDB(ctx context.Context, db *sql.DB, live map[packKey]*Pack) (*dbSize
 	for _, g := range Groups {
 		out.groups = append(out.groups, Group{ID: g, Bytes: groupBytes[g]})
 	}
-	for t, b := range tableBytes {
-		out.tables = append(out.tables, Table{Name: t, Group: cl.group(t), Bytes: b, Rows: rowCount[t]})
+	for t, b := range ts.bytes {
+		out.tables = append(out.tables, Table{Name: t, Group: cl.group(t), Bytes: b, Rows: ts.rows[t]})
 	}
 	slices.SortFunc(out.tables, func(a, b Table) int { return cmp.Or(cmp.Compare(b.Bytes, a.Bytes), cmp.Compare(a.Name, b.Name)) })
 	if len(out.tables) > LargestTables {
 		out.tables = out.tables[:LargestTables]
 	}
+	return groupBytes
+}
 
-	// The users' shares: their rows of every user table; the search index by
-	// the rows of its tables that name a user.
+// addUserShares fills the users' shares: their rows of every user table; the search index (searchBytes) by the rows
+// of its tables that name a user.
+func (out *dbSizes) addUserShares(ctx context.Context, db *sql.DB, ts tableSizes, cl classifier, searchBytes int64) error {
 	userEst := map[int64]float64{}
 	searchRows := map[int64]int64{}
 	var searchTotal int64
-	for _, t := range tables {
+	for _, t := range ts.names {
 		switch {
 		case strings.HasPrefix(t, searchPrefix):
 			if !hasColumn(ctx, db, t, "user_id") {
@@ -180,12 +223,12 @@ func measureDB(ctx context.Context, db *sql.DB, live map[packKey]*Pack) (*dbSize
 			}
 			per, err := counts[int64](ctx, db, `SELECT user_id, COUNT(*) FROM `+quote(t)+` WHERE user_id IS NOT NULL GROUP BY 1`)
 			if err != nil {
-				return nil, err
+				return err
 			}
 			for id, n := range per {
 				searchRows[id] += n
 			}
-			searchTotal += rowCount[t]
+			searchTotal += ts.rows[t]
 		case cl.ownedByUser(t):
 			q := `SELECT user_id, COUNT(*) FROM ` + quote(t) + ` WHERE user_id IS NOT NULL GROUP BY 1`
 			if t == usersTable {
@@ -193,13 +236,13 @@ func measureDB(ctx context.Context, db *sql.DB, live map[packKey]*Pack) (*dbSize
 			}
 			per, err := counts[int64](ctx, db, q)
 			if err != nil {
-				return nil, err
+				return err
 			}
 			for id, n := range per {
 				s := out.users[id]
 				s.Rows += n
 				out.users[id] = s
-				userEst[id] += share(tableBytes[t], n, rowCount[t])
+				userEst[id] += ts.share(t, n)
 			}
 		}
 	}
@@ -209,11 +252,13 @@ func measureDB(ctx context.Context, db *sql.DB, live map[packKey]*Pack) (*dbSize
 		out.users[id] = s
 	}
 	for id, n := range searchRows {
-		out.search[id] = Share{Rows: n, Bytes: int64(math.Round(share(groupBytes[GroupSearchIndex], n, searchTotal)))}
+		out.search[id] = Share{Rows: n, Bytes: int64(math.Round(share(searchBytes, n, searchTotal)))}
 	}
+	return nil
+}
 
-	// The packs' shares: their registry rows and the rows of their content tables.
-	byID := map[string]map[int64]string{}
+// addPackShares fills the live packs' shares: their registry rows and the rows of their content tables.
+func (out *dbSizes) addPackShares(ctx context.Context, db *sql.DB, ts tableSizes, live map[packKey]*Pack) error {
 	packEst := map[packKey]float64{}
 	addPack := func(k packKey, table string, n int64) {
 		if _, ok := live[k]; !ok {
@@ -222,8 +267,50 @@ func measureDB(ctx context.Context, db *sql.DB, live map[packKey]*Pack) (*dbSize
 		s := out.packs[k]
 		s.Rows += n
 		out.packs[k] = s
-		packEst[k] += share(tableBytes[table], n, rowCount[table])
+		packEst[k] += ts.share(table, n)
 	}
+	byID, err := registryRows(ctx, db, addPack)
+	if err != nil {
+		return err
+	}
+	for _, pt := range packTables {
+		switch {
+		case pt.Type == "":
+			if err := typedPackRows(ctx, db, pt, addPack); err != nil {
+				return err
+			}
+		case pt.ByID:
+			per, err := counts[int64](ctx, db, pt.Query)
+			if err != nil {
+				return err
+			}
+			for id, n := range per {
+				if pid, ok := byID[pt.Type][id]; ok {
+					addPack(packKey{pt.Type, pid}, pt.Table, n)
+				}
+			}
+		default:
+			per, err := stringCounts(ctx, db, pt.Table, pt.Query, nil)
+			if err != nil {
+				return err
+			}
+			for id, n := range per {
+				addPack(packKey{pt.Type, id}, pt.Table, n)
+			}
+		}
+	}
+	for k, e := range packEst {
+		s := out.packs[k]
+		s.Bytes = int64(math.Round(e))
+		out.packs[k] = s
+	}
+	return nil
+}
+
+// registryRows counts every registry's rows per pack, and answers, for each registry with a row id, which pack each
+// id is (the content tables that name a registry row instead of a pack).
+func registryRows(ctx context.Context, db *sql.DB, addPack func(packKey, string, int64)) (map[string]map[int64]string, error) {
+	byID := map[string]map[int64]string{}
 	for _, d := range pack.All {
 		per, err := counts[string](ctx, db, `SELECT pack_id, COUNT(*) FROM `+quote(d.Registry)+` GROUP BY 1`)
 		if err != nil {
@@ -232,94 +319,74 @@ func measureDB(ctx context.Context, db *sql.DB, live map[packKey]*Pack) (*dbSize
 		for id, n := range per {
 			addPack(packKey{d.Type, id}, d.Registry, n)
 		}
-		if hasColumn(ctx, db, d.Registry, "id") {
-			ids := map[int64]string{}
-			r, err := db.QueryContext(ctx, `SELECT id, pack_id FROM `+quote(d.Registry))
-			if err != nil {
-				return nil, err
-			}
-			for r.Next() {
-				var id int64
-				var pid string
-				if err := r.Scan(&id, &pid); err != nil {
-					r.Close()
-					return nil, err
-				}
-				ids[id] = pid
-			}
-			r.Close()
-			byID[d.Type] = ids
-		}
-	}
-	for _, pt := range packTables {
-		if pt.Type == "" {
-			r, err := db.QueryContext(ctx, pt.Query)
-			if err != nil {
-				return nil, err
-			}
-			for r.Next() {
-				var typ, id string
-				var n int64
-				if err := r.Scan(&typ, &id, &n); err != nil {
-					r.Close()
-					return nil, err
-				}
-				addPack(packKey{typ, id}, pt.Table, n)
-			}
-			r.Close()
+		if !hasColumn(ctx, db, d.Registry, "id") {
 			continue
 		}
-		if pt.ByID {
-			per, err := counts[int64](ctx, db, pt.Query)
-			if err != nil {
-				return nil, err
-			}
-			for id, n := range per {
-				if pid, ok := byID[pt.Type][id]; ok {
-					addPack(packKey{pt.Type, pid}, pt.Table, n)
-				}
-			}
-			continue
-		}
-		per, err := stringCounts(ctx, db, pt.Table, pt.Query, nil)
+		ids := map[int64]string{}
+		r, err := db.QueryContext(ctx, `SELECT id, pack_id FROM `+quote(d.Registry))
 		if err != nil {
 			return nil, err
 		}
-		for id, n := range per {
-			addPack(packKey{pt.Type, id}, pt.Table, n)
+		for r.Next() {
+			var id int64
+			var pid string
+			if err := r.Scan(&id, &pid); err != nil {
+				r.Close()
+				return nil, err
+			}
+			ids[id] = pid
 		}
+		r.Close()
+		byID[d.Type] = ids
 	}
-	for k, e := range packEst {
-		s := out.packs[k]
-		s.Bytes = int64(math.Round(e))
-		out.packs[k] = s
-	}
+	return byID, nil
+}
 
-	// Pack blobs: each distinct clip and font slice once per pack.
+// typedPackRows counts a content table whose query answers (type, pack id, rows) itself.
+func typedPackRows(ctx context.Context, db *sql.DB, pt packTable, addPack func(packKey, string, int64)) error {
+	r, err := db.QueryContext(ctx, pt.Query)
+	if err != nil {
+		return err
+	}
+	for r.Next() {
+		var typ, id string
+		var n int64
+		if err := r.Scan(&typ, &id, &n); err != nil {
+			r.Close()
+			return err
+		}
+		addPack(packKey{typ, id}, pt.Table, n)
+	}
+	r.Close()
+	return nil
+}
+
+// addPackBlobs fills the pack blobs: each distinct clip and font slice once per pack.
+func (out *dbSizes) addPackBlobs(ctx context.Context, db *sql.DB) error {
 	r, err := db.QueryContext(ctx, `SELECT p.pack_id, COUNT(*), COALESCE(SUM(c.bytes), 0)
 		FROM (SELECT DISTINCT pack_id, sha256, bytes FROM audio_clips) c JOIN audio_packs p ON p.id = c.pack_id GROUP BY 1`)
 	if err != nil {
-		return nil, err
+		return err
 	}
 	for r.Next() {
 		var id string
 		var u Usage
 		if err := r.Scan(&id, &u.Files, &u.Bytes); err != nil {
 			r.Close()
-			return nil, err
+			return err
 		}
 		out.packAudio[packKey{pack.TypeAudio, id}] = u
 	}
 	r.Close()
 	r, err = db.QueryContext(ctx, `SELECT DISTINCT pack_id, sha FROM font_slices`)
 	if err != nil {
-		return nil, err
+		return err
 	}
 	for r.Next() {
 		var id, sha string
 		if err := r.Scan(&id, &sha); err != nil {
 			r.Close()
-			return nil, err
+			return err
 		}
 		k := packKey{pack.TypeFont, id}
 		if out.packFonts[k] == nil {
@@ -328,5 +395,5 @@ func measureDB(ctx context.Context, db *sql.DB, live map[packKey]*Pack) (*dbSize
 		out.packFonts[k][sha] = true
 	}
 	r.Close()
-	return out, r.Err()
+	return r.Err()
 }

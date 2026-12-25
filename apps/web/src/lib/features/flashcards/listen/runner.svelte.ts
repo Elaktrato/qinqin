@@ -1,8 +1,9 @@
 // The hands-free listening loop (/flashcards/listen): for each word of the playlist it says the word, waits the
 // answer pause (the learner answers in their head), says the meaning, then optionally the word again and an example
-// sentence with its translation, and goes on to the next word after a short gap. Pause stops the sound and holds the
-// place; play starts the current word again from its beginning. Skip and Back move one word. Nothing is graded and
-// nothing is stored: hearing a word is not recalling it.
+// sentence with its translation, and goes on to the next word after a short gap. A new word's introduction has no
+// answer pause: the word, its meaning, the word again. Pause stops the sound and holds the place; play starts the
+// current word again from its beginning. Skip and Back move one word. Nothing is graded: hearing a word is not
+// recalling it. A word played to its end is told to the page (heard), which leaves a new word as a new card.
 //
 // Every wait and every sound goes through the deps, so tests drive the loop with fake timers and a fake voice.
 
@@ -54,6 +55,8 @@ export interface ListenDeps {
 	silence(): void;
 	/** Resolves after ms, or at once when the signal aborts. */
 	sleep(ms: number, signal: AbortSignal): Promise<void>;
+	/** A word was played to its end (a skipped or paused one is not). */
+	heard?(item: ListenItem): void;
 }
 
 export type ListenStatus = 'idle' | 'loading' | 'playing' | 'paused' | 'done';
@@ -67,7 +70,7 @@ export class ListenRunner {
 	phase = $state<ListenPhase>('word');
 	/** The current word once it is ready; null while it loads. */
 	current = $state<PreparedWord | null>(null);
-	/** How many words were played to their end (skipped ones not counted). */
+	/** How many words were played to their end (skipped ones not counted; a new word heard twice counts once). */
 	heard = $state(0);
 
 	readonly items: readonly ListenItem[];
@@ -75,6 +78,7 @@ export class ListenRunner {
 	#options: () => ListenOptions;
 	#abort: AbortController | null = null;
 	#prepared = new Map<number, Promise<PreparedWord | null>>();
+	#heardEntries = new Set<number>();
 	/** The index of a word played to its end whose gap before the next word was cut short by a pause. */
 	#finished: number | null = null;
 
@@ -91,6 +95,7 @@ export class ListenRunner {
 		if (this.status === 'done') {
 			this.index = 0;
 			this.heard = 0;
+			this.#heardEntries.clear();
 		}
 		this.#start();
 	}
@@ -206,8 +211,10 @@ export class ListenRunner {
 			this.current = word;
 			this.status = 'playing';
 			if (!(await this.#playWord(word, signal))) return;
+			this.#deps.heard?.(word.item);
 			// Counted before the gap, and marked finished, so a pause in the gap resumes on the next word.
-			this.heard += 1;
+			this.#heardEntries.add(word.item.entryId);
+			this.heard = this.#heardEntries.size;
 			if (i + 1 >= this.items.length) {
 				this.status = 'done';
 				this.#abort = null;
@@ -243,12 +250,16 @@ export class ListenRunner {
 			clips: word.word.clips,
 			...(word.word.reading ? { reading: word.word.reading } : {})
 		};
+		const intro = word.item.fresh?.step === 'intro';
 		if (!(await step('word', say(wordRequest)))) return false;
-		if (!(await step('answer', wait(options.pause * 1000)))) return false;
+		// A new word is not known yet: its meaning follows at once, and the word is always said again.
+		if (intro) {
+			if (!(await hold(SHORT_GAP_MS))) return false;
+		} else if (!(await step('answer', wait(options.pause * 1000)))) return false;
 		if (word.meaning !== null) {
 			if (!(await step('meaning', say({ text: word.meaning.text, lang: word.meaning.lang })))) return false;
 		}
-		if (options.repeatWord) {
+		if (options.repeatWord || intro) {
 			if (!(await hold(SHORT_GAP_MS))) return false;
 			if (!(await step('again', say(wordRequest)))) return false;
 		}

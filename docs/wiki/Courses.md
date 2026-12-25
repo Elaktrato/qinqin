@@ -12,7 +12,9 @@ each. A server without a course for your language says so.
 - **Base course** first: the language's course along its levels (the courses below).
 - **Specialised courses** after it: shorter courses for one situation or use that mix words, grammar, notes and
   dialogues, such as keigo and business Japanese. They have units and unit tests but no levelled sections, so no
-  section exams and no placement. Each says on its card what it is for and when to start it.
+  section exams and no placement. Every unit is open from the start, so you can go straight to the one you need
+  (the pharmacy unit of a travel course before a trip); inside a unit the lessons still come in order. Each says on
+  its card what it is for and when to start it.
 
 A card shows the course's picture, its title, its one line and where you are (how many units are done, or **Start**).
 Until a course has a picture, its card shows a word for it in large type (敬語, or the language's own name) on a soft
@@ -161,7 +163,8 @@ Every lesson ends with a summary: how many you got right the first time and the 
 A finished word lesson adds a card for each new word to a deck named after the course, and its first review is the
 lesson's check (Good when you got the word right every time, Hard otherwise). So course words never wait behind the
 daily limit for new cards, and from then on they come up in your normal reviews. A word that already had a card
-keeps it. If a lesson is finished offline, it counts at once; its cards are added when you are back online from the
+keeps it; when that card was never reviewed (a word **Listen hands-free** introduced, a Starter word not studied
+yet), the lesson's check is its first review too. If a lesson is finished offline, it counts at once; its cards are added when you are back online from the
 course page (**Add these as cards** under the word count).
 
 ## Unit tests and section exams

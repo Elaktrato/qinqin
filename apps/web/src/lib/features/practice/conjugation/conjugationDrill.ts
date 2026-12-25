@@ -14,7 +14,7 @@ import { drillAppliesTo } from '../applies';
 import { drillGloss, loadRomanceDrillData, romanceSkipped } from '../grammarData/romance';
 import type { DrillContext, DrillDef, DrillItem } from '../types';
 import Question from './Question.svelte';
-import { CONJUGATION_DRILL, conjugationItems, studiedEntryIds, type ConjugationItemData } from './items';
+import { CONJUGATION_DRILL, conjugationItems, drillEntryIds, type ConjugationItemData } from './items';
 import { koreanClassOf, koreanWord } from './korean';
 import { familyLabel, familyLabelOf } from './labels';
 import { tableItems, tableWord, type TableItemData, type TableWord } from './tables';
@@ -22,7 +22,7 @@ import { loadConjugationWords } from './words';
 
 async function japaneseItems({ session, workspace, history }: DrillContext): Promise<DrillItem[]> {
 	const families = enabledFamilies(workspace.settings).filter(isConjugationFamily);
-	const ids = studiedEntryIds(history);
+	const ids = drillEntryIds(history);
 	if (families.length === 0 || ids.length === 0) return [];
 	const words = await loadConjugationWords(session.deps.api, ids);
 	return conjugationItems(ids, words, families, history.drillAnswers ?? []);
@@ -31,7 +31,7 @@ async function japaneseItems({ session, workspace, history }: DrillContext): Pro
 async function tableLanguageItems({ session, workspace, history }: DrillContext): Promise<DrillItem[]> {
 	const language = workspace.language;
 	const families = enabledFamilies(workspace.settings, language);
-	const ids = studiedEntryIds(history);
+	const ids = drillEntryIds(history);
 	if (families.length === 0 || ids.length === 0) return [];
 	// Portuguese and Spanish leave out the verbs their verb-form drill leaves out (said of no person: chover).
 	const romance = await loadRomanceDrillData(language);
@@ -50,7 +50,7 @@ async function tableLanguageItems({ session, workspace, history }: DrillContext)
 async function koreanItems({ session, workspace, history }: DrillContext): Promise<DrillItem[]> {
 	const language = workspace.language;
 	const families = enabledFamilies(workspace.settings, language);
-	const ids = studiedEntryIds(history);
+	const ids = drillEntryIds(history);
 	if (families.length === 0 || ids.length === 0) return [];
 	const data = await loadKoreanDrillData(language);
 	const listed = new Map<string, VerbClass>((data?.verbs ?? []).map((v) => [v.verb, v.class]));

@@ -2,6 +2,7 @@
 // of its own (it inherits `<html lang>`); study text always carries the study language through these helpers, so a
 // screen reader reads it in the right voice and fonts pick the right glyph forms (zh-Hans/zh-Hant/ja).
 
+import { primaryLanguage } from '#lib/languages/primary.ts';
 import { isBracketReading, profileOf } from '#lib/languages/profiles.ts';
 
 export type ScriptVariant = 'original' | 'simplified' | 'traditional';
@@ -82,7 +83,7 @@ export function glossLang(language: string | undefined): string {
 
 /** The `lang` of a word's main reading shown beside it (pinyin for Chinese, kana for Japanese). */
 export function wordReadingLang(language: string | undefined): string | undefined {
-	const primary = (language ?? '').trim().toLowerCase().split('-')[0];
+	const primary = primaryLanguage(language ?? '');
 	if (primary === 'zh') return readingLang('pinyin', language ?? '');
 	if (primary === 'ja') return readingLang('kana', language ?? '');
 	return studyLang(language);

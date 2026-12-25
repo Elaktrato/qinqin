@@ -160,11 +160,95 @@ func Plan(ctx context.Context, db *sql.DB, a *Archive, userID int64) (Report, *M
 		rep.Warnings = append(rep.Warnings, "This backup comes from another account ("+a.Manifest.User.Username+"). Its data replaces everything of "+uname+".")
 	}
 
-	// languages every workspace and book needs
+	missing, err := planLanguages(ctx, db, a, m)
+	if err != nil {
+		return rep, nil, err
+	}
+	for _, code := range missing {
+		rep.Blocking = append(rep.Blocking, "The language "+code+" is not set up on this server.")
+	}
+	sort.Strings(rep.Blocking)
+
+	if m.Entries, err = resolveEntries(ctx, db, a.Entries); err != nil {
+		return rep, nil, err
+	}
+	if err := resolveDicts(ctx, db, a, m); err != nil {
+		return rep, nil, err
+	}
+	ownPresent, ownDropped, err := planSentences(ctx, db, a, m, &rep)
+	if err != nil {
+		return rep, nil, err
+	}
+
+	// rows: cards decide the card id map first, then everything is counted
+	if err := a.Rows(func(r Row) error {
+		if strings.HasPrefix(r.Key, cardKeyPrefix) {
+			m.RegisterCard(r.Key, r.Data)
+		}
+		m.RegisterNote(r)
+		return nil
+	}); err != nil {
+		return rep, nil, err
+	}
+
+	// what comes back, and what does not
+	unres := newUnresolvedSet(a.Entries)
+	rep.Restores.Workspaces = len(a.Workspaces)
+	rep.Restores.Books = len(a.Books)
+	collisions, err := planRows(a, m, &rep, unres)
+	if err != nil {
+		return rep, nil, err
+	}
+	if err := a.Overlays(func(o Overlay) error {
+		if _, ok := m.Entries[o.EntryID]; ok {
+			rep.Restores.Overlays++
+		} else {
+			rep.Unresolved.DroppedRows++
+			unres.note(o.EntryID, false, true, false)
+		}
+		return nil
+	}); err != nil {
+		return rep, nil, err
+	}
+	if collisions > 0 {
+		rep.Blocking = append(rep.Blocking, fmt.Sprintf("%d cards would get the same id on this server, so the backup cannot be restored here as it is.", collisions))
+	}
+	rep.Restores.Sentences = ownPresent
+	rep.Unresolved.DroppedRows += ownDropped
+	rep.Restores.Bookmarks = a.Manifest.Counts["bookmarks"]
+	rep.Restores.Highlights = a.Manifest.Counts["highlights"]
+	rep.Restores.Events = a.Manifest.Counts["events"]
+	// entries that nothing refers to by card/overlay but are unresolved still count
+	for _, e := range a.Entries {
+		if _, ok := m.Entries[e.ID]; !ok {
+			if _, seen := unres.byEntry[e.ID]; !seen {
+				unres.note(e.ID, false, false, false)
+			}
+		}
+	}
+	list := unres.sorted()
+	rep.Unresolved.EntryCount = len(list)
+	rep.Unresolved.Entries = list[:min(len(list), maxListed)]
+
+	if rep.ReidentifiedEvents, err = reidentifiedEvents(ctx, db, a, userID); err != nil {
+		return rep, nil, err
+	}
+	// what is replaced
+	rep.Replaces, err = CurrentCounts(ctx, db, userID)
+	if err != nil {
+		return rep, nil, err
+	}
+	return rep, m, nil
+}
+
+// planLanguages checks the language every workspace and book needs, maps
+// the workspaces and books to themselves (placeholders), and answers the
+// languages this server lacks. A language is usable when it is a
+// compiled-in pack, a registered language or has dictionary entries here
+// (the same sources workspace creation uses).
+func planLanguages(ctx context.Context, db *sql.DB, a *Archive, m *Maps) ([]string, error) {
 	missing := map[string]bool{}
 	langOK := map[string]bool{}
-	// A language is usable when it is a compiled-in pack, a registered language
-	// or has dictionary entries here (the same sources workspace creation uses).
 	checkLang := func(code string) error {
 		if langOK[code] || missing[code] {
 			return nil
@@ -188,48 +272,51 @@ func Plan(ctx context.Context, db *sql.DB, a *Archive, userID int64) (Report, *M
 	}
 	for _, w := range a.Workspaces {
 		if err := checkLang(w.Language); err != nil {
-			return rep, nil, err
+			return nil, err
 		}
 		m.Workspaces[w.ID] = w.ID
 	}
 	for _, b := range a.Books {
 		if err := checkLang(b.Language); err != nil {
-			return rep, nil, err
+			return nil, err
 		}
 		m.Books[b.ID] = b.ID
 	}
+	out := make([]string, 0, len(missing))
 	for code := range missing {
-		rep.Blocking = append(rep.Blocking, "The language "+code+" is not set up on this server.")
+		out = append(out, code)
 	}
-	sort.Strings(rep.Blocking)
+	return out, nil
+}
 
-	// entries
-	var err error
-	if m.Entries, err = resolveEntries(ctx, db, a.Entries); err != nil {
-		return rep, nil, err
-	}
-	// dictionaries by pack id
+// resolveDicts maps the archive's dictionaries by pack id.
+func resolveDicts(ctx context.Context, db *sql.DB, a *Archive, m *Maps) error {
 	for _, d := range a.Dicts {
 		var id int64
 		err := db.QueryRowContext(ctx, `SELECT id FROM dictionaries WHERE pack_id = ? AND deleted_at IS NULL`, d.PackID).Scan(&id)
 		if err == nil {
 			m.Dicts[d.ID] = id
 		} else if !errors.Is(err, sql.ErrNoRows) {
-			return rep, nil, err
+			return err
 		}
 	}
-	// sentences: pack ones by (source pack, new entry, hanzi); own ones follow their entry
+	return nil
+}
+
+// planSentences maps the sentences: pack ones by (source pack, new entry,
+// hanzi); own ones follow their entry. It answers how many own sentences
+// come back and how many are dropped, and counts the unresolved references.
+func planSentences(ctx context.Context, db *sql.DB, a *Archive, m *Maps, rep *Report) (present, dropped int, err error) {
 	ownPresent := map[int64]bool{}
-	ownDropped := 0
 	if err := a.OwnSentences(func(s OwnSentence) error {
 		if _, ok := m.Entries[s.EntryID]; ok {
 			ownPresent[s.ID] = true
 		} else {
-			ownDropped++
+			dropped++
 		}
 		return nil
 	}); err != nil {
-		return rep, nil, err
+		return 0, 0, err
 	}
 	for _, s := range a.SentRefs {
 		if s.Own {
@@ -245,67 +332,98 @@ func Plan(ctx context.Context, db *sql.DB, a *Archive, userID int64) (Report, *M
 			rep.Unresolved.Sentences++
 			continue
 		}
-		rs, err := db.QueryContext(ctx, `SELECT id FROM sentences WHERE source_pack = ? AND entry_id = ? AND hanzi = ? AND user_id IS NULL AND deleted_at IS NULL LIMIT 2`,
-			s.SourcePack, ne, s.Hanzi)
+		id, ok, err := packSentence(ctx, db, s.SourcePack, ne, s.Hanzi)
 		if err != nil {
-			return rep, nil, err
+			return 0, 0, err
 		}
-		var ids []int64
-		for rs.Next() {
-			var id int64
-			if err := rs.Scan(&id); err != nil {
-				rs.Close()
-				return rep, nil, err
-			}
-			ids = append(ids, id)
-		}
-		rs.Close()
-		if len(ids) == 1 {
-			m.Sentences[s.ID] = ids[0]
+		if ok {
+			m.Sentences[s.ID] = id
 		} else {
 			rep.Unresolved.Sentences++
 		}
 	}
+	return len(ownPresent), dropped, nil
+}
 
-	// rows: cards decide the card id map first, then everything is counted
-	if err := a.Rows(func(r Row) error {
-		if strings.HasPrefix(r.Key, cardKeyPrefix) {
-			m.RegisterCard(r.Key, r.Data)
-		}
-		m.RegisterNote(r)
-		return nil
-	}); err != nil {
-		return rep, nil, err
+// packSentence finds the one pack sentence of (pack, entry, hanzi), if
+// exactly one matches.
+func packSentence(ctx context.Context, db *sql.DB, sourcePack string, entryID int64, hanzi string) (int64, bool, error) {
+	rs, err := db.QueryContext(ctx, `SELECT id FROM sentences WHERE source_pack = ? AND entry_id = ? AND hanzi = ? AND user_id IS NULL AND deleted_at IS NULL LIMIT 2`,
+		sourcePack, entryID, hanzi)
+	if err != nil {
+		return 0, false, err
 	}
+	var ids []int64
+	for rs.Next() {
+		var id int64
+		if err := rs.Scan(&id); err != nil {
+			rs.Close()
+			return 0, false, err
+		}
+		ids = append(ids, id)
+	}
+	rs.Close()
+	if len(ids) == 1 {
+		return ids[0], true, nil
+	}
+	return 0, false, nil
+}
 
-	// what comes back, and what does not
-	unres := map[int64]*UnresolvedEntry{}
-	byID := map[int64]EntryRef{}
-	for _, e := range a.Entries {
-		byID[e.ID] = e
+// unresolvedSet collects, per archive entry that does not resolve, what of
+// the user's data it takes with it.
+type unresolvedSet struct {
+	refs    map[int64]EntryRef
+	byEntry map[int64]*UnresolvedEntry
+}
+
+func newUnresolvedSet(entries []EntryRef) *unresolvedSet {
+	u := &unresolvedSet{refs: map[int64]EntryRef{}, byEntry: map[int64]*UnresolvedEntry{}}
+	for _, e := range entries {
+		u.refs[e.ID] = e
 	}
-	note := func(entryID int64, card, overlay, personal bool) {
-		u := unres[entryID]
-		if u == nil {
-			ref := byID[entryID]
-			u = &UnresolvedEntry{Written: ref.Written, Language: ref.Language}
-			unres[entryID] = u
-		}
-		if card {
-			u.Cards++
-		}
-		if overlay {
-			u.Overlays++
-		}
-		if personal {
-			u.Notes++
-		}
+	return u
+}
+
+func (u *unresolvedSet) note(entryID int64, card, overlay, personal bool) {
+	e := u.byEntry[entryID]
+	if e == nil {
+		ref := u.refs[entryID]
+		e = &UnresolvedEntry{Written: ref.Written, Language: ref.Language}
+		u.byEntry[entryID] = e
 	}
-	rep.Restores.Workspaces = len(a.Workspaces)
-	rep.Restores.Books = len(a.Books)
+	if card {
+		e.Cards++
+	}
+	if overlay {
+		e.Overlays++
+	}
+	if personal {
+		e.Notes++
+	}
+}
+
+// sorted lists the unresolved entries by written form, then language.
+func (u *unresolvedSet) sorted() []UnresolvedEntry {
+	list := make([]UnresolvedEntry, 0, len(u.byEntry))
+	for _, e := range u.byEntry {
+		list = append(list, *e)
+	}
+	sort.Slice(list, func(i, j int) bool {
+		if list[i].Written != list[j].Written {
+			return list[i].Written < list[j].Written
+		}
+		return list[i].Language < list[j].Language
+	})
+	return list
+}
+
+// planRows counts the rows that come back and the ones dropped (noting
+// what an unresolved entry takes with it), and answers how many rows would
+// get an id another row already has.
+func planRows(a *Archive, m *Maps, rep *Report, unres *unresolvedSet) (int, error) {
 	taken := map[string]bool{}
 	collisions := 0
-	if err := a.Rows(func(r Row) error {
+	err := a.Rows(func(r Row) error {
 		nr, drop := m.Row(r)
 		if !drop {
 			drop = planDrops(nr)
@@ -330,13 +448,13 @@ func Plan(ctx context.Context, db *sql.DB, a *Archive, userID int64) (Report, *M
 			if isCard {
 				if id, ok := intMember(r.Data, "entryId"); ok {
 					if _, resolved := m.Entries[id]; !resolved {
-						note(id, true, false, false)
+						unres.note(id, true, false, false)
 					}
 				}
 			}
 			if isNote {
 				if _, resolved := m.Entries[noteID]; !resolved {
-					note(noteID, false, false, true)
+					unres.note(noteID, false, false, true)
 				}
 			}
 			return nil
@@ -346,74 +464,30 @@ func Plan(ctx context.Context, db *sql.DB, a *Archive, userID int64) (Report, *M
 			rep.Restores.Cards++
 		}
 		return nil
-	}); err != nil {
-		return rep, nil, err
-	}
-	if err := a.Overlays(func(o Overlay) error {
-		if _, ok := m.Entries[o.EntryID]; ok {
-			rep.Restores.Overlays++
-		} else {
-			rep.Unresolved.DroppedRows++
-			note(o.EntryID, false, true, false)
-		}
-		return nil
-	}); err != nil {
-		return rep, nil, err
-	}
-	if collisions > 0 {
-		rep.Blocking = append(rep.Blocking, fmt.Sprintf("%d cards would get the same id on this server, so the backup cannot be restored here as it is.", collisions))
-	}
-	rep.Restores.Sentences = len(ownPresent)
-	rep.Unresolved.DroppedRows += ownDropped
-	rep.Restores.Bookmarks = a.Manifest.Counts["bookmarks"]
-	rep.Restores.Highlights = a.Manifest.Counts["highlights"]
-	rep.Restores.Events = a.Manifest.Counts["events"]
-	// entries that nothing refers to by card/overlay but are unresolved still count
-	for _, e := range a.Entries {
-		if _, ok := m.Entries[e.ID]; !ok {
-			if _, seen := unres[e.ID]; !seen {
-				note(e.ID, false, false, false)
-			}
-		}
-	}
-	list := make([]UnresolvedEntry, 0, len(unres))
-	for _, u := range unres {
-		list = append(list, *u)
-	}
-	sort.Slice(list, func(i, j int) bool {
-		if list[i].Written != list[j].Written {
-			return list[i].Written < list[j].Written
-		}
-		return list[i].Language < list[j].Language
 	})
-	rep.Unresolved.EntryCount = len(list)
-	rep.Unresolved.Entries = list[:min(len(list), maxListed)]
+	return collisions, err
+}
 
-	// events whose id already belongs to another user get a new ULID on restore
+// reidentifiedEvents counts the events whose id already belongs to another
+// user: they get a new ULID on restore.
+func reidentifiedEvents(ctx context.Context, db *sql.DB, a *Archive, userID int64) (int, error) {
 	st, err := db.PrepareContext(ctx, `SELECT 1 FROM study_events WHERE id = ? AND user_id <> ?`)
 	if err != nil {
-		return rep, nil, err
+		return 0, err
 	}
 	defer st.Close()
-	if err := a.Events(func(e Event) error {
+	n := 0
+	err = a.Events(func(e Event) error {
 		var one int
 		err := st.QueryRowContext(ctx, e.ID, userID).Scan(&one)
 		if err == nil {
-			rep.ReidentifiedEvents++
+			n++
 		} else if !errors.Is(err, sql.ErrNoRows) {
 			return err
 		}
 		return ctx.Err()
-	}); err != nil {
-		return rep, nil, err
-	}
-
-	// what is replaced
-	rep.Replaces, err = CurrentCounts(ctx, db, userID)
-	if err != nil {
-		return rep, nil, err
-	}
-	return rep, m, nil
+	})
+	return n, err
 }
 
 // typedLiveCount adds the user's live typed study rows and journal

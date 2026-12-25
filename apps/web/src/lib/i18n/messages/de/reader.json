@@ -95,7 +95,7 @@
 	"reader.book.highlightsLoading": "Die Markierungen werden noch geladen.",
 	"reader.book.loading": "Buch wird geladen…",
 	"reader.book.loadingChapter": "Kapitel wird geladen…",
-	"reader.book.nextChapter": "Nächstes Kapitel",
+	"reader.book.nextChapterOf": "Nächstes Kapitel ({n} von {count})",
 	"reader.book.original": "Original",
 	"reader.book.photo.alt": "Das Foto, aus dem dieser Text gelesen wurde",
 	"reader.book.photo.hide": "Foto ausblenden",

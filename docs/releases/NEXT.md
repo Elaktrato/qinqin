@@ -28,7 +28,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Listen hands-free.** Flashcards → **Listen hands-free** reads your words out one after the other, the due
   ones first: the word, a pause to answer in your head, then its meaning, read in the language it is written in,
   optionally the word again and an example sentence with its translation. Play, pause and skip from the page or the
-  lock-screen controls; the screen stays on while it plays. Nothing is graded.
+  lock-screen controls; the screen stays on while it plays. Nothing is graded. Each session also introduces 3 new words
+  from your course (or the Starter set; set it to 5 or None): each is heard twice, then left as a new card.
 - **A natural voice for German, English, Spanish, Portuguese and Russian.** Server admin → Packs → Available to
   install now offers Piper voices: Kerstin (female) and Thorsten (male) for German, Cori (female, British) for English,
   Davefx (male) for Spanish, Tugão (female) for European Portuguese, Natasha (female) and Denis (male) for Russian, one
@@ -398,6 +399,23 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   (the course's first units) now get Word Salad, Tone and Cloze cards in Study all, with example sentences from the new
   bundled pack `zh-sentences-tatoeba-chars` (Tatoeba sentences of `zh-sentences-tatoeba` filed under 1,390 characters).
   They still get one Writing card each, and no Reverse, Listening, Dictation or Speaking card.
+
+- **After "I know up to N4", the next step.** Home now offers the next level's words (JLPT N3, HSK 3...) and your
+  place in the course to a learner who told Setup which levels they know, instead of the course from its first sounds.
+  Practice exams open at the level after the one you know (or your last exam's), not at N1.
+- **Specialised courses open every unit.** Travel, culture and business courses no longer lock their units in order:
+  a traveller can go straight to "The pharmacy". Base courses keep their order.
+- **Pictures on new words in courses**, as on Starter cards, when the Pictures aid is on and a picture pack maps the
+  word.
+- **Graded stories in the Reader**: a labelled "Next chapter (2 of 5)" button, and each chapter's harder words in a
+  fold-out list under its title.
+- **der, die, das in the Reader's popup.** A German noun's headword shows its article (das Abteil, der/das Gehalt).
+- **Conjugation for every German learner and for known words.** The conjugation drill also asks about the words you
+  marked known (up to 500), not only the ones on cards. The English-meaning German dictionary (`enwiktionary-de-en`)
+  is built with each verb's conjugation table (10,429 verbs), so German with English meanings gets the drill without
+  the Croatian dictionary once that pack is updated.
+- **Practice exam report**: "Words to add" leaves out the words you marked known and shows a word already on a card
+  as added.
 
 ## Fixes
 

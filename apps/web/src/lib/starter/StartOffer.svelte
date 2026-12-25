@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { primaryLanguage } from '#lib/languages/primary.ts';
 	// Home: "How would you like to start?" for a fresh workspace (v0.11.0 StartOffer board, #358; startOffer.ts
 	// startWays). One choice, one Start: follow the course (#225), the Starter words with Starter mode (#214), find my
 	// place in the course (#224) or declare the levels I know (#74). It took the place of the separate course-start,
@@ -28,8 +29,10 @@
 		clearStartDismissed,
 		dismissStart,
 		isCourseStartDismissed,
+		nextLevelDeck,
 		START_ASKED_KEY,
 		startWays,
+		type NextLevel,
 		type StartWay
 	} from './startOffer';
 	import type { StartOfferSection } from './startOfferSection.svelte.ts';
@@ -49,6 +52,8 @@
 	// The ways a "Not now" took away (every dismissal key ignored): what the edit mode's hidden list brings back.
 	let offered = $state.raw<StartWay[]>([]);
 	let course = $state.raw<{ start: string; placement: string | null } | null>(null);
+	// The next level's deck of a workspace with only declared levels (Setup's "I know up to N4").
+	let nextLevel = $state.raw<NextLevel | null>(null);
 	let choice = $state<string>('');
 	let seq = 0;
 	// The workspace the offer shown is for. While the offer is decided again for the same workspace, it stays as it
@@ -62,6 +67,7 @@
 		ways: StartWay[];
 		offered: StartWay[];
 		course: { start: string; placement: string | null } | null;
+		next?: NextLevel | null;
 	}
 
 	/** show puts up what was decided for workspace `ws` and holds it for the session. */
@@ -69,6 +75,7 @@
 		ways = decided.ways;
 		offered = decided.offered;
 		course = decided.course;
+		nextLevel = decided.next ?? null;
 		shownFor = ws;
 		holdValue(session, 'start-offer', ws, decided);
 	}
@@ -136,11 +143,12 @@
 				ways = held?.ways ?? [];
 				offered = held?.offered ?? [];
 				course = held?.course ?? null;
+				nextLevel = held?.next ?? null;
 				if (!ways.includes(choice as StartWay)) choice = ways[0] ?? '';
 			});
 		}
 		void (async () => {
-			const code = ws.language.toLowerCase().split('-')[0];
+			const code = primaryLanguage(ws.language);
 			const [history, found, sets, schemes] = await Promise.all([
 				quiet(loadStudyHistory(session.study, ws.id), null),
 				on
@@ -165,11 +173,12 @@
 						first === null ? null : courseHref({ view: 'placement', course: found.id, section: first })
 				};
 			}
+			const empty = history.cards.length === 0 && history.courseEvents.length === 0;
+			const list = Array.isArray(schemes) ? schemes : [];
+			const declared = (history.knownDeclared ?? []).some((d) => d.batch.source === 'range');
+			const next = empty && declared ? nextLevelDeck(history.knownDeclared, list, ws.language) : null;
 			const facts = {
-				fresh:
-					history.cards.length === 0 &&
-					(history.known?.length ?? 0) === 0 &&
-					history.courseEvents.length === 0,
+				fresh: empty && (history.known?.length ?? 0) === 0,
 				course: start,
 				courseDismissed: isCourseStartDismissed(storage(), ws.id),
 				starterSet:
@@ -177,22 +186,24 @@
 					starterProfile(ws.language) !== null &&
 					(Array.isArray(sets) ? sets : []).some((s) => s.language === code),
 				starterDismissed: isStarterDismissed(storage(), ws.id),
-				schemes: declarableSchemes(ws.language, Array.isArray(schemes) ? schemes : []).length,
+				schemes: declarableSchemes(ws.language, list).length,
 				placementDismissed: isDismissed(storage(), ws.id),
-				askedInSetup: ws.settings?.[START_ASKED_KEY] === true
+				askedInSetup: ws.settings?.[START_ASKED_KEY] === true,
+				...(empty && declared ? { declared: { next } } : {})
 			};
-			const next = startWays(facts);
+			const chosen = startWays(facts);
 			show(ws.id, {
-				ways: next,
+				ways: chosen,
 				offered: startWays({
 					...facts,
 					courseDismissed: false,
 					starterDismissed: false,
 					placementDismissed: false
 				}),
-				course: start
+				course: start,
+				next
 			});
-			if (!next.includes(choice as StartWay)) choice = next[0] ?? '';
+			if (!chosen.includes(choice as StartWay)) choice = chosen[0] ?? '';
 		})();
 	});
 
@@ -200,7 +211,11 @@
 		course: { label: () => t('app.home.start.course'), sub: () => t('app.home.start.courseSub') },
 		starter: { label: () => t('app.home.start.starter'), sub: () => t('app.home.start.starterSub') },
 		check: { label: () => t('app.home.start.check'), sub: () => t('app.home.start.checkSub') },
-		known: { label: () => t('app.home.start.known'), sub: () => t('app.home.start.knownSub') }
+		known: { label: () => t('app.home.start.known'), sub: () => t('app.home.start.knownSub') },
+		next: {
+			label: () => t('app.home.start.next', { level: nextLevel?.level ?? '' }),
+			sub: () => t('app.home.start.nextSub', { scheme: nextLevel?.scheme ?? '', level: nextLevel?.level ?? '' })
+		}
 	};
 	const options = $derived(ways.map((way) => ({ value: way, label: OPTION[way].label(), sub: OPTION[way].sub() })));
 
@@ -208,6 +223,7 @@
 		if (choice === 'course' && course !== null) void goto(course.start);
 		else if (choice === 'check' && course?.placement) void goto(course.placement);
 		else if (choice === 'known') void goto('/settings?tab=known#known');
+		else if (choice === 'next' && nextLevel !== null) void goto(nextLevel.href);
 	}
 
 	// "Not now", and × in Home's edit mode (#493): the same keys, so either one hides it and the other agrees.
@@ -215,7 +231,7 @@
 		const ws = workspace;
 		if (!ws) return;
 		dismissStart(storage(), ws.id, course !== null);
-		show(ws.id, { ways: [], offered, course });
+		show(ws.id, { ways: [], offered, course, next: nextLevel });
 	}
 
 	// Back from the edit mode's hidden list (#493): every "Not now" of this workspace goes.
@@ -223,7 +239,7 @@
 		const ws = workspace;
 		if (!ws || offered.length === 0) return;
 		clearStartDismissed(storage(), ws.id);
-		show(ws.id, { ways: offered, offered, course });
+		show(ws.id, { ways: offered, offered, course, next: nextLevel });
 		if (!offered.includes(choice as StartWay)) choice = offered[0] ?? '';
 	}
 

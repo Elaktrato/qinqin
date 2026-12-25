@@ -29,6 +29,7 @@
 	import { scriptedExam } from './examScript';
 	import { clearRunning, examStorage, loadRunning, saveRunning, secondsLeft, type RunningExam } from './running';
 	import { missedQuestions } from './report';
+	import { defaultExamPack } from './level';
 	import ExamHome from './ExamHome.svelte';
 	import ExamStart from './ExamStart.svelte';
 	import ExamRun from './ExamRun.svelte';
@@ -47,6 +48,9 @@
 	// The running exam is in storage: when it is gone from there, another tab handed it in or dropped it.
 	let persisted = false;
 	let full = $state.raw<ReadonlyMap<string, ExamPack>>(new Map());
+	// The scopes of the learner's known-mark declarations ("JLPT words (approximate) · ≈ N4"): the home opens on the
+	// level after the one declared known (./level.ts).
+	let declared = $state.raw<readonly string[]>([]);
 	let error = $state('');
 	let seq = 0;
 
@@ -55,6 +59,7 @@
 		const mine = ++seq;
 		packs = null;
 		history = null;
+		declared = [];
 		error = '';
 		handInError = '';
 		// A local, so the effect depends on the workspace only (reading `running` back would loop).
@@ -74,7 +79,9 @@
 		}, failed);
 		loadStudyHistory(session.study, ws.id).then((h) => {
 			// Merged with what a hand-in meanwhile added: the snapshot may be older than its event.
-			if (mine === seq) history = mergeHistory(examHistory(h.examEvents ?? []), history);
+			if (mine !== seq) return;
+			history = mergeHistory(examHistory(h.examEvents ?? []), history);
+			declared = (h.knownDeclared ?? []).map((d) => d.batch.scope);
 		}, failed);
 	});
 
@@ -117,9 +124,17 @@
 		return { exams, notes: new Map([...loaded.notes, ...current.notes]) };
 	}
 
-	// The level the home shows (a tab per pack), the first by default.
+	// The level the home shows (a tab per pack): the one picked, else the learner's own level (./level.ts).
 	let selected = $state<string | null>(null);
-	const homePack = $derived(packs?.find((p) => p.packId === selected) ?? packs?.[0] ?? null);
+	const lastPack = $derived(
+		history === null || history.exams.length === 0
+			? null
+			: history.exams.reduce((a, b) => (b.ts > a.ts ? b : a)).pack
+	);
+	const ownLevel = $derived(packs === null ? null : defaultExamPack(packs, { lastPack, declared }));
+	const homePack = $derived(
+		packs?.find((p) => p.packId === selected) ?? packs?.find((p) => p.packId === ownLevel) ?? packs?.[0] ?? null
+	);
 	const record = $derived(
 		route.view === 'examReport' || route.view === 'examPrint'
 			? (history?.exams.find((e) => e.id === route.id) ?? null)

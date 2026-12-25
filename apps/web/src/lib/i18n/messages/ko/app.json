@@ -88,6 +88,8 @@
 	"app.home.start.known": "이미 조금 알아요",
 	"app.home.start.knownSub": "아는 급을 표시해요.",
 	"app.home.start.later": "나중에",
+	"app.home.start.next": "다음으로 {level} 공부하기",
+	"app.home.start.nextSub": "{scheme} {level} 단어예요. 아는 레벨의 다음 레벨이에요.",
 	"app.home.start.starter": "가장 유용한 단어로 시작",
 	"app.home.start.starterSub": "스타터 모드로 시작하는 작은 덱이에요.",
 	"app.home.start.title": "어떻게 시작할까요?",

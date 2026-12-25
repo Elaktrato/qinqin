@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { primaryLanguage } from '#lib/languages/primary.ts';
 	// The entry page's Forms section: a word's inflection tables from its dictionary attrs
 	// (docs/contracts/inflection/tables.json): a noun's declension (case rows, singular and plural columns; a Russian
 	// adjective's gender and plural columns with its short form as the last row), a verb's conjugation (one small table
@@ -98,7 +99,7 @@
 		'masculine-plural': () => t('entry.inflection.number.masculinePlural'),
 		'feminine-plural': () => t('entry.inflection.number.femininePlural')
 	};
-	const primary = $derived(language.toLowerCase().split('-')[0]);
+	const primary = $derived(primaryLanguage(language));
 	const russian = $derived(primary === 'ru');
 	// Portuguese labels name the tense as Portugal's grammar does (#736): its present, future and imperative have labels
 	// of their own, so German and Russian tables keep theirs.

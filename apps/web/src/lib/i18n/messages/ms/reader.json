@@ -95,7 +95,7 @@
 	"reader.book.highlightsLoading": "Serlahan masih dimuatkan.",
 	"reader.book.loading": "Memuatkan buku…",
 	"reader.book.loadingChapter": "Memuatkan bab…",
-	"reader.book.nextChapter": "Bab seterusnya",
+	"reader.book.nextChapterOf": "Bab seterusnya ({n} daripada {count})",
 	"reader.book.original": "Asal",
 	"reader.book.photo.alt": "Foto sumber teks ini",
 	"reader.book.photo.hide": "Sembunyikan foto",

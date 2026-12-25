@@ -52,14 +52,16 @@ test('Home offers it on an empty workspace; a range is confirmed, written as one
 	await expect(page.getByText('Declaration undone.')).toBeVisible();
 	await expect.poll(async () => (await marks(learner)).length).toBe(0);
 
-	// The workspace has nothing again, but a marked workspace is no longer offered: re-mark, then Home.
+	// Re-marked, Home asks only what comes after the declared levels (usability run 2): Level 2 is the list's last, so
+	// no next level's deck, only the place in the course; neither the course from its start nor the levels again.
 	await page.getByRole('button', { name: 'Mark as known' }).click();
 	await page.getByRole('button', { name: 'Yes, mark them' }).click();
 	await expect.poll(async () => (await marks(learner)).length).toBe(3);
 	await page.goto('/');
 	await expect(page.getByRole('heading', { level: 1, name: 'Home' })).toBeAttached();
-	await expect(page.getByRole('region', { name: 'Your streak' })).toBeVisible();
-	await expect(page.getByTestId('start-offer')).toHaveCount(0);
+	const after = page.getByTestId('start-offer');
+	await expect(after.getByRole('radio')).toHaveCount(1);
+	await expect(after.getByRole('radio', { name: /^Find my level first/ })).toBeVisible();
 });
 
 test('the placement test proposes a level and writes nothing until it is confirmed', async ({ page, learner }) => {

@@ -1,5 +1,5 @@
 // The words and voices of hands-free listening: the workspace's reviewed cards with their schedules, picked by
-// playlist.ts; each word made ready (its entry, recordings, meaning and sentence) just before it plays; and what one
+// playlist.ts (the new words it may introduce are read apart: newWords.ts); each word made ready (its entry, recordings, meaning and sentence) just before it plays; and what one
 // step says, through the session's shared player and its voice order (recording, AI voice, the server's natural
 // voice, the device voice: lib/audio/player.ts).
 

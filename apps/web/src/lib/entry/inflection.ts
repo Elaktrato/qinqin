@@ -5,6 +5,7 @@
 // server/tools/portuguesepacks write. Whatever does not parse is no table; unknown members, cases, slots and non-string
 // forms are skipped, so a newer pack never breaks an older app.
 
+import { primaryLanguage } from '#lib/languages/primary.ts';
 import { stripStress } from '#lib/languages/stress.ts';
 
 /**
@@ -248,7 +249,7 @@ const PRONOUN_LISTS: Readonly<Record<string, Readonly<Partial<Record<Person, str
 
 /** pronounsOf: the pronoun list of a study language (its primary subtag); empty for a language without one. */
 export function pronounsOf(language: string): Readonly<Partial<Record<Person, string>>> {
-	return PRONOUN_LISTS[language.toLowerCase().split('-')[0] ?? ''] ?? {};
+	return PRONOUN_LISTS[primaryLanguage(language)] ?? {};
 }
 
 /**
@@ -262,7 +263,7 @@ const IMPERATIVE_PRONOUNS: Readonly<Record<string, Readonly<Partial<Record<Perso
 
 /** imperativePronounsOf: the pronoun shown beside each imperative form of a study language. */
 export function imperativePronounsOf(language: string): Readonly<Partial<Record<Person, string>>> {
-	const primary = language.toLowerCase().split('-')[0] ?? '';
+	const primary = primaryLanguage(language);
 	return { ...pronounsOf(language), ...IMPERATIVE_PRONOUNS[primary] };
 }
 
@@ -274,7 +275,7 @@ const FOLDED_PERSONS: Readonly<Record<string, readonly Person[]>> = { pt: ['2p']
 
 /** foldedPersonsOf: the persons a study language's tables fold; empty for a language without. */
 export function foldedPersonsOf(language: string): readonly Person[] {
-	return FOLDED_PERSONS[language.toLowerCase().split('-')[0] ?? ''] ?? [];
+	return FOLDED_PERSONS[primaryLanguage(language)] ?? [];
 }
 
 /**
@@ -320,7 +321,7 @@ const VERB_NOTES: Readonly<Record<string, VerbNotes>> = {
 };
 
 function notesOf(language: string): VerbNotes | undefined {
-	return VERB_NOTES[language.toLowerCase().split('-')[0] ?? ''];
+	return VERB_NOTES[primaryLanguage(language)];
 }
 
 /** The written form of a headword for the lists: no stress marks, lower case. */
