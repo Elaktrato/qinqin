@@ -1013,7 +1013,8 @@ treffen*, 打电话, 電話を切る; `docs/contracts/collocations/`) come from 
   holds the word (*eine Entscheidung treffen*, *Kaffee trinken*), under the word and, when the partner has a German
   entry, under the partner. Names, places and lists of function words are left out.
 
-The build of 2026-12-25 kept about 10,000 Chinese phrases for 6,200 words and 9,000 Japanese phrases for 3,500 words.
+The build of 2026-12-25 kept about 9,600 Chinese, 9,000 Japanese and 193,000 German rows (a phrase counts once under
+its word and once more under its partner when that is a word of the source).
 Each pack's report (in the workflow's log) counts what was kept and dropped and why, with a sample. Russian, Spanish
 and Portuguese have no pack yet: English Wiktionary's short examples of them are too few and too noisy.
 
