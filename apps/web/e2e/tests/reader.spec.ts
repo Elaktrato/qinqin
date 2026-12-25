@@ -122,7 +122,8 @@ test.describe('on a phone', () => {
 		await bar.getByRole('button', { name: 'Explain' }).tap();
 		const sheet = page.getByRole('dialog', { name: 'Explain this sentence' });
 		await expect(sheet).toBeVisible();
-		await expect(sheet.getByText('私は水を飲みます。', { exact: true })).toBeVisible();
+		// The sentence heads the sheet (the fake's one word repeats it in the list below).
+		await expect(sheet.getByRole('paragraph').filter({ hasText: /^私は水を飲みます。$/ })).toBeVisible();
 		await expect(sheet).toContainText('Fake translation (en)');
 		await expect(sheet).toContainText('Written by');
 		await expect(bar).toBeHidden();
