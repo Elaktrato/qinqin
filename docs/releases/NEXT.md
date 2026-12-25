@@ -20,6 +20,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   with the American IPA beside the British one, English definitions, German and Croatian meanings, and a form index
   that leads *went* to *go*. Built from English and German Wiktionary (CC BY-SA 4.0); install them under Server admin →
   Packs.
+- **Words that go together.** Chinese, Japanese and German entries show the word's typical phrases (打电话,
+  電話を切る, *eine Entscheidung treffen*) with the partner in bold, and Practice gets a drill that hides one part of
+  a phrase and asks for it. The phrases come from Wiktionary and JMdict (CC BY-SA 4.0). Run `qinqin seed` once after
+  the update (Docker: `docker compose exec qinqin qinqin seed`) to install the collocation packs.
 - **Word families on the entry page.** German, Russian, Spanish and Portuguese words show the words made from the
   same root (*Fahrer*: *fahren*, *Fahrt*, *Abfahrt*, *Fahrzeug*...), the most frequent first, each with its meaning
   and a link, so one word helps you learn several. The links come from English Wiktionary (CC BY-SA 4.0). Run

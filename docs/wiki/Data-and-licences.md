@@ -995,6 +995,32 @@ To refresh them: run the workflow (Actions, or label a pull request `family-pack
 of `family-packs-release` to the data release it names and commit its pin lines ([Refreshing a remote
 pack](#refreshing-a-remote-pack)).
 
+## Words that go together (Wiktionary, JMdict)
+
+The phrases under **Words that go together** on the entry page and in the collocation drill (*eine Entscheidung
+treffen*, 打电话, 電話を切る; `docs/contracts/collocations/`) come from the collocation packs `zh-collocations`,
+`ja-collocations` and `de-collocations` (remote packs, CC BY-SA 4.0). The `collocation-packs` workflow builds them with
+`go run ./tools/collocationpacks build --language <code> --input <file>`:
+
+- **Chinese** from kaikki.org's extract of English Wiktionary's Chinese entries (https://kaikki.org/dictionary/Chinese/):
+  a short usage example of a word (at most 8 characters, two pinyin words, the word at its start or end) is a phrase,
+  the rest of it the partner (解决问题 under 问题 and under 解决). Sentences, dialect examples, idioms written as one
+  word and names (capitalised pinyin) are left out.
+- **Japanese** from JMdict: an expression made of a noun, を, が or に and a verb that are both JMdict words (電話を切る,
+  気が合う), under the noun and under the verb, with its reading and first English meaning. Some of them are idioms.
+- **German** from German Wiktionary's "Charakteristische Wortkombinationen" sections, read from the pages-articles dump
+  (https://dumps.wikimedia.org/dewiktionary/; kaikki.org's German extract does not carry them): each combination that
+  holds the word (*eine Entscheidung treffen*, *Kaffee trinken*), under the word and, when the partner has a German
+  entry, under the partner. Names, places and lists of function words are left out.
+
+The build of 2026-12-25 kept about 10,000 Chinese phrases for 6,200 words and 9,000 Japanese phrases for 3,500 words.
+Each pack's report (in the workflow's log) counts what was kept and dropped and why, with a sample. Russian, Spanish
+and Portuguese have no pack yet: English Wiktionary's short examples of them are too few and too noisy.
+
+To refresh them: run the workflow (Actions, or label a pull request `collocation-packs`), read the reports and samples,
+upload the zips of `collocation-packs-release` to the data release it names and commit its pin lines ([Refreshing a
+remote pack](#refreshing-a-remote-pack)).
+
 ## Historical character forms (Wikimedia Commons)
 
 The oracle bone, bronze, seal and clerical script drawings under a character's origin (#312) come from Wikimedia Commons' [Ancient Chinese characters project](https://commons.wikimedia.org/wiki/Commons:Ancient_Chinese_characters_project). The licence of each Commons file is its own, so it is read from the file's own page when a snapshot is taken: only public domain, CC0, CC BY and CC BY-SA 2.0-4.0 files are kept, each with its author, licence and file page in `forms.tsv`, and the app shows that credit with the drawing. The pack `glyph-forms` is a remote pack, versioned by the snapshot date; its `ATTRIBUTION.md` counts the drawings by licence and lists what was left out and why, and `REPORT.md` gives the coverage of HSK 1-4 and JLPT N5-N3. Format and route: `docs/contracts/glyph-forms/`. Details: `docs/sources.md`, "Historical character forms".

@@ -58,7 +58,11 @@ dictionary rebuild:
   is made from, with their match keys (lower case, ё as е). The server walks them per entry
   (`docs/contracts/families/`).
 
-Origins, historical forms and word families build no data package: the server answers their routes.
+- **Words that go together** (`collocation_packs`, `collocations`, migration 151): one row per phrase of a pack, the
+  word, the phrase, its partner, reading and meaning, with the match keys of the word and the partner (lower case, ё
+  as е). The server reads them per entry and for the collocation drill (`docs/contracts/collocations/`).
+
+Origins, historical forms, word families and words that go together build no data package: the server answers their routes.
 
 ## Importers
 

@@ -182,6 +182,18 @@ out. The families come from English Wiktionary's etymologies and "Derived terms"
 surprise (*Zeitung* sits in the family of *Zeit*, which is right, if not obvious). The section needs a connection and a
 signed-in account, and shows nothing when the server has no word family pack for the language.
 
+### Words that go together
+
+For Chinese, Japanese and German words the entry page shows **Words that go together**: the word's typical phrases,
+so you learn which words it is used with (*Entscheidung*: *eine Entscheidung treffen*, *eine falsche Entscheidung*;
+电话: 打电话, 接电话; 電話: 電話を切る, 電話をかける). The partner of each phrase is in bold, with the phrase's reading and
+meaning where the data has them; twelve show at first and up to 40 behind **Show n more**, with the count and the credit
+of the data. The phrases come from English Wiktionary's usage examples (Chinese), JMdict's expressions (Japanese) and
+German Wiktionary's "Charakteristische Wortkombinationen" (German) ([Data and licences](Data-and-licences#words-that-go-together-wiktionary-jmdict));
+they were picked by a program and may hold a stray idiom. The section needs a connection and a signed-in account, and
+shows nothing when the server has no collocation pack for the language. The [collocation drill](Practice-and-drills#words-that-go-together)
+practises them.
+
 ## AI examples
 
 A word with fewer than three example sentences (or with AI examples waiting for you) shows **AI examples** under its examples. Pick **Your level** (Beginner, Elementary, Intermediate or Advanced; it starts at the level you used last) and press **Generate examples**: your AI provider writes up to five sentences at that level, each with a reading (pinyin or kana) and an English translation. It uses the key and provider you set in [Settings → AI](Journal-and-AI#setting-up-a-provider), with the journal's limits (30 calls an hour, one at a time); without a key the panel links to Settings → AI. Only the word, its meanings and the examples it already has (sentences you saved yourself among them) are sent.
