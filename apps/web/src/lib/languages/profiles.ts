@@ -112,6 +112,13 @@ export interface LanguageProfile {
 	 * particle. Empty elsewhere.
 	 */
 	separableParticles: readonly string[];
+	/**
+	 * The language writes a word cut short before a vowel with an apostrophe joined to the next word (Italian l'uomo,
+	 * dell'acqua; French l'homme, qu'il) or ends a word with one (Italian po'): an apostrophe after a letter belongs to
+	 * the word a lookup sends (lookupWindow.ts), and the server reads the pieces up to each apostrophe (lemma/README.md,
+	 * "Elided words").
+	 */
+	elision: boolean;
 }
 
 /** German's separable verb particles (aufstehen, zurückgeben, kennenlernen); the inseparable prefixes are left out. */
@@ -291,7 +298,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		clitics: {},
 		ipa: false,
 		hanja: false,
-		separableParticles: []
+		separableParticles: [],
+		elision: false
 	},
 	{
 		code: 'ja',
@@ -315,7 +323,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		clitics: {},
 		ipa: false,
 		hanja: false,
-		separableParticles: []
+		separableParticles: [],
+		elision: false
 	},
 	{
 		code: 'es',
@@ -339,7 +348,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		clitics: ES_CLITICS,
 		ipa: true,
 		hanja: false,
-		separableParticles: []
+		separableParticles: [],
+		elision: false
 	},
 	{
 		code: 'de',
@@ -363,7 +373,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		clitics: {},
 		ipa: false,
 		hanja: false,
-		separableParticles: DE_PARTICLES
+		separableParticles: DE_PARTICLES,
+		elision: false
 	},
 	{
 		code: 'ko',
@@ -387,7 +398,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		clitics: {},
 		ipa: false,
 		hanja: true,
-		separableParticles: []
+		separableParticles: [],
+		elision: false
 	},
 	{
 		code: 'ru',
@@ -411,7 +423,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		clitics: {},
 		ipa: false,
 		hanja: false,
-		separableParticles: []
+		separableParticles: [],
+		elision: false
 	},
 	{
 		code: 'pt',
@@ -435,7 +448,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		clitics: PT_CLITICS,
 		ipa: true,
 		hanja: false,
-		separableParticles: []
+		separableParticles: [],
+		elision: false
 	},
 	{
 		code: 'lt',
@@ -459,7 +473,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		clitics: {},
 		ipa: false,
 		hanja: false,
-		separableParticles: []
+		separableParticles: [],
+		elision: false
 	},
 	{
 		code: 'ms',
@@ -483,7 +498,33 @@ export const PROFILES: readonly LanguageProfile[] = [
 		clitics: {},
 		ipa: false,
 		hanja: false,
-		separableParticles: []
+		separableParticles: [],
+		elision: false
+	},
+	{
+		code: 'it',
+		script: 'latin',
+		readings: [],
+		romanisations: [],
+		segmentation: 'spaces',
+		tones: false,
+		strokes: false,
+		kana: false,
+		variants: false,
+		cardKinds: PLAIN_KINDS,
+		practiceModes: ['decks', 'levels'],
+		writingSystems: [],
+		folding: ['diacritics'],
+		genderAid: 'grammar',
+		wordCounts: true,
+		translation: true,
+		compounds: false,
+		grammarDrills: [],
+		clitics: {},
+		ipa: true,
+		hanja: false,
+		separableParticles: [],
+		elision: true
 	},
 	{
 		code: 'en',
@@ -507,7 +548,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		clitics: {},
 		ipa: true,
 		hanja: false,
-		separableParticles: []
+		separableParticles: [],
+		elision: false
 	},
 	{
 		code: '*',
@@ -531,7 +573,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		clitics: {},
 		ipa: false,
 		hanja: false,
-		separableParticles: []
+		separableParticles: [],
+		elision: false
 	}
 ];
 
