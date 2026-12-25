@@ -49,7 +49,8 @@ test('the year in review counts the days, and its chart and calendar switch and 
 	await expect(calendar).toHaveAttribute('aria-valuenow', String(today));
 	await calendar.focus();
 	await page.keyboard.press('ArrowDown');
-	await expect(calendar).toHaveAttribute('aria-valuenow', String(today - 1));
+	// On Jan 1 there is no day before today: the pick stays.
+	await expect(calendar).toHaveAttribute('aria-valuenow', String(Math.max(1, today - 1)));
 	await expect(calendar).toHaveAttribute('aria-valuetext', /: /);
 	await page.keyboard.press('PageUp');
 	await expect(calendar).toHaveAttribute('aria-valuenow', String(today));
