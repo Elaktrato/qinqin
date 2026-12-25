@@ -10,8 +10,6 @@
 	import { useSession } from '#lib/context/context.ts';
 	import { webIndexedDB } from '#lib/context/deps.ts';
 	import { getLanguage, t } from '#lib/i18n/index.ts';
-	import { hasInWordReadings } from '#lib/languages/profiles.ts';
-	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import { pageTitle } from '#lib/routing/pageTitle.ts';
 	import { Button, PageHead, SearchField, SectionHeading, Skeleton, StateNote } from '#lib/ui/index.ts';
 	import { courseHref } from '../route';
@@ -37,7 +35,6 @@
 	const workspace = session.workspaces.current;
 	const language = workspace?.language ?? '';
 	const ui = getLanguage();
-	const roman = useRomanisation();
 	const deviceVoice = readAudioSettings(workspace?.settings as Record<string, unknown> | undefined).deviceVoice;
 	const store = phraseClipStore(webIndexedDB());
 
@@ -53,6 +50,11 @@
 	let keepCount = $state(0);
 	let keepStopped = $state(false);
 	let cancelKeep = false;
+	// This view is gone (CoursesPage mounts a new one for each situation): nothing may answer into it any more.
+	let gone = false;
+	// Each kept-clip load counts; only the latest may answer.
+	let loads = 0;
+	const live = (): boolean => !gone && session.alive;
 
 	const current = $derived(
 		book !== null && situation !== null && isSituation(situation)
@@ -64,29 +66,27 @@
 	const canKeep = $derived(session.naturalVoice.usable(language));
 	const situationTitle = (id: SituationId): string => t(SITUATION_TITLES[id]);
 
-	function readingOf(p: Phrase): string {
-		return hasInWordReadings(language) ? '' : roman.text(p.reading, language);
-	}
-
 	function show(list: readonly Phrase[], at: number): void {
 		showList = list;
 		showAt = at;
 	}
 
+	// setKept keeps the URL of a clip already kept (a play of it goes on) and revokes only those of clips now gone.
 	function setKept(clips: Map<string, Blob>): void {
-		for (const url of kept.values()) URL.revokeObjectURL(url);
 		const next = new Map<string, string>();
-		for (const [text, blob] of clips) next.set(text, URL.createObjectURL(blob));
+		for (const [text, blob] of clips) next.set(text, kept.get(text) ?? URL.createObjectURL(blob));
+		for (const [text, url] of kept) if (!next.has(text)) URL.revokeObjectURL(url);
 		kept = next;
 	}
 
 	async function loadKept(): Promise<void> {
 		if (current === null) return;
+		const load = ++loads;
 		const clips = await store.getMany(
 			language,
 			current.phrases.map((p) => p.text)
 		);
-		if (session.alive) setKept(clips);
+		if (live() && load === loads) setKept(clips);
 	}
 
 	async function keepAudio(): Promise<void> {
@@ -107,9 +107,12 @@
 					return null;
 				}
 			},
-			(n) => (keepCount = n),
-			() => cancelKeep || !session.alive
+			(n) => {
+				if (live()) keepCount = n;
+			},
+			() => cancelKeep || !live()
 		);
+		if (!live()) return;
 		keeping = false;
 		keepStopped = result.end === 'stopped';
 		await loadKept();
@@ -121,6 +124,7 @@
 			language,
 			current.phrases.map((p) => p.text)
 		);
+		if (!live()) return;
 		keepCount = 0;
 		await loadKept();
 	}
@@ -132,24 +136,25 @@
 			.then(async (list) => {
 				const info = list.find((p) => p.packId === `${language}-phrasebook`) ?? list[0];
 				if (info === undefined) {
-					if (session.alive) status = 'none';
+					if (live()) status = 'none';
 					return;
 				}
 				const full = await getPhrasebook(info.packId);
-				if (!session.alive) return;
+				if (!live()) return;
 				book = full;
 				status = full === null ? 'none' : 'ready';
 				if (full !== null) {
 					await loadKept();
-					keepCount = kept.size;
+					if (live()) keepCount = kept.size;
 				}
 			})
 			.catch(() => {
-				if (session.alive) status = 'error';
+				if (live()) status = 'error';
 			});
 	});
 
 	onDestroy(() => {
+		gone = true;
 		cancelKeep = true;
 		for (const url of kept.values()) URL.revokeObjectURL(url);
 	});
@@ -296,7 +301,7 @@
 </div>
 
 {#if showAt !== null}
-	<ShowThis phrases={showList} bind:at={showAt} {language} reading={readingOf} onclose={() => (showAt = null)} />
+	<ShowThis phrases={showList} bind:at={showAt} {language} onclose={() => (showAt = null)} />
 {/if}
 
 <style>

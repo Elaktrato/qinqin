@@ -9,7 +9,7 @@ import (
 
 // phrasebookPackBody is one installed phrasebook pack as GET /api/phrasebooks serves it: its credits, its content
 // hash (the app keeps the phrasebook offline and refreshes it when the hash changes), its explanation languages and
-// how many phrases it holds. Phrases 0 and no translations: a stored file this server cannot read.
+// how many phrases it holds. The counts are recorded at import, so the list reads no phrasebook.
 type phrasebookPackBody struct {
 	PackID       string   `json:"packId"`
 	Name         string   `json:"name"`
@@ -24,18 +24,15 @@ type phrasebookPackBody struct {
 	Phrases      int      `json:"phrases"`
 }
 
-func phrasebookPackBodyOf(p phrasebooks.Pack, f *phrasebooks.File) phrasebookPackBody {
-	b := phrasebookPackBody{PackID: p.ID, Name: p.Name, Version: p.Version, Language: p.Language, License: p.License,
-		Attribution: p.Attribution, Notice: p.Notice, Hash: p.Hash, Translations: []string{}}
-	if f != nil {
-		b.Mark, b.Translations, b.Phrases = f.Mark, f.Translations, f.Count()
-	}
-	return b
+func phrasebookPackBodyOf(p phrasebooks.Pack) phrasebookPackBody {
+	return phrasebookPackBody{PackID: p.ID, Name: p.Name, Version: p.Version, Language: p.Language, License: p.License,
+		Attribution: p.Attribution, Notice: p.Notice, Hash: p.Hash, Mark: p.Mark, Translations: p.Translations,
+		Phrases: p.Phrases}
 }
 
 // handleListPhrasebooks serves GET /api/phrasebooks?language=: the installed phrasebook packs of the language, or of
 // every language without one, by pack id, each with its credits, content hash, explanation languages and phrase
-// count. Public, like the other pack lists: the Sources page credits them.
+// count, from the registry rows alone. Public, like the other pack lists: the Sources page credits them.
 func (s *dictAPI) handleListPhrasebooks(w http.ResponseWriter, r *http.Request) {
 	list, err := phrasebooks.List(r.Context(), s.db, r.URL.Query().Get("language"))
 	if err != nil {
@@ -43,16 +40,8 @@ func (s *dictAPI) handleListPhrasebooks(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 	out := make([]phrasebookPackBody, 0, len(list))
-	for _, meta := range list {
-		p, err := phrasebooks.Get(r.Context(), s.db, meta.ID)
-		if errors.Is(err, phrasebooks.ErrNotFound) {
-			continue // uninstalled meanwhile
-		}
-		if err != nil {
-			writeInternal(w, r, err)
-			return
-		}
-		out = append(out, phrasebookPackBodyOf(p, p.File))
+	for _, p := range list {
+		out = append(out, phrasebookPackBodyOf(p))
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"packs": out})
 }
@@ -81,5 +70,5 @@ func (s *dictAPI) handlePhrasebook(w http.ResponseWriter, r *http.Request) {
 	if p.File != nil {
 		situations = p.File.Situations
 	}
-	writeJSON(w, http.StatusOK, phrasebookBody{phrasebookPackBody: phrasebookPackBodyOf(p, p.File), Situations: situations})
+	writeJSON(w, http.StatusOK, phrasebookBody{phrasebookPackBody: phrasebookPackBodyOf(p), Situations: situations})
 }

@@ -4,11 +4,14 @@
 	// while it is open; the arrows (and the arrow keys) go to the situation's previous and next phrase; Escape, the
 	// back button and Close end it, and focus returns to where it was (lib/ui/modal.ts).
 	import { onDestroy } from 'svelte';
+	import StressedText from '#lib/components/StressedText.svelte';
 	import { getLanguage, t } from '#lib/i18n/index.ts';
 	import { studyLang } from '#lib/i18n/lang.ts';
 	import { isImeKey } from '#lib/ui/ime.ts';
 	import { modal, wrapTab } from '#lib/ui/modal.ts';
 	import { IconButton } from '#lib/ui/index.ts';
+	import { hasInWordReadings } from '#lib/languages/profiles.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import { keepAwake } from '#lib/native/awake.ts';
 	import { readingTag } from '../uiText';
 	import { textIn, type Phrase } from './data';
@@ -17,21 +20,21 @@
 		phrases,
 		at = $bindable(),
 		language,
-		reading,
 		onclose
 	}: {
 		phrases: readonly Phrase[];
 		at: number;
 		language: string;
-		/** The phrase's reading as the learner's romanisation setting shows it ('' for none). */
-		reading: (p: Phrase) => string;
 		onclose: () => void;
 	} = $props();
 
 	const ui = getLanguage();
 	const lang = $derived(studyLang(language) ?? language);
 	const phrase = $derived(phrases[at]);
-	const shownReading = $derived(phrase ? reading(phrase) : '');
+	const roman = useRomanisation();
+	const inWord = $derived(hasInWordReadings(language));
+	// The reading as the learner's romanisation setting shows it; none where it is drawn in the word (Russian stress).
+	const shownReading = $derived(phrase && !inWord ? roman.text(phrase.reading, language) : '');
 	let dialog = $state<HTMLDialogElement>();
 	const release = keepAwake();
 	onDestroy(release);
@@ -72,7 +75,9 @@
 		<div class="bar">
 			<IconButton class="close" icon="close" label={t('courses.phrasebook.close')} onclick={onclose} />
 		</div>
-		<p class="big" {lang} aria-live="polite">{phrase.text}</p>
+		<p class="big" {lang} aria-live="polite">
+			{#if inWord}<StressedText text={phrase.text} stressed={phrase.reading} />{:else}{phrase.text}{/if}
+		</p>
 		<div class="mine">
 			{#if shownReading}<p class="reading" lang={readingTag(shownReading, language)}>{shownReading}</p>{/if}
 			<p class="translation">{textIn(phrase.translation, ui)}</p>

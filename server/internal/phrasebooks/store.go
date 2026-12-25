@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 	"sync"
 
 	"qinqin/internal/dbx"
@@ -80,6 +81,8 @@ func Import(ctx context.Context, sqlDB *sql.DB, p pack.Pack) (Result, error) {
 	defer tx.Rollback()
 	_, changed, err := pack.UpsertRegistry(ctx, tx, pack.Registry{Table: "phrasebook_packs", PackID: m.ID, Stamp: pack.Now(),
 		Columns: pack.ManifestColumns(m, pack.Column{Name: "language", Value: m.Language},
+			pack.Column{Name: "mark", Value: f.Mark}, pack.Column{Name: "translations", Value: strings.Join(f.Translations, ",")},
+			pack.Column{Name: "phrase_count", Value: f.Count()},
 			pack.Column{Name: "phrasebook_json", Value: string(raw)}, pack.Column{Name: "content_hash", Value: Hash(raw)})})
 	if err != nil {
 		return Result{}, fmt.Errorf("register phrasebook %s: %w", m.ID, err)
@@ -124,18 +127,29 @@ type Pack struct {
 	Notice      string
 	// Hash is the content hash of its phrasebook.json.
 	Hash string
+	// Mark, Translations and Phrases are its phrasebook.json's mark, explanation languages and phrase count, as
+	// recorded at import.
+	Mark         string
+	Translations []string
+	Phrases      int
 	// File is its parsed phrasebook.json; nil when the stored file does not parse (one a newer qinqin wrote).
 	File *File
 }
 
 const (
-	metaColumns = `pack_id, name, version, language, license, attribution, notice, content_hash`
+	metaColumns = `pack_id, name, version, language, license, attribution, notice, content_hash, mark, translations, phrase_count`
 	packColumns = metaColumns + `, phrasebook_json`
 )
 
-func scanMeta(scan func(...any) error) (Pack, error) {
+func scanMeta(scan func(...any) error, more ...any) (Pack, error) {
 	var p Pack
-	err := scan(&p.ID, &p.Name, &p.Version, &p.Language, &p.License, &p.Attribution, &p.Notice, &p.Hash)
+	var translations string
+	err := scan(append([]any{&p.ID, &p.Name, &p.Version, &p.Language, &p.License, &p.Attribution, &p.Notice, &p.Hash,
+		&p.Mark, &translations, &p.Phrases}, more...)...)
+	p.Translations = []string{}
+	if translations != "" {
+		p.Translations = strings.Split(translations, ",")
+	}
 	return p, err
 }
 
@@ -164,10 +178,9 @@ func List(ctx context.Context, q dbx.Querier, language string) ([]Pack, error) {
 
 // Get returns the live phrasebook pack packID with its parsed phrasebook; ErrNotFound when it is not installed.
 func Get(ctx context.Context, q dbx.Querier, packID string) (Pack, error) {
-	var p Pack
 	var raw string
-	err := q.QueryRowContext(ctx, `SELECT `+packColumns+` FROM phrasebook_packs WHERE pack_id = ? AND deleted_at IS NULL`, packID).
-		Scan(&p.ID, &p.Name, &p.Version, &p.Language, &p.License, &p.Attribution, &p.Notice, &p.Hash, &raw)
+	p, err := scanMeta(q.QueryRowContext(ctx, `SELECT `+packColumns+` FROM phrasebook_packs WHERE pack_id = ? AND deleted_at IS NULL`, packID).
+		Scan, &raw)
 	if errors.Is(err, sql.ErrNoRows) {
 		return Pack{}, ErrNotFound
 	}

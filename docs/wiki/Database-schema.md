@@ -2248,6 +2248,9 @@ Created by [`151_phrasebook_packs`](https://github.com/Elaktrato/qinqin/blob/dev
 | license | `TEXT` | no | — |  |  |
 | attribution | `TEXT` | no | — |  |  |
 | notice | `TEXT` | no | `''` |  |  |
+| mark | `TEXT` | no | `''` |  |  |
+| translations | `TEXT` | no | `''` |  |  |
+| phrase_count | `INTEGER` | no | `0` |  |  |
 | phrasebook_json | `TEXT` | no | — |  |  |
 | content_hash | `TEXT` | no | — |  |  |
 | updated_at | `TEXT` | no | — |  |  |

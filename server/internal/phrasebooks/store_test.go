@@ -50,6 +50,9 @@ func TestImportListGetUninstall(t *testing.T) {
 	if err != nil || len(list) != 1 || list[0].ID != "es-phrasebook" || list[0].Hash != phrasebooks.Hash([]byte(sample)) {
 		t.Fatalf("List = %+v, %v", list, err)
 	}
+	if l := list[0]; l.Phrases != 2 || l.File != nil || len(l.Translations) == 0 || l.Translations[0] != "en" {
+		t.Errorf("List meta = %+v, want 2 phrases and the translations, no file", l)
+	}
 	if other, _ := phrasebooks.List(ctx, sqlDB, "ja"); len(other) != 0 {
 		t.Errorf("List(ja) = %+v, want none", other)
 	}

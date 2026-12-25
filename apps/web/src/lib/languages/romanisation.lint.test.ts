@@ -41,6 +41,7 @@ const RENDERERS: readonly string[] = [
 	'lib/features/courses/ReadingStep.svelte',
 	'lib/features/courses/TestReview.svelte',
 	'lib/features/courses/phrasebook/PhraseRow.svelte',
+	'lib/features/courses/phrasebook/ShowThis.svelte',
 	'lib/features/grammar/LessonView.svelte',
 	'lib/features/grammar/PracticeRun.svelte',
 	'lib/features/grammar/review/ReviewExercise.svelte',
