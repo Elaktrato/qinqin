@@ -811,7 +811,8 @@ go run ./tools/spanishpacks decks --words /tmp/es-packs/es-words --out ../plugin
 French is being added as a study language, the French of France taught (Quebec, Belgian, Swiss and African words and
 senses shown and labelled). Its Wiktionary packs (`fr-words`, `fr-forms`, `enwiktionary-fr-en`, `dewiktionary-fr-de`)
 are built by `server/tools/romancepacks`, the tool shared by the Romance languages (each language's settings are a
-`lang_<code>.go` file); none is pinned yet. Sources: `docs/sources.md`, "French".
+`lang_<code>.go` file); they are pinned on the `data-2026-12-25` release, and `make data` fetches them. A word used
+only in some regions is labelled "regional" on its word page, and a regional form names the word it stands for, linked to its entry (Quebec *y*: *il*). Sources: `docs/sources.md`, "French".
 
 **Building them** (maintainers): label a pull request `romance-packs-fr` (or run the `romance-packs` workflow by hand
 with the language `fr` once it is on the default branch). It downloads the extracts named on
@@ -961,8 +962,12 @@ German or Croatian line:
   gloss language; a definition over 300 characters is shortened to its first sentences or clauses, at most 32 per
   word) and the German and Croatian meanings, keyed to the `en-words` entries. The German and Croatian
   words come from English Wiktionary's translation tables, by sense ("(to move) gehen, fahren"), in the order of the senses (a table Wiktionary keeps for the whole
-  page stands at the sense its label names: *man*'s "adult male human" first); a word with no German
-  line there takes German Wiktionary's meanings. The Croatian lines are the Serbo-Croatian ones in Latin script,
+  page stands at the sense its label names, its "see also" left out: *man*'s "adult male human" first; when the first,
+  everyday sense has no German or Croatian table, the page's German or Croatian table whose label shares the most
+  words with it (not counting generic words such as *person*) stands there: *son*'s "a male person in relation to his
+  parents" before the adopted son's, *green*'s "having green as its colour" before "unripe"; the first sense is the
+  first the words keep, not an obsolete, archaic, rare or other dated one, nor a form or spelling of another word,
+  and the tables of the senses before it come right after its own); a word with no German line there takes German Wiktionary's meanings. The Croatian lines are the Serbo-Croatian ones in Latin script,
   without the tone marks (*kȕća*: *kuća*) and without the lines marked Serbian, Bosnian or ekavian (*smjer*, not
   *smer*). The teacher review's meaning fixes go in `server/tools/englishpacks/gloss-overrides.tsv`, applied by the
   build as Portuguese's are.

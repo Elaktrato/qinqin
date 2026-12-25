@@ -359,6 +359,7 @@
 	"entry.translation.saveFailed": "Nije moguće spremiti prijevod.",
 	"entry.translation.tooLong": "Prijevod može imati najviše {max} znakova.",
 	"entry.word.ipaUS": "američki izgovor: <word>{ipa}</word>",
+	"entry.word.spelling.for": "za <word>{word}</word>",
 	"entry.word.spelling.inBritain": "u Britaniji: <word>{word}</word>",
 	"entry.word.spelling.inSpain": "u Španjolskoj: <word>{word}</word>",
 	"entry.word.variety.americanSpelling": "američki pravopis",
@@ -366,6 +367,8 @@
 	"entry.word.variety.latinAmericanSpelling": "latinoamerički pravopis",
 	"entry.word.variety.northAmerica": "Sjeverna Amerika",
 	"entry.word.variety.oldSpelling": "stari pravopis",
+	"entry.word.variety.regional": "regionalno",
+	"entry.word.variety.regionalSpelling": "regionalni oblik",
 	"entry.wordsWith.hanjaLabel": "Riječi koje se u hanji pišu znakom {char}",
 	"entry.wordsWith.label": "Riječi koje počinju znakom {char}",
 	"entry.wordsWith.title": "Riječi"
