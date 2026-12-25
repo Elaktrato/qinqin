@@ -1,0 +1,1163 @@
+{
+	"level": {
+		"id": "sounds"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Reading English: spelling and the IPA",
+			"lesson": {
+				"id": "sounds-reading-ipa",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Čitanje engleskog: pravopis i fonetski zapis (IPA)",
+				"summary": "Engleski pravopis često ne otkriva izgovor: though, through i cough zvuče posve različito. Zato aplikacija u lekcijama o izgovoru uz svaki primjer pokazuje britanski izgovor u IPA-i između kosih crta, sa ː za duge samoglasnike i ˈ ispred naglašenog sloga.",
+				"pattern": [
+					"though /ðəʊ/, through /θɹuː/, cough /kɒf/: ista slova, posve drukčiji glasovi",
+					"ː = dugi samoglasnik: sheep /ʃiːp/; ˈ stoji ispred naglašenog sloga: mother /ˈmʌðə/",
+					"novi znakovi za tebe: æ ʌ ɒ ə ɜː θ ð ŋ w ɹ; američki izgovor nosi oznaku US"
+				],
+				"body": [
+					"Hrvatski se piše gotovo onako kako se govori, pa riječ koju vidiš prvi put možeš odmah točno pročitati. U engleskom to često ne ide, jer pravopis pokazuje stanje od prije više od 500 godina, a izgovor se otad jako promijenio. Skupina slova ough u though (ipak, iako) zvuči kao /əʊ/, u through (kroz) kao /uː/, u cough (kašalj) kao /ɒf/, a u enough (dovoljno) kao /ʌf/. I obrnuto, jedan se glas piše na mnogo načina: /ʌ/ je u cup (šalica), u mother (majka) i u country (zemlja). Najčešća pogreška hrvatskih govornika upravo je čitanje engleskog po hrvatskim pravilima, slovo po slovo. Zato uz svaku novu riječ nauči i njezin izgovor i ne oslanjaj se na slova.",
+					"Zato ti aplikacija u lekcijama o izgovoru uz svaki primjer pokazuje izgovor u IPA-i, Međunarodnoj fonetskoj abecedi, između dviju kosih crta, onako kako ga piše rječnik aplikacije. Prikazan je britanski standardni engleski (često zvan RP, Received Pronunciation, neutralni izgovor južne Engleske). Dva znaka trebat ćeš stalno. Dvotočka ː čini samoglasnik dugim: ship (brod) /ʃɪp/ ima kratko i, a sheep (ovca) /ʃiːp/ dugo. I hrvatski ima kratke i duge samoglasnike, ali u engleskom se s duljinom mijenja i boja glasa, pa na nju moraš paziti u svakoj riječi. Mala okomita crtica ˈ stoji ispred naglašenog sloga: mother /ˈmʌðə/ naglašava se na prvom slogu, a weekend (vikend) /ˌwiːkˈɛnd/ u britanskom engleskom na drugom; donja crtica ˌ označava sporedni naglasak. Kratke jednosložne riječi u rečenici obično dobivaju ˈ samo kad su naglašene.",
+					"Neki su znakovi za tebe novi. /æ/ je vrlo otvoreno e, gotovo a, kao u cat (mačka) /kæt/. /ʌ/ je kratko, tamnije a kao u cup /kʌp/. /ɒ/ je kratko, otvoreno o kao u hot (vruć) /hɒt/. /ə/, šva, slab je, neodređen glas nenaglašenih slogova; to je najčešći samoglasnik engleskog, a hrvatski ga kao zaseban glas nema. /ɜː/ je dug glas između e i o, s ravnim, opuštenim usnama, kao u bird (ptica) /bɜːd/. /θ/ i /ð/ dva su glasa za th, koje izgovaraš s jezikom između zuba: think (misliti) /θɪŋk/, this (ovo) /ðɪs/. /ŋ/ je n kakav već izgovaraš u riječi banka, ali u engleskom stoji i na kraju riječi, bez g iza sebe: sing (pjevati) /sɪŋ/. /w/ izgovaraš zaobljenim usnama kao kratko u, a ne kao hrvatsko v. A /ɹ/ je englesko r, koje ne treperi kao hrvatsko. Za svaku od tih tema u ovoj razini postoji posebna lekcija.",
+					"Američki engleski u mnogim riječima zvuči drukčije, a često ćeš ga čuti u filmovima i na internetu. Gdje aplikacija pokazuje američki izgovor, on nosi oznaku US. U britanskom engleskom glass (čaša) ima dugo /ɑː/, dakle /ɡlɑːs/, a u američkom /æ/. A r iza samoglasnika u britanskom se standardnom izgovoru ne izgovara, osim kad iza njega slijedi samoglasnik: water (voda) je /ˈwɔːtə/, bez r na kraju. Fonetski zapis u ovoj aplikaciji uvijek je britanski, osim kad uz njega piše US."
+				],
+				"words": [
+					"through",
+					"though",
+					"cough",
+					"enough",
+					"mother",
+					"glass",
+					"water"
+				],
+				"examples": [
+					{
+						"id": "sounds-reading-ipa-1",
+						"text": "We walked through the park.",
+						"reading": "/wiː ˈwɔːkt θɹuː ðə ˈpɑːk/",
+						"translation": "Prošetali smo kroz park.",
+						"focus": "through",
+						"distractors": [
+							"throw",
+							"threw"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-reading-ipa-2",
+						"text": "I've got a bad cough.",
+						"reading": "/aɪv ˈɡɒt ə ˈbæd ˈkɒf/",
+						"translation": "Imam jak kašalj.",
+						"focus": "cough",
+						"distractors": [
+							"coff",
+							"cought"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-reading-ipa-3",
+						"text": "It was cold, though.",
+						"reading": "/ɪt wəz ˈkəʊld ðəʊ/",
+						"translation": "Ipak, bilo je hladno.",
+						"focus": "though",
+						"distractors": [
+							"through",
+							"thought"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-reading-ipa-4",
+						"text": "My mother comes on Sundays.",
+						"reading": "/maɪ ˈmʌðə ˈkʌmz ɒn ˈsʌndeɪz/",
+						"translation": "Moja majka dolazi nedjeljom.",
+						"focus": "mother",
+						"distractors": [
+							"muther",
+							"mather"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-reading-ipa-5",
+						"text": "Thank you for the photos.",
+						"reading": "/ˈθæŋk juː fə ðə ˈfəʊtəʊz/",
+						"translation": "Hvala na fotografijama.",
+						"focus": "Thank",
+						"distractors": [
+							"Sank",
+							"Tank"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-reading-ipa-6",
+						"text": "She's learning German.",
+						"reading": "/ʃiːz ˈlɜːnɪŋ ˈd͡ʒɜːmən/",
+						"translation": "Ona uči njemački.",
+						"focus": "learning",
+						"distractors": [
+							"lerning",
+							"leaning"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-reading-ipa-7",
+						"text": "We had a lovely weekend.",
+						"reading": "/wiː ˈhæd ə ˈlʌvli ˌwiːkˈɛnd/",
+						"translation": "Imali smo divan vikend.",
+						"focus": "weekend",
+						"distractors": [
+							"weakend",
+							"wiikend"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-reading-ipa-8",
+						"text": "Can I have a glass of water?",
+						"reading": "/kən aɪ hæv ə ˈɡlɑːs əv ˈwɔːtə/",
+						"translation": "Mogu li dobiti čašu vode?",
+						"focus": "glass",
+						"distractors": [
+							"grass",
+							"glas"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "The two th sounds",
+			"lesson": {
+				"id": "sounds-th",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Dva glasa th: /θ/ u think i /ð/ u this",
+				"summary": "Englesko th ima dva glasa: bezvučni /θ/ kao u think, three, bath i zvučni /ð/ kao u this, the, mother. Za oba je vrh jezika između zuba. Zamijeniš li ih s t, d, s ili f, često nastaje druga riječ: three postaje tree, then postaje den.",
+				"pattern": [
+					"/θ/ bezvučno: think, three, bath; /ð/ zvučno: this, the, mother, then",
+					"vrh jezika lagano između zuba, zrak cijelo vrijeme struji preko njega",
+					"ne t, d, s ni f: three/tree, thin/tin, then/den, think/sink"
+				],
+				"body": [
+					"Glas th najpoznatiji je kamen spoticanja za hrvatske govornike, jer hrvatski te glasove nema. A tvorba je jednostavna: stavi vrh jezika opušteno između gornjih i donjih sjekutića, ili na stražnju stranu gornjih zuba, i pusti da zrak struji između jezika i zuba. Jezik se smije malo vidjeti. Ako pritom glasnice ne titraju, čuješ /θ/ kao u think (misliti) /θɪŋk/, three (tri) /θɹiː/ i bath (kada) /bɑːθ/. Ako uključiš glas, tako da zuji, čuješ /ð/ kao u this (ovo) /ðɪs/, the (određeni član) /ðə/ i mother (majka) /ˈmʌðə/. Stavi prste na grlo: kod /ð/ osjećaš titranje, kod /θ/ ne. Važno je da jezik ne zatvori prolaz kao kod t i d: zrak mora strujati cijelo vrijeme, kao kod s i f.",
+					"Koje th riječ ima, ne vidiš iz pravopisa, ali postoji pravilo koje uglavnom vrijedi. Male, česte funkcionalne riječi imaju /ð/: the, this, that (to, ono), they (oni), then (onda), there (tamo), with (s, sa). Između dvaju samoglasnika obično je također /ð/: mother, father (otac), brother (brat), weather (vrijeme, vremenske prilike). Većina ostalih riječi ima /θ/, osobito na početku riječi: think, three, thin (tanak, rijedak), thank (zahvaliti), i na kraju: bath, month (mjesec), north (sjever). U nedoumici pogledaj fonetski zapis u aplikaciji.",
+					"Hrvatski govornici th najčešće zamijene glasom koji poznaju, t ili d, a upravo to čini mnoge riječi nerazumljivima. Three postaje tree (drvo), thin postaje tin (lim, limenka), then postaje den (jazbina), a they postaje day (dan). Rečenica We've got tree children zvuči kao da imate drvo, a ne troje djece. Neki pokušavaju izbjeći t pa kažu s ili f: sink (sudoper) umjesto think, fin (peraja) umjesto thin. Ni to nije dobro. Vježbaj parove three i tree, thin i tin, then i den, think i sink polako, jedan za drugim, i pazi da jezik kod th zaista dodiruje zube, a zrak ne prestaje strujati.",
+					"U nekim dijelovima Engleske izvorni govornici kažu f i v umjesto th, na primjer fink umjesto think. To se smatra dijalektom i nije ti uzor. S čistim /θ/ i /ð/ odmah zvučiš prirodnije i nitko ne mora pogađati govoriš li o troje djece ili o drvetu."
+				],
+				"words": [
+					"think",
+					"three",
+					"thin",
+					"bath",
+					"this",
+					"mother",
+					"then"
+				],
+				"examples": [
+					{
+						"id": "sounds-th-1",
+						"text": "I think it's going to rain.",
+						"reading": "/aɪ ˈθɪŋk ɪts ˈɡəʊɪŋ tə ˈɹeɪn/",
+						"translation": "Mislim da će padati kiša.",
+						"focus": "think",
+						"distractors": [
+							"sink",
+							"fink",
+							"tink"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-th-2",
+						"text": "We've got three children.",
+						"reading": "/wiːv ɡɒt ˈθɹiː ˈt͡ʃɪldɹən/",
+						"translation": "Imamo troje djece.",
+						"focus": "three",
+						"distractors": [
+							"tree",
+							"sree"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-th-3",
+						"text": "This is my mother.",
+						"reading": "/ˈðɪs ɪz maɪ ˈmʌðə/",
+						"translation": "Ovo je moja majka.",
+						"focus": "mother",
+						"distractors": [
+							"mudder",
+							"muzzer"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-th-4",
+						"text": "The bath is full of water.",
+						"reading": "/ðə ˈbɑːθ ɪz ˈfʊl əv ˈwɔːtə/",
+						"translation": "Kada je puna vode.",
+						"focus": "bath",
+						"distractors": [
+							"bass",
+							"baff"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-th-5",
+						"text": "We had dinner, and then we watched a film.",
+						"reading": "/wiː hæd ˈdɪnəɹ ən ˈðɛn wiː ˈwɒt͡ʃt ə ˈfɪlm/",
+						"translation": "Večerali smo, a onda smo gledali film.",
+						"focus": "then",
+						"distractors": [
+							"den",
+							"zen"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-th-6",
+						"text": "The soup is too thin.",
+						"reading": "/ðə ˈsuːp ɪz tuː ˈθɪn/",
+						"translation": "Juha je prerijetka.",
+						"focus": "thin",
+						"distractors": [
+							"fin",
+							"sin",
+							"tin"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-th-7",
+						"text": "I think the sink is blocked.",
+						"reading": "/aɪ ˈθɪŋk ðə ˈsɪŋk ɪz ˈblɒkt/",
+						"translation": "Mislim da je sudoper začepljen.",
+						"focus": "think",
+						"distractors": [
+							"sink",
+							"fink"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "w, v and the English r",
+			"lesson": {
+				"id": "sounds-w-v-r",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "w, v i englesko r",
+				"summary": "Englesko /w/ izgovaraš zaobljenim usnama kao kratko u (wine, we), a /v/ s gornjim zubima na donjoj usni kao hrvatsko v (vine, very). Englesko r /ɹ/ ne treperi kao hrvatsko, a iza samoglasnika u britanskom engleskom otpada (car, hard), osim kad slijedi samoglasnik.",
+				"pattern": [
+					"/w/ zaobljene usne, bez zuba: wine, we, west; /v/ zubi na usni: vine, very, vest",
+					"/ɹ/: vrh jezika se podiže, ali ništa ne dodiruje; ne treperi kao hrvatsko r",
+					"bez r iza samoglasnika: car /kɑː/, hard /hɑːd/; r pred samoglasnikom: far away /ˈfɑːɹ əˈweɪ/"
+				],
+				"body": [
+					"Hrvatski nema glas /w/, pa ga hrvatski govornici najčešće zamijene svojim v. Englesko /w/ zapravo je kratko u koje odmah klizne u sljedeći samoglasnik: zaobli usne kao za poljubac pa ih otvori. Zubi pritom ne dodiruju usnu. Tako zvuče we (mi) /wiː/, wine (vino) /waɪn/ i west (zapad) /wɛst/. Reci brzo ui i već si blizu riječi we. Englesko /v/ vrlo je blisko hrvatskom v: gornji zubi lagano leže na donjoj usni, a zrak čujno struji, kao u very (vrlo) /ˈvɛɹi/, vine (vinova loza) /vaɪn/ i vest (potkošulja) /vɛst/. Kažeš li vine umjesto wine ili vest umjesto west, dobivaš drugu riječ. Neki zatim iz pretjeranog opreza i v izgovaraju kao w pa kažu wery umjesto very. Vježbaj parove wine i vine, west i vest pred ogledalom: kod w ne vidiš zube, kod v vidiš ih na usni.",
+					"Englesko r, u fonetskom zapisu /ɹ/, nije hrvatsko r koje treperi vrhom jezika. Podigni vrh jezika prema nepcu iza gornjih zuba, ali ništa ne dodiruj, i lagano zaobli usne. Nastaje mekan, gotovo samoglasnički glas kao u red (crven) /ɹɛd/, rain (kiša) /ɹeɪn/ i very /ˈvɛɹi/. Jezik ne smije udarati o nepce ni treperiti; ako zvuči kao r u riječi riba, jezik je preblizu nepcu. Ni slogotvorno r iz riječi prst ili crven u engleskom ne postoji: u bird (ptica) ne izgovaraš r, nego dugi samoglasnik /ɜː/.",
+					"U britanskom engleskom r izgovaraš samo kad iza njega slijedi samoglasnik. Iza samoglasnika, a ispred suglasnika ili stanke, ostaje nijemo, ali često produlji samoglasnik ispred sebe: car (auto) /kɑː/, hard (težak, tvrd) /hɑːd/, more (više) /mɔː/, work (posao) /wɜːk/. Hrvatski govornici navikli su izgovoriti svako napisano slovo, pa ovdje r moraš svjesno izostaviti. No ako sljedeća riječ počinje samoglasnikom, r se vraća i povezuje dvije riječi: far (daleko) samo je /fɑː/, ali far away (daleko odavde) je /ˈfɑːɹ əˈweɪ/. To se zove linking r (vezno r). U američkom engleskom r se izgovara posvuda, i u car i u hard. Ondje je to ispravno, ali ne pripada britanskom izgovoru koji pokazuje ova aplikacija."
+				],
+				"words": [
+					"wine",
+					"vine",
+					"west",
+					"very",
+					"car",
+					"far",
+					"more",
+					"hard"
+				],
+				"examples": [
+					{
+						"id": "sounds-w-v-r-1",
+						"text": "Would you like a glass of wine?",
+						"reading": "/wʊd juː ˈlaɪk ə ˈɡlɑːs əv ˈwaɪn/",
+						"translation": "Želiš li čašu vina?",
+						"focus": "wine",
+						"distractors": [
+							"vine",
+							"vain"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-w-v-r-2",
+						"text": "We were very tired.",
+						"reading": "/wiː wə ˈvɛɹi ˈtaɪəd/",
+						"translation": "Bili smo jako umorni.",
+						"focus": "very",
+						"distractors": [
+							"wery",
+							"fery"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-w-v-r-3",
+						"text": "She lives in the west of England.",
+						"reading": "/ʃiː ˈlɪvz ɪn ðə ˈwɛst əv ˈɪŋɡlənd/",
+						"translation": "Ona živi na zapadu Engleske.",
+						"focus": "west",
+						"distractors": [
+							"vest",
+							"vets"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-w-v-r-4",
+						"text": "We went for a walk in the rain.",
+						"reading": "/wiː ˈwɛnt fəɹ ə ˈwɔːk ɪn ðə ˈɹeɪn/",
+						"translation": "Otišli smo u šetnju po kiši.",
+						"focus": "went",
+						"distractors": [
+							"vent",
+							"want"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-w-v-r-5",
+						"text": "It was a hard day at work.",
+						"reading": "/ɪt wəz ə ˈhɑːd ˈdeɪ ət ˈwɜːk/",
+						"translation": "Bio je težak dan na poslu.",
+						"focus": "hard",
+						"distractors": [
+							"had",
+							"heart"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-w-v-r-6",
+						"text": "I'll have a bit more.",
+						"reading": "/aɪl ˈhæv ə ˈbɪt ˈmɔː/",
+						"translation": "Uzet ću još malo.",
+						"focus": "more",
+						"distractors": [
+							"mow",
+							"mower"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-w-v-r-7",
+						"text": "Is it far away?",
+						"reading": "/ɪz ɪt ˈfɑːɹ əˈweɪ/",
+						"translation": "Je li daleko?",
+						"focus": "far",
+						"distractors": [
+							"for",
+							"fur"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-w-v-r-8",
+						"text": "My brother's car is red.",
+						"reading": "/maɪ ˈbɹʌðəz ˈkɑːɹ ɪz ˈɹɛd/",
+						"translation": "Bratov je auto crven.",
+						"focus": "red",
+						"distractors": [
+							"led",
+							"wed"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Short and long vowels",
+			"lesson": {
+				"id": "sounds-vowels",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Kratki i dugi samoglasnici: ship i sheep",
+				"summary": "Engleski ima mnogo parova samoglasnika koji se razlikuju bojom glasa, a često i duljinom: ship/sheep, full/fool, cat/cut/cart, bed/bad, hot/heart, a uz to i dugo /ɜː/ u bird. Hrvatski ima pet samoglasnika, engleski mnogo više; zamijeniš li ih, nastaje druga riječ.",
+				"pattern": [
+					"ship /ɪ/ – sheep /iː/; full /ʊ/ – fool /uː/; bed /ɛ/ – bad /æ/",
+					"cat /æ/ – cut /ʌ/ – cart /ɑː/; hot /ɒ/ – heart /ɑː/; bird /ɜː/",
+					"duljina i boja mijenjaju se zajedno: /ɪ/ je otvorenije i opuštenije od /iː/"
+				],
+				"body": [
+					"Hrvatski ima pet samoglasnika, a, e, i, o i u, koji mogu biti kratki ili dugi, ali im boja ostaje ista. U engleskom se uz duljinu mijenja i boja glasa, a parova je mnogo više. Kratko /ɪ/ u ship (brod) /ʃɪp/ otvoreno je i opušteno, između hrvatskog i i e, a dugo /iː/ u sheep (ovca) /ʃiːp/ napeto je i dugo, kao razvučeno hrvatsko i. Isto je tako /ʊ/ u full (pun) /fʊl/ kratko i opušteno, malo prema o, a /uː/ u fool (budala) /fuːl/ dugo, kao razvučeno u. Izgovoriš li ship s punim hrvatskim i, zvuči između ship i sheep, pa slušatelj mora pogađati. Zato kratko /ɪ/ drži zaista kratkim i opuštenim, a /iː/ dugim.",
+					"Najteži su glasovi slični glasu a, jer hrvatski ima samo jedno a. /æ/ u cat (mačka) /kæt/ i bad (loš) /bæd/ vrlo je otvoreno: reci e i pritom široko otvori usta, gotovo do a. /ʌ/ u cut (rezati) /kʌt/ i cup (šalica) /kʌp/ kratko je, tamnije a, s opuštenom čeljusti, najbliže hrvatskom kratkom a. /ɑː/ u cart (kolica) /kɑːt/ i heart (srce) /hɑːt/ dugo je, duboko a iz stražnjeg dijela usta. Uz njih stoji /ɒ/ u hot (vruć) /hɒt/, kratko, otvoreno o. Hrvatski govornici često sva tri a-glasa izgovore kao svoje a, pa se ne čuje razlika između cat, cut i cart. Drugi je čest problem što /æ/ izgovore kao hrvatsko e; tada bad postaje bed (krevet) /bɛd/.",
+					"Dugi samoglasnik /ɜː/ u bird (ptica) /bɜːd/, work (posao) i learn (učiti) nema hrvatskog para. Nalazi se između e i o, ali usne ostaju ravne i opuštene, a jezik u sredini usta. Ne izgovaraj r, iako je napisano, i ne govori ga kao hrvatsko slogotvorno r u riječi prst: bird nije brd, nego /bɜːd/.",
+					"Kod ovih samoglasnika ne oslanjaj se na pravopis. /iː/ je u sheep, sea (more), people (ljudi) i machine (stroj); /ʌ/ u cut, son (sin) i blood (krv); /ɜː/ u bird, word (riječ), heard (čuo, čula) i turn (okrenuti). Kod novih riječi pogledaj fonetski zapis i izgovaraj parove naglas, jedan uz drugi: ship i sheep, full i fool, cat, cut i cart. Kad ih razlikuješ u vlastitom izgovoru, bolje ih i čuješ."
+				],
+				"words": [
+					"ship",
+					"sheep",
+					"full",
+					"fool",
+					"cat",
+					"cut",
+					"cart",
+					"bad",
+					"hot",
+					"heart",
+					"bird"
+				],
+				"examples": [
+					{
+						"id": "sounds-vowels-1",
+						"text": "I said ship, not sheep.",
+						"reading": "/aɪ ˈsɛd ˈʃɪp nɒt ˈʃiːp/",
+						"translation": "Rekao sam „brod“, a ne „ovca“.",
+						"focus": "ship",
+						"distractors": [
+							"sheep",
+							"shep"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-2",
+						"text": "The sheep are in the field.",
+						"reading": "/ðə ˈʃiːp əɹ ɪn ðə ˈfiːld/",
+						"translation": "Ovce su na livadi.",
+						"focus": "sheep",
+						"distractors": [
+							"ship",
+							"shape"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-3",
+						"text": "This bottle is full.",
+						"reading": "/ðɪs ˈbɒtl̩ ɪz ˈfʊl/",
+						"translation": "Ova je boca puna.",
+						"focus": "full",
+						"distractors": [
+							"fool",
+							"fall"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-4",
+						"text": "Don't be a fool!",
+						"reading": "/ˈdəʊnt bi ə ˈfuːl/",
+						"translation": "Ne budi budala!",
+						"focus": "fool",
+						"distractors": [
+							"full",
+							"fall"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-5",
+						"text": "Can you cut the bread?",
+						"reading": "/kən juː ˈkʌt ðə ˈbɹɛd/",
+						"translation": "Možeš li narezati kruh?",
+						"focus": "cut",
+						"distractors": [
+							"cat",
+							"curt"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-6",
+						"text": "I had a bad day.",
+						"reading": "/aɪ hæd ə ˈbæd ˈdeɪ/",
+						"translation": "Imao sam loš dan.",
+						"focus": "bad",
+						"distractors": [
+							"bed",
+							"bud"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-7",
+						"text": "It's too hot in here.",
+						"reading": "/ɪts tuː ˈhɒt ɪn ˈhɪə/",
+						"translation": "Ovdje je prevruće.",
+						"focus": "hot",
+						"distractors": [
+							"heart",
+							"hat",
+							"hut"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-8",
+						"text": "The birds are singing.",
+						"reading": "/ðə ˈbɜːdz ə ˈsɪŋɪŋ/",
+						"translation": "Ptice pjevaju.",
+						"focus": "birds",
+						"distractors": [
+							"boards",
+							"buds"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Voiced sounds at the end of a word",
+			"lesson": {
+				"id": "sounds-final-voicing",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Zvučni glasovi na kraju riječi: dog nije dock",
+				"summary": "U engleskom b, d, g, v i z ostaju zvučni i na kraju riječi: dog nije dock, eyes nije ice, prize nije price. Samoglasnik ispred zvučnog glasa je dulji. Pazi na slovo s, koje često zvuči kao /z/, i na jednačenje po zvučnosti s idućom riječi.",
+				"pattern": [
+					"na kraju riječi zvučno: dog /dɒɡ/ – dock /dɒk/, bad /bæd/ – bat /bæt/",
+					"eyes /aɪz/ – ice /aɪs/, prize /pɹaɪz/ – price /pɹaɪs/, have /hæv/ – half /hɑːf/",
+					"ispred zvučnog suglasnika samoglasnik je dulji: bad traje dulje od bat"
+				],
+				"body": [
+					"U ovoj temi hrvatski govornici imaju prednost: u hrvatskom se zvučni suglasnik na kraju riječi u pravilu ne obezvučuje, pa grad, zub i nož završavaju zvučno. U engleskom je isto, i mnoge se riječi razlikuju samo posljednjim glasom: dog (pas) /dɒɡ/ i dock (dok, pristanište) /dɒk/, bad (loš) /bæd/ i bat (šišmiš, palica) /bæt/, eyes (oči) /aɪz/ i ice (led) /aɪs/, prize (nagrada) /pɹaɪz/ i price (cijena) /pɹaɪs/, leave (otići, napustiti) /liːv/ i leaf (list) /liːf/. Kažeš li na kraju t umjesto d ili s umjesto z, sugovornik čuje drugu riječ.",
+					"Ipak postoje dvije zamke. Prva je jednačenje po zvučnosti, koje ti je iz hrvatskog prirodno: kao što od kuće izgovaraš otkuće, a vrabac u genitivu postaje vrapca, tako i u engleskom nehotice prilagodiš zadnji glas idućem. Bad time (loš trenutak) tada zvuči kao bat time. U engleskom riječ uglavnom čuva svoj kraj, pa bad ostaje bad i ispred bezvučnog glasa, s dugim samoglasnikom. Druga je zamka pravopis: u hrvatskom slovo s gotovo uvijek znači /s/, a u engleskom se vrlo često čita /z/. Eyes, is (jest), was (bio je), has (ima) i please (molim) završavaju na /z/, a ne na /s/.",
+					"Za uho je pritom najvažniji samoglasnik ispred suglasnika: ispred zvučnog glasa osjetno je dulji. Samoglasnik u bad traje dulje nego u bat, a dvoglas /aɪ/ u eyes dulje nego u ice. Završni suglasnik je mekan i zvučan, ali bez pretjerivanja: ne dodaj šva, dakle ne govori doggə. Vježbaj ovako: izgovori samoglasnik mirno i dugo, drži glas uključen do kraja i završi mekano s b, d, g, v ili z. Zatim usporedi s kratkom, tvrdom riječi iz para.",
+					"Ovamo spada i have (imati) /hæv/: s bezvučnim krajem postaje /hæf/, a to je opasno blizu riječi half (pola) /hɑːf/. Isto tako množina često završava na /z/, kao u bags (torbe) /bæɡz/ i eyes; više o tome u lekciji o nastavcima -s i -ed. Posebno pazi na posljednju riječ u rečenici: ispred stanke i hrvatski govornici lako obezvuče kraj, pa red (crven) na kraju rečenice zazvuči kao ret."
+				],
+				"words": [
+					"dog",
+					"dock",
+					"bad",
+					"bat",
+					"eye",
+					"ice",
+					"prize",
+					"price",
+					"leave",
+					"leaf"
+				],
+				"examples": [
+					{
+						"id": "sounds-final-voicing-1",
+						"text": "The dog is barking.",
+						"reading": "/ðə ˈdɒɡ ɪz ˈbɑːkɪŋ/",
+						"translation": "Pas laje.",
+						"focus": "dog",
+						"distractors": [
+							"dock",
+							"dok"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-final-voicing-2",
+						"text": "I said bad, not bat.",
+						"reading": "/aɪ ˈsɛd ˈbæd nɒt ˈbæt/",
+						"translation": "Rekao sam „bad“, a ne „bat“.",
+						"focus": "bad",
+						"distractors": [
+							"bat",
+							"badt"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-final-voicing-3",
+						"text": "My eyes are tired.",
+						"reading": "/maɪ ˈaɪz ə ˈtaɪəd/",
+						"translation": "Oči su mi umorne.",
+						"focus": "eyes",
+						"distractors": [
+							"ice",
+							"eye"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-final-voicing-4",
+						"text": "He won first prize.",
+						"reading": "/hiː ˈwʌn ˈfɜːst ˈpɹaɪz/",
+						"translation": "Osvojio je prvu nagradu.",
+						"focus": "prize",
+						"distractors": [
+							"price",
+							"praise"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-final-voicing-5",
+						"text": "We must leave at ten.",
+						"reading": "/wiː məst ˈliːv ət ˈtɛn/",
+						"translation": "Moramo otići u deset.",
+						"focus": "leave",
+						"distractors": [
+							"leaf",
+							"leef"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-final-voicing-6",
+						"text": "I've got two bags.",
+						"reading": "/aɪv ɡɒt ˈtuː ˈbæɡz/",
+						"translation": "Imam dvije torbe.",
+						"focus": "bags",
+						"distractors": [
+							"backs",
+							"baks"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-final-voicing-7",
+						"text": "Stop! The lights are red.",
+						"reading": "/ˈstɒp ðə ˈlaɪts ə ˈɹɛd/",
+						"translation": "Stani! Na semaforu je crveno.",
+						"focus": "red",
+						"distractors": [
+							"ret",
+							"rat"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Saying the endings -s and -ed",
+			"lesson": {
+				"id": "sounds-endings",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Kako izgovoriti nastavke -s i -ed",
+				"summary": "Nastavak -s (množina, treće lice jednine) zvuči /s/ iza bezvučnih glasova (cats), /z/ iza zvučnih (dogs) i /ɪz/ iza sibilanata (buses, watches). Nastavak -ed zvuči /t/ (walked), /d/ (played) ili /ɪd/ iza t i d (wanted). Samo /ɪz/ i /ɪd/ dodaju slog.",
+				"pattern": [
+					"-s: /s/ iza p t k f θ (cats, works), /z/ iza zvučnih glasova (dogs, plays), /ɪz/ iza s z ʃ ʒ t͡ʃ d͡ʒ",
+					"-ed: /t/ iza p k f s ʃ t͡ʃ (walked), /d/ iza zvučnih glasova (played), /ɪd/ iza t i d",
+					"slog više samo kod /ɪz/ i /ɪd/: buses, wanted; walked ima jedan slog"
+				],
+				"body": [
+					"Nastavak -s u engleskom dolazi na množinu imenica (cats, mačke) i na treće lice jednine u present simpleu (he works, on radi). Piše se gotovo uvijek jednako, a izgovara na tri načina, ovisno o posljednjem glasu ispred njega. Iza bezvučnog glasa kao što su p, t, k, f ili /θ/ zvuči /s/: cats /kæts/, works /wɜːks/. Iza zvučnog glasa, dakle iza b, d, g, v, l, m, n, r ili samoglasnika, zvuči /z/: dogs (psi) /dɒɡz/, plays (igra, svira) /pleɪz/. Iza sibilanta, odnosno glasova s, z, š, ž, č i dž, u zapisu /s z ʃ ʒ t͡ʃ d͡ʒ/, dobiva vlastiti samoglasnik i zvuči /ɪz/: buses (autobusi) /ˈbʌsɪz/, watches (gleda; satovi) /ˈwɒt͡ʃɪz/, boxes (kutije) /ˈbɒksɪz/. Hrvatskim govornicima glavna je zapreka /z/: budući da hrvatsko slovo s gotovo uvijek znači /s/, dogs zvuči kao docks (dokovi). Iza zvučnog glasa drži glas uključen do kraja.",
+					"Nastavak -ed tvori past simple (jednostavno prošlo vrijeme) i past participle (particip prošli) pravilnih glagola. I on ima tri izgovora po istom načelu. Iza bezvučnog glasa osim t zvuči /t/: walked (hodao, išao pješice) /wɔːkt/, watched (gledao) /wɒt͡ʃt/. Iza zvučnog glasa osim d zvuči /d/: played (igrao) /pleɪd/, lived (živio) /lɪvd/. Samo iza t i d dobiva samoglasnik i vlastiti slog: wanted (htio) /ˈwɒntɪd/, needed (trebao) /ˈniːdɪd/.",
+					"Najčešća pogreška hrvatskih govornika dodatni je slog, jer po hrvatskoj navici čitaju svako napisano slovo: walked kao „vok-ed“ s dva sloga ili played kao „plej-ed“. To je pogrešno. Walked ima jedan slog, /wɔːkt/, kao i played, /pleɪd/; e je nijemo. Slog više postoji samo kod /ɪd/ iza t i d i kod /ɪz/ iza sibilanata. Zapamti par box (kutija) i boxes: jedan slog i dva sloga. I nikad ne izostavljaj nastavak, jer on nosi značenje: hrvatski glagol ima nastavak za svako lice, a u engleskom je -s jedini trag trećeg lica. He work i we walk yesterday pogrešni su."
+				],
+				"words": [
+					"work",
+					"dog",
+					"watch",
+					"bus",
+					"box",
+					"walk",
+					"play",
+					"need"
+				],
+				"examples": [
+					{
+						"id": "sounds-endings-1",
+						"text": "He works in a bank.",
+						"reading": "/hiː ˈwɜːks ɪn ə ˈbæŋk/",
+						"translation": "On radi u banci.",
+						"focus": "works",
+						"distractors": [
+							"work",
+							"workes"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-endings-2",
+						"text": "My dogs love the park.",
+						"reading": "/maɪ ˈdɒɡz ˈlʌv ðə ˈpɑːk/",
+						"translation": "Moji psi vole park.",
+						"focus": "dogs",
+						"distractors": [
+							"dog",
+							"dogz"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-endings-3",
+						"text": "He watches TV every evening.",
+						"reading": "/hiː ˈwɒt͡ʃɪz ˌtiːˈviː ˈɛvɹi ˈiːvnɪŋ/",
+						"translation": "Svake večeri gleda televiziju.",
+						"focus": "watches",
+						"distractors": [
+							"watch",
+							"watchs"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-endings-4",
+						"text": "The buses are late.",
+						"reading": "/ðə ˈbʌsɪz ə ˈleɪt/",
+						"translation": "Autobusi kasne.",
+						"focus": "buses",
+						"distractors": [
+							"bus",
+							"buss"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-endings-5",
+						"text": "We walked home yesterday.",
+						"reading": "/wiː ˈwɔːkt ˈhəʊm ˈjɛstədeɪ/",
+						"translation": "Jučer smo pješice otišli kući.",
+						"focus": "walked",
+						"distractors": [
+							"walk",
+							"walks"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-endings-6",
+						"text": "They played tennis last night.",
+						"reading": "/ðeɪ ˈpleɪd ˈtɛnɪs lɑːst ˈnaɪt/",
+						"translation": "Sinoć su igrali tenis.",
+						"focus": "played",
+						"distractors": [
+							"play",
+							"plays"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-endings-7",
+						"text": "Last year we needed a bigger flat.",
+						"reading": "/lɑːst ˈjɪə wiː ˈniːdɪd ə ˈbɪɡə ˈflæt/",
+						"translation": "Prošle godine nam je trebao veći stan.",
+						"focus": "needed",
+						"distractors": [
+							"need",
+							"needs"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-endings-8",
+						"text": "I can carry one box, but not ten boxes.",
+						"reading": "/aɪ kən ˈkæɹi ˈwʌn ˈbɒks bət ˈnɒt ˈtɛn ˈbɒksɪz/",
+						"translation": "Mogu nositi jednu kutiju, ali ne deset kutija.",
+						"focus": "boxes",
+						"distractors": [
+							"box",
+							"boxs"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Stress, schwa and weak forms",
+			"lesson": {
+				"id": "sounds-stress-schwa",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Naglasak, šva i slabi oblici",
+				"summary": "Višesložna engleska riječ ima jedan glavni naglasak (ˈphotograph, phoˈtography), a nenaglašeni samoglasnici često postaju šva /ə/. Male riječi kao a, the, to, of, and, can, for, was u rečenici imaju slabe oblike (/tə/, /əv/, /ən/, /kən/); jaki oblik stoji samo pod naglaskom ili na kraju rečenice.",
+				"pattern": [
+					"jedan glavni naglasak po riječi: ˈphotograph /ˈfəʊtəˌɡɹɑːf/, phoˈtography /fəˈtɒɡɹəfi/",
+					"nenaglašeno često /ə/; slabo: to /tə/, of /əv/, and /ən/, can /kən/, for /fə/, was /wəz/",
+					"jako pod naglaskom ili na kraju: Yes, I can. /ˈkæn/; Who are you waiting for? /ˈfɔː/"
+				],
+				"body": [
+					"Svaka engleska riječ s više od jednog sloga ima točno jedan glavni naglasak, koji zvuči glasnije, dulje i više od ostalih slogova. Gdje je, pravopis ne pokazuje, a u srodnim riječima može se pomicati: photograph (fotografija, slika) /ˈfəʊtəˌɡɹɑːf/ naglašava se na prvom slogu, photography (fotografija kao umjetnost ili zanimanje) /fəˈtɒɡɹəfi/ na drugom, a photographer (fotograf) također na drugom. Uči naglasak uz svaku riječ; u fonetskom zapisu znak ˈ stoji ispred naglašenog sloga. U hrvatskom standardnom jeziku naglasak višesložnih riječi ne pada na zadnji slog, a engleski može: hotel (hotel) /həʊˈtɛl/, guitar (gitara) /ɡɪˈtɑː/. Hrvatski govornici k tome rado prenose naglasak hrvatske riječi, a hrvatska riječ fotografija naglašava se na trećem slogu (fotogràfija), dok photograph nosi naglasak na prvom, a photography na drugom, pa engleske riječi nauči zasebno.",
+					"Posebnost engleskog jest ono što se događa s nenaglašenim slogovima: njihov samoglasnik najčešće postaje šva /ə/, kratak, slab i neodređen glas, sličan glasu oklijevanja koji čuješ kad netko traži riječ, samo mnogo kraći. Pogledaj photograph i photography: prvo o u photograph izgovara se /əʊ/, a u photography /ə/, ovisno o tome je li slog naglašen. I a u about (o, oko) /əˈbaʊt/ i er u mother (majka) /ˈmʌðə/ izgovaraju se kao šva. Hrvatski nenaglašene samoglasnike ne reducira, pa su hrvatski govornici navikli svaki samoglasnik izgovoriti punim glasom. Tko u engleskom tako govori, zvuči isjeckano, kao da sriče.",
+					"I male funkcionalne riječi u običnoj se rečenici izgovaraju nenaglašeno i imaju slab oblik sa šva: a (neodređeni član) /ə/, the (određeni član) /ðə/, to (prema, za) /tə/, of (od) /əv/, and (i) /ən/, can (moći) /kən/, for (za) /fə/, was (bio je) /wəz/. A cup of tea (šalica čaja) zvuči dakle /ə ˈkʌp əv ˈtiː/, fish and chips (riba s pomfritom) /ˈfɪʃ ən ˈt͡ʃɪps/, I'm going to the station (idem na kolodvor) /aɪm ˈɡəʊɪŋ tə ðə ˈsteɪʃn̩/. To nije mrmljanje, nego posve normalan, njegovan engleski. Naglašene sadržajne riječi nose ritam, a male riječi između njih izgovaraju se brzo i lagano. Hrvatski nema članove, pa su a i the ionako teški; kad ih izgovaraš, neka budu kratki i slabi, a ne naglašeni /eɪ/ i /ðiː/.",
+					"Jaki oblik s punim samoglasnikom koristiš kad je riječ naglašena ili stoji na kraju rečenice. Na Can you swim? (Znaš li plivati?) odgovaraš Yes, I can. s /kæn/, a u Who are you waiting for? (Koga čekaš?) for stoji na kraju kao /fɔː/. I kad želiš istaknuti riječ, ona postaje jaka: I can do it, but I don't want to (mogu to učiniti, ali ne želim) s naglašenim can. U pisanju se ništa ne mijenja; razliku pokazuje samo izgovor."
+				],
+				"words": [
+					"photograph",
+					"photography",
+					"to",
+					"of",
+					"and",
+					"can",
+					"for"
+				],
+				"examples": [
+					{
+						"id": "sounds-stress-schwa-1",
+						"text": "I'm going to the station.",
+						"reading": "/aɪm ˈɡəʊɪŋ tə ðə ˈsteɪʃn̩/",
+						"translation": "Idem na kolodvor.",
+						"focus": "to",
+						"distractors": [
+							"too",
+							"two"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-schwa-2",
+						"text": "A cup of tea, please.",
+						"reading": "/ə ˈkʌp əv ˈtiː ˈpliːz/",
+						"translation": "Šalicu čaja, molim.",
+						"focus": "of",
+						"distractors": [
+							"off",
+							"a"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-schwa-3",
+						"text": "Fish and chips for two.",
+						"reading": "/ˈfɪʃ ən ˈt͡ʃɪps fə ˈtuː/",
+						"translation": "Riba s pomfritom za dvoje.",
+						"focus": "and",
+						"distractors": [
+							"an",
+							"end"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-schwa-4",
+						"text": "Yes, I can.",
+						"reading": "/ˈjɛs aɪ ˈkæn/",
+						"translation": "Da, mogu.",
+						"focus": "can",
+						"distractors": [
+							"can't",
+							"kan"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-schwa-5",
+						"text": "Who are you waiting for?",
+						"reading": "/ˈhuː ə juː ˈweɪtɪŋ ˈfɔː/",
+						"translation": "Koga čekaš?",
+						"focus": "for",
+						"distractors": [
+							"four",
+							"fore"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-schwa-6",
+						"text": "Here's a photograph of my family.",
+						"reading": "/ˈhɪəz ə ˈfəʊtəˌɡɹɑːf əv maɪ ˈfæməli/",
+						"translation": "Evo fotografije moje obitelji.",
+						"focus": "photograph",
+						"distractors": [
+							"photography",
+							"fotograf"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-schwa-7",
+						"text": "She's studying photography.",
+						"reading": "/ʃiːz ˈstʌdiɪŋ fəˈtɒɡɹəfi/",
+						"translation": "Ona studira fotografiju.",
+						"focus": "photography",
+						"distractors": [
+							"photograph",
+							"fotografy"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

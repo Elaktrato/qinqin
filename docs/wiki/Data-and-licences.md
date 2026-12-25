@@ -62,6 +62,8 @@ which the image downloads and checks when it is built):
 | Lithuanian grammar (≈ A1–B1) (`lt-grammar`) | Grammar lessons for Standard Lithuanian explained in English, a sounds-and-spelling level (letters, stress), then ≈ A1 to B1, written for qinqin by an AI model; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 |
 | Lithuanian theme decks (`lt-decks`) | Seven ready-made decks (survival words and phrases, numbers and time, family and people, food and drink, home and town, everyday verbs, describing words in pairs), chosen for qinqin from the Lithuanian dictionaries; their accents and meanings come from the installed Lithuanian packs; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 |
 | Lithuanian course (≈ A1–B1) (`lt-course`) | A beginner course for Standard Lithuanian: a sounds-and-spelling start, then ≈ A1–B1 units with reading texts and English translations; the units' words come from `lt-levels` on your server; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 |
+| Englische Grammatik auf Deutsch (britisch, ≈ A1–B2) (`en-grammar-de`) | Grammar lessons for British English explained in German, for German speakers: seven sounds lessons with British IPA, then ≈ A1 to B2, written for qinqin by an AI model; reviewed by agents acting as British teachers of English and native German speakers, not yet by a person | CC BY-SA 4.0 |
+| Engleska gramatika na hrvatskom (britanski, ≈ A1–B2) (`en-grammar-hr`) | The same lessons and English examples explained in Croatian, for Croatian speakers; reviewed by agents acting as Croatian teachers of English and native Croatian speakers, not yet by a person | CC BY-SA 4.0 |
 | European Portuguese theme decks (`pt-decks`) | Eight ready-made decks (survival words and phrases, numbers and time, family, food and drink and the café, Portugal and Brazil, forms of address, false friends for English and for German speakers), chosen for qinqin from the Wiktionary-based `pt-words`; their pronunciation and meanings come from the installed packs; reviewed by agents acting as native-speaker teachers and native German and English speakers, not yet by a person | CC BY-SA 4.0 |
 | Malay theme decks (`ms-decks`) | Seven ready-made decks (survival words and phrases, numbers, days and time, family and forms of address, food and drink at the stall, Malaysian words that differ from Indonesian, words from English, counting words), chosen for qinqin from the Malay dictionaries; their meanings come from the installed `enwiktionary-ms-en` and `ms-en-ai` packs; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 |
 | Korean course (Hangul to intermediate) (`ko-course`) | The course from the first letter of Hangul to the intermediate level: a start section that opens the Hangul trainer, then 20 beginner and 30 intermediate units, each with a reading text, titles, notes and translations in English and German; its words come from the installed `ko-levels`; written by an AI model; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 |
@@ -802,6 +804,27 @@ go run ./tools/spanishpacks build --enwikt kaikki.org-dictionary-Spanish.jsonl -
   --dewikt-de kaikki.org-dictionary-Deutsch.jsonl --enwikt-en kaikki.org-dictionary-English.jsonl   # the fill-in; optional
 go run ./tools/spanishpacks decks --words /tmp/es-packs/es-words --out ../plugins/data/es-decks/decks.json   # es-decks
 ```
+## French
+
+French is being added as a study language, the French of France taught (Quebec, Belgian, Swiss and African words and
+senses shown and labelled). Its Wiktionary packs (`fr-words`, `fr-forms`, `enwiktionary-fr-en`, `dewiktionary-fr-de`)
+are built by `server/tools/romancepacks`, the tool shared by the Romance languages (each language's settings are a
+`lang_<code>.go` file); none is pinned yet. Sources: `docs/sources.md`, "French".
+
+**Building them** (maintainers): label a pull request `romance-packs-fr` (or run the `romance-packs` workflow by hand
+with the language `fr` once it is on the default branch). It downloads the extracts named on
+`https://kaikki.org/dictionary/French/` and `https://kaikki.org/dewiktionary/Französisch/` and, for the fill-in, German
+Wiktionary's German entries and English Wiktionary's English entries, reads each Wiktionary's licence page (and stops
+when it names no CC BY-SA licence), records each file's URL, size and SHA-256 in its summary, builds the four packs,
+writes the report and the `remote-packs.tsv` lines and uploads the pack folders as `romance-packs-fr`, the report with
+`review-sample.tsv` and `filled.tsv` as `romance-packs-fr-report` and the zips as `romance-packs-fr-release`. Locally,
+from `server/`:
+
+```sh
+go run ./tools/romancepacks build --language fr --enwikt kaikki.org-dictionary-French.jsonl --dewikt kaikki.org-dictionary-Französisch.jsonl --version kaikki-YYYY-MM-DD --out /tmp/fr-packs \
+  --dewikt-de kaikki.org-dictionary-Deutsch.jsonl --enwikt-en kaikki.org-dictionary-English.jsonl   # the fill-in; optional
+```
+
 ## Lithuanian
 
 Lithuanian is a study language with English or German meanings (#206), with the same rules as Russian: one language
@@ -959,6 +982,13 @@ and the zips as `english-packs-release`. Locally, from `server/`:
 go run ./tools/englishpacks build --enwikt kaikki.org-dictionary-English.jsonl.gz --dewikt kaikki.org-dictionary-Englisch.jsonl \
   --freq en_full.txt --version kaikki-YYYY-MM-DD --out /tmp/en-packs
 ```
+
+The English grammar packs are committed, not built by the workflow: `en-grammar-de` (project, `grammar`, CC BY-SA 4.0)
+holds 113 [grammar lessons](Grammar-lessons) of British English explained in German (seven sounds lessons with British
+IPA, then ≈ A1–B2), built from `authored/` by `node scripts/build-grammar-pack.mjs --pack en-de`; `en-grammar-hr`
+explains the same lessons with the same English examples in Croatian (`--pack en-hr`, built after it). Both were
+reviewed by agents acting as teachers of English and native German or Croatian speakers, not yet by a person
+(their `REVIEW.md`).
 
 ## Local-only packs
 
