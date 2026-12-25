@@ -40,6 +40,7 @@ func englishManifest(version string) manifest {
 		Notice: "The English meanings of German words from [English Wiktionary](" + enWiktURL + "), with the article and plural of nouns " +
 			"and the IPA pronunciation, from the [kaikki.org](" + enKaikkiURL + ") extract of " + version + ", shared under [CC BY-SA 4.0](" + bySA4URI + "). " +
 			"Irregular forms (ging, Häuser) have short entries that point to the dictionary form, from Wiktionary's form-of pages. " +
+				"Verbs carry Wiktionary's conjugation table (present, simple past, perfect, Konjunktiv II, imperative). " +
 			"The selection was made automatically and may contain errors.",
 	}
 }
@@ -79,6 +80,7 @@ type enSense struct {
 // of speech merged (enOrder).
 type enWord struct {
 	word, ipa, plural string
+	conjugation       string // its first verb entry's conjugation table (enConjugation), "" when none
 	genders           []string
 	glosses           []string
 	articles          []string // each meaning's noun entry article line ("" none), beside glosses
@@ -96,6 +98,7 @@ type enForm struct {
 // form of.
 type enRaw struct {
 	word, ipa, plural string
+	conjugation       string // its first verb entry's conjugation table (enConjugation)
 	genders           []string
 	entries           [][]enRawSense
 }
@@ -272,7 +275,7 @@ func hasAny(tags, of []string) bool {
 }
 
 type enStats struct {
-	lines, entries, words, senses, formLines, bad int
+	lines, entries, words, senses, formLines, bad, tables int
 }
 
 // readEnglish reads the extract: every German word with its entries, in
@@ -373,11 +376,55 @@ func readEnglish(r io.Reader) (map[string]*enRaw, []string, enStats, error) {
 				}
 			}
 		}
+		if e.Pos == "verb" && w.conjugation == "" {
+			w.conjugation = enConjugation(e)
+		}
 		if e.Pos == "noun" && len(w.genders) == 0 && len(nounGenders) > 0 {
 			w.genders, w.plural = nounGenders, enPlural(e)
 		}
 	}
 	return raws, order, st, sc.Err()
+}
+
+// enConjugation is the conjugation table of a verb entry
+// (docs/contracts/inflection/tables.json), from the rows of English
+// Wiktionary's conjugation table the extract gives as forms, in the cells
+// German Wiktionary's are filed in (tables.go): English Wiktionary writes
+// the Präteritum "preterite", the Konjunktiv II "subjunctive subjunctive-ii",
+// the participle "participle past" and the perfect a "multiword-construction".
+// "" when the entry has no table, so German with English meanings has the
+// tables of the conjugation drill without the Croatian dictionary.
+func enConjugation(e enEntry) string {
+	var in inflection
+	for _, f := range e.Forms {
+		form := cleanText(f.Form)
+		if form == "" || slices.Contains(f.Tags, "alternative") {
+			continue
+		}
+		in.addForm("verb", form, "", enTableTags(f.Tags))
+	}
+	return in.conjugationTable()
+}
+
+// enTableTags are the tags of an English Wiktionary conjugation row in
+// German Wiktionary's words (tables.go's finiteTags and addForm).
+func enTableTags(tags []string) []string {
+	has := func(t string) bool { return slices.Contains(tags, t) }
+	if has("participle") && has("past") && len(tags) == 2 {
+		return []string{"participle-2"}
+	}
+	out := make([]string, 0, len(tags))
+	for _, t := range tags {
+		switch {
+		case t == "preterite":
+			out = append(out, "past")
+		case t == "multiword-construction" && has("perfect"):
+		case t == "subjunctive" && has("subjunctive-ii"):
+		default:
+			out = append(out, t)
+		}
+	}
+	return out
 }
 
 // enOrder turns the extract's words into headwords and form lines. A word
@@ -579,7 +626,7 @@ func enOrder(raws map[string]*enRaw, order []string, firsts map[string]string) (
 			moved = append(moved, all[:i]...)
 			all = append(moved, all[i+1:]...)
 		}
-		w := &enWord{word: k, ipa: r.ipa, plural: r.plural, genders: r.genders}
+		w := &enWord{word: k, ipa: r.ipa, plural: r.plural, genders: r.genders, conjugation: r.conjugation}
 		for _, m := range all {
 			if len(w.glosses) < maxEnSenses && !slices.Contains(w.glosses, m.gloss) {
 				w.glosses = append(w.glosses, m.gloss)
@@ -620,6 +667,11 @@ func englishLines(words map[string]*enWord, order []string, forms []enForm, rule
 		st.words++
 		for i, g := range w.glosses {
 			line := dictLine{Written: w.word, Kind: "word", Readings: rs, Glosses: []string{g}}
+			if i == 0 && w.conjugation != "" {
+				// The table goes on the word's first line, as in dewiktionary-hr (dict.go).
+				line.Attrs = map[string]string{attrConjugation: w.conjugation}
+				st.tables++
+			}
 			if split || w.forms[i] && len(distinct) > 0 {
 				// Its own noun entry's article: das Gehalt, die Gehälter is
 				// the salary, der Gehalt, die Gehalte the content. An
@@ -708,8 +760,8 @@ func buildEnglish(extract, version, rulesPath, dir string, out io.Writer) error 
 		return err
 	}
 	m := englishManifest(version)
-	report := fmt.Sprintf("%d extract lines (%d unreadable), %d German entries, %d words with %d meanings, %d form lines\n",
-		rst.lines, rst.bad, rst.entries, st.words, st.senses, st.formLines)
+	report := fmt.Sprintf("%d extract lines (%d unreadable), %d German entries, %d words with %d meanings, %d form lines, %d conjugation tables\n",
+		rst.lines, rst.bad, rst.entries, st.words, st.senses, st.formLines, st.tables)
 	fmt.Fprint(out, report)
 	return writePack(dir, m, map[string][]byte{
 		"dictionary.json": data,
