@@ -223,6 +223,9 @@ type wordToken struct {
 	// pronoun after it (laisse-moi: laisse), a verb when it can be one
 	// (joinPieces).
 	verbFirst bool
+	// pronounPiece: a pronoun after that verb (laisse-moi: moi; dis-le: le,
+	// not the article), a pronoun when it can be one.
+	pronounPiece bool
 }
 
 // splitWords splits a sentence into its words: runs of letters and
@@ -450,6 +453,9 @@ func (l *wordLinker) link(toks []wordToken, i int) (entryWord, linkKind, []strin
 	}
 	if toks[i].verbFirst && slices.ContainsFunc(pairs, func(p pair) bool { return p.pos == "verb" }) {
 		pairs = slices.DeleteFunc(pairs, func(p pair) bool { return p.pos != "verb" })
+	}
+	if toks[i].pronounPiece && slices.ContainsFunc(pairs, func(p pair) bool { return p.pos == "pronoun" }) {
+		pairs = slices.DeleteFunc(pairs, func(p pair) bool { return p.pos != "pronoun" })
 	}
 	if l.rules.StandardFirst && len(pairs) > 1 {
 		// A regional word or another spelling (French a, the regional elle;

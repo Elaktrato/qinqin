@@ -1,6 +1,9 @@
 package main
 
 import (
+	"io"
+	"os"
+	"path/filepath"
 	"slices"
 	"strings"
 	"testing"
@@ -134,6 +137,105 @@ func TestFrenchLinks(t *testing.T) {
 			if got, _, _ := l.link(toks, i); got.key != w {
 				t.Errorf("%q word %d (%s): %q, want %q", text, i, toks[i].text, got.key, w)
 			}
+		}
+	}
+}
+
+const frFixture = "testdata/french"
+
+// TestFrenchFiling: the french command, end to end on testdata/french. A form of a hyphenated word that fr-forms has
+// stays whole (grands-mères: grand-mère), a verb and the pronoun a hyphen joins to it are each filed (dit-il: dire and
+// il; laisse-moi: laisser, not the noun laisse; dis-le: le the pronoun, not the article; va-t'en: en the pronoun), an
+// elided headword stays one word (aujourd'hui), and only the sentence with a German translation goes to the German pack.
+func TestFrenchFiling(t *testing.T) {
+	r, err := loadRules("rules.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	f := func(name string) string { return filepath.Join(frFixture, name) }
+	c := filedConfig{
+		Rules:     r,
+		Sentences: []string{f("fra_sentences_detailed.tsv"), f("eng_sentences_detailed.tsv"), f("deu_sentences_detailed.tsv")},
+		CC0:       []string{f("sentences_CC0.tsv")}, Links: []string{f("links.tsv")}, Tags: f("tags.tsv"),
+		UserLanguages: f("user_languages.tsv"), Reviews: f("users_sentences.tsv"),
+		Forms: []string{f("fr-forms")}, Words: []string{f("fr-words")}, Skip: "skip-fr.tsv",
+		LicencePage: f("downloads.html"), ExportDate: "2026-12-25", Version: "tatoeba@2026-12-25+qinqin@fixture",
+		OutDir: t.TempDir(), ReportDir: t.TempDir(), Log: io.Discard,
+	}
+	if err := buildFrench(c); err != nil {
+		t.Fatalf("buildFrench: %v", err)
+	}
+	en := ruGroups(t, filepath.Join(c.OutDir, "fr-sentences-tatoeba-en"))
+	for key, id := range map[string]int64{
+		"grand-mère|noun": 9800001, "danser|verb": 9800001, "dire|verb": 9800002, "il|pronoun": 9800002,
+		"laisser|verb": 9800003, "moi|pronoun": 9800003, "aujourd'hui|adverb": 9800004, "avoir|verb": 9800004,
+		"le|pronoun": 9800005, "être|verb": 9800006, "aller|verb": 9800007, "t'|pronoun": 9800007, "en|pronoun": 9800007,
+	} {
+		if !slices.Contains(en[key], id) {
+			t.Errorf("%s: sentences %v, want %d among them", key, en[key], id)
+		}
+	}
+	for _, key := range []string{"laisse|noun", "le|article", "en|preposition", "a|noun", "est|adjective", "dit|noun"} {
+		if len(en[key]) > 0 {
+			t.Errorf("%s: sentences %v, want none", key, en[key])
+		}
+	}
+	de := ruGroups(t, filepath.Join(c.OutDir, "fr-sentences-tatoeba-de"))
+	if !slices.Contains(de["grand-mère|noun"], 9800001) || len(de["dire|verb"]) > 0 {
+		t.Errorf("German pack: grand-mère %v, dire %v; want only the sentence with a German translation", de["grand-mère|noun"], de["dire|verb"])
+	}
+	attribution, err := os.ReadFile(filepath.Join(c.OutDir, "fr-sentences-tatoeba-en", "ATTRIBUTION.md"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(attribution), "French example sentences") || strings.Contains(string(attribution), "Italian") {
+		t.Errorf("ATTRIBUTION.md does not read as the French one:\n%s", attribution)
+	}
+}
+
+// TestFrenchLinkLimits: rareLemmas drops the rare lemma only when the common one has the form too (a form only saurer
+// has stays saurer's), and verbFirst keeps a piece's readings when it has no verb one (chez of chez-moi stays the
+// preposition).
+func TestFrenchLinkLimits(t *testing.T) {
+	rr, err := loadRules("rules.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	words := &wordIndex{byLemma: map[string][]entryWord{}, headwords: map[string][]formRow{}, language: "fr"}
+	for _, e := range [][2]string{{"saurer", "verb"}, {"chez", "preposition"}, {"moi", "pronoun"}, {"il", "pronoun"}} {
+		words.byLemma[e[0]+"\t"+e[1]] = []entryWord{{key: e[0] + "|" + e[1], written: e[0], pos: e[1]}}
+		words.headwords[e[0]] = []formRow{{form: e[0], lemma: e[0], pos: e[1]}}
+	}
+	forms := &formIndex{byKey: map[string][]formRow{"saure": {{form: "saure", lemma: "saurer", pos: "verb"}}}}
+	l := &wordLinker{forms: forms, words: words, names: newNameCounts(), rules: rr.French, skip: map[string]bool{}, headwords: true, held: map[string]bool{}}
+	for text, want := range map[string][]string{
+		"Il saure.":    {"il|pronoun", "saurer|verb"},
+		"Chez-moi il.": {"chez|preposition", "moi|pronoun", "il|pronoun"},
+	} {
+		toks := joinPieces(splitWords(text, frenchLang), frenchLang, words)
+		for i, w := range want {
+			if got, _, _ := l.link(toks, i); got.key != w {
+				t.Errorf("%q word %d (%s): %q, want %q", text, i, toks[i].text, got.key, w)
+			}
+		}
+	}
+}
+
+// TestFrenchRulesCheck: the rules check refuses a French section that reads another Tatoeba language and a rareLemmas
+// line that names one lemma twice.
+func TestFrenchRulesCheck(t *testing.T) {
+	for name, edit := range map[string]func(*FiledRules){
+		"tatoeba must be fra": func(f *FiledRules) { f.Tatoeba = "ita" },
+		"need two different":  func(f *FiledRules) { f.RareLemmas = map[string]string{"voir": "voir"} },
+		"context rules":       func(f *FiledRules) { f.Context = &ContextRules{} },
+	} {
+		r, err := loadRules("rules.json")
+		if err != nil {
+			t.Fatal(err)
+		}
+		edit(r.French)
+		if err := r.check(); err == nil || !strings.Contains(err.Error(), name) {
+			t.Errorf("%s: check said %v", name, err)
 		}
 	}
 }

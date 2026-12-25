@@ -1,0 +1,27 @@
+{
+  "entries": [
+    {"written": "grand-mère", "key": "grand-mère|noun", "kind": "word", "pos": ["noun"]},
+    {"written": "danser", "key": "danser|verb", "kind": "word", "pos": ["verb"]},
+    {"written": "oui", "key": "oui|adverb", "kind": "word", "pos": ["adverb"]},
+    {"written": "dire", "key": "dire|verb", "kind": "word", "pos": ["verb"]},
+    {"written": "dit", "key": "dit|noun", "kind": "word", "pos": ["noun"]},
+    {"written": "il", "key": "il|pronoun", "kind": "word", "pos": ["pronoun"]},
+    {"written": "laisser", "key": "laisser|verb", "kind": "word", "pos": ["verb"]},
+    {"written": "laisse", "key": "laisse|noun", "kind": "word", "pos": ["noun"]},
+    {"written": "moi", "key": "moi|pronoun", "kind": "word", "pos": ["pronoun"]},
+    {"written": "aujourd'hui", "key": "aujourd'hui|adverb", "kind": "word", "pos": ["adverb"]},
+    {"written": "avoir", "key": "avoir|verb", "kind": "word", "pos": ["verb"]},
+    {"written": "a", "key": "a|noun", "kind": "word", "pos": ["noun"]},
+    {"written": "faim", "key": "faim|noun", "kind": "word", "pos": ["noun"]},
+    {"written": "le", "key": "le|article", "kind": "word", "pos": ["article"]},
+    {"written": "le", "key": "le|pronoun", "kind": "word", "pos": ["pronoun"]},
+    {"written": "être", "key": "être|verb", "kind": "word", "pos": ["verb"]},
+    {"written": "est", "key": "est|adjective", "kind": "word", "pos": ["adjective"]},
+    {"written": "chez", "key": "chez|preposition", "kind": "word", "pos": ["preposition"]},
+    {"written": "mes", "key": "mes|determiner", "kind": "word", "pos": ["determiner"]},
+    {"written": "aller", "key": "aller|verb", "kind": "word", "pos": ["verb"]},
+    {"written": "t'", "key": "t'|pronoun", "kind": "word", "pos": ["pronoun"]},
+    {"written": "en", "key": "en|preposition", "kind": "word", "pos": ["preposition"]},
+    {"written": "en", "key": "en|pronoun", "kind": "word", "pos": ["pronoun"]}
+  ]
+}
