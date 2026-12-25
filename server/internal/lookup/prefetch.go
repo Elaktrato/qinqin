@@ -318,7 +318,7 @@ func (s Service) prefetchForms(ctx context.Context, l Lang, runes []rune, budget
 			continue
 		}
 		_, end := WordSpan(l.Code, runes, i)
-		words[i] = lemmaforms.Key(l.Code, string(runes[i:end]))
+		words[i] = formKey(l.Code, string(runes[i:end]))
 		keys = append(keys, words[i])
 	}
 	if _, err := s.formsOf(ctx, l, keys); err != nil {

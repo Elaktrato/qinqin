@@ -105,6 +105,9 @@ export function lookupWindow(
 	let base = offset;
 	while (base > 0 && MARK.test(points[base])) base--;
 	if (base < offset && LETTER.test(points[base])) offset = base;
+	// With elision (Italian) an apostrophe after a letter is that word's (l' of l'uomo): the lookup starts at the letter.
+	if (offset > 0 && APOSTROPHE.test(points[offset]) && LETTER.test(points[offset - 1]) && profileOf(lang).elision)
+		offset--;
 	if (wordMode(lang, points[offset])) {
 		const { start, end } = wordSpan(points, offset, profileOf(lang).elision);
 		if (clause && profileOf(lang).separableParticles.length > 0) {

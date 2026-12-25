@@ -66,9 +66,18 @@ func plainApostrophes(s string) string {
 // WordMode reports whether a lookup at offset of runes reads whole words:
 // the language is not Chinese or Japanese and the code point there is an
 // alphabetic letter.
+//
+// In a language with elision (lang.Profile.Elision) an apostrophe after an
+// alphabetic letter is in word mode too: it is part of the word (l' of
+// l'uomo), and a lookup there answers the piece it ends.
 func WordMode(language string, runes []rune, offset int) bool {
-	if offset < 0 || offset >= len(runes) || !alphabetic(runes[offset]) {
+	if offset < 0 || offset >= len(runes) {
 		return false
+	}
+	if !alphabetic(runes[offset]) {
+		if !apostrophe(runes[offset]) || offset == 0 || !alphabetic(runes[offset-1]) || !lang.ProfileOf(language).Elision {
+			return false
+		}
 	}
 	primary := lang.Primary(language)
 	return primary != "zh" && primary != "ja"

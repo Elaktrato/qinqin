@@ -134,12 +134,22 @@ func hops(window []rune, probes []probe) []probe {
 	return out
 }
 
+// formKey is a word's form index key (lemmaforms.Key); in a language with
+// elision (lang.Profile.Elision) a typographic apostrophe is keyed as the
+// typewriter one, as the packs write forms (di’ is di').
+func formKey(code, s string) string {
+	if lang.ProfileOf(code).Elision {
+		s = plainApostrophes(s)
+	}
+	return lemmaforms.Key(code, s)
+}
+
 // indexKeys are the keys a window asks the index for: the window's own, then
 // its hops', each once.
 func indexKeys(code string, window []rune, probes []probe) []string {
-	keys := []string{lemmaforms.Key(code, string(window))}
+	keys := []string{formKey(code, string(window))}
 	for _, h := range hops(window, probes) {
-		if k := lemmaforms.Key(code, h.form); !slices.Contains(keys, k) {
+		if k := formKey(code, h.form); !slices.Contains(keys, k) {
 			keys = append(keys, k)
 		}
 	}
@@ -150,9 +160,9 @@ func indexKeys(code string, window []rune, probes []probe) []string {
 // window's lemmas (formProbes), then each hop's (hopProbes).
 func indexProbes(l Lang, window []rune, probes []probe, byKey map[string][]lemmaforms.Lemma, budget *Budget) []probe {
 	own := hops(window, probes)
-	probes = formProbes(l.Code, probes, window, byKey[lemmaforms.Key(l.Code, string(window))], budget)
+	probes = formProbes(l.Code, probes, window, byKey[formKey(l.Code, string(window))], budget)
 	for _, h := range own {
-		probes = hopProbes(probes, l.Rules, h, byKey[lemmaforms.Key(l.Code, h.form)], len(window), budget)
+		probes = hopProbes(probes, l.Rules, h, byKey[formKey(l.Code, h.form)], len(window), budget)
 	}
 	return probes
 }

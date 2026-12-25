@@ -225,9 +225,11 @@ with an apostrophe joined to the next word (*l'uomo*, *dell'acqua*, *c'è*, *un'
 - **The word**: in word mode an apostrophe — `'` (U+0027) or `’` (U+2019) — right after a letter belongs to the
   word (`WordSpan`, the web's `wordSpan` in `lookupWindow.ts`): *l'uomo* and *po'* are one word each,
   *l''uomo* ends after the first apostrophe, and a leading apostrophe (*'ndrangheta*) is not part of it. In every other
-  language an apostrophe ends the word, as before. The modifier letter apostrophe `ʼ` (U+02BC) is a letter, part of
+  language an apostrophe ends the word, as before. A lookup at such an apostrophe answers the piece it ends (the web
+  sends the word with the offset of the letter before it). The modifier letter apostrophe `ʼ` (U+02BC) is a letter, part of
   a word in every language, and is not read as an apostrophe here.
-- **Probes** write a typographic apostrophe as `'`: *l’uomo* finds *l'* (the offline lookup does the same).
+- **Probes** write a typographic apostrophe as `'`: *l’uomo* finds *l'* (the offline lookup does the same), and so
+  do the form index keys (*di’* is keyed *di'*).
 - **A whole match first**: the word is looked up whole, as any word (*aujourd'hui*, *po'*).
 - **The pieces**: a word no entry matches whole is cut after each apostrophe followed by a letter, the apostrophe
   kept with the piece before it (*l'* | *uomo*, *dell'* | *acqua*, *qu'* | *aujourd'* | *hui*). From the first piece

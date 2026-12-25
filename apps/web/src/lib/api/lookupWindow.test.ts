@@ -75,6 +75,8 @@ describe('elided words (profile elision: Italian)', () => {
 		expect(lookupWindow('it', 'Vedo l’uomo.', 5, 16)).toEqual({ window: 'l’uomo', at: 0, base: 5 });
 		expect(lookupWindow('it', "un po' di pane", 3, 16)).toEqual({ window: "po'", at: 0, base: 3 });
 		expect(lookupWindow('it', "'parola'", 1, 16)).toEqual({ window: "parola'", at: 0, base: 1 });
+		// At the apostrophe itself: the word, at the letter before it (the server answers the piece it ends).
+		expect(lookupWindow('it', "Vedo l'uomo.", 6, 16)).toEqual({ window: "l'uomo", at: 0, base: 5 });
 	});
 
 	it('ends the word at an apostrophe in other languages, and keeps one apostrophe only', () => {

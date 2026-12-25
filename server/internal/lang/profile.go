@@ -102,8 +102,8 @@ type Profile struct {
 	// Elision: the language writes a word cut short before a vowel with an
 	// apostrophe and joins it to the next word (Italian l'uomo, dell'acqua,
 	// c'è; French l'homme, qu'il, j'ai), or ends a word with one (Italian
-	// po', di'). In word mode an apostrophe (', ’ or ʼ) after a letter is
-	// part of the word, and a word no entry matches whole is read as its
+	// po', di'). In word mode an apostrophe (' or ’; the modifier letter ʼ
+	// is a letter anyway) after a letter is part of the word, and a word no entry matches whole is read as its
 	// pieces up to each apostrophe, the apostrophe kept with the piece before
 	// it, as the dictionary writes it (l', dell'); a last apostrophe no entry
 	// keeps is dropped (lemma/README.md, "Elided words").

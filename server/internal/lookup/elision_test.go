@@ -125,6 +125,13 @@ func TestElisionLookup(t *testing.T) {
 	if rs := run(t, s, "it", "Vedo l’uomo.", 8); len(rs) == 0 || rs[0].Term != "uomo" || rs[0].Start != 7 || rs[0].End != 11 {
 		t.Errorf("uomo of l’uomo = %+v", rs)
 	}
+	// At the apostrophe itself: the piece it ends.
+	if rs := run(t, s, "it", "Vedo l'uomo.", 6); len(rs) == 0 || rs[0].Term != "l'" || rs[0].Start != 5 || rs[0].End != 7 {
+		t.Errorf("at the apostrophe of l'uomo = %+v", rs)
+	}
+	if rs := run(t, s, "de", "Vedo l'uomo.", 6); len(rs) != 0 {
+		t.Errorf("an apostrophe outside elision = %+v", rs)
+	}
 	if rs := run(t, s, "it", "un po' di pane", 4); len(rs) == 0 || rs[0].Term != "po'" {
 		t.Errorf("po' = %+v", rs)
 	}
