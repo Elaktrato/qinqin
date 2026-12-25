@@ -574,7 +574,6 @@
 	"reader.story.level": "级别",
 	"reader.story.loadFailed": "无法读取你的卡片。",
 	"reader.story.loading": "正在读取你的卡片…",
-	"reader.story.noAi": "故事由 AI 服务商撰写。请添加你自己的密钥，或向管理员询问服务器的密钥。",
 	"reader.story.pickMore": "请至少选择 {min} 个词。",
 	"reader.story.title": "用你的词写故事",
 	"reader.story.tooFew": "故事至少需要 {min} 个你复习过的词。请先学几张卡片。",

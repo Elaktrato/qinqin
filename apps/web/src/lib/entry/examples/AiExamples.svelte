@@ -1,14 +1,15 @@
 <script lang="ts">
 	// AI example sentences on the entry page (#186): offered while the word has
-	// few examples (or drafts wait). The learner picks a level and generates
-	// with their own AI key; the drafts show with Keep, Delete and Report. A kept
-	// one joins the entry's examples (onkept). Logic: examples.ts; routes:
+	// few examples and the person has AI (an AI key, session.ai), and shown
+	// whenever drafts wait, key or not (what the AI made earlier stays visible).
+	// The learner picks a level and generates with their AI key (Generate shows
+	// only with one); the drafts show with Keep, Delete and Report. A kept one
+	// joins the entry's examples (onkept). Logic: examples.ts; routes:
 	// $lib/api/examples.ts; contract: docs/contracts/examples/.
 	import { tick } from 'svelte';
 	import { t } from '#lib/i18n/index.ts';
 	import { Button, Select } from '#lib/ui/index.ts';
 	import { studyLang, readingLang, glossLang } from '#lib/i18n/lang.ts';
-	import { getAiStatus } from '#lib/api/ai.ts';
 	import {
 		discardExample,
 		EXAMPLE_LEVELS,
@@ -40,11 +41,8 @@
 	const session = useSession();
 
 	let view = $state<ExamplesView | null>(null);
-	let available = $state<boolean | null>(null);
-	// #319: the caller's groups do not allow AI (the status says so).
-	let denied = $state(false);
-	// #342: the server's AI budget for the month is used up.
-	let budgetOut = $state(false);
+	// Generate shows only with an AI key that works now (EntryExamples gates the panel on the AI switch alone).
+	const available = $derived(session.ai.available);
 	let names = $state<ReadonlyMap<string, string>>(new Map());
 	let level = $state<ExampleLevel>('beginner');
 	let levelPicked = $state(false);
@@ -60,7 +58,10 @@
 
 	const levelOptions = EXAMPLE_LEVELS.map((value) => ({ value, label: levelLabel(value) }));
 	const drafts = $derived(view?.drafts ?? []);
-	const shown = $derived(view !== null && needsExamples(entry.sentences, drafts));
+	// Drafts waiting always show; an offer to generate needs AI.
+	const shown = $derived(
+		view !== null && (drafts.length > 0 || (available && needsExamples(entry.sentences, drafts)))
+	);
 
 	// The drafts load once per entry: a new entry object of the same word (the
 	// page adding a kept sentence) must not reset them or the status.
@@ -84,19 +85,11 @@
 	});
 
 	$effect(() => {
-		getAiStatus().then(
-			(s) => {
-				available = s.available;
-				denied = s.reason === 'permission_denied';
-				budgetOut = s.reason === 'budget_exhausted';
-			},
-			() => (available = false)
-		);
 		void loadProviderNames(session.caches.providerNames).then((m) => (names = m));
 	});
 
 	async function generate(): Promise<void> {
-		if (busy || available !== true) return;
+		if (busy || !available) return;
 		busy = true;
 		error = '';
 		status = t('entry.examples.writing');
@@ -174,18 +167,7 @@
 	<section class="ai-examples" aria-labelledby="ai-examples-heading">
 		<SectionHeading id="ai-examples-heading" focusable text={t('entry.examples.heading')} />
 		{#if drafts.length === 0}<p class="intro">{t('entry.examples.intro')}</p>{/if}
-		{#if available === false && denied}
-			<p class="hint">{t('groups.permissions.off.aiOwnKey')}</p>
-		{:else if available === false && budgetOut}
-			<p class="hint">
-				{t('settings.ai.banner.budgetExhausted')}
-				<a href="/settings?tab=ai">{t('entry.examples.settingsLink')}</a>
-			</p>
-		{:else if available === false}
-			<p class="hint">
-				{t('entry.examples.noKey')} <a href="/settings?tab=ai">{t('entry.examples.settingsLink')}</a>
-			</p>
-		{:else}
+		{#if available}
 			<div class="generate">
 				<Select
 					label={t('entry.examples.level')}
@@ -193,11 +175,7 @@
 					options={levelOptions}
 					onchange={() => (levelPicked = true)}
 				/>
-				<Button
-					variant={drafts.length === 0 ? 'primary' : 'secondary'}
-					aria-disabled={busy || available === null}
-					onclick={generate}
-				>
+				<Button variant={drafts.length === 0 ? 'primary' : 'secondary'} aria-disabled={busy} onclick={generate}>
 					{drafts.length === 0 ? t('entry.examples.generate') : t('entry.examples.generateAgain')}
 				</Button>
 			</div>
@@ -264,7 +242,6 @@
 
 	.intro,
 	.note,
-	.hint,
 	.status {
 		font-size: 0.9rem;
 		color: var(--readable-muted);

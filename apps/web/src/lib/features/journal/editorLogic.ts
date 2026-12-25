@@ -10,46 +10,39 @@ import type { Annotation } from './types';
 export interface AiGate {
 	enabled: boolean;
 	hint: string | null;
-	settingsLink: boolean;
-	/** The learner's AI switch is off (lib/features AI_ID): the control is not shown at all, nor any hint. */
+	/**
+	 * No AI here (the learner's AI switch is off, or there is no AI key, lib/features/aiReady.svelte.ts): the control
+	 * is not shown at all, nor any hint.
+	 */
 	off?: boolean;
 }
 
-/** AI_OFF: the gate of every AI control while the learner's AI switch is off. */
-export const AI_OFF: AiGate = Object.freeze({ enabled: false, hint: null, settingsLink: false, off: true });
+/** AI_OFF: the gate of every AI control without AI (the switch off, or no AI key). */
+export const AI_OFF: AiGate = Object.freeze({ enabled: false, hint: null, off: true });
 
 /**
- * Whether the Review or Ideas button may be pressed, and why not.
- * `available` is null while the capabilities are still loading.
+ * Whether the Review or Ideas button may be pressed, and why not. `available` is null while the capabilities are
+ * still loading; false (no AI key) hides the control like the switch off.
  */
 export function aiButtonGate(input: {
 	available: boolean | null;
-	banner: string | null;
 	chars: number;
 	forReview: boolean;
-	/** The learner's AI switch is off. */
+	/** No AI: the learner's AI switch is off or there is no AI key (aiReady). */
 	off?: boolean;
 }): AiGate {
-	if (input.off) return AI_OFF;
-	if (input.available === null) return { enabled: false, hint: null, settingsLink: false };
-	if (!input.available) {
-		return {
-			enabled: false,
-			hint: input.banner ?? t('journal.gate.noKey'),
-			settingsLink: true
-		};
-	}
+	if (input.off || input.available === false) return AI_OFF;
+	if (input.available === null) return { enabled: false, hint: null };
 	if (input.forReview && input.chars === 0) {
-		return { enabled: false, hint: t('journal.gate.empty'), settingsLink: false };
+		return { enabled: false, hint: t('journal.gate.empty') };
 	}
 	if (input.forReview && input.chars > MAX_REVIEW_CHARS) {
 		return {
 			enabled: false,
-			hint: t('journal.gate.tooLong'),
-			settingsLink: false
+			hint: t('journal.gate.tooLong')
 		};
 	}
-	return { enabled: true, hint: null, settingsLink: false };
+	return { enabled: true, hint: null };
 }
 
 /** Annotations that are in the text (placed or overlapping), in review order. */

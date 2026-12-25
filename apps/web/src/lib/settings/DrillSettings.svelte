@@ -6,7 +6,7 @@
 	import { availableDrillIds, deviceStorage } from '#lib/features/practice/applies.ts';
 	import { DRILL_NAMES } from '#lib/features/practice/drillNames.ts';
 	import { AI_DRILLS, drillsPatch, hiddenDrills } from '#lib/features/practice/drillSwitches.ts';
-	import { aiOn } from '#lib/features/index.ts';
+	import { aiReady } from '#lib/features/aiReady.svelte.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import { confirmLabel } from '#lib/workspace/workspaceDelete.ts';
 	import { t } from '#lib/i18n/index.ts';
@@ -20,8 +20,8 @@
 			? []
 			: availableDrillIds(workspace.language, deviceStorage())
 					.filter((id) => DRILL_NAMES[id] !== undefined)
-					// With the AI switch off the AI drills are not offered at all (Settings → Features → AI features).
-					.filter((id) => aiOn(session.features.list) || !AI_DRILLS.includes(id))
+					// Without AI (the switch off or no AI key) the AI drills are not offered at all.
+					.filter((id) => aiReady(session) || !AI_DRILLS.includes(id))
 	);
 	const hidden = $derived(hiddenDrills(workspace?.settings));
 	const workspaceName = $derived(workspace === null ? '' : confirmLabel(session.workspaces.list, workspace));

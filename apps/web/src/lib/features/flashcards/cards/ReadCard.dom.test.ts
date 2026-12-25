@@ -10,7 +10,7 @@ vi.mock('#lib/features/reader/PopupStackView.svelte', () => ({ default: () => ({
 import { segmentWithReadings } from '#lib/api/segment.ts';
 import { putSentenceTranslation, translateSentenceWithAI } from '#lib/api/entries.ts';
 import ReadCard from './ReadCard.svelte';
-import { testContext } from '#lib/testing/context.ts';
+import { setAi, testContext } from '#lib/testing/context.ts';
 import CardHarness from '../face/testing/CardHarness.svelte';
 
 function renderCard(props: Record<string, unknown>) {
@@ -115,7 +115,24 @@ describe('ReadCard (#184)', () => {
 	it('a typed translation is saved and shown; the AI one is marked', async () => {
 		const onTranslated = vi.fn();
 		vi.mocked(putSentenceTranslation).mockResolvedValue({ ...sentence, translation: 'I like studying.' });
-		renderCard({ item, entry, sentence, revealed: true, language: 'zh', known, onDone: vi.fn(), onTranslated });
+		const ctx = testContext();
+		setAi(ctx.session);
+		render(CardHarness, {
+			props: {
+				card: ReadCard,
+				cardProps: {
+					item,
+					entry,
+					sentence,
+					revealed: true,
+					language: 'zh',
+					known,
+					onDone: vi.fn(),
+					onTranslated
+				}
+			},
+			context: ctx.context
+		});
 		await fireEvent.click(screen.getByRole('button', { name: 'Add a translation' }));
 		const field = screen.getByLabelText('Translation') as HTMLTextAreaElement;
 		await fireEvent.input(field, { target: { value: '  I like  studying. ' } });
@@ -135,9 +152,21 @@ describe('ReadCard (#184)', () => {
 		expect(screen.getByText('Translated by AI')).toBeTruthy();
 	});
 
-	it("offers no AI translation while the learner's AI switch is off", () => {
+	it("offers no AI translation while the learner's AI switch is off, nor without an AI key", () => {
+		const off = testContext();
+		setAi(off.session);
+		off.session.features.set({ list: [{ id: 'ai', enabled: false }], status: 'ready' });
+		render(CardHarness, {
+			props: {
+				card: ReadCard,
+				cardProps: { item, entry, sentence, revealed: true, language: 'zh', known, onDone: vi.fn() }
+			},
+			context: off.context
+		});
+		expect(screen.queryByRole('button', { name: 'Translate with AI' })).toBeNull();
+		cleanup();
 		const ctx = testContext();
-		ctx.session.features.set({ list: [{ id: 'ai', enabled: false }], status: 'ready' });
+		setAi(ctx.session, false);
 		render(CardHarness, {
 			props: {
 				card: ReadCard,

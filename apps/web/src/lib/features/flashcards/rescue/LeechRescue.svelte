@@ -5,7 +5,6 @@
 	// own (a word whose entry lists characters it is not itself), a rest of some days, or a fresh start. The rest and the fresh start are
 	// the caller's to write (`onchange`): the card browser runs them as bulk changes with an undo, the session drops
 	// the card's showings. The rest writes nothing here.
-	import { getAiStatus } from '#lib/api/ai.ts';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { getEntry } from '#lib/api/entries.ts';
 	import { writeMemoryHook, type MemoryHook } from '#lib/api/mnemonic.ts';
@@ -51,8 +50,7 @@
 	const entryId = $derived(card.entryId);
 	const isCharacter = $derived(card.entryKind === 'character');
 
-	// The memory hook: offered for a word card while the AI switch is on and a provider can be used.
-	let aiAvailable = $state(false);
+	// The memory hook: offered for a word card while the AI switch is on and the person has AI (session.ai).
 	let hook = $state.raw<MemoryHook | null>(null);
 	let writing = $state(false);
 	let hookError = $state('');
@@ -66,16 +64,7 @@
 		get()?.focus();
 	}
 	let keeping = $state(false);
-	$effect(() => {
-		if (!word || !aiOn(features)) return;
-		let live = true;
-		getAiStatus().then(
-			(s) => live && (aiAvailable = s.available),
-			() => live && (aiAvailable = false) // signed out, offline or an old server: no button
-		);
-		return () => void (live = false);
-	});
-	const showHook = $derived(word && aiOn(features) && aiAvailable);
+	const showHook = $derived(word && aiOn(features) && session.ai.available);
 
 	// A new card starts without the last card's hook.
 	$effect(() => {

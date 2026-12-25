@@ -50,6 +50,12 @@
 	const off = $derived(view !== null && ['no_secret', 'invalid_secret', 'no_provider'].includes(view.reason));
 	const reason = $derived(view && Object.hasOwn(REASONS, view.reason) ? t(REASONS[view.reason]) : '');
 
+	// The administrator may be among the people the server's key serves: their own AI status is asked again, so the
+	// AI features appear or go without a reload.
+	function refreshOwnAi(): void {
+		void app.session?.ai.refresh();
+	}
+
 	async function load(): Promise<void> {
 		try {
 			const [v, list] = await Promise.all([getServerAI(), getAiProviders()]);
@@ -89,6 +95,7 @@
 					await deleteServerAI(proof ?? { currentPassword: '' });
 					message = t('admin.aiServer.removed');
 					key = '';
+					refreshOwnAi();
 					await load();
 					onchange?.();
 				}
@@ -117,6 +124,7 @@
 				key = '';
 				model = view.key?.model ?? model;
 				message = t('admin.aiServer.saved');
+				refreshOwnAi();
 				onchange?.();
 			}
 		};

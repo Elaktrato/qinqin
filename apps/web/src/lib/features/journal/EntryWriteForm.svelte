@@ -100,7 +100,7 @@
 	<Button variant="plain" onclick={() => void draft.flush()}>{t('journal.editor.save')}</Button>
 {/if}
 <!-- #362 part 2 (JournalEditor board): Review as the one wide primary, the rest as quiet text actions. With the
-     learner's AI switch off (reviewGate.off) there is no Review, Ideas or Review again at all. -->
+     learner's AI switch off or no AI key (reviewGate.off) there is no Review, Ideas or Review again at all. -->
 {#if !reviewGate.off}
 	<Button
 		variant="primary"
@@ -131,10 +131,7 @@
 	{/if}
 </div>
 {#if reviewGate.hint && !reviewGate.enabled}
-	<p id="review-hint" class="hint">
-		{reviewGate.hint}{#if reviewGate.settingsLink}
-			{' '}<a href="/settings?tab=ai">{t('journal.openAiSettings')}</a>{/if}
-	</p>
+	<p id="review-hint" class="hint">{reviewGate.hint}</p>
 {/if}
 {#if ideasGate.hint && !ideasGate.enabled}
 	<p id="ideas-hint" class="hint">{ideasGate.hint}</p>

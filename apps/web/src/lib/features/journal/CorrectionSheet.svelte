@@ -113,7 +113,6 @@
 						kind={current.kind}
 						currentText={ask.textOf(current.annotation.id)}
 						available={ask.available}
-						banner={ask.banner}
 						providerNames={ask.providerNames}
 						{studyLang}
 						{explanationLang}

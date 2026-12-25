@@ -49,6 +49,10 @@
 	onMount(() => {
 		void load();
 	});
+	// Every fresh status goes to the session: the AI features show or hide at once (aiReady).
+	$effect(() => {
+		if (status) session.ai.set(status);
+	});
 
 	/** Runs one action: a busy flag, the message on success and the error text on failure. */
 	async function act(pending: string, done: string, run: () => Promise<AiStatus | void>): Promise<boolean> {

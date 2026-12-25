@@ -822,7 +822,8 @@ test('the journal photo import with the vertical Japanese choice fits a 360 px p
 	await page
 		.getByLabel(msg('journal.photo.choose'))
 		.setInputFiles({ name: 'page.jpg', mimeType: 'image/jpeg', buffer: photo });
-	await page.getByRole('radio', { name: msg('journal.photo.engineOffline') }).click();
+	// The learner has no AI key, so offline reading is the only engine: no engine choice is shown.
+	await expect(page.getByRole('radio', { name: msg('journal.photo.engineOffline') })).toHaveCount(0);
 	await expect(page.getByRole('switch', { name: msg('journal.photo.vertical') })).toBeVisible();
 	await expectNoSidewaysScroll(page, '/journal/photo (vertical Japanese choice)');
 	// Leave nothing behind for the next test: discard the uploaded draft.

@@ -19,7 +19,7 @@ vi.mock('#lib/i18n/reloadPage.ts', () => ({ reloadPage: vi.fn() }));
 import { getServerLanguages } from '#lib/api/adminSetup.ts';
 import { listLanguages } from '#lib/api/languages.ts';
 import { setUrl } from '#lib/testing/appState.svelte.ts';
-import { testContext, updateWorkspaces, type TestContext } from '#lib/testing/context.ts';
+import { setAi, testContext, updateWorkspaces, type TestContext } from '#lib/testing/context.ts';
 import type { Workspace } from '#lib/api/types.ts';
 import SetupScreen from './SetupScreen.svelte';
 
@@ -325,10 +325,25 @@ describe('Setup', () => {
 		show();
 		const ai = screen.getByRole('switch', { name: /^Use AI features/ });
 		expect(ai.getAttribute('aria-checked')).toBe('true');
+		const settled = vi.spyOn(ctx.session.ai, 'whenSettled');
 		await fireEvent.click(ai);
 		await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
 		await waitFor(() => expect(goto).toHaveBeenCalledWith('/setup?step=5&ws=12'));
 		expect(deps.saveFeature.mock.calls).toContainEqual(['ai', false]);
+		// With the screen's AI switch off the key does not matter: the AI status is not waited for.
+		expect(settled).not.toHaveBeenCalled();
+	});
+
+	it('step 4: the AI translation drill is offered only with an AI key', async () => {
+		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws(12, 'zh')], current: ws(12, 'zh') }));
+		setAi(ctx.session, false);
+		setUrl('/setup?step=4&ws=12');
+		show();
+		await fireEvent.click(screen.getByRole('button', { name: 'Choose each one' }));
+		expect(screen.getByRole('switch', { name: /^Measure words/ })).toBeTruthy();
+		expect(screen.queryByRole('switch', { name: /^Translation/ })).toBeNull();
+		setAi(ctx.session, true);
+		expect(await screen.findByRole('switch', { name: /^Translation/ })).toBeTruthy();
 	});
 
 	it('step 4: an area the account switched before keeps its switch', async () => {

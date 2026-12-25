@@ -125,14 +125,44 @@ describe('AiVoiceSettings', () => {
 		expect(onChange).toHaveBeenCalledWith({ aiVoice: { provider: 'gemini', model: '', voice: '' } });
 	});
 
-	it('without a key for a provider with voices it points to the AI settings and cannot be switched on', async () => {
+	it('without a key for a provider with voices the section is left out, with no hint or settings link', async () => {
 		setup({}, ['anthropic']);
-		expect(await screen.findByText(/add an API key for a provider with voices/)).toBeTruthy();
-		expect(screen.getByRole('link', { name: 'Open AI settings' }).getAttribute('href')).toBe('/settings?tab=ai');
+		await waitFor(() => expect(m.getAiProviders).toHaveBeenCalled());
+		await waitFor(() => expect(m.getAiStatus).toHaveBeenCalled());
+		await Promise.resolve();
+		await Promise.resolve();
+		expect(screen.queryByRole('checkbox', { name: 'Use an AI voice where there is no recording' })).toBeNull();
+		expect(screen.queryByRole('link', { name: 'Open AI settings' })).toBeNull();
+	});
+
+	it('one switched on earlier stays shown without a provider with voices, so it can be switched off', async () => {
+		const { onChange } = setup({ aiVoice: { enabled: true, provider: 'openai' } }, ['anthropic']);
+		const box = await screen.findByRole('checkbox', { name: 'Use an AI voice where there is no recording' });
+		expect((box as HTMLInputElement).disabled).toBe(false);
+		await fireEvent.click(box);
+		expect(onChange).toHaveBeenCalledWith({ aiVoice: { enabled: false } });
+	});
+
+	it('one switched on earlier stays shown when the groups deny AI (#319), so it can be switched off', async () => {
+		m.getAiStatus.mockResolvedValue({ ...status([]), available: false, reason: 'permission_denied' });
+		const onChange = vi.fn(async () => undefined);
+		const settings = { aiVoice: { enabled: true, provider: 'openai' } };
+		render(AiVoiceSettings, { props: { settings, language: 'zh', onChange }, context: ctx.context });
+		const box = await screen.findByRole('checkbox', { name: 'Use an AI voice where there is no recording' });
+		await fireEvent.click(box);
+		expect(onChange).toHaveBeenCalledWith({ aiVoice: { enabled: false } });
+	});
+
+	it('follows a key added in Settings → AI on the same page', async () => {
+		setup({}, ['anthropic']);
+		await waitFor(() => expect(m.getAiStatus).toHaveBeenCalled());
+		await Promise.resolve();
+		await Promise.resolve();
+		expect(screen.queryByRole('checkbox', { name: 'Use an AI voice where there is no recording' })).toBeNull();
+		ctx.session.ai.set(status(['anthropic', 'openai']));
 		expect(
-			(screen.getByRole('checkbox', { name: 'Use an AI voice where there is no recording' }) as HTMLInputElement)
-				.disabled
-		).toBe(true);
+			await screen.findByRole('checkbox', { name: 'Use an AI voice where there is no recording' })
+		).toBeTruthy();
 	});
 
 	it('offers the provider of the server key when it can speak (#342), and no own key without aiOwnKey', async () => {

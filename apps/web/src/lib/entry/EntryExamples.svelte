@@ -51,7 +51,8 @@
 {#if sentenceActions.exampleError}<p class="example-error" role="alert">
 		{sentenceActions.exampleError}
 	</p>{/if}
-<!-- The AI examples are not offered while the learner's AI switch is off (Settings → Features). -->
+<!-- The AI examples are not offered while the learner's AI switch is off (Settings → Features). Without an AI key
+     AiExamples still shows drafts already waiting, with no Generate. -->
 {#if aiOn(session.features.list)}{#key entry.id}<AiExamples {entry} onkept={sentenceActions.add} />{/key}{/if}
 
 <style>

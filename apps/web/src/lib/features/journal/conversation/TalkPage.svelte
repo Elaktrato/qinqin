@@ -1,8 +1,9 @@
 <script lang="ts">
 	// The conversation partner's start page (#185): what it sends and to whom,
 	// the start form (an optional topic, from the journal's topic ideas or
-	// typed, and a level) and the open conversations. Logic: talk.ts,
-	// conversations.ts.
+	// typed, and a level) and the open conversations. Without AI (gate.off: the
+	// switch off or no AI key) only the conversations started before show, to
+	// read. Logic: talk.ts, conversations.ts.
 	import { t } from '#lib/i18n/index.ts';
 	import { goto } from '$app/navigation';
 	import { formatDate } from '#lib/i18n/format.ts';
@@ -74,31 +75,33 @@
 		back={journalHref({ view: 'list' })}
 		backLabel={t('journal.list.allEntries')}
 	/>
-	<p class="intro">{t('journal.talk.intro')}</p>
+	{#if !gate.off}
+		<p class="intro">{t('journal.talk.intro')}</p>
 
-	<form class="start" onsubmit={start} aria-labelledby="talk-start">
-		<SectionHeading id="talk-start" text={t('journal.talk.startHeading')} />
-		<InlineChoice
-			label={t('journal.talk.levelLabel')}
-			bind:value={level}
-			options={levelOptions}
-			onchange={() => (levelPicked = true)}
-		/>
-		<Field
-			label={t('journal.talk.topic')}
-			bind:value={topic}
-			hint={t('journal.talk.topicHint')}
-			maxlength={LIMITS.topicRunes}
-			lang={studyLang}
-		/>
-		<Button variant="primary" wide type="submit" disabled={starting}>
-			{starting ? t('journal.talk.starting') : t('journal.talk.start')}
-		</Button>
-		{#if startError}<p class="error" role="alert">{startError}</p>{/if}
-		<p class="privacy">
-			{t('journal.talk.privacy', { messages: LIMITS.contextMessages, words: LIMITS.wordSample })}
-		</p>
-	</form>
+		<form class="start" onsubmit={start} aria-labelledby="talk-start">
+			<SectionHeading id="talk-start" text={t('journal.talk.startHeading')} />
+			<InlineChoice
+				label={t('journal.talk.levelLabel')}
+				bind:value={level}
+				options={levelOptions}
+				onchange={() => (levelPicked = true)}
+			/>
+			<Field
+				label={t('journal.talk.topic')}
+				bind:value={topic}
+				hint={t('journal.talk.topicHint')}
+				maxlength={LIMITS.topicRunes}
+				lang={studyLang}
+			/>
+			<Button variant="primary" wide type="submit" disabled={starting}>
+				{starting ? t('journal.talk.starting') : t('journal.talk.start')}
+			</Button>
+			{#if startError}<p class="error" role="alert">{startError}</p>{/if}
+			<p class="privacy">
+				{t('journal.talk.privacy', { messages: LIMITS.contextMessages, words: LIMITS.wordSample })}
+			</p>
+		</form>
+	{/if}
 
 	<!-- The ideas panel is its own section, named by its own heading. -->
 	<div class="ideas">

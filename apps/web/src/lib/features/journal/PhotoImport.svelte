@@ -30,7 +30,7 @@
 	import { newEntry, recordJournalEvent, saveEntry } from './store';
 	import type { Capabilities } from './types';
 	import { useSession } from '#lib/context/context.ts';
-	import { aiOn } from '#lib/features/index.ts';
+	import { aiReady } from '#lib/features/aiReady.svelte.ts';
 	import { Button, Field, InlineChoice, PageHead, SwitchRow } from '#lib/ui/index.ts';
 
 	const session = useSession();
@@ -68,8 +68,8 @@
 	let vertical = $state(false);
 	const verticalUi = $derived(verticalChoice(language, capabilities?.ocr ?? null));
 	// The default engine follows whether AI is set up; choosing one overrides it until that changes.
-	// With the learner's AI switch off (Settings → Features) only the offline reader is offered.
-	const ai = $derived(aiOn(session.features.list));
+	// Without AI (the switch off or no AI key, aiReady) only the offline reader is offered.
+	const ai = $derived(aiReady(session));
 	let engine = $derived<Engine>(ai ? defaultEngine(aiAvailable) : 'offline');
 	const engineOptions = [
 		{ value: 'offline', label: t('journal.photo.engineOffline') },

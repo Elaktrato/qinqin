@@ -574,7 +574,6 @@
 	"reader.story.level": "Nivel",
 	"reader.story.loadFailed": "No se pudieron leer tus tarjetas.",
 	"reader.story.loading": "Leyendo tus tarjetas…",
-	"reader.story.noAi": "Las historias las escribe un proveedor de IA. Añade tu propia clave o pide a tu administración la del servidor.",
 	"reader.story.pickMore": "Elige al menos {min} palabras.",
 	"reader.story.title": "Una historia con tus palabras",
 	"reader.story.tooFew": "Una historia necesita al menos {min} palabras que ya hayas repasado. Estudia primero algunas tarjetas.",

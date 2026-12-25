@@ -586,7 +586,6 @@
 	"reader.story.level": "Level",
 	"reader.story.loadFailed": "Your cards could not be read.",
 	"reader.story.loading": "Reading your cards…",
-	"reader.story.noAi": "Stories are written by an AI provider. Add your own key, or ask your administrator for the server's.",
 	"reader.story.pickMore": "Pick at least {min} words.",
 	"reader.story.title": "A story from your words",
 	"reader.story.tooFew": "A story needs at least {min} words you have reviewed. Study a few cards first.",

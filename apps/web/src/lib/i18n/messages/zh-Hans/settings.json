@@ -300,8 +300,6 @@
 	"settings.audio.ai.listen": "试听",
 	"settings.audio.ai.madeByAi": "由 AI 生成：AI 语音偶尔会读错词。音频数据包中的录音始终优先播放。",
 	"settings.audio.ai.model": "模型",
-	"settings.audio.ai.noKey": "要使用 AI 语音，请在 AI 设置中为支持语音的服务商（OpenAI 或 Google Gemini）添加 API 密钥。",
-	"settings.audio.ai.openAi": "打开 AI 设置",
 	"settings.audio.ai.playing": "正在播放示例句子…",
 	"settings.audio.ai.privacy": "只有要朗读的文本会使用你的密钥发送给 {provider}，不会发送关于你或你学习情况的任何其他信息。",
 	"settings.audio.ai.privacyServer": "只有要朗读的文本会使用管理员的密钥发送给 {provider}，不会发送关于你或你学习情况的任何其他信息。",

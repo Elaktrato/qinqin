@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ProviderInfo } from '#lib/api/ai.ts';
 import type { AIBudgets, ServerAIAdmin } from '#lib/api/aiServer.ts';
 
-vi.mock('#lib/api/ai.ts', () => ({ getAiProviders: vi.fn() }));
+vi.mock('#lib/api/ai.ts', () => ({ getAiProviders: vi.fn(), getAiStatus: vi.fn() }));
 vi.mock('#lib/api/aiServer.ts', () => ({
 	getServerAI: vi.fn(),
 	putServerAI: vi.fn(),
@@ -99,6 +99,7 @@ beforeEach(() => {
 	m.getAiProviders.mockResolvedValue({ providers: [ANTHROPIC], canManageCustom: true, privateAllowed: false });
 	s.getServerAI.mockResolvedValue(NONE);
 	s.getAIBudgets.mockResolvedValue(BUDGETS);
+	m.getAiStatus.mockResolvedValue({ available: false, reason: 'no_key' } as never);
 });
 afterEach(() => {
 	cleanup();
@@ -128,6 +129,26 @@ describe('Server admin → AI for everyone', () => {
 		expect(await screen.findByText('Key saved.')).toBeTruthy();
 		expect(screen.getByText('key …wxyz · claude-haiku-5-5')).toBeTruthy();
 		expect((screen.getByLabelText('API key') as HTMLInputElement).value).toBe('');
+	});
+
+	it("asks the administrator's own AI status again after a save and a removal, so features follow at once", async () => {
+		s.putServerAI.mockResolvedValue(STORED);
+		s.deleteServerAI.mockResolvedValue();
+		s.getServerAI.mockResolvedValueOnce(NONE).mockResolvedValue(NONE);
+		expect(await ctx.session.ai.whenSettled()).toBe(false);
+		m.getAiStatus.mockResolvedValue({ available: true, reason: '', source: 'server' } as never);
+		show();
+		await fireEvent.change(await screen.findByLabelText('Provider'), { target: { value: 'anthropic' } });
+		await fireEvent.input(screen.getByLabelText('API key'), { target: { value: 'sk-ant-0123456789abcdefghij' } });
+		await fireEvent.click(screen.getByRole('button', { name: 'Save key' }));
+		await confirmWithPassword('Use Anthropic for everyone?', 'Save key');
+		await waitFor(() => expect(ctx.session.ai.available).toBe(true));
+		m.getAiStatus.mockResolvedValue({ available: false, reason: 'no_key' } as never);
+		await fireEvent.click(await screen.findByRole('button', { name: 'Remove key' }));
+		await confirmWithPassword("Remove the server's AI key?", 'Remove');
+		await waitFor(() => expect(s.deleteServerAI).toHaveBeenCalled());
+		await waitFor(() => expect(ctx.session.ai.available).toBe(false));
+		expect(m.getAiStatus).toHaveBeenCalledTimes(3);
 	});
 
 	it('shows a refused key in the sheet in the AI words', async () => {

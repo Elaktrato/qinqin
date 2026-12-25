@@ -162,6 +162,5 @@ export interface AskContext {
 	/** The text an annotation's answers are compared with (the entry's text, or the learner message). */
 	textOf(annotationId: string): string;
 	available: boolean | null;
-	banner: string | null;
 	providerNames: Map<string, string> | null;
 }

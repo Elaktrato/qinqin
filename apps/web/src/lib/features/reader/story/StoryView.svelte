@@ -4,12 +4,12 @@
 	// short graded story around them. It is kept as a library text of the workspace (source "story"), which then
 	// opens in the reader. Writing needs an AI key (own or the server's) and the upload permission (#319).
 	import { goto } from '$app/navigation';
-	import { getAiStatus } from '#lib/api/ai.ts';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { EXAMPLE_LEVELS, type ExampleLevel } from '#lib/api/examples.ts';
 	import { writeStory, type StoryWord } from '#lib/api/story.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import { levelLabel } from '#lib/entry/examples/examples.ts';
+	import { aiReady } from '#lib/features/aiReady.svelte.ts';
 	import { getJournalSettings } from '#lib/features/journal/store.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
@@ -27,8 +27,10 @@
 	const language = $derived(initialUploadLanguage(workspace?.language ?? null));
 	const allowed = $derived(session.permissions.can('uploadTexts'));
 
-	/** null while the AI status is read; false without a usable key. */
-	let available = $state<boolean | null>(null);
+	/** The AI switch is on and the learner has an AI key (aiReady): the page is offered only then. */
+	const available = $derived(aiReady(session));
+	/** The status is known: without AI the page goes back to the library (its tile is hidden there too). */
+	const settled = $derived(session.ai.settled);
 	/** null while the cards are read. */
 	let words = $state<StoryWord[] | null>(null);
 	let loadError = $state('');
@@ -51,10 +53,7 @@
 	);
 
 	$effect(() => {
-		getAiStatus().then(
-			(s) => (available = s.available),
-			() => (available = false)
-		);
+		if (settled && !available) void goto(LIBRARY_HREF, { replaceState: true });
 	});
 
 	$effect(() => {
@@ -111,14 +110,9 @@
 		<p class="hint">{t('reader.library.unsupported')}</p>
 	{:else if !allowed}
 		<p class="hint">{t('groups.permissions.off.uploadTexts')}</p>
-	{:else if available === false}
-		<p class="hint">
-			{t('reader.story.noAi')}
-			<a href="/settings?tab=ai">{t('journal.openAiSettings')}</a>
-		</p>
 	{:else if loadError}
 		<p class="error" role="alert">{loadError}</p>
-	{:else if words === null || available === null}
+	{:else if words === null || !available}
 		<p class="hint" role="status">{t('reader.story.loading')}</p>
 	{:else if words.length < MIN_STORY_WORDS}
 		<p class="hint">{t('reader.story.tooFew', { min: MIN_STORY_WORDS })}</p>

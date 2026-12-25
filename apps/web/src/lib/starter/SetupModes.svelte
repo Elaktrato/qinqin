@@ -8,6 +8,7 @@
 	import { DRILL_NAMES } from '#lib/features/practice/drillNames.ts';
 	import { AI_DRILLS } from '#lib/features/practice/drillSwitches.ts';
 	import { coreFeatures } from '#lib/features/index.ts';
+	import { useSession } from '#lib/context/context.ts';
 	import { Button, CheckRow, SectionHeading, SwitchRow } from '#lib/ui/index.ts';
 	import { AI_MODE, GOAL_MODES, GOALS, modeOn, type Goal, type Mode, type ModeGroup } from './modes';
 
@@ -24,6 +25,11 @@
 		own: Record<string, boolean>;
 		open?: boolean;
 	} = $props();
+
+	const session = useSession();
+	// The AI drills are offered only with AI switched on here and an AI key that works now (GET /api/ai/status); the
+	// stored AI switch is not asked, since this step sets it.
+	const aiDrills = $derived(own[AI_MODE] !== false && session.ai.available);
 
 	const GOAL_TEXT: Record<Goal, [MessageKey, MessageKey]> = {
 		words: ['app.setup.modes.goal.words', 'app.setup.modes.goal.wordsSub'],
@@ -113,7 +119,7 @@
 	{#if open}
 		{#each GROUPS as group (group)}
 			{@const list = modes.filter(
-				(m) => m.group === group && !(m.group === 'drill' && own[AI_MODE] === false && AI_DRILLS.includes(m.id))
+				(m) => m.group === group && !(m.group === 'drill' && !aiDrills && AI_DRILLS.includes(m.id))
 			)}
 			{#if list.length > 0}
 				<section class="group" aria-labelledby="setup-modes-{group}">
