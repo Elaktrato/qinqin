@@ -98,7 +98,7 @@
 	"sources.sentences.title": "Rečenice",
 	"sources.shared": "Vrijede i izvor i uvjeti iz gornje napomene: <link>{name}</link>.",
 	"sources.speech.credit.cutlet": "Japanski dio misakija, prenesen u japanski front-end poslužitelja, prilagođen je iz cutleta.",
-	"sources.speech.credit.espeakNg": "Pretvara njemački i engleski tekst u glasove za Piper glasove u govornom mehanizmu poslužitelja.",
+	"sources.speech.credit.espeakNg": "Pretvara tekst u glasove za Piper glasove u govornom mehanizmu poslužitelja.",
 	"sources.speech.credit.jpreprocess": "Čita japanski tekst (njegove riječi i njihova čitanja) u govornom mehanizmu poslužitelja.",
 	"sources.speech.credit.kokoro": "Govorni modeli prirodnog glasa: Kokoro-82M v1.0 za japanski i v1.1-zh za kineski, u ONNX pretvorbama koje je izradio onnx-community, s njihovim glasovima i tokenizatorima. Kokoro v1.0 djelomično je treniran na zvuku pod licencom CC BY: [Koniwa](https://github.com/koniwa/koniwa) (tnc, CC BY 3.0) i [SIWIS](https://datashare.ed.ac.uk/handle/10283/2353) (CC BY 4.0). Kineske podatke za v1.1-zh ustupio je [LongMaoData](https://www.longmaosoft.com/). Kartice obaju modela navode i sintetički zvuk za treniranje, izrađen drugim govornim modelima.",
 	"sources.speech.credit.misaki": "Front-endovi govora, koji japanski i kineski tekst pretvaraju u glasove koje Kokoro izgovara, port su misakija u jeziku Go. Dio su poslužitelja i ostaju pod licencom Apache License 2.0.",

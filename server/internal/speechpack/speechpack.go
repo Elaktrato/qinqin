@@ -1,7 +1,7 @@
 // Package speechpack installs and removes speech packs (the pack type
 // speech, docs/contracts/speech/): the Kokoro model, voices, tokenizer and,
-// for Japanese, the naist-jdic dictionary that the server's speech engine
-// loads. Unlike the other pack types its data stays in files: Import checks
+// for Japanese, the naist-jdic dictionary, or a Piper voice's model and
+// config, that the server's speech engine loads. Unlike the other pack types its data stays in files: Import checks
 // every file of the manifest against its size and SHA-256 and keeps a copy
 // under <store>/<pack id>/<version>/ (<store> is <data>/packs/speech), and
 // the registry row speech_packs records the file list.

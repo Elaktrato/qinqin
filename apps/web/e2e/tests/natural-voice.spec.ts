@@ -131,8 +131,8 @@ test('Server admin → Natural voice shows the engine and the Japanese voice; Pa
 	const languages = page.getByRole('list', {
 		name: msg('admin.speech.languages')
 	});
-	// Japanese and Chinese (Kokoro), German and English (Piper).
-	await expect(languages.getByRole('listitem')).toHaveCount(4);
+	// Japanese and Chinese (Kokoro); German, English, Spanish, Portuguese and Russian (Piper).
+	await expect(languages.getByRole('listitem')).toHaveCount(7);
 	await expect(languages).toContainText(`${msg('admin.speech.lang.installed')} · ${msg('admin.speech.lang.engine')}`);
 	await expect(languages).toContainText(
 		`${msg('admin.speech.lang.notInstalled')} · ${msg('admin.speech.lang.engine')}`

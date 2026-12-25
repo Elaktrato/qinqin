@@ -1,5 +1,25 @@
 [
 	{
+		"file": "lib/audio/aiVoice.ts",
+		"text": "Hallo! Schön, dich kennenzulernen.",
+		"reason": "Study text: the sample sentence Settings plays in the study language with the AI or natural voice, not interface text."
+	},
+	{
+		"file": "lib/audio/aiVoice.ts",
+		"text": "Hello! Nice to meet you.",
+		"reason": "Study text: the sample sentence Settings plays in the study language with the AI or natural voice, not interface text."
+	},
+	{
+		"file": "lib/audio/aiVoice.ts",
+		"text": "Olá! Muito prazer em conhecer-te.",
+		"reason": "Study text: the sample sentence Settings plays in the study language with the AI or natural voice, not interface text."
+	},
+	{
+		"file": "lib/audio/aiVoice.ts",
+		"text": "Здравствуйте! Очень приятно познакомиться.",
+		"reason": "Study text: the sample sentence Settings plays in the study language with the AI or natural voice, not interface text."
+	},
+	{
 		"file": "lib/settings/zoneSettings.ts",
 		"text": "Intl.DateTimeFormat(",
 		"reason": "Contract machinery: zone canonicalisation and the UTC offset read from formatToParts with a fixed 'en' locale; the label is a fixed technical format."

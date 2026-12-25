@@ -290,6 +290,167 @@
         "CC-BY-4.0.txt",
         "PIPER-CORI-ATTRIBUTION.md"
       ]
+    },
+    {
+      "id": "piper-es-davefx",
+      "type": "speech",
+      "language": "es",
+      "name": "Piper Spanish voice Davefx (male)",
+      "version": "1.5-6f75de49",
+      "license": "CC0-1.0",
+      "attribution": "Piper voice es_ES-davefx-medium (Open Home Foundation); recordings davefx (CC0); rdh base model (CC0)",
+      "notice": "",
+      "format": "piper-onnx-1",
+      "files": [
+        {
+          "name": "es_ES-davefx-medium.onnx",
+          "role": "model",
+          "voice": "male",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/6f75de497640247e030d7607ac2a5fe335b6f8e9/es/es_ES/davefx/medium/es_ES-davefx-medium.onnx",
+          "bytes": 63221984,
+          "sha256": "d2c9224e122321aac3c33343957fff4d0f465226cb74c66b0f520ca3f8c0dd07"
+        },
+        {
+          "name": "es_ES-davefx-medium.onnx.json",
+          "role": "config",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/6f75de497640247e030d7607ac2a5fe335b6f8e9/es/es_ES/davefx/medium/es_ES-davefx-medium.onnx.json",
+          "bytes": 6175,
+          "sha256": "7d82d069eccca0f87963bd23c33166fe1ef6d24a6b231543931bfe692397f256"
+        },
+        {
+          "name": "ATTRIBUTION-MODEL_CARD.md",
+          "role": "licence",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/6f75de497640247e030d7607ac2a5fe335b6f8e9/es/es_ES/davefx/medium/MODEL_CARD",
+          "bytes": 418,
+          "sha256": "2d55d0d84100cde9d9ed88866c2625c89d333a45507d88aa8bae40f6de94c134"
+        }
+      ],
+      "archives": [],
+      "licenceFiles": [
+        "CC0-1.0.txt",
+        "PIPER-DAVEFX-ATTRIBUTION.md"
+      ]
+    },
+    {
+      "id": "piper-pt-tugao",
+      "type": "speech",
+      "language": "pt",
+      "name": "Piper European Portuguese voice Tugão (female)",
+      "version": "1.5-6f75de49",
+      "license": "CC0-1.0 AND CC-BY-4.0",
+      "attribution": "Piper voice pt_PT-tugão-medium (Open Home Foundation); recordings tugão (CC0); hifi_tts_92 base model on Hi-Fi TTS by NVIDIA Corporation, reader Cori Samuel (CC BY 4.0)",
+      "notice": "",
+      "format": "piper-onnx-1",
+      "files": [
+        {
+          "name": "pt_PT-tugao-medium.onnx",
+          "role": "model",
+          "voice": "female",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/6f75de497640247e030d7607ac2a5fe335b6f8e9/pt/pt_PT/tug%C3%A3o/medium/pt_PT-tug%C3%A3o-medium.onnx",
+          "bytes": 63221984,
+          "sha256": "f90d87efaa88ba0d24018f7e74a0ea3feeddeb407bf46332322a3824e9451219"
+        },
+        {
+          "name": "pt_PT-tugao-medium.onnx.json",
+          "role": "config",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/6f75de497640247e030d7607ac2a5fe335b6f8e9/pt/pt_PT/tug%C3%A3o/medium/pt_PT-tug%C3%A3o-medium.onnx.json",
+          "bytes": 6280,
+          "sha256": "511b014b3baeeb7dabc0c96b35ebdc1a039e9436f6912ec94cd85e6a7a6a533e"
+        },
+        {
+          "name": "ATTRIBUTION-MODEL_CARD.md",
+          "role": "licence",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/6f75de497640247e030d7607ac2a5fe335b6f8e9/pt/pt_PT/tug%C3%A3o/medium/MODEL_CARD",
+          "bytes": 459,
+          "sha256": "81ef346f74b0f33b176435437bc345ab22efde5dccd87acf6f44afc0bc7a034d"
+        }
+      ],
+      "archives": [],
+      "licenceFiles": [
+        "CC0-1.0.txt",
+        "CC-BY-4.0.txt",
+        "PIPER-TUGAO-ATTRIBUTION.md"
+      ]
+    },
+    {
+      "id": "piper-ru-denis",
+      "type": "speech",
+      "language": "ru",
+      "name": "Piper Russian voice Denis (male)",
+      "version": "1.5-6f75de49",
+      "license": "CC0-1.0",
+      "attribution": "Piper voice ru_RU-denis-medium (Open Home Foundation); recordings denis (CC0); rdh base model (CC0)",
+      "notice": "",
+      "format": "piper-onnx-1",
+      "files": [
+        {
+          "name": "ru_RU-denis-medium.onnx",
+          "role": "model",
+          "voice": "male",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/6f75de497640247e030d7607ac2a5fe335b6f8e9/ru/ru_RU/denis/medium/ru_RU-denis-medium.onnx",
+          "bytes": 63221984,
+          "sha256": "879bc365cb14d1380e3f5ed6044162ccf54c99f6161871569b7f830aec3ce841"
+        },
+        {
+          "name": "ru_RU-denis-medium.onnx.json",
+          "role": "config",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/6f75de497640247e030d7607ac2a5fe335b6f8e9/ru/ru_RU/denis/medium/ru_RU-denis-medium.onnx.json",
+          "bytes": 6196,
+          "sha256": "5891b94580ae739a8cdc5d17591db6800333f85164d13599aca893883d99b9eb"
+        },
+        {
+          "name": "ATTRIBUTION-MODEL_CARD.md",
+          "role": "licence",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/6f75de497640247e030d7607ac2a5fe335b6f8e9/ru/ru_RU/denis/medium/MODEL_CARD",
+          "bytes": 418,
+          "sha256": "917110d5056810771fd3daea2644bbadf1341816b7631f2043b33be245903432"
+        }
+      ],
+      "archives": [],
+      "licenceFiles": [
+        "CC0-1.0.txt",
+        "PIPER-DENIS-ATTRIBUTION.md"
+      ]
+    },
+    {
+      "id": "piper-ru-natasha",
+      "type": "speech",
+      "language": "ru",
+      "name": "Piper Russian voice Natasha (female)",
+      "version": "1.5-6f75de49",
+      "license": "CC-BY-4.0",
+      "attribution": "Piper voice ru_RU-natasha-medium (Open Home Foundation); recordings natasha from SOVA TTS by Virtual Assistant, LLC (CC BY 4.0); hifi_tts_92 base model on Hi-Fi TTS by NVIDIA Corporation, reader Cori Samuel (CC BY 4.0)",
+      "notice": "",
+      "format": "piper-onnx-1",
+      "files": [
+        {
+          "name": "ru_RU-natasha-medium.onnx",
+          "role": "model",
+          "voice": "female",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/6f75de497640247e030d7607ac2a5fe335b6f8e9/ru/ru_RU/natasha/medium/ru_RU-natasha-medium.onnx",
+          "bytes": 63221984,
+          "sha256": "e8b6fda373e043e0e45d806c92eb782aec3b92e7c04633f44eecde6cd9538b7e"
+        },
+        {
+          "name": "ru_RU-natasha-medium.onnx.json",
+          "role": "config",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/6f75de497640247e030d7607ac2a5fe335b6f8e9/ru/ru_RU/natasha/medium/ru_RU-natasha-medium.onnx.json",
+          "bytes": 6205,
+          "sha256": "f3d579337ceba34873c7ef473c522eb83d00587e09863b7991afdc886846e64c"
+        },
+        {
+          "name": "ATTRIBUTION-MODEL_CARD.md",
+          "role": "licence",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/6f75de497640247e030d7607ac2a5fe335b6f8e9/ru/ru_RU/natasha/medium/MODEL_CARD",
+          "bytes": 494,
+          "sha256": "eea51aef83f0028269e885d3552bbfcbcfa89426b2ee7f4fd39a322c568cc5a6"
+        }
+      ],
+      "archives": [],
+      "licenceFiles": [
+        "CC-BY-4.0.txt",
+        "PIPER-NATASHA-ATTRIBUTION.md"
+      ]
     }
   ]
 }

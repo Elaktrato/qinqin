@@ -10,9 +10,13 @@ for a clip and plays an ordinary WAV file. The content security policy stays as 
 - German: Piper voices `de_DE-kerstin-medium` (`female`, pack `piper-de-kerstin`) and `de_DE-thorsten-medium` (`male`,
   pack `piper-de-thorsten`).
 - English: the Piper voice `en_GB-cori-medium` (`female`, British, pack `piper-en-cori`).
-- Other languages (Croatian, Lithuanian, Malay, Korean, and for now Spanish, Portuguese and Russian) have no natural
-  voice: the AI voice or the device voice speaks, as before. No Piper voice with a clean licence exists for hr, lt,
-  ms or ko; es, pt and ru have such voices and can follow as recipes.
+- Spanish: the Piper voice `es_ES-davefx-medium` (`male`, pack `piper-es-davefx`).
+- European Portuguese: the Piper voice `pt_PT-tugão-medium` (`female`, pack `piper-pt-tugao`, stored as
+  `pt_PT-tugao-medium`).
+- Russian: Piper voices `ru_RU-natasha-medium` (`female`, pack `piper-ru-natasha`) and `ru_RU-denis-medium` (`male`,
+  pack `piper-ru-denis`).
+- Other languages (Croatian, Lithuanian, Malay, Korean) have no natural voice: the AI voice or the device voice
+  speaks, as before. No Piper voice with a clean licence exists for hr, lt, ms or ko.
 - Offline there is no natural voice. Clips already fetched in a session stay playable from the session's clip cache.
 - It reads every play button and read aloud where the device voice would speak (never instead of a recording or the
   AI voice: `audio/ai-voice.json` `order`), and in Say it it is the model's wave, Play the model playing the same clip
@@ -96,15 +100,15 @@ finals `ii` after `z`/`c`/`s` and `iii` after `zh`/`ch`/`sh`/`r`, erhua `R`), fo
 Punctuation maps `。`→`.`, `，`/`、`→`,`, `？`→`?`, `！`→`!`; any other symbol is 422 `speech_no_reading`.
 `zh-g2p.json` `source` names the misaki file the map is copied from.
 
-**German and English, Piper** (`piper.json`). The sidecar's `phonemize` runs espeak-ng (the voice config's
-`espeak.voice`: `de`, `en-gb-x-rp`) and answers clauses: IPA phonemes, the clause's punctuation mark and whether it
+**German, English, Spanish, Portuguese and Russian, Piper** (`piper.json`). The sidecar's `phonemize` runs
+espeak-ng (the voice config's `espeak.voice`: `de`, `en-gb-x-rp`, `es`, `pt`, `ru`) and answers clauses: IPA phonemes, the clause's punctuation mark and whether it
 ends a sentence. Go joins them as piper-tts 1.9.2 does: language-switch flags such as `(en)` dropped, the mark
 appended, a space after a clause that does not end a sentence; a sentence's phonemes split into code points after NFD,
 the voice's `vowel_clusters` (diphthongs) merged; ids from the voice's `phoneme_id_map` as `^`, each phoneme followed
 by the pad `_`, `$`; a phoneme not in the map is dropped and counted. Each sentence is one synthesis (at most 2,048
 ids) with the voice's `inference` scales (`noise_scale`, `length_scale`, `noise_w`); each sentence's samples are
 scaled to a peak of 1 (piper-tts's default `normalize_audio`; silence stays silence), and sentences are joined with
-200 ms of silence. The clip keeps the voice's own sample rate (`audio.sample_rate`, 22,050 Hz for all three), and
+200 ms of silence. The clip keeps the voice's own sample rate (`audio.sample_rate`, 22,050 Hz for every voice), and
 the guard (whose one retry synthesizes the same ids again) and the trim below apply. The cache key's model and voice are the `.onnx` and the `.onnx.json` SHA-256, and its ids are
 every sentence's ids in order.
 
@@ -157,8 +161,9 @@ is read, capped and logged only as a line count and error codes.
 
 ## Packs and fetching (`fetch.json`, `manifest.json`)
 
-`kokoro-ja` and `kokoro-zh` (format `kokoro-onnx-1`) and the Piper voices `piper-de-kerstin`, `piper-de-thorsten`
-and `piper-en-cori` (format `piper-onnx-1`, one pack per voice) are packs of type `speech` that build no data package (clients
+`kokoro-ja` and `kokoro-zh` (format `kokoro-onnx-1`) and the Piper voices `piper-de-kerstin`, `piper-de-thorsten`,
+`piper-en-cori`, `piper-es-davefx`, `piper-pt-tugao`, `piper-ru-denis` and `piper-ru-natasha` (format `piper-onnx-1`,
+one pack per voice) are packs of type `speech` that build no data package (clients
 download nothing). They are not uploadable: an administrator installs them from Server admin → Packs → **Available to
 install**, which makes the server fetch every file from a pinned recipe embedded in the binary (HTTPS URL at a commit
 or tag, exact size, SHA-256; archive members likewise), or with `qinqin packs fetch <id> --out <dir>` followed by

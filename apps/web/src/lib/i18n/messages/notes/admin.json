@@ -282,7 +282,7 @@
 	"admin.home.stat.people": "Small label under a big number (\"14 people\"): the accounts on the server; lower case in English.",
 	"admin.home.stat.reports": "Small label under a big number (\"0 open reports\"); lower case in English.",
 	"admin.home.stat.storage": "Small label under a size (\"21 GB in use\"): the server's storage in use; lower case in English.",
-	"admin.home.tile.speech": "Server admin home tile and page title: the natural voice the server makes itself (Kokoro). Not \"Languages\" (another tile): speech synthesis.",
+	"admin.home.tile.speech": "Server admin home tile and page title: the natural voice the server makes itself (Kokoro and Piper). Not \"Languages\" (another tile): speech synthesis.",
 	"admin.inactivity.alwaysExempt": "Fixed exceptions.",
 	"admin.inactivity.apply": "Group heading for the on/off switch.",
 	"admin.inactivity.cannotWarn": "No confirmed address.",

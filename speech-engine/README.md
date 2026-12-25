@@ -1,15 +1,15 @@
 # qinqin-speech
 
 The speech sidecar of the qinqin server: a small Rust program the Go server starts on demand to make the **natural
-voice** (Kokoro-82M for Japanese and Chinese, Piper voices for German and English) and to analyse Japanese,
-German and English text. It talks only over its stdin and stdout. The protocol, its caps and
+voice** (Kokoro-82M for Japanese and Chinese, Piper voices for German, English, Spanish, European Portuguese and
+Russian) and to analyse Japanese text and read the Piper languages' text into phonemes. It talks only over its stdin and stdout. The protocol, its caps and
 its error codes are the contract [`docs/contracts/speech/engine.json`](../docs/contracts/speech/engine.json); the
 feature as a whole is [`docs/contracts/speech/README.md`](../docs/contracts/speech/README.md).
 
 - **`njd`**: [jpreprocess](https://github.com/jpreprocess/jpreprocess) 0.17.0 with the naist-jdic dictionary of the
   `kokoro-ja` pack, read from the pack's directory (memory-mapped). The answer is the NJD lines; the Go server turns
   them into phonemes.
-- **`synth`**: runs a Kokoro ONNX model on token ids and answers the float32 samples. ONNX Runtime is **not** linked
+- **`synth`**: runs the loaded ONNX model (Kokoro, or a Piper voice with `scales`) on token ids and answers the float32 samples. ONNX Runtime is **not** linked
   or downloaded at build time: the [`ort`](https://github.com/pykeio/ort) crate (`load-dynamic`, `api-30`, no
   default features, so no `download-binaries`) loads the system library at run time, by default Alpine's
   `/usr/lib/libonnxruntime.so.1` (package `onnxruntime` 1.30). The session uses graph optimisation level 3, never
@@ -44,7 +44,8 @@ qinqin-speech --version   # the hello answer as one JSON line, e.g.
 ```
 
 `ortVersion` is `null` when ONNX Runtime cannot be loaded; the server then hides the natural voice. `espeak` is `null`
-when espeak-ng cannot be loaded; the server then hides the Piper languages (German, English).
+when espeak-ng cannot be loaded; the server then hides the Piper languages (German, English, Spanish, Portuguese,
+Russian).
 
 ## Build
 

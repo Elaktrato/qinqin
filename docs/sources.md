@@ -1440,8 +1440,8 @@ environment reaches it; the other hosts answer 403 to the cloud sessions and are
 | **Tatoeba** per-language exports (`rus`, `eng`, `deu` and the links) and the export's tags, user languages and reviews | **Used**: `ru-sentences-tatoeba-en`, `ru-sentences-tatoeba-de` | CC BY 2.0 FR, some sentences CC0 1.0 (as recorded in "Example sentences (Tatoeba)", read 2026-11-25) | https://tatoeba.org/en/downloads | read by the `russian-packs` workflow at each download (the downloads page must state CC BY 2.0 FR) |
 | **Lingua Libre / Wikimedia Commons** | **Used, local only**: `commons-audio-ru` | Per file; only files whose licence fits are kept | https://lingualibre.org | per file, at build time |
 | **FreeDict** deu-rus / rus-deu | **Not used** (not planned on, owner decision 3) | Not read: freedict.org answers 403 to the cloud, and the hand-maintained source repository (`github.com/freedict/fd-dictionaries`, read at `5bdceeac8d0dba3298c1bebe734f60d54dad30f7`, 2026-07-05) has no deu-rus or rus-deu (only jpn-rus); the plan's Appendix A.4 reads the release's TEI header locally | https://freedict.org/downloads/ | to be read locally |
-| **Silero TTS** | **Not used** (no natural voice for Russian in this run, the plan's ruling 8.9) | `LICENSE` is CC BY-NC-SA 4.0 (non-commercial: not usable); the README, read at `e382298387332f2bf461fe6eadfde99104611b0c`, says all models are under it "except for the `base` cis-tts models, which are under MIT" (`LICENSE_CIS`). Those `v5_cis_base` models cover Russian and expect stress marks in the text; their training data's licence is not stated. A lead for the natural-voice follow-up, not a decision | https://github.com/snakers4/silero-models | 2026-12-20 |
-| **Piper** Russian voices | **Not used** (the plan's ruling 8.9) | The phonemiser espeak-ng is GPL-3.0 (`COPYING`, read 2026-12-20); each voice's MODEL_CARD and dataset licence to be read (Hugging Face is not reachable from the cloud; Appendix A.4) | https://huggingface.co/rhasspy/piper-voices | to be read locally |
+| **Silero TTS** | **Not used** (non-commercial licence; Russian speaks with the Piper voices instead) | `LICENSE` is CC BY-NC-SA 4.0 (non-commercial: not usable); the README, read at `e382298387332f2bf461fe6eadfde99104611b0c`, says all models are under it "except for the `base` cis-tts models, which are under MIT" (`LICENSE_CIS`). Those `v5_cis_base` models cover Russian and expect stress marks in the text; their training data's licence is not stated. Not needed: Russian speaks with the Piper voices | https://github.com/snakers4/silero-models | 2026-12-20 |
+| **Piper** Russian voices | **Used**: `piper-ru-denis`, `piper-ru-natasha` (fetched on demand, see "Speech packs"); `irina` and `ruslan` rejected | denis CC0, natasha CC BY 4.0 (SOVA TTS), each with its base model's licence (MODEL_CARD at commit `6f75de49`, read 2026-12-24); espeak-ng GPL-3.0, fine since the code is AGPL (PR 964) | https://huggingface.co/rhasspy/piper-voices | 2026-12-24 |
 | **Zaliznyak's grammatical dictionary** | **Rejected** | Copyright; no open licence | — | — |
 | **Multitran, ABBYY Lingvo, dict.cc, PONS** | **Rejected** | Proprietary terms; no data licence | — | — |
 | **TORFL/ТРКИ official lexical minimums** | **Rejected** (levels come from OpenRussian or a project estimate) | Published books, copyrighted; nothing is reproduced, and level labels never claim to be ТРКИ's | — | — |
@@ -1641,7 +1641,8 @@ owner's local session, which record what they read)
 | **Lingua Libre / Wikimedia Commons** | **Used, local only**: `commons-audio-pt`, speakers from Portugal only | Per file | https://lingualibre.org | per file, at build time |
 | **OpenWordnet-PT** | Not planned (synset-level, Brazilian-leaning) | CC BY 4.0 (`LICENSE`, read 2026-12-20); built on Princeton WordNet 3.0 | https://github.com/own-pt/openWordnet-PT | 2026-12-20 |
 | **MorphoBr** | **Rejected** (the plan's ruling 8.3): Apache 2.0 file, but derived from DELAF-PB (LGPLLR) and FreeLing's dictionary (AGPL); the chain is unclear | — | https://github.com/LR-POR/MorphoBr | 2026-12-20 |
-| **DELAF-PB / Unitex-PB**, **LABEL-LEX**, **CETEMPúblico / Linguateca**, **Dicionário Aberto**, **FreeDict** por-eng/por-deu, **Piper** pt_PT voices | Not used or not planned; licences to be read locally (the plan's Appendix A.4) | LGPLLR (DELAF-PB); the others not read | — | to be read locally |
+| **DELAF-PB / Unitex-PB**, **LABEL-LEX**, **CETEMPúblico / Linguateca**, **Dicionário Aberto**, **FreeDict** por-eng/por-deu | Not used or not planned; licences to be read locally (the plan's Appendix A.4) | LGPLLR (DELAF-PB); the others not read | — | to be read locally |
+| **Piper** pt_PT voice `tugão` | **Used**: `piper-pt-tugao` (fetched on demand, see "Speech packs") | CC0 recordings, `hifi_tts_92` base CC BY 4.0 (MODEL_CARD at commit `6f75de49`, read 2026-12-24) | https://huggingface.co/rhasspy/piper-voices | 2026-12-24 |
 | **Camões I.P. / QuaREPE / Português Fundamental** level lists | **Rejected**: copyrighted reference works, nothing reproduced; level labels never claim to be official | — | — | — |
 | **Priberam, Infopédia, Michaelis, Aulete, Houaiss, VOP/MorDebe, dict.cc, PONS, Linguee, machine translation** | **Rejected**: proprietary or no data licence | — | — | — |
 
@@ -2528,9 +2529,10 @@ whole install on any mismatch. The pins live in `server/internal/fetchpack/recip
   - Licence files in the installed pack: `LICENSE` (Apache-2.0) and `ATTRIBUTION.md`.
   - About 128 MB on the server's disk.
 
-**Piper voices** (German and English, owner decision 2026-12-24; ADR 0012's revision). Each voice is its own pack, so
+**Piper voices** (German and English, owner decision 2026-12-24, then Spanish, European Portuguese and Russian the
+same day; ADR 0012's revision). Each voice is its own pack, so
 one voice can be dropped alone if a licence question comes up: deleting its recipe removes it, and nothing of it is in
-git, the image or a release. All three come from
+git, the image or a release. All seven come from
 [`rhasspy/piper-voices`](https://huggingface.co/rhasspy/piper-voices) (the repository is tagged MIT; Piper itself,
 GPL-3.0-or-later, grants nothing over the voices) at commit `6f75de497640247e030d7607ac2a5fe335b6f8e9`: the `.onnx`
 model (63,221,984 bytes each), its `.onnx.json` config and its `MODEL_CARD`, which the pack keeps as
@@ -2552,10 +2554,33 @@ lists them.
   dataset (CC BY 4.0). Licence files: `LICENSE-CC-BY-4.0.txt`, `ATTRIBUTION.md` (`PIPER-CORI-ATTRIBUTION.md`) and the
   model card. About 63 MB.
 
-No Piper voice with a clean licence chain exists for Croatian, Lithuanian, Malay or Korean (Lithuanian's is trained
-from a voice with an unclear licence, Korean's on non-commercial data), so those languages keep the AI voice or the
-device voice. Spanish (`davefx`, `sharvard`), Portuguese (`tugão`) and Russian (`denis`, `dmitri`, `natasha`) voices
-qualify and can follow as recipes.
+- **Piper Spanish voice Davefx (male)** (`piper-es-davefx`, version `1.5-6f75de49`, licence as stated: CC0-1.0):
+  `es/es_ES/davefx/medium/es_ES-davefx-medium.onnx`; recordings "davefx" of the Open Home Foundation's voice datasets
+  (CC0), trained from the `rdh` base model (CC0). Licence files: `LICENSE-CC0-1.0.txt`, `ATTRIBUTION.md`
+  (`PIPER-DAVEFX-ATTRIBUTION.md`) and the model card. About 63 MB.
+- **Piper European Portuguese voice Tugão (female)** (`piper-pt-tugao`, version `1.5-6f75de49`, licence as stated:
+  CC0-1.0 AND CC-BY-4.0): `pt/pt_PT/tugão/medium/pt_PT-tugão-medium.onnx` (stored as `pt_PT-tugao-medium.onnx`,
+  as pack file names are ASCII); recordings "tugão" of the Open Home Foundation's voice datasets (CC0), trained from the
+  `hifi_tts_92` base model (CC BY 4.0). Licence files: `LICENSE-CC0-1.0.txt`, `LICENSE-CC-BY-4.0.txt`,
+  `ATTRIBUTION.md` (`PIPER-TUGAO-ATTRIBUTION.md`) and the model card. About 63 MB.
+- **Piper Russian voice Denis (male)** (`piper-ru-denis`, version `1.5-6f75de49`, licence as stated: CC0-1.0):
+  `ru/ru_RU/denis/medium/ru_RU-denis-medium.onnx`; recordings "denis" of the Open Home Foundation's voice datasets
+  (CC0), trained from the `rdh` base model (CC0). Licence files: `LICENSE-CC0-1.0.txt`, `ATTRIBUTION.md`
+  (`PIPER-DENIS-ATTRIBUTION.md`) and the model card. About 63 MB.
+- **Piper Russian voice Natasha (female)** (`piper-ru-natasha`, version `1.5-6f75de49`, licence as stated:
+  CC-BY-4.0): `ru/ru_RU/natasha/medium/ru_RU-natasha-medium.onnx`; the natasha voice of the SOVA TTS dataset by
+  Virtual Assistant, LLC (CC BY 4.0, https://github.com/sovaai/sova-dataset), trained from the `hifi_tts_92` base model
+  (CC BY 4.0). Licence files: `LICENSE-CC-BY-4.0.txt`, `ATTRIBUTION.md` (`PIPER-NATASHA-ATTRIBUTION.md`) and the model
+  card. About 63 MB.
+
+The model cards state no speaker's sex; female or male was read from each voice's pitch (median 120 to 130 Hz for
+Davefx and Denis, 225 to 235 Hz for Tugão and Natasha).
+
+Left out: Russian `irina` (dataset licence "Unknown") and `ruslan` (CC BY-NC-SA 4.0); Spanish `sharvard` (two speakers in
+one model, which the speech engine does not serve) and `carlfm` (public domain, but a second male Spanish voice; a
+language has at most one voice of each kind); Russian `dmitri` (CC0, a second male Russian voice). No Piper voice with
+a clean licence chain exists for Croatian, Lithuanian, Malay or Korean (Lithuanian's is trained from a voice with an
+unclear licence, Korean's on non-commercial data), so those languages keep the AI voice or the device voice.
 
 **Licence evidence.** The onnx-community conversions at the pinned commits state only `license: apache-2.0`. The
 credits are on hexgrad's own model cards, read on 2026-12-09 at
@@ -2592,7 +2617,7 @@ and
   the image already through Tesseract. Alpine's packages install no licence files, so the texts are committed in
   `speech-engine/licences/alpine/` and copied to `/usr/share/licenses/qinqin-speech/` in the image, with
   `protoc --notices` as `alpine/protobuf-NOTICES.txt`. For the Piper voices: `espeak-ng` 1.52.0
-  (GPL-3.0-or-later, Jonathan Duddington, Reece H. Dunn and contributors; its phonemes for German and English, loaded
+  (GPL-3.0-or-later, Jonathan Duddington, Reece H. Dunn and contributors; its phonemes for the Piper languages, loaded
   by the sidecar at run time) with `pcaudiolib` 1.3 (GPL-3.0-or-later) and `alsa-lib` 1.2.16.1 (LGPL-2.1-or-later).
   The phoneme-to-id step (`server/internal/speech/piper/`) is qinqin's own Go, written from Piper's documented format
   and checked against piper-tts 1.9.2's output.
@@ -2613,9 +2638,9 @@ and
   `'wasm-unsafe-eval'` in the Content-Security-Policy, so the owner chose the server (2026-12-09).
 - **Supertonic**: its model licence is OpenRAIL-M, a licence with use restrictions, not an open licence the project
   accepts.
-- **A Spanish natural voice** (2026-12-09): every Spanish grapheme-to-phoneme front end available is GPL espeak-ng,
-  which the then MIT code did not take. Since the code is AGPL (PR 964), espeak-ng is in the image for the Piper
-  voices, and a Spanish Piper voice can follow.
+- **A Spanish natural voice** (not taken on 2026-12-09, taken later): every Spanish grapheme-to-phoneme front end
+  available is GPL espeak-ng, which the then MIT code did not take. Since the code is AGPL (PR 964), espeak-ng is in
+  the image for the Piper voices, and Spanish speaks with `piper-es-davefx` (above).
 
 ## Local-only data
 

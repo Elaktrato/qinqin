@@ -142,7 +142,7 @@ test('the image ships the Go dependency licence texts', () => {
 	assert.match(readFileSync(join(root, 'LICENSING.md'), 'utf8'), /\/usr\/share\/licenses\/qinqin-go\//);
 });
 
-// The natural voice's speech engine (Kokoro speech packs): the qinqin-speech sidecar, built in its own stage on the
+// The natural voice's speech engine (Kokoro and Piper speech packs): the qinqin-speech sidecar, built in its own stage on the
 // runtime's pinned Alpine with Alpine's Rust (no rust:* image; owner, option a), from Cargo.lock, and installed with
 // Alpine's onnxruntime where the server looks for it. WITH_SPEECH is on by default, gated by CI's image scan, which
 // must build with the default. The Go build stays pure Go, the ort crate never downloads a prebuilt library, and no

@@ -24,7 +24,7 @@
 	"sources.origins.title": "Sources page section heading for the character origin data packs.",
 	"sources.pitch.title": "Sources page section heading for the Japanese pitch-accent data packs.",
 	"sources.speech.credit.cutlet": "Credit of cutlet (Paul O'Leary McCann) on the Sources page: misaki's Japanese path, which the server ports, is adapted from it.",
-	"sources.speech.credit.espeakNg": "Credit of espeak-ng on the Sources page: the library in the server's speech engine that turns German and English text into phonemes (sounds) for the Piper voices. espeak-ng and Piper are product names; keep them.",
+	"sources.speech.credit.espeakNg": "Credit of espeak-ng on the Sources page: the library in the server's speech engine that turns text (German, English, Spanish, Portuguese, Russian) into phonemes (sounds) for the Piper voices. espeak-ng and Piper are product names; keep them.",
 	"sources.speech.credit.jpreprocess": "Credit of jpreprocess on the Sources page: the library in the server's speech engine that splits Japanese text into words and finds their readings.",
 	"sources.speech.credit.kokoro": "Credit of the Kokoro speech models on the Sources page. Keep the dataset names, licences and links exactly; \"synthetic training audio\" is the model cards' provenance note, stated, not hidden. \"tokenizer\" is the model's symbol table.",
 	"sources.speech.credit.misaki": "Credit of misaki (hexgrad) on the Sources page: the server's speech front ends (text → phonemes) are ported from it and keep its Apache-2.0 licence, an exception to qinqin's MIT code.",
@@ -32,10 +32,10 @@
 	"sources.speech.credit.onnxRuntime": "Credit of ONNX Runtime on the Sources page: the library that runs the models, installed from Alpine with its run-time libraries, each named with its licence. Keep the names and licences exactly.",
 	"sources.speech.credit.ort": "Credit of ort (pyke) on the Sources page: the Rust binding through which the speech engine loads ONNX Runtime.",
 	"sources.speech.credit.paddleSpeech": "Credit of PaddleSpeech on the Sources page: misaki's Chinese front end, which the server ports, is adapted from it.",
-	"sources.speech.engine.title": "Subheading in the Natural voice section above the credits of the speech models (Kokoro), the code that turns text into sounds (the \"front ends\": misaki, PaddleSpeech, cutlet, jpreprocess, naist-jdic) and the engine that runs the model (ONNX Runtime, ort).",
+	"sources.speech.engine.title": "Subheading in the Natural voice section above the credits of the speech models (Kokoro, Piper), the code that turns text into sounds (the \"front ends\": misaki, PaddleSpeech, cutlet, jpreprocess, naist-jdic, espeak-ng) and the engine that runs the model (ONNX Runtime, ort).",
 	"sources.speech.lede": "First paragraph of the Sources page's Natural voice section: where the voice is made (on the server, from packs an admin installs), that the browser only plays audio, and that the packs are downloaded by the server from pinned files, never bundled.",
 	"sources.speech.none": "Shown in the Natural voice section instead of the pack table when the server offers no natural voice (no pack, no engine, or switched off by the admin).",
 	"sources.speech.signedOut": "Shown in the Natural voice section instead of the pack table to a signed-out visitor: the list of speech packs needs a session.",
-	"sources.speech.title": "Heading of the Sources page section that credits the natural voice (the speech the qinqin server makes itself with the Kokoro models). Same term as settings.audio.natural.title and admin.speech.title.",
+	"sources.speech.title": "Heading of the Sources page section that credits the natural voice (the speech the qinqin server makes itself with the Kokoro and Piper models). Same term as settings.audio.natural.title and admin.speech.title.",
 	"sources.table": "Added after a section heading to name the scrolling table region for screen readers (\"Installed dictionaries table\")."
 }

@@ -52,9 +52,10 @@ LGPL-2.1-or-later). The image ships their licence texts (`speech-engine/licences
 
 - **Voices:** Piper VITS voices (format `piper-onnx-1`) whose whole training chain is permissively licensed, each
   checked against its model card at a pinned revision of `rhasspy/piper-voices`: German `de_DE-thorsten-medium` (male,
-  CC0), `de_DE-kerstin-medium` (female, CC0 and CC BY 4.0) and British English `en_GB-cori-medium` (female, CC BY 4.0).
-  `PiperLanguages` (de, en, es, pt, ru) names the languages for which such voices exist; Spanish, Portuguese and
-  Russian voices can follow as recipes alone.
+  CC0), `de_DE-kerstin-medium` (female, CC0 and CC BY 4.0) and British English `en_GB-cori-medium` (female, CC BY 4.0);
+  the same day Spanish `es_ES-davefx-medium` (male, CC0), European Portuguese `pt_PT-tugão-medium` (female, CC0 and
+  CC BY 4.0) and Russian `ru_RU-denis-medium` (male, CC0) and `ru_RU-natasha-medium` (female, CC BY 4.0), as recipes
+  alone. `PiperLanguages` (de, en, es, pt, ru) names the languages for which such voices exist.
 - **One pack per voice:** so a single voice can be dropped on its own if a licence question comes up. Git holds only
   each voice's download address, size, SHA-256 and licence texts (`recipes.json`, `licences/`); no voice, test fixture
   or sample audio is committed, baked into the image or attached to a release. Removing a voice is deleting its recipe.
@@ -87,7 +88,7 @@ The rules that follow:
   `server/internal/speech/engine`), like Tesseract, and without it, without a pack or with the admin switch off the
   feature is hidden. A protocol the server does not know hides the feature too.
 - **The sidecar does no language work of its own.** It does these things (`docs/contracts/speech/engine.json`): read
-  Japanese text into jpreprocess NJD lines, read German or English text into espeak-ng's phonemes (the revision above),
+  Japanese text into jpreprocess NJD lines, read a Piper language's text into espeak-ng's phonemes (the revision above),
   load a Kokoro model with its voices or a Piper voice, and synthesize ids. Everything else is Go, in
   `server/internal/speech/`: the Japanese and Chinese front ends (a port of misaki, Apache-2.0, in
   `server/internal/speech/frontend/`), Kokoro's tokens and voice style, the quality guard, WAV, the clip cache, the

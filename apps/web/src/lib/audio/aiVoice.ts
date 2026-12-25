@@ -67,7 +67,12 @@ export function aiVoicePatch(change: Partial<AiVoiceSettings>): Record<string, u
 const SAMPLES: Record<string, string> = {
 	zh: '你好！很高兴认识你。',
 	ja: 'こんにちは。今日はいい天気ですね。',
-	ko: '안녕하세요. 만나서 반갑습니다.'
+	ko: '안녕하세요. 만나서 반갑습니다.',
+	de: 'Hallo! Schön, dich kennenzulernen.',
+	en: 'Hello! Nice to meet you.',
+	es: '¡Hola! Es un placer conocerte.',
+	pt: 'Olá! Muito prazer em conhecer-te.',
+	ru: 'Здравствуйте! Очень приятно познакомиться.'
 };
 
 /** aiVoiceSample: the sample sentence for a study language ("" for one without a sample). */

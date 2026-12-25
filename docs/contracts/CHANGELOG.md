@@ -5,6 +5,14 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Piper voices for Spanish, Portuguese and Russian (contract 305)
+
+- **`speech/fetch.json`**: four more Piper recipes, one pack per voice: `piper-es-davefx` (male, CC0-1.0),
+  `piper-pt-tugao` (female, CC0-1.0 AND CC-BY-4.0; the voice `pt_PT-tugão-medium`, stored under an ASCII name),
+  `piper-ru-denis` (male, CC0-1.0) and `piper-ru-natasha` (female, CC-BY-4.0). Available to install lists them, and
+  Server admin → Speech lists `es`, `pt` and `ru` as languages. **`speech/piper.json`**: cases for an `es`, a `pt`
+  and an `ru` voice (derived with piper-tts 1.9.2), with their maps.
+
 ## Piper voices for German and English (contract 304)
 
 - **`speech/manifest.json`**: a speech pack may be format **`piper-onnx-1`**, one Piper voice per pack (language
