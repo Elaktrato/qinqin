@@ -53,10 +53,10 @@ func clauseWords(runes []rune, start, end int) ([]wordSpan, int) {
 		if clauseBreak(runes[i]) {
 			break
 		}
-		if !inWord(runes, i) {
+		if !inWord(runes, i, false) {
 			continue
 		}
-		s, e := WordSpan(runes, i)
+		s, e := WordSpan("", runes, i)
 		if slices.Contains(clauseConjunctions, string(runes[s:e])) {
 			break
 		}
@@ -70,10 +70,10 @@ func clauseWords(runes []rune, start, end int) ([]wordSpan, int) {
 		if clauseBreak(runes[i]) {
 			break
 		}
-		if !inWord(runes, i) {
+		if !inWord(runes, i, false) {
 			continue
 		}
-		s, e := WordSpan(runes, i)
+		s, e := WordSpan("", runes, i)
 		if slices.Contains(clauseConjunctions, string(runes[s:e])) {
 			break
 		}
