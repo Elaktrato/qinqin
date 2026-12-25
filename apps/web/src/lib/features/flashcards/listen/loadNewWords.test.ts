@@ -15,6 +15,7 @@ const ws = { id: 1, language: 'de' };
 const course = {
 	id: 'de.A1',
 	title: { en: 'German' },
+	source: {},
 	sections: [{ units: [{ id: 'u1', lessons: [], words: [{ key: 'a', form: 'a', entryId: 10 }] }] }]
 } as unknown as Course;
 
