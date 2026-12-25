@@ -59,6 +59,9 @@ type Lang struct {
 	Labels map[string]map[string]string
 	// Masculine and Feminine are the articles a line's gender shows when the entry has no one gender ("(a capital)").
 	Masculine, Feminine string
+	// Elide, when set, writes an article before a word where the language joins them (French l'arbre); else the two
+	// are written with a space.
+	Elide func(article, word string) string
 	// OtherColumn is the column of fill-checks.tsv that lists the meanings to label as the other variety (brazil).
 	OtherColumn string
 }
@@ -68,3 +71,11 @@ func (f *Filler) Filled() []*Entry { return f.filled }
 
 // Counts is how many words the fill gave meanings, with how many meanings.
 func (f *Filler) Counts() (words, senses int) { return f.st.words, f.st.senses }
+
+// articled is an article before a word ("o livro", French "l'arbre").
+func (lg Lang) articled(article, word string) string {
+	if lg.Elide != nil {
+		return lg.Elide(article, word)
+	}
+	return article + " " + word
+}

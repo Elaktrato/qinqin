@@ -802,6 +802,27 @@ go run ./tools/spanishpacks build --enwikt kaikki.org-dictionary-Spanish.jsonl -
   --dewikt-de kaikki.org-dictionary-Deutsch.jsonl --enwikt-en kaikki.org-dictionary-English.jsonl   # the fill-in; optional
 go run ./tools/spanishpacks decks --words /tmp/es-packs/es-words --out ../plugins/data/es-decks/decks.json   # es-decks
 ```
+## French
+
+French is being added as a study language, the French of France taught (Quebec, Belgian, Swiss and African words and
+senses shown and labelled). Its Wiktionary packs (`fr-words`, `fr-forms`, `enwiktionary-fr-en`, `dewiktionary-fr-de`)
+are built by `server/tools/romancepacks`, the tool shared by the Romance languages (each language's settings are a
+`lang_<code>.go` file); none is pinned yet. Sources: `docs/sources.md`, "French".
+
+**Building them** (maintainers): label a pull request `romance-packs-fr` (or run the `romance-packs` workflow by hand
+with the language `fr` once it is on the default branch). It downloads the extracts named on
+`https://kaikki.org/dictionary/French/` and `https://kaikki.org/dewiktionary/Französisch/` and, for the fill-in, German
+Wiktionary's German entries and English Wiktionary's English entries, reads each Wiktionary's licence page (and stops
+when it names no CC BY-SA licence), records each file's URL, size and SHA-256 in its summary, builds the four packs,
+writes the report and the `remote-packs.tsv` lines and uploads the pack folders as `romance-packs-fr`, the report with
+`review-sample.tsv` and `filled.tsv` as `romance-packs-fr-report` and the zips as `romance-packs-fr-release`. Locally,
+from `server/`:
+
+```sh
+go run ./tools/romancepacks build --language fr --enwikt kaikki.org-dictionary-French.jsonl --dewikt kaikki.org-dictionary-Französisch.jsonl --version kaikki-YYYY-MM-DD --out /tmp/fr-packs \
+  --dewikt-de kaikki.org-dictionary-Deutsch.jsonl --enwikt-en kaikki.org-dictionary-English.jsonl   # the fill-in; optional
+```
+
 ## Lithuanian
 
 Lithuanian is a study language with English or German meanings (#206), with the same rules as Russian: one language
