@@ -5,6 +5,14 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Graded readers: questions about each chapter (contract 310)
+
+- **`graded/README.md`**: a short text or a story chapter may carry `questions`: none or 2–5 multiple-choice
+  questions `{question, meaning, options: [{text, meaning}], answer}` in the text's language and script with short
+  English meanings, graded on the device. **`graded/format.json`**: cases for valid questions and every refusal.
+  **`graded/catalogue.json`**: each entry gains **`questions`**, a list per chapter (empty where a chapter has none).
+  The Reader shows them under the chapter and offers **Listen first** (the chapter read aloud with its text hidden).
+
 ## Similar-words drill (contract 309)
 
 - **`drills/drills.json`** `registry` gains **`similar-words`** (Go `drills.IDs`, web `DRILL_IDS`): a sentence with a
@@ -12,7 +20,6 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   of the language's similar-word data (`zhidao-renshi`), its mode `choose`, with `asked` and `given` (`drills/README.md`,
   "Similar words"). **`events/activity.json`** gains the rule `drill.similar-words` (feature `practice`);
   **`notebook/notebook.json`** puts it in the `words` group.
-
 
 ## Italian, and elided words in a lookup (contract 308)
 
@@ -24,6 +31,7 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   word a lookup sends (the web's `lookupWindow`, the server's `WordSpan`), and a word no entry matches whole is read as
   its pieces up to each apostrophe, the apostrophe kept with the piece before it as the dictionary writes it (`l'` +
   `uomo`); segmentation gives each piece as a token. Elsewhere an apostrophe still ends a word.
+
 ## Starter decks skip English words of North America (contract 307)
 
 - **`frequency/starter-variety.json`** (`frequency/README.md`, "Variety"): the attr `variety` value `US` (an English word
