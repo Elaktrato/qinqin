@@ -56,8 +56,8 @@ pt-sentences-tatoeba-de (translations: deu)
   bundled: 44 sentences under 63 words (130 sentence rows after import)
 
 filing (each word of the sentences past the text filters):
-  filed under one word: 245 (85.1%)
-  names (not filed): 4 (1.4%)
+  filed under one word: 246 (85.4%)
+  names (not filed): 3 (1.0%)
   forms of several words (not filed): 33 (11.5%)
   lemmas with several entries of their part of speech (not filed): 0 (0.0%)
   lemmas without a pt-words entry (not filed): 0 (0.0%)

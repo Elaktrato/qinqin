@@ -95,7 +95,7 @@ func TestItalianFiling(t *testing.T) {
 	}
 }
 
-// TestItalianCapitalNotAbbreviation: a word with a capital at the start of a sentence (Ti, So) is the word it spells,
+// TestItalianCapitalNotAbbreviation: a word with a capital at the start of a sentence (Ti, So, also after !) is the word it spells,
 // never an abbreviation in capitals spelled alike (TI, SO); a word written in capitals (OK, TV) is still filed under one.
 func TestItalianCapitalNotAbbreviation(t *testing.T) {
 	r, err := loadRules("rules.json")
@@ -115,6 +115,7 @@ func TestItalianCapitalNotAbbreviation(t *testing.T) {
 	for _, tc := range []struct{ text, word, want string }{
 		{"Ti odio.", "Ti", "tu|pronoun"},
 		{"So tutto.", "So", "sapere|verb"},
+		{"Vattene! Ti odio!", "Ti", "tu|pronoun"},
 		{"Guardo la TV.", "TV", "TV|noun"},
 		{"Vedi TI?", "TI", "TI|name"},
 	} {

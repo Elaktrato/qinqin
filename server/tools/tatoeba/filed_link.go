@@ -269,7 +269,8 @@ func splitWords(text string, l *filedLang) []wordToken {
 }
 
 // nameCounts counts, for each folded word, how often it is written with a
-// capital inside a sentence (never the first word), to tell names (Том,
+// capital inside a sentence (never the first word of a sentence, nor a
+// capital after . ! ? … :, where any word has one), to tell names (Том,
 // Мэри) from common words.
 type nameCounts struct {
 	capital, all map[string]int
@@ -281,8 +282,8 @@ func newNameCounts() *nameCounts {
 
 func (n *nameCounts) add(tokens []wordToken) {
 	for _, t := range tokens {
-		if t.initial {
-			continue
+		if t.start {
+			continue // the first word, or a capital after . ! ? (Ti odio after Vattene!)
 		}
 		n.all[t.key]++
 		if t.capital {
@@ -293,11 +294,11 @@ func (n *nameCounts) add(tokens []wordToken) {
 
 // isName reports a word that is a name. Inside a sentence a capital says
 // it (Russian writes only names with one there); the first word of a
-// sentence is a name when, inside sentences, its form is written with a
+// sentence (or a capital after . ! ? … :) is a name when, inside sentences, its form is written with a
 // capital at least share of the time, seen there at least minCount times
 // (Том читает: Том is Tom wherever else it occurs).
 func (n *nameCounts) isName(t wordToken, share float64, minCount int) bool {
-	if !t.initial {
+	if !t.start {
 		return t.capital
 	}
 	all := n.all[t.key]
