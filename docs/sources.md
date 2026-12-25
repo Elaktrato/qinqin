@@ -551,6 +551,16 @@ unverified facts marked unverified) must stay the same in both places.
   fill leaves out (slang and loan words, a wrong spelling, a word with a misleading dictionary entry); that is the
   project's choice, not a copy of the list. An AI model wrote it; it was **reviewed by agents acting as native-speaker
   teachers of Lithuanian in four rounds, not yet by a person** (`REVIEW.md`); errors are possible.
+- **English course (≈ A1–B1)** (`en-course`, type `course`; bundled): the course skeleton (a start section "Sounds and
+  spelling" that opens the sounds lessons of `en-grammar-de`, then ≈ A1–B1 units with themes and the grammar lessons),
+  the start section's notes and checks in English, German and Croatian and the reading texts of ≈ A1–B1 with their
+  German and Croatian translations, **written for qinqin by the project and released under CC BY-SA 4.0** (credit:
+  "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/en-course` with `LICENSE`,
+  `ATTRIBUTION.md` and `REVIEW.md`). The selection and order are qinqin's own, not taken from a textbook or a
+  published list. The pack contains **no level-list words**: each server fills the units from its installed
+  `en-levels` (estimated levels, CC BY-SA 4.0), the English topic labels and `en-frequency`. An AI model wrote it; it
+  was **reviewed by agents acting as teachers of British English to German- and Croatian-speaking adults, not yet by
+  a person** (`REVIEW.md`); errors are possible.
 - **Korean course (Hangul to intermediate)** (`ko-course`, type `course`; bundled, #209, K16): the course skeleton (a
   start section "Before the words" whose script lessons open the Hangul trainer: the basic vowels and consonants, the
   aspirated and tense consonants, the compound vowels, syllable blocks, final consonants, the main sound changes and
@@ -1959,6 +1969,7 @@ kept)
 | `en-hr-ai` | **AI English–Croatian meanings**: Croatian meanings for frequent English words whose entries have no Croatian translation line, written by an AI model (Claude, Anthropic) from English Wiktionary's definitions and checked once by agents acting as teachers; not checked one by one | CC BY-SA 4.0 (made from Wiktionary's text, so under its licence) | the AI's answers, committed as `server/tools/englishpacks/ai-glosses.jsonl.gz`, for the entries of the build's `gaps.tsv` |
 | `en-levels` (committed in `plugins/data/en-levels`) | estimated A1–B2 word levels, not an official CEFR list: 6,046 words of `en-words` placed by agents acting as teachers of English as a foreign language (British English), each level reviewed once and ordered by `en-frequency` | CC BY-SA 4.0 | `go run ./tools/englishpacks levels` (`levels-placements.tsv`) |
 | `en-decks` (committed in `plugins/data/en-decks`) | ten theme decks of `en-words` entries by key: survival, numbers and time, family and people, food and drink, home and town, everyday verbs, describing words in pairs, British and American words, false friends for German and for Croatian speakers; titles and notes in English, German and Croatian; reviewed by agents acting as teachers of British English, not yet by a person (`REVIEW.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin; `go run ./tools/englishpacks decks` checks it against `en-words` |
+| `en-course` (committed in `plugins/data/en-course`) | the course ≈ A1–B1 with its sounds-and-spelling start; titles and notes in English, German and Croatian, text translations in German and Croatian; no level-list words (the server fills units from `en-levels`). Written by an AI model, reviewed by agents acting as teachers of British English, not yet by a person (`REVIEW.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin |
 | `en-sentences-tatoeba-de` | Tatoeba's English sentences with German translations, filed under `en-words` through `en-forms` | CC BY 2.0 FR (some CC0 1.0); the filing CC BY-SA 4.0 | `go run ./tools/tatoeba english` (the `english-packs` workflow) |
 | `en-sentences-tatoeba-hr` | Tatoeba's English sentences with Croatian translations, filed the same way | CC BY 2.0 FR (some CC0 1.0); the filing CC BY-SA 4.0 | `go run ./tools/tatoeba english` |
 | `en-grammar-de` (committed in `plugins/data/en-grammar-de`) | grammar: 113 lessons of British English explained in German, 7 sounds lessons with British IPA then ≈ A1–B2 (levels are estimates, qinqin's own selection). Written by an AI model, reviewed by agents acting as British teachers of English and native German speakers, not yet by a person (`REVIEW.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin; `node scripts/build-grammar-pack.mjs --pack en-de` |
