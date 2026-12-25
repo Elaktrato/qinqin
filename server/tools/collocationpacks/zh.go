@@ -136,15 +136,37 @@ func zhRow(head, text, roman, meaning string) (collocations.Row, string) {
 		return collocations.Row{}, "a name (capitalised pinyin)"
 	}
 	var partner string
+	words := strings.Fields(roman)
+	headSyllables := utf8.RuneCountInString(head)
 	switch {
 	case strings.HasPrefix(text, head):
 		partner = strings.TrimPrefix(text, head)
+		if pinyinSyllables(words[0]) != headSyllables {
+			return collocations.Row{}, "the head word part of a longer word"
+		}
 	case strings.HasSuffix(text, head):
 		partner = strings.TrimSuffix(text, head)
+		if pinyinSyllables(words[1]) != headSyllables {
+			return collocations.Row{}, "the head word part of a longer word"
+		}
 	default:
 		return collocations.Row{}, "the head word inside it"
 	}
 	return collocations.Row{Word: head, Phrase: text, Partner: partner, Reading: roman, Meaning: cleanMeaning(meaning)}, ""
+}
+
+// pinyinSyllables counts the syllables of one pinyin word by its vowel groups: pinyin writes an apostrophe where a
+// syllable starting with a vowel follows another (fáng'ài), so two syllables never share a group (bǎnquán: 2).
+func pinyinSyllables(word string) int {
+	n, inVowel := 0, false
+	for _, r := range strings.ToLower(word) {
+		v := strings.ContainsRune("aeiouüvāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ", r)
+		if v && !inVowel {
+			n++
+		}
+		inVowel = v
+	}
+	return n
 }
 
 // hanOnly: s is one or more Chinese characters (Han script, 〇) and nothing else.

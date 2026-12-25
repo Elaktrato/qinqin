@@ -148,3 +148,6 @@ test-results/
 /plugins/data/.fetched/
 # Its work folders, beside the pack root (removed when it ends; left behind only by a killed run).
 /plugins/.datapacks-*/
+
+# A local go build of a data tool
+/server/tools/collocationpacks/collocationpacks

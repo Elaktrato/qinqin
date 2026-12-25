@@ -12,3 +12,4 @@
 {"word": "問題", "pos": "adj", "lang_code": "zh", "forms": [{"form": "问题", "tags": ["Simplified-Chinese"]}], "senses": [{"examples": [{"text": "問題疫苗", "roman": "wèntí yìmiáo", "english": "faulty vaccine", "translation": "faulty vaccine", "tags": ["Traditional-Chinese"]}, {"text": "问题疫苗", "roman": "wèntí yìmiáo", "english": "faulty vaccine", "translation": "faulty vaccine", "tags": ["Simplified-Chinese"]}]}]}
 {not json
 {"word": "阳", "pos": "character", "lang_code": "zh", "forms": [], "senses": [{"examples": [{"text": "石阳", "roman": "Shí Yáng", "english": "Shih Yang (a pirate leader)", "tags": []}]}]}
+{"word": "版", "pos": "character", "lang_code": "zh", "forms": [], "senses": [{"examples": [{"text": "版权纠纷", "roman": "bǎnquán jiūfēn", "english": "copyright disputes", "tags": []}, {"text": "出版", "roman": "chū bǎn", "english": "to publish", "tags": []}]}]}
