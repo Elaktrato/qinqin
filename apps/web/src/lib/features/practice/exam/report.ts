@@ -1,7 +1,7 @@
 // What a report shows of a handed-in exam (#659, docs/contracts/exam-packs/README.md, "Scores"): the scored parts
 // (as on the JLPT: language knowledge = vocabulary and grammar, and reading, each scaled to 0–60, or at N4 and N5
-// both together as one section scaled to 0–120; as on the HSK:
-// reading and writing, each scaled to 0–100), an estimate of passing, the results by question type, the missed
+// both together as one section scaled to 0–120; as on the HSK: reading and writing, each scaled to 0–100; as on common
+// CEFR exams: vocabulary, grammar and reading, each scaled to 0–100), an estimate of passing, the results by question type, the missed
 // questions and what they tested.
 
 import { questionsOf, type ExamRecord } from './exam';
@@ -12,7 +12,7 @@ export interface Tally {
 	total: number;
 }
 
-/** An HSK section's score: right out of total on the 0–100 scale. */
+/** A section's score on an HSK or CEFR paper: right out of total on the 0–100 scale. */
 export interface HskPart extends Tally {
 	section: Section;
 	scaled: number;
@@ -20,18 +20,18 @@ export interface HskPart extends Tally {
 
 export interface ExamScore {
 	scoring: ExamRecord['scoring'];
-	/** HSK scoring: the sections taken, in exam order, each 0–100. */
+	/** HSK and CEFR scoring: the sections taken, in exam order, each 0–100 (empty for the JLPT). */
 	hskParts: HskPart[];
 	knowledge: Tally & { scaled: number };
 	reading: Tally & { scaled: number };
 	sections: Record<Section, Tally>;
-	/** The scaled score and its maximum (JLPT: 120 with both parts, 60 with one, 120 at N4/N5; HSK: 100 per section taken). */
+	/** The scaled score and its maximum (JLPT: 120 with both parts, 60 with one, 120 at N4/N5; HSK and CEFR: 100 per section taken). */
 	total: number;
 	max: number;
 	/** The pass mark on that scale, and whether the exam reaches it (JLPT, both parts: each needs PART_MINIMUM too). */
 	passMark: number;
 	passed: boolean;
-	/** JLPT: one of the two parts (language knowledge, reading) had no questions; HSK: a one-part exam. */
+	/** JLPT: one of the two parts (language knowledge, reading) had no questions; HSK and CEFR: a one-part exam. */
 	partOnly: boolean;
 	/** JLPT N4 and N5: language knowledge and reading are scored as one section out of 120. */
 	combined: boolean;
@@ -70,7 +70,10 @@ export function jlptPass(level: string): { both: number; one: number; combined: 
 export const PASS_BOTH = jlptPass('n1').both;
 export const PASS_ONE = jlptPass('n1').one;
 
-/** HSK: each section is out of 100; the pass mark is 60% of the sections taken (180 of 300, 120 of 200). */
+/**
+ * HSK and CEFR: each section is out of 100; the pass mark is 60% of the sections taken (180 of 300, 120 of 200). Common
+ * CEFR exams (Goethe, telc, ÖSD) pass a part at 60 of 100 too.
+ */
 export const HSK_PART_MAX = 100;
 export const HSK_PASS_SHARE = 0.6;
 
@@ -102,8 +105,10 @@ export function scoreExam(r: ExamRecord): ExamScore {
 	const reading = { ...sections.reading, scaled: scaled(sections.reading) };
 	const right = knowledge.right + reading.right + sections.writing.right;
 	const questions = knowledge.total + reading.total + sections.writing.total;
-	if (r.scoring === 'hsk') {
-		const hskParts = (['reading', 'writing'] as const)
+	if (r.scoring === 'hsk' || r.scoring === 'cefr') {
+		// The sections with questions, in exam order: reading and writing on an HSK paper, vocabulary, grammar and
+		// reading on a CEFR one (a paper holds no other sections).
+		const hskParts = (['vocab', 'grammar', 'reading', 'writing'] as const)
 			.filter((s) => sections[s].total > 0)
 			.map((s) => ({
 				section: s,
@@ -114,7 +119,7 @@ export function scoreExam(r: ExamRecord): ExamScore {
 		const passMark = Math.ceil(max * HSK_PASS_SHARE);
 		const total = hskParts.reduce((n, p) => n + p.scaled, 0);
 		return {
-			scoring: 'hsk',
+			scoring: r.scoring,
 			hskParts,
 			knowledge,
 			reading,
@@ -172,7 +177,9 @@ export function scoreExam(r: ExamRecord): ExamScore {
 	};
 }
 
-/** wholeExam: the exam took every scored part (JLPT: both parts; HSK: a full or short exam), so totals compare. */
+/**
+ * wholeExam: the exam took every scored part (JLPT: both parts; HSK and CEFR: a full or short exam), so totals compare.
+ */
 export function wholeExam(_r: ExamRecord, s: ExamScore): boolean {
 	return !s.partOnly;
 }
@@ -245,4 +252,39 @@ export function explanationOf(q: ExamQuestion, installed: ExamQuestion | undefin
 		installed.choices.every((c, i) => c === q.choices[i]);
 	const pack = same ? installed.explanation : {};
 	return q.explanation[language] || pack[language] || q.explanation.en || pack.en || '';
+}
+
+/** A grammar lesson a question tests, as the report links it: its pack, its id and, once known, its title. */
+export interface LessonLink {
+	pack: string;
+	lesson: string;
+	title?: string;
+}
+
+/**
+ * lessonLinks: a resolver of a question's `tests.grammar` ref ("<pack>:<lessonId>") against the installed grammar packs
+ * of the language. The named pack's lesson when it is installed; else the same lesson id in another installed pack (a
+ * German exam names de-grammar-en, a learner may have de-grammar-hr instead); else the ref as written, untitled.
+ */
+export function lessonLinks(
+	packs: readonly { packId: string; lessons?: readonly { id: string; title: string }[] }[]
+): (ref: string) => LessonLink {
+	const installed = new Set(packs.map((p) => p.packId));
+	const titles = new Map<string, string>();
+	const byLesson = new Map<string, LessonLink>();
+	for (const p of packs) {
+		for (const l of p.lessons ?? []) {
+			titles.set(`${p.packId}:${l.id}`, l.title);
+			if (!byLesson.has(l.id)) byLesson.set(l.id, { pack: p.packId, lesson: l.id, title: l.title });
+		}
+	}
+	return (ref) => {
+		const at = ref.indexOf(':');
+		const pack = ref.slice(0, at);
+		const lesson = ref.slice(at + 1);
+		const title = titles.get(ref);
+		if (title !== undefined) return { pack, lesson, title };
+		if (!installed.has(pack)) return byLesson.get(lesson) ?? { pack, lesson };
+		return { pack, lesson };
+	};
 }

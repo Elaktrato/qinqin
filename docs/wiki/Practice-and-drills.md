@@ -397,10 +397,11 @@ Good, a wrong one Again, and missed items go into the [mistake notebook](Mistake
 The sentences, verbs with their classes and forms, and counters are in
 `apps/web/src/lib/features/practice/grammarData/ko.json` (CC BY-SA 4.0), reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW-ko.md`).
 
-## Practice exams (Japanese and Chinese)
+## Practice exams (Japanese, Chinese and German)
 
-**Practice → Practice exams** offers an exam in the style of the JLPT or the HSK when the server has an exam pack for
-the workspace's language (bundled: JLPT N1 to N5, `ja-exam-n1` to `ja-exam-n5`; HSK 1 to 6, `zh-exam-hsk1` to `zh-exam-hsk6`). For Japanese: Pick a **full exam** (vocabulary, grammar and reading; 110 minutes at N1, 105 at N2, 100 at N3, 80 at N4, 60 at N5),
+**Practice → Practice exams** offers an exam in the style of the JLPT, the HSK or a common German CEFR exam when the
+server has an exam pack for the workspace's language (bundled: JLPT N1 to N5, `ja-exam-n1` to `ja-exam-n5`; HSK 1 to 6,
+`zh-exam-hsk1` to `zh-exam-hsk6`; German A1, `de-exam-a1`). For Japanese: Pick a **full exam** (vocabulary, grammar and reading; 110 minutes at N1, 105 at N2, 100 at N3, 80 at N4, 60 at N5),
 a **short exam** (the same parts, fewer questions, 30 minutes) or **one part only**. There is no listening part.
 
 - Every exam is drawn at random from the pack's questions, type by type; questions you have not had come first. A
@@ -432,6 +433,13 @@ once at most. There is no listening and no free writing. The pack is
 written in simplified characters; a workspace that reads traditional sees each exam converted, and a typed character
 counts in either script. The **report** scores each section taken out of 100 and estimates a pass at 60% of their
 total.
+
+For German, the exams follow the kinds of tasks of common CEFR exams (A1 so far, 40 minutes; the levels open on the one
+after the level you said you know): **vocabulary** (the word for the gap), **grammar** (the form for the gap, and a
+short text with numbered gaps) and **reading** (short messages and signs, notices to match to people's situations, and
+a longer text), three choices each, marked a, b, c. Gaps are drawn as a blank line. There is no listening, writing or
+speaking. The **report** scores each part taken out of 100 and estimates a pass at 60% of their total; the grammar to
+repeat links the lessons of the German grammar pack you have installed (English or Croatian).
 
 A handed-in exam is a study event (`exam`) that keeps a copy of its questions, so its report stays the same when the
 pack changes; it counts one point on the heatmap. For developers: `docs/contracts/exam-packs/README.md`.

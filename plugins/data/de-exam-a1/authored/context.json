@@ -1,0 +1,2018 @@
+[
+  {
+    "id": "a1-context-0001",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Der Zug fährt um acht Uhr. Wir gehen jetzt zum （　　）.",
+    "choices": [
+      "Bahnhof",
+      "Kino",
+      "Zoo"
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "Trains leave from the station: \"Bahnhof\". You don't catch a train at the cinema or the zoo.",
+      "hr": "Vlak polazi s kolodvora: „Bahnhof”. U kino ili zoološki vrt ne idemo na vlak."
+    },
+    "tests": {
+      "word": {
+        "form": "Bahnhof"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0002",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Der Kühlschrank ist leer. Ich muss heute noch （　　）.",
+    "choices": [
+      "einkaufen",
+      "schlafen",
+      "tanzen"
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "The fridge is empty, so you have to go shopping: \"einkaufen\".",
+      "hr": "Hladnjak je prazan, pa moraš ići u kupnju: „einkaufen”."
+    },
+    "tests": {
+      "word": {
+        "form": "einkaufen"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0003",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Ich habe nur vier Stunden geschlafen. Ich bin sehr （　　）.",
+    "choices": [
+      "billig",
+      "pünktlich",
+      "müde"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "After only four hours of sleep you are tired: \"müde\". \"billig\" means cheap.",
+      "hr": "Nakon samo četiri sata sna čovjek je umoran: „müde”. „billig” znači jeftin."
+    },
+    "tests": {
+      "word": {
+        "form": "müde"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0004",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Ich kann die Tür nicht öffnen. Wo ist mein （　　）?",
+    "choices": [
+      "Löffel",
+      "Schlüssel",
+      "Teller"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "You open a door with a key: \"Schlüssel\". \"Löffel\" is a spoon, \"Teller\" a plate.",
+      "hr": "Vrata se otvaraju ključem: „Schlüssel”. „Löffel” je žlica, a „Teller” tanjur."
+    },
+    "tests": {
+      "word": {
+        "form": "Schlüssel"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0005",
+    "section": "vocab",
+    "type": "context",
+    "stem": "A: Wie ist das （　　） heute?\nB: Es regnet und es ist kalt.",
+    "choices": [
+      "Wetter",
+      "Essen",
+      "Zimmer"
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "Rain and cold describe the weather: \"Wetter\".",
+      "hr": "Kiša i hladnoća opisuju vrijeme: „Wetter”."
+    },
+    "tests": {
+      "word": {
+        "form": "Wetter"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0006",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Mein Kopf tut weh. Ich gehe in die （　　）.",
+    "choices": [
+      "Bäckerei",
+      "Küche",
+      "Apotheke"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "With a headache you go to the pharmacy: \"Apotheke\". A \"Bäckerei\" is a bakery.",
+      "hr": "Kad boli glava, ide se u ljekarnu: „Apotheke”. „Bäckerei” je pekarnica."
+    },
+    "tests": {
+      "word": {
+        "form": "Apotheke"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0007",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Im Restaurant bringt der （　　） das Essen.",
+    "choices": [
+      "Kellner",
+      "Lehrer",
+      "Schüler"
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "In a restaurant the waiter brings the food: \"Kellner\".",
+      "hr": "U restoranu hranu donosi konobar: „Kellner”."
+    },
+    "tests": {
+      "word": {
+        "form": "Kellner"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0008",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Morgen ist mein （　　）. Ich werde dreißig Jahre alt.",
+    "choices": [
+      "Urlaub",
+      "Geburtstag",
+      "Termin"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "You turn thirty on your birthday: \"Geburtstag\".",
+      "hr": "Trideset godina navršava se na rođendan: „Geburtstag”."
+    },
+    "tests": {
+      "word": {
+        "form": "Geburtstag"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0009",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Pedro kann sehr gut （　　）. Seine Pizza ist lecker.",
+    "choices": [
+      "kochen",
+      "schwimmen",
+      "singen"
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "A tasty pizza shows that Pedro can cook: \"kochen\".",
+      "hr": "Ukusna pizza pokazuje da Pedro dobro kuha: „kochen”."
+    },
+    "tests": {
+      "word": {
+        "form": "kochen"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0010",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Ich habe kein Auto. Ich fahre mit dem （　　） zur Arbeit.",
+    "choices": [
+      "Fahrrad",
+      "Fenster",
+      "Telefon"
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "You can ride a bicycle to work: \"Fahrrad\". A window (\"Fenster\") or a phone is not a vehicle.",
+      "hr": "Na posao se može ići biciklom: „Fahrrad”. Prozor („Fenster”) i telefon nisu prijevozna sredstva."
+    },
+    "tests": {
+      "word": {
+        "form": "Fahrrad"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0011",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Das Hotel kostet 300 Euro für eine Nacht. Das ist sehr （　　）.",
+    "choices": [
+      "krank",
+      "langsam",
+      "teuer"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "300 euros for one night is expensive: \"teuer\".",
+      "hr": "300 eura za jednu noć je skupo: „teuer”."
+    },
+    "tests": {
+      "word": {
+        "form": "teuer"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0012",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Es ist heiß und ich habe （　　）. Hast du Wasser?",
+    "choices": [
+      "Zeit",
+      "Angst",
+      "Durst"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "You ask for water because you are thirsty: \"Durst haben\".",
+      "hr": "Vodu tražiš jer si žedan: „Durst haben”."
+    },
+    "tests": {
+      "word": {
+        "form": "Durst"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0013",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Ich muss sofort meinen Arzt （　　）. Wo ist mein Handy? Ich brauche seine Nummer.",
+    "choices": [
+      "einladen",
+      "abholen",
+      "anrufen"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "You need a phone and a number to call someone: \"anrufen\".",
+      "hr": "Za poziv trebaš mobitel i broj: „anrufen” znači nazvati."
+    },
+    "tests": {
+      "word": {
+        "form": "anrufen"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0014",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Am （　　） arbeite ich nicht. Ich habe Samstag und Sonntag frei.",
+    "choices": [
+      "Wochenende",
+      "Montag",
+      "Mittwoch"
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "Saturday and Sunday are the weekend: \"Wochenende\".",
+      "hr": "Subota i nedjelja su vikend: „Wochenende”."
+    },
+    "tests": {
+      "word": {
+        "form": "Wochenende"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0015",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Ich kann ohne meine （　　） nicht gut lesen.",
+    "choices": [
+      "Brille",
+      "Jacke",
+      "Tasche"
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "You need glasses to read well: \"Brille\".",
+      "hr": "Za dobro čitanje trebaju naočale: „Brille”."
+    },
+    "tests": {
+      "word": {
+        "form": "Brille"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0016",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Der Bus kommt gleich. Wir warten an der （　　）.",
+    "choices": [
+      "Kasse",
+      "Haltestelle",
+      "Küche"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "You wait for a bus at the stop: \"Haltestelle\". \"Kasse\" is a till.",
+      "hr": "Autobus se čeka na stanici: „Haltestelle”. „Kasse” je blagajna."
+    },
+    "tests": {
+      "word": {
+        "form": "Haltestelle"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0017",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Die Milch ist im （　　）. Sie ist schön kalt.",
+    "choices": [
+      "Kühlschrank",
+      "Fernseher",
+      "Koffer"
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "Milk stays cold in the fridge: \"Kühlschrank\".",
+      "hr": "Mlijeko ostaje hladno u hladnjaku: „Kühlschrank”."
+    },
+    "tests": {
+      "word": {
+        "form": "Kühlschrank"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0018",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Das Meer ist so warm. Komm, wir gehen （　　）!",
+    "choices": [
+      "einkaufen",
+      "schlafen",
+      "schwimmen"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "A warm sea invites you to go swimming: \"schwimmen\".",
+      "hr": "Toplo more poziva na plivanje: „schwimmen”."
+    },
+    "tests": {
+      "word": {
+        "form": "schwimmen"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0019",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Um sieben Uhr morgens esse ich mein （　　）: Brot mit Butter und Kaffee.",
+    "choices": [
+      "Frühstück",
+      "Abendessen",
+      "Mittagessen"
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "The meal at seven in the morning is breakfast: \"Frühstück\".",
+      "hr": "Obrok u sedam ujutro je doručak: „Frühstück”."
+    },
+    "tests": {
+      "word": {
+        "form": "Frühstück"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0020",
+    "section": "vocab",
+    "type": "context",
+    "stem": "A: Wo ist die Toilette, bitte?\nB: Gehen Sie hier geradeaus und dann （　　）.",
+    "choices": [
+      "früh",
+      "oft",
+      "links"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "Directions use \"links\" (left). \"früh\" (early) and \"oft\" (often) are not directions.",
+      "hr": "Za upute koristimo „links” (lijevo). „früh” (rano) i „oft” (često) ne pokazuju smjer."
+    },
+    "tests": {
+      "word": {
+        "form": "links"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0021",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Im August haben wir drei Wochen （　　）. Wir fahren nach Kroatien ans Meer.",
+    "choices": [
+      "Hunger",
+      "Urlaub",
+      "Unterricht"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "Three weeks at the seaside is a holiday: \"Urlaub\".",
+      "hr": "Tri tjedna na moru su godišnji odmor: „Urlaub”."
+    },
+    "tests": {
+      "word": {
+        "form": "Urlaub"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0022",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Im Zug sagt ein Mann: „Ihre （　　）, bitte!“",
+    "choices": [
+      "Postkarte",
+      "Speisekarte",
+      "Fahrkarte"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "On a train you show your ticket: \"Fahrkarte\". A \"Speisekarte\" is a menu, a \"Postkarte\" a postcard.",
+      "hr": "U vlaku se pokazuje karta: „Fahrkarte”. „Speisekarte” je jelovnik, a „Postkarte” razglednica."
+    },
+    "tests": {
+      "word": {
+        "form": "Fahrkarte"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0023",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Der Kurs beginnt um neun Uhr. Bitte kommen Sie （　　）!",
+    "choices": [
+      "langweilig",
+      "pünktlich",
+      "ledig"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "The course starts at nine, so please be on time: \"pünktlich\".",
+      "hr": "Tečaj počinje u devet, pa molimo dođite na vrijeme: „pünktlich”."
+    },
+    "tests": {
+      "word": {
+        "form": "pünktlich"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0024",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Mein Zahn tut weh. Ich habe morgen einen Termin beim （　　）.",
+    "choices": [
+      "Kellner",
+      "Zahnarzt",
+      "Lehrer"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "A toothache is a case for the dentist: \"Zahnarzt\".",
+      "hr": "Zubobolja je posao za zubara: „Zahnarzt”."
+    },
+    "tests": {
+      "word": {
+        "form": "Zahnarzt"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0025",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Diese （　　） ist schön, aber die Beine sind zu lang.",
+    "choices": [
+      "Hose",
+      "Mütze",
+      "Bluse"
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "Only trousers have legs: \"Hose\". A \"Mütze\" is a cap, a \"Bluse\" a blouse.",
+      "hr": "Samo hlače imaju nogavice: „Hose”. „Mütze” je kapa, a „Bluse” bluza."
+    },
+    "tests": {
+      "word": {
+        "form": "Hose"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0026",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Der Kuchen ist sehr （　　）! Kann ich noch ein Stück haben?",
+    "choices": [
+      "freundlich",
+      "langsam",
+      "lecker"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "You want another piece because the cake is tasty: \"lecker\".",
+      "hr": "Želiš još jedan komad jer je kolač ukusan: „lecker”."
+    },
+    "tests": {
+      "word": {
+        "form": "lecker"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0027",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Unsere （　　） hat drei Zimmer, eine Küche und einen Balkon.",
+    "choices": [
+      "Schule",
+      "Familie",
+      "Wohnung"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "Rooms, a kitchen and a balcony belong to a flat: \"Wohnung\".",
+      "hr": "Sobe, kuhinja i balkon dijelovi su stana: „Wohnung”."
+    },
+    "tests": {
+      "word": {
+        "form": "Wohnung"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0028",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Ich arbeite ab sechs Uhr. Ich muss jeden Tag sehr früh （　　）.",
+    "choices": [
+      "aufstehen",
+      "fernsehen",
+      "umsteigen"
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "If work starts at six, you must get up early: \"aufstehen\".",
+      "hr": "Ako posao počinje u šest, moraš rano ustati: „aufstehen”."
+    },
+    "tests": {
+      "word": {
+        "form": "aufstehen"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0029",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Herr und Frau Novak sind seit zehn Jahren （　　）. Sie haben zwei Kinder.",
+    "choices": [
+      "durstig",
+      "verheiratet",
+      "fertig"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "Mr and Mrs Novak have been married for ten years: \"verheiratet\".",
+      "hr": "Gospodin i gospođa Novak u braku su deset godina: „verheiratet”."
+    },
+    "tests": {
+      "word": {
+        "form": "verheiratet"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0030",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Brot, Milch und Obst kaufe ich im （　　）.",
+    "choices": [
+      "Krankenhaus",
+      "Kino",
+      "Supermarkt"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "You buy bread, milk and fruit at the supermarket: \"Supermarkt\".",
+      "hr": "Kruh, mlijeko i voće kupuju se u supermarketu: „Supermarkt”."
+    },
+    "tests": {
+      "word": {
+        "form": "Supermarkt"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0031",
+    "section": "vocab",
+    "type": "context",
+    "stem": "A: Hast du （　　）?\nB: Ja, einen Bruder und eine Schwester.",
+    "choices": [
+      "Großeltern",
+      "Geschwister",
+      "Kinder"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "A brother and a sister are siblings: \"Geschwister\".",
+      "hr": "Brat i sestra su braća i sestre: „Geschwister”."
+    },
+    "tests": {
+      "word": {
+        "form": "Geschwister"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0032",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Ich bleibe heute im Bett. Ich bin （　　） und kann nicht arbeiten.",
+    "choices": [
+      "ledig",
+      "fertig",
+      "krank"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "You stay in bed and can't work because you are ill: \"krank\".",
+      "hr": "Ostaješ u krevetu i ne možeš raditi jer si bolestan: „krank”."
+    },
+    "tests": {
+      "word": {
+        "form": "krank"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0033",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Unser Flugzeug fliegt um 14 Uhr. Wir müssen um zwölf Uhr am （　　） sein.",
+    "choices": [
+      "Flughafen",
+      "Bahnhof",
+      "Markt"
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "Planes leave from the airport: \"Flughafen\". Trains leave from the \"Bahnhof\".",
+      "hr": "Avioni polijeću sa zračne luke: „Flughafen”. S „Bahnhof” polaze vlakovi."
+    },
+    "tests": {
+      "word": {
+        "form": "Flughafen"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0034",
+    "section": "vocab",
+    "type": "context",
+    "stem": "A: Wir möchten bitte bezahlen.\nB: Gern, hier ist die （　　）.",
+    "choices": [
+      "Speisekarte",
+      "Adresse",
+      "Rechnung"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "When you want to pay, the waiter brings the bill: \"Rechnung\". The \"Speisekarte\" (menu) comes before you order.",
+      "hr": "Kad želiš platiti, konobar donosi račun: „Rechnung”. „Speisekarte” (jelovnik) dobivaš prije narudžbe."
+    },
+    "tests": {
+      "word": {
+        "form": "Rechnung"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0035",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Sie fahren mit dem Zug von Zagreb nach Hamburg? Dann müssen Sie in München （　　）.",
+    "choices": [
+      "umsteigen",
+      "aufstehen",
+      "einkaufen"
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "On a journey with two trains you change trains: \"umsteigen\".",
+      "hr": "Na putovanju s dva vlaka presjedaš: „umsteigen”."
+    },
+    "tests": {
+      "word": {
+        "form": "umsteigen"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0036",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Wir fahren zwei Wochen weg. Mein （　　） ist schon voll mit Kleidung.",
+    "choices": [
+      "Kuchen",
+      "Kaffee",
+      "Koffer"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "Clothes for a trip go into a suitcase: \"Koffer\".",
+      "hr": "Odjeća za put ide u kovčeg: „Koffer”."
+    },
+    "tests": {
+      "word": {
+        "form": "Koffer"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0037",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Das T-Shirt kostet nur drei Euro. Das ist wirklich （　　）.",
+    "choices": [
+      "teuer",
+      "krank",
+      "billig"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "Only three euros is cheap: \"billig\". \"teuer\" means the opposite, expensive.",
+      "hr": "Samo tri eura je jeftino: „billig”. „teuer” znači suprotno, skupo."
+    },
+    "tests": {
+      "word": {
+        "form": "billig"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0038",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Es ist heute sehr kalt. Zieh bitte deine （　　） an!",
+    "choices": [
+      "Tasse",
+      "Lampe",
+      "Jacke"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "When it is cold you put on a jacket: \"Jacke\".",
+      "hr": "Kad je hladno, oblačiš jaknu: „Jacke”."
+    },
+    "tests": {
+      "word": {
+        "form": "Jacke"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0039",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Der Lehrer sagt: „Macht bitte die （　　） für Montag!“",
+    "choices": [
+      "Hausaufgabe",
+      "Haltestelle",
+      "Hausnummer"
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "A teacher gives homework for the next lesson: \"Hausaufgabe\". \"Hausnummer\" is a house number.",
+      "hr": "Učitelj zadaje domaću zadaću za sljedeći sat: „Hausaufgabe”. „Hausnummer” je kućni broj."
+    },
+    "tests": {
+      "word": {
+        "form": "Hausaufgabe"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0040",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Ich verstehe das Wort nicht. Ich suche es im （　　）.",
+    "choices": [
+      "Schwimmbad",
+      "Wörterbuch",
+      "Krankenhaus"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "You look up an unknown word in a dictionary: \"Wörterbuch\".",
+      "hr": "Nepoznatu riječ tražiš u rječniku: „Wörterbuch”."
+    },
+    "tests": {
+      "word": {
+        "form": "Wörterbuch"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0041",
+    "section": "vocab",
+    "type": "context",
+    "stem": "A: Wer ist der Mann?\nB: Das ist Herr Yılmaz. Er wohnt neben uns, er ist unser （　　）.",
+    "choices": [
+      "Kellner",
+      "Nachbar",
+      "Verkäufer"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "Someone who lives next door is a neighbour: \"Nachbar\".",
+      "hr": "Onaj tko stanuje do nas je susjed: „Nachbar”."
+    },
+    "tests": {
+      "word": {
+        "form": "Nachbar"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0042",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Morgen hat Ana Geburtstag. Ich kaufe ein （　　） für sie.",
+    "choices": [
+      "Geschenk",
+      "Fenster",
+      "Zimmer"
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "For a birthday you buy a present: \"Geschenk\".",
+      "hr": "Za rođendan se kupuje poklon: „Geschenk”."
+    },
+    "tests": {
+      "word": {
+        "form": "Geschenk"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0043",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Im Supermarkt bezahlt man an der （　　）.",
+    "choices": [
+      "Kasse",
+      "Haltestelle",
+      "Ecke"
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "In a shop you pay at the till: \"Kasse\".",
+      "hr": "U trgovini se plaća na blagajni: „Kasse”."
+    },
+    "tests": {
+      "word": {
+        "form": "Kasse"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0044",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Dein Zug kommt um 18 Uhr an? Ich kann dich gern am Bahnhof （　　）.",
+    "choices": [
+      "anrufen",
+      "anziehen",
+      "abholen"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "You pick someone up at the station: \"abholen\".",
+      "hr": "Nekoga dočekaš i odvezeš s kolodvora: „abholen”."
+    },
+    "tests": {
+      "word": {
+        "form": "abholen"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0045",
+    "section": "vocab",
+    "type": "context",
+    "stem": "A: Was möchten Sie （　　）?\nB: Eine Pizza und ein Glas Wasser, bitte.",
+    "choices": [
+      "lernen",
+      "bestellen",
+      "schreiben"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "In a restaurant the waiter asks what you want to order: \"bestellen\".",
+      "hr": "U restoranu konobar pita što želiš naručiti: „bestellen”."
+    },
+    "tests": {
+      "word": {
+        "form": "bestellen"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0046",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Entschuldigung, können wir bitte die （　　） haben? Wir möchten etwas essen.",
+    "choices": [
+      "Telefonnummer",
+      "Hausnummer",
+      "Speisekarte"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "Before you choose food you ask for the menu: \"Speisekarte\".",
+      "hr": "Prije nego što izabereš jelo, tražiš jelovnik: „Speisekarte”."
+    },
+    "tests": {
+      "word": {
+        "form": "Speisekarte"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0047",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Ich möchte morgen zum Arzt. Haben Sie einen （　　） für mich frei?",
+    "choices": [
+      "Fahrplan",
+      "Kuchen",
+      "Termin"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "At the doctor's you ask for an appointment: \"Termin\".",
+      "hr": "Kod liječnika se traži termin: „Termin”."
+    },
+    "tests": {
+      "word": {
+        "form": "Termin"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0048",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Meine Schwester bekommt ein Baby. Sie ist jetzt im （　　）.",
+    "choices": [
+      "Kino",
+      "Museum",
+      "Krankenhaus"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "Babies are usually born in hospital: \"Krankenhaus\".",
+      "hr": "Djeca se obično rađaju u bolnici: „Krankenhaus”."
+    },
+    "tests": {
+      "word": {
+        "form": "Krankenhaus"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0049",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Es ist schon elf Uhr. Ich bin müde und gehe ins （　　）.",
+    "choices": [
+      "Büro",
+      "Bett",
+      "Kino"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "When you are tired at night you go to bed: \"ins Bett gehen\".",
+      "hr": "Kad si navečer umoran, ideš u krevet: „ins Bett gehen”."
+    },
+    "tests": {
+      "word": {
+        "form": "Bett"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0050",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Auf meinem Hemd ist Kaffee. Ich muss es （　　）.",
+    "choices": [
+      "trinken",
+      "waschen",
+      "schreiben"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "A shirt with coffee on it must be washed: \"waschen\".",
+      "hr": "Košulju s kavom treba oprati: „waschen”."
+    },
+    "tests": {
+      "word": {
+        "form": "waschen"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0051",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Karotten, Tomaten und Gurken sind （　　）.",
+    "choices": [
+      "Obst",
+      "Gemüse",
+      "Fleisch"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "Carrots, tomatoes and cucumbers are vegetables: \"Gemüse\". \"Obst\" is fruit, like apples.",
+      "hr": "Mrkva, rajčica i krastavac su povrće: „Gemüse”. „Obst” je voće, npr. jabuke."
+    },
+    "tests": {
+      "word": {
+        "form": "Gemüse"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0052",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Ich gehe zur Bäckerei und kaufe vier （　　） für das Frühstück.",
+    "choices": [
+      "Brötchen",
+      "Kartoffeln",
+      "Tomaten"
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "A bakery sells bread rolls: \"Brötchen\".",
+      "hr": "Pekarnica prodaje pecivo: „Brötchen”."
+    },
+    "tests": {
+      "word": {
+        "form": "Brötchen"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0053",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Es ist Januar und sehr kalt. Im Garten liegt viel （　　）.",
+    "choices": [
+      "Regen",
+      "Schnee",
+      "Wind"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "Snow lies on the ground: \"Schnee liegt\". Rain and wind don't \"lie\".",
+      "hr": "Snijeg leži na tlu: „Schnee liegt”. Kiša i vjetar ne „leže”."
+    },
+    "tests": {
+      "word": {
+        "form": "Schnee"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0054",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Das Wetter ist heute schön. Wir haben viel （　　）.",
+    "choices": [
+      "Regen",
+      "Sonne",
+      "Schnee"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "Nice weather means lots of sun: \"Sonne\".",
+      "hr": "Lijepo vrijeme znači puno sunca: „Sonne”."
+    },
+    "tests": {
+      "word": {
+        "form": "Sonne"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0055",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Der Berg ist so schön! Ich möchte ihn （　　）.",
+    "choices": [
+      "kaufen",
+      "fotografieren",
+      "kochen"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "You can take a photo of a beautiful mountain: \"fotografieren\".",
+      "hr": "Lijepu planinu možeš fotografirati: „fotografieren”."
+    },
+    "tests": {
+      "word": {
+        "form": "fotografieren"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0056",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Mein Sohn spielt gern （　　）. Sein Ball ist rot und weiß.",
+    "choices": [
+      "Gitarre",
+      "Fußball",
+      "Musik"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "A ball is needed for football: \"Fußball\".",
+      "hr": "Za nogomet treba lopta: „Fußball”."
+    },
+    "tests": {
+      "word": {
+        "form": "Fußball"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0057",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Elif macht Musik. Sie spielt （　　） in einer Band.",
+    "choices": [
+      "Fußball",
+      "Tennis",
+      "Gitarre"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "In a band you play an instrument, such as the guitar: \"Gitarre\".",
+      "hr": "U bendu se svira instrument, npr. gitara: „Gitarre”."
+    },
+    "tests": {
+      "word": {
+        "form": "Gitarre"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0058",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Der Film ist zu Ende. Wir gehen zum （　　） und dann nach Hause.",
+    "choices": [
+      "Eingang",
+      "Ausgang",
+      "Anfang"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "To leave the cinema you go to the exit: \"Ausgang\". \"Eingang\" is the entrance.",
+      "hr": "Da izađeš iz kina, ideš prema izlazu: „Ausgang”. „Eingang” je ulaz."
+    },
+    "tests": {
+      "word": {
+        "form": "Ausgang"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0059",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Der Film ist sehr （　　）. Ich möchte nach Hause gehen.",
+    "choices": [
+      "langweilig",
+      "interessant",
+      "toll"
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "You want to leave because the film is boring: \"langweilig\".",
+      "hr": "Želiš otići jer je film dosadan: „langweilig”."
+    },
+    "tests": {
+      "word": {
+        "form": "langweilig"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0060",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Die Verkäuferin hilft mir gern und sagt immer „Guten Tag!“. Sie ist sehr （　　）.",
+    "choices": [
+      "freundlich",
+      "müde",
+      "teuer"
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "Someone who helps and greets you is friendly: \"freundlich\".",
+      "hr": "Tko ti rado pomaže i pozdravlja te, ljubazan je: „freundlich”."
+    },
+    "tests": {
+      "word": {
+        "form": "freundlich"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0061",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Heute ist Mittwoch. （　　） war Dienstag.",
+    "choices": [
+      "Morgen",
+      "Gestern",
+      "Übermorgen"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "The day before Wednesday is Tuesday, so: \"Gestern\" (yesterday). \"war\" also shows the past.",
+      "hr": "Dan prije srijede je utorak, dakle „Gestern” (jučer). I „war” pokazuje prošlost."
+    },
+    "tests": {
+      "word": {
+        "form": "gestern"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0062",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Möchtest du eine （　　） Kaffee?",
+    "choices": [
+      "Tasse",
+      "Gabel",
+      "Brille"
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "Coffee is served in a cup: \"eine Tasse Kaffee\".",
+      "hr": "Kava se pije iz šalice: „eine Tasse Kaffee”."
+    },
+    "tests": {
+      "word": {
+        "form": "Tasse"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0063",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Der Bahnhof ist nicht weit. Gehen Sie immer （　　）, dann sehen Sie ihn.",
+    "choices": [
+      "gestern",
+      "gern",
+      "geradeaus"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "Directions: \"immer geradeaus\" means straight on.",
+      "hr": "Za upute: „immer geradeaus” znači stalno ravno."
+    },
+    "tests": {
+      "word": {
+        "form": "geradeaus"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0064",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Mein Kaffee ist sehr süß. Ich habe zu viel （　　） genommen.",
+    "choices": [
+      "Salz",
+      "Zucker",
+      "Pfeffer"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "Sugar makes coffee sweet: \"Zucker\". Salt and pepper don't.",
+      "hr": "Šećer čini kavu slatkom: „Zucker”. Sol i papar ne."
+    },
+    "tests": {
+      "word": {
+        "form": "Zucker"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0065",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Ich habe ein Paket für meine Tante in Polen. Ich bringe es zur （　　）.",
+    "choices": [
+      "Bank",
+      "Schule",
+      "Post"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "Parcels are sent at the post office: \"Post\".",
+      "hr": "Paketi se šalju u pošti: „Post”."
+    },
+    "tests": {
+      "word": {
+        "form": "Post"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0066",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Ich möchte den Mantel kaufen, aber ich habe kein （　　）.",
+    "choices": [
+      "Licht",
+      "Telefon",
+      "Geld"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "To buy something you need money: \"Geld\".",
+      "hr": "Za kupnju treba novac: „Geld”."
+    },
+    "tests": {
+      "word": {
+        "form": "Geld"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0067",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Frau Petrović arbeitet mit mir im Büro. Sie ist meine （　　）.",
+    "choices": [
+      "Kollegin",
+      "Verkäuferin",
+      "Ärztin"
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "A woman who works with you in the office is a colleague: \"Kollegin\".",
+      "hr": "Žena koja radi s tobom u uredu je kolegica: „Kollegin”."
+    },
+    "tests": {
+      "word": {
+        "form": "Kollegin"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0068",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Mein Bauch tut seit drei Tagen weh. Ich gehe heute zum （　　）.",
+    "choices": [
+      "Kellner",
+      "Arzt",
+      "Koch"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "With a stomach ache you go to the doctor: \"Arzt\".",
+      "hr": "Kad boli trbuh, ide se liječniku: „Arzt”."
+    },
+    "tests": {
+      "word": {
+        "form": "Arzt"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0069",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Es ist so warm im Zimmer. Kannst du bitte das （　　） öffnen?",
+    "choices": [
+      "Fenster",
+      "Bild",
+      "Bett"
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "You open the window when a room is too warm: \"Fenster\".",
+      "hr": "Kad je u sobi pretoplo, otvoriš prozor: „Fenster”."
+    },
+    "tests": {
+      "word": {
+        "form": "Fenster"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0070",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Es ist so dunkel hier. Mach bitte das （　　） an!",
+    "choices": [
+      "Radio",
+      "Licht",
+      "Handy"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "In the dark you switch on the light: \"Licht\".",
+      "hr": "U mraku upališ svjetlo: „Licht”."
+    },
+    "tests": {
+      "word": {
+        "form": "Licht"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0071",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Im Winter ist es schon um fünf Uhr nachmittags （　　）.",
+    "choices": [
+      "warm",
+      "dunkel",
+      "billig"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "Winter evenings get dark early: \"dunkel\". Winter is not warm.",
+      "hr": "Zimi se rano smrači: „dunkel”. Zima nije topla."
+    },
+    "tests": {
+      "word": {
+        "form": "dunkel"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0072",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Für die Party kauft Sofia ein rotes （　　）.",
+    "choices": [
+      "Kleid",
+      "Fahrrad",
+      "Heft"
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "For a party Sofia buys a red dress: \"Kleid\". A \"Heft\" is an exercise book.",
+      "hr": "Za zabavu Sofia kupuje crvenu haljinu: „Kleid”. „Heft” je bilježnica."
+    },
+    "tests": {
+      "word": {
+        "form": "Kleid"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0073",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Ich schreibe meiner Oma einen （　　）. Sie hat kein Internet.",
+    "choices": [
+      "Brief",
+      "Film",
+      "Fisch"
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "Without internet you write a letter: \"Brief\".",
+      "hr": "Bez interneta pišeš pismo: „Brief”."
+    },
+    "tests": {
+      "word": {
+        "form": "Brief"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0074",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Ich habe ein neues Buch. Heute Abend möchte ich es （　　）.",
+    "choices": [
+      "trinken",
+      "lesen",
+      "fahren"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "You read a book: \"lesen\".",
+      "hr": "Knjiga se čita: „lesen”."
+    },
+    "tests": {
+      "word": {
+        "form": "lesen"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0075",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Jeden Morgen liest mein Vater die （　　） und trinkt Kaffee.",
+    "choices": [
+      "Zeitung",
+      "Gitarre",
+      "Küche"
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "Every morning he reads the newspaper: \"Zeitung\". You can't read a guitar or a kitchen.",
+      "hr": "Svako jutro čita novine: „Zeitung”. Gitara i kuhinja se ne čitaju."
+    },
+    "tests": {
+      "word": {
+        "form": "Zeitung"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0076",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Heute Abend gibt es einen neuen Film. Gehen wir ins （　　）?",
+    "choices": [
+      "Bad",
+      "Kino",
+      "Büro"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "You watch a new film at the cinema: \"Kino\".",
+      "hr": "Novi film gleda se u kinu: „Kino”."
+    },
+    "tests": {
+      "word": {
+        "form": "Kino"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0077",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Im （　　） sehen wir alte Bilder und Fotos aus der Stadt.",
+    "choices": [
+      "Museum",
+      "Schwimmbad",
+      "Hotel"
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "Old pictures are shown in a museum: \"Museum\".",
+      "hr": "Stare slike izlažu se u muzeju: „Museum”."
+    },
+    "tests": {
+      "word": {
+        "form": "Museum"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0078",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Ich habe heute noch nichts gegessen. Ich habe großen （　　）.",
+    "choices": [
+      "Hunger",
+      "Durst",
+      "Spaß"
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "If you haven't eaten, you are hungry: \"Hunger\". \"Durst\" is about drinking.",
+      "hr": "Ako nisi ništa jeo, gladan si: „Hunger”. „Durst” je žeđ."
+    },
+    "tests": {
+      "word": {
+        "form": "Hunger"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0079",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Möchten Sie sitzen? Hier ist noch ein freier （　　）.",
+    "choices": [
+      "Teller",
+      "Kuchen",
+      "Stuhl"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "You sit on a chair: \"Stuhl\".",
+      "hr": "Sjedi se na stolici: „Stuhl”."
+    },
+    "tests": {
+      "word": {
+        "form": "Stuhl"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0080",
+    "section": "vocab",
+    "type": "context",
+    "stem": "A: Wie spät ist es?\nB: Ich weiß es nicht. Ich habe keine （　　）.",
+    "choices": [
+      "Brille",
+      "Jacke",
+      "Uhr"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "To know the time you need a watch: \"Uhr\".",
+      "hr": "Da znaš koliko je sati, treba ti sat: „Uhr”."
+    },
+    "tests": {
+      "word": {
+        "form": "Uhr"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0081",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Der Januar ist der erste （　　） im Jahr.",
+    "choices": [
+      "Tag",
+      "Monat",
+      "Abend"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "January is a month: \"Monat\".",
+      "hr": "Siječanj je mjesec: „Monat”."
+    },
+    "tests": {
+      "word": {
+        "form": "Monat"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0082",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Im （　　） ist es oft kalt und manchmal schneit es.",
+    "choices": [
+      "Sommer",
+      "August",
+      "Winter"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "Cold and snow belong to winter: \"Winter\".",
+      "hr": "Hladnoća i snijeg pripadaju zimi: „Winter”."
+    },
+    "tests": {
+      "word": {
+        "form": "Winter"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0083",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Die Schule ist zu. Die Kinder haben sechs Wochen （　　）.",
+    "choices": [
+      "Unterricht",
+      "Ferien",
+      "Hausaufgaben"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "When school is closed, children have holidays: \"Ferien\".",
+      "hr": "Kad je škola zatvorena, djeca imaju praznike: „Ferien”."
+    },
+    "tests": {
+      "word": {
+        "form": "Ferien"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0084",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Ich möchte bitte ein （　　） Äpfel.",
+    "choices": [
+      "Kilo",
+      "Liter",
+      "Meter"
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "Apples are sold by the kilo: \"Kilo\". Litres are for drinks, metres for length.",
+      "hr": "Jabuke se kupuju na kilograme: „Kilo”. Litre su za pića, metri za duljinu."
+    },
+    "tests": {
+      "word": {
+        "form": "Kilo"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0085",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Ich kaufe eine （　　） Wasser für die Reise.",
+    "choices": [
+      "Tasse",
+      "Flasche",
+      "Gabel"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "You buy water for a trip in a bottle: \"Flasche\".",
+      "hr": "Vodu za put kupuješ u boci: „Flasche”."
+    },
+    "tests": {
+      "word": {
+        "form": "Flasche"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0086",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Unser Haus hat einen großen （　　） mit Blumen und Bäumen.",
+    "choices": [
+      "Tisch",
+      "Garten",
+      "Schrank"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "Flowers and trees grow in a garden: \"Garten\".",
+      "hr": "Cvijeće i drveće rastu u vrtu: „Garten”."
+    },
+    "tests": {
+      "word": {
+        "form": "Garten"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0087",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Ich kaufe für Oma （　　）. Ich stelle sie dann in eine Vase.",
+    "choices": [
+      "Socken",
+      "Kartoffeln",
+      "Blumen"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "You put flowers in a vase: \"Blumen\".",
+      "hr": "U vazu se stavlja cvijeće: „Blumen”."
+    },
+    "tests": {
+      "word": {
+        "form": "Blume"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0088",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Auf der Party gibt es gute Musik. Möchtest du mit mir （　　）?",
+    "choices": [
+      "kochen",
+      "tanzen",
+      "lesen"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "Good music at a party invites you to dance: \"tanzen\".",
+      "hr": "Dobra glazba na zabavi poziva na ples: „tanzen”."
+    },
+    "tests": {
+      "word": {
+        "form": "tanzen"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0089",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Um zwölf Uhr mache ich （　　）. Ich esse dann eine Suppe.",
+    "choices": [
+      "Mittagspause",
+      "Hausaufgaben",
+      "Urlaub"
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "At twelve o'clock you take a lunch break and eat: \"Mittagspause\".",
+      "hr": "U dvanaest sati imaš pauzu za ručak i jedeš: „Mittagspause”."
+    },
+    "tests": {
+      "word": {
+        "form": "Mittagspause"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0090",
+    "section": "vocab",
+    "type": "context",
+    "stem": "A: Wie ist Ihre （　　）?\nB: 0176 2398451.",
+    "choices": [
+      "Adresse",
+      "Postleitzahl",
+      "Telefonnummer"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "A long number starting with 0176 is a phone number: \"Telefonnummer\". A postcode has five digits.",
+      "hr": "Dugi broj koji počinje s 0176 je broj telefona: „Telefonnummer”. Poštanski broj ima pet znamenki."
+    },
+    "tests": {
+      "word": {
+        "form": "Telefonnummer"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0091",
+    "section": "vocab",
+    "type": "context",
+    "stem": "A: Wie heißen Sie?\nB: Wojciechowski.\nA: Können Sie das bitte （　　）?",
+    "choices": [
+      "buchstabieren",
+      "bezahlen",
+      "kochen"
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "A difficult name is spelt letter by letter: \"buchstabieren\".",
+      "hr": "Teško ime sriče se slovo po slovo: „buchstabieren”."
+    },
+    "tests": {
+      "word": {
+        "form": "buchstabieren"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0092",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Ich spreche drei （　　）: Kroatisch, Deutsch und Englisch.",
+    "choices": [
+      "Sprachen",
+      "Länder",
+      "Städte"
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "Croatian, German and English are languages: \"Sprachen\".",
+      "hr": "Hrvatski, njemački i engleski su jezici: „Sprachen”."
+    },
+    "tests": {
+      "word": {
+        "form": "Sprache"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0093",
+    "section": "vocab",
+    "type": "context",
+    "stem": "A: Was ist Ihr （　　）?\nB: Ich bin Lehrerin.",
+    "choices": [
+      "Name",
+      "Hobby",
+      "Beruf"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "\"Lehrerin\" (teacher) is a job: \"Beruf\".",
+      "hr": "„Lehrerin” (učiteljica) je zanimanje: „Beruf”."
+    },
+    "tests": {
+      "word": {
+        "form": "Beruf"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0094",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Unsere Wohnung hat einen （　　）. Dort trinken wir im Sommer Kaffee in der Sonne.",
+    "choices": [
+      "Kühlschrank",
+      "Fernseher",
+      "Balkon"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "You sit in the sun on a balcony: \"Balkon\".",
+      "hr": "Na suncu se sjedi na balkonu: „Balkon”."
+    },
+    "tests": {
+      "word": {
+        "form": "Balkon"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0095",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Im （　　） ist das Wasser 28 Grad warm.",
+    "choices": [
+      "Wohnzimmer",
+      "Schwimmbad",
+      "Kino"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "Warm water to swim in is at the swimming pool: \"Schwimmbad\".",
+      "hr": "Topla voda za plivanje je na bazenu: „Schwimmbad”."
+    },
+    "tests": {
+      "word": {
+        "form": "Schwimmbad"
+      }
+    }
+  },
+  {
+    "id": "a1-context-0096",
+    "section": "vocab",
+    "type": "context",
+    "stem": "Kann ich hier mit Karte （　　）?",
+    "choices": [
+      "schlafen",
+      "wohnen",
+      "bezahlen"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "\"mit Karte bezahlen\" means to pay by card.",
+      "hr": "„mit Karte bezahlen” znači platiti karticom."
+    },
+    "tests": {
+      "word": {
+        "form": "bezahlen"
+      }
+    }
+  }
+]

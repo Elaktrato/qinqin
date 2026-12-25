@@ -40,6 +40,7 @@ func TestCommittedPackNotices(t *testing.T) {
 		"zh-exam-hsk4":    {"CC BY-SA 4.0", "not connected with it", "none is taken from an HSK paper", "native-speaker teachers", "not been reviewed by a native speaker"},
 		"zh-exam-hsk5":    {"CC BY-SA 4.0", "not connected with it", "none is taken from an HSK paper", "native-speaker teachers", "not been reviewed by a native speaker"},
 		"zh-exam-hsk6":    {"CC BY-SA 4.0", "not connected with it", "none is taken from an HSK paper", "native-speaker teachers", "not been reviewed by a native speaker"},
+		"de-exam-a1":      {"CC BY-SA 4.0", "not connected with the Goethe-Institut", "none is taken from an exam paper", "native-speaker teachers", "not been reviewed by a native speaker"},
 		"de-levels":       {"not the official Goethe-Institut levels", "[FrequencyWords](https://github.com/hermitdave/FrequencyWords)", "CC BY-SA 4.0", "agents acting as native-speaker teachers", "not yet by a person"},
 		"lt-levels":       {"not official levels", "[FrequencyWords](https://github.com/hermitdave/FrequencyWords)", "CC BY-SA 4.0", "agents acting as native-speaker teachers", "not yet by a person"},
 		"de-grammar-hr":   {"CC BY-SA 4.0", "AI model", "not been reviewed by a native speaker", "estimates"},

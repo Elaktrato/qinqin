@@ -1,16 +1,18 @@
 // How a stem and a text are written (docs/contracts/exam-packs/README.md, "Question types"), split into the pieces
 // the exam screens draw: underlined parts (`__x__`), the starred blank (`＿★＿`), other blanks (`＿＿＿`), numbered
-// blanks (`[1]`), a word with its pinyin over it (`{汉字|hànzì}`, a low HSK paper), and a text's paragraphs and tables
-// (lines `| a | b |`).
+// blanks (`[1]`), a gap (full-width brackets around spaces, drawn as printed on a Japanese or Chinese paper and as a
+// blank line elsewhere), a word with its pinyin over it (`{汉字|hànzì}`, a low HSK paper), and a text's paragraphs and
+// tables (lines `| a | b |`).
 
 export type StemPiece =
 	| { kind: 'text'; text: string }
 	| { kind: 'underline'; text: string }
 	| { kind: 'blank'; star: boolean }
 	| { kind: 'number'; n: number }
+	| { kind: 'gap'; text: string }
 	| { kind: 'ruby'; text: string; reading: string };
 
-const PIECE = /(__[^_]+?__|＿★＿|＿＿＿|\[\d+\]|\{[^{}|]+\|[^{}|]+\})/;
+const PIECE = /(__[^_]+?__|＿★＿|＿＿＿|\[\d+\]|（[ \u3000]*）|\{[^{}|]+\|[^{}|]+\})/;
 const RUBY = /\{([^{}|]+)\|([^{}|]+)\}/g;
 
 /** plainText is a stem, choice or text without the pinyin of its words: `{汉字|hànzì}` reads 汉字. */
@@ -31,6 +33,7 @@ export function stemPieces(text: string): StemPiece[] {
 			if (p === '＿＿＿') return { kind: 'blank', star: false };
 			const n = /^\[(\d+)\]$/.exec(p);
 			if (n !== null) return { kind: 'number', n: Number(n[1]) };
+			if (/^（[ \u3000]*）$/.test(p)) return { kind: 'gap', text: p };
 			const r = /^\{([^{}|]+)\|([^{}|]+)\}$/.exec(p);
 			if (r !== null) return { kind: 'ruby', text: r[1], reading: r[2] };
 			return { kind: 'text', text: p };

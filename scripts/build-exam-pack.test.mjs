@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-import { buildExam, checkItem, checkPinyin, grammarIndex, PackError, TYPES } from './build-exam-pack.mjs';
+import { buildExam, checkItem, checkPaper, checkPinyin, grammarIndex, PackError, TYPES } from './build-exam-pack.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const pack = join(root, 'plugins/data/ja-exam-n1');
@@ -45,7 +45,8 @@ for (const dir of [
 	join(root, 'plugins/data/ja-exam-n3'),
 	join(root, 'plugins/data/ja-exam-n4'),
 	join(root, 'plugins/data/ja-exam-n5'),
-	...['hsk1', 'hsk2', 'hsk3', 'hsk4', 'hsk5', 'hsk6'].map((l) => join(root, `plugins/data/zh-exam-${l}`))
+	...['hsk1', 'hsk2', 'hsk3', 'hsk4', 'hsk5', 'hsk6'].map((l) => join(root, `plugins/data/zh-exam-${l}`)),
+	join(root, 'plugins/data/de-exam-a1')
 ]) {
 	test(`the committed exam.json of ${dir.split('/').at(-1)} is what the build writes`, () => {
 		const { text, warnings } = buildExam(dir, grammarIndex(root));
@@ -53,6 +54,22 @@ for (const dir of [
 		assert.deepEqual(warnings, []);
 	});
 }
+
+test('a CEFR paper takes vocabulary, grammar and reading, not writing', () => {
+	const type = (t) => ({ type: t, items: 1, short: 0, instruction: { de: 'Wähle.' } });
+	const paper = {
+		level: 'a1',
+		scoring: 'cefr',
+		choices: 3,
+		minutes: 40,
+		shortMinutes: 15,
+		types: [type('context'), type('grammar-form'), type('match-texts')]
+	};
+	checkPaper(structuredClone(paper), 'de');
+	assert.throws(() => checkPaper({ ...paper, types: [...paper.types, type('write-character')] }, 'de'), /no writing/);
+	assert.throws(() => checkPaper({ ...paper, scoring: 'goethe' }, 'de'), /scoring is jlpt, hsk or cefr/);
+	assert.throws(() => checkPaper({ ...paper, pinyin: true }, 'de'), /pinyin belongs to an hsk paper/);
+});
 
 test('a grammar lesson that does not exist is refused', () => {
 	const lessons = grammarIndex(root);

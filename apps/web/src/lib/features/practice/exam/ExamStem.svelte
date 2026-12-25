@@ -1,12 +1,15 @@
 <script lang="ts">
 	// A question's stem or a line of a text in the study font: underlined parts, the blanks of a sentence-order
-	// question (the starred one stands out), a text's numbered blanks drawn as the paper does, and the pinyin over
-	// each word of a low HSK paper (stem.ts).
+	// question (the starred one stands out), a text's numbered blanks drawn as the paper does, the pinyin over each
+	// word of a low HSK paper, and a gap: its brackets printed as on a Japanese or Chinese paper, a blank line in a
+	// Latin-script one (stem.ts).
 	import { getLanguage, t } from '#lib/i18n/index.ts';
 	import { stemPieces } from './stem';
 
 	let { text, lang, size = 'l' }: { text: string; lang: string; size?: 'l' | 'm' | 'inline' } = $props();
 	const pieces = $derived(stemPieces(text));
+	// Japanese, Chinese and Korean papers print a gap as its brackets; others draw a blank line.
+	const printedGaps = $derived(/^(ja|zh|ko)\b/u.test(lang));
 </script>
 
 {#snippet body()}
@@ -26,7 +29,9 @@
 				<span class="visually-hidden" lang={getLanguage()}>
 					{p.star ? t('practice.exam.run.starBlank') : t('practice.exam.run.blank')}
 				</span>{#if p.star}<span aria-hidden="true">★</span>{/if}
-			</span>{:else if p.kind === 'number'}<span class="number">
+			</span>{:else if p.kind === 'gap'}{#if printedGaps}{p.text}{:else}<span class="blank">
+					<span class="visually-hidden" lang={getLanguage()}>{t('practice.exam.run.blank')}</span>
+				</span>{/if}{:else if p.kind === 'number'}<span class="number">
 				<span class="visually-hidden" lang={getLanguage()}>
 					{t('practice.exam.run.blankN', { n: p.n })}
 				</span><span aria-hidden="true">{p.n}</span>
