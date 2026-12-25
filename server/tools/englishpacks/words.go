@@ -789,28 +789,3 @@ func dictionary(lx *lexicon) []dictLine {
 	return out
 }
 
-// lemmaWeight is how much an entry has to say: its English senses and German and Croatian translation lines.
-func lemmaWeight(l *lemma) int { return len(l.senses) + len(l.translations) }
-
-// firstPos is the main part of speech of frequent words whose senses and lines point elsewhere.
-var firstPos = map[string]string{
-	"well": "adverb", "up": "adverb", "down": "adverb", "off": "adverb", "back": "adverb", "out": "adverb",
-	"one": "numeral", "kind": "noun", "help": "verb", "love": "verb", "this": "determiner", "what": "pronoun",
-	"over": "preposition", "after": "preposition", "before": "preposition", "since": "conjunction", "as": "conjunction",
-	"no": "determiner", "all": "determiner", "much": "determiner", "more": "determiner", "some": "determiner",
-	"need": "verb", "must": "verb", "might": "verb", "talk": "verb", "stop": "verb", "show": "verb", "stay": "verb",
-	"watch": "verb", "really": "adverb", "even": "adverb", "still": "adverb", "first": "adjective", "name": "noun",
-	"phone": "noun", "mine": "pronoun", "inside": "preposition", "yeah": "interjection", "okay": "interjection",
-	"uh": "interjection", "nobody": "pronoun",
-	"two": "numeral", "three": "numeral", "four": "numeral", "five": "numeral", "six": "numeral", "seven": "numeral",
-	"eight": "numeral", "nine": "numeral", "ten": "numeral", "hundred": "numeral", "thousand": "numeral",
-	"million": "numeral",
-}
-
-// firstPosRank puts firstPos's part of speech first.
-func firstPosRank(l *lemma) int {
-	if firstPos[l.word] == l.pos {
-		return 1
-	}
-	return 0
-}
