@@ -213,7 +213,7 @@
 			"stem": "Mein Kopf tut weh. Ich gehe in die （　　）.",
 			"choices": [
 				"Bäckerei",
-				"Küche",
+				"Schule",
 				"Apotheke"
 			],
 			"answer": 2,
@@ -609,7 +609,7 @@
 			"id": "a1-context-0025",
 			"section": "vocab",
 			"type": "context",
-			"stem": "Diese （　　） ist schön, aber die Beine sind zu lang.",
+			"stem": "Ich brauche eine neue （　　）. Meine Jeans ist kaputt.",
 			"choices": [
 				"Hose",
 				"Mütze",
@@ -617,8 +617,8 @@
 			],
 			"answer": 0,
 			"explanation": {
-				"en": "Only trousers have legs: \"Hose\". A \"Mütze\" is a cap, a \"Bluse\" a blouse.",
-				"hr": "Samo hlače imaju nogavice: „Hose”. „Mütze” je kapa, a „Bluse” bluza."
+				"en": "Jeans are trousers: \"Hose\". A \"Mütze\" is a cap, a \"Bluse\" a blouse.",
+				"hr": "Traperice su hlače: „Hose”. „Mütze” je kapa, a „Bluse” bluza."
 			},
 			"tests": {
 				"word": {
@@ -759,7 +759,7 @@
 			"stem": "Ich bleibe heute im Bett. Ich bin （　　） und kann nicht arbeiten.",
 			"choices": [
 				"ledig",
-				"fertig",
+				"pünktlich",
 				"krank"
 			],
 			"answer": 2,
@@ -780,13 +780,13 @@
 			"stem": "Unser Flugzeug fliegt um 14 Uhr. Wir müssen um zwölf Uhr am （　　） sein.",
 			"choices": [
 				"Flughafen",
-				"Bahnhof",
-				"Markt"
+				"Markt",
+				"Museum"
 			],
 			"answer": 0,
 			"explanation": {
-				"en": "Planes leave from the airport: \"Flughafen\". Trains leave from the \"Bahnhof\".",
-				"hr": "Avioni polijeću sa zračne luke: „Flughafen”. S „Bahnhof” polaze vlakovi."
+				"en": "Planes leave from the airport: \"Flughafen\".",
+				"hr": "Avioni polijeću sa zračne luke: „Flughafen”."
 			},
 			"tests": {
 				"word": {
@@ -903,16 +903,16 @@
 			"id": "a1-context-0039",
 			"section": "vocab",
 			"type": "context",
-			"stem": "Der Lehrer sagt: „Macht bitte die （　　） für Montag!“",
+			"stem": "Der Lehrer sagt: „Macht bitte die （　　） bis Montag!“",
 			"choices": [
-				"Hausaufgabe",
-				"Haltestelle",
-				"Hausnummer"
+				"Hausaufgaben",
+				"Haltestellen",
+				"Hausnummern"
 			],
 			"answer": 0,
 			"explanation": {
-				"en": "A teacher gives homework for the next lesson: \"Hausaufgabe\". \"Hausnummer\" is a house number.",
-				"hr": "Učitelj zadaje domaću zadaću za sljedeći sat: „Hausaufgabe”. „Hausnummer” je kućni broj."
+				"en": "A teacher gives homework for the next lesson: \"Hausaufgaben\". \"Hausnummern\" are house numbers.",
+				"hr": "Učitelj zadaje domaću zadaću za sljedeći sat: „Hausaufgaben”. „Hausnummern” su kućni brojevi."
 			},
 			"tests": {
 				"word": {
@@ -1416,7 +1416,7 @@
 			"answer": 2,
 			"explanation": {
 				"en": "Directions: \"immer geradeaus\" means straight on.",
-				"hr": "Za upute: „immer geradeaus” znači stalno ravno."
+				"hr": "Za upute: „immer geradeaus” znači samo ravno."
 			},
 			"tests": {
 				"word": {
@@ -1953,16 +1953,16 @@
 			"id": "a1-context-0089",
 			"section": "vocab",
 			"type": "context",
-			"stem": "Um zwölf Uhr mache ich （　　）. Ich esse dann eine Suppe.",
+			"stem": "Ich arbeite von acht bis vier. Um zwölf mache ich eine halbe Stunde （　　） und esse eine Suppe.",
 			"choices": [
 				"Mittagspause",
-				"Hausaufgaben",
-				"Urlaub"
+				"Urlaub",
+				"Ferien"
 			],
 			"answer": 0,
 			"explanation": {
-				"en": "At twelve o'clock you take a lunch break and eat: \"Mittagspause\".",
-				"hr": "U dvanaest sati imaš pauzu za ručak i jedeš: „Mittagspause”."
+				"en": "A half-hour break at noon at work, when you eat, is a lunch break: \"Mittagspause\". \"Urlaub\" and \"Ferien\" are holidays.",
+				"hr": "Polusatna pauza u podne na poslu, kad jedeš, jest pauza za ručak: „Mittagspause”. „Urlaub” i „Ferien” su odmor i praznici."
 			},
 			"tests": {
 				"word": {
@@ -2273,7 +2273,7 @@
 			"id": "a1-grammar-form-0009",
 			"section": "grammar",
 			"type": "grammar-form",
-			"stem": "Ich （　　） leider kein Auto, ich fahre mit dem Bus.",
+			"stem": "Ich （　　） heute Geburtstag und mache am Abend eine Party.",
 			"choices": [
 				"hast",
 				"hat",
@@ -2999,12 +2999,12 @@
 			"choices": [
 				"musst",
 				"muss",
-				"müsse"
+				"müssen"
 			],
 			"answer": 1,
 			"explanation": {
-				"en": "müssen with ich is \"muss\" (no ending); \"musst\" is for du.",
-				"hr": "müssen uz ich glasi „muss” (bez nastavka); „musst” ide uz du."
+				"en": "müssen with ich is \"muss\" (no ending); \"musst\" is for du, \"müssen\" for wir/sie/Sie.",
+				"hr": "müssen uz ich glasi „muss” (bez nastavka); „musst” ide uz du, „müssen” uz wir/sie/Sie."
 			},
 			"tests": {
 				"grammar": "de-grammar-en:a1-modal-koennen-muessen"
@@ -3356,7 +3356,7 @@
 			"id": "a1-grammar-form-0066",
 			"section": "grammar",
 			"type": "grammar-form",
-			"stem": "Hier gibt es leider （　　） Bahnhof, nur einen Bus.",
+			"stem": "Hier gibt es leider （　　） Bahnhof, nur eine Bushaltestelle.",
 			"choices": [
 				"keinen",
 				"kein",
@@ -3375,7 +3375,7 @@
 			"id": "a1-grammar-form-0067",
 			"section": "grammar",
 			"type": "grammar-form",
-			"stem": "Ich trinke （　　） Tee als Kaffee.",
+			"stem": "Ich fahre （　　） mit dem Fahrrad als mit dem Bus.",
 			"choices": [
 				"gern",
 				"lieber",
@@ -3383,8 +3383,8 @@
 			],
 			"answer": 1,
 			"explanation": {
-				"en": "A comparison with \"als\" needs \"lieber\": lieber Tee als Kaffee.",
-				"hr": "Usporedba s „als” traži „lieber”: lieber Tee als Kaffee."
+				"en": "A comparison with \"als\" needs \"lieber\": lieber mit dem Fahrrad als mit dem Bus.",
+				"hr": "Usporedba s „als” traži „lieber”: lieber mit dem Fahrrad als mit dem Bus."
 			},
 			"tests": {
 				"grammar": "de-grammar-en:a1-gern"
@@ -3432,7 +3432,7 @@
 			"id": "a1-grammar-form-0070",
 			"section": "grammar",
 			"type": "grammar-form",
-			"stem": "Ich bleibe heute zu Hause, （　　） ich bin krank.",
+			"stem": "Wir spielen heute nicht im Park, （　　） es regnet.",
 			"choices": [
 				"aber",
 				"oder",
@@ -3964,7 +3964,7 @@
 					"answer": 1,
 					"explanation": {
 						"en": "With sein (where?) we use \"in\": \"in Kroatien\". \"nach Kroatien\" answers \"where to?\".",
-						"hr": "Uz \"sein\" (gdje?) stoji \"in\": \"in Kroatien\". \"nach Kroatien\" odgovara na pitanje kamo?."
+						"hr": "Uz \"sein\" (gdje?) stoji \"in\": \"in Kroatien\". \"nach Kroatien\" odgovara na pitanje \"kamo?\"."
 					},
 					"tests": {
 						"grammar": "de-grammar-en:a1-place-in-nach-zu"
@@ -4146,7 +4146,7 @@
 			"passage": {
 				"texts": [
 					{
-						"text": "Hallo Lea,\nam Samstag habe ich Geburtstag, und ich mache eine Party. [1] du Zeit? Die Party beginnt [2] 19 Uhr bei mir zu Hause. Meine Adresse ist Gartenstraße 8. Ich koche Pizza, und meine Schwester macht [3] Kuchen. Kannst du bitte Wasser und Saft kaufen? Mein Freund Paolo kommt auch, du kennst [4] schon. Bitte ruf mich bis Donnerstag [5].\nLiebe Grüße\nSara"
+						"text": "Hallo Lea,\nam Sonntag habe ich Geburtstag, und ich feiere mit Freunden im Park. [1] du Zeit? Wir treffen uns [2] 15 Uhr am Eingang vom Stadtpark. Ich kaufe Brötchen und Obst, und meine Schwester macht [3] Kuchen. Kannst du bitte Wasser und Saft kaufen? Mein Freund Paolo kommt auch, du kennst [4] schon. Bitte ruf mich bis Freitag [5].\nLiebe Grüße\nSara"
 					}
 				]
 			},
@@ -4178,8 +4178,8 @@
 					],
 					"answer": 0,
 					"explanation": {
-						"en": "Clock times take \"um\": \"um 19 Uhr\".",
-						"hr": "Uz sat stoji \"um\": \"um 19 Uhr\"."
+						"en": "Clock times take \"um\": \"um 15 Uhr\".",
+						"hr": "Uz sat stoji \"um\": \"um 15 Uhr\"."
 					},
 					"tests": {
 						"grammar": "de-grammar-en:a1-time-prepositions"
@@ -4245,7 +4245,7 @@
 			"passage": {
 				"texts": [
 					{
-						"text": "Liebe Frau Becker,\nich fahre morgen für zwei Wochen [1] Polen, denn meine Mutter hat Geburtstag. Können Sie bitte meine Post nehmen? Ich bekomme jeden Tag viele Briefe. Ich gebe [2] heute Abend den Schlüssel. Am 15. Mai [3] ich wieder zu Hause. Vielen Dank! Das ist sehr nett von Ihnen. Ich [4] Ihnen Schokolade aus Polen mit. Hier ist auch [5] Telefonnummer: 0176 2345891.\nViele Grüße\nTomasz Nowak"
+						"text": "Liebe Frau Becker,\nich fahre morgen für zwei Wochen [1] Polen, denn meine Mutter hat Geburtstag. Können Sie bitte meine Post aus dem Briefkasten nehmen? Ich bekomme jeden Tag viele Briefe. Ich gebe [2] heute Abend den Schlüssel. Am 15. Mai [3] ich wieder zu Hause. Vielen Dank! Das ist sehr nett von Ihnen. Ich [4] Ihnen Schokolade aus Polen mit. Hier ist auch [5] Telefonnummer: 0176 2345891.\nViele Grüße\nTomasz Nowak"
 					}
 				]
 			},
@@ -4344,7 +4344,7 @@
 			"passage": {
 				"texts": [
 					{
-						"text": "Montag, 3. März\nHeute war ein langer Tag. Ich [1] um sechs Uhr aufgestanden. Dann habe ich schnell einen Kaffee [2] und bin mit dem Bus zur Arbeit gefahren. Im Büro hatte ich viele Termine. Mittags habe ich mit Jana in einem Café gegessen. Am Nachmittag [3] meine Kollegin krank, und ich hatte noch mehr Arbeit. Um 18 Uhr bin ich nach Hause [4]. Ich war sehr müde und habe [5] gekocht. Ich habe nur ein Brot gegessen."
+						"text": "Montag, 3. März\nHeute war ein langer Tag. Ich [1] um sechs Uhr aufgestanden. Dann habe ich schnell einen Kaffee [2] und bin mit dem Bus zur Arbeit gefahren. Im Büro hatte ich viele Termine. Mittags habe ich mit Jana in einem Café gegessen. Meine Kollegin [3] krank, und ich hatte noch mehr Arbeit. Um 18 Uhr bin ich nach Hause [4]. Ich war sehr müde und habe [5] gekocht. Ich habe nur ein Brot gegessen."
 					}
 				]
 			},
@@ -4641,7 +4641,7 @@
 			"passage": {
 				"texts": [
 					{
-						"text": "Hi Jonas,\ntut mir leid, ich kann heute nicht ins Kino kommen. Ich bin krank. Heute Morgen [1] ich beim Arzt. Er sagt, ich muss zwei Tage im Bett bleiben. Meine Schwester [2] mir Tee und Suppe. [3] du am Freitag Zeit? Dann gehen wir zusammen ins Kino. Der Film ist noch bis Sonntag im Kino. Oder [4] du lieber am Samstag? Schreib [5] bitte!\nBis bald\nMarco"
+						"text": "Hi Jonas,\ntut mir leid, ich kann heute nicht ins Kino kommen. Ich bin krank. Heute Morgen [1] ich beim Arzt. Er sagt, ich muss zwei Tage im Bett bleiben. Meine Schwester [2] mir Tee und Suppe. [3] du am Freitag Zeit? Dann gehen wir zusammen ins Kino. Der Film ist noch bis Sonntag im Kino. Oder [4] du lieber am Samstag gehen? Schreib [5] bitte!\nBis bald\nMarco"
 					}
 				]
 			},
@@ -4701,14 +4701,14 @@
 					"id": "a1-text-grammar-0008-4",
 					"stem": "",
 					"choices": [
-						"kannst",
-						"kann",
-						"können"
+						"willst",
+						"will",
+						"wollen"
 					],
 					"answer": 0,
 					"explanation": {
-						"en": "With du: \"du kannst\".",
-						"hr": "Uz du: \"du kannst\"."
+						"en": "wollen with du: \"du willst\"; the infinitive \"gehen\" goes to the end.",
+						"hr": "wollen uz du: \"du willst\"; infinitiv \"gehen\" ide na kraj."
 					},
 					"tests": {
 						"grammar": "de-grammar-en:a1-modal-koennen-muessen"
@@ -4839,7 +4839,7 @@
 			"passage": {
 				"texts": [
 					{
-						"text": "Hallo zusammen,\nmorgen haben wir [1] Unterricht in Raum 12, wir sind in Raum 5. Bitte [2] pünktlich, wir beginnen um 9 Uhr. [3] bitte euer Buch und ein Heft mit. Lernt auch die Wörter auf Seite 30. Wir lesen dann zusammen einen Text. Um 10.30 Uhr machen wir [4] Pause. Am Freitag gehen wir nach dem Kurs zusammen ins Café. [5] kommt mit?\nBis morgen\nEure Lehrerin Petra Schulz"
+						"text": "Hallo zusammen,\nmorgen schreiben wir [1] Test, wir lesen und sprechen nur. Bitte [2] pünktlich, wir beginnen um 9 Uhr. [3] bitte euer Buch und ein Heft mit. Lernt auch die Wörter auf Seite 30. Wir lesen dann zusammen einen Text. Um 10.30 Uhr machen wir [4] Pause. Am Freitag gehen wir nach dem Kurs zusammen ins Café. [5] kommt mit?\nBis morgen\nEure Lehrerin Petra Schulz"
 					}
 				]
 			},
@@ -4854,8 +4854,8 @@
 					],
 					"answer": 2,
 					"explanation": {
-						"en": "Unterricht is masculine and without an article; in the accusative it is negated with \"keinen\".",
-						"hr": "Unterricht je muškog roda i bez člana; u akuzativu se niječe s \"keinen\"."
+						"en": "Test is masculine (der Test); in the accusative it is negated with \"keinen\": \"keinen Test\".",
+						"hr": "Test je muškog roda (der Test); u akuzativu se niječe s \"keinen\": \"keinen Test\"."
 					},
 					"tests": {
 						"grammar": "de-grammar-en:a1-kein"
@@ -5136,7 +5136,7 @@
 			"passage": {
 				"texts": [
 					{
-						"text": "Liebe Mama, lieber Papa,\nich habe jetzt eine neue Arbeit! Ich arbeite in einem Hotel in Wien. Die Arbeit ist interessant, aber ich [1] sehr früh aufstehen. Mein Bus [2] schon um halb sechs. Ich fange um sechs Uhr [3] und arbeite bis 14 Uhr. Meine Kollegen sind sehr nett. Eine Kollegin kommt aus Bosnien, [4] spricht auch Kroatisch! Am Wochenende muss ich nicht arbeiten. Dann besuche ich [5].\nEuer Dario"
+						"text": "Liebe Mama, lieber Papa,\nich habe jetzt eine neue Arbeit! Ich arbeite in einem Hotel in Wien. Die Arbeit ist interessant, aber ich [1] sehr früh aufstehen. Mein Bus [2] schon um halb sechs. Ich fange um sechs Uhr [3] und arbeite bis 14 Uhr. Meine Kollegen sind sehr nett. Eine Kollegin kommt aus Zagreb, [4] spricht auch Kroatisch! Am Wochenende muss ich nicht arbeiten. Dann besuche ich [5].\nEuer Dario"
 					}
 				]
 			},
@@ -5204,6 +5204,9 @@
 					"explanation": {
 						"en": "The word refers to \"eine Kollegin\", so it is \"sie\" with \"spricht\".",
 						"hr": "Riječ se odnosi na \"eine Kollegin\", pa je \"sie\" uz \"spricht\"."
+					},
+					"tests": {
+						"grammar": "de-grammar-en:a1-sein"
 					}
 				},
 				{
@@ -5232,7 +5235,7 @@
 			"passage": {
 				"texts": [
 					{
-						"text": "Sehr geehrte Damen und Herren,\nhaben Sie vom 4. bis 7. August ein Zimmer frei? Wir sind drei Personen: mein Mann, ich und [1] Sohn. Er ist acht Jahre alt und [2] sehr gern. Hat das Hotel ein Schwimmbad? Wir [3] mit dem Auto. Ist das Hotel weit vom Bahnhof? Bitte schreiben Sie mir auch den Preis für [4] Nacht. [5] man im Hotel auch zu Abend essen?\nMit freundlichen Grüßen\nSamira Haddad"
+						"text": "Sehr geehrte Damen und Herren,\nhaben Sie vom 4. bis 7. August ein Zimmer frei? Wir sind drei Personen: mein Mann, ich und [1] Sohn. Er ist acht Jahre alt und [2] sehr gern. Hat das Hotel ein Schwimmbad? Wir [3] mit dem Auto. Hat das Hotel auch einen Parkplatz? Bitte schreiben Sie mir auch den Preis für [4] Nacht. [5] man im Hotel auch zu Abend essen?\nMit freundlichen Grüßen\nSamira Haddad"
 					}
 				]
 			},
@@ -5300,6 +5303,9 @@
 					"explanation": {
 						"en": "Nacht is feminine: \"für eine Nacht\" (für takes the accusative).",
 						"hr": "Nacht je ženskog roda: \"für eine Nacht\" (für traži akuzativ)."
+					},
+					"tests": {
+						"grammar": "de-grammar-en:a1-accusative-articles"
 					}
 				},
 				{
@@ -5427,7 +5433,7 @@
 			"passage": {
 				"texts": [
 					{
-						"text": "Wo ich wohne\nIch heiße Aylin und wohne in Bremen. In meiner Straße [1] es viele kleine Cafés und zwei Supermärkte. Am Samstag gibt es einen Markt. Dort [2] man Obst und Gemüse kaufen. Nicht weit von meiner Wohnung ist auch [3] Park. Da spiele ich oft mit meinen Kindern. Die Schule ist nicht weit, die Kinder gehen zu Fuß. Ich fahre mit dem Fahrrad [4] Arbeit, ich brauche nur zehn Minuten. Ich wohne sehr gern hier, [5] es ist schön und grün."
+						"text": "Wo ich wohne\nIch heiße Aylin und wohne in Bremen. In meiner Straße [1] es viele kleine Cafés und zwei Supermärkte. Am Samstag ist hier ein Markt. Dort [2] man Obst und Gemüse kaufen. Nicht weit von meiner Wohnung ist auch [3] Park. Da spiele ich oft mit meinen Kindern. Die Schule ist nicht weit, die Kinder gehen zu Fuß. Ich fahre mit dem Fahrrad [4] Arbeit, ich brauche nur zehn Minuten. Ich wohne sehr gern hier, [5] es ist schön und grün."
 					}
 				]
 			},
@@ -5638,7 +5644,7 @@
 			"passage": {
 				"texts": [
 					{
-						"text": "Lieber Tarik,\nich bin heute Abend beim Yoga. Im Kühlschrank ist Suppe, du musst sie nur warm machen. Bitte kauf noch Brot und Milch, der Supermarkt ist bis 20 Uhr offen. Danke!\nDeine Selin"
+						"text": "Lieber Tarik,\nich bin heute Abend beim Yoga. Im Kühlschrank ist Suppe, du musst sie nur warm machen. Bitte ruf noch Oma an, sie hat heute Geburtstag. Danke!\nDeine Selin"
 					}
 				]
 			},
@@ -5648,13 +5654,13 @@
 					"stem": "Tarik soll …",
 					"choices": [
 						"Suppe kaufen.",
-						"Brot und Milch kaufen.",
+						"Oma anrufen.",
 						"zum Yoga gehen."
 					],
 					"answer": 1,
 					"explanation": {
-						"en": "Selin writes: \"Bitte kauf noch Brot und Milch.\" The soup is already in the fridge.",
-						"hr": "Selin piše: \"Bitte kauf noch Brot und Milch.\" Juha je već u hladnjaku."
+						"en": "Selin writes: \"Bitte ruf noch Oma an.\" The soup is already in the fridge, and Selin herself goes to yoga.",
+						"hr": "Selin piše: \"Bitte ruf noch Oma an.\" Juha je već u hladnjaku, a na jogu ide sama Selin."
 					}
 				}
 			]
@@ -5792,7 +5798,7 @@
 			"passage": {
 				"texts": [
 					{
-						"text": "Hi Paula,\ndas Kino um 20 Uhr ist leider voll. Es gibt noch Karten für 22:15 Uhr, aber das ist mir zu spät. Wollen wir am Samstag um 17 Uhr gehen? Dann kaufe ich die Karten online.\nBen"
+						"text": "Hi Paula,\nfür den Film um 20 Uhr gibt es leider keine Karten mehr. Es gibt noch Karten für 22:15 Uhr, aber das ist mir zu spät. Wollen wir am Samstag um 17 Uhr gehen? Dann kaufe ich die Karten online.\nBen"
 					}
 				]
 			},
@@ -5807,8 +5813,8 @@
 					],
 					"answer": 1,
 					"explanation": {
-						"en": "Ben asks: \"Wollen wir am Samstag um 17 Uhr gehen?\" 20:00 is full and 22:15 is too late for him.",
-						"hr": "Ben pita: \"Wollen wir am Samstag um 17 Uhr gehen?\" U 20 sati je puno, a 22:15 mu je prekasno."
+						"en": "Ben asks: \"Wollen wir am Samstag um 17 Uhr gehen?\" There are no tickets left for 20:00, and 22:15 is too late for him.",
+						"hr": "Ben pita: \"Wollen wir am Samstag um 17 Uhr gehen?\" Za 20 sati više nema karata, a 22:15 mu je prekasno."
 					}
 				}
 			]
@@ -5820,7 +5826,7 @@
 			"passage": {
 				"texts": [
 					{
-						"text": "Liebe Nachbarn,\nam Mittwoch, 12. März, kommt von 8 bis 12 Uhr ein Techniker. Er repariert die Fenster in allen Wohnungen. Bitte bleiben Sie zu Hause oder geben Sie Ihren Schlüssel bei Familie Kaya im 2. Stock ab.\nIhre Hausverwaltung"
+						"text": "Liebe Mieterinnen und Mieter,\nam Mittwoch, 12. März, kommt von 8 bis 12 Uhr ein Techniker. Er repariert die Fenster in allen Wohnungen. Bitte bleiben Sie zu Hause oder geben Sie Ihren Schlüssel bei Familie Kaya im 2. Stock ab.\nIhre Hausverwaltung"
 					}
 				]
 			},
@@ -5974,7 +5980,7 @@
 			"passage": {
 				"texts": [
 					{
-						"text": "Hallo zusammen,\nich werde 30 und möchte das mit euch feiern! Die Party ist am Samstag, 8. Juni, ab 19 Uhr bei mir im Garten. Bitte bringt etwas zu trinken mit, ich mache Pizza. Schreibt mir bis Mittwoch: Kommt ihr?\nLuca"
+						"text": "Hallo zusammen,\nam Sonntag kochen wir zusammen bei mir, ab 12 Uhr. Es gibt Suppe und Fisch. Bitte bringt einen Salat mit, Brot und Getränke habe ich schon. Schreibt mir bis Freitag: Kommt ihr?\nLuca"
 					}
 				]
 			},
@@ -5984,13 +5990,13 @@
 					"stem": "Was sollen Lucas Freunde mitbringen?",
 					"choices": [
 						"einen Kuchen",
-						"Pizza",
-						"Getränke"
+						"Brot",
+						"einen Salat"
 					],
 					"answer": 2,
 					"explanation": {
-						"en": "\"Bitte bringt etwas zu trinken mit\" – something to drink. Luca makes the pizza himself.",
-						"hr": "\"Bitte bringt etwas zu trinken mit\" – nešto za piće. Pizzu radi sam Luca."
+						"en": "\"Bitte bringt einen Salat mit\" – Luca already has bread and drinks.",
+						"hr": "\"Bitte bringt einen Salat mit\" – kruh i piće Luca već ima."
 					}
 				}
 			]
@@ -6338,7 +6344,7 @@
 			"passage": {
 				"texts": [
 					{
-						"text": "Zimmer frei!\nIn unserer Wohnung in Köln ist ab März ein Zimmer frei. Es ist 14 Quadratmeter groß und kostet 390 Euro im Monat. Küche und Bad sind für alle. Wir sind zwei Studentinnen und suchen eine Frau.\nSchreib uns: zimmer-koeln@mail.de"
+						"text": "Zimmer frei!\nIn unserer Wohnung in Köln ist ab März ein Zimmer frei. Es ist 14 Quadratmeter groß und kostet 390 Euro im Monat. Internet ist im Preis. Wir sind ein Paar mit Hund und suchen eine nette Person.\nSchreib uns: zimmer-koeln@mail.de"
 					}
 				]
 			},
@@ -6366,7 +6372,7 @@
 			"passage": {
 				"texts": [
 					{
-						"text": "Liebe Eltern,\nam Dienstag fährt die Klasse 3b in den Zoo. Wir fahren um 8 Uhr mit dem Bus und sind um 14 Uhr wieder an der Schule. Bitte geben Sie Ihrem Kind ein Essen und etwas zu trinken mit. Der Eintritt kostet 5 Euro.\nFrau Kovačević"
+						"text": "Liebe Eltern,\nam Dienstag fährt die Klasse 3b in den Zoo. Wir fahren um 8 Uhr mit dem Bus und sind um 14 Uhr wieder an der Schule. Bitte geben Sie Ihrem Kind etwas zu essen und zu trinken mit. Der Eintritt kostet 5 Euro.\nFrau Kovačević"
 					}
 				]
 			},
@@ -6391,12 +6397,12 @@
 					"choices": [
 						"ihre Sportsachen",
 						"Bücher und Hefte",
-						"Essen und etwas zu trinken"
+						"etwas zu essen und zu trinken"
 					],
 					"answer": 2,
 					"explanation": {
-						"en": "\"Bitte geben Sie Ihrem Kind ein Essen und etwas zu trinken mit.\"",
-						"hr": "\"Bitte geben Sie Ihrem Kind ein Essen und etwas zu trinken mit.\" – hranu i piće."
+						"en": "\"Bitte geben Sie Ihrem Kind etwas zu essen und zu trinken mit.\"",
+						"hr": "\"Bitte geben Sie Ihrem Kind etwas zu essen und zu trinken mit.\" – nešto za jelo i piće."
 					}
 				}
 			]
@@ -6506,14 +6512,14 @@
 			"passage": {
 				"texts": [
 					{
-						"text": "Hallo Fatima,\nwir gehen heute um 12:30 Uhr essen, in das neue Restaurant am Markt: Tom, Lea und ich. Möchtest du mitkommen? Wir treffen uns unten am Eingang.\nGruß\nMehmet"
+						"text": "Hallo Fatima,\nwir gehen heute um 12:30 Uhr essen, ins neue Restaurant am Markt: Tom, Lea und ich. Möchtest du mitkommen? Wir treffen uns unten am Eingang.\nGruß\nMehmet"
 					}
 				]
 			},
 			"questions": [
 				{
 					"id": "a1-short-text-0028-1",
-					"stem": "Wo treffen sich die Kollegen?",
+					"stem": "Wo treffen sich Mehmet, Tom und Lea?",
 					"choices": [
 						"im Restaurant",
 						"am Markt",
@@ -6702,7 +6708,7 @@
 			"passage": {
 				"texts": [
 					{
-						"text": "Hallo Herr Kraus,\nhier ist Nikola Babić aus Wohnung 4. In meinem Bad ist Wasser auf dem Boden. Ich glaube, die Dusche ist kaputt. Können Sie heute noch kommen? Ich bin bis 16 Uhr zu Hause.\nDanke!"
+						"text": "Hallo Herr Kraus,\nhier ist Nikola Babić aus Wohnung 4. Der Kühlschrank in meiner Küche ist ganz warm. Ich glaube, er ist kaputt. Können Sie heute noch kommen? Ich bin bis 16 Uhr zu Hause.\nDanke!"
 					}
 				]
 			},
@@ -6712,13 +6718,13 @@
 					"stem": "Was ist kaputt?",
 					"choices": [
 						"die Waschmaschine",
-						"die Heizung",
-						"die Dusche"
+						"die Dusche",
+						"der Kühlschrank"
 					],
 					"answer": 2,
 					"explanation": {
-						"en": "Nikola writes: \"Ich glaube, die Dusche ist kaputt.\"",
-						"hr": "Nikola piše: \"Ich glaube, die Dusche ist kaputt.\" – pokvaren je tuš."
+						"en": "Nikola writes: \"Der Kühlschrank in meiner Küche ist ganz warm. Ich glaube, er ist kaputt.\" – \"er\" is the fridge.",
+						"hr": "Nikola piše: \"Der Kühlschrank in meiner Küche ist ganz warm. Ich glaube, er ist kaputt.\" – pokvaren je hladnjak."
 					}
 				}
 			]
@@ -6898,7 +6904,7 @@
 			"passage": {
 				"texts": [
 					{
-						"text": "Hallo Anna,\nich bin heute bei Oma. Kannst du bitte um 17 Uhr mit Bello spazieren gehen? Sein Essen ist im Schrank links. Er bekommt am Abend nur eine kleine Dose! Papa kommt um 20 Uhr nach Hause.\nKuss, Mama"
+						"text": "Hallo Anna,\nich bin heute bei Oma. Kannst du bitte um 17 Uhr mit Bello spazieren gehen? Sein Futter ist im Schrank links. Er bekommt am Abend nur eine kleine Dose! Papa kommt um 20 Uhr nach Hause.\nKuss, Mama"
 					}
 				]
 			},
@@ -6926,7 +6932,7 @@
 			"passage": {
 				"texts": [
 					{
-						"text": "Hallo ihr Lieben,\nviele Grüße aus Split! Das Wetter ist super, jeden Tag 30 Grad. Am Tag schwimmen wir viel im Meer und am Abend essen wir immer Fisch. Unser Hotel ist klein, aber sehr schön. Nächsten Samstag sind wir wieder zu Hause.\nEure Sandra und Kai"
+						"text": "Hallo ihr Lieben,\nviele Grüße aus Rimini! Das Wetter ist super, jeden Tag 30 Grad. Am Tag fahren wir viel Fahrrad und am Abend essen wir immer Pizza. Unsere Wohnung ist alt, aber sehr groß. Nächsten Sonntag sind wir wieder zu Hause.\nEure Sandra und Kai"
 					}
 				]
 			},
@@ -6936,13 +6942,13 @@
 					"stem": "Was machen Sandra und Kai jeden Abend?",
 					"choices": [
 						"Sie gehen tanzen.",
-						"Sie essen Fisch.",
-						"Sie schwimmen im Meer."
+						"Sie essen Pizza.",
+						"Sie fahren Fahrrad."
 					],
 					"answer": 1,
 					"explanation": {
-						"en": "\"… am Abend essen wir immer Fisch.\" They swim during the day.",
-						"hr": "\"… am Abend essen wir immer Fisch.\" Plivaju preko dana."
+						"en": "\"… am Abend essen wir immer Pizza.\" They ride their bikes during the day.",
+						"hr": "\"… am Abend essen wir immer Pizza.\" Biciklom se voze preko dana."
 					}
 				}
 			]
@@ -6954,7 +6960,7 @@
 			"passage": {
 				"texts": [
 					{
-						"text": "Stadtbibliothek\n\nVom 22. Dezember bis 2. Januar ist die Bibliothek geschlossen. Sie können Ihre Bücher in dieser Zeit in den Kasten neben der Tür legen. Ab 3. Januar sind wir wieder für Sie da.\nSchöne Feiertage!"
+						"text": "Stadtbibliothek\n\nVom 22. Dezember bis 2. Januar ist die Bibliothek geschlossen. Sie können Ihre Bücher in dieser Zeit in den Kasten neben der Tür legen. Ab 3. Januar haben wir wieder geöffnet.\nSchöne Feiertage!"
 					}
 				]
 			},
@@ -6969,8 +6975,8 @@
 					],
 					"answer": 1,
 					"explanation": {
-						"en": "\"Ab 3. Januar sind wir wieder für Sie da.\" It is closed until 2 January.",
-						"hr": "\"Ab 3. Januar sind wir wieder für Sie da.\" Zatvorena je do 2. siječnja."
+						"en": "\"Ab 3. Januar haben wir wieder geöffnet.\" It is closed until 2 January.",
+						"hr": "\"Ab 3. Januar haben wir wieder geöffnet.\" Zatvorena je do 2. siječnja."
 					}
 				}
 			]
@@ -7121,9 +7127,9 @@
 			"type": "match-texts",
 			"bank": [
 				"Englisch für Anfänger\nDienstag und Donnerstag, 18–19.30 Uhr\nVolkshochschule, Raum 4\n10 Wochen, 90 Euro\nBitte bis Freitag anmelden!",
-				"Kochkurs: Italienisch kochen\nSamstag, 10–14 Uhr\nWir kochen zusammen Pasta und Pizza.\nPreis: 35 Euro pro Person, mit Essen und Getränken",
+				"Kochkurs: Türkisch kochen\nSamstag, 10–14 Uhr\nWir kochen zusammen Suppe, Reis und Börek.\nPreis: 35 Euro pro Person, mit Essen und Getränken",
 				"Englisch am Vormittag\nMontag und Mittwoch, 9–10.30 Uhr\nNicht für Anfänger: Sie sprechen schon gut Englisch.\nVolkshochschule, Raum 7, 120 Euro",
-				"Computerkurs für Senioren\nE-Mails schreiben und im Internet suchen\nFreitag, 15–17 Uhr\nStadtbibliothek, 1. Stock\nDer Kurs ist kostenlos.",
+				"Computerkurs für Senioren\nE-Mails schreiben und im Internet suchen\nFreitag, 15–17 Uhr\nStadtbibliothek, 1. Stock\nDer Kurs kostet nichts.",
 				"Gitarre lernen\nFür Kinder von 8 bis 12 Jahren\nJeden Mittwoch, 16–17 Uhr\nMusikschule am Markt\n40 Euro im Monat",
 				"Gitarre für Erwachsene\nSie haben noch nie gespielt? Kein Problem!\nJeden Donnerstag, 19–20 Uhr\nMusikschule am Markt\n50 Euro im Monat",
 				"Schwimmkurs für Frauen\nSonntag, 8–9 Uhr\nHallenbad Nord\n8 Termine, 60 Euro\nBitte ein Handtuch mitbringen."
@@ -7153,16 +7159,16 @@
 					"answer": 3,
 					"explanation": {
 						"en": "The computer course for seniors teaches \"E-Mails schreiben\".",
-						"hr": "Tečaj računala za starije uči \"E-Mails schreiben\" (pisanje e-mailova)."
+						"hr": "Na tečaju rada na računalu za starije uči se \"E-Mails schreiben\" (pisanje e-mailova)."
 					}
 				},
 				{
 					"id": "a1-match-texts-0001-4",
-					"stem": "Sie möchten am Wochenende lernen, wie man Pizza macht.",
+					"stem": "Sie möchten am Wochenende lernen, wie man türkisches Essen macht.",
 					"answer": 1,
 					"explanation": {
-						"en": "The cooking course is on Saturday and they cook \"Pasta und Pizza\".",
-						"hr": "Tečaj kuhanja je u subotu i kuhaju \"Pasta und Pizza\"."
+						"en": "The cooking course \"Türkisch kochen\" is on Saturday; they cook \"Suppe, Reis und Börek\".",
+						"hr": "Tečaj kuhanja \"Türkisch kochen\" je u subotu; kuhaju \"Suppe, Reis und Börek\" (juhu, rižu i burek)."
 					}
 				},
 				{
@@ -7182,7 +7188,7 @@
 			"type": "match-texts",
 			"bank": [
 				"2-Zimmer-Wohnung in der Stadtmitte\n55 m², 3. Stock, mit Balkon\nMiete: 650 Euro im Monat\nBitte keine Tiere!\nTel. 0171 2345678",
-				"Zimmer frei in einer Wohnung mit zwei Studentinnen\nNähe Universität, 18 m²\nKüche und Bad zusammen\n320 Euro im Monat\nKeine Tiere, bitte.",
+				"Zimmer frei in einer Wohnung mit zwei Studenten und einer Studentin\nNähe Universität, 18 m²\nKüche und Bad zusammen\n320 Euro im Monat\nKeine Tiere, bitte.",
 				"Große Wohnung für Familien\n4 Zimmer, 110 m², mit Garten\nRuhige Straße, Schule und Kindergarten in der Nähe\n1.200 Euro im Monat\nHunde und Katzen sind kein Problem.",
 				"1-Zimmer-Apartment mit Möbeln\nBett, Tisch, Schrank und Küche sind da.\nAb 1. März, nur für 6 Monate\n480 Euro mit Strom und Internet\nKeine Tiere",
 				"3-Zimmer-Wohnung am Stadtrand\n80 m², Erdgeschoss\nMiete: 790 Euro im Monat\nDie Bushaltestelle ist direkt vor dem Haus.\nEine Katze ist okay.",
@@ -7196,7 +7202,7 @@
 					"answer": 4,
 					"explanation": {
 						"en": "The flat on the edge of town costs 790 euros and says \"Eine Katze ist okay\"; the family flat also allows cats but costs 1,200 euros.",
-						"hr": "Stan na rubu grada stoji 790 eura i piše \"Eine Katze ist okay\"; obiteljski stan također dopušta mačke, ali stoji 1.200 eura."
+						"hr": "Stan na rubu grada košta 790 eura i piše \"Eine Katze ist okay\"; obiteljski stan također dopušta mačke, ali košta 1.200 eura."
 					}
 				},
 				{
@@ -7219,11 +7225,11 @@
 				},
 				{
 					"id": "a1-match-texts-0002-4",
-					"stem": "Sie sind Studentin und möchten nicht allein wohnen.",
+					"stem": "Sie studieren und möchten nicht allein wohnen.",
 					"answer": 1,
 					"explanation": {
-						"en": "The room is in a flat \"mit zwei Studentinnen\", so you share it.",
-						"hr": "Soba je u stanu \"mit zwei Studentinnen\" (s dvije studentice), pa ne živite sami."
+						"en": "The room is in a flat \"mit zwei Studenten und einer Studentin\", so you share it with other students.",
+						"hr": "Soba je u stanu \"mit zwei Studenten und einer Studentin\" (s dva studenta i jednom studenticom), pa ne živite sami."
 					}
 				},
 				{
@@ -7244,7 +7250,7 @@
 			"bank": [
 				"Kinderfahrrad zu verkaufen\nRot, für Kinder von 4 bis 6 Jahren\nFast neu, nur 40 Euro\nBitte ab 18 Uhr anrufen: 0157 334455",
 				"Damenfahrrad zu verkaufen\nSchwarz, drei Jahre alt, fährt sehr gut\n120 Euro\nSie können es nur am Wochenende ansehen.\nTel. 0176 998877",
-				"Sofa zu verkaufen\nGrau, für drei Personen, sehr bequem\n150 Euro\nBitte selbst abholen, Goethestraße 8, 4. Stock",
+				"Großer Kühlschrank, ganz neu\nWir hatten ihn nur eine Woche.\n450 Euro\nTel. 0151 776655",
 				"Kühlschrank, zwei Jahre alt\nFunktioniert sehr gut.\nNur 80 Euro\nWir ziehen um und brauchen ihn nicht mehr.\nTel. 0151 223344",
 				"Kinderbücher gratis!\nCa. 30 Bücher für Kinder von 3 bis 8 Jahren\nSie kosten nichts. Bitte abholen.\nE-Mail: lena.berg@mail.de",
 				"Laptop zu verkaufen\nVier Jahre alt, funktioniert gut\nMit Tasche, 200 Euro\nGut für Schule und Studium.\nBitte nur per E-Mail: k.yilmaz@web.de",
@@ -7275,7 +7281,7 @@
 					"answer": 6,
 					"explanation": {
 						"en": "The dining table comes \"mit vier Stühlen\".",
-						"hr": "Stol za blagovanje dolazi \"mit vier Stühlen\" (s četiri stolice)."
+						"hr": "Uz stol za blagovanje idu četiri stolice (\"mit vier Stühlen\")."
 					}
 				},
 				{
@@ -7283,8 +7289,8 @@
 					"stem": "Ihr Kühlschrank ist kaputt. Sie möchten nicht viel Geld bezahlen.",
 					"answer": 3,
 					"explanation": {
-						"en": "A fridge (\"Kühlschrank\") for only 80 euros is for sale.",
-						"hr": "Prodaje se hladnjak (\"Kühlschrank\") za samo 80 eura."
+						"en": "The two-year-old fridge costs \"nur 80 Euro\"; the new big fridge costs 450 euros, which is a lot of money.",
+						"hr": "Hladnjak star dvije godine košta \"nur 80 Euro\" (samo 80 eura); novi veliki hladnjak košta 450 eura, a to je puno novca."
 					}
 				},
 				{
@@ -7332,7 +7338,7 @@
 				},
 				{
 					"id": "a1-match-texts-0004-3",
-					"stem": "Sie sind krank und möchten heute nicht kochen. Sie möchten zu Hause essen.",
+					"stem": "Sie sind krank und können nicht aus dem Haus gehen. Sie möchten heute nicht kochen.",
 					"answer": 3,
 					"explanation": {
 						"en": "Restaurant Istanbul writes \"Wir bringen das Essen zu Ihnen nach Hause\"; at the Asia-Imbiss you must collect the food yourself.",
@@ -7366,9 +7372,9 @@
 			"bank": [
 				"TSV Lindenau: Fußball für Mädchen\nFür Mädchen von 10 bis 14 Jahren\nTraining: Dienstag und Freitag, 17 Uhr\nSportplatz an der Schule\n10 Euro im Monat",
 				"Volleyball für Erwachsene\nJeden Mittwoch, 20–22 Uhr, Turnhalle Süd\nAnfänger sind herzlich willkommen!\nKosten: 5 Euro pro Abend",
-				"Lauftreff im Stadtpark\nWir laufen zusammen 5 oder 10 Kilometer.\nJeden Samstag, 8 Uhr, am Eingang Nord\nKostenlos, ohne Anmeldung",
-				"Tennisclub Grün-Weiß\nTennis für Leute, die schon gut spielen\nKeine Kurse für Anfänger!\nPlätze: jeden Tag 8–21 Uhr, 15 Euro pro Stunde",
-				"Yoga am Morgen\nMontag bis Freitag, 6.30–7.30 Uhr\nFitnessstudio Aktiv, 2. Stock\nDie erste Stunde ist kostenlos!",
+				"Lauftreff im Stadtpark\nWir laufen zusammen 5 oder 10 Kilometer.\nJeden Samstag, 8 Uhr, am Eingang Nord\nDas kostet nichts! Sie müssen nicht anrufen, kommen Sie einfach.",
+				"Tennisclub Rot-Gelb\nTennis für Leute, die schon gut spielen\nKeine Kurse für Anfänger!\nPlätze: jeden Tag 8–21 Uhr, 15 Euro pro Stunde",
+				"Yoga am Morgen\nMontag bis Freitag, 6.30–7.30 Uhr\nFitnessstudio Vital, 2. Stock\nDie erste Stunde kostet nichts!",
 				"Yoga am Abend\nDienstag und Donnerstag, 19–20 Uhr\nBürgerhaus, Lindenstraße 3\n8 Euro pro Stunde\nBitte bequeme Kleidung mitbringen.",
 				"Schwimmverein Delfin\nSchwimmen lernen für Kinder ab 5 Jahren\nJeden Samstag, 9–10 Uhr, Hallenbad Mitte\nAnmeldung: delfin@schwimmen.de"
 			],
@@ -7396,8 +7402,8 @@
 					"stem": "Sie möchten am Wochenende mit anderen Leuten laufen. Es soll nichts kosten.",
 					"answer": 2,
 					"explanation": {
-						"en": "The running group meets on Saturdays and is \"kostenlos\".",
-						"hr": "Grupa za trčanje sastaje se subotom i \"kostenlos\" je (besplatna)."
+						"en": "The running group meets on Saturdays, and \"Das kostet nichts!\".",
+						"hr": "Grupa za trčanje sastaje se subotom, a \"Das kostet nichts!\" (to ništa ne košta)."
 					}
 				},
 				{
@@ -7440,7 +7446,7 @@
 					"answer": 1,
 					"explanation": {
 						"en": "The dentist (\"Zahnarztpraxis\") also speaks English.",
-						"hr": "Stomatološka ordinacija (\"Zahnarztpraxis\") govori i engleski."
+						"hr": "U stomatološkoj ordinaciji (\"Zahnarztpraxis\") govore i engleski."
 					}
 				},
 				{
@@ -7489,7 +7495,7 @@
 				"Tagesfahrt nach Heidelberg\nSamstag, 14. Juni\nAbfahrt 8 Uhr am Hauptbahnhof, zurück um 19 Uhr\nBus und Führung durch die Altstadt: 39 Euro",
 				"Schifffahrt auf dem Rhein\nJeden Sonntag, 10–16 Uhr\nMittagessen auf dem Schiff\nErwachsene 45 Euro, Kinder unter 12 Jahren 20 Euro",
 				"Wochenende in Berlin\nFreitag bis Sonntag, zwei Nächte im Hotel mit Frühstück\nHin und zurück mit dem Zug\n199 Euro pro Person",
-				"Fahrradtour an den See\nSamstag, 10 Uhr, wir treffen uns am Rathaus.\n40 Kilometer, Mittagspause am See\nBitte das eigene Fahrrad mitbringen. Die Tour ist kostenlos!",
+				"Fahrradtour an den See\nSamstag, 10 Uhr, wir treffen uns am Rathaus.\n40 Kilometer, Mittagspause am See\nBitte das eigene Fahrrad mitbringen. Die Tour kostet nichts!",
 				"Wandern in den Bergen\n5 Tage in Österreich, 12. bis 16. August\nHotel mit Frühstück und Abendessen\nFür Leute, die gern lange laufen. 480 Euro",
 				"Skiurlaub für Familien\nEine Woche in der Schweiz im Februar\nSkikurs für Kinder ist im Preis.\n1.300 Euro für zwei Erwachsene und zwei Kinder",
 				"Busreise nach Paris\nDrei Tage im Mai, Hotel mit Frühstück\nWir besuchen den Louvre und den Eiffelturm.\n259 Euro pro Person"
@@ -7518,8 +7524,8 @@
 					"stem": "Sie fahren gern Rad und möchten nichts bezahlen.",
 					"answer": 3,
 					"explanation": {
-						"en": "The bike tour (\"Fahrradtour\") is \"kostenlos\".",
-						"hr": "Biciklistička tura (\"Fahrradtour\") je \"kostenlos\" (besplatna)."
+						"en": "The bike tour (\"Fahrradtour\"): \"Die Tour kostet nichts!\"",
+						"hr": "Biciklistička tura (\"Fahrradtour\"): \"Die Tour kostet nichts!\" (tura ništa ne košta)."
 					}
 				},
 				{
@@ -7609,8 +7615,8 @@
 			"type": "match-texts",
 			"bank": [
 				"Café am Markt sucht Kellnerin oder Kellner\nSamstag und Sonntag, 9–15 Uhr\n12 Euro pro Stunde\nDu sprichst gut Deutsch? Dann ruf an: 0162 445566",
-				"Hilfe in Mathe gesucht\nFür unseren Sohn, 7. Klasse\nZweimal pro Woche am Nachmittag\n15 Euro pro Stunde\nFamilie Nowak, Tel. 0172 889900",
-				"Babysitter gesucht\nFür zwei Kinder, 3 und 6 Jahre alt\nFreitag und Samstag am Abend, 19–23 Uhr\n13 Euro pro Stunde\nTel. 0160 112233",
+				"Hilfe in Mathe gesucht\nFür unseren Sohn, 7. Klasse\nZweimal pro Woche am Nachmittag\n15 Euro pro Stunde\nFamilie Schröder, Tel. 0172 889900",
+				"Babysitter gesucht\nFür unser Baby, 10 Monate alt\nFreitag und Samstag am Abend, 19–23 Uhr\n15 Euro pro Stunde\nTel. 0160 112233",
 				"Arbeit im Supermarkt\nKartons auspacken und Obst und Gemüse in die Regale legen\nMontag bis Freitag, 6–9 Uhr morgens\n13,50 Euro pro Stunde",
 				"Fahrer oder Fahrerin gesucht\nPizza mit unserem Auto zu den Kunden bringen\nAm Abend, 18–22 Uhr\n12,50 Euro pro Stunde\nPizzeria Napoli",
 				"Hilfe im Büro\nE-Mails schreiben, Telefon, Computer\nDienstag und Donnerstag, 14–18 Uhr\nSie sprechen sehr gut Englisch.\n14 Euro pro Stunde",
@@ -7619,11 +7625,11 @@
 			"questions": [
 				{
 					"id": "a1-match-texts-0009-1",
-					"stem": "Sie spielen gern mit Kindern und haben am Freitagabend Zeit.",
+					"stem": "Sie mögen Babys und haben am Freitagabend Zeit.",
 					"answer": 2,
 					"explanation": {
-						"en": "The babysitting job is on Friday and Saturday evenings, with two children.",
-						"hr": "Posao čuvanja djece je u petak i subotu navečer, s dvoje djece."
+						"en": "The babysitting job is for a baby (\"Für unser Baby, 10 Monate alt\") on Friday and Saturday evenings.",
+						"hr": "Posao čuvanja djeteta je za bebu (\"Für unser Baby, 10 Monate alt\") u petak i subotu navečer."
 					}
 				},
 				{
@@ -7658,8 +7664,8 @@
 					"stem": "Sie sind gut in Mathe und möchten einem Schüler helfen.",
 					"answer": 1,
 					"explanation": {
-						"en": "The Nowak family is looking for \"Hilfe in Mathe\" for their son.",
-						"hr": "Obitelj Nowak traži \"Hilfe in Mathe\" (pomoć iz matematike) za sina."
+						"en": "The Schröder family is looking for \"Hilfe in Mathe\" for their son.",
+						"hr": "Obitelj Schröder traži \"Hilfe in Mathe\" (pomoć iz matematike) za sina."
 					}
 				}
 			]
@@ -7693,7 +7699,7 @@
 					"answer": 2,
 					"explanation": {
 						"en": "The jazz concert is on Thursday at 20 Uhr, with cheaper tickets for students; the town festival is at the weekend.",
-						"hr": "Jazz koncert je u četvrtak u 20 sati, s jeftinijim kartama za studente; gradska fešta je vikendom."
+						"hr": "Jazz-koncert je u četvrtak u 20 sati, s jeftinijim kartama za studente; gradska svečanost je vikendom."
 					}
 				},
 				{
@@ -7768,11 +7774,11 @@
 				},
 				{
 					"id": "a1-match-texts-0011-4",
-					"stem": "Ihr Sohn geht in die 2. Klasse und braucht Hilfe bei den Hausaufgaben.",
+					"stem": "Ihr Sohn geht in die 2. Klasse. Er macht seine Aufgaben für die Schule nicht gern allein.",
 					"answer": 2,
 					"explanation": {
-						"en": "Homework help is for \"Schulkinder der 1. bis 4. Klasse\".",
-						"hr": "Pomoć pri zadaći je za \"Schulkinder der 1. bis 4. Klasse\" (učenike od 1. do 4. razreda)."
+						"en": "\"Hilfe bei den Hausaufgaben\" is for \"Schulkinder der 1. bis 4. Klasse\", so also for a pupil in year 2.",
+						"hr": "\"Hilfe bei den Hausaufgaben\" (pomoć pri zadaći) je za \"Schulkinder der 1. bis 4. Klasse\", dakle i za učenika 2. razreda."
 					}
 				},
 				{
@@ -7802,11 +7808,11 @@
 			"questions": [
 				{
 					"id": "a1-match-texts-0012-1",
-					"stem": "Ihre Waschmaschine funktioniert nicht mehr.",
+					"stem": "Sie können Ihre Wäsche nicht waschen. Die Maschine ist kaputt.",
 					"answer": 6,
 					"explanation": {
-						"en": "Elektro Müller repairs a broken \"Waschmaschine\" at your home.",
-						"hr": "Elektro Müller popravlja pokvarenu \"Waschmaschine\" (perilicu rublja) kod vas kući."
+						"en": "Elektro Müller repairs a broken \"Waschmaschine\" (washing machine) at your home.",
+						"hr": "Elektro Müller kod vas kući popravlja pokvarenu \"Waschmaschine\" (perilicu rublja)."
 					}
 				},
 				{
@@ -7820,11 +7826,11 @@
 				},
 				{
 					"id": "a1-match-texts-0012-3",
-					"stem": "Ihre neue Hose ist zu lang.",
+					"stem": "Sie haben eine neue Hose gekauft. Leider ist sie Ihnen 5 cm zu lang.",
 					"answer": 3,
 					"explanation": {
-						"en": "Nähstudio Elena makes trousers shorter: \"Ihre Hose ist zu lang?\".",
-						"hr": "Nähstudio Elena skraćuje hlače: \"Ihre Hose ist zu lang?\" (hlače su vam preduge?)."
+						"en": "Nähstudio Elena makes clothes shorter: \"Wir machen Ihre Kleidung schnell kürzer oder kleiner.\"",
+						"hr": "Nähstudio Elena skraćuje odjeću: \"Wir machen Ihre Kleidung schnell kürzer oder kleiner.\" (brzo skraćujemo ili sužavamo vašu odjeću)."
 					}
 				},
 				{
@@ -7899,11 +7905,11 @@
 				},
 				{
 					"id": "a1-match-texts-0013-5",
-					"stem": "Sie möchten Blumen für Ihren Balkon kaufen.",
+					"stem": "Ihr Balkon ist leer. Sie möchten ihn schön machen.",
 					"answer": 6,
 					"explanation": {
 						"en": "The flower market sells \"Blumen und Pflanzen für Garten und Balkon\".",
-						"hr": "Tržnica cvijeća prodaje \"Blumen und Pflanzen für Garten und Balkon\" (cvijeće i biljke za vrt i balkon)."
+						"hr": "Tržnica cvijeća prodaje \"Blumen und Pflanzen für Garten und Balkon\" (cvijeće i biljke za vrt i balkon), pa balkon možete uljepšati."
 					}
 				}
 			]
@@ -7913,13 +7919,13 @@
 			"section": "reading",
 			"type": "match-texts",
 			"bank": [
-				"Stadtmuseum\nDie Geschichte unserer Stadt von 1200 bis heute\nDienstag bis Sonntag, 10–17 Uhr, Montag geschlossen\nEintritt 6 Euro",
+				"Museum für Stadtgeschichte\nUnsere Stadt von 1200 bis heute\nMontag bis Freitag, 9–15 Uhr, Samstag 12–18 Uhr\nEintritt 6 Euro",
 				"Kindermuseum\nFür Kinder von 4 bis 10 Jahren\nHier dürfen Kinder spielen und alles selbst machen!\nMontag bis Freitag 9–16 Uhr, Samstag und Sonntag 10–18 Uhr",
 				"Kunstmuseum\nBilder von Picasso, Klee und Kandinsky\nDienstag bis Sonntag 11–18 Uhr, am Donnerstag bis 21 Uhr\nStudenten 5 Euro, Erwachsene 10 Euro",
 				"Automuseum\nAlte Autos von 1900 bis 1980\nNur am Wochenende geöffnet, 10–17 Uhr\nEintritt 8 Euro",
 				"Naturkundemuseum\nTiere aus der ganzen Welt, auch Dinosaurier\nJeden Tag 9–18 Uhr geöffnet\nFamilienkarte für 2 Erwachsene und 2 Kinder: 20 Euro",
 				"Museum für Musik\nInstrumente aus 300 Jahren\nDienstag bis Freitag, 10–16 Uhr\nJeden Mittwoch um 14 Uhr: Tour durch das Museum auf Englisch",
-				"Spielzeugmuseum\nPuppen, Autos und Spiele von früher\nMittwoch bis Sonntag, 10–17 Uhr\nEintritt 4 Euro, Kinder frei"
+				"Spielzeugmuseum\nPuppen, Bälle und Spiele von früher\nMittwoch bis Sonntag, 10–17 Uhr\nEintritt 4 Euro, Kinder frei"
 			],
 			"questions": [
 				{
@@ -8041,7 +8047,7 @@
 				"Bücher online lesen\nMit Ihrem Bibliotheksausweis lesen Sie E-Books zu Hause auf dem Handy oder Tablet.\nFragen Sie an der Information im 1. Stock.",
 				"Ruhig lernen\nIm 2. Stock gibt es 40 Plätze zum Lernen und kostenloses WLAN.\nMontag bis Samstag, 9–22 Uhr\nBitte nicht telefonieren!",
 				"Filme und Musik\nDVDs und CDs für 1 Euro pro Woche ausleihen\nIm Erdgeschoss, neben dem Café\nNeue Filme jeden Monat",
-				"Bücherflohmarkt\nAlte Bücher der Bibliothek für 50 Cent bis 2 Euro\nSamstag, 9. März, 10–14 Uhr\nIm Eingang der Bibliothek"
+				"Bücherflohmarkt\nAlte Bücher der Bibliothek für 50 Cent bis 2 Euro\nSamstag, 9. März, 10–14 Uhr\nAm Eingang der Bibliothek"
 			],
 			"questions": [
 				{
@@ -8082,11 +8088,11 @@
 				},
 				{
 					"id": "a1-match-texts-0016-5",
-					"stem": "Sie möchten für das Wochenende einen Film ausleihen.",
+					"stem": "Sie möchten am Wochenende zu Hause einen Film sehen und haben keine DVD.",
 					"answer": 5,
 					"explanation": {
-						"en": "The library lends DVDs for 1 euro a week.",
-						"hr": "Knjižnica posuđuje DVD-ove za 1 euro tjedno."
+						"en": "\"Filme und Musik\": the library has DVDs for 1 euro a week, and you take them home.",
+						"hr": "\"Filme und Musik\": knjižnica ima DVD-ove za 1 euro tjedno, a nosite ih kući."
 					}
 				}
 			]
@@ -8098,7 +8104,7 @@
 			"passage": {
 				"texts": [
 					{
-						"text": "Liebe Lena,\n\nwie geht es dir? Ich habe jetzt eine neue Wohnung in Leipzig! Sie ist nicht groß, aber sehr schön. Sie hat zwei Zimmer, eine kleine Küche und einen Balkon. Vom Balkon sehe ich einen Park. Die Wohnung ist nah am Bahnhof, ich gehe nur fünf Minuten zu Fuß. Zur Arbeit fahre ich jetzt mit der Straßenbahn, das dauert zwanzig Minuten.\n\nMeine Nachbarin heißt Frau Schulz. Sie ist sehr nett und hat eine Katze. Am Samstag hat sie mir einen Kuchen gebracht. Leider habe ich noch keinen Tisch und keine Lampe. Morgen kaufe ich mit meinem Bruder Emre einen Tisch und vier Stühle.\n\nMöchtest du mich im Mai besuchen? Dann kochen wir zusammen und ich zeige dir die Stadt.\n\nViele Grüße\nAyşe"
+						"text": "Liebe Lena,\n\nwie geht es dir? Ich habe jetzt eine neue Wohnung in Nürnberg! Sie ist nicht groß, aber sehr schön. Sie hat zwei Zimmer, eine kleine Küche und einen Balkon. Vom Balkon sehe ich einen Park. Die Wohnung ist nah am Bahnhof, ich gehe nur fünf Minuten zu Fuß. Zur Arbeit fahre ich jetzt mit der Straßenbahn, das dauert zwanzig Minuten.\n\nMeine Nachbarin heißt Frau Schulz. Sie ist sehr nett und hat eine Katze. Am Samstag hat sie mir einen Kuchen gebracht. Leider habe ich noch keinen Tisch und keine Lampe. Morgen kaufe ich mit meinem Bruder Emre einen Tisch und vier Stühle.\n\nMöchtest du mich im Mai besuchen? Dann kochen wir zusammen und ich zeige dir die Stadt.\n\nViele Grüße\nAyşe"
 					}
 				]
 			},
@@ -8121,7 +8127,7 @@
 					"id": "a1-medium-text-0001-2",
 					"stem": "Wie fährt Ayşe zur Arbeit?",
 					"choices": [
-						"Sie geht zu Fuß.",
+						"Zu Fuß.",
 						"Mit dem Auto.",
 						"Mit der Straßenbahn."
 					],
@@ -8150,13 +8156,13 @@
 					"stem": "Was möchte Ayşe im Mai machen?",
 					"choices": [
 						"Mit Lena kochen.",
-						"Nach Leipzig fahren.",
+						"Nach Nürnberg fahren.",
 						"Eine Lampe kaufen."
 					],
 					"answer": 0,
 					"explanation": {
-						"en": "She invites Lena for May: \"Dann kochen wir zusammen\". Ayşe already lives in Leipzig.",
-						"hr": "Poziva Lenu u svibnju: \"Dann kochen wir zusammen\". Ayşe već živi u Leipzigu."
+						"en": "She invites Lena for May: \"Dann kochen wir zusammen\". Ayşe already lives in Nürnberg.",
+						"hr": "Poziva Lenu u svibnju: \"Dann kochen wir zusammen\". Ayşe već živi u Nürnbergu."
 					}
 				}
 			]
@@ -8175,7 +8181,7 @@
 			"questions": [
 				{
 					"id": "a1-medium-text-0002-1",
-					"stem": "Wie lange hat Marco heute geschlafen?",
+					"stem": "Bis wann hat Marco heute geschlafen?",
 					"choices": [
 						"bis acht Uhr",
 						"bis neun Uhr",
@@ -8184,7 +8190,7 @@
 					"answer": 1,
 					"explanation": {
 						"en": "\"Heute habe ich bis neun Uhr geschlafen.\" At twelve o'clock at night his friends went home.",
-						"hr": "\"Heute habe ich bis neun Uhr geschlafen.\" U dvanaest sati navečer prijatelji su otišli kući."
+						"hr": "\"Heute habe ich bis neun Uhr geschlafen.\" U ponoć su prijatelji otišli kući."
 					}
 				},
 				{
@@ -8238,7 +8244,7 @@
 			"passage": {
 				"texts": [
 					{
-						"text": "Hallo zusammen,\n\nhier sind die Informationen für den Monat März. Im März beginnt unser Deutschkurs nicht um 18 Uhr, sondern schon um 17:30 Uhr. Der Kurs ist wie immer am Montag und am Mittwoch. Wir haben auch ein neues Zimmer: Bitte kommen Sie in Zimmer 12, neben dem Büro.\n\nAm 15. März ist kein Unterricht. Unsere Lehrerin, Frau Novak, ist an diesem Tag nicht da. Am 22. März lernen wir nicht im Kurs: Wir gehen zusammen ins Museum. Wir treffen uns um 17:30 Uhr am Eingang. Das Ticket kostet 4 Euro.\n\nHaben Sie Fragen? Dann rufen Sie bitte im Büro an: 0341 556280. Das Büro ist von Montag bis Freitag von 9 bis 13 Uhr da.\n\nViele Grüße\nIhr Team der Sprachschule Lingua"
+						"text": "Hallo zusammen,\n\nhier sind die Informationen für den Monat März. Im März beginnt unser Deutschkurs nicht um 18 Uhr, sondern schon um 17:30 Uhr. Der Kurs ist wie immer am Montag und am Mittwoch. Wir haben auch einen neuen Raum: Bitte kommen Sie in Raum 9, neben dem Büro.\n\nAm 15. März ist kein Unterricht. Unsere Lehrerin, Frau Novak, ist an diesem Tag nicht da. Am 22. März lernen wir nicht im Kurs: Wir gehen zusammen ins Museum. Wir treffen uns um 17:30 Uhr am Eingang. Das Ticket kostet 4 Euro.\n\nHaben Sie Fragen? Dann rufen Sie bitte im Büro an: 0341 556280. Das Büro ist von Montag bis Freitag von 9 bis 13 Uhr geöffnet.\n\nViele Grüße\nIhr Team der Sprachschule Babel"
 					}
 				]
 			},
@@ -8261,7 +8267,7 @@
 					"id": "a1-medium-text-0003-2",
 					"stem": "Warum ist am 15. März kein Unterricht?",
 					"choices": [
-						"Der Kurs hat ein neues Zimmer.",
+						"Der Kurs hat einen neuen Raum.",
 						"Die Lehrerin ist nicht da.",
 						"Alle gehen ins Museum."
 					],
@@ -8275,7 +8281,7 @@
 					"id": "a1-medium-text-0003-3",
 					"stem": "Was macht der Kurs am 22. März?",
 					"choices": [
-						"Er lernt in Zimmer 12.",
+						"Er lernt in Raum 9.",
 						"Er hat keinen Unterricht.",
 						"Er geht ins Museum."
 					],
@@ -8295,8 +8301,8 @@
 					],
 					"answer": 1,
 					"explanation": {
-						"en": "\"Das Büro ist von Montag bis Freitag von 9 bis 13 Uhr da.\" Monday and Wednesday are the course days.",
-						"hr": "\"Das Büro ist von Montag bis Freitag von 9 bis 13 Uhr da.\" Ponedjeljak i srijeda su dani tečaja."
+						"en": "\"Das Büro ist von Montag bis Freitag von 9 bis 13 Uhr geöffnet.\" Monday and Wednesday are the course days.",
+						"hr": "\"Das Büro ist von Montag bis Freitag von 9 bis 13 Uhr geöffnet.\" Ponedjeljak i srijeda su dani tečaja."
 					}
 				}
 			]
@@ -8308,51 +8314,51 @@
 			"passage": {
 				"texts": [
 					{
-						"text": "Liebe Eltern der Klasse 3b,\n\nam Donnerstag, 12. Juni, fahren wir mit der Klasse in den Zoo. Wir treffen uns um 8 Uhr vor der Schule. Wir fahren mit dem Bus und sind um 9 Uhr im Zoo. Dort sehen die Kinder viele Tiere. Mittags essen wir zusammen im Park neben dem Zoo. Um 14 Uhr sind wir wieder an der Schule.\n\nBitte geben Sie Ihrem Kind etwas zu essen und zu trinken mit. Die Kinder brauchen auch eine Jacke, denn vielleicht regnet es. Das Ticket für den Zoo kostet 6 Euro. Bitte geben Sie das Geld bis Montag Frau Yilmaz.\n\nKann Ihr Kind nicht mitkommen? Dann rufen Sie bitte in der Schule an.\n\nMit freundlichen Grüßen\nPetra Yilmaz, Klassenlehrerin"
+						"text": "Liebe Eltern der Klasse 4a,\n\nam Mittwoch, 21. Mai, besuchen wir mit der Klasse einen Bauernhof in Grünbach. Wir treffen uns um 7:45 Uhr am Bahnhof, nicht an der Schule! Wir fahren eine Stunde mit dem Zug. Auf dem Bauernhof sehen die Kinder viele Tiere. Sie holen auch Eier und backen zusammen Brot.\n\nDas Mittagessen bekommen wir auf dem Bauernhof. Ihr Kind braucht also kein Essen, nur etwas zu trinken. Bitte geben Sie Ihrem Kind auch alte Schuhe mit, keine neuen Sportschuhe. Um 15 Uhr sind wir wieder am Bahnhof. Bitte holen Sie Ihr Kind dort ab.\n\nDie Fahrt und das Essen kosten zusammen 8 Euro. Bitte geben Sie das Geld bis Montag, 19. Mai, Herrn Šarić.\n\nMit freundlichen Grüßen\nDaniel Šarić, Klassenlehrer"
 					}
 				]
 			},
 			"questions": [
 				{
 					"id": "a1-medium-text-0004-1",
-					"stem": "Wo treffen sich die Kinder am Morgen?",
+					"stem": "Wo treffen sich die Kinder am Mittwoch?",
 					"choices": [
-						"vor der Schule",
-						"im Zoo",
-						"im Park"
+						"an der Schule",
+						"am Bahnhof",
+						"auf dem Bauernhof"
 					],
-					"answer": 0,
+					"answer": 1,
 					"explanation": {
-						"en": "\"Wir treffen uns um 8 Uhr vor der Schule.\" They eat lunch in the park.",
-						"hr": "\"Wir treffen uns um 8 Uhr vor der Schule.\" U parku ručaju."
+						"en": "\"Wir treffen uns um 7:45 Uhr am Bahnhof, nicht an der Schule!\" They take the train to the farm.",
+						"hr": "\"Wir treffen uns um 7:45 Uhr am Bahnhof, nicht an der Schule!\" Na seosko imanje putuju vlakom."
 					}
 				},
 				{
 					"id": "a1-medium-text-0004-2",
-					"stem": "Wann sind die Kinder wieder an der Schule?",
+					"stem": "Was sollen die Kinder mitbringen?",
 					"choices": [
-						"um 8 Uhr",
-						"um 9 Uhr",
-						"um 14 Uhr"
+						"ein Mittagessen",
+						"neue Sportschuhe",
+						"alte Schuhe"
 					],
 					"answer": 2,
 					"explanation": {
-						"en": "\"Um 14 Uhr sind wir wieder an der Schule.\" At 9 o'clock they arrive at the zoo.",
-						"hr": "\"Um 14 Uhr sind wir wieder an der Schule.\" U 9 sati stižu u zoološki vrt."
+						"en": "\"Bitte geben Sie Ihrem Kind auch alte Schuhe mit, keine neuen Sportschuhe.\" Lunch is served at the farm.",
+						"hr": "\"Bitte geben Sie Ihrem Kind auch alte Schuhe mit, keine neuen Sportschuhe.\" Ručak dobivaju na imanju."
 					}
 				},
 				{
 					"id": "a1-medium-text-0004-3",
-					"stem": "Was brauchen die Kinder?",
+					"stem": "Wann sind die Kinder wieder am Bahnhof?",
 					"choices": [
-						"ein Buch und einen Ball",
-						"ein Handy und eine Karte",
-						"Essen, Trinken und eine Jacke"
+						"um 7:45 Uhr",
+						"um 15 Uhr",
+						"um 8:45 Uhr"
 					],
-					"answer": 2,
+					"answer": 1,
 					"explanation": {
-						"en": "The letter asks for something to eat and drink and \"eine Jacke, denn vielleicht regnet es\".",
-						"hr": "U pismu se traži nešto za jelo i piće te \"eine Jacke, denn vielleicht regnet es\"."
+						"en": "\"Um 15 Uhr sind wir wieder am Bahnhof.\" At 7:45 they meet there in the morning.",
+						"hr": "\"Um 15 Uhr sind wir wieder am Bahnhof.\" U 7:45 se ujutro ondje sastaju."
 					}
 				},
 				{
@@ -8360,13 +8366,13 @@
 					"stem": "Die Eltern geben das Geld …",
 					"choices": [
 						"bis Montag.",
-						"am Donnerstag.",
-						"im Zoo."
+						"am Mittwoch.",
+						"auf dem Bauernhof."
 					],
 					"answer": 0,
 					"explanation": {
-						"en": "\"Bitte geben Sie das Geld bis Montag Frau Yilmaz.\" Thursday is the day of the trip.",
-						"hr": "\"Bitte geben Sie das Geld bis Montag Frau Yilmaz.\" Četvrtak je dan izleta."
+						"en": "\"Bitte geben Sie das Geld bis Montag, 19. Mai, Herrn Šarić.\" Wednesday is the day of the trip.",
+						"hr": "\"Bitte geben Sie das Geld bis Montag, 19. Mai, Herrn Šarić.\" Srijeda je dan izleta."
 					}
 				}
 			]
@@ -8518,65 +8524,65 @@
 			"passage": {
 				"texts": [
 					{
-						"text": "Hallo ihr Lieben,\n\nam 18. Oktober werde ich 30 Jahre alt! Das möchte ich mit euch feiern. Die Party ist am Samstag, 19. Oktober, bei mir zu Hause und beginnt um 19 Uhr. Meine Adresse ist neu: Gartenstraße 8 in Mannheim. Ich wohne jetzt im Haus von meiner Tante, unten rechts.\n\nEs gibt Essen und Getränke. Ich koche Ćevapi, das ist ein Essen aus Kroatien. Für die Leute ohne Fleisch mache ich einen Salat mit Käse. Ich brauche keine Geschenke! Aber ihr könnt gern Musik machen: Wer spielt Gitarre? In der Wohnung habe ich nicht viel Platz. Deshalb tanzen wir im Garten, wenn es nicht regnet.\n\nBitte schreibt mir bis Mittwoch: Kommt ihr? Mein Handy: 0176 2345789.\n\nBis bald\nLuka"
+						"text": "Hallo ihr Lieben,\n\nich habe endlich eine neue Wohnung, und das möchte ich mit euch feiern! Die Party ist am Freitag, 17. Oktober, und beginnt um 20 Uhr. Meine neue Adresse: Ahornweg 3 in Mannheim, 4. Stock links.\n\nEs gibt Essen und Getränke. Ich koche Ćevapi, das ist ein Essen aus Kroatien. Für die Leute ohne Fleisch mache ich eine Gemüsesuppe. Ich brauche keine Geschenke! Aber ich habe noch nicht genug Stühle. Könnt ihr bitte einen Stuhl mitbringen? Mein Nachbar Herr Brandt kommt auch, er spielt Gitarre. Um 23 Uhr müssen wir in der Wohnung ruhig sein. Dann gehen wir alle zusammen tanzen!\n\nBitte schreibt mir bis Donnerstag, 16. Oktober: Kommt ihr? Mein Handy: 0176 2345789.\n\nBis bald\nLuka"
 					}
 				]
 			},
 			"questions": [
 				{
 					"id": "a1-medium-text-0007-1",
-					"stem": "Wann ist die Party?",
+					"stem": "Warum macht Luka eine Party?",
 					"choices": [
-						"am 18. Oktober",
-						"am 19. Oktober",
-						"am Mittwoch"
+						"Er hat Geburtstag.",
+						"Er hat eine neue Wohnung.",
+						"Er hat eine neue Arbeit."
 					],
 					"answer": 1,
 					"explanation": {
-						"en": "\"Die Party ist am Samstag, 19. Oktober.\" On 18 October is his birthday.",
-						"hr": "\"Die Party ist am Samstag, 19. Oktober.\" Rođendan mu je 18. listopada."
+						"en": "\"Ich habe endlich eine neue Wohnung, und das möchte ich mit euch feiern!\"",
+						"hr": "\"Ich habe endlich eine neue Wohnung, und das möchte ich mit euch feiern!\""
 					}
 				},
 				{
 					"id": "a1-medium-text-0007-2",
-					"stem": "Was kocht Luka?",
+					"stem": "Was sollen die Freunde mitbringen?",
 					"choices": [
-						"eine Suppe",
-						"einen Salat mit Fleisch",
-						"Ćevapi"
+						"einen Stuhl",
+						"ein Geschenk",
+						"eine Gitarre"
 					],
-					"answer": 2,
+					"answer": 0,
 					"explanation": {
-						"en": "\"Ich koche Ćevapi.\" His salad is with cheese, for people who don't eat meat.",
-						"hr": "\"Ich koche Ćevapi.\" Njegova salata je sa sirom, za one koji ne jedu meso."
+						"en": "\"Könnt ihr bitte einen Stuhl mitbringen?\" Luka writes that he doesn't need presents, and his neighbour plays the guitar.",
+						"hr": "\"Könnt ihr bitte einen Stuhl mitbringen?\" Luka piše da ne treba poklone, a gitaru svira njegov susjed."
 					}
 				},
 				{
 					"id": "a1-medium-text-0007-3",
-					"stem": "Wo tanzen die Freunde, wenn es nicht regnet?",
+					"stem": "Was machen die Freunde ab 23 Uhr?",
 					"choices": [
-						"im Garten",
-						"in der Küche",
-						"bei der Tante"
+						"Sie kommen zur Party.",
+						"Sie essen Ćevapi.",
+						"Sie gehen tanzen."
 					],
-					"answer": 0,
+					"answer": 2,
 					"explanation": {
-						"en": "\"Deshalb tanzen wir im Garten, wenn es nicht regnet.\" The flat is too small.",
-						"hr": "\"Deshalb tanzen wir im Garten, wenn es nicht regnet.\" Stan je premalen."
+						"en": "\"Um 23 Uhr müssen wir in der Wohnung ruhig sein. Dann gehen wir alle zusammen tanzen!\" The party begins at 20 Uhr.",
+						"hr": "\"Um 23 Uhr müssen wir in der Wohnung ruhig sein. Dann gehen wir alle zusammen tanzen!\" Zabava počinje u 20 sati."
 					}
 				},
 				{
 					"id": "a1-medium-text-0007-4",
 					"stem": "Bis wann sollen die Freunde Luka schreiben?",
 					"choices": [
-						"bis Samstag",
-						"bis Mittwoch",
-						"bis 19 Uhr"
+						"bis Freitag",
+						"bis Donnerstag",
+						"bis 20 Uhr"
 					],
 					"answer": 1,
 					"explanation": {
-						"en": "\"Bitte schreibt mir bis Mittwoch.\" Saturday is the day of the party.",
-						"hr": "\"Bitte schreibt mir bis Mittwoch.\" Subota je dan zabave."
+						"en": "\"Bitte schreibt mir bis Donnerstag, 16. Oktober.\" Friday is the day of the party.",
+						"hr": "\"Bitte schreibt mir bis Donnerstag, 16. Oktober.\" Petak je dan zabave."
 					}
 				}
 			]
@@ -8728,7 +8734,7 @@
 			"passage": {
 				"texts": [
 					{
-						"text": "Hallo Jonas,\n\nviele Grüße von der Ostsee! Ich bin seit Sonntag hier, mit meinem Mann Piotr und unserer Tochter Zofia. Wir wohnen in einem kleinen Hotel, nur 200 Meter vom Meer. Unser Zimmer hat einen Balkon, und morgens frühstücken wir dort.\n\nDas Wetter ist leider nicht so gut. Es gibt viel Wind und es ist nicht warm. Ich finde das Wasser zu kalt, aber Zofia schwimmt jeden Tag im Meer. Gestern sind wir mit dem Fahrrad 30 Kilometer gefahren. Das war super, aber heute bin ich sehr müde! Am Abend essen wir oft Fisch. Der Fisch hier ist sehr gut und nicht teuer.\n\nAm Freitag fahren wir mit dem Zug nach Hause. Wie geht es dir? Vielen Dank für deine Hilfe mit unseren Blumen!\n\nLiebe Grüße\nKatarzyna"
+						"text": "Hallo Jonas,\n\nviele Grüße von der Ostsee! Ich bin seit Samstag hier, mit meinem Mann Piotr und unserer Tochter Zofia. Wir wohnen in einer Ferienwohnung, nur fünf Minuten vom Meer. Die Wohnung hat einen kleinen Garten, und morgens frühstücken wir dort.\n\nDas Wetter ist leider nicht so gut. Es gibt viel Wind und es ist nicht warm. Ich finde das Wasser zu kalt, aber Zofia schwimmt jeden Tag im Meer. Gestern sind wir mit dem Fahrrad 30 Kilometer gefahren. Das war super, aber heute bin ich sehr müde! Am Abend essen wir oft im Garten und spielen Karten.\n\nAm Montag fahren wir mit dem Auto nach Hause. Wie geht es dir? Vielen Dank für deine Hilfe mit unseren Blumen!\n\nLiebe Grüße\nKatarzyna"
 					}
 				]
 			},
@@ -8738,13 +8744,13 @@
 					"stem": "Wo wohnt die Familie im Urlaub?",
 					"choices": [
 						"bei Freunden",
-						"in einer Wohnung",
-						"in einem kleinen Hotel"
+						"in einem Hotel",
+						"in einer Ferienwohnung"
 					],
 					"answer": 2,
 					"explanation": {
-						"en": "\"Wir wohnen in einem kleinen Hotel, nur 200 Meter vom Meer.\"",
-						"hr": "\"Wir wohnen in einem kleinen Hotel, nur 200 Meter vom Meer.\""
+						"en": "\"Wir wohnen in einer Ferienwohnung, nur fünf Minuten vom Meer.\"",
+						"hr": "\"Wir wohnen in einer Ferienwohnung, nur fünf Minuten vom Meer.\" (Stanuju u apartmanu za odmor.)"
 					}
 				},
 				{
@@ -8771,22 +8777,22 @@
 					],
 					"answer": 0,
 					"explanation": {
-						"en": "\"Gestern sind wir mit dem Fahrrad 30 Kilometer gefahren.\" They go home on Friday.",
-						"hr": "\"Gestern sind wir mit dem Fahrrad 30 Kilometer gefahren.\" Kući putuju u petak."
+						"en": "\"Gestern sind wir mit dem Fahrrad 30 Kilometer gefahren.\" They go home on Monday.",
+						"hr": "\"Gestern sind wir mit dem Fahrrad 30 Kilometer gefahren.\" Kući putuju u ponedjeljak."
 					}
 				},
 				{
 					"id": "a1-medium-text-0010-4",
 					"stem": "Wann fährt die Familie nach Hause?",
 					"choices": [
-						"am Sonntag",
+						"am Samstag",
 						"heute Abend",
-						"am Freitag"
+						"am Montag"
 					],
 					"answer": 2,
 					"explanation": {
-						"en": "\"Am Freitag fahren wir mit dem Zug nach Hause.\" They arrived on Sunday.",
-						"hr": "\"Am Freitag fahren wir mit dem Zug nach Hause.\" Stigli su u nedjelju."
+						"en": "\"Am Montag fahren wir mit dem Auto nach Hause.\" They arrived on Saturday.",
+						"hr": "\"Am Montag fahren wir mit dem Auto nach Hause.\" Stigli su u subotu."
 					}
 				}
 			]
@@ -8798,34 +8804,34 @@
 			"passage": {
 				"texts": [
 					{
-						"text": "Liebe Anna,\n\nleider kann ich heute und morgen nicht ins Büro kommen. Ich bin krank. Seit gestern Abend habe ich Halsschmerzen und Kopfschmerzen. Heute Morgen war ich beim Arzt. Er sagt, ich soll drei Tage im Bett bleiben und viel Tee trinken. Ich komme also erst am Freitag wieder.\n\nKannst du mir bitte helfen? Um 10 Uhr ruft Frau Lange an. Bitte sag ihr, ich rufe sie am Freitag an. Und am Donnerstag um 14 Uhr haben wir einen Termin mit Herrn Weber. Kannst du ohne mich zu dem Termin gehen? Alle Informationen für Herrn Weber liegen auf meinem Tisch, links neben dem Computer.\n\nMein Handy ist an. Du kannst mich gern anrufen, aber bitte nicht vor 11 Uhr. Ich möchte lange schlafen.\n\nVielen Dank und liebe Grüße\nMehmet"
+						"text": "Liebe Anna,\n\nleider kann ich bis Donnerstag nicht ins Büro kommen. Mein Sohn Emir ist krank. Er hat Fieber und Halsschmerzen. Heute Morgen waren wir beim Arzt. Der Arzt sagt, Emir soll drei Tage im Bett bleiben. Ich muss also zu Hause bleiben. Am Freitag bin ich wieder da.\n\nKannst du mir bitte helfen? Um 10 Uhr ruft Frau Lange an. Bitte sag ihr, ich rufe sie am Freitag an. Und am Donnerstag um 14 Uhr haben wir einen Termin mit Herrn Weber. Kannst du ohne mich zu dem Termin gehen? Alle Informationen für Herrn Weber sind im Schrank in meinem Büro, oben rechts.\n\nMein Handy ist an. Du kannst mich gern anrufen, aber bitte nicht zwischen 13 und 15 Uhr. Dann schläft Emir.\n\nVielen Dank und liebe Grüße\nKerem"
 					}
 				]
 			},
 			"questions": [
 				{
 					"id": "a1-medium-text-0011-1",
-					"stem": "Was sagt der Arzt?",
+					"stem": "Warum kommt Kerem nicht ins Büro?",
 					"choices": [
-						"Mehmet soll am Freitag wiederkommen.",
-						"Mehmet soll viel Kaffee trinken.",
-						"Mehmet soll drei Tage im Bett bleiben."
+						"Er ist selbst krank.",
+						"Sein Sohn ist krank.",
+						"Seine Frau ist krank."
 					],
-					"answer": 2,
+					"answer": 1,
 					"explanation": {
-						"en": "\"Er sagt, ich soll drei Tage im Bett bleiben und viel Tee trinken.\" Tea, not coffee.",
-						"hr": "\"Er sagt, ich soll drei Tage im Bett bleiben und viel Tee trinken.\" Čaj, a ne kavu."
+						"en": "\"Mein Sohn Emir ist krank.\" The doctor says Emir must stay in bed, so Kerem stays at home with him.",
+						"hr": "\"Mein Sohn Emir ist krank.\" Liječnik kaže da Emir mora ostati u krevetu, pa Kerem ostaje kod kuće s njim."
 					}
 				},
 				{
 					"id": "a1-medium-text-0011-2",
 					"stem": "Was soll Anna Frau Lange sagen?",
 					"choices": [
-						"Mehmet ruft sie am Freitag an.",
-						"Mehmet kommt um 10 Uhr.",
-						"Der Termin ist am Donnerstag."
+						"Der Termin ist am Donnerstag.",
+						"Kerem kommt um 10 Uhr.",
+						"Kerem ruft sie am Freitag an."
 					],
-					"answer": 0,
+					"answer": 2,
 					"explanation": {
 						"en": "\"Bitte sag ihr, ich rufe sie am Freitag an.\" The Thursday appointment is with Mr Weber.",
 						"hr": "\"Bitte sag ihr, ich rufe sie am Freitag an.\" Termin u četvrtak je s gospodinom Weberom."
@@ -8835,28 +8841,28 @@
 					"id": "a1-medium-text-0011-3",
 					"stem": "Wo sind die Informationen für Herrn Weber?",
 					"choices": [
-						"im Computer",
-						"auf Annas Tisch",
-						"auf Mehmets Tisch"
+						"auf Kerems Tisch",
+						"im Schrank in Kerems Büro",
+						"bei Frau Lange"
 					],
-					"answer": 2,
+					"answer": 1,
 					"explanation": {
-						"en": "Mehmet writes: \"liegen auf meinem Tisch, links neben dem Computer\" – on his own desk.",
-						"hr": "Mehmet piše: \"liegen auf meinem Tisch, links neben dem Computer\" – na njegovu stolu."
+						"en": "\"Alle Informationen für Herrn Weber sind im Schrank in meinem Büro, oben rechts.\"",
+						"hr": "\"Alle Informationen für Herrn Weber sind im Schrank in meinem Büro, oben rechts.\" (u ormaru u njegovu uredu)"
 					}
 				},
 				{
 					"id": "a1-medium-text-0011-4",
-					"stem": "Anna kann Mehmet anrufen, aber …",
+					"stem": "Anna kann Kerem anrufen, aber …",
 					"choices": [
-						"nicht vor 11 Uhr.",
+						"nicht zwischen 13 und 15 Uhr.",
 						"nur am Freitag.",
-						"nicht am Donnerstag."
+						"nicht vor 10 Uhr."
 					],
 					"answer": 0,
 					"explanation": {
-						"en": "\"Du kannst mich gern anrufen, aber bitte nicht vor 11 Uhr.\"",
-						"hr": "\"Du kannst mich gern anrufen, aber bitte nicht vor 11 Uhr.\""
+						"en": "\"Du kannst mich gern anrufen, aber bitte nicht zwischen 13 und 15 Uhr. Dann schläft Emir.\"",
+						"hr": "\"Du kannst mich gern anrufen, aber bitte nicht zwischen 13 und 15 Uhr. Dann schläft Emir.\" (Tada Emir spava.)"
 					}
 				}
 			]
@@ -8883,8 +8889,8 @@
 					],
 					"answer": 1,
 					"explanation": {
-						"en": "\"Von 8 bis 12 Uhr gibt es kein warmes Wasser im Haus. Kaltes Wasser gibt es wie immer.\"",
-						"hr": "\"Von 8 bis 12 Uhr gibt es kein warmes Wasser im Haus. Kaltes Wasser gibt es wie immer.\""
+						"en": "\"Am Mittwoch, 9. April, gibt es von 8 bis 12 Uhr kein warmes Wasser im Haus. Kaltes Wasser gibt es wie immer.\"",
+						"hr": "\"Am Mittwoch, 9. April, gibt es von 8 bis 12 Uhr kein warmes Wasser im Haus. Kaltes Wasser gibt es wie immer.\""
 					}
 				},
 				{
@@ -9066,7 +9072,7 @@
 					"answer": 1,
 					"explanation": {
 						"en": "\"Jeden Freitagabend gibt es Musik aus Italien.\" 2.50 euros is the price of a coffee.",
-						"hr": "\"Jeden Freitagabend gibt es Musik aus Italien.\" 2,50 eura stoji kava."
+						"hr": "\"Jeden Freitagabend gibt es Musik aus Italien.\" Kava košta 2,50 eura."
 					}
 				}
 			]
@@ -9127,7 +9133,7 @@
 				},
 				{
 					"id": "a1-medium-text-0015-4",
-					"stem": "Wie fährt Ana zur Schule?",
+					"stem": "Womit braucht Ana nur zehn Minuten zur Schule?",
 					"choices": [
 						"mit dem Fahrrad",
 						"mit dem Auto",
@@ -9148,7 +9154,7 @@
 			"passage": {
 				"texts": [
 					{
-						"text": "Willkommen im Hotel Lindenhof!\n\nHier finden Sie wichtige Informationen für Ihre Zeit bei uns.\n\nFrühstück: Das Frühstück ist unten im Restaurant. Von Montag bis Freitag gibt es Frühstück von 6:30 bis 10 Uhr, am Samstag und Sonntag von 7:30 bis 11 Uhr.\n\nInternet: Das Internet im Hotel kostet nichts.\n\nSchlüssel: Wenn Sie nach Hause fahren, bringen Sie bitte den Schlüssel bis 11 Uhr ins Hotelbüro.\n\nFahrräder: Im Hotelbüro bekommen Sie auch Fahrräder. Ein Fahrrad kostet 12 Euro am Tag.\n\nStadt: Jeden Mittwoch fährt um 9 Uhr ein Bus vom Hotel zum Museum und in die Stadt. Der Bus kommt um 14 Uhr zurück. Das Ticket kostet 8 Euro.\n\nHaben Sie Fragen? Rufen Sie das Hotelbüro an, Telefon 9. Wir sind Tag und Nacht für Sie da.\n\nIhr Team vom Hotel Lindenhof"
+						"text": "Willkommen im Hotel Lindenhof!\n\nHier finden Sie wichtige Informationen für Ihre Zeit bei uns.\n\nFrühstück: Das Frühstück ist unten im Restaurant. Von Montag bis Freitag gibt es Frühstück von 6:30 bis 10 Uhr, am Samstag und Sonntag von 7:30 bis 11 Uhr.\n\nFahrräder: An der Rezeption bekommen Sie Fahrräder. Ein Fahrrad kostet 12 Euro am Tag, ein Fahrrad für Kinder 6 Euro.\n\nSchlüssel: Wenn Sie nach Hause fahren, bringen Sie bitte den Schlüssel bis 11 Uhr an die Rezeption.\n\nStadt: Jeden Mittwoch fährt um 9 Uhr ein Bus vom Hotel zum Museum und in die Stadt. Der Bus kommt um 14 Uhr zurück. Das Ticket kostet 8 Euro.\n\nHaben Sie Fragen? Rufen Sie die Rezeption an, Telefon 9. Wir sind Tag und Nacht für Sie da.\n\nIhr Team vom Hotel Lindenhof"
 					}
 				]
 			},
@@ -9169,30 +9175,30 @@
 				},
 				{
 					"id": "a1-medium-text-0016-2",
-					"stem": "Was kostet das Internet?",
+					"stem": "Was kostet ein Fahrrad für Erwachsene?",
 					"choices": [
-						"nichts",
 						"12 Euro am Tag",
-						"8 Euro"
+						"8 Euro am Tag",
+						"6 Euro am Tag"
 					],
 					"answer": 0,
 					"explanation": {
-						"en": "\"Das Internet im Hotel kostet nichts.\" 12 euros a day is the price of a bike.",
-						"hr": "\"Das Internet im Hotel kostet nichts.\" 12 eura dnevno stoji bicikl."
+						"en": "\"Ein Fahrrad kostet 12 Euro am Tag.\" 6 euros is for a children's bike, and 8 euros is the bus ticket.",
+						"hr": "\"Ein Fahrrad kostet 12 Euro am Tag.\" 6 eura je za dječji bicikl, a 8 eura košta karta za autobus."
 					}
 				},
 				{
 					"id": "a1-medium-text-0016-3",
 					"stem": "Wenn man nach Hause fährt, bringt man den Schlüssel …",
 					"choices": [
-						"bis 10 Uhr ins Hotelbüro.",
+						"bis 10 Uhr an die Rezeption.",
 						"um 9 Uhr zum Bus.",
-						"bis 11 Uhr ins Hotelbüro."
+						"bis 11 Uhr an die Rezeption."
 					],
 					"answer": 2,
 					"explanation": {
-						"en": "\"Bringen Sie bitte den Schlüssel bis 11 Uhr ins Hotelbüro.\"",
-						"hr": "\"Bringen Sie bitte den Schlüssel bis 11 Uhr ins Hotelbüro.\""
+						"en": "\"Bringen Sie bitte den Schlüssel bis 11 Uhr an die Rezeption.\"",
+						"hr": "\"Bringen Sie bitte den Schlüssel bis 11 Uhr an die Rezeption.\""
 					}
 				},
 				{

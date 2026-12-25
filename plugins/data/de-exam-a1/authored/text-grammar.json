@@ -1,1580 +1,1586 @@
 [
-  {
-    "id": "a1-text-grammar-0001",
-    "section": "grammar",
-    "type": "text-grammar",
-    "passage": {
-      "texts": [
-        {
-          "text": "Liebe Oma,\nviele Grüße aus Split! Wir sind jetzt [1] Kroatien, und das Wetter ist super. Jeden Tag scheint die Sonne. Unser Hotel ist klein, [2] sehr schön. Am Morgen gehen wir schwimmen, und am Abend essen wir Fisch. Mein Bruder Felix [3] jeden Tag ein Eis. Gestern [4] wir ein Museum besucht. Am Samstag fahren wir wieder nach Hause. Ich rufe [5] am Sonntag an.\nDeine Anna"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-text-grammar-0001-1",
-        "stem": "",
-        "choices": [
-          "nach",
-          "in",
-          "zu"
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "With sein (where?) we use \"in\": \"in Kroatien\". \"nach Kroatien\" answers \"where to?\".",
-          "hr": "Uz \"sein\" (gdje?) stoji \"in\": \"in Kroatien\". \"nach Kroatien\" odgovara na pitanje kamo?."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-place-in-nach-zu"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0001-2",
-        "stem": "",
-        "choices": [
-          "aber",
-          "denn",
-          "oder"
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "\"aber\" joins two contrasting ideas: small, but very nice.",
-          "hr": "\"aber\" povezuje suprotne misli: malen, ali vrlo lijep."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-und-aber-oder"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0001-3",
-        "stem": "",
-        "choices": [
-          "esst",
-          "essen",
-          "isst"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "essen changes e to i: \"er isst\". \"esst\" is the ihr form.",
-          "hr": "Glagol essen mijenja e u i: \"er isst\". \"esst\" je oblik za ihr."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-stem-change"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0001-4",
-        "stem": "",
-        "choices": [
-          "sind",
-          "habt",
-          "haben"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "besuchen forms the Perfekt with haben, and the subject is wir: \"wir haben ... besucht\".",
-          "hr": "besuchen tvori Perfekt s haben, a subjekt je wir: \"wir haben ... besucht\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-perfekt-haben"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0001-5",
-        "stem": "",
-        "choices": [
-          "dich",
-          "dir",
-          "du"
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "anrufen takes the accusative: \"Ich rufe dich an\".",
-          "hr": "anrufen traži akuzativ: \"Ich rufe dich an\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-accusative-pronouns"
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-text-grammar-0002",
-    "section": "grammar",
-    "type": "text-grammar",
-    "passage": {
-      "texts": [
-        {
-          "text": "Hallo, ich [1] Mehmet Yılmaz und komme aus der Türkei. Ich bin 34 Jahre alt und wohne jetzt in Köln. Ich bin verheiratet und habe [2] Tochter. Sie heißt Elif und ist sechs. Meine Frau arbeitet in einem Büro. Ich bin Koch [3] arbeite in einem Restaurant. [4] Wochenende gehe ich gern schwimmen. Deutsch ist schwer, aber ich lerne jeden Tag. Ich [5] bald gut Deutsch sprechen."
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-text-grammar-0002-1",
-        "stem": "",
-        "choices": [
-          "heiße",
-          "heißt",
-          "heißen"
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "With ich the verb ends in -e: \"ich heiße\".",
-          "hr": "Uz ich glagol završava na -e: \"ich heiße\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-present-regular"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0002-2",
-        "stem": "",
-        "choices": [
-          "ein",
-          "einen",
-          "eine"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "Tochter is feminine, so the accusative stays \"eine\": \"Ich habe eine Tochter\".",
-          "hr": "Tochter je ženskog roda, pa akuzativ ostaje \"eine\": \"Ich habe eine Tochter\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-accusative-articles"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0002-3",
-        "stem": "",
-        "choices": [
-          "und",
-          "oder",
-          "sondern"
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "\"und\" adds a second fact: I am a cook and work in a restaurant. \"sondern\" needs a \"nicht\" before it.",
-          "hr": "\"und\" dodaje drugu činjenicu: kuhar sam i radim u restoranu. \"sondern\" traži \"nicht\" ispred."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-und-aber-oder"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0002-4",
-        "stem": "",
-        "choices": [
-          "Im",
-          "Am",
-          "Um"
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "Days and the weekend take \"am\": \"am Wochenende\".",
-          "hr": "Dani i vikend idu s \"am\": \"am Wochenende\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-time-prepositions"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0002-5",
-        "stem": "",
-        "choices": [
-          "möchten",
-          "möchtest",
-          "möchte"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "With ich: \"ich möchte\". The infinitive \"sprechen\" goes to the end.",
-          "hr": "Uz ich: \"ich möchte\". Infinitiv \"sprechen\" ide na kraj."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-moechten"
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-text-grammar-0003",
-    "section": "grammar",
-    "type": "text-grammar",
-    "passage": {
-      "texts": [
-        {
-          "text": "Hallo Lea,\nam Samstag habe ich Geburtstag, und ich mache eine Party. [1] du Zeit? Die Party beginnt [2] 19 Uhr bei mir zu Hause. Meine Adresse ist Gartenstraße 8. Ich koche Pizza, und meine Schwester macht [3] Kuchen. Kannst du bitte Wasser und Saft kaufen? Mein Freund Paolo kommt auch, du kennst [4] schon. Bitte ruf mich bis Donnerstag [5].\nLiebe Grüße\nSara"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-text-grammar-0003-1",
-        "stem": "",
-        "choices": [
-          "Hat",
-          "Hast",
-          "Habt"
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "With du: \"Hast du Zeit?\". \"Hat\" goes with er/sie/es.",
-          "hr": "Uz du: \"Hast du Zeit?\". \"Hat\" ide uz er/sie/es."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-haben"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0003-2",
-        "stem": "",
-        "choices": [
-          "um",
-          "am",
-          "im"
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "Clock times take \"um\": \"um 19 Uhr\".",
-          "hr": "Uz sat stoji \"um\": \"um 19 Uhr\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-time-prepositions"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0003-3",
-        "stem": "",
-        "choices": [
-          "einen",
-          "ein",
-          "eine"
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "Kuchen is masculine (der Kuchen); in the accusative it is \"einen Kuchen\".",
-          "hr": "Kuchen je muškog roda (der Kuchen); u akuzativu je \"einen Kuchen\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-accusative-articles"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0003-4",
-        "stem": "",
-        "choices": [
-          "er",
-          "ihm",
-          "ihn"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "kennen takes the accusative; for Paolo (er) that is \"ihn\".",
-          "hr": "kennen traži akuzativ; za Paola (er) to je \"ihn\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-accusative-pronouns"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0003-5",
-        "stem": "",
-        "choices": [
-          "auf",
-          "an",
-          "mit"
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "The verb is anrufen; in the sentence \"an\" goes to the end: \"ruf mich ... an\".",
-          "hr": "Glagol je anrufen; u rečenici \"an\" ide na kraj: \"ruf mich ... an\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-separable"
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-text-grammar-0004",
-    "section": "grammar",
-    "type": "text-grammar",
-    "passage": {
-      "texts": [
-        {
-          "text": "Liebe Frau Becker,\nich fahre morgen für zwei Wochen [1] Polen, denn meine Mutter hat Geburtstag. Können Sie bitte meine Post nehmen? Ich bekomme jeden Tag viele Briefe. Ich gebe [2] heute Abend den Schlüssel. Am 15. Mai [3] ich wieder zu Hause. Vielen Dank! Das ist sehr nett von Ihnen. Ich [4] Ihnen Schokolade aus Polen mit. Hier ist auch [5] Telefonnummer: 0176 2345891.\nViele Grüße\nTomasz Nowak"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-text-grammar-0004-1",
-        "stem": "",
-        "choices": [
-          "in",
-          "zu",
-          "nach"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "Where to, with a country without an article: \"nach Polen\".",
-          "hr": "Kamo, uz državu bez člana: \"nach Polen\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-place-in-nach-zu"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0004-2",
-        "stem": "",
-        "choices": [
-          "Ihnen",
-          "Sie",
-          "Ihr"
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "geben needs a dative for the person: \"Ich gebe Ihnen den Schlüssel\".",
-          "hr": "geben traži dativ za osobu: \"Ich gebe Ihnen den Schlüssel\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-dative-pronouns"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0004-3",
-        "stem": "",
-        "choices": [
-          "habe",
-          "ist",
-          "bin"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "\"zu Hause sein\": with ich it is \"bin\".",
-          "hr": "\"zu Hause sein\": uz ich je \"bin\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-sein"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0004-4",
-        "stem": "",
-        "choices": [
-          "bringt",
-          "bringe",
-          "bringen"
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "The subject is ich, so the verb ends in -e: \"Ich bringe ... mit\".",
-          "hr": "Subjekt je ich, pa glagol završava na -e: \"Ich bringe ... mit\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-present-regular"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0004-5",
-        "stem": "",
-        "choices": [
-          "meine",
-          "mein",
-          "meinen"
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "Telefonnummer is feminine: \"meine Telefonnummer\".",
-          "hr": "Telefonnummer je ženskog roda: \"meine Telefonnummer\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-possessives"
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-text-grammar-0005",
-    "section": "grammar",
-    "type": "text-grammar",
-    "passage": {
-      "texts": [
-        {
-          "text": "Montag, 3. März\nHeute war ein langer Tag. Ich [1] um sechs Uhr aufgestanden. Dann habe ich schnell einen Kaffee [2] und bin mit dem Bus zur Arbeit gefahren. Im Büro hatte ich viele Termine. Mittags habe ich mit Jana in einem Café gegessen. Am Nachmittag [3] meine Kollegin krank, und ich hatte noch mehr Arbeit. Um 18 Uhr bin ich nach Hause [4]. Ich war sehr müde und habe [5] gekocht. Ich habe nur ein Brot gegessen."
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-text-grammar-0005-1",
-        "stem": "",
-        "choices": [
-          "habe",
-          "bin",
-          "hat"
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "aufstehen forms the Perfekt with sein: \"Ich bin aufgestanden\".",
-          "hr": "aufstehen tvori Perfekt sa sein: \"Ich bin aufgestanden\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-perfekt-sein"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0005-2",
-        "stem": "",
-        "choices": [
-          "getrinkt",
-          "trinken",
-          "getrunken"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "trinken is irregular: the Partizip II is \"getrunken\".",
-          "hr": "trinken je nepravilan glagol: Partizip II je \"getrunken\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-partizip"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0005-3",
-        "stem": "",
-        "choices": [
-          "war",
-          "hatte",
-          "waren"
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "\"krank sein\" in the past: \"meine Kollegin war krank\". \"waren\" is plural.",
-          "hr": "\"krank sein\" u prošlosti: \"meine Kollegin war krank\". \"waren\" je množina."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-war-hatte"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0005-4",
-        "stem": "",
-        "choices": [
-          "kommen",
-          "gekommen",
-          "gekommt"
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "kommen is irregular: \"Ich bin nach Hause gekommen\".",
-          "hr": "kommen je nepravilan glagol: \"Ich bin nach Hause gekommen\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-partizip"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0005-5",
-        "stem": "",
-        "choices": [
-          "kein",
-          "nicht",
-          "keine"
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "A verb is negated with \"nicht\": \"habe nicht gekocht\". \"kein\" goes with nouns.",
-          "hr": "Glagol se niječe s \"nicht\": \"habe nicht gekocht\". \"kein\" ide uz imenice."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-nicht"
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-text-grammar-0006",
-    "section": "grammar",
-    "type": "text-grammar",
-    "passage": {
-      "texts": [
-        {
-          "text": "Sehr geehrte Damen und Herren,\nmein Name ist Ivana Horvat. Ich komme [1] Kroatien und wohne seit März in Hamburg. Ich möchte gern einen Deutschkurs [2]. Ich spreche schon ein bisschen Deutsch, [3] ich verstehe noch nicht viel. Ich arbeite am Vormittag und kann nur am Abend. [4] es einen Kurs am Abend? Was kostet der Kurs? Bitte schreiben Sie [5] eine E-Mail.\nMit freundlichen Grüßen\nIvana Horvat"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-text-grammar-0006-1",
-        "stem": "",
-        "choices": [
-          "von",
-          "aus",
-          "nach"
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "Where from, for a country: \"aus Kroatien\".",
-          "hr": "Odakle, za državu: \"aus Kroatien\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-place-in-nach-zu"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0006-2",
-        "stem": "",
-        "choices": [
-          "mache",
-          "gemacht",
-          "machen"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "After möchte the infinitive goes to the end: \"möchte ... machen\".",
-          "hr": "Nakon möchte infinitiv ide na kraj: \"möchte ... machen\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-moechten"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0006-3",
-        "stem": "",
-        "choices": [
-          "denn",
-          "aber",
-          "oder"
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "\"aber\" shows the contrast: I speak a little, but I do not understand much yet.",
-          "hr": "\"aber\" pokazuje suprotnost: govorim malo, ali još ne razumijem puno."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-und-aber-oder"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0006-4",
-        "stem": "",
-        "choices": [
-          "Sind",
-          "Haben",
-          "Gibt"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "To ask \"is there?\" German uses \"Gibt es ...?\" with the accusative: \"einen Kurs\".",
-          "hr": "Za \"ima li?\" njemački koristi \"Gibt es ...?\" s akuzativom: \"einen Kurs\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-es-gibt"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0006-5",
-        "stem": "",
-        "choices": [
-          "mich",
-          "mir",
-          "ich"
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "schreiben takes a dative for the person: \"Schreiben Sie mir\".",
-          "hr": "schreiben traži dativ za osobu: \"Schreiben Sie mir\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-dative-pronouns"
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-text-grammar-0007",
-    "section": "grammar",
-    "type": "text-grammar",
-    "passage": {
-      "texts": [
-        {
-          "text": "Ich heiße Leyla und wohne mit meinem Mann in Leipzig. Unsere Wohnung hat drei Zimmer, eine Küche und [1] Bad. [2] Küche ist klein, aber schön. Im Wohnzimmer gibt es ein Sofa und [3] großen Tisch. Dort essen wir am Abend. Wir haben auch einen Balkon. Im Sommer sitzen wir oft draußen. Es gibt hier [4] Garten, das finde ich schade. Die Wohnung ist nicht so teuer. Wir [5] 650 Euro im Monat."
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-text-grammar-0007-1",
-        "stem": "",
-        "choices": [
-          "einen",
-          "ein",
-          "eine"
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "Bad is neuter (das Bad), so the accusative is \"ein Bad\".",
-          "hr": "Bad je srednjeg roda (das Bad), pa je akuzativ \"ein Bad\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-accusative-articles"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0007-2",
-        "stem": "",
-        "choices": [
-          "Der",
-          "Das",
-          "Die"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "Küche is feminine: \"die Küche\".",
-          "hr": "Küche je ženskog roda: \"die Küche\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-gender-definite"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0007-3",
-        "stem": "",
-        "choices": [
-          "einen",
-          "ein",
-          "einem"
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "After \"es gibt\" comes the accusative; Tisch is masculine: \"einen großen Tisch\".",
-          "hr": "Nakon \"es gibt\" dolazi akuzativ; Tisch je muškog roda: \"einen großen Tisch\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-es-gibt"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0007-4",
-        "stem": "",
-        "choices": [
-          "nicht",
-          "kein",
-          "keinen"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "A noun is negated with \"kein\"; Garten is masculine accusative: \"keinen Garten\".",
-          "hr": "Imenica se niječe s \"kein\"; Garten je muški rod u akuzativu: \"keinen Garten\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-kein"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0007-5",
-        "stem": "",
-        "choices": [
-          "bezahlt",
-          "bezahlen",
-          "bezahle"
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "With wir the verb ends in -en: \"wir bezahlen\".",
-          "hr": "Uz wir glagol završava na -en: \"wir bezahlen\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-present-regular"
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-text-grammar-0008",
-    "section": "grammar",
-    "type": "text-grammar",
-    "passage": {
-      "texts": [
-        {
-          "text": "Hi Jonas,\ntut mir leid, ich kann heute nicht ins Kino kommen. Ich bin krank. Heute Morgen [1] ich beim Arzt. Er sagt, ich muss zwei Tage im Bett bleiben. Meine Schwester [2] mir Tee und Suppe. [3] du am Freitag Zeit? Dann gehen wir zusammen ins Kino. Der Film ist noch bis Sonntag im Kino. Oder [4] du lieber am Samstag? Schreib [5] bitte!\nBis bald\nMarco"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-text-grammar-0008-1",
-        "stem": "",
-        "choices": [
-          "war",
-          "hatte",
-          "waren"
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "\"beim Arzt sein\" in the past, with ich: \"ich war\".",
-          "hr": "\"beim Arzt sein\" u prošlosti, uz ich: \"ich war\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-war-hatte"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0008-2",
-        "stem": "",
-        "choices": [
-          "bringen",
-          "bringst",
-          "bringt"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "The subject is \"meine Schwester\" (sie), so the verb ends in -t: \"bringt\".",
-          "hr": "Subjekt je \"meine Schwester\" (sie), pa glagol završava na -t: \"bringt\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-present-regular"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0008-3",
-        "stem": "",
-        "choices": [
-          "Hast",
-          "Bist",
-          "Hat"
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "\"Zeit haben\", with du: \"Hast du Zeit?\".",
-          "hr": "\"Zeit haben\", uz du: \"Hast du Zeit?\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-haben"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0008-4",
-        "stem": "",
-        "choices": [
-          "kannst",
-          "kann",
-          "können"
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "With du: \"du kannst\".",
-          "hr": "Uz du: \"du kannst\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-modal-koennen-muessen"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0008-5",
-        "stem": "",
-        "choices": [
-          "mich",
-          "ich",
-          "mir"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "schreiben takes a dative for the person: \"Schreib mir\".",
-          "hr": "schreiben traži dativ za osobu: \"Schreib mir\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-dative-pronouns"
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-text-grammar-0009",
-    "section": "grammar",
-    "type": "text-grammar",
-    "passage": {
-      "texts": [
-        {
-          "text": "Liebe Katja,\nwie geht es [1]? Ich hatte ein tolles Wochenende! Am Samstag [2] ich mit meinem Freund nach München gefahren. Wir haben dort seine Eltern besucht. Seine Mutter hat einen Kuchen [3], er war sehr lecker. Am Abend waren wir in einem Konzert. Am Sonntag sind wir ins Museum [4]. Leider [5] es kalt, und es hat geregnet. Aber es war schön.\nViele Grüße\nNadia"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-text-grammar-0009-1",
-        "stem": "",
-        "choices": [
-          "dich",
-          "dir",
-          "du"
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "The phrase is \"Wie geht es dir?\" with the dative.",
-          "hr": "Izraz je \"Wie geht es dir?\" s dativom."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-dative-pronouns"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0009-2",
-        "stem": "",
-        "choices": [
-          "habe",
-          "hat",
-          "bin"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "fahren forms the Perfekt with sein: \"ich bin ... gefahren\".",
-          "hr": "fahren tvori Perfekt sa sein: \"ich bin ... gefahren\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-perfekt-sein"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0009-3",
-        "stem": "",
-        "choices": [
-          "gemacht",
-          "machen",
-          "gemachen"
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "machen is regular: the Partizip II is \"gemacht\".",
-          "hr": "machen je pravilan glagol: Partizip II je \"gemacht\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-partizip"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0009-4",
-        "stem": "",
-        "choices": [
-          "gehen",
-          "gegangen",
-          "gegeht"
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "gehen is irregular: \"wir sind ... gegangen\".",
-          "hr": "gehen je nepravilan glagol: \"wir sind ... gegangen\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-partizip"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0009-5",
-        "stem": "",
-        "choices": [
-          "hatte",
-          "waren",
-          "war"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "The weather in the past: \"es war kalt\". \"waren\" is plural.",
-          "hr": "Vrijeme u prošlosti: \"es war kalt\". \"waren\" je množina."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-war-hatte"
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-text-grammar-0010",
-    "section": "grammar",
-    "type": "text-grammar",
-    "passage": {
-      "texts": [
-        {
-          "text": "Hallo zusammen,\nmorgen haben wir [1] Unterricht in Raum 12, wir sind in Raum 5. Bitte [2] pünktlich, wir beginnen um 9 Uhr. [3] bitte euer Buch und ein Heft mit. Lernt auch die Wörter auf Seite 30. Wir lesen dann zusammen einen Text. Um 10.30 Uhr machen wir [4] Pause. Am Freitag gehen wir nach dem Kurs zusammen ins Café. [5] kommt mit?\nBis morgen\nEure Lehrerin Petra Schulz"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-text-grammar-0010-1",
-        "stem": "",
-        "choices": [
-          "kein",
-          "nicht",
-          "keinen"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "Unterricht is masculine and without an article; in the accusative it is negated with \"keinen\".",
-          "hr": "Unterricht je muškog roda i bez člana; u akuzativu se niječe s \"keinen\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-kein"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0010-2",
-        "stem": "",
-        "choices": [
-          "seid",
-          "sind",
-          "ist"
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "The teacher speaks to the group (ihr); the imperative of sein is \"seid\".",
-          "hr": "Učiteljica se obraća grupi (ihr); imperativ glagola sein je \"seid\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-imperative"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0010-3",
-        "stem": "",
-        "choices": [
-          "Bringen",
-          "Bringst",
-          "Bringt"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "Imperative for ihr: \"Bringt ... mit!\" (\"euer Buch\" shows it is ihr).",
-          "hr": "Imperativ za ihr: \"Bringt ... mit!\" (\"euer Buch\" pokazuje da je ihr)."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-imperative"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0010-4",
-        "stem": "",
-        "choices": [
-          "eine",
-          "einen",
-          "ein"
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "Pause is feminine, so the accusative is \"eine Pause\".",
-          "hr": "Pause je ženskog roda, pa je akuzativ \"eine Pause\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-accusative-articles"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0010-5",
-        "stem": "",
-        "choices": [
-          "Wo",
-          "Wer",
-          "Was"
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "The question asks about people: \"Wer kommt mit?\".",
-          "hr": "Pitanje je o osobama: \"Wer kommt mit?\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-w-questions"
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-text-grammar-0011",
-    "section": "grammar",
-    "type": "text-grammar",
-    "passage": {
-      "texts": [
-        {
-          "text": "Hallo! Ich bin Luca, 28 Jahre alt, und komme aus Italien. Jetzt wohne ich in Stuttgart. Meine Hobbys sind Musik, Sport und Kochen. Ich spiele gern Gitarre. Am liebsten [1] ich Musik aus Brasilien. Ich spiele auch gern Fußball, aber mein Freund hat oft [2] Zeit. [3] du auch gern Fußball? Dann schreib mir! Ich habe am Dienstag und [4] Donnerstag Zeit. Nach dem Sport [5] wir auch zusammen kochen!"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-text-grammar-0011-1",
-        "stem": "",
-        "choices": [
-          "hören",
-          "höre",
-          "hörst"
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "After \"Am liebsten\" the verb comes second, and with ich it ends in -e: \"höre ich\".",
-          "hr": "Nakon \"Am liebsten\" glagol dolazi na drugo mjesto, a uz ich završava na -e: \"höre ich\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-gern"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0011-2",
-        "stem": "",
-        "choices": [
-          "kein",
-          "keinen",
-          "keine"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "Zeit is feminine: \"keine Zeit\".",
-          "hr": "Zeit je ženskog roda: \"keine Zeit\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-kein"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0011-3",
-        "stem": "",
-        "choices": [
-          "Spielst",
-          "Spielt",
-          "Spiele"
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "Yes/no question with du: \"Spielst du ...?\".",
-          "hr": "Pitanje da/ne uz du: \"Spielst du ...?\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-yes-no-questions"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0011-4",
-        "stem": "",
-        "choices": [
-          "am",
-          "um",
-          "im"
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "Days take \"am\": \"am Donnerstag\".",
-          "hr": "Dani idu s \"am\": \"am Donnerstag\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-time-prepositions"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0011-5",
-        "stem": "",
-        "choices": [
-          "kann",
-          "könnt",
-          "können"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "With wir: \"wir können\". \"könnt\" is the ihr form.",
-          "hr": "Uz wir: \"wir können\". \"könnt\" je oblik za ihr."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-modal-koennen-muessen"
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-text-grammar-0012",
-    "section": "grammar",
-    "type": "text-grammar",
-    "passage": {
-      "texts": [
-        {
-          "text": "Hallo Martin,\nich komme heute erst um 19 Uhr nach Hause. Kannst du bitte [1]? Wir brauchen Milch, Eier, Brot und [2] Kilo Tomaten. Wir haben auch [3] Kaffee mehr. Die Kinder möchten heute Abend Spaghetti essen. Bitte kauf auch Käse. [4] Tochter Emma isst Spaghetti am liebsten mit Käse. Der Supermarkt ist bis 21 Uhr offen. Das Geld liegt auf dem Tisch. Danke! Ich liebe [5]!\nSabine"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-text-grammar-0012-1",
-        "stem": "",
-        "choices": [
-          "einkaufen",
-          "kaufen ein",
-          "einkaufst"
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "After the modal kannst the infinitive goes to the end as one word: \"einkaufen\".",
-          "hr": "Nakon modalnog glagola kannst infinitiv ide na kraj kao jedna riječ: \"einkaufen\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-separable"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0012-2",
-        "stem": "",
-        "choices": [
-          "eine",
-          "einen",
-          "ein"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "Kilo is neuter (das Kilo): \"ein Kilo\".",
-          "hr": "Kilo je srednjeg roda (das Kilo): \"ein Kilo\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-accusative-articles"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0012-3",
-        "stem": "",
-        "choices": [
-          "nicht",
-          "keinen",
-          "kein"
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "Kaffee is masculine; in the accusative: \"keinen Kaffee mehr\".",
-          "hr": "Kaffee je muškog roda; u akuzativu: \"keinen Kaffee mehr\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-kein"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0012-4",
-        "stem": "",
-        "choices": [
-          "Unser",
-          "Unsere",
-          "Unseren"
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "Tochter is feminine and the subject: \"Unsere Tochter\".",
-          "hr": "Tochter je ženskog roda i subjekt: \"Unsere Tochter\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-possessives"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0012-5",
-        "stem": "",
-        "choices": [
-          "dich",
-          "dir",
-          "du"
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "lieben takes the accusative: \"Ich liebe dich\".",
-          "hr": "lieben traži akuzativ: \"Ich liebe dich\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-accusative-pronouns"
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-text-grammar-0013",
-    "section": "grammar",
-    "type": "text-grammar",
-    "passage": {
-      "texts": [
-        {
-          "text": "Liebe Mama, lieber Papa,\nich habe jetzt eine neue Arbeit! Ich arbeite in einem Hotel in Wien. Die Arbeit ist interessant, aber ich [1] sehr früh aufstehen. Mein Bus [2] schon um halb sechs. Ich fange um sechs Uhr [3] und arbeite bis 14 Uhr. Meine Kollegen sind sehr nett. Eine Kollegin kommt aus Bosnien, [4] spricht auch Kroatisch! Am Wochenende muss ich nicht arbeiten. Dann besuche ich [5].\nEuer Dario"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-text-grammar-0013-1",
-        "stem": "",
-        "choices": [
-          "musst",
-          "muss",
-          "müssen"
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "With ich: \"ich muss\"; the infinitive \"aufstehen\" goes to the end.",
-          "hr": "Uz ich: \"ich muss\"; infinitiv \"aufstehen\" ide na kraj."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-modal-koennen-muessen"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0013-2",
-        "stem": "",
-        "choices": [
-          "fahrt",
-          "fahren",
-          "fährt"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "fahren changes a to ä with er/sie/es: \"der Bus fährt\".",
-          "hr": "fahren mijenja a u ä uz er/sie/es: \"der Bus fährt\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-stem-change"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0013-3",
-        "stem": "",
-        "choices": [
-          "an",
-          "auf",
-          "ab"
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "The verb is anfangen: \"Ich fange ... an\".",
-          "hr": "Glagol je anfangen: \"Ich fange ... an\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-separable"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0013-4",
-        "stem": "",
-        "choices": [
-          "er",
-          "sie",
-          "ihr"
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "The word refers to \"eine Kollegin\", so it is \"sie\" with \"spricht\".",
-          "hr": "Riječ se odnosi na \"eine Kollegin\", pa je \"sie\" uz \"spricht\"."
-        }
-      },
-      {
-        "id": "a1-text-grammar-0013-5",
-        "stem": "",
-        "choices": [
-          "euch",
-          "ihr",
-          "eure"
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "besuchen takes the accusative; for ihr that is \"euch\".",
-          "hr": "besuchen traži akuzativ; za ihr to je \"euch\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-accusative-pronouns"
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-text-grammar-0014",
-    "section": "grammar",
-    "type": "text-grammar",
-    "passage": {
-      "texts": [
-        {
-          "text": "Sehr geehrte Damen und Herren,\nhaben Sie vom 4. bis 7. August ein Zimmer frei? Wir sind drei Personen: mein Mann, ich und [1] Sohn. Er ist acht Jahre alt und [2] sehr gern. Hat das Hotel ein Schwimmbad? Wir [3] mit dem Auto. Ist das Hotel weit vom Bahnhof? Bitte schreiben Sie mir auch den Preis für [4] Nacht. [5] man im Hotel auch zu Abend essen?\nMit freundlichen Grüßen\nSamira Haddad"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-text-grammar-0014-1",
-        "stem": "",
-        "choices": [
-          "unser",
-          "unsere",
-          "unseren"
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "Sohn is masculine and nominative here: \"unser Sohn\".",
-          "hr": "Sohn je muškog roda i ovdje u nominativu: \"unser Sohn\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-possessives"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0014-2",
-        "stem": "",
-        "choices": [
-          "schwimmen",
-          "schwimmst",
-          "schwimmt"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "The subject is er, so the verb ends in -t: \"er schwimmt\".",
-          "hr": "Subjekt je er, pa glagol završava na -t: \"er schwimmt\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-present-regular"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0014-3",
-        "stem": "",
-        "choices": [
-          "komme",
-          "kommen",
-          "kommt"
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "With wir: \"wir kommen\".",
-          "hr": "Uz wir: \"wir kommen\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-present-regular"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0014-4",
-        "stem": "",
-        "choices": [
-          "einen",
-          "ein",
-          "eine"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "Nacht is feminine: \"für eine Nacht\" (für takes the accusative).",
-          "hr": "Nacht je ženskog roda: \"für eine Nacht\" (für traži akuzativ)."
-        }
-      },
-      {
-        "id": "a1-text-grammar-0014-5",
-        "stem": "",
-        "choices": [
-          "Kann",
-          "Können",
-          "Kannst"
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "man goes with the third person singular: \"Kann man ...?\".",
-          "hr": "man ide uz treće lice jednine: \"Kann man ...?\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-man"
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-text-grammar-0015",
-    "section": "grammar",
-    "type": "text-grammar",
-    "passage": {
-      "texts": [
-        {
-          "text": "Guten Tag, Herr Klein,\nich wohne in der Bahnhofstraße 14, Wohnung 7. Leider ist [1] Dusche im Bad kaputt. Es gibt seit Montag [2] warmes Wasser. Ich habe zwei kleine Kinder, das ist ein Problem. [3] Sie morgen Zeit? Ich arbeite am Vormittag, aber ab 15 Uhr [4] ich zu Hause. Sie können [5] auch anrufen. Meine Nummer ist 0151 4433226. Vielen Dank!\nFreundliche Grüße\nAgnieszka Wójcik"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-text-grammar-0015-1",
-        "stem": "",
-        "choices": [
-          "der",
-          "die",
-          "das"
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "Dusche is feminine: \"die Dusche\".",
-          "hr": "Dusche je ženskog roda: \"die Dusche\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-gender-definite"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0015-2",
-        "stem": "",
-        "choices": [
-          "nicht",
-          "keine",
-          "kein"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "Wasser is neuter and has no article here, so it is negated with \"kein\": \"kein warmes Wasser\".",
-          "hr": "Wasser je srednjeg roda i ovdje je bez člana, pa se niječe s \"kein\": \"kein warmes Wasser\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-kein"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0015-3",
-        "stem": "",
-        "choices": [
-          "Haben",
-          "Hast",
-          "Habt"
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "With the polite Sie: \"Haben Sie Zeit?\".",
-          "hr": "Uz Sie iz poštovanja: \"Haben Sie Zeit?\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-haben"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0015-4",
-        "stem": "",
-        "choices": [
-          "habe",
-          "bin",
-          "ist"
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "\"zu Hause sein\", with ich: \"bin ich\".",
-          "hr": "\"zu Hause sein\", uz ich: \"bin ich\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-sein"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0015-5",
-        "stem": "",
-        "choices": [
-          "mir",
-          "ich",
-          "mich"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "anrufen takes the accusative: \"Sie können mich anrufen\".",
-          "hr": "anrufen traži akuzativ: \"Sie können mich anrufen\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-accusative-pronouns"
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-text-grammar-0016",
-    "section": "grammar",
-    "type": "text-grammar",
-    "passage": {
-      "texts": [
-        {
-          "text": "Wo ich wohne\nIch heiße Aylin und wohne in Bremen. In meiner Straße [1] es viele kleine Cafés und zwei Supermärkte. Am Samstag gibt es einen Markt. Dort [2] man Obst und Gemüse kaufen. Nicht weit von meiner Wohnung ist auch [3] Park. Da spiele ich oft mit meinen Kindern. Die Schule ist nicht weit, die Kinder gehen zu Fuß. Ich fahre mit dem Fahrrad [4] Arbeit, ich brauche nur zehn Minuten. Ich wohne sehr gern hier, [5] es ist schön und grün."
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-text-grammar-0016-1",
-        "stem": "",
-        "choices": [
-          "sind",
-          "gibt",
-          "haben"
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "For \"there are\" German uses \"es gibt\": \"In meiner Straße gibt es ...\".",
-          "hr": "Za \"ima/postoji\" njemački koristi \"es gibt\": \"In meiner Straße gibt es ...\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-es-gibt"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0016-2",
-        "stem": "",
-        "choices": [
-          "können",
-          "kannst",
-          "kann"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "man goes with the third person singular: \"man kann\".",
-          "hr": "man ide uz treće lice jednine: \"man kann\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-man"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0016-3",
-        "stem": "",
-        "choices": [
-          "ein",
-          "einen",
-          "eine"
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "Park is masculine and the subject here (nominative): \"ein Park\".",
-          "hr": "Park je muškog roda i ovdje je subjekt (nominativ): \"ein Park\"."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-indefinite"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0016-4",
-        "stem": "",
-        "choices": [
-          "zum",
-          "nach",
-          "zur"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "Going to work: \"zur Arbeit\" (zu + der, because it is die Arbeit).",
-          "hr": "Na posao: \"zur Arbeit\" (zu + der, jer je die Arbeit)."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-place-in-nach-zu"
-        }
-      },
-      {
-        "id": "a1-text-grammar-0016-5",
-        "stem": "",
-        "choices": [
-          "aber",
-          "denn",
-          "oder"
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "\"denn\" gives the reason: I like living here because it is nice and green.",
-          "hr": "\"denn\" daje razlog: rado živim ovdje jer je lijepo i zeleno."
-        },
-        "tests": {
-          "grammar": "de-grammar-en:a1-und-aber-oder"
-        }
-      }
-    ]
-  }
+	{
+		"id": "a1-text-grammar-0001",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Oma,\nviele Grüße aus Split! Wir sind jetzt [1] Kroatien, und das Wetter ist super. Jeden Tag scheint die Sonne. Unser Hotel ist klein, [2] sehr schön. Am Morgen gehen wir schwimmen, und am Abend essen wir Fisch. Mein Bruder Felix [3] jeden Tag ein Eis. Gestern [4] wir ein Museum besucht. Am Samstag fahren wir wieder nach Hause. Ich rufe [5] am Sonntag an.\nDeine Anna"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0001-1",
+				"stem": "",
+				"choices": [
+					"nach",
+					"in",
+					"zu"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "With sein (where?) we use \"in\": \"in Kroatien\". \"nach Kroatien\" answers \"where to?\".",
+					"hr": "Uz \"sein\" (gdje?) stoji \"in\": \"in Kroatien\". \"nach Kroatien\" odgovara na pitanje \"kamo?\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-place-in-nach-zu"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0001-2",
+				"stem": "",
+				"choices": [
+					"aber",
+					"denn",
+					"oder"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"aber\" joins two contrasting ideas: small, but very nice.",
+					"hr": "\"aber\" povezuje suprotne misli: malen, ali vrlo lijep."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-und-aber-oder"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0001-3",
+				"stem": "",
+				"choices": [
+					"esst",
+					"essen",
+					"isst"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "essen changes e to i: \"er isst\". \"esst\" is the ihr form.",
+					"hr": "Glagol essen mijenja e u i: \"er isst\". \"esst\" je oblik za ihr."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-stem-change"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0001-4",
+				"stem": "",
+				"choices": [
+					"sind",
+					"habt",
+					"haben"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "besuchen forms the Perfekt with haben, and the subject is wir: \"wir haben ... besucht\".",
+					"hr": "besuchen tvori Perfekt s haben, a subjekt je wir: \"wir haben ... besucht\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-perfekt-haben"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0001-5",
+				"stem": "",
+				"choices": [
+					"dich",
+					"dir",
+					"du"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "anrufen takes the accusative: \"Ich rufe dich an\".",
+					"hr": "anrufen traži akuzativ: \"Ich rufe dich an\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-accusative-pronouns"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0002",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo, ich [1] Mehmet Yılmaz und komme aus der Türkei. Ich bin 34 Jahre alt und wohne jetzt in Köln. Ich bin verheiratet und habe [2] Tochter. Sie heißt Elif und ist sechs. Meine Frau arbeitet in einem Büro. Ich bin Koch [3] arbeite in einem Restaurant. [4] Wochenende gehe ich gern schwimmen. Deutsch ist schwer, aber ich lerne jeden Tag. Ich [5] bald gut Deutsch sprechen."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0002-1",
+				"stem": "",
+				"choices": [
+					"heiße",
+					"heißt",
+					"heißen"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "With ich the verb ends in -e: \"ich heiße\".",
+					"hr": "Uz ich glagol završava na -e: \"ich heiße\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-present-regular"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0002-2",
+				"stem": "",
+				"choices": [
+					"ein",
+					"einen",
+					"eine"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Tochter is feminine, so the accusative stays \"eine\": \"Ich habe eine Tochter\".",
+					"hr": "Tochter je ženskog roda, pa akuzativ ostaje \"eine\": \"Ich habe eine Tochter\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-accusative-articles"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0002-3",
+				"stem": "",
+				"choices": [
+					"und",
+					"oder",
+					"sondern"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"und\" adds a second fact: I am a cook and work in a restaurant. \"sondern\" needs a \"nicht\" before it.",
+					"hr": "\"und\" dodaje drugu činjenicu: kuhar sam i radim u restoranu. \"sondern\" traži \"nicht\" ispred."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-und-aber-oder"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0002-4",
+				"stem": "",
+				"choices": [
+					"Im",
+					"Am",
+					"Um"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Days and the weekend take \"am\": \"am Wochenende\".",
+					"hr": "Dani i vikend idu s \"am\": \"am Wochenende\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-time-prepositions"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0002-5",
+				"stem": "",
+				"choices": [
+					"möchten",
+					"möchtest",
+					"möchte"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "With ich: \"ich möchte\". The infinitive \"sprechen\" goes to the end.",
+					"hr": "Uz ich: \"ich möchte\". Infinitiv \"sprechen\" ide na kraj."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-moechten"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0003",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo Lea,\nam Sonntag habe ich Geburtstag, und ich feiere mit Freunden im Park. [1] du Zeit? Wir treffen uns [2] 15 Uhr am Eingang vom Stadtpark. Ich kaufe Brötchen und Obst, und meine Schwester macht [3] Kuchen. Kannst du bitte Wasser und Saft kaufen? Mein Freund Paolo kommt auch, du kennst [4] schon. Bitte ruf mich bis Freitag [5].\nLiebe Grüße\nSara"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0003-1",
+				"stem": "",
+				"choices": [
+					"Hat",
+					"Hast",
+					"Habt"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "With du: \"Hast du Zeit?\". \"Hat\" goes with er/sie/es.",
+					"hr": "Uz du: \"Hast du Zeit?\". \"Hat\" ide uz er/sie/es."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-haben"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0003-2",
+				"stem": "",
+				"choices": [
+					"um",
+					"am",
+					"im"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Clock times take \"um\": \"um 15 Uhr\".",
+					"hr": "Uz sat stoji \"um\": \"um 15 Uhr\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-time-prepositions"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0003-3",
+				"stem": "",
+				"choices": [
+					"einen",
+					"ein",
+					"eine"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Kuchen is masculine (der Kuchen); in the accusative it is \"einen Kuchen\".",
+					"hr": "Kuchen je muškog roda (der Kuchen); u akuzativu je \"einen Kuchen\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-accusative-articles"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0003-4",
+				"stem": "",
+				"choices": [
+					"er",
+					"ihm",
+					"ihn"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "kennen takes the accusative; for Paolo (er) that is \"ihn\".",
+					"hr": "kennen traži akuzativ; za Paola (er) to je \"ihn\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-accusative-pronouns"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0003-5",
+				"stem": "",
+				"choices": [
+					"auf",
+					"an",
+					"mit"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The verb is anrufen; in the sentence \"an\" goes to the end: \"ruf mich ... an\".",
+					"hr": "Glagol je anrufen; u rečenici \"an\" ide na kraj: \"ruf mich ... an\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-separable"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0004",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Frau Becker,\nich fahre morgen für zwei Wochen [1] Polen, denn meine Mutter hat Geburtstag. Können Sie bitte meine Post aus dem Briefkasten nehmen? Ich bekomme jeden Tag viele Briefe. Ich gebe [2] heute Abend den Schlüssel. Am 15. Mai [3] ich wieder zu Hause. Vielen Dank! Das ist sehr nett von Ihnen. Ich [4] Ihnen Schokolade aus Polen mit. Hier ist auch [5] Telefonnummer: 0176 2345891.\nViele Grüße\nTomasz Nowak"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0004-1",
+				"stem": "",
+				"choices": [
+					"in",
+					"zu",
+					"nach"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Where to, with a country without an article: \"nach Polen\".",
+					"hr": "Kamo, uz državu bez člana: \"nach Polen\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-place-in-nach-zu"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0004-2",
+				"stem": "",
+				"choices": [
+					"Ihnen",
+					"Sie",
+					"Ihr"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "geben needs a dative for the person: \"Ich gebe Ihnen den Schlüssel\".",
+					"hr": "geben traži dativ za osobu: \"Ich gebe Ihnen den Schlüssel\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-dative-pronouns"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0004-3",
+				"stem": "",
+				"choices": [
+					"habe",
+					"ist",
+					"bin"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"zu Hause sein\": with ich it is \"bin\".",
+					"hr": "\"zu Hause sein\": uz ich je \"bin\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-sein"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0004-4",
+				"stem": "",
+				"choices": [
+					"bringt",
+					"bringe",
+					"bringen"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The subject is ich, so the verb ends in -e: \"Ich bringe ... mit\".",
+					"hr": "Subjekt je ich, pa glagol završava na -e: \"Ich bringe ... mit\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-present-regular"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0004-5",
+				"stem": "",
+				"choices": [
+					"meine",
+					"mein",
+					"meinen"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Telefonnummer is feminine: \"meine Telefonnummer\".",
+					"hr": "Telefonnummer je ženskog roda: \"meine Telefonnummer\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-possessives"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0005",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Montag, 3. März\nHeute war ein langer Tag. Ich [1] um sechs Uhr aufgestanden. Dann habe ich schnell einen Kaffee [2] und bin mit dem Bus zur Arbeit gefahren. Im Büro hatte ich viele Termine. Mittags habe ich mit Jana in einem Café gegessen. Meine Kollegin [3] krank, und ich hatte noch mehr Arbeit. Um 18 Uhr bin ich nach Hause [4]. Ich war sehr müde und habe [5] gekocht. Ich habe nur ein Brot gegessen."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0005-1",
+				"stem": "",
+				"choices": [
+					"habe",
+					"bin",
+					"hat"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "aufstehen forms the Perfekt with sein: \"Ich bin aufgestanden\".",
+					"hr": "aufstehen tvori Perfekt sa sein: \"Ich bin aufgestanden\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-perfekt-sein"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0005-2",
+				"stem": "",
+				"choices": [
+					"getrinkt",
+					"trinken",
+					"getrunken"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "trinken is irregular: the Partizip II is \"getrunken\".",
+					"hr": "trinken je nepravilan glagol: Partizip II je \"getrunken\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-partizip"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0005-3",
+				"stem": "",
+				"choices": [
+					"war",
+					"hatte",
+					"waren"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"krank sein\" in the past: \"meine Kollegin war krank\". \"waren\" is plural.",
+					"hr": "\"krank sein\" u prošlosti: \"meine Kollegin war krank\". \"waren\" je množina."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-war-hatte"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0005-4",
+				"stem": "",
+				"choices": [
+					"kommen",
+					"gekommen",
+					"gekommt"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "kommen is irregular: \"Ich bin nach Hause gekommen\".",
+					"hr": "kommen je nepravilan glagol: \"Ich bin nach Hause gekommen\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-partizip"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0005-5",
+				"stem": "",
+				"choices": [
+					"kein",
+					"nicht",
+					"keine"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A verb is negated with \"nicht\": \"habe nicht gekocht\". \"kein\" goes with nouns.",
+					"hr": "Glagol se niječe s \"nicht\": \"habe nicht gekocht\". \"kein\" ide uz imenice."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-nicht"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0006",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Sehr geehrte Damen und Herren,\nmein Name ist Ivana Horvat. Ich komme [1] Kroatien und wohne seit März in Hamburg. Ich möchte gern einen Deutschkurs [2]. Ich spreche schon ein bisschen Deutsch, [3] ich verstehe noch nicht viel. Ich arbeite am Vormittag und kann nur am Abend. [4] es einen Kurs am Abend? Was kostet der Kurs? Bitte schreiben Sie [5] eine E-Mail.\nMit freundlichen Grüßen\nIvana Horvat"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0006-1",
+				"stem": "",
+				"choices": [
+					"von",
+					"aus",
+					"nach"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Where from, for a country: \"aus Kroatien\".",
+					"hr": "Odakle, za državu: \"aus Kroatien\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-place-in-nach-zu"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0006-2",
+				"stem": "",
+				"choices": [
+					"mache",
+					"gemacht",
+					"machen"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After möchte the infinitive goes to the end: \"möchte ... machen\".",
+					"hr": "Nakon möchte infinitiv ide na kraj: \"möchte ... machen\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-moechten"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0006-3",
+				"stem": "",
+				"choices": [
+					"denn",
+					"aber",
+					"oder"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"aber\" shows the contrast: I speak a little, but I do not understand much yet.",
+					"hr": "\"aber\" pokazuje suprotnost: govorim malo, ali još ne razumijem puno."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-und-aber-oder"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0006-4",
+				"stem": "",
+				"choices": [
+					"Sind",
+					"Haben",
+					"Gibt"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "To ask \"is there?\" German uses \"Gibt es ...?\" with the accusative: \"einen Kurs\".",
+					"hr": "Za \"ima li?\" njemački koristi \"Gibt es ...?\" s akuzativom: \"einen Kurs\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-es-gibt"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0006-5",
+				"stem": "",
+				"choices": [
+					"mich",
+					"mir",
+					"ich"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "schreiben takes a dative for the person: \"Schreiben Sie mir\".",
+					"hr": "schreiben traži dativ za osobu: \"Schreiben Sie mir\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-dative-pronouns"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0007",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ich heiße Leyla und wohne mit meinem Mann in Leipzig. Unsere Wohnung hat drei Zimmer, eine Küche und [1] Bad. [2] Küche ist klein, aber schön. Im Wohnzimmer gibt es ein Sofa und [3] großen Tisch. Dort essen wir am Abend. Wir haben auch einen Balkon. Im Sommer sitzen wir oft draußen. Es gibt hier [4] Garten, das finde ich schade. Die Wohnung ist nicht so teuer. Wir [5] 650 Euro im Monat."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0007-1",
+				"stem": "",
+				"choices": [
+					"einen",
+					"ein",
+					"eine"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Bad is neuter (das Bad), so the accusative is \"ein Bad\".",
+					"hr": "Bad je srednjeg roda (das Bad), pa je akuzativ \"ein Bad\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-accusative-articles"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0007-2",
+				"stem": "",
+				"choices": [
+					"Der",
+					"Das",
+					"Die"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Küche is feminine: \"die Küche\".",
+					"hr": "Küche je ženskog roda: \"die Küche\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-gender-definite"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0007-3",
+				"stem": "",
+				"choices": [
+					"einen",
+					"ein",
+					"einem"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "After \"es gibt\" comes the accusative; Tisch is masculine: \"einen großen Tisch\".",
+					"hr": "Nakon \"es gibt\" dolazi akuzativ; Tisch je muškog roda: \"einen großen Tisch\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-es-gibt"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0007-4",
+				"stem": "",
+				"choices": [
+					"nicht",
+					"kein",
+					"keinen"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "A noun is negated with \"kein\"; Garten is masculine accusative: \"keinen Garten\".",
+					"hr": "Imenica se niječe s \"kein\"; Garten je muški rod u akuzativu: \"keinen Garten\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-kein"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0007-5",
+				"stem": "",
+				"choices": [
+					"bezahlt",
+					"bezahlen",
+					"bezahle"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "With wir the verb ends in -en: \"wir bezahlen\".",
+					"hr": "Uz wir glagol završava na -en: \"wir bezahlen\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-present-regular"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0008",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi Jonas,\ntut mir leid, ich kann heute nicht ins Kino kommen. Ich bin krank. Heute Morgen [1] ich beim Arzt. Er sagt, ich muss zwei Tage im Bett bleiben. Meine Schwester [2] mir Tee und Suppe. [3] du am Freitag Zeit? Dann gehen wir zusammen ins Kino. Der Film ist noch bis Sonntag im Kino. Oder [4] du lieber am Samstag gehen? Schreib [5] bitte!\nBis bald\nMarco"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0008-1",
+				"stem": "",
+				"choices": [
+					"war",
+					"hatte",
+					"waren"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"beim Arzt sein\" in the past, with ich: \"ich war\".",
+					"hr": "\"beim Arzt sein\" u prošlosti, uz ich: \"ich war\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-war-hatte"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0008-2",
+				"stem": "",
+				"choices": [
+					"bringen",
+					"bringst",
+					"bringt"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The subject is \"meine Schwester\" (sie), so the verb ends in -t: \"bringt\".",
+					"hr": "Subjekt je \"meine Schwester\" (sie), pa glagol završava na -t: \"bringt\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-present-regular"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0008-3",
+				"stem": "",
+				"choices": [
+					"Hast",
+					"Bist",
+					"Hat"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Zeit haben\", with du: \"Hast du Zeit?\".",
+					"hr": "\"Zeit haben\", uz du: \"Hast du Zeit?\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-haben"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0008-4",
+				"stem": "",
+				"choices": [
+					"willst",
+					"will",
+					"wollen"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "wollen with du: \"du willst\"; the infinitive \"gehen\" goes to the end.",
+					"hr": "wollen uz du: \"du willst\"; infinitiv \"gehen\" ide na kraj."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-modal-koennen-muessen"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0008-5",
+				"stem": "",
+				"choices": [
+					"mich",
+					"ich",
+					"mir"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "schreiben takes a dative for the person: \"Schreib mir\".",
+					"hr": "schreiben traži dativ za osobu: \"Schreib mir\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-dative-pronouns"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0009",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Katja,\nwie geht es [1]? Ich hatte ein tolles Wochenende! Am Samstag [2] ich mit meinem Freund nach München gefahren. Wir haben dort seine Eltern besucht. Seine Mutter hat einen Kuchen [3], er war sehr lecker. Am Abend waren wir in einem Konzert. Am Sonntag sind wir ins Museum [4]. Leider [5] es kalt, und es hat geregnet. Aber es war schön.\nViele Grüße\nNadia"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0009-1",
+				"stem": "",
+				"choices": [
+					"dich",
+					"dir",
+					"du"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The phrase is \"Wie geht es dir?\" with the dative.",
+					"hr": "Izraz je \"Wie geht es dir?\" s dativom."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-dative-pronouns"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0009-2",
+				"stem": "",
+				"choices": [
+					"habe",
+					"hat",
+					"bin"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "fahren forms the Perfekt with sein: \"ich bin ... gefahren\".",
+					"hr": "fahren tvori Perfekt sa sein: \"ich bin ... gefahren\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-perfekt-sein"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0009-3",
+				"stem": "",
+				"choices": [
+					"gemacht",
+					"machen",
+					"gemachen"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "machen is regular: the Partizip II is \"gemacht\".",
+					"hr": "machen je pravilan glagol: Partizip II je \"gemacht\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-partizip"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0009-4",
+				"stem": "",
+				"choices": [
+					"gehen",
+					"gegangen",
+					"gegeht"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "gehen is irregular: \"wir sind ... gegangen\".",
+					"hr": "gehen je nepravilan glagol: \"wir sind ... gegangen\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-partizip"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0009-5",
+				"stem": "",
+				"choices": [
+					"hatte",
+					"waren",
+					"war"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The weather in the past: \"es war kalt\". \"waren\" is plural.",
+					"hr": "Vrijeme u prošlosti: \"es war kalt\". \"waren\" je množina."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-war-hatte"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0010",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo zusammen,\nmorgen schreiben wir [1] Test, wir lesen und sprechen nur. Bitte [2] pünktlich, wir beginnen um 9 Uhr. [3] bitte euer Buch und ein Heft mit. Lernt auch die Wörter auf Seite 30. Wir lesen dann zusammen einen Text. Um 10.30 Uhr machen wir [4] Pause. Am Freitag gehen wir nach dem Kurs zusammen ins Café. [5] kommt mit?\nBis morgen\nEure Lehrerin Petra Schulz"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0010-1",
+				"stem": "",
+				"choices": [
+					"kein",
+					"nicht",
+					"keinen"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Test is masculine (der Test); in the accusative it is negated with \"keinen\": \"keinen Test\".",
+					"hr": "Test je muškog roda (der Test); u akuzativu se niječe s \"keinen\": \"keinen Test\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-kein"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0010-2",
+				"stem": "",
+				"choices": [
+					"seid",
+					"sind",
+					"ist"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The teacher speaks to the group (ihr); the imperative of sein is \"seid\".",
+					"hr": "Učiteljica se obraća grupi (ihr); imperativ glagola sein je \"seid\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-imperative"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0010-3",
+				"stem": "",
+				"choices": [
+					"Bringen",
+					"Bringst",
+					"Bringt"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Imperative for ihr: \"Bringt ... mit!\" (\"euer Buch\" shows it is ihr).",
+					"hr": "Imperativ za ihr: \"Bringt ... mit!\" (\"euer Buch\" pokazuje da je ihr)."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-imperative"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0010-4",
+				"stem": "",
+				"choices": [
+					"eine",
+					"einen",
+					"ein"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Pause is feminine, so the accusative is \"eine Pause\".",
+					"hr": "Pause je ženskog roda, pa je akuzativ \"eine Pause\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-accusative-articles"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0010-5",
+				"stem": "",
+				"choices": [
+					"Wo",
+					"Wer",
+					"Was"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The question asks about people: \"Wer kommt mit?\".",
+					"hr": "Pitanje je o osobama: \"Wer kommt mit?\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-w-questions"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0011",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo! Ich bin Luca, 28 Jahre alt, und komme aus Italien. Jetzt wohne ich in Stuttgart. Meine Hobbys sind Musik, Sport und Kochen. Ich spiele gern Gitarre. Am liebsten [1] ich Musik aus Brasilien. Ich spiele auch gern Fußball, aber mein Freund hat oft [2] Zeit. [3] du auch gern Fußball? Dann schreib mir! Ich habe am Dienstag und [4] Donnerstag Zeit. Nach dem Sport [5] wir auch zusammen kochen!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0011-1",
+				"stem": "",
+				"choices": [
+					"hören",
+					"höre",
+					"hörst"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "After \"Am liebsten\" the verb comes second, and with ich it ends in -e: \"höre ich\".",
+					"hr": "Nakon \"Am liebsten\" glagol dolazi na drugo mjesto, a uz ich završava na -e: \"höre ich\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-gern"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0011-2",
+				"stem": "",
+				"choices": [
+					"kein",
+					"keinen",
+					"keine"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Zeit is feminine: \"keine Zeit\".",
+					"hr": "Zeit je ženskog roda: \"keine Zeit\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-kein"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0011-3",
+				"stem": "",
+				"choices": [
+					"Spielst",
+					"Spielt",
+					"Spiele"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Yes/no question with du: \"Spielst du ...?\".",
+					"hr": "Pitanje da/ne uz du: \"Spielst du ...?\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-yes-no-questions"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0011-4",
+				"stem": "",
+				"choices": [
+					"am",
+					"um",
+					"im"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Days take \"am\": \"am Donnerstag\".",
+					"hr": "Dani idu s \"am\": \"am Donnerstag\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-time-prepositions"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0011-5",
+				"stem": "",
+				"choices": [
+					"kann",
+					"könnt",
+					"können"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "With wir: \"wir können\". \"könnt\" is the ihr form.",
+					"hr": "Uz wir: \"wir können\". \"könnt\" je oblik za ihr."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-modal-koennen-muessen"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0012",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo Martin,\nich komme heute erst um 19 Uhr nach Hause. Kannst du bitte [1]? Wir brauchen Milch, Eier, Brot und [2] Kilo Tomaten. Wir haben auch [3] Kaffee mehr. Die Kinder möchten heute Abend Spaghetti essen. Bitte kauf auch Käse. [4] Tochter Emma isst Spaghetti am liebsten mit Käse. Der Supermarkt ist bis 21 Uhr offen. Das Geld liegt auf dem Tisch. Danke! Ich liebe [5]!\nSabine"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0012-1",
+				"stem": "",
+				"choices": [
+					"einkaufen",
+					"kaufen ein",
+					"einkaufst"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "After the modal kannst the infinitive goes to the end as one word: \"einkaufen\".",
+					"hr": "Nakon modalnog glagola kannst infinitiv ide na kraj kao jedna riječ: \"einkaufen\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-separable"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0012-2",
+				"stem": "",
+				"choices": [
+					"eine",
+					"einen",
+					"ein"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Kilo is neuter (das Kilo): \"ein Kilo\".",
+					"hr": "Kilo je srednjeg roda (das Kilo): \"ein Kilo\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-accusative-articles"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0012-3",
+				"stem": "",
+				"choices": [
+					"nicht",
+					"keinen",
+					"kein"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Kaffee is masculine; in the accusative: \"keinen Kaffee mehr\".",
+					"hr": "Kaffee je muškog roda; u akuzativu: \"keinen Kaffee mehr\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-kein"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0012-4",
+				"stem": "",
+				"choices": [
+					"Unser",
+					"Unsere",
+					"Unseren"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Tochter is feminine and the subject: \"Unsere Tochter\".",
+					"hr": "Tochter je ženskog roda i subjekt: \"Unsere Tochter\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-possessives"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0012-5",
+				"stem": "",
+				"choices": [
+					"dich",
+					"dir",
+					"du"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "lieben takes the accusative: \"Ich liebe dich\".",
+					"hr": "lieben traži akuzativ: \"Ich liebe dich\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-accusative-pronouns"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0013",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Mama, lieber Papa,\nich habe jetzt eine neue Arbeit! Ich arbeite in einem Hotel in Wien. Die Arbeit ist interessant, aber ich [1] sehr früh aufstehen. Mein Bus [2] schon um halb sechs. Ich fange um sechs Uhr [3] und arbeite bis 14 Uhr. Meine Kollegen sind sehr nett. Eine Kollegin kommt aus Zagreb, [4] spricht auch Kroatisch! Am Wochenende muss ich nicht arbeiten. Dann besuche ich [5].\nEuer Dario"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0013-1",
+				"stem": "",
+				"choices": [
+					"musst",
+					"muss",
+					"müssen"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "With ich: \"ich muss\"; the infinitive \"aufstehen\" goes to the end.",
+					"hr": "Uz ich: \"ich muss\"; infinitiv \"aufstehen\" ide na kraj."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-modal-koennen-muessen"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0013-2",
+				"stem": "",
+				"choices": [
+					"fahrt",
+					"fahren",
+					"fährt"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "fahren changes a to ä with er/sie/es: \"der Bus fährt\".",
+					"hr": "fahren mijenja a u ä uz er/sie/es: \"der Bus fährt\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-stem-change"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0013-3",
+				"stem": "",
+				"choices": [
+					"an",
+					"auf",
+					"ab"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The verb is anfangen: \"Ich fange ... an\".",
+					"hr": "Glagol je anfangen: \"Ich fange ... an\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-separable"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0013-4",
+				"stem": "",
+				"choices": [
+					"er",
+					"sie",
+					"ihr"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The word refers to \"eine Kollegin\", so it is \"sie\" with \"spricht\".",
+					"hr": "Riječ se odnosi na \"eine Kollegin\", pa je \"sie\" uz \"spricht\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-sein"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0013-5",
+				"stem": "",
+				"choices": [
+					"euch",
+					"ihr",
+					"eure"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "besuchen takes the accusative; for ihr that is \"euch\".",
+					"hr": "besuchen traži akuzativ; za ihr to je \"euch\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-accusative-pronouns"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0014",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Sehr geehrte Damen und Herren,\nhaben Sie vom 4. bis 7. August ein Zimmer frei? Wir sind drei Personen: mein Mann, ich und [1] Sohn. Er ist acht Jahre alt und [2] sehr gern. Hat das Hotel ein Schwimmbad? Wir [3] mit dem Auto. Hat das Hotel auch einen Parkplatz? Bitte schreiben Sie mir auch den Preis für [4] Nacht. [5] man im Hotel auch zu Abend essen?\nMit freundlichen Grüßen\nSamira Haddad"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0014-1",
+				"stem": "",
+				"choices": [
+					"unser",
+					"unsere",
+					"unseren"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Sohn is masculine and nominative here: \"unser Sohn\".",
+					"hr": "Sohn je muškog roda i ovdje u nominativu: \"unser Sohn\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-possessives"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0014-2",
+				"stem": "",
+				"choices": [
+					"schwimmen",
+					"schwimmst",
+					"schwimmt"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The subject is er, so the verb ends in -t: \"er schwimmt\".",
+					"hr": "Subjekt je er, pa glagol završava na -t: \"er schwimmt\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-present-regular"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0014-3",
+				"stem": "",
+				"choices": [
+					"komme",
+					"kommen",
+					"kommt"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "With wir: \"wir kommen\".",
+					"hr": "Uz wir: \"wir kommen\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-present-regular"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0014-4",
+				"stem": "",
+				"choices": [
+					"einen",
+					"ein",
+					"eine"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Nacht is feminine: \"für eine Nacht\" (für takes the accusative).",
+					"hr": "Nacht je ženskog roda: \"für eine Nacht\" (für traži akuzativ)."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-accusative-articles"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0014-5",
+				"stem": "",
+				"choices": [
+					"Kann",
+					"Können",
+					"Kannst"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "man goes with the third person singular: \"Kann man ...?\".",
+					"hr": "man ide uz treće lice jednine: \"Kann man ...?\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-man"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0015",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Guten Tag, Herr Klein,\nich wohne in der Bahnhofstraße 14, Wohnung 7. Leider ist [1] Dusche im Bad kaputt. Es gibt seit Montag [2] warmes Wasser. Ich habe zwei kleine Kinder, das ist ein Problem. [3] Sie morgen Zeit? Ich arbeite am Vormittag, aber ab 15 Uhr [4] ich zu Hause. Sie können [5] auch anrufen. Meine Nummer ist 0151 4433226. Vielen Dank!\nFreundliche Grüße\nAgnieszka Wójcik"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0015-1",
+				"stem": "",
+				"choices": [
+					"der",
+					"die",
+					"das"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Dusche is feminine: \"die Dusche\".",
+					"hr": "Dusche je ženskog roda: \"die Dusche\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-gender-definite"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0015-2",
+				"stem": "",
+				"choices": [
+					"nicht",
+					"keine",
+					"kein"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Wasser is neuter and has no article here, so it is negated with \"kein\": \"kein warmes Wasser\".",
+					"hr": "Wasser je srednjeg roda i ovdje je bez člana, pa se niječe s \"kein\": \"kein warmes Wasser\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-kein"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0015-3",
+				"stem": "",
+				"choices": [
+					"Haben",
+					"Hast",
+					"Habt"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "With the polite Sie: \"Haben Sie Zeit?\".",
+					"hr": "Uz Sie iz poštovanja: \"Haben Sie Zeit?\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-haben"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0015-4",
+				"stem": "",
+				"choices": [
+					"habe",
+					"bin",
+					"ist"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"zu Hause sein\", with ich: \"bin ich\".",
+					"hr": "\"zu Hause sein\", uz ich: \"bin ich\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-sein"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0015-5",
+				"stem": "",
+				"choices": [
+					"mir",
+					"ich",
+					"mich"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "anrufen takes the accusative: \"Sie können mich anrufen\".",
+					"hr": "anrufen traži akuzativ: \"Sie können mich anrufen\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-accusative-pronouns"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0016",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Wo ich wohne\nIch heiße Aylin und wohne in Bremen. In meiner Straße [1] es viele kleine Cafés und zwei Supermärkte. Am Samstag ist hier ein Markt. Dort [2] man Obst und Gemüse kaufen. Nicht weit von meiner Wohnung ist auch [3] Park. Da spiele ich oft mit meinen Kindern. Die Schule ist nicht weit, die Kinder gehen zu Fuß. Ich fahre mit dem Fahrrad [4] Arbeit, ich brauche nur zehn Minuten. Ich wohne sehr gern hier, [5] es ist schön und grün."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0016-1",
+				"stem": "",
+				"choices": [
+					"sind",
+					"gibt",
+					"haben"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "For \"there are\" German uses \"es gibt\": \"In meiner Straße gibt es ...\".",
+					"hr": "Za \"ima/postoji\" njemački koristi \"es gibt\": \"In meiner Straße gibt es ...\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-es-gibt"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0016-2",
+				"stem": "",
+				"choices": [
+					"können",
+					"kannst",
+					"kann"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "man goes with the third person singular: \"man kann\".",
+					"hr": "man ide uz treće lice jednine: \"man kann\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-man"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0016-3",
+				"stem": "",
+				"choices": [
+					"ein",
+					"einen",
+					"eine"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Park is masculine and the subject here (nominative): \"ein Park\".",
+					"hr": "Park je muškog roda i ovdje je subjekt (nominativ): \"ein Park\"."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-indefinite"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0016-4",
+				"stem": "",
+				"choices": [
+					"zum",
+					"nach",
+					"zur"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Going to work: \"zur Arbeit\" (zu + der, because it is die Arbeit).",
+					"hr": "Na posao: \"zur Arbeit\" (zu + der, jer je die Arbeit)."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-place-in-nach-zu"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0016-5",
+				"stem": "",
+				"choices": [
+					"aber",
+					"denn",
+					"oder"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"denn\" gives the reason: I like living here because it is nice and green.",
+					"hr": "\"denn\" daje razlog: rado živim ovdje jer je lijepo i zeleno."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a1-und-aber-oder"
+				}
+			}
+		]
+	}
 ]

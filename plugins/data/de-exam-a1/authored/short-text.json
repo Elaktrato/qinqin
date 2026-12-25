@@ -1,1598 +1,1598 @@
 [
-  {
-    "id": "a1-short-text-0001",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Hallo Mama,\nich bin noch in der Schule. Wir haben heute Sport bis 15 Uhr. Danach gehe ich mit Jonas in die Bibliothek. Um 18 Uhr bin ich zu Hause.\nLiebe Grüße\nMia"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0001-1",
-        "stem": "Wann ist Mia zu Hause?",
-        "choices": [
-          "um 16 Uhr",
-          "um 18 Uhr",
-          "um 15 Uhr"
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "Mia writes: \"Um 18 Uhr bin ich zu Hause.\" Sport ends at 15:00.",
-          "hr": "Mia piše: \"Um 18 Uhr bin ich zu Hause.\" Sport završava u 15 sati."
-        }
-      },
-      {
-        "id": "a1-short-text-0001-2",
-        "stem": "Wohin geht Mia nach dem Sport?",
-        "choices": [
-          "in die Bibliothek",
-          "nach Hause",
-          "zu Jonas nach Hause"
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "After sport she goes \"mit Jonas in die Bibliothek\", not to Jonas's home.",
-          "hr": "Nakon sporta ide \"mit Jonas in die Bibliothek\", a ne Jonasu kući."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0002",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Praxis Dr. Yilmaz\n\nLiebe Patienten,\nvom 3. bis 14. August ist die Praxis geschlossen. Bitte gehen Sie in dieser Zeit zu Dr. Becker, Gartenstraße 12. Ab Montag, 17. August, sind wir wieder für Sie da."
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0002-1",
-        "stem": "Wohin gehen die Patienten vom 3. bis 14. August?",
-        "choices": [
-          "zu Dr. Becker",
-          "zu Dr. Yilmaz",
-          "ins Krankenhaus"
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "The notice says: \"Bitte gehen Sie in dieser Zeit zu Dr. Becker.\" Dr. Yilmaz's practice is closed.",
-          "hr": "Na obavijesti piše: \"Bitte gehen Sie in dieser Zeit zu Dr. Becker.\" Ordinacija dr. Yilmaz je zatvorena."
-        }
-      },
-      {
-        "id": "a1-short-text-0002-2",
-        "stem": "Wann ist die Praxis wieder offen?",
-        "choices": [
-          "am 3. August",
-          "am 14. August",
-          "am 17. August"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "\"Ab Montag, 17. August, sind wir wieder für Sie da.\" Until the 14th it is closed.",
-          "hr": "\"Ab Montag, 17. August, sind wir wieder für Sie da.\" Do 14. kolovoza je zatvorena."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0003",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Verkaufe Fahrrad!\nDas Fahrrad ist blau und fünf Jahre alt, aber noch sehr gut. Preis: 80 Euro. Ich verkaufe auch einen Tisch für 15 Euro. Bitte rufen Sie nach 17 Uhr an: 0176 445921.\nAgnieszka"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0003-1",
-        "stem": "Wie viel kostet das Fahrrad?",
-        "choices": [
-          "80 Euro",
-          "95 Euro",
-          "15 Euro"
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "\"Preis: 80 Euro.\" The 15 euros are for the table.",
-          "hr": "\"Preis: 80 Euro.\" Petnaest eura stoji stol."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0004",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Lieber Tarik,\nich bin heute Abend beim Yoga. Im Kühlschrank ist Suppe, du musst sie nur warm machen. Bitte kauf noch Brot und Milch, der Supermarkt ist bis 20 Uhr offen. Danke!\nDeine Selin"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0004-1",
-        "stem": "Tarik soll …",
-        "choices": [
-          "Suppe kaufen.",
-          "Brot und Milch kaufen.",
-          "zum Yoga gehen."
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "Selin writes: \"Bitte kauf noch Brot und Milch.\" The soup is already in the fridge.",
-          "hr": "Selin piše: \"Bitte kauf noch Brot und Milch.\" Juha je već u hladnjaku."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0005",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Hallo Frau Schneider,\nich bin krank und kann morgen nicht in den Deutschkurs kommen. Ich habe Fieber und gehe heute zum Arzt. Können Sie mir bitte die Hausaufgaben schicken? Vielen Dank!\nViele Grüße\nIvana Marić"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0005-1",
-        "stem": "Warum kommt Ivana morgen nicht in den Kurs?",
-        "choices": [
-          "Sie ist krank.",
-          "Sie muss arbeiten.",
-          "Sie hat keine Zeit."
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "\"Ich bin krank\" and she has a fever.",
-          "hr": "\"Ich bin krank\" – bolesna je i ima temperaturu."
-        }
-      },
-      {
-        "id": "a1-short-text-0005-2",
-        "stem": "Frau Schneider soll …",
-        "choices": [
-          "Ivana anrufen.",
-          "die Hausaufgaben schicken.",
-          "zum Arzt gehen."
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "Ivana asks: \"Können Sie mir bitte die Hausaufgaben schicken?\" Ivana herself goes to the doctor.",
-          "hr": "Ivana pita: \"Können Sie mir bitte die Hausaufgaben schicken?\" Liječniku ide sama Ivana."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0006",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Schwimmbad am Park\n\nÖffnungszeiten:\nMontag bis Freitag: 7 bis 21 Uhr\nSamstag und Sonntag: 9 bis 18 Uhr\nDienstag ab 18 Uhr: nur für Frauen\n\nKinder unter 6 Jahren: Eintritt frei"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0006-1",
-        "stem": "Wann ist das Schwimmbad am Sonntag offen?",
-        "choices": [
-          "ab 18 Uhr",
-          "von 7 bis 21 Uhr",
-          "von 9 bis 18 Uhr"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "On Saturday and Sunday it is open \"9 bis 18 Uhr\". 7 to 21 is Monday to Friday.",
-          "hr": "Subotom i nedjeljom radi \"9 bis 18 Uhr\". Od 7 do 21 je od ponedjeljka do petka."
-        }
-      },
-      {
-        "id": "a1-short-text-0006-2",
-        "stem": "Wer muss nichts bezahlen?",
-        "choices": [
-          "alle am Samstag",
-          "Frauen am Dienstag",
-          "Kinder unter 6 Jahren"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "\"Kinder unter 6 Jahren: Eintritt frei\" – free entry means they pay nothing. Tuesday evening is only for women, but not free.",
-          "hr": "\"Kinder unter 6 Jahren: Eintritt frei\" – ulaz je besplatan. Utorkom navečer bazen je samo za žene, ali nije besplatan."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0007",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Hallo Herr Wolf, hier ist Lisa von Auto Brandt. Ihr Auto ist fertig. Sie können es heute bis 18 Uhr oder morgen ab 8 Uhr abholen. Das kostet 240 Euro. Sie können auch mit Karte bezahlen. Tschüss!"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0007-1",
-        "stem": "Herr Wolf soll …",
-        "choices": [
-          "sein Auto morgen bringen.",
-          "um 8 Uhr anrufen.",
-          "sein Auto abholen."
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "The car is ready: \"Sie können es heute … oder morgen ab 8 Uhr abholen.\"",
-          "hr": "Auto je gotovo: \"Sie können es heute … oder morgen ab 8 Uhr abholen.\""
-        }
-      },
-      {
-        "id": "a1-short-text-0007-2",
-        "stem": "Wie viel muss Herr Wolf bezahlen?",
-        "choices": [
-          "204 Euro",
-          "240 Euro",
-          "180 Euro"
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "\"Das kostet 240 Euro\" (zweihundertvierzig).",
-          "hr": "\"Das kostet 240 Euro\" (dvjesto četrdeset)."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0008",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Hi Paula,\ndas Kino um 20 Uhr ist leider voll. Es gibt noch Karten für 22:15 Uhr, aber das ist mir zu spät. Wollen wir am Samstag um 17 Uhr gehen? Dann kaufe ich die Karten online.\nBen"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0008-1",
-        "stem": "Wann möchte Ben ins Kino gehen?",
-        "choices": [
-          "heute um 22:15 Uhr",
-          "am Samstag um 17 Uhr",
-          "heute um 20 Uhr"
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "Ben asks: \"Wollen wir am Samstag um 17 Uhr gehen?\" 20:00 is full and 22:15 is too late for him.",
-          "hr": "Ben pita: \"Wollen wir am Samstag um 17 Uhr gehen?\" U 20 sati je puno, a 22:15 mu je prekasno."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0009",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Liebe Nachbarn,\nam Mittwoch, 12. März, kommt von 8 bis 12 Uhr ein Techniker. Er repariert die Fenster in allen Wohnungen. Bitte bleiben Sie zu Hause oder geben Sie Ihren Schlüssel bei Familie Kaya im 2. Stock ab.\nIhre Hausverwaltung"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0009-1",
-        "stem": "Was macht der Techniker am 12. März?",
-        "choices": [
-          "Er bringt neue Schlüssel.",
-          "Er repariert die Fenster.",
-          "Er repariert die Heizung."
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "\"Er repariert die Fenster in allen Wohnungen.\"",
-          "hr": "\"Er repariert die Fenster in allen Wohnungen.\" – popravlja prozore."
-        }
-      },
-      {
-        "id": "a1-short-text-0009-2",
-        "stem": "Wo kann man den Schlüssel abgeben?",
-        "choices": [
-          "beim Techniker",
-          "im 1. Stock",
-          "bei Familie Kaya"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "\"… geben Sie Ihren Schlüssel bei Familie Kaya im 2. Stock ab.\"",
-          "hr": "\"… geben Sie Ihren Schlüssel bei Familie Kaya im 2. Stock ab.\" – ključ se ostavlja kod obitelji Kaya."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0010",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Liebe Ana,\nwir sind jetzt seit drei Tagen in Hamburg. Das Wetter ist nicht so gut, es regnet viel. Aber gestern waren wir im Museum und heute fahren wir mit dem Schiff. Am Freitag fahren wir mit dem Zug zurück nach München.\nBis bald!\nMarko"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0010-1",
-        "stem": "Wie ist das Wetter in Hamburg?",
-        "choices": [
-          "Es regnet viel.",
-          "Es ist sonnig.",
-          "Es ist sehr warm."
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "Marko writes: \"Das Wetter ist nicht so gut, es regnet viel.\"",
-          "hr": "Marko piše: \"Das Wetter ist nicht so gut, es regnet viel.\" – puno pada kiša."
-        }
-      },
-      {
-        "id": "a1-short-text-0010-2",
-        "stem": "Wie fährt Marko nach München zurück?",
-        "choices": [
-          "mit dem Schiff",
-          "mit dem Zug",
-          "mit dem Auto"
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "\"Am Freitag fahren wir mit dem Zug zurück nach München.\" The ship trip is today in Hamburg.",
-          "hr": "\"Am Freitag fahren wir mit dem Zug zurück nach München.\" Brodom se voze danas u Hamburgu."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0011",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Bäckerei Hofmann\n\nLiebe Kunden,\nwir suchen eine Verkäuferin oder einen Verkäufer für Samstag und Sonntag, 6 bis 12 Uhr. Möchten Sie bei uns arbeiten? Dann sprechen Sie bitte mit Frau Hofmann oder schreiben Sie eine E-Mail an info@baeckerei-hofmann.de."
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0011-1",
-        "stem": "Wann ist die Arbeit?",
-        "choices": [
-          "am Wochenende",
-          "von Montag bis Freitag",
-          "am Nachmittag"
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "The job is \"für Samstag und Sonntag\", that is the weekend, from 6 to 12 in the morning.",
-          "hr": "Posao je \"für Samstag und Sonntag\", dakle vikendom, od 6 do 12 sati ujutro."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0012",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Papa, ich habe meine Sporttasche zu Hause vergessen! Sie ist in meinem Zimmer, neben dem Schrank. Kannst du sie bitte bis 10 Uhr in die Schule bringen? Ich warte vor der Tür. Danke!\nEmil"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0012-1",
-        "stem": "Wo ist die Sporttasche?",
-        "choices": [
-          "vor der Tür",
-          "in der Schule",
-          "in Emils Zimmer"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "\"Sie ist in meinem Zimmer, neben dem Schrank.\" Emil waits in front of the school door.",
-          "hr": "\"Sie ist in meinem Zimmer, neben dem Schrank.\" Emil čeka ispred školskih vrata."
-        }
-      },
-      {
-        "id": "a1-short-text-0012-2",
-        "stem": "Papa soll die Tasche …",
-        "choices": [
-          "nach 10 Uhr bringen.",
-          "bis 10 Uhr bringen.",
-          "morgen bringen."
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "Emil asks: \"Kannst du sie bitte bis 10 Uhr in die Schule bringen?\"",
-          "hr": "Emil pita: \"Kannst du sie bitte bis 10 Uhr in die Schule bringen?\" – do 10 sati."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0013",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Hallo zusammen,\nich werde 30 und möchte das mit euch feiern! Die Party ist am Samstag, 8. Juni, ab 19 Uhr bei mir im Garten. Bitte bringt etwas zu trinken mit, ich mache Pizza. Schreibt mir bis Mittwoch: Kommt ihr?\nLuca"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0013-1",
-        "stem": "Was sollen Lucas Freunde mitbringen?",
-        "choices": [
-          "einen Kuchen",
-          "Pizza",
-          "Getränke"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "\"Bitte bringt etwas zu trinken mit\" – something to drink. Luca makes the pizza himself.",
-          "hr": "\"Bitte bringt etwas zu trinken mit\" – nešto za piće. Pizzu radi sam Luca."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0014",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Sprachschule Lingua\n\nAchtung! Der Abendkurs A1.2 ist ab nächster Woche nicht mehr in Raum 4, sondern in Raum 11 im ersten Stock. Die Zeit bleibt gleich: Montag und Donnerstag, 18 bis 19:30 Uhr."
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0014-1",
-        "stem": "Wo ist der Kurs ab nächster Woche?",
-        "choices": [
-          "in Raum 11",
-          "in Raum 18",
-          "in Raum 4"
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "\"… nicht mehr in Raum 4, sondern in Raum 11.\"",
-          "hr": "\"… nicht mehr in Raum 4, sondern in Raum 11.\" – od idućeg tjedna u učionici 11."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0015",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Hallo Herr Nowak,\nmein Zug kommt leider 40 Minuten zu spät. Ich bin erst um 9:30 Uhr im Büro. Bitte sagen Sie das auch Frau Klein. Die Papiere für den Termin um 10 Uhr sind auf meinem Tisch.\nGruß\nSabine Roth"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0015-1",
-        "stem": "Wann ist Sabine im Büro?",
-        "choices": [
-          "um 9:40 Uhr",
-          "um 10 Uhr",
-          "um 9:30 Uhr"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "\"Ich bin erst um 9:30 Uhr im Büro.\" The train is 40 minutes late; the appointment is at 10.",
-          "hr": "\"Ich bin erst um 9:30 Uhr im Büro.\" Vlak kasni 40 minuta, a termin je u 10."
-        }
-      },
-      {
-        "id": "a1-short-text-0015-2",
-        "stem": "Wo sind die Papiere?",
-        "choices": [
-          "bei Herrn Nowak",
-          "im Zug",
-          "auf Sabines Tisch"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "\"Die Papiere sind auf meinem Tisch\" – on Sabine's desk.",
-          "hr": "\"Die Papiere sind auf meinem Tisch\" – na Sabininu stolu."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0016",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Katze weg!\nUnsere Katze Mimi ist seit Sonntag nicht mehr zu Hause. Sie ist klein und schwarz und hat weiße Füße. Haben Sie sie gesehen? Bitte rufen Sie an: 0151 287366 (Familie Hassan). Danke!"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0016-1",
-        "stem": "Wie sieht Mimi aus?",
-        "choices": [
-          "klein und schwarz",
-          "schwarz mit weißem Kopf",
-          "groß und weiß"
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "\"Sie ist klein und schwarz und hat weiße Füße\" – white feet, not a white head.",
-          "hr": "\"Sie ist klein und schwarz und hat weiße Füße\" – bijele šape, a ne bijelu glavu."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0017",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Schuhe Demir\n\nLiebe Kundinnen und Kunden,\nab 1. November finden Sie uns nicht mehr in der Kirchstraße, sondern in der Bahnhofstraße 5, direkt neben der Post. Am 1. November ist bei uns alles 10 Prozent billiger."
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0017-1",
-        "stem": "Wo ist das Geschäft ab 1. November?",
-        "choices": [
-          "in der Bahnhofstraße",
-          "in der Kirchstraße",
-          "in der Post"
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "\"… nicht mehr in der Kirchstraße, sondern in der Bahnhofstraße 5\" – next to the post office, not in it.",
-          "hr": "\"… nicht mehr in der Kirchstraße, sondern in der Bahnhofstraße 5\" – pokraj pošte, a ne u njoj."
-        }
-      },
-      {
-        "id": "a1-short-text-0017-2",
-        "stem": "Was gibt es am 1. November?",
-        "choices": [
-          "Alle Kunden bekommen Schuhe.",
-          "Das Geschäft ist geschlossen.",
-          "Alles ist billiger."
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "\"Am 1. November ist bei uns alles 10 Prozent billiger.\"",
-          "hr": "\"Am 1. November ist bei uns alles 10 Prozent billiger.\" – sve je jeftinije."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0018",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Hey Lukas,\nich gehe heute um 18 Uhr ins Fitnessstudio. Kommst du mit? Ich kann dich mit dem Auto abholen. Bitte schreib mir bis 17 Uhr.\nDario"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0018-1",
-        "stem": "Was möchte Dario heute machen?",
-        "choices": [
-          "Lukas besuchen",
-          "Auto fahren lernen",
-          "Sport machen"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "Dario goes \"ins Fitnessstudio\", to the gym, so he wants to do sport. He only picks Lukas up by car.",
-          "hr": "Dario ide \"ins Fitnessstudio\", u teretanu, dakle želi vježbati. Lukasa samo dolazi pokupiti autom."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0019",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Zimmer 112 – Anmeldung\n\nHeute nur bis 12 Uhr geöffnet!\nAm Nachmittag gehen Sie bitte in Zimmer 108 im Erdgeschoss. Bitte bringen Sie Ihren Pass und ein Foto mit. Danke!"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0019-1",
-        "stem": "Wohin geht man heute um 14 Uhr?",
-        "choices": [
-          "in Zimmer 108",
-          "in Zimmer 112",
-          "in Zimmer 12"
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "Room 112 is open only until 12. \"Am Nachmittag gehen Sie bitte in Zimmer 108.\"",
-          "hr": "Soba 112 radi samo do 12. \"Am Nachmittag gehen Sie bitte in Zimmer 108.\""
-        }
-      },
-      {
-        "id": "a1-short-text-0019-2",
-        "stem": "Was muss man mitbringen?",
-        "choices": [
-          "einen Pass und ein Foto",
-          "nur einen Pass",
-          "nur ein Foto"
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "\"Bitte bringen Sie Ihren Pass und ein Foto mit\" – both.",
-          "hr": "\"Bitte bringen Sie Ihren Pass und ein Foto mit\" – oboje."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0020",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Sehr geehrte Damen und Herren,\nich möchte für Freitag, den 21. Februar, um 19:30 Uhr einen Tisch für sechs Personen reservieren. Haben Sie auch einen Kinderstuhl? Wir bringen ein Baby mit.\nMit freundlichen Grüßen\nElena Rossi"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0020-1",
-        "stem": "Für wie viele Personen möchte Frau Rossi einen Tisch?",
-        "choices": [
-          "für sechs Personen",
-          "für zwei Personen",
-          "für sieben Personen"
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "She wants \"einen Tisch für sechs Personen\".",
-          "hr": "Želi \"einen Tisch für sechs Personen\" – stol za šest osoba."
-        }
-      },
-      {
-        "id": "a1-short-text-0020-2",
-        "stem": "Was möchte Frau Rossi noch?",
-        "choices": [
-          "einen Kinderstuhl",
-          "einen zweiten Tisch",
-          "ein Taxi"
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "\"Haben Sie auch einen Kinderstuhl? Wir bringen ein Baby mit.\"",
-          "hr": "\"Haben Sie auch einen Kinderstuhl? Wir bringen ein Baby mit.\" – treba dječju stolicu."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0021",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Achtung!\nDer Aufzug ist bis Freitag kaputt. Bitte nehmen Sie die Treppe. Sie brauchen Hilfe mit Ihren Taschen? Dann rufen Sie bitte Herrn Schulz an, Telefon 345621. Er hilft gern.\nIhre Hausverwaltung"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0021-1",
-        "stem": "Bis wann ist der Aufzug kaputt?",
-        "choices": [
-          "bis Montag",
-          "bis heute Abend",
-          "bis Freitag"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "\"Der Aufzug ist bis Freitag kaputt.\"",
-          "hr": "\"Der Aufzug ist bis Freitag kaputt.\" – dizalo ne radi do petka."
-        }
-      },
-      {
-        "id": "a1-short-text-0021-2",
-        "stem": "Wer hilft mit den Taschen?",
-        "choices": [
-          "ein Techniker",
-          "Herr Schulz",
-          "die Hausverwaltung"
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "\"… rufen Sie bitte Herrn Schulz an … Er hilft gern.\"",
-          "hr": "\"… rufen Sie bitte Herrn Schulz an … Er hilft gern.\" – pomaže gospodin Schulz."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0022",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Guten Tag, Frau Petrović, hier ist die Praxis Dr. Lang. Ihr Termin am Donnerstag um 10 Uhr geht leider nicht. Können Sie am Freitag um 11:30 Uhr kommen? Bitte rufen Sie uns kurz zurück. Danke und auf Wiederhören!"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0022-1",
-        "stem": "Wann soll Frau Petrović jetzt kommen?",
-        "choices": [
-          "am Donnerstag um 10 Uhr",
-          "am Freitag um 11:30 Uhr",
-          "am Freitag um 10 Uhr"
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "The old appointment on Thursday at 10 does not work; the new one is \"am Freitag um 11:30 Uhr\".",
-          "hr": "Stari termin u četvrtak u 10 ne može; novi je \"am Freitag um 11:30 Uhr\"."
-        }
-      },
-      {
-        "id": "a1-short-text-0022-2",
-        "stem": "Frau Petrović soll …",
-        "choices": [
-          "eine E-Mail schreiben.",
-          "die Praxis anrufen.",
-          "am Donnerstag kommen."
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "\"Bitte rufen Sie uns kurz zurück\" – she should call the practice back.",
-          "hr": "\"Bitte rufen Sie uns kurz zurück\" – treba nazvati ordinaciju."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0023",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Zimmer frei!\nIn unserer Wohnung in Köln ist ab März ein Zimmer frei. Es ist 14 Quadratmeter groß und kostet 390 Euro im Monat. Küche und Bad sind für alle. Wir sind zwei Studentinnen und suchen eine Frau.\nSchreib uns: zimmer-koeln@mail.de"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0023-1",
-        "stem": "Wie viel kostet das Zimmer?",
-        "choices": [
-          "340 Euro im Monat",
-          "309 Euro im Monat",
-          "390 Euro im Monat"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "\"… kostet 390 Euro im Monat\" (dreihundertneunzig).",
-          "hr": "\"… kostet 390 Euro im Monat\" (tristo devedeset)."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0024",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Liebe Eltern,\nam Dienstag fährt die Klasse 3b in den Zoo. Wir fahren um 8 Uhr mit dem Bus und sind um 14 Uhr wieder an der Schule. Bitte geben Sie Ihrem Kind ein Essen und etwas zu trinken mit. Der Eintritt kostet 5 Euro.\nFrau Kovačević"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0024-1",
-        "stem": "Wann ist die Klasse wieder an der Schule?",
-        "choices": [
-          "um 14 Uhr",
-          "um 12 Uhr",
-          "um 8 Uhr"
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "\"… sind um 14 Uhr wieder an der Schule.\" 8:00 is when the bus leaves.",
-          "hr": "\"… sind um 14 Uhr wieder an der Schule.\" U 8 sati autobus polazi."
-        }
-      },
-      {
-        "id": "a1-short-text-0024-2",
-        "stem": "Was sollen die Kinder mitnehmen?",
-        "choices": [
-          "ihre Sportsachen",
-          "Bücher und Hefte",
-          "Essen und etwas zu trinken"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "\"Bitte geben Sie Ihrem Kind ein Essen und etwas zu trinken mit.\"",
-          "hr": "\"Bitte geben Sie Ihrem Kind ein Essen und etwas zu trinken mit.\" – hranu i piće."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0025",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Hotel Seeblick – Informationen\n\nFrühstück: 7 bis 10 Uhr im Restaurant, 1. Stock\nSauna: 16 bis 22 Uhr, im Keller\nWLAN: Es ist kostenlos. Das Passwort bekommen Sie an der Rezeption.\nWir wünschen Ihnen einen schönen Urlaub!"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0025-1",
-        "stem": "Wo gibt es Frühstück?",
-        "choices": [
-          "im Keller",
-          "an der Rezeption",
-          "im Restaurant im 1. Stock"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "\"Frühstück: 7 bis 10 Uhr im Restaurant, 1. Stock.\" The sauna is in the basement.",
-          "hr": "\"Frühstück: 7 bis 10 Uhr im Restaurant, 1. Stock.\" Sauna je u podrumu."
-        }
-      },
-      {
-        "id": "a1-short-text-0025-2",
-        "stem": "Wann ist die Sauna offen?",
-        "choices": [
-          "von 7 bis 10 Uhr",
-          "von 16 bis 22 Uhr",
-          "von 10 bis 16 Uhr"
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "\"Sauna: 16 bis 22 Uhr.\" 7 to 10 is breakfast time.",
-          "hr": "\"Sauna: 16 bis 22 Uhr.\" Od 7 do 10 je doručak."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0026",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Schatz,\nich bin im Supermarkt, aber es gibt keine Tomaten mehr. Soll ich Paprika kaufen? Oder gehe ich noch schnell zum Markt? Der Markt ist heute bis 13 Uhr offen. Bitte schreib schnell!\nKuss, Jana"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0026-1",
-        "stem": "Was gibt es im Supermarkt nicht mehr?",
-        "choices": [
-          "Paprika",
-          "Brot",
-          "Tomaten"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "\"… es gibt keine Tomaten mehr.\" She asks if she should buy peppers instead.",
-          "hr": "\"… es gibt keine Tomaten mehr.\" Pita treba li umjesto toga kupiti papriku."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0027",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Information\n\nVom 10. bis 20. Juli fährt die Linie 7 nicht zum Hauptbahnhof. Bitte fahren Sie mit der Linie 7 bis zur Haltestelle Rathaus und nehmen Sie dort die Linie 3. Danke!"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0027-1",
-        "stem": "Mit welcher Linie fährt man vom Rathaus zum Hauptbahnhof?",
-        "choices": [
-          "mit der Linie 7",
-          "mit der Linie 10",
-          "mit der Linie 3"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "\"… bis zur Haltestelle Rathaus und nehmen Sie dort die Linie 3.\" Line 7 does not go to the main station in July.",
-          "hr": "\"… bis zur Haltestelle Rathaus und nehmen Sie dort die Linie 3.\" Linija 7 u srpnju ne vozi do glavnog kolodvora."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0028",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Hallo Fatima,\nwir gehen heute um 12:30 Uhr essen, in das neue Restaurant am Markt: Tom, Lea und ich. Möchtest du mitkommen? Wir treffen uns unten am Eingang.\nGruß\nMehmet"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0028-1",
-        "stem": "Wo treffen sich die Kollegen?",
-        "choices": [
-          "im Restaurant",
-          "am Markt",
-          "unten am Eingang"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "\"Wir treffen uns unten am Eingang.\" The restaurant at the market is where they eat.",
-          "hr": "\"Wir treffen uns unten am Eingang.\" U restoranu na trgu samo jedu."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0029",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Hallo Frau Weber,\ndie Post hat heute ein Paket für Sie gebracht. Sie waren nicht zu Hause, darum habe ich es genommen. Sie können es heute ab 19 Uhr bei mir holen.\nViele Grüße\nKarin Lindner, 3. Stock"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0029-1",
-        "stem": "Wo ist das Paket jetzt?",
-        "choices": [
-          "bei Frau Lindner",
-          "bei Frau Weber",
-          "bei der Post"
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "The neighbour took it: \"darum habe ich es genommen\". Frau Weber can get it \"bei mir\", at Frau Lindner's.",
-          "hr": "Susjeda ga je uzela: \"darum habe ich es genommen\". Frau Weber ga može uzeti \"bei mir\", kod gospođe Lindner."
-        }
-      },
-      {
-        "id": "a1-short-text-0029-2",
-        "stem": "Wann kann Frau Weber das Paket holen?",
-        "choices": [
-          "heute ab 19 Uhr",
-          "morgen ab 19 Uhr",
-          "heute bis 19 Uhr"
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "\"Sie können es heute ab 19 Uhr bei mir holen\" – from 7 p.m., not until 7 p.m.",
-          "hr": "\"Sie können es heute ab 19 Uhr bei mir holen\" – od 19 sati, a ne do 19 sati."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0030",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Kochkurs für Anfänger\n\nLernen Sie italienisch kochen! Der Kurs ist jeden Mittwoch von 18 bis 21 Uhr in der Volkshochschule, Raum 2. Er hat sechs Termine und kostet 95 Euro. Anmeldung bis 15. Januar im Internet."
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0030-1",
-        "stem": "Wann ist der Kochkurs?",
-        "choices": [
-          "am Mittwochmorgen",
-          "am Mittwochabend",
-          "jeden Tag"
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "\"jeden Mittwoch von 18 bis 21 Uhr\" – on Wednesday evenings.",
-          "hr": "\"jeden Mittwoch von 18 bis 21 Uhr\" – srijedom navečer."
-        }
-      },
-      {
-        "id": "a1-short-text-0030-2",
-        "stem": "Wie viel kostet der Kurs?",
-        "choices": [
-          "95 Euro",
-          "59 Euro",
-          "6 Euro"
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "\"Er hat sechs Termine und kostet 95 Euro\" (fünfundneunzig). Six is the number of lessons.",
-          "hr": "\"Er hat sechs Termine und kostet 95 Euro\" (devedeset pet). Šest je broj termina."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0031",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Liebe Oma,\nvielen Dank für das schöne Buch! Ich lese es jeden Abend im Bett. Am Sonntag komme ich mit Mama zu dir. Wir bringen einen Kuchen mit. Machst du dann Kaffee?\nDein Leon"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0031-1",
-        "stem": "Was hat Leon von Oma bekommen?",
-        "choices": [
-          "ein Buch",
-          "einen Kuchen",
-          "Kaffee"
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "\"… vielen Dank für das schöne Buch!\" Leon and his mother bring the cake.",
-          "hr": "\"… vielen Dank für das schöne Buch!\" Kolač donose Leon i mama."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0032",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Fitnessstudio Aktiv\n\nAb 1. Mai neu: Yoga am Samstag um 10 Uhr!\nFür unsere Kunden ist der Kurs frei. Gäste bezahlen 8 Euro. Bitte bringen Sie ein Handtuch mit. Wasser bekommen Sie bei uns."
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0032-1",
-        "stem": "Was ist ab 1. Mai neu?",
-        "choices": [
-          "ein Yogakurs am Samstag",
-          "ein Yogakurs am Sonntag",
-          "ein Schwimmkurs am Samstag"
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "\"Ab 1. Mai neu: Yoga am Samstag um 10 Uhr!\"",
-          "hr": "\"Ab 1. Mai neu: Yoga am Samstag um 10 Uhr!\" – nov je tečaj joge subotom."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0033",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Stadtmuseum\n\nÖffnungszeiten: Dienstag bis Sonntag 10 bis 17 Uhr, Montag geschlossen\nEintritt: Erwachsene 7 Euro, Schüler und Studenten 4 Euro, Kinder bis 12 Jahre frei\nAm ersten Sonntag im Monat: Eintritt frei für alle!"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0033-1",
-        "stem": "Wie viel bezahlt eine Studentin an einem Dienstag?",
-        "choices": [
-          "nichts",
-          "4 Euro",
-          "7 Euro"
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "\"Schüler und Studenten 4 Euro.\" Entry is free for everyone only on the first Sunday of the month.",
-          "hr": "\"Schüler und Studenten 4 Euro.\" Ulaz je besplatan za sve samo prve nedjelje u mjesecu."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0034",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Hallo Herr Kraus,\nhier ist Nikola Babić aus Wohnung 4. In meinem Bad ist Wasser auf dem Boden. Ich glaube, die Dusche ist kaputt. Können Sie heute noch kommen? Ich bin bis 16 Uhr zu Hause.\nDanke!"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0034-1",
-        "stem": "Was ist kaputt?",
-        "choices": [
-          "die Waschmaschine",
-          "die Heizung",
-          "die Dusche"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "Nikola writes: \"Ich glaube, die Dusche ist kaputt.\"",
-          "hr": "Nikola piše: \"Ich glaube, die Dusche ist kaputt.\" – pokvaren je tuš."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0035",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Liebe Eltern,\nam Freitag ist unser Sommerfest im Kindergarten, von 15 bis 18 Uhr. Die Kinder singen und tanzen für Sie. Bitte bringen Sie einen Salat oder einen Kuchen mit. Würstchen und Getränke gibt es bei uns. Geschwister sind herzlich willkommen!"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0035-1",
-        "stem": "Was sollen die Eltern mitbringen?",
-        "choices": [
-          "einen Salat oder einen Kuchen",
-          "Würstchen",
-          "Getränke"
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "\"Bitte bringen Sie einen Salat oder einen Kuchen mit.\" Sausages and drinks are provided by the kindergarten.",
-          "hr": "\"Bitte bringen Sie einen Salat oder einen Kuchen mit.\" Kobasice i piće daje vrtić."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0036",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Café Sonne\n\nHeute ist Kuchentag!\nJedes Stück Kuchen nur 2 Euro, eine Tasse Kaffee 1,80 Euro.\nAb 15 Uhr gibt es auch Eis.\nMontags geschlossen."
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0036-1",
-        "stem": "Was kostet heute ein Stück Kuchen?",
-        "choices": [
-          "3,80 Euro",
-          "2 Euro",
-          "1,80 Euro"
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "\"Jedes Stück Kuchen nur 2 Euro.\" 1.80 is the price of a coffee.",
-          "hr": "\"Jedes Stück Kuchen nur 2 Euro.\" 1,80 eura stoji kava."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0037",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Hallo Sven,\nmein Flugzeug aus Istanbul ist pünktlich. Ich bin um 21:40 Uhr in Frankfurt. Kannst du mich am Flughafen abholen? Ich warte am Ausgang B. Sonst nehme ich ein Taxi.\nAyşe"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0037-1",
-        "stem": "Wo wartet Ayşe auf Sven?",
-        "choices": [
-          "am Bahnhof",
-          "am Ausgang B",
-          "in Istanbul"
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "\"Ich warte am Ausgang B\" at Frankfurt airport. Istanbul is where her plane comes from.",
-          "hr": "\"Ich warte am Ausgang B\" na frankfurtskoj zračnoj luci. Iz Istanbula dolazi njezin avion."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0038",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Wir suchen Sie!\n\nSupermarkt Frisch sucht Leute für die Kasse. Sie arbeiten 20 Stunden pro Woche, auch am Samstag. Sie sprechen gut Deutsch? Dann kommen Sie zu uns! Fragen Sie an der Information nach Herrn Ortiz."
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0038-1",
-        "stem": "Wie lange arbeitet man pro Woche?",
-        "choices": [
-          "40 Stunden",
-          "20 Stunden",
-          "12 Stunden"
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "\"Sie arbeiten 20 Stunden pro Woche.\"",
-          "hr": "\"Sie arbeiten 20 Stunden pro Woche.\" – 20 sati tjedno."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0039",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Hallo Hana,\nich heiße Jakob und lerne Japanisch. Ich bin 24 Jahre alt und wohne in Leipzig. Wir können uns jeden Dienstag im Café am Markt treffen: eine Stunde sprechen wir Deutsch, eine Stunde Japanisch. Hast du Zeit?\nJakob"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0039-1",
-        "stem": "Was möchte Jakob?",
-        "choices": [
-          "mit Hana ein Café öffnen",
-          "mit Hana Deutsch und Japanisch sprechen",
-          "mit Hana nach Japan fahren"
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "He suggests meeting in a café: \"eine Stunde sprechen wir Deutsch, eine Stunde Japanisch\".",
-          "hr": "Predlaže susret u kafiću: \"eine Stunde sprechen wir Deutsch, eine Stunde Japanisch\"."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0040",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Liebe Patientinnen und Patienten,\nbitte melden Sie sich zuerst an der Anmeldung an. Haben Sie Fieber oder Husten? Dann warten Sie bitte nicht hier, sondern in Zimmer 2. Vielen Dank!\nIhr Praxisteam"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0040-1",
-        "stem": "Wo warten Patienten mit Husten?",
-        "choices": [
-          "an der Anmeldung",
-          "hier im Wartezimmer",
-          "in Zimmer 2"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "\"Dann warten Sie bitte nicht hier, sondern in Zimmer 2.\" They only register at the desk first.",
-          "hr": "\"Dann warten Sie bitte nicht hier, sondern in Zimmer 2.\" Na prijavnici se samo prvo prijave."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0041",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Hallo Anna,\nich bin heute bei Oma. Kannst du bitte um 17 Uhr mit Bello spazieren gehen? Sein Essen ist im Schrank links. Er bekommt am Abend nur eine kleine Dose! Papa kommt um 20 Uhr nach Hause.\nKuss, Mama"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0041-1",
-        "stem": "Was soll Anna um 17 Uhr machen?",
-        "choices": [
-          "Papa abholen",
-          "mit dem Hund spazieren gehen",
-          "Oma besuchen"
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "Mama asks: \"Kannst du bitte um 17 Uhr mit Bello spazieren gehen?\" Bello is the dog; Mama herself is at Grandma's.",
-          "hr": "Mama pita: \"Kannst du bitte um 17 Uhr mit Bello spazieren gehen?\" Bello je pas; kod bake je sama mama."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0042",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Hallo ihr Lieben,\nviele Grüße aus Split! Das Wetter ist super, jeden Tag 30 Grad. Am Tag schwimmen wir viel im Meer und am Abend essen wir immer Fisch. Unser Hotel ist klein, aber sehr schön. Nächsten Samstag sind wir wieder zu Hause.\nEure Sandra und Kai"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0042-1",
-        "stem": "Was machen Sandra und Kai jeden Abend?",
-        "choices": [
-          "Sie gehen tanzen.",
-          "Sie essen Fisch.",
-          "Sie schwimmen im Meer."
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "\"… am Abend essen wir immer Fisch.\" They swim during the day.",
-          "hr": "\"… am Abend essen wir immer Fisch.\" Plivaju preko dana."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0043",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Stadtbibliothek\n\nVom 22. Dezember bis 2. Januar ist die Bibliothek geschlossen. Sie können Ihre Bücher in dieser Zeit in den Kasten neben der Tür legen. Ab 3. Januar sind wir wieder für Sie da.\nSchöne Feiertage!"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0043-1",
-        "stem": "Wann ist die Bibliothek wieder offen?",
-        "choices": [
-          "am 2. Januar",
-          "am 3. Januar",
-          "am 22. Dezember"
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "\"Ab 3. Januar sind wir wieder für Sie da.\" It is closed until 2 January.",
-          "hr": "\"Ab 3. Januar sind wir wieder für Sie da.\" Zatvorena je do 2. siječnja."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0044",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Babysitter gesucht!\nWir suchen für unsere zwei Kinder (3 und 6 Jahre) eine Babysitterin oder einen Babysitter, zweimal pro Woche am Nachmittag von 14 bis 18 Uhr. Wir bezahlen 13 Euro pro Stunde.\nFamilie Novak, Telefon 0160 9982145"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0044-1",
-        "stem": "Wann braucht Familie Novak einen Babysitter?",
-        "choices": [
-          "jeden Abend",
-          "zweimal pro Woche am Nachmittag",
-          "am Wochenende"
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "\"zweimal pro Woche am Nachmittag von 14 bis 18 Uhr\".",
-          "hr": "\"zweimal pro Woche am Nachmittag von 14 bis 18 Uhr\" – dvaput tjedno poslijepodne."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0045",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Hallo zusammen,\ndas Fußballtraining heute um 18 Uhr ist nicht auf dem Sportplatz. Es regnet zu viel. Wir spielen in der Halle der Goethe-Schule. Bitte bringt Hallenschuhe mit!\nTrainer Kemal"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0045-1",
-        "stem": "Wo ist das Training heute?",
-        "choices": [
-          "in der Halle der Goethe-Schule",
-          "auf dem Sportplatz",
-          "im Park"
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "\"Wir spielen in der Halle der Goethe-Schule\" – not on the sports field, because of the rain.",
-          "hr": "\"Wir spielen in der Halle der Goethe-Schule\" – ne na igralištu, zbog kiše."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0046",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Sehr geehrter Herr Al-Sayed,\nvielen Dank für Ihre E-Mail. Sie können die Wohnung am Dienstag um 17 Uhr sehen. Die Adresse ist Lindenweg 8, im 2. Stock. Bitte klingeln Sie bei „Brenner“.\nMit freundlichen Grüßen\nPetra Brenner"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0046-1",
-        "stem": "Wann kann Herr Al-Sayed die Wohnung sehen?",
-        "choices": [
-          "am Dienstag um 17 Uhr",
-          "am Dienstag um 8 Uhr",
-          "am Donnerstag um 17 Uhr"
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "\"Sie können die Wohnung am Dienstag um 17 Uhr sehen.\" 8 is the house number.",
-          "hr": "\"Sie können die Wohnung am Dienstag um 17 Uhr sehen.\" Osam je kućni broj."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0047",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Liebe Kunden,\nich bin nur kurz bei der Bank. In 15 Minuten bin ich wieder da. Pakete können Sie im Blumengeschäft links neben uns abgeben. Danke!\nGiulia, Papier Moretti"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0047-1",
-        "stem": "Wo kann man jetzt Pakete abgeben?",
-        "choices": [
-          "bei der Bank",
-          "bei Papier Moretti",
-          "im Blumengeschäft"
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "\"Pakete können Sie im Blumengeschäft links neben uns abgeben.\" Giulia's shop is closed for 15 minutes.",
-          "hr": "\"Pakete können Sie im Blumengeschäft links neben uns abgeben.\" Giulijina trgovina je zatvorena 15 minuta."
-        }
-      }
-    ]
-  },
-  {
-    "id": "a1-short-text-0048",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "Liebe Mira,\nvielen Dank für den schönen Pullover! Die Farbe gefällt mir sehr. Leider ist er mir zu klein: Ich brauche Größe L, nicht M. Hast du noch den Kassenzettel? Dann kann ich ihn im Geschäft tauschen.\nLiebe Grüße\nKatarzyna"
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "a1-short-text-0048-1",
-        "stem": "Was ist das Problem mit dem Pullover?",
-        "choices": [
-          "Die Farbe ist nicht schön.",
-          "Er ist zu groß.",
-          "Er ist zu klein."
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "\"Leider ist er mir zu klein: Ich brauche Größe L, nicht M.\" She likes the colour.",
-          "hr": "\"Leider ist er mir zu klein: Ich brauche Größe L, nicht M.\" Boja joj se sviđa."
-        }
-      }
-    ]
-  }
+	{
+		"id": "a1-short-text-0001",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo Mama,\nich bin noch in der Schule. Wir haben heute Sport bis 15 Uhr. Danach gehe ich mit Jonas in die Bibliothek. Um 18 Uhr bin ich zu Hause.\nLiebe Grüße\nMia"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0001-1",
+				"stem": "Wann ist Mia zu Hause?",
+				"choices": [
+					"um 16 Uhr",
+					"um 18 Uhr",
+					"um 15 Uhr"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Mia writes: \"Um 18 Uhr bin ich zu Hause.\" Sport ends at 15:00.",
+					"hr": "Mia piše: \"Um 18 Uhr bin ich zu Hause.\" Sport završava u 15 sati."
+				}
+			},
+			{
+				"id": "a1-short-text-0001-2",
+				"stem": "Wohin geht Mia nach dem Sport?",
+				"choices": [
+					"in die Bibliothek",
+					"nach Hause",
+					"zu Jonas nach Hause"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "After sport she goes \"mit Jonas in die Bibliothek\", not to Jonas's home.",
+					"hr": "Nakon sporta ide \"mit Jonas in die Bibliothek\", a ne Jonasu kući."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0002",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Praxis Dr. Yilmaz\n\nLiebe Patienten,\nvom 3. bis 14. August ist die Praxis geschlossen. Bitte gehen Sie in dieser Zeit zu Dr. Becker, Gartenstraße 12. Ab Montag, 17. August, sind wir wieder für Sie da."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0002-1",
+				"stem": "Wohin gehen die Patienten vom 3. bis 14. August?",
+				"choices": [
+					"zu Dr. Becker",
+					"zu Dr. Yilmaz",
+					"ins Krankenhaus"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The notice says: \"Bitte gehen Sie in dieser Zeit zu Dr. Becker.\" Dr. Yilmaz's practice is closed.",
+					"hr": "Na obavijesti piše: \"Bitte gehen Sie in dieser Zeit zu Dr. Becker.\" Ordinacija dr. Yilmaz je zatvorena."
+				}
+			},
+			{
+				"id": "a1-short-text-0002-2",
+				"stem": "Wann ist die Praxis wieder offen?",
+				"choices": [
+					"am 3. August",
+					"am 14. August",
+					"am 17. August"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Ab Montag, 17. August, sind wir wieder für Sie da.\" Until the 14th it is closed.",
+					"hr": "\"Ab Montag, 17. August, sind wir wieder für Sie da.\" Do 14. kolovoza je zatvorena."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0003",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Verkaufe Fahrrad!\nDas Fahrrad ist blau und fünf Jahre alt, aber noch sehr gut. Preis: 80 Euro. Ich verkaufe auch einen Tisch für 15 Euro. Bitte rufen Sie nach 17 Uhr an: 0176 445921.\nAgnieszka"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0003-1",
+				"stem": "Wie viel kostet das Fahrrad?",
+				"choices": [
+					"80 Euro",
+					"95 Euro",
+					"15 Euro"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Preis: 80 Euro.\" The 15 euros are for the table.",
+					"hr": "\"Preis: 80 Euro.\" Petnaest eura stoji stol."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0004",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Lieber Tarik,\nich bin heute Abend beim Yoga. Im Kühlschrank ist Suppe, du musst sie nur warm machen. Bitte ruf noch Oma an, sie hat heute Geburtstag. Danke!\nDeine Selin"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0004-1",
+				"stem": "Tarik soll …",
+				"choices": [
+					"Suppe kaufen.",
+					"Oma anrufen.",
+					"zum Yoga gehen."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Selin writes: \"Bitte ruf noch Oma an.\" The soup is already in the fridge, and Selin herself goes to yoga.",
+					"hr": "Selin piše: \"Bitte ruf noch Oma an.\" Juha je već u hladnjaku, a na jogu ide sama Selin."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0005",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo Frau Schneider,\nich bin krank und kann morgen nicht in den Deutschkurs kommen. Ich habe Fieber und gehe heute zum Arzt. Können Sie mir bitte die Hausaufgaben schicken? Vielen Dank!\nViele Grüße\nIvana Marić"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0005-1",
+				"stem": "Warum kommt Ivana morgen nicht in den Kurs?",
+				"choices": [
+					"Sie ist krank.",
+					"Sie muss arbeiten.",
+					"Sie hat keine Zeit."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Ich bin krank\" and she has a fever.",
+					"hr": "\"Ich bin krank\" – bolesna je i ima temperaturu."
+				}
+			},
+			{
+				"id": "a1-short-text-0005-2",
+				"stem": "Frau Schneider soll …",
+				"choices": [
+					"Ivana anrufen.",
+					"die Hausaufgaben schicken.",
+					"zum Arzt gehen."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Ivana asks: \"Können Sie mir bitte die Hausaufgaben schicken?\" Ivana herself goes to the doctor.",
+					"hr": "Ivana pita: \"Können Sie mir bitte die Hausaufgaben schicken?\" Liječniku ide sama Ivana."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0006",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Schwimmbad am Park\n\nÖffnungszeiten:\nMontag bis Freitag: 7 bis 21 Uhr\nSamstag und Sonntag: 9 bis 18 Uhr\nDienstag ab 18 Uhr: nur für Frauen\n\nKinder unter 6 Jahren: Eintritt frei"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0006-1",
+				"stem": "Wann ist das Schwimmbad am Sonntag offen?",
+				"choices": [
+					"ab 18 Uhr",
+					"von 7 bis 21 Uhr",
+					"von 9 bis 18 Uhr"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "On Saturday and Sunday it is open \"9 bis 18 Uhr\". 7 to 21 is Monday to Friday.",
+					"hr": "Subotom i nedjeljom radi \"9 bis 18 Uhr\". Od 7 do 21 je od ponedjeljka do petka."
+				}
+			},
+			{
+				"id": "a1-short-text-0006-2",
+				"stem": "Wer muss nichts bezahlen?",
+				"choices": [
+					"alle am Samstag",
+					"Frauen am Dienstag",
+					"Kinder unter 6 Jahren"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Kinder unter 6 Jahren: Eintritt frei\" – free entry means they pay nothing. Tuesday evening is only for women, but not free.",
+					"hr": "\"Kinder unter 6 Jahren: Eintritt frei\" – ulaz je besplatan. Utorkom navečer bazen je samo za žene, ali nije besplatan."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0007",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo Herr Wolf, hier ist Lisa von Auto Brandt. Ihr Auto ist fertig. Sie können es heute bis 18 Uhr oder morgen ab 8 Uhr abholen. Das kostet 240 Euro. Sie können auch mit Karte bezahlen. Tschüss!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0007-1",
+				"stem": "Herr Wolf soll …",
+				"choices": [
+					"sein Auto morgen bringen.",
+					"um 8 Uhr anrufen.",
+					"sein Auto abholen."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The car is ready: \"Sie können es heute … oder morgen ab 8 Uhr abholen.\"",
+					"hr": "Auto je gotovo: \"Sie können es heute … oder morgen ab 8 Uhr abholen.\""
+				}
+			},
+			{
+				"id": "a1-short-text-0007-2",
+				"stem": "Wie viel muss Herr Wolf bezahlen?",
+				"choices": [
+					"204 Euro",
+					"240 Euro",
+					"180 Euro"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Das kostet 240 Euro\" (zweihundertvierzig).",
+					"hr": "\"Das kostet 240 Euro\" (dvjesto četrdeset)."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0008",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi Paula,\nfür den Film um 20 Uhr gibt es leider keine Karten mehr. Es gibt noch Karten für 22:15 Uhr, aber das ist mir zu spät. Wollen wir am Samstag um 17 Uhr gehen? Dann kaufe ich die Karten online.\nBen"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0008-1",
+				"stem": "Wann möchte Ben ins Kino gehen?",
+				"choices": [
+					"heute um 22:15 Uhr",
+					"am Samstag um 17 Uhr",
+					"heute um 20 Uhr"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Ben asks: \"Wollen wir am Samstag um 17 Uhr gehen?\" There are no tickets left for 20:00, and 22:15 is too late for him.",
+					"hr": "Ben pita: \"Wollen wir am Samstag um 17 Uhr gehen?\" Za 20 sati više nema karata, a 22:15 mu je prekasno."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0009",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Mieterinnen und Mieter,\nam Mittwoch, 12. März, kommt von 8 bis 12 Uhr ein Techniker. Er repariert die Fenster in allen Wohnungen. Bitte bleiben Sie zu Hause oder geben Sie Ihren Schlüssel bei Familie Kaya im 2. Stock ab.\nIhre Hausverwaltung"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0009-1",
+				"stem": "Was macht der Techniker am 12. März?",
+				"choices": [
+					"Er bringt neue Schlüssel.",
+					"Er repariert die Fenster.",
+					"Er repariert die Heizung."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Er repariert die Fenster in allen Wohnungen.\"",
+					"hr": "\"Er repariert die Fenster in allen Wohnungen.\" – popravlja prozore."
+				}
+			},
+			{
+				"id": "a1-short-text-0009-2",
+				"stem": "Wo kann man den Schlüssel abgeben?",
+				"choices": [
+					"beim Techniker",
+					"im 1. Stock",
+					"bei Familie Kaya"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"… geben Sie Ihren Schlüssel bei Familie Kaya im 2. Stock ab.\"",
+					"hr": "\"… geben Sie Ihren Schlüssel bei Familie Kaya im 2. Stock ab.\" – ključ se ostavlja kod obitelji Kaya."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0010",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Ana,\nwir sind jetzt seit drei Tagen in Hamburg. Das Wetter ist nicht so gut, es regnet viel. Aber gestern waren wir im Museum und heute fahren wir mit dem Schiff. Am Freitag fahren wir mit dem Zug zurück nach München.\nBis bald!\nMarko"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0010-1",
+				"stem": "Wie ist das Wetter in Hamburg?",
+				"choices": [
+					"Es regnet viel.",
+					"Es ist sonnig.",
+					"Es ist sehr warm."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Marko writes: \"Das Wetter ist nicht so gut, es regnet viel.\"",
+					"hr": "Marko piše: \"Das Wetter ist nicht so gut, es regnet viel.\" – puno pada kiša."
+				}
+			},
+			{
+				"id": "a1-short-text-0010-2",
+				"stem": "Wie fährt Marko nach München zurück?",
+				"choices": [
+					"mit dem Schiff",
+					"mit dem Zug",
+					"mit dem Auto"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Am Freitag fahren wir mit dem Zug zurück nach München.\" The ship trip is today in Hamburg.",
+					"hr": "\"Am Freitag fahren wir mit dem Zug zurück nach München.\" Brodom se voze danas u Hamburgu."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0011",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bäckerei Hofmann\n\nLiebe Kunden,\nwir suchen eine Verkäuferin oder einen Verkäufer für Samstag und Sonntag, 6 bis 12 Uhr. Möchten Sie bei uns arbeiten? Dann sprechen Sie bitte mit Frau Hofmann oder schreiben Sie eine E-Mail an info@baeckerei-hofmann.de."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0011-1",
+				"stem": "Wann ist die Arbeit?",
+				"choices": [
+					"am Wochenende",
+					"von Montag bis Freitag",
+					"am Nachmittag"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The job is \"für Samstag und Sonntag\", that is the weekend, from 6 to 12 in the morning.",
+					"hr": "Posao je \"für Samstag und Sonntag\", dakle vikendom, od 6 do 12 sati ujutro."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0012",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Papa, ich habe meine Sporttasche zu Hause vergessen! Sie ist in meinem Zimmer, neben dem Schrank. Kannst du sie bitte bis 10 Uhr in die Schule bringen? Ich warte vor der Tür. Danke!\nEmil"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0012-1",
+				"stem": "Wo ist die Sporttasche?",
+				"choices": [
+					"vor der Tür",
+					"in der Schule",
+					"in Emils Zimmer"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Sie ist in meinem Zimmer, neben dem Schrank.\" Emil waits in front of the school door.",
+					"hr": "\"Sie ist in meinem Zimmer, neben dem Schrank.\" Emil čeka ispred školskih vrata."
+				}
+			},
+			{
+				"id": "a1-short-text-0012-2",
+				"stem": "Papa soll die Tasche …",
+				"choices": [
+					"nach 10 Uhr bringen.",
+					"bis 10 Uhr bringen.",
+					"morgen bringen."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Emil asks: \"Kannst du sie bitte bis 10 Uhr in die Schule bringen?\"",
+					"hr": "Emil pita: \"Kannst du sie bitte bis 10 Uhr in die Schule bringen?\" – do 10 sati."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0013",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo zusammen,\nam Sonntag kochen wir zusammen bei mir, ab 12 Uhr. Es gibt Suppe und Fisch. Bitte bringt einen Salat mit, Brot und Getränke habe ich schon. Schreibt mir bis Freitag: Kommt ihr?\nLuca"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0013-1",
+				"stem": "Was sollen Lucas Freunde mitbringen?",
+				"choices": [
+					"einen Kuchen",
+					"Brot",
+					"einen Salat"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Bitte bringt einen Salat mit\" – Luca already has bread and drinks.",
+					"hr": "\"Bitte bringt einen Salat mit\" – kruh i piće Luca već ima."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0014",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Sprachschule Lingua\n\nAchtung! Der Abendkurs A1.2 ist ab nächster Woche nicht mehr in Raum 4, sondern in Raum 11 im ersten Stock. Die Zeit bleibt gleich: Montag und Donnerstag, 18 bis 19:30 Uhr."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0014-1",
+				"stem": "Wo ist der Kurs ab nächster Woche?",
+				"choices": [
+					"in Raum 11",
+					"in Raum 18",
+					"in Raum 4"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"… nicht mehr in Raum 4, sondern in Raum 11.\"",
+					"hr": "\"… nicht mehr in Raum 4, sondern in Raum 11.\" – od idućeg tjedna u učionici 11."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0015",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo Herr Nowak,\nmein Zug kommt leider 40 Minuten zu spät. Ich bin erst um 9:30 Uhr im Büro. Bitte sagen Sie das auch Frau Klein. Die Papiere für den Termin um 10 Uhr sind auf meinem Tisch.\nGruß\nSabine Roth"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0015-1",
+				"stem": "Wann ist Sabine im Büro?",
+				"choices": [
+					"um 9:40 Uhr",
+					"um 10 Uhr",
+					"um 9:30 Uhr"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Ich bin erst um 9:30 Uhr im Büro.\" The train is 40 minutes late; the appointment is at 10.",
+					"hr": "\"Ich bin erst um 9:30 Uhr im Büro.\" Vlak kasni 40 minuta, a termin je u 10."
+				}
+			},
+			{
+				"id": "a1-short-text-0015-2",
+				"stem": "Wo sind die Papiere?",
+				"choices": [
+					"bei Herrn Nowak",
+					"im Zug",
+					"auf Sabines Tisch"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Die Papiere sind auf meinem Tisch\" – on Sabine's desk.",
+					"hr": "\"Die Papiere sind auf meinem Tisch\" – na Sabininu stolu."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0016",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Katze weg!\nUnsere Katze Mimi ist seit Sonntag nicht mehr zu Hause. Sie ist klein und schwarz und hat weiße Füße. Haben Sie sie gesehen? Bitte rufen Sie an: 0151 287366 (Familie Hassan). Danke!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0016-1",
+				"stem": "Wie sieht Mimi aus?",
+				"choices": [
+					"klein und schwarz",
+					"schwarz mit weißem Kopf",
+					"groß und weiß"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Sie ist klein und schwarz und hat weiße Füße\" – white feet, not a white head.",
+					"hr": "\"Sie ist klein und schwarz und hat weiße Füße\" – bijele šape, a ne bijelu glavu."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0017",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Schuhe Demir\n\nLiebe Kundinnen und Kunden,\nab 1. November finden Sie uns nicht mehr in der Kirchstraße, sondern in der Bahnhofstraße 5, direkt neben der Post. Am 1. November ist bei uns alles 10 Prozent billiger."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0017-1",
+				"stem": "Wo ist das Geschäft ab 1. November?",
+				"choices": [
+					"in der Bahnhofstraße",
+					"in der Kirchstraße",
+					"in der Post"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"… nicht mehr in der Kirchstraße, sondern in der Bahnhofstraße 5\" – next to the post office, not in it.",
+					"hr": "\"… nicht mehr in der Kirchstraße, sondern in der Bahnhofstraße 5\" – pokraj pošte, a ne u njoj."
+				}
+			},
+			{
+				"id": "a1-short-text-0017-2",
+				"stem": "Was gibt es am 1. November?",
+				"choices": [
+					"Alle Kunden bekommen Schuhe.",
+					"Das Geschäft ist geschlossen.",
+					"Alles ist billiger."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Am 1. November ist bei uns alles 10 Prozent billiger.\"",
+					"hr": "\"Am 1. November ist bei uns alles 10 Prozent billiger.\" – sve je jeftinije."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0018",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hey Lukas,\nich gehe heute um 18 Uhr ins Fitnessstudio. Kommst du mit? Ich kann dich mit dem Auto abholen. Bitte schreib mir bis 17 Uhr.\nDario"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0018-1",
+				"stem": "Was möchte Dario heute machen?",
+				"choices": [
+					"Lukas besuchen",
+					"Auto fahren lernen",
+					"Sport machen"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Dario goes \"ins Fitnessstudio\", to the gym, so he wants to do sport. He only picks Lukas up by car.",
+					"hr": "Dario ide \"ins Fitnessstudio\", u teretanu, dakle želi vježbati. Lukasa samo dolazi pokupiti autom."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0019",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Zimmer 112 – Anmeldung\n\nHeute nur bis 12 Uhr geöffnet!\nAm Nachmittag gehen Sie bitte in Zimmer 108 im Erdgeschoss. Bitte bringen Sie Ihren Pass und ein Foto mit. Danke!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0019-1",
+				"stem": "Wohin geht man heute um 14 Uhr?",
+				"choices": [
+					"in Zimmer 108",
+					"in Zimmer 112",
+					"in Zimmer 12"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Room 112 is open only until 12. \"Am Nachmittag gehen Sie bitte in Zimmer 108.\"",
+					"hr": "Soba 112 radi samo do 12. \"Am Nachmittag gehen Sie bitte in Zimmer 108.\""
+				}
+			},
+			{
+				"id": "a1-short-text-0019-2",
+				"stem": "Was muss man mitbringen?",
+				"choices": [
+					"einen Pass und ein Foto",
+					"nur einen Pass",
+					"nur ein Foto"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Bitte bringen Sie Ihren Pass und ein Foto mit\" – both.",
+					"hr": "\"Bitte bringen Sie Ihren Pass und ein Foto mit\" – oboje."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0020",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Sehr geehrte Damen und Herren,\nich möchte für Freitag, den 21. Februar, um 19:30 Uhr einen Tisch für sechs Personen reservieren. Haben Sie auch einen Kinderstuhl? Wir bringen ein Baby mit.\nMit freundlichen Grüßen\nElena Rossi"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0020-1",
+				"stem": "Für wie viele Personen möchte Frau Rossi einen Tisch?",
+				"choices": [
+					"für sechs Personen",
+					"für zwei Personen",
+					"für sieben Personen"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She wants \"einen Tisch für sechs Personen\".",
+					"hr": "Želi \"einen Tisch für sechs Personen\" – stol za šest osoba."
+				}
+			},
+			{
+				"id": "a1-short-text-0020-2",
+				"stem": "Was möchte Frau Rossi noch?",
+				"choices": [
+					"einen Kinderstuhl",
+					"einen zweiten Tisch",
+					"ein Taxi"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Haben Sie auch einen Kinderstuhl? Wir bringen ein Baby mit.\"",
+					"hr": "\"Haben Sie auch einen Kinderstuhl? Wir bringen ein Baby mit.\" – treba dječju stolicu."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0021",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Achtung!\nDer Aufzug ist bis Freitag kaputt. Bitte nehmen Sie die Treppe. Sie brauchen Hilfe mit Ihren Taschen? Dann rufen Sie bitte Herrn Schulz an, Telefon 345621. Er hilft gern.\nIhre Hausverwaltung"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0021-1",
+				"stem": "Bis wann ist der Aufzug kaputt?",
+				"choices": [
+					"bis Montag",
+					"bis heute Abend",
+					"bis Freitag"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Der Aufzug ist bis Freitag kaputt.\"",
+					"hr": "\"Der Aufzug ist bis Freitag kaputt.\" – dizalo ne radi do petka."
+				}
+			},
+			{
+				"id": "a1-short-text-0021-2",
+				"stem": "Wer hilft mit den Taschen?",
+				"choices": [
+					"ein Techniker",
+					"Herr Schulz",
+					"die Hausverwaltung"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"… rufen Sie bitte Herrn Schulz an … Er hilft gern.\"",
+					"hr": "\"… rufen Sie bitte Herrn Schulz an … Er hilft gern.\" – pomaže gospodin Schulz."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0022",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Guten Tag, Frau Petrović, hier ist die Praxis Dr. Lang. Ihr Termin am Donnerstag um 10 Uhr geht leider nicht. Können Sie am Freitag um 11:30 Uhr kommen? Bitte rufen Sie uns kurz zurück. Danke und auf Wiederhören!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0022-1",
+				"stem": "Wann soll Frau Petrović jetzt kommen?",
+				"choices": [
+					"am Donnerstag um 10 Uhr",
+					"am Freitag um 11:30 Uhr",
+					"am Freitag um 10 Uhr"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The old appointment on Thursday at 10 does not work; the new one is \"am Freitag um 11:30 Uhr\".",
+					"hr": "Stari termin u četvrtak u 10 ne može; novi je \"am Freitag um 11:30 Uhr\"."
+				}
+			},
+			{
+				"id": "a1-short-text-0022-2",
+				"stem": "Frau Petrović soll …",
+				"choices": [
+					"eine E-Mail schreiben.",
+					"die Praxis anrufen.",
+					"am Donnerstag kommen."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Bitte rufen Sie uns kurz zurück\" – she should call the practice back.",
+					"hr": "\"Bitte rufen Sie uns kurz zurück\" – treba nazvati ordinaciju."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0023",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Zimmer frei!\nIn unserer Wohnung in Köln ist ab März ein Zimmer frei. Es ist 14 Quadratmeter groß und kostet 390 Euro im Monat. Internet ist im Preis. Wir sind ein Paar mit Hund und suchen eine nette Person.\nSchreib uns: zimmer-koeln@mail.de"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0023-1",
+				"stem": "Wie viel kostet das Zimmer?",
+				"choices": [
+					"340 Euro im Monat",
+					"309 Euro im Monat",
+					"390 Euro im Monat"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"… kostet 390 Euro im Monat\" (dreihundertneunzig).",
+					"hr": "\"… kostet 390 Euro im Monat\" (tristo devedeset)."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0024",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Eltern,\nam Dienstag fährt die Klasse 3b in den Zoo. Wir fahren um 8 Uhr mit dem Bus und sind um 14 Uhr wieder an der Schule. Bitte geben Sie Ihrem Kind etwas zu essen und zu trinken mit. Der Eintritt kostet 5 Euro.\nFrau Kovačević"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0024-1",
+				"stem": "Wann ist die Klasse wieder an der Schule?",
+				"choices": [
+					"um 14 Uhr",
+					"um 12 Uhr",
+					"um 8 Uhr"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"… sind um 14 Uhr wieder an der Schule.\" 8:00 is when the bus leaves.",
+					"hr": "\"… sind um 14 Uhr wieder an der Schule.\" U 8 sati autobus polazi."
+				}
+			},
+			{
+				"id": "a1-short-text-0024-2",
+				"stem": "Was sollen die Kinder mitnehmen?",
+				"choices": [
+					"ihre Sportsachen",
+					"Bücher und Hefte",
+					"etwas zu essen und zu trinken"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Bitte geben Sie Ihrem Kind etwas zu essen und zu trinken mit.\"",
+					"hr": "\"Bitte geben Sie Ihrem Kind etwas zu essen und zu trinken mit.\" – nešto za jelo i piće."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0025",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hotel Seeblick – Informationen\n\nFrühstück: 7 bis 10 Uhr im Restaurant, 1. Stock\nSauna: 16 bis 22 Uhr, im Keller\nWLAN: Es ist kostenlos. Das Passwort bekommen Sie an der Rezeption.\nWir wünschen Ihnen einen schönen Urlaub!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0025-1",
+				"stem": "Wo gibt es Frühstück?",
+				"choices": [
+					"im Keller",
+					"an der Rezeption",
+					"im Restaurant im 1. Stock"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Frühstück: 7 bis 10 Uhr im Restaurant, 1. Stock.\" The sauna is in the basement.",
+					"hr": "\"Frühstück: 7 bis 10 Uhr im Restaurant, 1. Stock.\" Sauna je u podrumu."
+				}
+			},
+			{
+				"id": "a1-short-text-0025-2",
+				"stem": "Wann ist die Sauna offen?",
+				"choices": [
+					"von 7 bis 10 Uhr",
+					"von 16 bis 22 Uhr",
+					"von 10 bis 16 Uhr"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Sauna: 16 bis 22 Uhr.\" 7 to 10 is breakfast time.",
+					"hr": "\"Sauna: 16 bis 22 Uhr.\" Od 7 do 10 je doručak."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0026",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Schatz,\nich bin im Supermarkt, aber es gibt keine Tomaten mehr. Soll ich Paprika kaufen? Oder gehe ich noch schnell zum Markt? Der Markt ist heute bis 13 Uhr offen. Bitte schreib schnell!\nKuss, Jana"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0026-1",
+				"stem": "Was gibt es im Supermarkt nicht mehr?",
+				"choices": [
+					"Paprika",
+					"Brot",
+					"Tomaten"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"… es gibt keine Tomaten mehr.\" She asks if she should buy peppers instead.",
+					"hr": "\"… es gibt keine Tomaten mehr.\" Pita treba li umjesto toga kupiti papriku."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0027",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Information\n\nVom 10. bis 20. Juli fährt die Linie 7 nicht zum Hauptbahnhof. Bitte fahren Sie mit der Linie 7 bis zur Haltestelle Rathaus und nehmen Sie dort die Linie 3. Danke!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0027-1",
+				"stem": "Mit welcher Linie fährt man vom Rathaus zum Hauptbahnhof?",
+				"choices": [
+					"mit der Linie 7",
+					"mit der Linie 10",
+					"mit der Linie 3"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"… bis zur Haltestelle Rathaus und nehmen Sie dort die Linie 3.\" Line 7 does not go to the main station in July.",
+					"hr": "\"… bis zur Haltestelle Rathaus und nehmen Sie dort die Linie 3.\" Linija 7 u srpnju ne vozi do glavnog kolodvora."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0028",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo Fatima,\nwir gehen heute um 12:30 Uhr essen, ins neue Restaurant am Markt: Tom, Lea und ich. Möchtest du mitkommen? Wir treffen uns unten am Eingang.\nGruß\nMehmet"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0028-1",
+				"stem": "Wo treffen sich Mehmet, Tom und Lea?",
+				"choices": [
+					"im Restaurant",
+					"am Markt",
+					"unten am Eingang"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Wir treffen uns unten am Eingang.\" The restaurant at the market is where they eat.",
+					"hr": "\"Wir treffen uns unten am Eingang.\" U restoranu na trgu samo jedu."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0029",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo Frau Weber,\ndie Post hat heute ein Paket für Sie gebracht. Sie waren nicht zu Hause, darum habe ich es genommen. Sie können es heute ab 19 Uhr bei mir holen.\nViele Grüße\nKarin Lindner, 3. Stock"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0029-1",
+				"stem": "Wo ist das Paket jetzt?",
+				"choices": [
+					"bei Frau Lindner",
+					"bei Frau Weber",
+					"bei der Post"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The neighbour took it: \"darum habe ich es genommen\". Frau Weber can get it \"bei mir\", at Frau Lindner's.",
+					"hr": "Susjeda ga je uzela: \"darum habe ich es genommen\". Frau Weber ga može uzeti \"bei mir\", kod gospođe Lindner."
+				}
+			},
+			{
+				"id": "a1-short-text-0029-2",
+				"stem": "Wann kann Frau Weber das Paket holen?",
+				"choices": [
+					"heute ab 19 Uhr",
+					"morgen ab 19 Uhr",
+					"heute bis 19 Uhr"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Sie können es heute ab 19 Uhr bei mir holen\" – from 7 p.m., not until 7 p.m.",
+					"hr": "\"Sie können es heute ab 19 Uhr bei mir holen\" – od 19 sati, a ne do 19 sati."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0030",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Kochkurs für Anfänger\n\nLernen Sie italienisch kochen! Der Kurs ist jeden Mittwoch von 18 bis 21 Uhr in der Volkshochschule, Raum 2. Er hat sechs Termine und kostet 95 Euro. Anmeldung bis 15. Januar im Internet."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0030-1",
+				"stem": "Wann ist der Kochkurs?",
+				"choices": [
+					"am Mittwochmorgen",
+					"am Mittwochabend",
+					"jeden Tag"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"jeden Mittwoch von 18 bis 21 Uhr\" – on Wednesday evenings.",
+					"hr": "\"jeden Mittwoch von 18 bis 21 Uhr\" – srijedom navečer."
+				}
+			},
+			{
+				"id": "a1-short-text-0030-2",
+				"stem": "Wie viel kostet der Kurs?",
+				"choices": [
+					"95 Euro",
+					"59 Euro",
+					"6 Euro"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Er hat sechs Termine und kostet 95 Euro\" (fünfundneunzig). Six is the number of lessons.",
+					"hr": "\"Er hat sechs Termine und kostet 95 Euro\" (devedeset pet). Šest je broj termina."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0031",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Oma,\nvielen Dank für das schöne Buch! Ich lese es jeden Abend im Bett. Am Sonntag komme ich mit Mama zu dir. Wir bringen einen Kuchen mit. Machst du dann Kaffee?\nDein Leon"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0031-1",
+				"stem": "Was hat Leon von Oma bekommen?",
+				"choices": [
+					"ein Buch",
+					"einen Kuchen",
+					"Kaffee"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"… vielen Dank für das schöne Buch!\" Leon and his mother bring the cake.",
+					"hr": "\"… vielen Dank für das schöne Buch!\" Kolač donose Leon i mama."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0032",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Fitnessstudio Aktiv\n\nAb 1. Mai neu: Yoga am Samstag um 10 Uhr!\nFür unsere Kunden ist der Kurs frei. Gäste bezahlen 8 Euro. Bitte bringen Sie ein Handtuch mit. Wasser bekommen Sie bei uns."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0032-1",
+				"stem": "Was ist ab 1. Mai neu?",
+				"choices": [
+					"ein Yogakurs am Samstag",
+					"ein Yogakurs am Sonntag",
+					"ein Schwimmkurs am Samstag"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Ab 1. Mai neu: Yoga am Samstag um 10 Uhr!\"",
+					"hr": "\"Ab 1. Mai neu: Yoga am Samstag um 10 Uhr!\" – nov je tečaj joge subotom."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0033",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Stadtmuseum\n\nÖffnungszeiten: Dienstag bis Sonntag 10 bis 17 Uhr, Montag geschlossen\nEintritt: Erwachsene 7 Euro, Schüler und Studenten 4 Euro, Kinder bis 12 Jahre frei\nAm ersten Sonntag im Monat: Eintritt frei für alle!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0033-1",
+				"stem": "Wie viel bezahlt eine Studentin an einem Dienstag?",
+				"choices": [
+					"nichts",
+					"4 Euro",
+					"7 Euro"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Schüler und Studenten 4 Euro.\" Entry is free for everyone only on the first Sunday of the month.",
+					"hr": "\"Schüler und Studenten 4 Euro.\" Ulaz je besplatan za sve samo prve nedjelje u mjesecu."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0034",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo Herr Kraus,\nhier ist Nikola Babić aus Wohnung 4. Der Kühlschrank in meiner Küche ist ganz warm. Ich glaube, er ist kaputt. Können Sie heute noch kommen? Ich bin bis 16 Uhr zu Hause.\nDanke!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0034-1",
+				"stem": "Was ist kaputt?",
+				"choices": [
+					"die Waschmaschine",
+					"die Dusche",
+					"der Kühlschrank"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Nikola writes: \"Der Kühlschrank in meiner Küche ist ganz warm. Ich glaube, er ist kaputt.\" – \"er\" is the fridge.",
+					"hr": "Nikola piše: \"Der Kühlschrank in meiner Küche ist ganz warm. Ich glaube, er ist kaputt.\" – pokvaren je hladnjak."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0035",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Eltern,\nam Freitag ist unser Sommerfest im Kindergarten, von 15 bis 18 Uhr. Die Kinder singen und tanzen für Sie. Bitte bringen Sie einen Salat oder einen Kuchen mit. Würstchen und Getränke gibt es bei uns. Geschwister sind herzlich willkommen!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0035-1",
+				"stem": "Was sollen die Eltern mitbringen?",
+				"choices": [
+					"einen Salat oder einen Kuchen",
+					"Würstchen",
+					"Getränke"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Bitte bringen Sie einen Salat oder einen Kuchen mit.\" Sausages and drinks are provided by the kindergarten.",
+					"hr": "\"Bitte bringen Sie einen Salat oder einen Kuchen mit.\" Kobasice i piće daje vrtić."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0036",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Café Sonne\n\nHeute ist Kuchentag!\nJedes Stück Kuchen nur 2 Euro, eine Tasse Kaffee 1,80 Euro.\nAb 15 Uhr gibt es auch Eis.\nMontags geschlossen."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0036-1",
+				"stem": "Was kostet heute ein Stück Kuchen?",
+				"choices": [
+					"3,80 Euro",
+					"2 Euro",
+					"1,80 Euro"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Jedes Stück Kuchen nur 2 Euro.\" 1.80 is the price of a coffee.",
+					"hr": "\"Jedes Stück Kuchen nur 2 Euro.\" 1,80 eura stoji kava."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0037",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo Sven,\nmein Flugzeug aus Istanbul ist pünktlich. Ich bin um 21:40 Uhr in Frankfurt. Kannst du mich am Flughafen abholen? Ich warte am Ausgang B. Sonst nehme ich ein Taxi.\nAyşe"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0037-1",
+				"stem": "Wo wartet Ayşe auf Sven?",
+				"choices": [
+					"am Bahnhof",
+					"am Ausgang B",
+					"in Istanbul"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Ich warte am Ausgang B\" at Frankfurt airport. Istanbul is where her plane comes from.",
+					"hr": "\"Ich warte am Ausgang B\" na frankfurtskoj zračnoj luci. Iz Istanbula dolazi njezin avion."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0038",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Wir suchen Sie!\n\nSupermarkt Frisch sucht Leute für die Kasse. Sie arbeiten 20 Stunden pro Woche, auch am Samstag. Sie sprechen gut Deutsch? Dann kommen Sie zu uns! Fragen Sie an der Information nach Herrn Ortiz."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0038-1",
+				"stem": "Wie lange arbeitet man pro Woche?",
+				"choices": [
+					"40 Stunden",
+					"20 Stunden",
+					"12 Stunden"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Sie arbeiten 20 Stunden pro Woche.\"",
+					"hr": "\"Sie arbeiten 20 Stunden pro Woche.\" – 20 sati tjedno."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0039",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo Hana,\nich heiße Jakob und lerne Japanisch. Ich bin 24 Jahre alt und wohne in Leipzig. Wir können uns jeden Dienstag im Café am Markt treffen: eine Stunde sprechen wir Deutsch, eine Stunde Japanisch. Hast du Zeit?\nJakob"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0039-1",
+				"stem": "Was möchte Jakob?",
+				"choices": [
+					"mit Hana ein Café öffnen",
+					"mit Hana Deutsch und Japanisch sprechen",
+					"mit Hana nach Japan fahren"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "He suggests meeting in a café: \"eine Stunde sprechen wir Deutsch, eine Stunde Japanisch\".",
+					"hr": "Predlaže susret u kafiću: \"eine Stunde sprechen wir Deutsch, eine Stunde Japanisch\"."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0040",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Patientinnen und Patienten,\nbitte melden Sie sich zuerst an der Anmeldung an. Haben Sie Fieber oder Husten? Dann warten Sie bitte nicht hier, sondern in Zimmer 2. Vielen Dank!\nIhr Praxisteam"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0040-1",
+				"stem": "Wo warten Patienten mit Husten?",
+				"choices": [
+					"an der Anmeldung",
+					"hier im Wartezimmer",
+					"in Zimmer 2"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Dann warten Sie bitte nicht hier, sondern in Zimmer 2.\" They only register at the desk first.",
+					"hr": "\"Dann warten Sie bitte nicht hier, sondern in Zimmer 2.\" Na prijavnici se samo prvo prijave."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0041",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo Anna,\nich bin heute bei Oma. Kannst du bitte um 17 Uhr mit Bello spazieren gehen? Sein Futter ist im Schrank links. Er bekommt am Abend nur eine kleine Dose! Papa kommt um 20 Uhr nach Hause.\nKuss, Mama"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0041-1",
+				"stem": "Was soll Anna um 17 Uhr machen?",
+				"choices": [
+					"Papa abholen",
+					"mit dem Hund spazieren gehen",
+					"Oma besuchen"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Mama asks: \"Kannst du bitte um 17 Uhr mit Bello spazieren gehen?\" Bello is the dog; Mama herself is at Grandma's.",
+					"hr": "Mama pita: \"Kannst du bitte um 17 Uhr mit Bello spazieren gehen?\" Bello je pas; kod bake je sama mama."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0042",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo ihr Lieben,\nviele Grüße aus Rimini! Das Wetter ist super, jeden Tag 30 Grad. Am Tag fahren wir viel Fahrrad und am Abend essen wir immer Pizza. Unsere Wohnung ist alt, aber sehr groß. Nächsten Sonntag sind wir wieder zu Hause.\nEure Sandra und Kai"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0042-1",
+				"stem": "Was machen Sandra und Kai jeden Abend?",
+				"choices": [
+					"Sie gehen tanzen.",
+					"Sie essen Pizza.",
+					"Sie fahren Fahrrad."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"… am Abend essen wir immer Pizza.\" They ride their bikes during the day.",
+					"hr": "\"… am Abend essen wir immer Pizza.\" Biciklom se voze preko dana."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0043",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Stadtbibliothek\n\nVom 22. Dezember bis 2. Januar ist die Bibliothek geschlossen. Sie können Ihre Bücher in dieser Zeit in den Kasten neben der Tür legen. Ab 3. Januar haben wir wieder geöffnet.\nSchöne Feiertage!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0043-1",
+				"stem": "Wann ist die Bibliothek wieder offen?",
+				"choices": [
+					"am 2. Januar",
+					"am 3. Januar",
+					"am 22. Dezember"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Ab 3. Januar haben wir wieder geöffnet.\" It is closed until 2 January.",
+					"hr": "\"Ab 3. Januar haben wir wieder geöffnet.\" Zatvorena je do 2. siječnja."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0044",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Babysitter gesucht!\nWir suchen für unsere zwei Kinder (3 und 6 Jahre) eine Babysitterin oder einen Babysitter, zweimal pro Woche am Nachmittag von 14 bis 18 Uhr. Wir bezahlen 13 Euro pro Stunde.\nFamilie Novak, Telefon 0160 9982145"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0044-1",
+				"stem": "Wann braucht Familie Novak einen Babysitter?",
+				"choices": [
+					"jeden Abend",
+					"zweimal pro Woche am Nachmittag",
+					"am Wochenende"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"zweimal pro Woche am Nachmittag von 14 bis 18 Uhr\".",
+					"hr": "\"zweimal pro Woche am Nachmittag von 14 bis 18 Uhr\" – dvaput tjedno poslijepodne."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0045",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo zusammen,\ndas Fußballtraining heute um 18 Uhr ist nicht auf dem Sportplatz. Es regnet zu viel. Wir spielen in der Halle der Goethe-Schule. Bitte bringt Hallenschuhe mit!\nTrainer Kemal"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0045-1",
+				"stem": "Wo ist das Training heute?",
+				"choices": [
+					"in der Halle der Goethe-Schule",
+					"auf dem Sportplatz",
+					"im Park"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Wir spielen in der Halle der Goethe-Schule\" – not on the sports field, because of the rain.",
+					"hr": "\"Wir spielen in der Halle der Goethe-Schule\" – ne na igralištu, zbog kiše."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0046",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Sehr geehrter Herr Al-Sayed,\nvielen Dank für Ihre E-Mail. Sie können die Wohnung am Dienstag um 17 Uhr sehen. Die Adresse ist Lindenweg 8, im 2. Stock. Bitte klingeln Sie bei „Brenner“.\nMit freundlichen Grüßen\nPetra Brenner"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0046-1",
+				"stem": "Wann kann Herr Al-Sayed die Wohnung sehen?",
+				"choices": [
+					"am Dienstag um 17 Uhr",
+					"am Dienstag um 8 Uhr",
+					"am Donnerstag um 17 Uhr"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Sie können die Wohnung am Dienstag um 17 Uhr sehen.\" 8 is the house number.",
+					"hr": "\"Sie können die Wohnung am Dienstag um 17 Uhr sehen.\" Osam je kućni broj."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0047",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Kunden,\nich bin nur kurz bei der Bank. In 15 Minuten bin ich wieder da. Pakete können Sie im Blumengeschäft links neben uns abgeben. Danke!\nGiulia, Papier Moretti"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0047-1",
+				"stem": "Wo kann man jetzt Pakete abgeben?",
+				"choices": [
+					"bei der Bank",
+					"bei Papier Moretti",
+					"im Blumengeschäft"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Pakete können Sie im Blumengeschäft links neben uns abgeben.\" Giulia's shop is closed for 15 minutes.",
+					"hr": "\"Pakete können Sie im Blumengeschäft links neben uns abgeben.\" Giulijina trgovina je zatvorena 15 minuta."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-short-text-0048",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Mira,\nvielen Dank für den schönen Pullover! Die Farbe gefällt mir sehr. Leider ist er mir zu klein: Ich brauche Größe L, nicht M. Hast du noch den Kassenzettel? Dann kann ich ihn im Geschäft tauschen.\nLiebe Grüße\nKatarzyna"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-short-text-0048-1",
+				"stem": "Was ist das Problem mit dem Pullover?",
+				"choices": [
+					"Die Farbe ist nicht schön.",
+					"Er ist zu groß.",
+					"Er ist zu klein."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Leider ist er mir zu klein: Ich brauche Größe L, nicht M.\" She likes the colour.",
+					"hr": "\"Leider ist er mir zu klein: Ich brauche Größe L, nicht M.\" Boja joj se sviđa."
+				}
+			}
+		]
+	}
 ]
