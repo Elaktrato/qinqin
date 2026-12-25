@@ -231,12 +231,12 @@ plural is the word itself; its `declension` attr, where there is one, has cells 
 - **`cases`**: per noun (not in the case skip list) one item per case it is asked in, in passes as `case-endings`. The
   right article is the case's for the gender (accusative den, die, das; dative dem, der, dem; genitive des, der, des;
   dative plural den); the choices are always der, die, das, den, dem, des. With a table (used only when its nominative
-  singular and plural name the line's, so not a homograph's) the noun's form is the case's cell that is the article
-  and the written form, else its first cell, whose article must be the right one; without one the singular is the
-  written form, the dative plural the line's plural with -n when it ends in -e, -el or -er, the genitive is not asked,
-  nor a singular case of a masculine or neuter noun whose plural is the word plus -n or -en (der Junge, die Jungen) or
-  that ends in -e and names no plural (der Glaube), nor the dative of a die noun whose line
-  names no plural (die Milch; die Leute). A `pluralOnly` noun, or one whose table has no singular, is asked only in the
+  singular and plural name the line's, so not a homograph's) the noun's form is the case's first cell, or the article
+  and the written form where that is listed after a first cell with a dated -e (dem Tagebuche), whose article must be
+  the right one; without one the singular is the written form, the dative plural the line's plural with -n when it
+  ends in -e, -el or -er, the genitive is not asked, nor a singular case of a masculine or neuter noun whose plural is
+  the word plus -n or -en (der Junge, die Jungen) or that ends in -e and names no plural (der Glaube), nor the dative
+  of a die noun whose line names no plural (die Milch; die Leute). A `pluralOnly` noun, or one whose table has no singular, is asked only in the
   dative plural; a `noPlural` noun never in it. The frame is the case's frames at the item's answers modulo their
   number. `given` is the article picked.
 - **`adjective-endings`**: every slot of the determiners `definite`, `indefinite` and `none`, the three cases and the

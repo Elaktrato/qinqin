@@ -5,7 +5,7 @@
 // forms der, die, das, den, dem, des.
 //
 // The noun's form comes from its declension table where the dictionary has one (dem Jungen, des Hauses, den Häusern):
-// the cell of the bare written form where listed (dem Tagebuch, not the dated dem Tagebuche), else the first, whose
+// the first cell, or the bare written form listed after a dated -e first (dem Tagebuch, not dem Tagebuche), whose
 // article must be the one the case and gender make; a table whose nominatives are not the line's (a homograph's) is
 // not used. Without a table the singular is the
 // written form, the dative plural the line's plural with -n added after -e, -el or -er (Hunden; not Frauen, Autos,
@@ -54,11 +54,13 @@ export interface CasesItemData {
 }
 
 /**
- * The article and noun form of a table cell (`dem Jungen`), when its article is `article`: the cell that is the bare
- * written form when the table lists one (dem Tagebuch before the dated dem Tagebuche), else the first.
+ * The article and noun form of a table cell (`dem Jungen`), when its article is `article`: the first cell, or the bare
+ * written form listed after a dated -e first (dem Tagebuch, not dem Tagebuche; but dem Nachbarn before dem Nachbar).
  */
 function fromCell(cells: readonly string[] | undefined, article: string, written = ''): string | null {
-	const cell = cells?.find((c) => c.trim() === `${article} ${written}`) ?? cells?.[0];
+	const bare = `${article} ${written}`;
+	const first = cells?.[0]?.trim();
+	const cell = first === `${bare}e` && cells?.some((c) => c.trim() === bare) ? bare : first;
 	if (cell === undefined) return null;
 	const [art, ...noun] = cell.trim().split(/\s+/u);
 	return art === article && noun.length === 1 ? noun[0] : null;
