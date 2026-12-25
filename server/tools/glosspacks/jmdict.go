@@ -11,6 +11,8 @@ import (
 	"regexp"
 	"slices"
 	"strings"
+
+	"qinqin/tools/internal/packkit"
 )
 
 // jmdictLang is one gloss language the jmdict command builds a pack of.
@@ -68,7 +70,7 @@ func buildJMdict(src, lang, dir string, out io.Writer) error {
 		return err
 	}
 	report := jmdictReport(l, st)
-	m := manifest{
+	m := packkit.Manifest{
 		ID:            "jmdict-" + lang,
 		Name:          "JMdict (" + l.name + " meanings)",
 		Version:       st.created,
@@ -82,7 +84,7 @@ func buildJMdict(src, lang, dir string, out io.Writer) error {
 		Format: "jmdict",
 	}
 	if err := writePack(dir, packFiles{
-		manifest: m, license: ccBySA4, attribution: jmdictAttribution(l, st), report: report,
+		manifest: m, license: packkit.CCBySA4, attribution: jmdictAttribution(l, st), report: report,
 		dataName: "jmdict.xml.gz", data: data,
 	}); err != nil {
 		return err

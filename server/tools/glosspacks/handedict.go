@@ -10,6 +10,8 @@ import (
 	"strings"
 	"time"
 	"unicode/utf8"
+
+	"qinqin/tools/internal/packkit"
 )
 
 const handedictURL = "https://handedict.zydeo.net/"
@@ -320,7 +322,7 @@ func buildHanDeDict(src, version, dir string, out io.Writer) error {
 		return fmt.Errorf("handedict: version %q is not YYYY-MM-DD", version)
 	}
 	report := handedictReport(st, lic, version, dated != "")
-	m := manifest{
+	m := packkit.Manifest{
 		ID:            "handedict",
 		Name:          "HanDeDict",
 		Version:       version,

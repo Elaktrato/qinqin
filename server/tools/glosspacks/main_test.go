@@ -18,6 +18,7 @@ import (
 	"qinqin/internal/dict"
 	"qinqin/internal/lexicon"
 	"qinqin/internal/pack"
+	"qinqin/tools/internal/packkit"
 )
 
 const (
@@ -317,7 +318,7 @@ func TestLicenceText(t *testing.T) {
 		if os.IsNotExist(err) && strings.Contains(other, "plugins") {
 			continue // the remote packs are not fetched
 		}
-		if err != nil || string(b) != ccBySA4 {
+		if err != nil || string(b) != packkit.CCBySA4 {
 			t.Errorf("the embedded licence differs from %s (err %v)", other, err)
 		}
 	}

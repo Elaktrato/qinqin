@@ -98,7 +98,7 @@ not json
 	if st.words != 12 || st.formLines != 2 {
 		t.Errorf("stats %+v", st)
 	}
-	if _, err := englishManifest("2026-12-22").encode(); err != nil {
+	if _, err := englishManifest("2026-12-22").Encode(); err != nil {
 		t.Error(err)
 	}
 }

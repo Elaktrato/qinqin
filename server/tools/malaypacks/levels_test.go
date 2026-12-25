@@ -79,7 +79,7 @@ func TestLevels(t *testing.T) {
 		Unit   string
 		Levels []struct {
 			Name    string
-			Entries []levelsEntry
+			Entries []packkit.LevelsEntry
 		}
 	}
 	if err := json.Unmarshal(b, &f); err != nil {
@@ -141,17 +141,17 @@ func TestCommittedLevelsPlacements(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer f.Close()
-	ps, err := readPlacements(f, "levels-placements.tsv")
+	ps, err := packkit.ReadPlacements(f, "levels-placements.tsv")
 	if err != nil {
 		t.Fatal(err)
 	}
 	var counts [4]int
 	for _, p := range ps {
-		counts[p.level]++
+		counts[p.Level]++
 	}
 	for i, n := range counts {
 		if n < 300 {
-			t.Errorf("%s holds %d words", levelCodes[i], n)
+			t.Errorf("%s holds %d words", packkit.LevelCodes[i], n)
 		}
 	}
 }

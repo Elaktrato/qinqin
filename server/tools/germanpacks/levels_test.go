@@ -8,6 +8,8 @@ import (
 	"slices"
 	"strings"
 	"testing"
+
+	"qinqin/tools/internal/packkit"
 )
 
 // levelsInput writes a de-frequency pack, a dictionary pack and a
@@ -26,13 +28,13 @@ func levelsInput(t *testing.T, placements string) (freq, dict, place string) {
 			t.Fatal(err)
 		}
 	}
-	fm, err := frequencyManifest("2026-12-18").encode()
+	fm, err := frequencyManifest("2026-12-18").Encode()
 	if err != nil {
 		t.Fatal(err)
 	}
 	write(filepath.Join(freq, "manifest.json"), string(fm))
 	write(filepath.Join(freq, "freq.csv"), "term,reading,rank\nich,,1\nsein,,2\nHaus,,3\ngehen,,4\nzeit,,2\nZeit,,6\nVoraussetzung,,7\n")
-	dm, err := dictionaryManifest("2026-12-18").encode()
+	dm, err := dictionaryManifest("2026-12-18").Encode()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -41,7 +43,7 @@ func levelsInput(t *testing.T, placements string) (freq, dict, place string) {
 	for _, w := range []string{"ich", "sein", "Haus", "gehen", "Zeit", "Voraussetzung", "Fahrplan"} {
 		lines = append(lines, dictLine{Written: w, Kind: "word", Glosses: []string{"x"}})
 	}
-	data, err := entriesFile(lines)
+	data, err := packkit.EntriesFile(lines)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -77,7 +79,7 @@ func TestLevels(t *testing.T) {
 		Unit   string
 		Levels []struct {
 			Name    string
-			Entries []levelsEntry
+			Entries []packkit.LevelsEntry
 		}
 	}
 	if err := json.Unmarshal(b, &f); err != nil {
@@ -101,7 +103,7 @@ func TestLevels(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	var m manifest
+	var m packkit.Manifest
 	if err := json.Unmarshal(mb, &m); err != nil {
 		t.Fatal(err)
 	}
@@ -139,13 +141,13 @@ func TestCommittedLevelsPlacements(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer f.Close()
-	ps, err := readPlacements(f, "levels-placements.tsv")
+	ps, err := packkit.ReadPlacements(f, "levels-placements.tsv")
 	if err != nil {
 		t.Fatal(err)
 	}
 	want := map[string]string{}
 	for _, p := range ps {
-		want[p.word] = levelDeckNames[p.level]
+		want[p.Word] = packkit.LevelDeckNames[p.Level]
 	}
 	b, err := os.ReadFile("../../../plugins/data/de-levels/levels.json")
 	if err != nil {
@@ -154,7 +156,7 @@ func TestCommittedLevelsPlacements(t *testing.T) {
 	var lf struct {
 		Levels []struct {
 			Name    string
-			Entries []levelsEntry
+			Entries []packkit.LevelsEntry
 		}
 	}
 	if err := json.Unmarshal(b, &lf); err != nil {
