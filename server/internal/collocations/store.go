@@ -228,19 +228,28 @@ func rowsWhere(ctx context.Context, sqlDB *sql.DB, packID, col, val string) ([]R
 	return out, rows.Err()
 }
 
-// PackRows is every row of the pack, in file order: the pool a drill's wrong choices come from.
-func PackRows(ctx context.Context, sqlDB *sql.DB, packID string) ([]Row, error) {
+// DrillPoolSize is how many partners DrillPool keeps: enough for alike wrong choices, small enough that a drill
+// request stays cheap on a pack of a million rows.
+const DrillPoolSize = 3000
+
+// DrillPool is the pool a drill's wrong choices come from: one row per distinct partner of the pack (its first row,
+// which fixes the side of its word it stands on), the partners most phrases share first, at most limit of them.
+func DrillPool(ctx context.Context, sqlDB *sql.DB, packID string, limit int) ([]Row, error) {
 	rows, err := sqlDB.QueryContext(ctx, `
-		SELECT word, phrase, partner, reading, meaning FROM collocations WHERE pack_id = ? ORDER BY ord`, packID)
+		SELECT c.word, c.phrase, c.partner, c.reading, c.meaning
+		FROM (SELECT partner, MIN(ord) AS first, COUNT(*) AS n FROM collocations WHERE pack_id = ?
+			GROUP BY partner ORDER BY n DESC, partner LIMIT ?) AS g
+		JOIN collocations AS c ON c.pack_id = ? AND c.ord = g.first
+		ORDER BY g.n DESC, g.partner`, packID, limit, packID)
 	if err != nil {
-		return nil, fmt.Errorf("collocations: rows: %w", err)
+		return nil, fmt.Errorf("collocations: drill pool: %w", err)
 	}
 	defer rows.Close()
 	var out []Row
 	for rows.Next() {
 		var r Row
 		if err := rows.Scan(&r.Word, &r.Phrase, &r.Partner, &r.Reading, &r.Meaning); err != nil {
-			return nil, fmt.Errorf("collocations: rows: %w", err)
+			return nil, fmt.Errorf("collocations: drill pool: %w", err)
 		}
 		out = append(out, r)
 	}

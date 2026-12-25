@@ -64,7 +64,7 @@ func TestLookupImportAndUninstall(t *testing.T) {
 	if _, ok, _ = collocations.Lookup(ctx, db, "ru", "дом"); ok {
 		t.Fatal("rows left after the uninstall")
 	}
-	rows, err := collocations.PackRows(ctx, db, "ru-a")
+	rows, err := collocations.DrillPool(ctx, db, "ru-a", collocations.DrillPoolSize)
 	if err != nil || len(rows) != 1 {
 		t.Fatalf("pack rows: %v %v", rows, err)
 	}

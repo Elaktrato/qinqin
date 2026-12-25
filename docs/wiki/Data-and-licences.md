@@ -1007,7 +1007,7 @@ treffen*, 打电话, 電話を切る; `docs/contracts/collocations/`) come from 
   the rest of it the partner (解决问题 under 问题 and under 解决). Sentences, dialect examples, idioms written as one
   word and names (capitalised pinyin) are left out.
 - **Japanese** from JMdict: an expression made of a noun, を, が or に and a verb that are both JMdict words (電話を切る,
-  気が合う), under the noun and under the verb, with its reading and first English meaning. Some of them are idioms.
+  気が合う), under the noun and under the verb, with its reading and its first two English meanings. Some of them are idioms.
 - **German** from German Wiktionary's "Charakteristische Wortkombinationen" sections, read from the pages-articles dump
   (https://dumps.wikimedia.org/dewiktionary/; kaikki.org's German extract does not carry them): each combination that
   holds the word (*eine Entscheidung treffen*, *Kaffee trinken*), under the word and, when the partner has a German

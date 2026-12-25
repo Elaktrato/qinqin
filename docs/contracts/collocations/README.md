@@ -65,7 +65,8 @@ collocations}`, with up to its first 3 phrases. Each phrase is `{phrase, partner
 partner and 3 **wrong choices**, in an order fixed by the phrase. A phrase with fewer than 4 choices is left out, and
 an entry with no phrase left too.
 
-The wrong choices are partners of other words of the same pack that stand on the same side of their word as the
+The wrong choices come from the pack's 3,000 partners that most phrases share (each with the side of its first
+phrase), so a request stays cheap on a large pack. They are partners of other words of the same pack that stand on the same side of their word as the
 partner does of this one (before it: *falsche* Entscheidung; after it: Entscheidung *treffen*; a phrase that does not
 write the word as the pack spells it counts the partner as after the word unless the phrase starts with it). Never one
 of the word's own partners, nor a text the phrase holds. The most alike come first: the same last two characters, the

@@ -47,7 +47,7 @@
 	<section class="section collocations" aria-labelledby="{uid}-t" data-testid="collocations">
 		<SectionHeading id="{uid}-t" text={t('entry.collocations.title')} />
 		<ul class="phrases">
-			{#each shown as c (c.phrase)}
+			{#each shown as c, i (i)}
 				{@const [before, partner, after] = splitAtPartner(c)}
 				{@const reading = romanisation.text(c.reading, language)}
 				<li>
