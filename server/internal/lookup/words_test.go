@@ -96,7 +96,7 @@ func TestWordModeCompounds(t *testing.T) {
 		t.Errorf("beinahe = %v, want nothing", terms(rs))
 	}
 	runes := []rune("die E-Mail-Adresse")
-	start, end := lookup.WordSpan(runes, 6)
+	start, end := lookup.WordSpan("xd", runes, 6)
 	if start != 4 || end != 18 {
 		t.Fatalf("WordSpan = %d,%d, want 4,18", start, end)
 	}

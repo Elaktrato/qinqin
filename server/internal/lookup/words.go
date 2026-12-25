@@ -49,41 +49,70 @@ func joiner(r rune) bool {
 	return r == '-' || r == '\u2011'
 }
 
+// apostrophe reports whether r is an apostrophe a language with elision
+// writes (lang.Profile.Elision): the typewriter one or the typographic one
+// (U+2019). The modifier letter apostrophe (U+02BC) is a letter, part of any
+// word already, and stays as written.
+func apostrophe(r rune) bool {
+	return r == '\'' || r == '\u2019'
+}
+
+// plainApostrophes writes every typographic apostrophe of s as the
+// typewriter one, the one the dictionaries write (l', dell', po').
+func plainApostrophes(s string) string {
+	return strings.ReplaceAll(s, "\u2019", "'")
+}
+
 // WordMode reports whether a lookup at offset of runes reads whole words:
 // the language is not Chinese or Japanese and the code point there is an
 // alphabetic letter.
+//
+// In a language with elision (lang.Profile.Elision) an apostrophe after an
+// alphabetic letter is in word mode too: it is part of the word (l' of
+// l'uomo), and a lookup there answers the piece it ends.
 func WordMode(language string, runes []rune, offset int) bool {
-	if offset < 0 || offset >= len(runes) || !alphabetic(runes[offset]) {
+	if offset < 0 || offset >= len(runes) {
 		return false
+	}
+	if !alphabetic(runes[offset]) {
+		if !apostrophe(runes[offset]) || offset == 0 || !alphabetic(runes[offset-1]) || !lang.ProfileOf(language).Elision {
+			return false
+		}
 	}
 	primary := lang.Primary(language)
 	return primary != "zh" && primary != "ja"
 }
 
 // inWord reports whether runes[i] belongs to the word: a word rune, or a
-// joiner between two word runes.
-func inWord(runes []rune, i int) bool {
+// joiner between two word runes; with elision (lang.Profile.Elision) also an
+// apostrophe after a word rune (l'uomo, po').
+func inWord(runes []rune, i int, elision bool) bool {
 	if i < 0 || i >= len(runes) {
 		return false
 	}
 	if wordRune(runes[i]) {
 		return true
 	}
+	if elision && apostrophe(runes[i]) && i > 0 && wordRune(runes[i-1]) {
+		return true
+	}
 	return joiner(runes[i]) && i > 0 && i+1 < len(runes) && wordRune(runes[i-1]) && wordRune(runes[i+1])
 }
 
-// WordSpan is the word around offset, [start, end) in code points: the run
-// of word runes holding it, at most MaxWordRunes long (a longer run is cut
-// at the offset's side). start == end when offset is not in a word.
-func WordSpan(runes []rune, offset int) (int, int) {
-	if !inWord(runes, offset) {
+// WordSpan is the word of language around offset, [start, end) in code
+// points: the run of word runes holding it, at most MaxWordRunes long (a
+// longer run is cut at the offset's side). start == end when offset is not in
+// a word.
+func WordSpan(language string, runes []rune, offset int) (int, int) {
+	elision := lang.ProfileOf(language).Elision
+	if !inWord(runes, offset, elision) {
 		return offset, offset
 	}
 	start, end := offset, offset+1
-	for start > 0 && inWord(runes, start-1) && end-start < MaxWordRunes {
+	for start > 0 && inWord(runes, start-1, elision) && end-start < MaxWordRunes {
 		start--
 	}
-	for inWord(runes, end) && end-start < MaxWordRunes {
+	for inWord(runes, end, elision) && end-start < MaxWordRunes {
 		end++
 	}
 	return start, end
@@ -115,7 +144,7 @@ func caseVariants(s string) []string {
 // come first so MaxProbes drops the short ones. With wholeOnly (a language
 // whose profile reads no compounds, Portuguese: only a whole match counts,
 // Parts) only the whole window is probed, so no work goes to prefixes.
-func buildWordProbes(rules *lemma.Table, window []rune, limit int, wholeOnly bool) ([]probe, int) {
+func buildWordProbes(rules *lemma.Table, window []rune, limit int, wholeOnly, elision bool) ([]probe, int) {
 	var probes []probe
 	work := 0
 	deinflectMax := min(MaxWindowWork, max(0, limit))
@@ -134,7 +163,11 @@ func buildWordProbes(rules *lemma.Table, window []rune, limit int, wholeOnly boo
 		if n < MinPartRunes && n != len(window) || joiner(window[n-1]) || wholeOnly && n != len(window) {
 			continue
 		}
-		for i, v := range caseVariants(string(window[:n])) {
+		text := string(window[:n])
+		if elision {
+			text = plainApostrophes(text)
+		}
+		for i, v := range caseVariants(text) {
 			if !add(probe{term: v, form: v, length: n, folded: i > 0}) {
 				return probes, work + ProbeCost*extra
 			}
@@ -187,6 +220,11 @@ func (s Service) Parts(ctx context.Context, l Lang, runes []rune, start, end int
 	if older, err := s.olderParts(ctx, l, runes, start, end, kinds); older != nil || err != nil {
 		return older, err
 	}
+	// A word with an apostrophe of a language with elision (l'uomo, po'):
+	// its pieces.
+	if lang.ProfileOf(l.Code).Elision && strings.ContainsFunc(word, apostrophe) {
+		return s.elidedParts(ctx, l, runes, start, end, kinds)
+	}
 	// A language whose profile reads no compounds (Portuguese, #735) keeps
 	// an unmatched word unmatched.
 	if n > MaxCoverRunes || !lang.ProfileOf(l.Code).Compounds {
@@ -233,10 +271,117 @@ func (s Service) Parts(ctx context.Context, l Lang, runes []rune, start, end int
 	return parts, nil
 }
 
+// maxElidedPieces is the most apostrophe pieces of one word read apart: a
+// longer chain of them is read whole only.
+const maxElidedPieces = 6
+
+// elidedParts reads the word [start, end) of a language with elision that
+// matches nothing whole as its pieces (lang.Profile.Elision): the word is cut
+// after each apostrophe followed by a letter, the apostrophe kept with the
+// piece before it, as the dictionary writes an elided word (l' + uomo, dell' +
+// acqua, qu' + aujourd'hui). From the first piece on, the longest run of
+// pieces that an entry matches whole is a part (aujourd'hui stays one); a
+// piece no run starting with it matches is skipped. A run ending the word in
+// an apostrophe that no entry keeps (a closing quotation mark: parola') is
+// also tried without it.
+func (s Service) elidedParts(ctx context.Context, l Lang, runes []rune, start, end int, kinds []string) ([]Part, error) {
+	cuts := []int{start}
+	for i := start + 1; i < end; i++ {
+		if apostrophe(runes[i-1]) && wordRune(runes[i]) {
+			cuts = append(cuts, i)
+		}
+	}
+	cuts = append(cuts, end)
+	if len(cuts)-1 > maxElidedPieces {
+		return nil, nil
+	}
+	var parts []Part
+	for i := 0; i < len(cuts)-1; {
+		found := false
+		for j := len(cuts) - 1; j > i && !found; j-- {
+			from, to := cuts[i], cuts[j]
+			ends := []int{to}
+			if to == end && apostrophe(runes[to-1]) && to-1 > from {
+				ends = append(ends, to-1)
+			}
+			for _, e := range ends {
+				if i == 0 && e == end {
+					continue // the whole word: Parts tried it
+				}
+				got, err := s.LookupIn(ctx, l, string(runes[from:e]), 0, kinds)
+				if err != nil {
+					return nil, err
+				}
+				if whole := ofLength(got, e-from); len(whole) > 0 {
+					parts = append(parts, Part{Start: from, End: e, Results: shifted(whole, from)})
+					i, found = j, true
+					break
+				}
+			}
+		}
+		if !found {
+			i++
+		}
+	}
+	return parts, nil
+}
+
+// elidedPieces are the pieces of a word that elidedParts reads one by one,
+// each on its own (l' and uomo of l'uomo, and parola of parola'); none for a
+// word without an apostrophe between letters or at its end.
+func elidedPieces(word []rune) [][]rune {
+	var out [][]rune
+	if pieces := 1 + countCuts(word); pieces > maxElidedPieces {
+		return nil
+	}
+	from := 0
+	for i := 1; i <= len(word); i++ {
+		if i < len(word) && !(apostrophe(word[i-1]) && wordRune(word[i])) {
+			continue
+		}
+		if i == len(word) && from == 0 && !apostrophe(word[i-1]) {
+			return nil
+		}
+		// The whole word is the word's own window already.
+		if from > 0 || i < len(word) {
+			out = append(out, word[from:i])
+		}
+		if i == len(word) && apostrophe(word[i-1]) && i-1 > from {
+			out = append(out, word[from:i-1])
+		}
+		from = i
+	}
+	return out
+}
+
+// countCuts is the number of apostrophes of word followed by a letter: the
+// cuts elidedParts makes.
+func countCuts(word []rune) int {
+	n := 0
+	for i := 1; i < len(word); i++ {
+		if apostrophe(word[i-1]) && wordRune(word[i]) {
+			n++
+		}
+	}
+	return n
+}
+
+// PieceOffset is the offset a word-mode lookup at offset answers for: the
+// letter before an apostrophe (only a language with elision has a word-mode
+// lookup there, WordMode), so that a lookup at the apostrophe answers the
+// piece it ends, also when elidedParts dropped a last apostrophe (parola').
+func PieceOffset(runes []rune, offset int) int {
+	if offset > 0 && offset < len(runes) && apostrophe(runes[offset]) {
+		return offset - 1
+	}
+	return offset
+}
+
 // lookupWord is Lookup in word mode: the results of the word part holding
 // offset, with offsets of text.
 func (s Service) lookupWord(ctx context.Context, l Lang, runes []rune, offset int, kinds []string) ([]Result, error) {
-	start, end := WordSpan(runes, offset)
+	start, end := WordSpan(l.Code, runes, offset)
+	offset = PieceOffset(runes, offset)
 	parts, err := s.Parts(ctx, l, runes, start, end, kinds)
 	if err != nil {
 		return nil, err

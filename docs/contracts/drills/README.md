@@ -28,7 +28,7 @@ across them. Drill work counts in the heatmap, the weekly summary, goals, EXP an
   | hear the tones (contract 211; mode `hear`): `hear-tones` | the tone pair's item (`tones/pairs.json`), its own schedule | `3-4` |
   | hear the pitch (contract 211; mode `hear`): `hear-pitch` | the pitch kind (`pitch/patterns.json`) | `odaka` |
   | sound pairs (contract 302, web `features/practice/soundPairs/`; mode `hear`): `sound-pairs` | the contrast's id in the language's data | `p-pp-ph` |
-  | similar words (contract 308, web `features/practice/similarWords/`; mode `choose`): `similar-words` | the group's id in the language's data | `zhidao-renshi` |
+  | similar words (contract 309, web `features/practice/similarWords/`; mode `choose`): `similar-words` | the group's id in the language's data | `zhidao-renshi` |
   | der, die or das (German nouns, web `features/practice/articles/`; mode `choose`): `articles` | the noun: `<entryId>` | `5678` |
   | noun gender (Russian nouns, #722, web `features/practice/genders/`; mode `choose`): `genders` | the noun: `<entryId>` | `5678` |
   | aspect pairs (Russian verbs, #722, `features/practice/aspectPairs/`; mode `choose`): `aspect-pairs` | the verb: `<entryId>` | `5678` |
@@ -67,7 +67,7 @@ answer and counts nowhere.
 `registry` in `drills.json` lists the drills a **server counts as activity** and a client offers as an activity
 source (goals, the weekly summary): `tone-pairs` (#180, items and rules in `tones/pairs.json`), `conjugation`
 (#178, `conjugation/`), `measure-words`, `counters`, `counter-readings` (#179, `counters/`), `look-alikes` (#228,
-`lookalikes/`), `translation` (#307, `translation/`), `sentence-dictation` (`dictation/`), `hear-tones` and `hear-pitch` (contract 211, below), `sound-pairs` (contract 302, "Sound pairs" below), `similar-words` (contract 308, "Similar words" below), `articles` (German der/die/das), `genders`, `aspect-pairs` and
+`lookalikes/`), `translation` (#307, `translation/`), `sentence-dictation` (`dictation/`), `hear-tones` and `hear-pitch` (contract 211, below), `sound-pairs` (contract 302, "Sound pairs" below), `similar-words` (contract 309, "Similar words" below), `articles` (German der/die/das), `genders`, `aspect-pairs` and
 `case-endings` (Russian, #722, "Grammar drills" below), `plurals` and `verb-forms` (Portuguese, #746, and Spanish,
 #207, "Grammar drills"), `affixes` and `classifiers` (Malay, "Grammar drills"), `particles`, `polite-forms` and `number-readings` (Korean, #209, "Grammar drills"). Go `drills.IDs` and the web's `DRILL_IDS`
 (`lib/studycore/drills.ts`) must equal it (both decode the fixture).

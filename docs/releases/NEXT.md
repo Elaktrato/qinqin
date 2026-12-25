@@ -20,6 +20,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Croatian too), Spanish, Portuguese, Russian, Korean, English, Lithuanian and Malay. A new Practice drill asks which
   word fits a sentence and then shows when to use which; pairs you get wrong come back sooner. A word's page shows its
   comparison under Similar words. It needs no cards.
+- **Italian as a study language (first step).** An Italian workspace reads its texts word by word, and a lookup of an
+  elided word reads each piece: *l'uomo* gives *l'* (the) and *uomo* (man), *dell'acqua* gives *dell'* and *acqua*,
+  with the typographic apostrophe (l’uomo) too, while *po'* stays one word. The Italian dictionaries follow as data
+  packs.
 - **English dictionary packs.** English can be installed as a study language with about 90,000 words: British spelling
   and Received Pronunciation IPA, American words and spellings labelled ("American spelling · in Britain: colour")
   with the American IPA beside the British one, English definitions, German and Croatian meanings, and a form index
@@ -28,7 +32,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **English word frequency and example sentences.** The pack `en-frequency` (from FrequencyWords, CC BY-SA 4.0) ranks
   English words for the new-card order and the Top 500/1000/2000 starter decks, which leave out words of North
   America only; Tatoeba's English sentences with German or Croatian translations (CC BY 2.0 FR) come as
-  `en-sentences-tatoeba-de` and `en-sentences-tatoeba-hr`.
+  `en-sentences-tatoeba-de` and `en-sentences-tatoeba-hr`. About 3,400 entries of frequent words (some 3,160 words) that
+  Wiktionary gives no Croatian translation for get Croatian meanings written by an AI and checked once by teacher agents (`en-hr-ai`, labelled
+  AI-written).
 - **Word families on the entry page.** German, Russian, Spanish and Portuguese words show the words made from the
   same root (*Fahrer*: *fahren*, *Fahrt*, *Abfahrt*, *Fahrzeug*...), the most frequent first, each with its meaning
   and a link, so one word helps you learn several. The links come from English Wiktionary (CC BY-SA 4.0). Run
