@@ -316,6 +316,14 @@ func (n *nameCounts) isName(t wordToken, share float64, minCount int) bool {
 	return all >= minCount && float64(n.capital[t.key]) >= share*float64(all)
 }
 
+// common reports a word written with a capital in at most share of its
+// sightings inside sentences, seen at least minCount times; never when share
+// is 0 (commonShare unset).
+func (n *nameCounts) common(t wordToken, share float64, minCount int) bool {
+	all := n.all[t.key]
+	return share > 0 && all >= minCount && float64(n.capital[t.key]) <= share*float64(all)
+}
+
 // linkKind is what the filing found for one word of a sentence.
 type linkKind int
 
@@ -381,10 +389,10 @@ func (l *wordLinker) linkRows(t wordToken) ([]formRow, linkKind) {
 			return nil, linkName
 		}
 	} else if common := slices.DeleteFunc(slices.Clone(rows), proper); len(common) > 0 &&
-		(!t.capital || t.start && l.names.all[t.key] >= l.rules.NameMinCount) {
+		(!t.capital || t.start && l.names.common(t, l.rules.CommonShare, l.rules.NameMinCount)) {
 		// вера written small is the word, not the name Вера; so is a word
-		// that starts a sentence and is seen often enough to be told no name
-		// (French Cette, not the town Cette).
+		// that starts a sentence and is nearly always written small inside
+		// sentences (commonShare: French Cette, not the town Cette).
 		rows = common
 	}
 	if !allCaps(t.text) {

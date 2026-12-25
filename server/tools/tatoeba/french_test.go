@@ -251,8 +251,9 @@ func TestFrenchRulesCheck(t *testing.T) {
 }
 
 // TestFrenchStartNotName: a common word that starts a sentence and is mostly written small inside sentences is the
-// common word, not a name written alike (Cette is ce's, not the town Cette); with too few sightings it is left to the
-// name rows as before.
+// common word, not a name written alike (Cette is ce's, not the town Cette, at most a tenth of capitals: commonShare);
+// with too few sightings, or with a capital more often (3 of 10, the shape of Cuba beside a cube), it keeps the name
+// rows.
 func TestFrenchStartNotName(t *testing.T) {
 	rr, err := loadRules("rules.json")
 	if err != nil {
@@ -264,15 +265,21 @@ func TestFrenchStartNotName(t *testing.T) {
 		words.headwords[strings.ToLower(e[0])] = append(words.headwords[strings.ToLower(e[0])], formRow{form: e[0], lemma: e[0], pos: e[1]})
 	}
 	forms := &formIndex{byKey: map[string][]formRow{"cette": {{form: "cette", lemma: "ce", pos: "determiner"}}}}
-	for seen, want := range map[int]string{3: "ce|determiner", 0: "Cette|name"} {
+	for _, c := range []struct {
+		small, capital int
+		want           string
+	}{{3, 0, "ce|determiner"}, {0, 0, "Cette|name"}, {7, 3, "Cette|name"}, {19, 1, "ce|determiner"}} {
 		names := newNameCounts()
-		for range seen {
+		for range c.small {
 			names.add(joinPieces(splitWords("Il aime cette maison.", frenchLang), frenchLang, words))
+		}
+		for range c.capital {
+			names.add(joinPieces(splitWords("Il aime Cette.", frenchLang), frenchLang, words))
 		}
 		l := &wordLinker{forms: forms, words: words, names: names, rules: rr.French, skip: map[string]bool{}, headwords: true, held: map[string]bool{}}
 		toks := joinPieces(splitWords("Cette maison.", frenchLang), frenchLang, words)
-		if got, _, _ := l.link(toks, 0); got.key != want {
-			t.Errorf("Cette seen %d times inside sentences: %q, want %q", seen, got.key, want)
+		if got, _, _ := l.link(toks, 0); got.key != c.want {
+			t.Errorf("Cette seen %d times small and %d with a capital inside sentences: %q, want %q", c.small, c.capital, got.key, c.want)
 		}
 	}
 }
