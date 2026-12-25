@@ -119,7 +119,8 @@ func buildLevels(c levelsConfig, out io.Writer) error {
 	}
 	// FrequencyWords writes every word in lower case, so en-frequency gave greek's count to the lower-case entry: a
 	// capitalised word (Greek, Indian, Ms) takes its lower-case form's rank when that ranks it higher and the lower-case
-	// form has no level of its own (may and May, march and March are two words, each with its own count).
+	// form has no level of its own: may and March's march are words with their own level, so May, March and Miss keep
+	// their own small counts and come last in their level.
 	placed := map[string]bool{}
 	for _, p := range ps {
 		placed[p.Word] = true
