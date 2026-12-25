@@ -643,5 +643,5 @@ glasses their Croatian ones that way.
 **Follow-ups** (data work, not set changes; the full reviews are the teachers' notes): chips (en-words has no British
 `chip|noun` line for "chips", so the word is out); IPA gaps (cow, mobile phone, railway station and police officer have
 no IPA; two is /tu/, four is in brackets, hat /hat/, dress /dɹes/, city /sɪtɪ/); pejorative and colloquial meanings
-still after the first word of some meaning lines (das Weib under woman, pare under money); moon's first English
+still after the first word of some meaning lines (pare under money); moon's first English
 definition is "any natural satellite of a planet".
