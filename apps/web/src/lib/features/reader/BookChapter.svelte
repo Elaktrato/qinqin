@@ -67,8 +67,8 @@
 			// Only when focus is lost (the bar went away with it): never out from under the rail or a panel.
 			const active = document.activeElement;
 			if (active !== null && active !== document.body && active.isConnected) return;
-			const target = questionsHeading ?? showTextButton;
-			if (typeof target?.scrollIntoView === 'function')
+			const target = [questionsHeading, showTextButton, reader.aloud.button].find((el) => el?.isConnected);
+			if (target !== reader.aloud.button && typeof target?.scrollIntoView === 'function')
 				target.scrollIntoView({ block: 'center', behavior: reducedMotion() ? 'auto' : 'smooth' });
 			target?.focus({ preventScroll: true });
 		});
