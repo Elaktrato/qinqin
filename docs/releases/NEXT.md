@@ -15,6 +15,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **Top decks leave out regional and old words.** The Top 500/1000/2000 starter decks now skip a word the dictionary
+  marks as regional (Tuscan *babbo* beside *papà*; French words of Quebec or Belgium) or as an old spelling (*giuoco*
+  for *gioco*, Spanish spellings no longer used), and take the common word written the same way when there is one,
+  as they already did for Brazilian Portuguese and American English words.
 - **Italian as a study language (first step).** An Italian workspace reads its texts word by word, and a lookup of an
   elided word reads each piece: *l'uomo* gives *l'* (the) and *uomo* (man), *dell'acqua* gives *dell'* and *acqua*,
   with the typographic apostrophe (l’uomo) too, while *po'* stays one word. The Italian dictionaries follow as data

@@ -25,9 +25,11 @@ const italianUsage = `  go run ./tools/tatoeba italian --sentences ita.tsv --sen
       [--rules rules.json] [--skip skip-it.tsv]`
 
 // italianFinals are the truncated words that end in an apostrophe (it-words
-// headwords): po' (poco), mo' (modo), be' (bene), and the imperatives di',
-// fa', va', sta', da' and to' (togli).
-var italianFinals = map[string]bool{"po": true, "mo": true, "be": true, "di": true, "fa": true, "va": true, "sta": true, "da": true, "to": true}
+// headwords): po' (poco), mo' (modo) and be' (bene). The imperatives di',
+// fa', va', sta' and da' are left out: they are also the common words di, fa,
+// va, sta and da, and an apostrophe after one of them is more often a closing
+// quotation mark ('Lui va').
+var italianFinals = map[string]bool{"po": true, "mo": true, "be": true}
 
 var italianLang = &filedLang{
 	code: "it", name: "Italian", issue: "Italian plan",

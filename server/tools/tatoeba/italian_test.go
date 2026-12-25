@@ -44,11 +44,12 @@ func TestItalianElision(t *testing.T) {
 		return out
 	}
 	for text, want := range map[string][]string{
-		"C'è dell'acqua.":  {"C'", "è", "dell'", "acqua"},
-		"L’uomo parla.":    {"L'", "uomo", "parla"},
-		"Parlo un po'.":    {"Parlo", "un", "po'"},
-		"Ha detto 'ciao'.": {"Ha", "detto", "ciao"},
-		"Dimmi di' di sì!": {"Dimmi", "di'", "di", "sì"},
+		"C'è dell'acqua.":    {"C'", "è", "dell'", "acqua"},
+		"L’uomo parla.":      {"L'", "uomo", "parla"},
+		"Parlo un po'.":      {"Parlo", "un", "po'"},
+		"Ha detto 'ciao'.":   {"Ha", "detto", "ciao"},
+		"Be' sì, va bene.":   {"Be'", "sì", "va", "bene"},
+		"Ha detto 'Lui va'.": {"Ha", "detto", "Lui", "va"},
 	} {
 		if got := words(text); !slices.Equal(got, want) {
 			t.Errorf("%q: %q, want %q", text, got, want)
