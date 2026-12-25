@@ -5,6 +5,7 @@ import (
 	"fmt"
 
 	"qinqin/internal/lang"
+	"qinqin/tools/internal/packkit"
 )
 
 // language is what the tool knows of the language it ranks: Portuguese (#737, #743) or Spanish (#207, Spanish plan
@@ -53,7 +54,7 @@ var portuguese = language{
 	freqName:      "Portuguese word frequency (subtitles)",
 	levelsName:    "Portuguese levels, estimated (not official Camões levels)",
 	freqNotice: "How often European Portuguese words occur in film and TV subtitles: Hermit Dave's [FrequencyWords](" + freqURL + ") list for " +
-		"Portuguese (OpenSubtitles 2018, [CC BY-SA 4.0](" + bySA4URI + ")). qinqin added the counts of every form of a word to its " +
+		"Portuguese (OpenSubtitles 2018, [CC BY-SA 4.0](" + packkit.BySA4URI + ")). qinqin added the counts of every form of a word to its " +
 		"dictionary form, using the words and tables of the pt-words pack (Wiktionary, CC BY-SA 4.0); a spelling from before the 1990 " +
 		"agreement counts for today's spelling, a verb with clitic pronouns for the verb, and a form that may belong to several words " +
 		"counts for each. A short list of names, subtitle noise and vulgar words takes no count. Words marked as Brazilian keep their " +
@@ -62,7 +63,7 @@ var portuguese = language{
 	levelsNotice: "Estimated A1–B2 word levels for European Portuguese, not the official Camões / CAPLE levels: qinqin's own estimate, " +
 		"made without the Camões or QuaREPE lists. The A1 and A2 words, and some B1 and B2 words, were placed by hand, theme by theme " +
 		"(numbers, family, food and so on), from a list of words ranked by how often they occur in film and TV subtitles " +
-		"([FrequencyWords](" + freqURL + "), OpenSubtitles 2018, [CC BY-SA 4.0](" + bySA4URI + "), the pt-frequency pack); the other " +
+		"([FrequencyWords](" + freqURL + "), OpenSubtitles 2018, [CC BY-SA 4.0](" + packkit.BySA4URI + "), the pt-frequency pack); the other " +
 		"B1 and B2 words are the next most frequent words of that list. Only European Portuguese words in the spelling Portugal uses " +
 		"since the 1990 agreement get a level: Brazilian words and older spellings never do. The pack holds %d words, %d of them " +
 		"placed by hand. A word can be a level off. The placements were made and reviewed by agents acting as native-speaker teachers " +
@@ -84,7 +85,7 @@ var spanish = language{
 	freqName:      "Spanish word frequency (subtitles)",
 	levelsName:    "Spanish levels (estimated)",
 	freqNotice: "How often Spanish words occur in film and TV subtitles: Hermit Dave's [FrequencyWords](" + freqURL + ") list for " +
-		"Spanish (OpenSubtitles 2018, [CC BY-SA 4.0](" + bySA4URI + "); subtitles from Spain and Latin America together). qinqin added " +
+		"Spanish (OpenSubtitles 2018, [CC BY-SA 4.0](" + packkit.BySA4URI + "); subtitles from Spain and Latin America together). qinqin added " +
 		"the counts of every form of a word to its dictionary form, using the words, tables and form index of the es-words and es-forms " +
 		"packs (Wiktionary, CC BY-SA 4.0), so a verb with pronouns joined counts for the verb, and a form that may belong to several " +
 		"words counts for each. A short list of names, subtitle noise and vulgar words takes no count. Words marked as Latin American " +
@@ -93,7 +94,7 @@ var spanish = language{
 	levelsNotice: "Estimated A1–B2 word levels for the Spanish of Spain, not the official levels of the Instituto Cervantes (its Plan " +
 		"curricular) or of the DELE: qinqin's own estimate, made without those lists. The A1 and A2 words, and some B1 and B2 words, " +
 		"were placed by hand, theme by theme (numbers, family, food and so on), from a list of words ranked by how often they occur " +
-		"in film and TV subtitles ([FrequencyWords](" + freqURL + "), OpenSubtitles 2018, [CC BY-SA 4.0](" + bySA4URI + "), the " +
+		"in film and TV subtitles ([FrequencyWords](" + freqURL + "), OpenSubtitles 2018, [CC BY-SA 4.0](" + packkit.BySA4URI + "), the " +
 		"es-frequency pack); the other B1 and B2 words are the next most frequent words of that list. Only words used in Spain get " +
 		"a level: Latin American words and spellings no longer used never do. The pack holds %d words, %d of them placed by hand. A " +
 		"word can be a level off. The placements were made and reviewed by agents acting as native-speaker teachers of Spanish, not " +

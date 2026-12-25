@@ -20,6 +20,7 @@ import (
 	"unicode/utf8"
 
 	"qinqin/internal/lemma"
+	"qinqin/tools/internal/packkit"
 )
 
 // listPin is pin.json: where the list comes from, its licence and its size
@@ -713,9 +714,9 @@ func build(c config, out io.Writer) error {
 	m := frequencyManifest(c.version, pin)
 	inputs := fmt.Sprintf("Input: %s at commit %s, %s (%d bytes, SHA-256 %s; server/%s), and %s",
 		pin.Repository, pin.Commit, pin.Path, pin.Bytes, pin.SHA256, lg.listPin, lg.wordsPack)
-	if err := writePack(filepath.Join(c.out, lg.freqPack), m, map[string][]byte{
+	if err := packkit.WritePack(filepath.Join(c.out, lg.freqPack), m, map[string][]byte{
 		"freq.csv": data,
-		"LICENSE": []byte(bySALicence("the frequency list in this directory (freq.csv), from Hermit Dave's FrequencyWords (" + freqURL +
+		"LICENSE": []byte(packkit.BySALicence("the frequency list in this directory (freq.csv), from Hermit Dave's FrequencyWords (" + freqURL +
 			"), grouped by the words and tables of the " + lg.wordsPack + " pack (English and German Wiktionary).")),
 		"ATTRIBUTION.md": []byte(attribution(m, inputs, fmt.Sprintf("%d words ranked; words kept out by server/%s: %d", st.rows, lg.stoplist, len(st.stopped)))),
 	}); err != nil {

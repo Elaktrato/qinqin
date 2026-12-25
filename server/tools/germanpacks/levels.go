@@ -31,6 +31,8 @@ import (
 	"strconv"
 	"strings"
 	"unicode/utf8"
+
+	"qinqin/tools/internal/packkit"
 )
 
 const (
@@ -129,7 +131,7 @@ func readPlacements(r io.Reader, name string) ([]placement, error) {
 
 // readHeadwords is the written forms of a German dictionary pack.
 func readHeadwords(dir string, into map[string]bool) error {
-	var m manifest
+	var m packkit.Manifest
 	b, err := os.ReadFile(filepath.Join(dir, "manifest.json"))
 	if err != nil {
 		return err
@@ -158,8 +160,8 @@ func readHeadwords(dir string, into map[string]bool) error {
 
 // readFrequencyRanks checks that dir is a de-frequency pack and reads each
 // term's first rank.
-func readFrequencyRanks(dir string) (manifest, map[string]int, error) {
-	var m manifest
+func readFrequencyRanks(dir string) (packkit.Manifest, map[string]int, error) {
+	var m packkit.Manifest
 	b, err := os.ReadFile(filepath.Join(dir, "manifest.json"))
 	if err != nil {
 		return m, nil, err
@@ -233,7 +235,7 @@ func levelsJSON(ps []placement, ranks map[string]int) ([]byte, [4]int, error) {
 		counts[i] = len(ws)
 		fmt.Fprintf(&b, "\t\t{\n\t\t\t\"name\": %q,\n\t\t\t\"entries\": [\n", name)
 		for j, w := range ws {
-			e, err := marshal(levelsEntry{Form: w}, "")
+			e, err := packkit.Marshal(levelsEntry{Form: w}, "")
 			if err != nil {
 				return nil, counts, err
 			}
@@ -254,8 +256,8 @@ func levelsJSON(ps []placement, ranks map[string]int) ([]byte, [4]int, error) {
 	return b.Bytes(), counts, nil
 }
 
-func levelsManifest(version string, freq manifest, words int) manifest {
-	return manifest{
+func levelsManifest(version string, freq packkit.Manifest, words int) packkit.Manifest {
+	return packkit.Manifest{
 		ID: idLevels, Name: levelsName, Version: version, Type: "levels",
 		Language: "de", License: "CC BY-SA 4.0", Format: "json",
 		Attribution: "qinqin contributors (the level placements, " + projectRepo + "); the order within each level from the de-frequency pack (" +
@@ -263,7 +265,7 @@ func levelsManifest(version string, freq manifest, words int) manifest {
 		Notice: "Estimated A1–B2 word levels for German, not the official Goethe-Institut levels: qinqin's own estimate, made without the " +
 			"Goethe, telc or ÖSD word lists or Profile Deutsch. Every word was placed by hand, from a list of the words of the German dictionary " +
 			"ranked by how often they occur in film and TV subtitles ([FrequencyWords](" + freqURL + "), OpenSubtitles 2018, [CC BY-SA 4.0](" +
-			bySA4URI + "), the de-frequency pack), and each level lists its words in that order. The pack holds " + strconv.Itoa(words) +
+			packkit.BySA4URI + "), the de-frequency pack), and each level lists its words in that order. The pack holds " + strconv.Itoa(words) +
 			" words. A word can be a level off, and a basic word the German dictionary has no entry for has no level. The placements were made " +
 			"and reviewed by agents acting as native-speaker teachers of German, not yet by a person.",
 	}
@@ -313,9 +315,9 @@ func buildLevels(c levelsConfig, out io.Writer) error {
 		len(ps), counts[0], counts[1], counts[2], counts[3], unranked)
 	fmt.Fprintf(out, "de-levels %s: %s; %d dictionary headwords, de-frequency %s\n", c.version, summary, len(heads), freq.Version)
 	m := levelsManifest(c.version, freq, len(ps))
-	return writePack(filepath.Join(c.out, idLevels), m, map[string][]byte{
+	return packkit.WritePack(filepath.Join(c.out, idLevels), m, map[string][]byte{
 		"levels.json": data,
-		"LICENSE": []byte(bySALicence("the word levels in this directory (levels.json): qinqin's placements (server/tools/germanpacks/" +
+		"LICENSE": []byte(packkit.BySALicence("the word levels in this directory (levels.json): qinqin's placements (server/tools/germanpacks/" +
 			"levels-placements.tsv) in the order of the de-frequency pack's ranks, from Hermit Dave's FrequencyWords (" + freqURL + ").")),
 		"ATTRIBUTION.md": []byte(attribution(m,
 			fmt.Sprintf("Input: de-frequency %s, the dictionary packs %s, server/tools/germanpacks/levels-placements.tsv", freq.Version, strings.Join(dictNames(c.dicts), " and ")),

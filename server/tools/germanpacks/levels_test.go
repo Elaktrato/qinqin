@@ -8,6 +8,8 @@ import (
 	"slices"
 	"strings"
 	"testing"
+
+	"qinqin/tools/internal/packkit"
 )
 
 // levelsInput writes a de-frequency pack, a dictionary pack and a
@@ -26,13 +28,13 @@ func levelsInput(t *testing.T, placements string) (freq, dict, place string) {
 			t.Fatal(err)
 		}
 	}
-	fm, err := frequencyManifest("2026-12-18").encode()
+	fm, err := frequencyManifest("2026-12-18").Encode()
 	if err != nil {
 		t.Fatal(err)
 	}
 	write(filepath.Join(freq, "manifest.json"), string(fm))
 	write(filepath.Join(freq, "freq.csv"), "term,reading,rank\nich,,1\nsein,,2\nHaus,,3\ngehen,,4\nzeit,,2\nZeit,,6\nVoraussetzung,,7\n")
-	dm, err := dictionaryManifest("2026-12-18").encode()
+	dm, err := dictionaryManifest("2026-12-18").Encode()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -41,7 +43,7 @@ func levelsInput(t *testing.T, placements string) (freq, dict, place string) {
 	for _, w := range []string{"ich", "sein", "Haus", "gehen", "Zeit", "Voraussetzung", "Fahrplan"} {
 		lines = append(lines, dictLine{Written: w, Kind: "word", Glosses: []string{"x"}})
 	}
-	data, err := entriesFile(lines)
+	data, err := packkit.EntriesFile(lines)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -101,7 +103,7 @@ func TestLevels(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	var m manifest
+	var m packkit.Manifest
 	if err := json.Unmarshal(mb, &m); err != nil {
 		t.Fatal(err)
 	}

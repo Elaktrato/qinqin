@@ -11,6 +11,7 @@ import (
 	"strings"
 
 	"qinqin/internal/lemma"
+	"qinqin/tools/internal/packkit"
 )
 
 // The english command: enwiktionary-de-en, German words with English
@@ -32,13 +33,13 @@ const (
 	maxEnFormLine = 300
 )
 
-func englishManifest(version string) manifest {
-	return manifest{
+func englishManifest(version string) packkit.Manifest {
+	return packkit.Manifest{
 		ID: idEnglish, Name: "Wiktionary German–English", Version: version, Type: "dictionary",
 		Language: "de", GlossLanguage: "en", RudeLabels: true, License: "CC BY-SA 4.0", Format: "json",
 		Attribution: "English Wiktionary contributors (" + enWiktURL + "), extracted by wiktextract via kaikki.org (" + enKaikkiURL + ")",
 		Notice: "The English meanings of German words from [English Wiktionary](" + enWiktURL + "), with the article and plural of nouns " +
-			"and the IPA pronunciation, from the [kaikki.org](" + enKaikkiURL + ") extract of " + version + ", shared under [CC BY-SA 4.0](" + bySA4URI + "). " +
+			"and the IPA pronunciation, from the [kaikki.org](" + enKaikkiURL + ") extract of " + version + ", shared under [CC BY-SA 4.0](" + packkit.BySA4URI + "). " +
 			"Irregular forms (ging, Häuser) have short entries that point to the dictionary form, from Wiktionary's form-of pages. " +
 			"The selection was made automatically and may contain errors.",
 	}
@@ -703,7 +704,7 @@ func buildEnglish(extract, version, rulesPath, dir string, out io.Writer) error 
 		return fmt.Errorf("%s: no German entry with a meaning: is this kaikki.org's extract of English Wiktionary's German entries?", extract)
 	}
 	lines, st := englishLines(words, order, forms, rules)
-	data, err := entriesFile(lines)
+	data, err := packkit.EntriesFile(lines)
 	if err != nil {
 		return err
 	}
@@ -711,9 +712,9 @@ func buildEnglish(extract, version, rulesPath, dir string, out io.Writer) error 
 	report := fmt.Sprintf("%d extract lines (%d unreadable), %d German entries, %d words with %d meanings, %d form lines\n",
 		rst.lines, rst.bad, rst.entries, st.words, st.senses, st.formLines)
 	fmt.Fprint(out, report)
-	return writePack(dir, m, map[string][]byte{
+	return packkit.WritePack(dir, m, map[string][]byte{
 		"dictionary.json": data,
-		"LICENSE":         []byte(bySALicence("the dictionary in this directory (dictionary.json), from English Wiktionary (" + enWiktURL + ") via kaikki.org.")),
+		"LICENSE":         []byte(packkit.BySALicence("the dictionary in this directory (dictionary.json), from English Wiktionary (" + enWiktURL + ") via kaikki.org.")),
 		"ATTRIBUTION.md":  []byte(attribution(m, report)),
 	})
 }

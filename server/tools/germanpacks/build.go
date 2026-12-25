@@ -59,7 +59,7 @@ func build(c buildConfig, out io.Writer) error {
 	}
 	lx.fixes = fixes[idDictionary]
 	lines, ds := lx.dictionaryLines(rules)
-	data, err := entriesFile(lines)
+	data, err := packkit.EntriesFile(lines)
 	if err != nil {
 		return err
 	}
@@ -70,9 +70,9 @@ func build(c buildConfig, out io.Writer) error {
 	rep.WriteString("\nGlosses that may hold other text (brackets, digits, capitals inside), the first 60:\n\n")
 	rep.WriteString(oddGlosses(lines, 60))
 	m := dictionaryManifest(c.version)
-	if err := writePack(filepath.Join(c.out, idDictionary), m, map[string][]byte{
+	if err := packkit.WritePack(filepath.Join(c.out, idDictionary), m, map[string][]byte{
 		"dictionary.json": data,
-		"LICENSE":         []byte(bySALicence("the dictionary in this directory (dictionary.json), extracted from German Wiktionary (" + wiktURL + ") by wiktextract via kaikki.org.")),
+		"LICENSE":         []byte(packkit.BySALicence("the dictionary in this directory (dictionary.json), extracted from German Wiktionary (" + wiktURL + ") by wiktextract via kaikki.org.")),
 		"ATTRIBUTION.md":  []byte(attribution(m)),
 	}); err != nil {
 		return err
@@ -94,9 +94,9 @@ func build(c buildConfig, out io.Writer) error {
 			return err
 		}
 		fm := frequencyManifest(c.version)
-		if err := writePack(filepath.Join(c.out, idFrequency), fm, map[string][]byte{
+		if err := packkit.WritePack(filepath.Join(c.out, idFrequency), fm, map[string][]byte{
 			"freq.csv":       csvData,
-			"LICENSE":        []byte(bySALicence("the frequency list in this directory (freq.csv), from Hermit Dave's FrequencyWords (" + freqURL + "), grouped by German Wiktionary's inflection tables.")),
+			"LICENSE":        []byte(packkit.BySALicence("the frequency list in this directory (freq.csv), from Hermit Dave's FrequencyWords (" + freqURL + "), grouped by German Wiktionary's inflection tables.")),
 			"ATTRIBUTION.md": []byte(attribution(fm)),
 		}); err != nil {
 			return err
@@ -139,12 +139,12 @@ func build(c buildConfig, out io.Writer) error {
 			if len(groups) == 0 {
 				continue
 			}
-			data, err := entriesFile(groups)
+			data, err := packkit.EntriesFile(groups)
 			if err != nil {
 				return err
 			}
 			sm := sentencesManifest(c.tatoebaVersion, p.gloss, p.name)
-			if err := writePack(filepath.Join(c.out, id), sm, map[string][]byte{
+			if err := packkit.WritePack(filepath.Join(c.out, id), sm, map[string][]byte{
 				"sentences.json": data,
 				"LICENSE":        []byte(sentencesLicence()),
 				"ATTRIBUTION.md": []byte(attribution(sm)),
@@ -205,7 +205,7 @@ func sample(lines []dictLine, n int) string {
 	var b strings.Builder
 	b.WriteString("```\n")
 	for _, l := range lines[:min(n, len(lines))] {
-		j, _ := marshal(l, "")
+		j, _ := packkit.Marshal(l, "")
 		b.Write(j)
 	}
 	b.WriteString("```\n")
