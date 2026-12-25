@@ -112,7 +112,8 @@ func (s *studyAPI) handleExplainSentence(w http.ResponseWriter, r *http.Request)
 		writeAIError(w, r, err)
 		return
 	}
-	saved, err := explain.Save(r.Context(), s.db, key, answer, run.Spec.ID, modelID, time.Now())
+	// The provider was paid: a client gone meanwhile must not lose the answer (runAI's call is detached too).
+	saved, err := explain.Save(context.WithoutCancel(r.Context()), s.db, key, answer, run.Spec.ID, modelID, time.Now())
 	if err != nil {
 		writeInternal(w, r, err)
 		return

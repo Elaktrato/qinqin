@@ -92,3 +92,18 @@ describe('SentenceExplainer', () => {
 		expect(off.available).toBe(false);
 	});
 });
+
+describe('SentenceExplainer without the journal settings', () => {
+	it('says it failed instead of asking in English', async () => {
+		const ask = vi.fn(async () => answer());
+		const ex = new SentenceExplainer({
+			language: () => 'ja',
+			workspaceId: () => 4,
+			ask,
+			settings: vi.fn(async () => Promise.reject(new Error('offline')))
+		});
+		ex.open('水。');
+		await vi.waitFor(() => expect(ex.error).toBe('Could not explain this sentence.'));
+		expect(ask).not.toHaveBeenCalled();
+	});
+});

@@ -78,10 +78,8 @@ export class SentenceExplainer {
 	async #explanationLanguage(): Promise<string> {
 		const ws = this.#opts.workspaceId();
 		if (ws === null) return 'en';
-		return (this.#opts.settings ?? getJournalSettings)(ws).then(
-			(s) => s.explanationLanguage,
-			() => 'en'
-		);
+		// A failed read is an error, not English: an answer in the wrong language would be paid for and saved.
+		return (await (this.#opts.settings ?? getJournalSettings)(ws)).explanationLanguage;
 	}
 
 	async #run(again: boolean): Promise<void> {

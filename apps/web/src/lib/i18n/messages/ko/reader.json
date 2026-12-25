@@ -267,7 +267,7 @@
 	"reader.explain.title": "이 문장 설명",
 	"reader.explain.words": "단어별",
 	"reader.explain.working": "설명하는 중…",
-	"reader.explain.written": "{model}이(가) 작성했고 저장했습니다.",
+	"reader.explain.written": "{model}이(가) 작성했으며 저장되었습니다.",
 	"reader.feeds.add": "추가",
 	"reader.feeds.addAddress": "피드 추가",
 	"reader.feeds.addThis": "내 피드에 추가",

@@ -251,7 +251,7 @@
 	"reader.explain.title": "Objasni ovu rečenicu",
 	"reader.explain.words": "Riječ po riječ",
 	"reader.explain.working": "Objašnjavam…",
-	"reader.explain.written": "Napisao {model} i spremljeno.",
+	"reader.explain.written": "Napisao je {model}; spremljeno.",
 	"reader.feeds.add": "Dodaj",
 	"reader.feeds.addAddress": "Dodaj feed",
 	"reader.feeds.addThis": "Dodaj u svoje feedove",

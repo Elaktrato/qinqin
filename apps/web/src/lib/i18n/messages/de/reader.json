@@ -263,7 +263,7 @@
 	"reader.explain.lesson": "Lektion: {title}",
 	"reader.explain.open": "Diesen Satz erklären",
 	"reader.explain.retry": "Erneut versuchen",
-	"reader.explain.saved": "Früher gespeichert ({model}). Erneutes Öffnen kostet nichts.",
+	"reader.explain.saved": "Bereits gespeichert ({model}). Erneutes Öffnen kostet nichts.",
 	"reader.explain.title": "Diesen Satz erklären",
 	"reader.explain.words": "Wort für Wort",
 	"reader.explain.working": "Wird erklärt …",

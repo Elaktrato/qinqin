@@ -267,7 +267,7 @@
 	"reader.explain.title": "この文を解説",
 	"reader.explain.words": "単語ごと",
 	"reader.explain.working": "解説しています…",
-	"reader.explain.written": "{model} が書き、保存しました。",
+	"reader.explain.written": "{model} が書いた解説を保存しました。",
 	"reader.feeds.add": "追加",
 	"reader.feeds.addAddress": "フィードを追加",
 	"reader.feeds.addThis": "フィードに追加",
