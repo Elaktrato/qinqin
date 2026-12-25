@@ -222,7 +222,8 @@ func (s Service) Parts(ctx context.Context, l Lang, runes []rune, start, end int
 		return older, err
 	}
 	// A word with an apostrophe or a hyphen of a language with elision
-	// (l'uomo, po', dit-il): its pieces.
+	// (l'uomo, po', dit-il): its pieces (English: an apostrophe only, cut the
+	// other way, pieceBounds).
 	if lang.ProfileOf(l.Code).Elision && strings.ContainsFunc(word, func(r rune) bool { return apostrophe(r) || joiner(r) && !contracts(l.Code) }) {
 		return s.elidedParts(ctx, l, runes, start, end, kinds)
 	}
@@ -345,7 +346,8 @@ func pieceBounds(runes []rune, start, end int, contractions bool) (starts, ends 
 // the apostrophe kept with the piece before it, as the dictionary writes an
 // elided word (l' + uomo, dell' + acqua, qu' + aujourd'hui), and a hyphen
 // between pieces left out (French dit + il, est + ce; the euphonic t of
-// mange-t-il is no piece: mange + il). From the
+// mange-t-il is no piece: mange + il); English the other way, before its
+// clitics, and never at a hyphen (it + 's: pieceBounds). From the
 // first piece on, the longest run of pieces that an entry matches whole is a
 // part (aujourd'hui and peut-être stay one); a piece no run starting with it
 // matches is skipped. A run ending the word in an apostrophe that no entry
