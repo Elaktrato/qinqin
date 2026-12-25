@@ -11,6 +11,10 @@
 	const printedGaps = $derived(printsGaps(lang));
 </script>
 
+{#snippet gap(text: string)}{#if printedGaps}{text}{:else}<span class="blank">
+			<span class="visually-hidden" lang={getLanguage()}>{t('practice.exam.run.blank')}</span>
+		</span>{/if}{/snippet}
+
 {#snippet body()}
 	{#each pieces as p, i (i)}
 		{#if p.kind === 'underline'}<u>
@@ -18,7 +22,9 @@
 					{t('practice.exam.run.underlined')}
 				</span>{#each stemPieces(p.text) as q, k (k)}{#if q.kind === 'ruby'}<ruby>
 							{q.text}<rt>{q.reading}</rt>
-						</ruby>{:else if q.kind === 'text' || q.kind === 'gap'}{q.text}{/if}{/each}<span
+						</ruby>{:else if q.kind === 'gap'}{@render gap(
+							q.text
+						)}{:else if q.kind === 'text'}{q.text}{/if}{/each}<span
 					class="visually-hidden"
 					lang={getLanguage()}
 				>
@@ -28,9 +34,7 @@
 				<span class="visually-hidden" lang={getLanguage()}>
 					{p.star ? t('practice.exam.run.starBlank') : t('practice.exam.run.blank')}
 				</span>{#if p.star}<span aria-hidden="true">★</span>{/if}
-			</span>{:else if p.kind === 'gap'}{#if printedGaps}{p.text}{:else}<span class="blank">
-					<span class="visually-hidden" lang={getLanguage()}>{t('practice.exam.run.blank')}</span>
-				</span>{/if}{:else if p.kind === 'number'}<span class="number">
+			</span>{:else if p.kind === 'gap'}{@render gap(p.text)}{:else if p.kind === 'number'}<span class="number">
 				<span class="visually-hidden" lang={getLanguage()}>
 					{t('practice.exam.run.blankN', { n: p.n })}
 				</span><span aria-hidden="true">{p.n}</span>
