@@ -197,8 +197,10 @@ sayings, the most notable first: Chinese chengyu, Japanese yojijukugo, proverbs 
 its words, reading or meaning, also typed without tone marks or accents (*hua she* finds *huàshétiānzú*); a tab per kind narrows the list. Each saying shows its reading, what it says word for
 word, what it means, examples with their translation and, folded, where it comes from; one with a dictionary entry
 links it and can be added to a deck. Rude sayings are labelled and come last. The sayings come from English
-Wiktionary (the saying packs, [Data and licences](Data-and-licences#sayings-and-idioms-wiktionary)); both need a
-connection and show nothing when the server has no saying pack for the language.
+Wiktionary (the saying packs, [Data and licences](Data-and-licences#sayings-and-idioms-wiktionary)). Both need a
+connection: the entry section shows nothing offline or when the server has no saying pack for the language, and the
+page says there are no sayings for the language yet and that an administrator can install a pack.
+
 ## AI examples
 
 A word with fewer than three example sentences (or with AI examples waiting for you) shows **AI examples** under its examples. Pick **Your level** (Beginner, Elementary, Intermediate or Advanced; it starts at the level you used last) and press **Generate examples**: your AI provider writes up to five sentences at that level, each with a reading (pinyin or kana) and an English translation. It uses the key and provider you set in [Settings → AI](Journal-and-AI#setting-up-a-provider), with the journal's limits (30 calls an hour, one at a time); without a key the panel links to Settings → AI. Only the word, its meanings and the examples it already has (sentences you saved yourself among them) are sent.

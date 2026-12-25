@@ -4,7 +4,8 @@
 -- array) are its spellings, reading its pronunciation, kind chengyu, yojijukugo, proverb or idiom, literal what it
 -- says word for word, meanings and examples JSON arrays, origin where it comes from, rude 1 for a vulgar or offensive
 -- one. words is its spellings' words in lower case between spaces (" das kind mit dem bade ausschütten ") and search
--- everything a search matches (spellings, reading, meanings) in lower case. Server data shared by every user, like
+-- everything a search matches (spellings, reading, literal meaning, meanings) in lower case and again without accents and
+-- tone marks. Server data shared by every user, like
 -- the other pack registries: no user owns a row.
 CREATE TABLE saying_packs (
     pack_id TEXT PRIMARY KEY,
