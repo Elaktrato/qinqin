@@ -1,4 +1,5 @@
 <script lang="ts">
+	import PhotoPick from '#lib/ui/PhotoPick.svelte';
 	import { t } from '#lib/i18n/index.ts';
 	import { onDestroy, onMount, untrack } from 'svelte';
 	import { beforeNavigate, goto } from '$app/navigation';
@@ -296,18 +297,8 @@
 	<p class="hint">
 		{t('journal.photo.intro')}
 	</p>
-	<!-- Two inputs: with `capture` a phone's chooser opens the camera only (no gallery), so the picker is its own
-	     button. In the Android app both go through the WebView file chooser (system camera app / system picker);
-	     a desktop browser ignores `capture` and opens its file dialog either way. -->
-	<div class="picks">
-		<label class="pick primary">
-			<span class="face">{t('journal.photo.take')}</span>
-			<input type="file" accept="image/jpeg,image/png,image/webp" capture="environment" onchange={onPick} />
-		</label>
-		<label class="pick">
-			<span class="face">{t('journal.photo.choose')}</span>
-			<input type="file" accept="image/jpeg,image/png,image/webp" onchange={onPick} />
-		</label>
+	<div class="photo-pick">
+		<PhotoPick takeLabel={t('journal.photo.take')} chooseLabel={t('journal.photo.choose')} {onPick} />
 	</div>
 	{#if pickError}<p class="error" role="alert">{pickError}</p>{/if}
 {:else if flow.step === 'uploading'}
@@ -402,50 +393,8 @@
 		color: var(--readable-bad);
 	}
 
-	/* The native input stays reachable for keyboards and screen readers; the label looks like the library's
-	   buttons (Take a photo the one primary, Choose a photo the secondary). */
-	.picks {
-		display: grid;
-		gap: var(--space-2);
+	.photo-pick {
 		margin-top: var(--space-4);
-	}
-
-	.pick {
-		position: relative;
-		display: block;
-	}
-
-	.pick .face {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		min-height: var(--control-secondary);
-		padding: 0 var(--space-4);
-		border: var(--outline-width) solid var(--line);
-		border-radius: var(--radius-button);
-		color: var(--text);
-		font-weight: var(--weight-strong);
-		cursor: pointer;
-	}
-
-	.pick.primary .face {
-		min-height: var(--control-primary);
-		border-color: transparent;
-		background: var(--accent);
-		color: var(--on-accent);
-	}
-
-	.pick input {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		opacity: 0;
-		overflow: hidden;
-	}
-
-	.pick:focus-within .face {
-		outline: var(--focus-ring);
-		outline-offset: var(--focus-ring-offset);
 	}
 
 	.preview {
