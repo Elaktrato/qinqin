@@ -4,7 +4,7 @@
 	// child of <body>, so on paper everything else of the page is display:none and the sheet flows over as many pages
 	// as it needs. Print goes through lib/native's printPage: the browser's dialog, or Android's print service in the
 	// app; both offer "Save as PDF". A modal page: the rest is inert, Escape and the Android back button close it.
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import { useSession } from '#lib/context/context.ts';
 	import { APP_NAME } from '#lib/frame/app.ts';
 	import { t } from '#lib/i18n/index.ts';
@@ -58,8 +58,10 @@
 	const lang = $derived(studyLang(language));
 
 	let strokes = $state<ReadonlyMap<string, CharStrokes | null>>(new Map());
-	let loading = $state(false);
-	let started = false;
+	// Loads in flight; the characters already asked for (rows that fill in later bring new ones).
+	let inFlight = $state(0);
+	const loading = $derived(inFlight > 0);
+	const asked = new Set<string>();
 	// The credits of the sheet's sources; null until known (or when the server could not say: a general line).
 	let wordCredits = $state<Credits | null>(null);
 	let writingCredits = $state<Credits | null>(null);
@@ -98,17 +100,18 @@
 	const sheetName = $derived(kind === 'words' ? t('flashcards.print.words') : t('flashcards.print.writing'));
 
 	$effect(() => {
-		if (kind !== 'writing' || started || writing.chars.length === 0) return;
-		started = true;
-		loading = true;
-		const chars = writing.chars.map((c) => c.char);
+		if (kind !== 'writing') return;
+		const chars = writing.chars.map((c) => c.char).filter((ch) => !asked.has(ch));
+		if (chars.length === 0) return;
+		for (const ch of chars) asked.add(ch);
+		untrack(() => inFlight++);
 		void loadSheetStrokes(
 			session.caches.strokes,
 			chars,
 			primaryLanguage(language),
-			(map) => (strokes = map),
+			(map) => (strokes = new Map([...strokes, ...map])),
 			() => closed
-		).finally(() => (loading = false));
+		).finally(() => inFlight--);
 	});
 
 	async function print(): Promise<void> {
@@ -217,7 +220,7 @@
 		<p class="hint" role="status">
 			{strokesBusy ? t('flashcards.print.loading', { done: strokes.size, total: writing.chars.length }) : ''}
 		</p>
-		{#if kind === 'words' && unbased > 0}
+		{#if unbased > 0}
 			<p class="hint">{t('flashcards.print.basesWaiting', { count: unbased })}</p>
 		{/if}
 		{#if kind === 'words' && words.truncated}
