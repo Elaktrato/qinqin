@@ -226,7 +226,8 @@ vowel with an apostrophe joined to the next word (*l'uomo*, *dell'acqua*, *c'è*
   word (`WordSpan`, the web's `wordSpan` in `lookupWindow.ts`): *l'uomo* and *po'* are one word each,
   *l''uomo* ends after the first apostrophe, and a leading apostrophe (*'ndrangheta*) is not part of it. In every other
   language an apostrophe ends the word, as before. A lookup at such an apostrophe answers the piece it ends (the web
-  sends the word with the offset of the letter before it). The modifier letter apostrophe `ʼ` (U+02BC) is a letter, part of
+  sends the word with the offset of the letter before it; in English an apostrophe before a letter starts the clitic
+  instead, "English contractions" below). The modifier letter apostrophe `ʼ` (U+02BC) is a letter, part of
   a word in every language, and is not read as an apostrophe here.
 - **Probes** write a typographic apostrophe as `'`: *l’uomo* finds *l'* (the offline lookup does the same), and so
   do the form index keys (*di’* is keyed *di'*).

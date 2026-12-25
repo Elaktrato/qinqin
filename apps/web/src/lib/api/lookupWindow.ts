@@ -70,7 +70,7 @@ function inWord(points: readonly string[], i: number, elision: boolean): boolean
 /**
  * wordSpan: the word around code point `offset` of `points`, [start, end), at most LOOKUP_WORD long (words.go
  * WordSpan): word runes (letters, combining marks) joined by a hyphen between two of them; with `elision` (the
- * profile's, Italian and French) also an apostrophe after a letter (l'uomo, po').
+ * profile's: Italian, French, English) also an apostrophe after a letter (l'uomo, po').
  */
 export function wordSpan(points: readonly string[], offset: number, elision = false): { start: number; end: number } {
 	if (!inWord(points, offset, elision)) return { start: offset, end: offset };
