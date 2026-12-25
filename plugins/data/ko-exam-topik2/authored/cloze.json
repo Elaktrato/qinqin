@@ -1,0 +1,562 @@
+[
+ {
+  "id": "topik2-cloze-0001",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "고양이의 수염은 단순한 털이 아니다. 수염의 뿌리에는 신경이 많이 모여 있어 아주 작은 공기의 움직임도 느낄 수 있다. 또 수염의 양쪽 끝을 이은 길이는 대체로 몸통의 너비와 비슷해서 고양이는 [1]. 따라서 고양이의 수염을 함부로 자르면 고양이가 방향을 잡거나 움직이는 데 어려움을 겪을 수 있다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0001-1",
+    "stem": "",
+    "choices": [
+     "수염의 길이로 자기 나이를 짐작할 수 있다",
+     "수염으로 먹이의 맛을 구별할 수 있다",
+     "좁은 틈을 지나갈 수 있는지 알 수 있다",
+     "수염이 길수록 더 빨리 달릴 수 있다"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "The whiskers span about the width of the body, so the cat uses them to judge whether a gap is wide enough; nothing links whiskers to age, taste or speed."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0002",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "꿀벌은 꽃이 많은 곳을 발견하면 벌집으로 돌아와 독특한 모양으로 몸을 흔든다. 다른 벌들은 이 춤을 보고 꽃이 있는 방향과 거리를 알아낸다. 춤을 추며 몸을 흔드는 방향은 꽃이 있는 쪽을 가리키고, 춤을 추는 시간이 길수록 [1]. 이 정보 덕분에 다른 벌들은 헤매지 않고 꽃을 찾아갈 수 있다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0002-1",
+    "stem": "",
+    "choices": [
+     "꽃이 더 멀리 있다는 뜻이다",
+     "꽃이 더 많이 피어 있다는 뜻이다",
+     "꿀의 맛이 더 좋다는 뜻이다",
+     "벌집 주변이 더 위험하다는 뜻이다"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "The dance gives direction and distance; the direction of the shaking shows the direction, so the length of the dance must show the distance. Nothing in the text says the dance tells how many flowers there are."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0003",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "창가에 둔 화분의 식물이 어느새 창문 쪽으로 기울어 자란 것을 본 적이 있을 것이다. 식물의 줄기에서는 빛을 받지 못한 쪽의 세포가 더 빨리 자라기 때문에 줄기가 자연스럽게 빛이 있는 쪽으로 휘게 된다. 따라서 식물을 곧게 키우고 싶다면 [1]."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0003-1",
+    "stem": "",
+    "choices": [
+     "물을 더 자주 주는 것이 좋다",
+     "창문을 닫아 두는 것이 좋다",
+     "줄기를 짧게 잘라 주는 것이 좋다",
+     "화분을 가끔 돌려 주는 것이 좋다"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The stem bends because one side always gets less light; turning the pot now and then lets every side get light, so the plant grows straight."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0004",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "새로운 습관을 만들 때 많은 사람들이 처음부터 큰 목표를 세운다. 그러나 매일 한 시간씩 운동하겠다는 계획은 며칠 지나지 않아 포기하기 쉽다. 전문가들은 [1] 습관이 오래간다고 말한다. 예를 들어 하루에 팔굽혀펴기를 두 번만 하는 것처럼 쉬운 일부터 시작하면 부담 없이 계속할 수 있다는 것이다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0004-1",
+    "stem": "",
+    "choices": [
+     "다른 사람과 함께 경쟁하며 해야",
+     "아주 작은 행동부터 꾸준히 해야",
+     "목표를 처음부터 크게 세워 두어야",
+     "운동 시간을 정확히 정해야"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "The example (two push-ups a day) shows the experts' advice: start with a very small action and keep it up. Setting a big goal is what the text says fails."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0005",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "한 연구에 따르면 마트에서 느린 음악을 틀었을 때 손님들이 매장에 머무는 시간이 더 길어졌다. 음악의 속도에 맞춰 걸음도 느려지면서 진열된 상품을 더 오래 살펴보았기 때문이다. 그 결과 [1]. 이 때문에 일부 매장에서는 손님이 많지 않은 시간에 일부러 느린 음악을 튼다고 한다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0005-1",
+    "stem": "",
+    "choices": [
+     "매장을 찾는 손님의 수는 오히려 크게 줄었다",
+     "손님 한 명이 사는 물건의 양도 늘어났다",
+     "손님들이 계산대에서 오래 기다려야 했다",
+     "직원들이 일하는 속도가 빨라졌다"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "Customers stayed longer and looked at goods more, and stores now play slow music on purpose, so the result must be good for sales: each customer bought more."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0006",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "인터넷 쇼핑몰에서 물건을 고를 때 많은 사람들이 다른 구매자의 후기를 참고한다. 그런데 별점이 만점인 5점짜리 상품보다 4.5점 정도인 상품이 오히려 더 잘 팔린다는 조사 결과가 있다. 모든 후기가 칭찬뿐이면 소비자들은 [1]. 약간의 불만이 섞인 후기가 있어야 오히려 믿음이 간다는 것이다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0006-1",
+    "stem": "",
+    "choices": [
+     "상품을 망설이지 않고 바로 사고 싶어진다",
+     "가격이 너무 비싸다고 느낀다",
+     "후기를 직접 쓰고 싶어 한다",
+     "후기가 진짜인지 의심하게 된다"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The last sentence says some complaints make reviews believable, so praise only makes buyers doubt that the reviews are real."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0007",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "빵을 냉장고에 넣어 두면 오래 보관할 수 있을 것 같지만 사실은 그렇지 않다. 빵이 딱딱해지는 현상은 0~5도 정도의 낮은 온도에서 가장 빠르게 일어나기 때문이다. 그래서 빵을 며칠 안에 먹을 거라면 상온에 두고, 오래 보관하려면 [1]. 얼린 빵은 먹기 전에 데우면 처음과 비슷한 맛을 느낄 수 있다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0007-1",
+    "stem": "",
+    "choices": [
+     "냉동실에 넣는 것이 낫다",
+     "냉장고에 넣는 것이 낫다",
+     "햇빛이 드는 곳에 두는 것이 낫다",
+     "물을 조금 뿌려 두는 것이 낫다"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Bread goes hard fastest at fridge temperature, and the next sentence talks about frozen bread, so the freezer is the place for long storage; the fridge is exactly what the text warns against."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0008",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "기상청은 내일 오후부터 서쪽에서 불어오는 바람을 타고 미세 먼지가 들어와 전국의 공기 질이 나빠질 것이라고 밝혔다. 특히 바람이 약해지는 밤에는 먼지가 흩어지지 않고 한곳에 머물러 [1]. 기상청은 외출할 때 마스크를 꼭 쓰고 창문을 닫아 두라고 당부했다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0008-1",
+    "stem": "",
+    "choices": [
+     "공기가 금방 깨끗해질 것으로 보인다",
+     "기온이 크게 오를 것으로 보인다",
+     "농도가 더 높아질 것으로 보인다",
+     "비가 내리기 시작할 것으로 보인다"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "When the wind weakens the dust stays in one place instead of spreading, so its concentration rises; the warning to wear masks confirms it."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0009",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "양파를 썰다 보면 눈물이 나는데, 이는 양파의 세포가 칼에 잘리면서 눈을 자극하는 물질이 공기 중으로 나오기 때문이다. 이 물질은 온도가 낮을수록 덜 퍼진다. 그래서 [1] 눈물이 훨씬 덜 난다. 또 잘 드는 칼을 쓰면 세포가 덜 부서져서 도움이 된다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0009-1",
+    "stem": "",
+    "choices": [
+     "양파를 따뜻한 물에 한참 담갔다가 썰면",
+     "양파를 작게 여러 번 썰면",
+     "양파를 썬 후에 바로 씻으면",
+     "양파를 냉장고에 잠시 넣었다가 썰면"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The irritating substance spreads less at low temperatures, so chilling the onion first helps; warming it would do the opposite."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0010",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "하품은 사람 사이에서만 옮는 것이 아니다. 한 실험에서 주인이 하품을 하자 개들도 따라서 하품을 했는데, 낯선 사람이 하품을 할 때보다 그 비율이 훨씬 높았다. 연구자들은 이를 두고 개가 [1] 증거라고 설명했다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0010-1",
+    "stem": "",
+    "choices": [
+     "주인보다 낯선 사람을 더 좋아한다는",
+     "가까운 사람의 감정에 더 반응한다는",
+     "사람보다 잠이 훨씬 더 많다는",
+     "하품을 하면 잠이 깬다는"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "Dogs yawned far more with their owner than with a stranger, which suggests they respond more to people close to them; liking strangers more is the opposite."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0011",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "시험 전날 밤을 새워 공부하는 학생들이 많다. 그런데 뇌는 잠을 자는 동안 낮에 배운 내용을 정리해서 오래 기억할 수 있도록 저장한다. 따라서 잠을 줄여 가며 공부하면 [1]. 공부한 내용을 잘 기억하려면 오히려 충분히 자는 것이 중요하다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0011-1",
+    "stem": "",
+    "choices": [
+     "공부한 만큼 기억에 남지 않을 수 있다",
+     "더 많은 내용을 더 오래 기억할 수 있다",
+     "시험 날 아침에 더 일찍 일어날 수 있다",
+     "공부하는 습관을 기를 수 있다"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "The brain stores what was learned during sleep, so cutting sleep means less of the studying is remembered."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0012",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "최근에는 물건을 한 번에 사는 대신 매달 일정한 돈을 내고 이용하는 구독 서비스가 늘고 있다. 소비자는 비싼 물건을 처음부터 살 필요가 없어 부담이 적고, 기업은 [1] 장점이 있다. 그래서 음악, 영화뿐 아니라 옷이나 꽃, 식품까지 구독 상품으로 나오고 있다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0012-1",
+    "stem": "",
+    "choices": [
+     "물건값을 한꺼번에 받을 수 있다는",
+     "광고비를 들이지 않아도 된다는",
+     "꾸준한 수입을 기대할 수 있다는",
+     "직원을 많이 줄일 수 있다는"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "Customers pay a fixed sum every month, so the firm gets a steady income; receiving the whole price at once is the opposite of a subscription."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0013",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "1분 이내의 짧은 영상이 큰 인기를 끌고 있다. 짧은 시간에 재미를 얻을 수 있다는 점이 장점이지만 이런 영상에 익숙해지다 보면 [1]. 실제로 짧은 영상을 자주 보는 사람일수록 긴 글을 끝까지 읽는 것을 어려워한다는 조사 결과도 있다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0013-1",
+    "stem": "",
+    "choices": [
+     "한 가지에 오래 집중하기 힘들어질 수 있다",
+     "긴 영상을 더 즐겨 보게 될 수 있다",
+     "영상을 직접 만들어 올리고 싶어질 수 있다",
+     "눈이 쉽게 피로해질 수 있다"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "The survey that follows (실제로) says frequent viewers struggle to finish long texts, which supports a loss of the ability to focus on one thing for long."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0014",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "번개가 친 뒤 천둥소리가 들릴 때까지 걸리는 시간을 재면 번개가 친 곳까지의 거리를 알 수 있다. 빛은 거의 바로 눈에 닿지만 소리는 1초에 약 340미터밖에 가지 못하기 때문이다. 예를 들어 번개를 보고 3초 뒤에 천둥소리가 들렸다면 [1]. 이 시간이 점점 짧아진다면 비구름이 가까워지고 있으니 실내로 들어가는 것이 안전하다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0014-1",
+    "stem": "",
+    "choices": [
+     "번개는 약 3킬로미터 떨어진 곳에서 친 것이다",
+     "번개와 천둥은 서로 다른 곳에서 생긴 것이다",
+     "천둥은 번개보다 먼저 생긴 것이다",
+     "번개는 약 1킬로미터 떨어진 곳에서 친 것이다"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "Sound travels about 340 m per second, so 3 seconds means about 1,020 m, roughly 1 km; 3 km confuses seconds with kilometres."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0015",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "철새들은 수천 킬로미터를 날아가면서도 길을 잃지 않는다. 과학자들은 철새가 해와 별의 위치뿐만 아니라 지구의 자기장까지 느끼며 방향을 찾는다고 본다. 실제로 한 실험에서 새 주변의 자기장을 인공적으로 바꾸자 [1]. 이는 자기장이 철새에게 일종의 나침반 역할을 한다는 것을 보여 준다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0015-1",
+    "stem": "",
+    "choices": [
+     "새들이 평소보다 더 빨리 날았다",
+     "새들이 원래 방향을 그대로 유지했다",
+     "새들이 엉뚱한 방향으로 날아갔다",
+     "새들이 하늘의 별을 찾지 못했다"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "If changing the magnetic field shows that it works as a compass, the birds must have lost their direction; keeping their course would show the opposite."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0016",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "'오늘 하루만 판매', '선착순 100명' 같은 문구를 보면 꼭 필요하지 않은 물건인데도 사고 싶어진다. 사람들은 [1] 그 물건의 가치를 실제보다 높게 평가하는 경향이 있기 때문이다. 기업들은 이러한 심리를 이용해 판매 기간이나 수량을 일부러 제한하기도 한다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0016-1",
+    "stem": "",
+    "choices": [
+     "누구나 쉽게 살 수 있는 물건이라고 느끼면",
+     "머지않아 구할 수 없게 될 것 같으면",
+     "가격이 계속 떨어질 것이라고 생각하면",
+     "여러 물건을 충분히 비교해 보고 나면"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "Limited time and quantity make people fear they will soon be unable to get the item, which raises its value in their eyes; easy availability is the opposite."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0017",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "바닷물은 하루에 두 번씩 높아졌다 낮아지기를 반복한다. 이를 밀물과 썰물이라고 하는데, 주로 달이 지구의 바닷물을 끌어당기는 힘 때문에 생긴다. 이때 달과 가까운 쪽의 바닷물만 높아지는 것이 아니라 지구의 반대쪽 바닷물도 함께 불룩하게 높아진다. 지구는 하루에 한 바퀴씩 돌기 때문에 [1]."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0017-1",
+    "stem": "",
+    "choices": [
+     "한 바닷가는 하루에 한 번만 바닷물이 불룩하게 높아진 곳을 지나게 된다",
+     "달과 먼 쪽의 바닷물은 하루 종일 낮은 상태로 머무른다",
+     "달이 하루에 두 번씩 지구 둘레를 돌게 된다",
+     "한 바닷가는 하루에 두 번 바닷물이 불룩하게 높아진 곳을 지나게 된다"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The sea bulges on both the side near the moon and the opposite side, so one turn of the earth carries a coast through two high-water areas a day. The far side is said to rise too, so it does not stay low."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0018",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "인터넷에서는 사실이 아닌 소문이 진짜 뉴스보다 빠르게 퍼지는 일이 많다. 거짓 정보는 대개 놀랍고 자극적인 내용을 담고 있어서 사람들이 [1]. 게다가 한번 퍼진 정보는 나중에 잘못된 것으로 밝혀져도 바로잡기가 쉽지 않다. 그러므로 정보를 공유하기 전에 출처를 먼저 확인하는 습관이 필요하다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0018-1",
+    "stem": "",
+    "choices": [
+     "확인도 하지 않고 남에게 전하기 쉽다",
+     "처음부터 의심하고 무시하기 쉽다",
+     "끝까지 읽지 않고 창을 닫기 쉽다",
+     "출처를 하나하나 꼼꼼히 따져 보기 쉽다"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "False rumours spread faster because their shocking content makes people pass them on without checking, which is why the text ends by advising people to check sources first."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0019",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "겨울철 눈이 내리면 도로에 소금이나 염화칼슘을 뿌린다. 소금이 녹아 있는 물은 0도보다 낮은 온도가 되어야 얼기 때문에 소금을 뿌려 두면 기온이 영하로 조금 떨어져도 눈이 녹은 물이 다시 얼어붙지 않는다. 그러나 소금이 물의 어는 온도를 낮추는 데에는 한계가 있어서 기온이 크게 떨어지는 날에는 [1]. 이 때문에 한파가 심할 때는 모래를 함께 뿌려 미끄러지지 않게 하기도 한다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0019-1",
+    "stem": "",
+    "choices": [
+     "소금을 평소보다 적게 뿌려도 된다",
+     "소금을 뿌려도 길이 다시 얼 수 있다",
+     "소금을 더 많이 뿌리면 길이 얼지 않는다",
+     "소금이 눈을 평소보다 훨씬 빨리 녹여 준다"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "Salty water freezes only at a lower temperature, but that limit can be passed on very cold days, so the road can freeze again; that is why sand is added in a cold snap."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-cloze-0020",
+  "section": "reading",
+  "type": "cloze",
+  "passage": {
+   "texts": [
+    {
+     "text": "무지개는 공기 중에 떠 있는 작은 물방울이 햇빛을 여러 색으로 나누면서 생긴다. 그래서 무지개는 비가 막 그친 뒤 [1] 잘 보인다. 해를 등지고 서서 하늘을 바라보면 반대쪽 하늘에서 무지개를 찾을 수 있다. 해가 높이 떠 있는 한낮보다 해가 낮게 뜬 아침이나 늦은 오후에 무지개를 볼 가능성이 더 크다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-cloze-0020-1",
+    "stem": "",
+    "choices": [
+     "구름이 하늘을 가릴 때",
+     "바람이 세게 불 때",
+     "해가 다시 나올 때",
+     "날이 완전히 어두워졌을 때"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "A rainbow needs both water drops and sunlight, so it appears when the sun comes out again just after rain."
+    }
+   }
+  ]
+ }
+]
