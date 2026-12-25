@@ -36,6 +36,7 @@ type lemma struct {
 	fromBritish    bool       // a British spelling page that took its senses from the US headword (colour)
 	joined         bool       // an entry of its own that a US spelling page joined (tire: "a tier", and the tyre line)
 	pages          int        // how many pages of the same word and part of speech were merged into it
+	seq            int        // its place in the extract, Wiktionary's page order: the last tie-break of a word's entries
 }
 
 // enSense is one English definition: its text and tags.
@@ -79,9 +80,12 @@ type lexicon struct {
 	alts   []altPage
 	pages  []formPage // form pages (went: go), resolved into rows of the lemmas they name
 	st     wordStats
+	// names are the lower-case spellings of first names, kept or not: en-frequency gives their count to a word
+	// spelled so only when it has a few German and Croatian lines (john, harry, but tom, will).
+	names map[string]bool
 }
 
-func newLexicon() *lexicon { return &lexicon{byKey: map[string]*lemma{}} }
+func newLexicon() *lexicon { return &lexicon{byKey: map[string]*lemma{}, names: map[string]bool{}} }
 
 func wpKey(word, pos string) string { return word + "|" + pos }
 
@@ -382,6 +386,9 @@ func wholeIPA(ipa string) bool {
 
 // add reads one English Wiktionary page: a form page, a spelling page or (when keep says so) an entry.
 func (lx *lexicon) add(e kEntry, keep func(word string, e kEntry) bool) {
+	if e.Pos == "name" && givenName(e) {
+		lx.names[strings.ToLower(e.Word)] = true
+	}
 	pos := packkit.PosName(e.Pos)
 	if sp, extra, ok := spellingTarget(e); ok {
 		rp, us := pickIPA(e.Sounds)
@@ -606,8 +613,16 @@ func (lx *lexicon) finish() {
 		kept = append(kept, l)
 	}
 	lx.lemmas = kept
+	// A word's entries come main part of speech first, by its senses and German and Croatian translation lines (go,
+	// time: the verb, the noun, not the adjective or interjection): entry ids follow this order, and a lookup or a
+	// starter deck row without a part of speech takes the first; page order breaks a tie. firstPos names the main one of a few frequent words
+	// where the count misleads (well: the adverb, not the water well).
+	for i, l := range lx.lemmas {
+		l.seq = i
+	}
 	slices.SortStableFunc(lx.lemmas, func(a, b *lemma) int {
-		return cmp.Or(cmp.Compare(strings.ToLower(a.word), strings.ToLower(b.word)), cmp.Compare(a.word, b.word), cmp.Compare(a.pos, b.pos))
+		return cmp.Or(cmp.Compare(strings.ToLower(a.word), strings.ToLower(b.word)), cmp.Compare(a.word, b.word),
+			cmp.Compare(firstPosRank(b), firstPosRank(a)), cmp.Compare(lemmaWeight(b), lemmaWeight(a)), cmp.Compare(a.seq, b.seq))
 	})
 	// Wiktionary often gives the sounds on one part of speech only (fight the verb, not the noun): the others of the
 	// same word take them.

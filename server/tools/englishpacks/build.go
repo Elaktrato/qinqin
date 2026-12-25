@@ -15,7 +15,8 @@ import (
 
 type buildConfig struct {
 	enwikt, dewikt, enURL, deURL, freq, version, out string
-	glossOverrides                                   string
+	glossOverrides, freqPin, aiGlosses               string
+	freqCommit                                       string // the list's commit, from freqPin
 	freqTop                                          int
 	sample                                           int
 }
@@ -79,6 +80,15 @@ func keeper(freq map[string]int, listed map[string]bool) func(string, kEntry) bo
 		}
 		return hasWanted(e)
 	}
+}
+
+// givenName reports whether a name page's first meaning is a given name (Harry: "A male given name"), not a surname.
+func givenName(e kEntry) bool {
+	if len(e.Senses) == 0 {
+		return false
+	}
+	s := e.Senses[0]
+	return slices.Contains(s.Tags, "given-name") || strings.Contains(strings.ToLower(glossOf(s)), "given name")
 }
 
 // hasWanted reports whether a page's translation tables have a German or Croatian line.
@@ -209,6 +219,18 @@ func build(c buildConfig, out io.Writer) error {
 		return err
 	}
 	report += formsReport
+	if c.freq != "" {
+		freqReport, ranked, err := writeFrequency(c, lx, []string{freqInput(c), inputs[0]})
+		if err != nil {
+			return err
+		}
+		report += freqReport
+		aiReport, err := writeAI(c, lx, ranked, hrLines, enLines, deLines, inputs[:1])
+		if err != nil {
+			return err
+		}
+		report += aiReport
+	}
 	for _, p := range []struct {
 		id, gloss string
 		lines     []glossLine
