@@ -152,7 +152,12 @@ const frWords = `{"entries": [
  {"written": "peut-être", "kind": "word", "glosses": ["perhaps"]},
  {"written": "donne", "kind": "word", "glosses": ["give"]},
  {"written": "moi", "kind": "word", "glosses": ["me"]},
- {"written": "t", "kind": "word", "glosses": ["you (elided te)"]}
+ {"written": "t", "kind": "word", "glosses": ["you (elided te)"]},
+ {"written": "t'", "kind": "word", "glosses": ["you (elided te)"]},
+ {"written": "va", "kind": "word", "glosses": ["go"]},
+ {"written": "en", "kind": "word", "glosses": ["of it"]},
+ {"written": "mange", "kind": "word", "glosses": ["eats"]},
+ {"written": "shirt", "kind": "word", "glosses": ["shirt"]}
 ]}`
 
 // TestHyphenParts: in a language with elision a word with a hyphen no entry
@@ -181,6 +186,10 @@ func TestHyphenParts(t *testing.T) {
 		{"a-t-il", []part{{0, 1, "a"}, {4, 6, "il"}}},
 		{"peut-être", []part{{0, 9, "peut-être"}}},
 		{"donne-moi", []part{{0, 5, "donne"}, {6, 9, "moi"}}},
+		{"Mange-T-Il", []part{{0, 5, "mange"}, {8, 10, "il"}}},
+		{"va-t'en", []part{{0, 2, "va"}, {3, 5, "t'"}, {5, 7, "en"}}},
+		{"t-shirt", []part{{0, 1, "t"}, {2, 7, "shirt"}}},
+		{"mange-t", []part{{0, 5, "mange"}, {6, 7, "t"}}},
 	} {
 		runes := []rune(c.text)
 		start, end := lookup.WordSpan("fr", runes, 0)

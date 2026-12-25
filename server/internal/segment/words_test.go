@@ -118,8 +118,13 @@ func TestSegmentHyphenatedWords(t *testing.T) {
 	 {"written": "il", "kind": "word", "glosses": ["he"]},
 	 {"written": "est", "kind": "word", "glosses": ["is"]},
 	 {"written": "ce", "kind": "word", "glosses": ["this"]},
-	 {"written": "peut-être", "kind": "word", "glosses": ["perhaps"]}]}`)
-	got, err := service(sqlDB).Segment(context.Background(), "fr", "Qu'est-ce, dit-il, peut-être ?")
+	 {"written": "peut-être", "kind": "word", "glosses": ["perhaps"]},
+	 {"written": "mange", "kind": "word", "glosses": ["eats"]},
+	 {"written": "t", "kind": "word", "glosses": ["you"]},
+	 {"written": "t'", "kind": "word", "glosses": ["you"]},
+	 {"written": "va", "kind": "word", "glosses": ["go"]},
+	 {"written": "en", "kind": "word", "glosses": ["of it"]}]}`)
+	got, err := service(sqlDB).Segment(context.Background(), "fr", "Qu'est-ce, dit-il, peut-être ? Mange-t-il ? Va-t'en.")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -127,7 +132,7 @@ func TestSegmentHyphenatedWords(t *testing.T) {
 	for _, m := range got {
 		lemmas = append(lemmas, m.Lemma)
 	}
-	if want := "qu' est ce dit il peut-être"; strings.Join(lemmas, " ") != want {
+	if want := "qu' est ce dit il peut-être mange il va t' en"; strings.Join(lemmas, " ") != want {
 		t.Errorf("Segment lemmas = %v, want %s", lemmas, want)
 	}
 }

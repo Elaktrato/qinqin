@@ -293,7 +293,9 @@ func pieceBounds(runes []rune, start, end int) (starts, ends []int) {
 	}
 	ends = append(ends, end)
 	// The euphonic t between two hyphens (French mange-t-il, a-t-on) is part
-	// of the joiner, no piece: fr-words' t (the elided te) is t', never t.
+	// of the joiner, no piece, though fr-words has a t (the contraction of
+	// te): that t is written t' before a vowel (va-t'en) or stands alone. A t
+	// that starts or ends the word (t-shirt) stays a piece.
 	for k := len(starts) - 2; k > 0; k-- {
 		if ends[k]-starts[k] == 1 && (runes[starts[k]] == 't' || runes[starts[k]] == 'T') &&
 			joiner(runes[starts[k]-1]) && joiner(runes[ends[k]]) {

@@ -81,7 +81,7 @@ func run(args []string, out io.Writer) error {
 	fs := flag.NewFlagSet("ptfrequency", flag.ContinueOnError)
 	fs.SetOutput(out)
 	var c config
-	fs.StringVar(&c.language, "language", "pt", "the language: pt (European Portuguese) es (the Spanish of Spain, #207) or it (standard Italian); it sets the packs and the defaults below")
+	fs.StringVar(&c.language, "language", "pt", "the language: pt (European Portuguese) es (the Spanish of Spain, #207), it (standard Italian) or fr (the French of France); it sets the packs and the defaults below")
 	fs.StringVar(&c.words, "words", "", "the words pack (pt-words, es-words: a directory with dictionary.json), as portuguesepacks or spanishpacks build writes it")
 	fs.StringVar(&c.forms, "forms", "", "the form index pack (pt-forms, es-forms: a directory with forms.tsv.gz or forms.tsv); optional")
 	fs.StringVar(&c.glosses, "glosses", "", "the English meanings pack (enwiktionary-pt-en, enwiktionary-es-en: a directory with glosses.json): its senses say which entries are a form of another word (formentries.go); optional")
