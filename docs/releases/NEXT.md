@@ -29,7 +29,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   on its own (*dit-il*: *dit* and *il*; *qu'est-ce*), and *coeur* typed without the ligature finds *cœur*
   (a dictionary kept offline on a device before this update does so once it is downloaded again). The French dictionaries (about 107,000 words with
   France's pronunciation, verb tables, English and German meanings, and a form index that leads *allait* to *aller*)
-  install under Server admin → Packs; a word used only in Quebec, Canada, Louisiana, Belgium, Switzerland or Africa is labelled regional.
+  install under Server admin → Packs; a word used only in Quebec, Canada, Louisiana, Belgium, Switzerland or Africa is labelled regional. French example sentences from Tatoeba (with English or German
+  translations), a frequency list behind the Top decks and estimated A1–B2 levels (not official DELF or DALF levels)
+  come with them.
 - **Phrasebook.** Courses has a **Phrasebook** for each study language: about 300 travel sentences in 14 situations
   (from the pharmacy and the train station to allergies and emergencies), each with its reading, its meaning, audio
   and a **Show this** button that fills the screen in large type for the person you talk to. It works offline once

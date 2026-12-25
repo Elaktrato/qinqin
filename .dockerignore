@@ -58,6 +58,10 @@ plugins/data/es-sentences-tatoeba-de
 plugins/data/es-sentences-tatoeba-en
 plugins/data/es-words
 plugins/data/fr-forms
+plugins/data/fr-frequency
+plugins/data/fr-levels
+plugins/data/fr-sentences-tatoeba-de
+plugins/data/fr-sentences-tatoeba-en
 plugins/data/fr-words
 plugins/data/glyph-forms
 plugins/data/handedict
