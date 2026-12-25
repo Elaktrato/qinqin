@@ -150,7 +150,7 @@ func (ex *extraction) kept(language string) []sayings.Saying {
 		}
 	}
 	slices.SortStableFunc(ex.cands, func(a, b candidate) int {
-		return cmp.Or(cmp.Compare(b.score, a.score), cmp.Compare(len(a.s.Text), len(b.s.Text)), strings.Compare(a.s.Text, b.s.Text))
+		return cmp.Or(cmpBool(a.s.Rude, b.s.Rude), cmp.Compare(b.score, a.score), cmp.Compare(len(a.s.Text), len(b.s.Text)), strings.Compare(a.s.Text, b.s.Text))
 	})
 	seen := map[string]bool{}
 	var out []sayings.Saying
@@ -176,6 +176,17 @@ func (ex *extraction) kept(language string) []sayings.Saying {
 		}
 	}
 	return out
+}
+
+// cmpBool orders false before true.
+func cmpBool(a, b bool) int {
+	switch {
+	case a == b:
+		return 0
+	case a:
+		return 1
+	}
+	return -1
 }
 
 // simplifiedOf picks the simplified spelling of a Chinese page title among
@@ -267,13 +278,9 @@ func saying(e kEntry, language string, size int) (candidate, bool) {
 	if slices.ContainsFunc(senses, func(sn kSense) bool { return slices.ContainsFunc(rudeTags, sn.has) }) {
 		s.Rude = true
 	}
-	score := 2*float64(len(e.Translations)) + 2*float64(len(e.Descendants)) + 3*float64(len(s.Examples)) + math.Log2(float64(size))
+	score := 2*float64(min(len(e.Translations), 20)) + 2*float64(min(len(e.Descendants), 20)) + 3*float64(len(s.Examples)) + math.Log2(float64(size))
 	if s.Literal != "" {
 		score += 2
-	}
-	if s.Rude {
-		// A learner meets the rude sayings after the others.
-		score -= 100
 	}
 	return candidate{s: s, score: score}, true
 }
@@ -333,10 +340,35 @@ func kindOf(e kEntry, language, text string) (string, []kSense) {
 	if !multi {
 		return "", nil
 	}
+	if language == "en" && !englishIdiomShape(e, text) {
+		return "", nil
+	}
 	if ss := keep(func(s kSense) bool { return s.has("idiomatic") }); len(ss) > 0 {
 		return sayings.KindIdiom, ss
 	}
 	return "", nil
+}
+
+// englishIdiomShape: English Wiktionary tags many phrasal verbs (break up)
+// and compound nouns (heat wave) idiomatic; an English idiom is a phrase,
+// an adjective, adverb or interjection of several words, or a verb or noun
+// of at least three words (kick the bucket, red tape is left out), never a
+// phrasal verb.
+func englishIdiomShape(e kEntry, text string) bool {
+	for _, s := range e.Senses {
+		if s.inCategory("phrasal verbs") || slices.ContainsFunc(s.Categories, func(c struct {
+			Name string `json:"name"`
+		}) bool {
+			return strings.Contains(c.Name, "phrasal verbs")
+		}) {
+			return false
+		}
+	}
+	switch e.Pos {
+	case "verb", "noun":
+		return len(strings.Fields(text)) >= 3
+	}
+	return true
 }
 
 // literalOf is what the saying says word for word: the etymology's {{lit}}

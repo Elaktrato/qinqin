@@ -995,6 +995,25 @@ To refresh them: run the workflow (Actions, or label a pull request `family-pack
 of `family-packs-release` to the data release it names and commit its pin lines ([Refreshing a remote
 pack](#refreshing-a-remote-pack)).
 
+
+## Sayings and idioms (Wiktionary)
+
+The Sayings page and the sayings on the entry page (*画蛇添足*, *一石二鳥*, *nicht die Bohne*;
+`docs/contracts/sayings/`) come from the saying packs `zh-sayings`, `ja-sayings`, `ko-sayings`, `de-sayings`,
+`es-sayings`, `pt-sayings`, `ru-sayings`, `lt-sayings`, `ms-sayings` and `en-sayings` (remote packs, CC BY-SA 4.0). The
+`saying-packs` workflow builds them with `go run ./tools/sayingpacks build --language <code>` from kaikki.org's
+extract of English Wiktionary's entries of each language: the entries Wiktionary files as Chinese chengyu (Mandarin
+senses) or Japanese yojijukugo, the proverbs, and the phrases of several words with a meaning tagged idiomatic (in
+English, no phrasal verbs, and verbs and nouns of three words or more). Each keeps its reading, its literal meaning
+(the etymology's "Literally, “…”"), its meanings in English, up to three examples with a translation and, where the
+etymology tells it, its origin (a Chinese chengyu adds its story). The build of 2026-12-25 kept about 7,400 English
+sayings, 7,000 Chinese, 3,400 Spanish, 1,200 Portuguese, 1,200 Japanese, 1,200 German, 320 Russian, 100 Korean, 80
+Malay and 24 Lithuanian. Few chengyu have a literal meaning in Wiktionary; the page shows their characters' meanings
+instead. Vulgar and offensive sayings are labelled Rude and listed last.
+
+To refresh them: run the workflow (Actions, or label a pull request `saying-packs`), read the reports, upload the zips
+of `saying-packs-release` to the data release it names and commit its pin lines ([Refreshing a remote
+pack](#refreshing-a-remote-pack)).
 ## Historical character forms (Wikimedia Commons)
 
 The oracle bone, bronze, seal and clerical script drawings under a character's origin (#312) come from Wikimedia Commons' [Ancient Chinese characters project](https://commons.wikimedia.org/wiki/Commons:Ancient_Chinese_characters_project). The licence of each Commons file is its own, so it is read from the file's own page when a snapshot is taken: only public domain, CC0, CC BY and CC BY-SA 2.0-4.0 files are kept, each with its author, licence and file page in `forms.tsv`, and the app shows that credit with the drawing. The pack `glyph-forms` is a remote pack, versioned by the snapshot date; its `ATTRIBUTION.md` counts the drawings by licence and lists what was left out and why, and `REPORT.md` gives the coverage of HSK 1-4 and JLPT N5-N3. Format and route: `docs/contracts/glyph-forms/`. Details: `docs/sources.md`, "Historical character forms".
