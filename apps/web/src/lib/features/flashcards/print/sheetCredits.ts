@@ -1,8 +1,9 @@
 // The credits line at the foot of a printed sheet: what the licences of its content ask for when the sheet is shared.
 // A word list names the dictionaries of the workspace's language installed on the server (GET /api/dictionaries:
 // name, licence, attribution and notice), a writing sheet the strokes packs that draw the language's characters
-// (GET /api/stroke-packs). A user's own Yomitan dictionaries are not named (their copies are never shared), but the
-// line says that their meanings may be on the sheet. Pure.
+// (GET /api/stroke-packs: all of them, the language's first, as the server may fall back to any). A user's own
+// Yomitan dictionaries are not named (their copies are never shared), but the line says that their
+// meanings may be on the sheet. Pure.
 
 import type { Dictionary, StrokePack } from '#lib/api/types.ts';
 import { primaryLanguage } from '#lib/languages/primary.ts';
@@ -36,9 +37,13 @@ export function dictionaryCredits(list: readonly Dictionary[], language: string)
 	return { sources, local: mine.some((d) => d.local === true) };
 }
 
-/** strokeCredits: the strokes packs that may draw `language`'s characters (those listing it, or listing none). */
+/**
+ * strokeCredits: every installed strokes pack, those made for `language` (listing it, or no language) first: the
+ * server answers a character no such pack has from any other pack that has it (docs/contracts/strokes).
+ */
 export function strokeCredits(list: readonly StrokePack[], language: string): Credits {
 	const lang = primaryLanguage(language);
-	const mine = list.filter((p) => p.languages.length === 0 || p.languages.some((l) => primaryLanguage(l) === lang));
-	return { sources: [...new Set(mine.map(credit))], local: false };
+	const fits = (p: StrokePack) => p.languages.length === 0 || p.languages.some((l) => primaryLanguage(l) === lang);
+	const ordered = [...list.filter(fits), ...list.filter((p) => !fits(p))];
+	return { sources: [...new Set(ordered.map(credit))], local: false };
 }

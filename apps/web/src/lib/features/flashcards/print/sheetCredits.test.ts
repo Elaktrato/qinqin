@@ -53,7 +53,7 @@ describe('dictionaryCredits', () => {
 });
 
 describe('strokeCredits', () => {
-	it('names the packs of the language (or of every language) with their notice', () => {
+	it("names every pack, the language's own (or every language's) first, with their notice", () => {
 		const list = [
 			pack({}),
 			pack({
@@ -68,7 +68,8 @@ describe('strokeCredits', () => {
 		];
 		expect(strokeCredits(list, 'zh').sources).toEqual([
 			'Hanzi Writer data (Arphic Public License; Make Me a Hanzi)',
-			'Any'
+			'Any',
+			'KanjiVG strokes (CC BY-SA 3.0; © Ulrich Apel; Adapted: centre lines widened.)'
 		]);
 		expect(strokeCredits(list, 'ja').sources).toEqual([
 			'Hanzi Writer data (Arphic Public License; Make Me a Hanzi)',

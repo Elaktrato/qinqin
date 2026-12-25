@@ -11,6 +11,7 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   printable sheets, the practice exam report) through the shell's `QinqinPrint` plugin, since the Android WebView
   ignores `window.print()`. The level stays 1; a shell without it warns `shellOutdated` (missing `print`) on its
   first-run screen, and the web app's Print says the app cannot print.
+
 ## Starter decks skip English words of North America (contract 307)
 
 - **`frequency/starter-variety.json`** (`frequency/README.md`, "Variety"): the attr `variety` value `US` (an English word

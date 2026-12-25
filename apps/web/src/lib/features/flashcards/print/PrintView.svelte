@@ -63,12 +63,13 @@
 	let writingCredits = $state<Credits | null>(null);
 	const creditLine = $derived.by(() => {
 		const c = kind === 'words' ? wordCredits : writingCredits;
-		if (c === null || c.sources.length === 0) {
+		if (c !== null && c.sources.length === 0) return c.local ? t('flashcards.print.creditsLocal') : '';
+		if (c === null) {
 			const general =
 				kind === 'words'
 					? t('flashcards.print.creditsWordsGeneral')
 					: t('flashcards.print.creditsWritingGeneral');
-			return c?.local ? `${general} ${t('flashcards.print.creditsLocal')}` : general;
+			return general;
 		}
 		const sources = c.sources.join(' · ');
 		const line =
@@ -242,7 +243,7 @@
 				{lang}
 			/>
 		{/if}
-		{#if count > 0}
+		{#if count > 0 && creditLine !== ''}
 			<p class="credits">
 				{creditLine}
 			</p>
