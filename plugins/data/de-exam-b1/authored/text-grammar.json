@@ -1,0 +1,1583 @@
+[
+	{
+		"id": "b1-text-grammar-0001",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Sehr geehrte Frau Becker,\n\nich wohne seit drei Jahren in der Lindenstraße 14 im zweiten Stock. Leider funktioniert die Heizung in meiner Wohnung [1] letztem Freitag nicht mehr. Ich habe schon zweimal bei Ihnen angerufen, aber niemand hat sich gemeldet. Ein Nachbar, [2] direkt unter mir wohnt, hat das gleiche Problem. Meine Kinder schlafen zurzeit im Wohnzimmer, [3] wir dort einen kleinen elektrischen Ofen haben. Nachts ist es nämlich schon sehr kalt. Ich bitte Sie deshalb, so schnell wie möglich einen Techniker zu schicken. Die Heizung muss unbedingt vor dem Wochenende repariert [4]. Ich bin jeden Tag ab 15 Uhr zu Hause. Falls das nicht passt, kann der Techniker den Schlüssel auch bei Familie Yilmaz im Erdgeschoss abholen. Ich wäre Ihnen sehr dankbar, wenn Sie mir bald [5].\n\nMit freundlichen Grüßen\nDragan Marić"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0001-1",
+				"stem": "",
+				"choices": [
+					"vor",
+					"für",
+					"seit"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"seit letztem Freitag\": the problem started in the past and still goes on, so seit + dative with the present tense.",
+					"hr": "„seit letztem Freitag“: problem je počeo u prošlosti i još traje, zato seit + dativ uz prezent."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-seit-vor"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0001-2",
+				"stem": "",
+				"choices": [
+					"der",
+					"den",
+					"dem"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"der\" is the subject of the relative clause (der Nachbar wohnt …), so nominative masculine.",
+					"hr": "„der“ je subjekt odnosne rečenice (der Nachbar wohnt …), zato nominativ muškog roda."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-relative-nom-acc"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0001-3",
+				"stem": "",
+				"choices": [
+					"denn",
+					"weil",
+					"deshalb"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The verb \"haben\" is at the end, so only \"weil\" fits; after \"denn\" and \"deshalb\" the word order would be different.",
+					"hr": "Glagol „haben“ stoji na kraju, zato odgovara samo „weil“; nakon „denn“ i „deshalb“ red riječi bio bi drukčiji."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-weil"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0001-4",
+				"stem": "",
+				"choices": [
+					"worden",
+					"werden",
+					"wurde"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Passive with a modal verb: \"muss … repariert werden\". \"worden\" is only used in the passive Perfekt.",
+					"hr": "Pasiv s modalnim glagolom: „muss … repariert werden“. „worden“ se koristi samo u pasivu perfekta."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-passive-modal"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0001-5",
+				"stem": "",
+				"choices": [
+					"antworten wurden",
+					"antworten würden",
+					"antworten worden"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A polite request in Konjunktiv II: \"wenn Sie mir bald antworten würden\". \"wurden\" is the past tense of werden.",
+					"hr": "Uljudna molba u konjunktivu II: „wenn Sie mir bald antworten würden“. „wurden“ je preterit glagola werden."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-wuerde-polite"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0002",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Agnieszka,\n\nvielen Dank für deine Einladung zu deinem 30. Geburtstag! Ich denke noch oft [1] deine letzte Party, sie war wirklich toll. Leider kann ich am Samstag nicht kommen, [2] meine Schwester heiratet an diesem Tag. Die Hochzeit findet in Hamburg statt, und ich muss schon am Freitag dorthin fahren. Ich hätte so gern mit dir gefeiert! Letztes Jahr [3] wir zusammen bis drei Uhr morgens, erinnerst du dich noch? Darf ich dich nächste Woche zum Essen einladen? Dann kann ich dir auch dein Geschenk geben. Ich habe schon etwas Schönes gefunden, aber ich verrate dir noch nichts! Sag mir einfach, [4] Tag dir am besten passt. Mittwoch oder Donnerstag wären für mich ideal, weil ich da früher Feierabend habe. Ich wünsche dir eine tolle Party mit [5] Freunden und viel Spaß!\n\nLiebe Grüße\nSanja"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0002-1",
+				"stem": "",
+				"choices": [
+					"auf",
+					"von",
+					"an"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The verb is \"denken an\" + accusative: \"an deine letzte Party\".",
+					"hr": "Glagol je „denken an“ + akuzativ: „an deine letzte Party“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-verbs-prepositions"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0002-2",
+				"stem": "",
+				"choices": [
+					"weil",
+					"denn",
+					"dass"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The verb \"heiratet\" comes in second position, so only \"denn\" fits; after \"weil\" and \"dass\" the verb would go to the end.",
+					"hr": "Glagol „heiratet“ stoji na drugom mjestu, zato odgovara samo „denn“; nakon „weil“ i „dass“ glagol bi išao na kraj."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-weil"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0002-3",
+				"stem": "",
+				"choices": [
+					"tanzen",
+					"getanzt",
+					"tanzten"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Letztes Jahr\" needs a past tense; with no auxiliary verb in the sentence, the Präteritum \"tanzten\" is correct.",
+					"hr": "„Letztes Jahr“ traži prošlo vrijeme; u rečenici nema pomoćnog glagola, zato je točan preterit „tanzten“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-praeteritum"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0002-4",
+				"stem": "",
+				"choices": [
+					"welchen",
+					"welcher",
+					"welches"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Tag\" is masculine and the subject of the clause (welcher Tag passt), so \"welcher\".",
+					"hr": "„Tag“ je muškog roda i subjekt rečenice (welcher Tag passt), zato „welcher“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-welcher"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0002-5",
+				"stem": "",
+				"choices": [
+					"vielen",
+					"viele",
+					"vieler"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"mit\" takes the dative; in the dative plural the word gets -en: \"mit vielen Freunden\".",
+					"hr": "„mit“ traži dativ; u dativu množine riječ dobiva -en: „mit vielen Freunden“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-adj-no-article"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0003",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo zusammen,\n\nich heiße Tarik, komme aus Tunesien und lebe seit acht Monaten in Leipzig. Ich besuche einen Deutschkurs, [1] ich möchte auch zu Hause mehr üben. Mein größtes Problem ist das Hören: Wenn Deutsche schnell sprechen, verstehe ich fast nichts. Mein Lehrer hat mir empfohlen, jeden Tag Podcasts [2] hören. Das habe ich schon probiert, aber die meisten Podcasts sind für mich noch zu schwer. Kennt jemand gute Podcasts, [3] langsam und deutlich gesprochen wird? Am liebsten wären mir Themen wie Alltag, Nachrichten oder Fußball. Ich höre sie meistens im Bus, [4] ich morgens in die Stadt fahre. Das sind ungefähr 40 Minuten pro Tag. Außerdem frage ich mich, ob man beim Hören [5] Text mitlesen sollte oder nicht. Was sind eure Erfahrungen? Hat euch das beim Lernen geholfen?\n\nVielen Dank im Voraus!\nTarik"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0003-1",
+				"stem": "",
+				"choices": [
+					"aber",
+					"sondern",
+					"oder"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"aber\" adds a contrast: he goes to a course, but wants to practise more at home. \"sondern\" only comes after a negation.",
+					"hr": "„aber“ uvodi suprotnost: ide na tečaj, ali želi više vježbati kod kuće. „sondern“ dolazi samo nakon negacije."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-sondern-aber"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0003-2",
+				"stem": "",
+				"choices": [
+					"zu",
+					"um",
+					"für"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "After \"empfehlen\" comes an infinitive with zu: \"Podcasts zu hören\".",
+					"hr": "Nakon „empfehlen“ dolazi infinitiv sa zu: „Podcasts zu hören“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-zu-infinitive"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0003-3",
+				"stem": "",
+				"choices": [
+					"in die",
+					"die",
+					"in denen"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"in\" + dative plural relative pronoun: \"Podcasts, in denen … gesprochen wird\" (where, not where to).",
+					"hr": "„in“ + dativ množine odnosne zamjenice: „Podcasts, in denen … gesprochen wird“ (gdje, a ne kamo)."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-relative-dat-prep"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0003-4",
+				"stem": "",
+				"choices": [
+					"wenn",
+					"als",
+					"wann"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Something that happens regularly in the present is introduced by \"wenn\". \"als\" is for one event in the past, \"wann\" is a question word.",
+					"hr": "Ono što se redovito događa u sadašnjosti uvodi se s „wenn“. „als“ je za jedan događaj u prošlosti, „wann“ je upitna riječ."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-wenn"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0003-5",
+				"stem": "",
+				"choices": [
+					"dem",
+					"der",
+					"den"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"mitlesen\" takes an accusative object, and \"Text\" is masculine: \"den Text\".",
+					"hr": "„mitlesen“ traži objekt u akuzativu, a „Text“ je muškog roda: „den Text“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0004",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Gesundheitstag bei Weber Logistik\n\nAm vergangenen Donnerstag fand in unserer Firma zum ersten Mal ein Gesundheitstag statt. Über 120 Mitarbeiterinnen und Mitarbeiter nahmen [1] teil. In der Kantine konnte man sich den Blutdruck messen [2] und mit einer Ernährungsberaterin sprechen. Besonders beliebt war ein kurzer Vortrag, in [3] eine Physiotherapeutin einfache Übungen für den Rücken zeigte. Viele Kolleginnen und Kollegen sitzen den ganzen Tag am Computer, [4] sie oft Probleme mit dem Nacken haben. Herr Kowalski aus der Buchhaltung sagte: „Ich wusste nicht, wie leicht man solche Übungen im Büro machen kann.“ Mittags gab es ein gesundes Buffet, und am Nachmittag konnten alle an einem kurzen Spaziergang durch den Stadtwald teilnehmen. Die Küche [5] dafür extra Salate, Suppen und frisches Obst vorbereitet. Wegen des großen Erfolgs soll der Gesundheitstag im nächsten Jahr wiederholt werden.\n\nIhre Redaktion"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0004-1",
+				"stem": "",
+				"choices": [
+					"daran",
+					"darauf",
+					"davon"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The verb is \"teilnehmen an\", so the pronominal adverb is \"daran\" (= an dem Gesundheitstag).",
+					"hr": "Glagol je „teilnehmen an“, zato je zamjenički prilog „daran“ (= an dem Gesundheitstag)."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-da-wo-compounds"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0004-2",
+				"stem": "",
+				"choices": [
+					"werden",
+					"sein",
+					"lassen"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"sich den Blutdruck messen lassen\" = to have someone measure your blood pressure.",
+					"hr": "„sich den Blutdruck messen lassen“ = dati si izmjeriti tlak (netko drugi ga mjeri)."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-lassen"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0004-3",
+				"stem": "",
+				"choices": [
+					"dem",
+					"der",
+					"den"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Vortrag\" is masculine and \"in\" answers \"where?\" here, so dative: \"in dem\".",
+					"hr": "„Vortrag“ je muškog roda, a „in“ ovdje odgovara na pitanje „gdje?“, zato dativ: „in dem“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-relative-dat-prep"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0004-4",
+				"stem": "",
+				"choices": [
+					"damit",
+					"sodass",
+					"obwohl"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The neck problems are the result of sitting all day, so \"sodass\". \"damit\" would express a purpose.",
+					"hr": "Problemi s vratom posljedica su cjelodnevnog sjedenja, zato „sodass“. „damit“ bi izražavao namjeru."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-indem-sodass"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0004-5",
+				"stem": "",
+				"choices": [
+					"war",
+					"hatte",
+					"wurde"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Plusquamperfekt with haben: \"Die Küche hatte … vorbereitet\" (before the buffet). \"vorbereiten\" takes haben, not sein.",
+					"hr": "Pluskvamperfekt s haben: „Die Küche hatte … vorbereitet“ (prije buffeta). „vorbereiten“ ide s haben, ne sa sein."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-plusquamperfekt"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0005",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Sehr geehrte Damen und Herren,\n\nam 3. November habe ich in Ihrem Online-Shop eine Kaffeemaschine bestellt (Bestellnummer 48213). Das Paket [1] gestern endlich geliefert, aber leider war darin keine Kaffeemaschine, sondern ein Wasserkocher. Außerdem war der Karton an einer Seite kaputt. Ich habe die Maschine für unser Büro bestellt, [2] meine Kolleginnen und ich nicht mehr jeden Tag in der Kantine Kaffee kaufen müssen. [3] ich schon dreimal versucht habe, Ihren Kundenservice telefonisch zu erreichen, habe ich bis jetzt mit niemandem gesprochen. Bitte schicken Sie mir die richtige Kaffeemaschine bis spätestens Freitag. Den Wasserkocher schicke ich gern zurück, wenn Sie mir einen Rücksendeschein schicken. Sollte das nicht möglich sein, möchte ich mein Geld zurück. Bisher war ich mit [4] Shop immer sehr zufrieden. Ich hoffe [5] eine schnelle Antwort.\n\nMit freundlichen Grüßen\nGiulia Romano"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0005-1",
+				"stem": "",
+				"choices": [
+					"wird",
+					"würde",
+					"wurde"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Passive in the past (\"gestern\"): \"Das Paket wurde … geliefert\".",
+					"hr": "Pasiv u prošlosti („gestern“): „Das Paket wurde … geliefert“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-passive-present"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0005-2",
+				"stem": "",
+				"choices": [
+					"damit",
+					"um",
+					"obwohl"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The clause has its own subject (meine Kolleginnen und ich) and states a purpose, so \"damit\". \"um\" would need \"zu\" + infinitive.",
+					"hr": "Rečenica ima vlastiti subjekt (meine Kolleginnen und ich) i izražava namjeru, zato „damit“. „um“ bi trebao „zu“ + infinitiv."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-um-zu-damit"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0005-3",
+				"stem": "",
+				"choices": [
+					"Obwohl",
+					"Weil",
+					"Trotzdem"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She tried three times and still spoke to nobody: a contrast, so \"Obwohl\" with the verb at the end. \"Trotzdem\" cannot start a subordinate clause.",
+					"hr": "Zvala je tri puta, a ipak ni s kim nije razgovarala: suprotnost, zato „Obwohl“ s glagolom na kraju. „Trotzdem“ ne može uvoditi zavisnu rečenicu."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-obwohl"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0005-4",
+				"stem": "",
+				"choices": [
+					"Ihrem",
+					"Ihren",
+					"Ihr"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"mit\" always takes the dative; \"Shop\" is masculine: \"mit Ihrem Shop\".",
+					"hr": "„mit“ uvijek traži dativ; „Shop“ je muškog roda: „mit Ihrem Shop“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-dative-prepositions"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0005-5",
+				"stem": "",
+				"choices": [
+					"für",
+					"auf",
+					"an"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The verb is \"hoffen auf\" + accusative: \"auf eine schnelle Antwort\".",
+					"hr": "Glagol je „hoffen auf“ + akuzativ: „auf eine schnelle Antwort“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-verbs-prepositions"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0006",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo Emre,\n\nentschuldige, dass ich dir so lange nicht geschrieben habe. Letzten Sonntag bin ich beim Joggen im Park gestürzt. Zuerst dachte ich, es ist nichts Schlimmes. Aber [1] ich am Abend nach Hause kam, war mein Fuß ganz dick und tat sehr weh. Am Montag bin ich dann zum Arzt gegangen. Er hat den Fuß geröntgt und gesagt, [2] er zum Glück nicht gebrochen ist. Ich muss aber zwei Wochen zu Hause bleiben und darf nicht viel laufen. Das ist ziemlich langweilig! Ich lese viel und schaue Serien, aber ich wäre lieber draußen. Meine Nachbarin, [3] ich sehr dankbar bin, geht jeden Tag für mich einkaufen. Hast du am Wochenende Zeit? Du [4] nichts mitzubringen, ich habe genug zu essen und zu trinken. Ich würde mich sehr freuen, [5] du mich besuchst!\n\nViele Grüße\nIvana"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0006-1",
+				"stem": "",
+				"choices": [
+					"wenn",
+					"als",
+					"wann"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "One single event in the past (that evening) is introduced by \"als\"; \"wenn\" would mean every time.",
+					"hr": "Jedan događaj u prošlosti (te večeri) uvodi se s „als“; „wenn“ bi značilo svaki put."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-als-wenn-past"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0006-2",
+				"stem": "",
+				"choices": [
+					"dass",
+					"ob",
+					"was"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "After \"sagen\" a statement follows with \"dass\" and the verb at the end. \"ob\" is used for yes/no questions.",
+					"hr": "Nakon „sagen“ slijedi izjava s „dass“ i glagolom na kraju. „ob“ se koristi za pitanja da/ne."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-dass"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0006-3",
+				"stem": "",
+				"choices": [
+					"der",
+					"die",
+					"dem"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"dankbar sein\" takes the dative (jemandem dankbar sein); for the feminine \"Nachbarin\" the dative relative pronoun is \"der\".",
+					"hr": "„dankbar sein“ traži dativ (jemandem dankbar sein); za ženski rod „Nachbarin“ odnosna zamjenica u dativu je „der“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-relative-dat-prep"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0006-4",
+				"stem": "",
+				"choices": [
+					"musst",
+					"brauchst",
+					"sollst"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"nichts … zu + infinitive\" goes with \"brauchen\": \"Du brauchst nichts mitzubringen\". \"müssen\" and \"sollen\" are used without zu.",
+					"hr": "„nichts … zu + infinitiv“ ide uz „brauchen“: „Du brauchst nichts mitzubringen“. „müssen“ i „sollen“ koriste se bez zu."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-brauchen-zu"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0006-5",
+				"stem": "",
+				"choices": [
+					"ob",
+					"weil",
+					"wenn"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Ich würde mich freuen, wenn …\" names the condition for her joy. \"ob\" introduces a yes/no question.",
+					"hr": "„Ich würde mich freuen, wenn …“ navodi uvjet za njezinu radost. „ob“ uvodi pitanje da/ne."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-wenn"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0007",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Re: Toaster kaputt – wegwerfen oder reparieren?\n\nHallo Mila,\n\nich hatte letzten Monat ein ähnliches Problem. Bevor du ein neues Gerät kaufst, solltest du unbedingt ins Repair-Café gehen. Dort helfen Freiwillige [1] Besuchern, alte Geräte zu reparieren. In unserer Stadt findet das Treffen jeden ersten Samstag im Monat im Gemeindezentrum statt. Man bringt einfach das kaputte Gerät mit und erklärt, was nicht funktioniert. Mein alter Mixer ist dort in einer halben Stunde repariert [2], und er läuft jetzt wieder super. Die Leute sind sehr nett und zeigen dir auch, wie man kleine Fehler selbst findet. [3] öfter du hingehst, desto mehr lernst du. Bezahlen musst du nichts, aber viele geben eine kleine Spende. Ich finde die Idee toll, weil man so nicht nur Geld spart, [4] auch weniger Müll produziert. Wenn du willst, können wir [5] nächsten Samstag dort treffen.\n\nViele Grüße\nPaul"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0007-1",
+				"stem": "",
+				"choices": [
+					"die",
+					"der",
+					"den"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"helfen\" takes the dative; in the dative plural the article is \"den\" and the noun gets -n: \"den Besuchern\".",
+					"hr": "„helfen“ traži dativ; u dativu množine član je „den“, a imenica dobiva -n: „den Besuchern“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-dative-verbs"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0007-2",
+				"stem": "",
+				"choices": [
+					"geworden",
+					"werden",
+					"worden"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Passive in the Perfekt: \"ist … repariert worden\". \"geworden\" means \"became\" and is not used with a Partizip II.",
+					"hr": "Pasiv u perfektu: „ist … repariert worden“. „geworden“ znači „postao“ i ne ide uz particip II."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-passive-modal"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0007-3",
+				"stem": "",
+				"choices": [
+					"Desto",
+					"Je",
+					"Wenn"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The pair is \"je … desto\": \"Je öfter du hingehst, desto mehr lernst du.\"",
+					"hr": "Par veznika je „je … desto“: „Je öfter du hingehst, desto mehr lernst du.“"
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-je-desto"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0007-4",
+				"stem": "",
+				"choices": [
+					"aber",
+					"sondern",
+					"oder"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"nicht nur … sondern auch\" is a fixed pair: not only money, but also less rubbish.",
+					"hr": "„nicht nur … sondern auch“ stalni je par: ne samo novac, nego i manje otpada."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-two-part-conjunctions"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0007-5",
+				"stem": "",
+				"choices": [
+					"euch",
+					"uns",
+					"sich"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"sich treffen\" with the subject \"wir\" needs the pronoun \"uns\".",
+					"hr": "„sich treffen“ uz subjekt „wir“ traži zamjenicu „uns“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-reciprocal"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0008",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Klasse 7b im Technikmuseum\n\nAm Dienstag besuchte die Klasse 7b das Technikmuseum in Mannheim. Die Schülerinnen und Schüler fuhren mit dem Zug dorthin, die Fahrt dauerte nur eine halbe Stunde. Im Museum wurden sie von einem jungen [1] begrüßt, der ihnen zuerst die Geschichte des Autos erklärte. Danach [2] die Jugendlichen in kleinen Gruppen selbst Experimente machen. Besonders spannend fanden viele die alte Dampfmaschine, [3] immer noch funktioniert. Die Klassenlehrerin Frau Nowak erzählte: „Normalerweise ist es nicht leicht, die Klasse für Physik zu begeistern. Heute haben alle aufmerksam [4], weil sie alles ausprobieren konnten.“ Nach dem Mittagessen im Museumscafé blieb noch etwas Zeit für den Museumsshop. [5] des schlechten Wetters war die Stimmung den ganzen Tag sehr gut. In den nächsten Wochen wird die Klasse im Unterricht Plakate über den Ausflug gestalten."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0008-1",
+				"stem": "",
+				"choices": [
+					"Student",
+					"Studentes",
+					"Studenten"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Student\" belongs to the n-declension: after \"von einem jungen\" (dative) it is \"Studenten\".",
+					"hr": "„Student“ pripada n-deklinaciji: nakon „von einem jungen“ (dativ) glasi „Studenten“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-n-declension"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0008-2",
+				"stem": "",
+				"choices": [
+					"durften",
+					"durfte",
+					"darften"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Präteritum of dürfen for the plural \"die Jugendlichen\": \"durften\". \"durfte\" is singular.",
+					"hr": "Preterit glagola dürfen za množinu „die Jugendlichen“: „durften“. „durfte“ je jednina."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-modal-past"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0008-3",
+				"stem": "",
+				"choices": [
+					"der",
+					"das",
+					"die"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Dampfmaschine\" is feminine and the subject of the relative clause, so \"die\".",
+					"hr": "„Dampfmaschine“ je ženskog roda i subjekt odnosne rečenice, zato „die“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-relative-nom-acc"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0008-4",
+				"stem": "",
+				"choices": [
+					"zugehören",
+					"gezuhört",
+					"zugehört"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"zuhören\" is separable, so the Partizip II puts \"ge\" after the prefix: \"zugehört\".",
+					"hr": "„zuhören“ je razdvojivi glagol, pa particip II stavlja „ge“ iza prefiksa: „zugehört“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-partizip-separable"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0008-5",
+				"stem": "",
+				"choices": [
+					"Wegen",
+					"Trotz",
+					"Obwohl"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Bad weather but a good mood is a contrast: \"trotz\" + genitive. \"obwohl\" introduces a clause, not a noun.",
+					"hr": "Loše vrijeme, a dobro raspoloženje: to je suprotnost, zato „trotz“ + genitiv. „obwohl“ uvodi rečenicu, a ne imenicu."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-genitive"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0009",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Sehr geehrter Herr Schmitt,\n\nich besuche zurzeit den Abendkurs B1 an Ihrer Sprachschule und möchte im März die B1-Prüfung machen. Ich habe dazu einige Fragen, [1] ich Ihnen gern stellen möchte. Auf Ihrer Internetseite steht, dass man sich bis Ende Januar anmelden muss. Können Sie mir sagen, [2] die Prüfung genau stattfindet? Ich arbeite im Krankenhaus im Schichtdienst und muss [3] Chef früh genug Bescheid sagen. Außerdem würde ich gern wissen, wie viel die Prüfung kostet. Gibt es vorher auch einen Vorbereitungskurs? Ein paar Übungen zu den Prüfungsaufgaben wären für mich sehr hilfreich. Ich habe noch nie eine Sprachprüfung gemacht, [4] bin ich ein bisschen nervös. Ich bitte Sie außerdem [5] Informationen über den Termin der mündlichen Prüfung, weil ich an einem Tag im März schon einen Arzttermin habe.\n\nVielen Dank im Voraus für Ihre Antwort.\n\nMit freundlichen Grüßen\nAmira Haddad"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0009-1",
+				"stem": "",
+				"choices": [
+					"die",
+					"denen",
+					"der"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Fragen\" is plural and the object of \"stellen\" (accusative), so the relative pronoun is \"die\".",
+					"hr": "„Fragen“ je množina i objekt glagola „stellen“ (akuzativ), zato je odnosna zamjenica „die“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-relative-nom-acc"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0009-2",
+				"stem": "",
+				"choices": [
+					"wenn",
+					"als",
+					"wann"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "An indirect question about the time starts with the question word \"wann\". \"wenn\" and \"als\" are not question words.",
+					"hr": "Neizravno pitanje o vremenu počinje upitnom riječju „wann“. „wenn“ i „als“ nisu upitne riječi."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-indirect-questions"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0009-3",
+				"stem": "",
+				"choices": [
+					"meinem",
+					"meinen",
+					"mein"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"jemandem Bescheid sagen\" takes the dative; \"Chef\" is masculine: \"meinem Chef\".",
+					"hr": "„jemandem Bescheid sagen“ traži dativ; „Chef“ je muškog roda: „meinem Chef“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-dative-articles"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0009-4",
+				"stem": "",
+				"choices": [
+					"weil",
+					"deshalb",
+					"obwohl"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The verb \"bin\" comes straight after the gap, so only \"deshalb\" fits (it gives the result: no experience, so nervous).",
+					"hr": "Glagol „bin“ dolazi odmah iza praznine, zato odgovara samo „deshalb“ (izražava posljedicu: nema iskustva, pa je nervozna)."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-deshalb-trotzdem"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0009-5",
+				"stem": "",
+				"choices": [
+					"an",
+					"um",
+					"für"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The verb is \"bitten um\" + accusative: \"um Informationen\".",
+					"hr": "Glagol je „bitten um“ + akuzativ: „um Informationen“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-verbs-prepositions"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0010",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo Luka,\n\nstell dir vor: Seit April haben Marta und ich einen kleinen Garten am Stadtrand! Wir haben lange [1] so einem Garten gesucht, denn in unserer Wohnung haben wir nicht einmal einen Balkon. Der Garten gehörte früher [2] älteren Herrn, der ihn nicht mehr selbst pflegen konnte. Als wir ihn zum ersten Mal sahen, war alles voller Unkraut. Wir haben viele Wochenenden gearbeitet, [3] alles wieder schön aussah. Jetzt wachsen dort Tomaten, Salat und Kräuter, und es gibt sogar einen alten Apfelbaum. Ich hätte nie gedacht, dass Gartenarbeit so viel Spaß macht! Wenn ich nach der Arbeit dort sitze, vergesse ich den ganzen Stress. Hast du Lust, uns im Juli zu besuchen? Wir könnten [4] Garten grillen und abends lange draußen sitzen. Bring doch deine neue Freundin mit, wir würden uns sehr freuen, sie endlich [5].\n\nLiebe Grüße\nPetra"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0010-1",
+				"stem": "",
+				"choices": [
+					"für",
+					"um",
+					"nach"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The verb is \"suchen nach\" + dative: \"nach so einem Garten\".",
+					"hr": "Glagol je „suchen nach“ + dativ: „nach so einem Garten“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-verbs-prepositions"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0010-2",
+				"stem": "",
+				"choices": [
+					"einem",
+					"einen",
+					"ein"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"gehören\" takes the dative: \"einem älteren Herrn\".",
+					"hr": "„gehören“ traži dativ: „einem älteren Herrn“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-dative-verbs"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0010-3",
+				"stem": "",
+				"choices": [
+					"bis",
+					"seit",
+					"um"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "They worked until the garden looked nice: \"bis\" marks the end point of an action. \"um\" would need \"zu\" + infinitive.",
+					"hr": "Radili su dok vrt nije opet lijepo izgledao: „bis“ označava krajnju točku radnje. „um“ bi trebao „zu“ + infinitiv."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-bevor-nachdem"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0010-4",
+				"stem": "",
+				"choices": [
+					"in den",
+					"im",
+					"ins"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Where?\" (no movement) needs the dative: \"im Garten\" (= in dem). \"in den\" and \"ins\" answer \"where to?\".",
+					"hr": "„Gdje?“ (bez kretanja) traži dativ: „im Garten“ (= in dem). „in den“ i „ins“ odgovaraju na „kamo?“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-two-way-prepositions"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0010-5",
+				"stem": "",
+				"choices": [
+					"zu kennenlernen",
+					"kennenzulernen",
+					"kennenlernen zu"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "After \"sich freuen, …\" an infinitive with zu follows; with a separable verb \"zu\" goes inside: \"kennenzulernen\".",
+					"hr": "Nakon „sich freuen, …“ slijedi infinitiv sa zu; kod razdvojivog glagola „zu“ ide unutra: „kennenzulernen“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-zu-infinitive"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0011",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Laute Nachbarn – was tun?\n\nHallo an alle,\n\nich brauche euren Rat. Über uns wohnt seit zwei Monaten ein junges Paar. Fast jeden Abend haben die beiden Besuch, und die Musik ist so laut, [1] wir oft erst nach Mitternacht einschlafen können. Das ist für mich ein großes Problem, weil ich in einer Bäckerei arbeite und um fünf Uhr aufstehen muss. Nachdem ich zweimal höflich bei ihnen geklingelt [2], war es für ein paar Tage ruhiger. Jetzt ist es aber wieder genauso schlimm wie vorher. Mein Mann meint, wir sollten [3] mit der Hausverwaltung sprechen oder die Polizei rufen. Das finde ich aber übertrieben, ich möchte keinen Streit im Haus. Hat jemand von euch schon Erfahrungen [4]? Was [5] ihr an meiner Stelle machen? Für jeden Tipp bin ich dankbar!\n\nViele Grüße\nBirgit aus Kassel"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0011-1",
+				"stem": "",
+				"choices": [
+					"dass",
+					"ob",
+					"damit"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"so laut, dass …\" gives the result of the loud music. \"damit\" would express a purpose.",
+					"hr": "„so laut, dass …“ izražava posljedicu glasne glazbe. „damit“ bi izražavao namjeru."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-indem-sodass"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0011-2",
+				"stem": "",
+				"choices": [
+					"war",
+					"wurde",
+					"hatte"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The main clause is in the Präteritum (war), so after \"nachdem\" comes the Plusquamperfekt; \"klingeln\" takes haben: \"geklingelt hatte\".",
+					"hr": "Glavna rečenica je u preteritu (war), pa nakon „nachdem“ dolazi pluskvamperfekt; „klingeln“ ide s haben: „geklingelt hatte“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-bevor-nachdem"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0011-3",
+				"stem": "",
+				"choices": [
+					"weder",
+					"entweder",
+					"sowohl"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The pair with \"oder\" is \"entweder … oder\" (one of two options). \"weder\" goes with \"noch\", \"sowohl\" with \"als auch\".",
+					"hr": "Par s „oder“ je „entweder … oder“ (jedna od dvije mogućnosti). „weder“ ide s „noch“, „sowohl“ s „als auch“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-two-part-conjunctions"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0011-4",
+				"stem": "",
+				"choices": [
+					"damit",
+					"dafür",
+					"davon"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Erfahrungen mit etwas\" becomes \"Erfahrungen damit\".",
+					"hr": "„Erfahrungen mit etwas“ postaje „Erfahrungen damit“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-da-wo-compounds"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0011-5",
+				"stem": "",
+				"choices": [
+					"wurdet",
+					"würdet",
+					"werdet"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"an meiner Stelle\" is an unreal situation, so Konjunktiv II: \"Was würdet ihr … machen?\"",
+					"hr": "„an meiner Stelle“ je nestvarna situacija, zato konjunktiv II: „Was würdet ihr … machen?“"
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-irreal-condition"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0012",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Großputz im Stadtpark\n\nAm Samstagvormittag [1] sich rund 80 Freiwillige im Stadtpark von Gießen, um gemeinsam Müll zu sammeln. Unter den Helfern waren nicht nur Familien und Rentner, sondern auch viele [2]. Die Stadt hatte Handschuhe, Zangen und Müllsäcke bereitgestellt. [3] die Erwachsenen Flaschen, Dosen und Papier aufsammelten, suchten die Kinder im Gras nach Flaschendeckeln und Zigarettenkippen. Davon fand man besonders viele in der Nähe [4] Spielplatzes. Nach drei Stunden standen über 60 volle Säcke am Eingang des Parks. Zum Schluss gab es für alle Helfer Würstchen und Getränke, die ein Supermarkt aus der Nachbarschaft spendiert hatte. Die Schülerin Lea Hoffmann, die bei der Organisation geholfen hat, war sehr zufrieden. Sie hofft aber, dass in Zukunft weniger Müll im Park [5] wird. Im Herbst soll es eine zweite Aktion geben."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0012-1",
+				"stem": "",
+				"choices": [
+					"trefften",
+					"traften",
+					"trafen"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"treffen\" is irregular; its Präteritum plural is \"trafen\".",
+					"hr": "„treffen“ je nepravilan glagol; preterit u množini glasi „trafen“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-praeteritum"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0012-2",
+				"stem": "",
+				"choices": [
+					"Jugendlichen",
+					"Jugendlicher",
+					"Jugendliche"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After \"viele\" (no article) the adjectival noun takes the strong plural ending: \"viele Jugendliche\".",
+					"hr": "Nakon „viele“ (bez člana) poimeničeni pridjev dobiva jaki nastavak množine: „viele Jugendliche“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-adjective-nouns"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0012-3",
+				"stem": "",
+				"choices": [
+					"Während",
+					"Wegen",
+					"Trotz"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Two actions at the same time, and a clause follows (verb at the end), so the conjunction \"Während\". \"wegen\" and \"trotz\" are only prepositions.",
+					"hr": "Dvije radnje u isto vrijeme, a slijedi rečenica (glagol na kraju), zato veznik „Während“. „wegen“ i „trotz“ samo su prijedlozi."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-bevor-nachdem"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0012-4",
+				"stem": "",
+				"choices": [
+					"dem",
+					"des",
+					"den"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"in der Nähe\" + genitive: \"des Spielplatzes\" (masculine, -es).",
+					"hr": "„in der Nähe“ + genitiv: „des Spielplatzes“ (muški rod, -es)."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-genitive"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0012-5",
+				"stem": "",
+				"choices": [
+					"weggeworfen",
+					"wegwerfen",
+					"weggewerft"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Passive with \"wird\" needs the Partizip II; \"wegwerfen\" is irregular and separable: \"weggeworfen\".",
+					"hr": "Pasiv s „wird“ traži particip II; „wegwerfen“ je nepravilan i razdvojiv: „weggeworfen“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-passive-present"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0013",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Sehr geehrte Damen und Herren,\n\nleider habe ich letzte Woche meinen Bibliotheksausweis verloren. Wahrscheinlich ist er mir im Bus aus der Tasche gefallen. Gestern habe ich deshalb schon mit Ihrem [1] an der Information gesprochen, aber er war nicht sicher, was ich tun muss. Ich möchte nicht, dass jemand anderes mit meinem Ausweis Bücher ausleiht. Könnten Sie den alten Ausweis bitte [2]? Ich habe zurzeit noch drei Bücher zu Hause. Die Leihfrist [3] Bücher endet am Montag. Kann ich sie online verlängern, [4] ich keinen Ausweis mehr habe? Außerdem würde ich gern wissen, was ein neuer Ausweis kostet und welche Dokumente ich dafür brauche. Kann ich ihn einfach abholen, ohne vorher einen Termin [5]? Ich bin diese Woche jeden Nachmittag in der Stadt und könnte gleich vorbeikommen.\n\nVielen Dank für Ihre Hilfe.\n\nMit freundlichen Grüßen\nZofia Lewandowska"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0013-1",
+				"stem": "",
+				"choices": [
+					"Kollegen",
+					"Kollege",
+					"Kollegens"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Kollege\" belongs to the n-declension: after \"mit Ihrem\" (dative) it is \"Kollegen\".",
+					"hr": "„Kollege“ pripada n-deklinaciji: nakon „mit Ihrem“ (dativ) glasi „Kollegen“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-n-declension"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0013-2",
+				"stem": "",
+				"choices": [
+					"gesperrt",
+					"zu sperren",
+					"sperren"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Könnten Sie … bitte\" is followed by the plain infinitive at the end: \"sperren\".",
+					"hr": "Nakon „Könnten Sie … bitte“ na kraju dolazi infinitiv bez zu: „sperren“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-wuerde-polite"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0013-3",
+				"stem": "",
+				"choices": [
+					"diesen",
+					"diese",
+					"dieser"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"die Leihfrist\" of which books? Genitive plural: \"dieser Bücher\".",
+					"hr": "„die Leihfrist“ kojih knjiga? Genitiv množine: „dieser Bücher“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-genitive"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0013-4",
+				"stem": "",
+				"choices": [
+					"obwohl",
+					"trotzdem",
+					"denn"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The verb \"habe\" is at the end, and the idea is a contrast (no card, but still renew?), so \"obwohl\".",
+					"hr": "Glagol „habe“ stoji na kraju, a riječ je o suprotnosti (nema iskaznicu, a ipak produžiti?), zato „obwohl“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-obwohl"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0013-5",
+				"stem": "",
+				"choices": [
+					"machen",
+					"gemacht",
+					"zu machen"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"ohne … zu + infinitive\": \"ohne vorher einen Termin zu machen\".",
+					"hr": "„ohne … zu + infinitiv“: „ohne vorher einen Termin zu machen“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-statt-ohne-zu"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0014",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi Chiara,\n\ndu hast mich doch letzte Woche gefragt, [1] ich dir eine gute Serie empfehlen kann. Jetzt habe ich eine gefunden! Sie heißt „Das Haus am Markt“ und erzählt von einer großen [2] Familie, die seit drei Generationen eine Bäckerei in einer kleinen Stadt in Bayern hat. Am Anfang fand ich die Geschichte etwas langweilig, aber nach der zweiten Folge konnte ich nicht mehr aufhören. Die Schauspieler sind toll, besonders die Großmutter, die immer alles besser weiß. Ich [3] am liebsten alle Folgen an einem Abend gesehen, aber ich musste ja am nächsten Morgen arbeiten. Die Serie läuft übrigens nicht im Fernsehen, [4] nur im Internet. Es gibt bis jetzt zwei Staffeln mit je acht Folgen. Ich habe dir den Link schon geschickt. Schreib mir unbedingt, wie sie dir [5]!\n\nBis bald\nNadine"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0014-1",
+				"stem": "",
+				"choices": [
+					"wenn",
+					"dass",
+					"ob"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"fragen\" + a yes/no question becomes an indirect question with \"ob\".",
+					"hr": "„fragen“ + pitanje da/ne postaje neizravno pitanje s „ob“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-indirect-questions"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0014-2",
+				"stem": "",
+				"choices": [
+					"italienische",
+					"italienischen",
+					"italienischer"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"von\" takes the dative; after \"einer großen\" (dative feminine) the adjective also ends in -en: \"italienischen\".",
+					"hr": "„von“ traži dativ; nakon „einer großen“ (dativ ženskog roda) i pridjev završava na -en: „italienischen“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-adj-indefinite"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0014-3",
+				"stem": "",
+				"choices": [
+					"wäre",
+					"würde",
+					"hätte"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "An unreal wish in the past: \"hätte … gesehen\". \"sehen\" forms its Perfekt with haben, so not \"wäre\".",
+					"hr": "Nestvarna želja u prošlosti: „hätte … gesehen“. „sehen“ tvori perfekt s haben, zato ne „wäre“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-konjunktiv-past"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0014-4",
+				"stem": "",
+				"choices": [
+					"aber",
+					"sondern",
+					"oder"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "After the negation \"nicht im Fernsehen\" the correct alternative follows with \"sondern\".",
+					"hr": "Nakon negacije „nicht im Fernsehen“ ispravna se mogućnost uvodi sa „sondern“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-sondern-aber"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0014-5",
+				"stem": "",
+				"choices": [
+					"gefällt",
+					"gefallen",
+					"gefällst"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"sie\" (= die Serie) is the singular subject: \"wie sie dir gefällt\"; the person (dir) is in the dative.",
+					"hr": "„sie“ (= die Serie) subjekt je u jednini: „wie sie dir gefällt“; osoba (dir) je u dativu."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-dative-verbs"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0015",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Vorkochen für die ganze Woche – wer macht das auch?\n\nHallo zusammen,\n\nseit zwei Monaten koche ich am Sonntag für die ganze Arbeitswoche vor und möchte euch kurz davon erzählen. [1] mittags jeden Tag beim Imbiss etwas zu kaufen, nehme ich mein Essen jetzt von zu Hause mit. Meistens mache ich einen großen Topf Bohneneintopf, Reis mit Hähnchen oder Nudelsalat. Das ist gesünder und viel [2] als der Imbiss: Ich spare fast 120 Euro im Monat! Morgens packe ich [3] einfach eine Dose ein. Im Büro kann ich sie bis zum Mittag in den Kühlschrank [4]. Unsere Chefin sagt nur, wir [5] in der Mikrowelle keinen Fisch warm machen, weil es danach im ganzen Büro riecht. Allerdings habe ich nach vier Tagen mit demselben Essen manchmal keine Lust mehr. Habt ihr Ideen für Gerichte, die man gut vorkochen kann?\n\nViele Grüße aus Würzburg\nAgnieszka"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0015-1",
+				"stem": "",
+				"choices": [
+					"Trotz",
+					"Statt",
+					"Wegen"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Statt … zu + infinitive\" = instead of doing something. \"trotz\" and \"wegen\" are prepositions with a noun, not with zu + infinitive.",
+					"hr": "„Statt … zu + infinitiv“ = umjesto da nešto radiš. „trotz“ i „wegen“ prijedlozi su uz imenicu, a ne uz zu + infinitiv."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-statt-ohne-zu"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0015-2",
+				"stem": "",
+				"choices": [
+					"billig",
+					"billiger",
+					"am billigsten"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"als\" follows a comparative: \"viel billiger als\".",
+					"hr": "Iza komparativa slijedi „als“: „viel billiger als“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-comparative"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0015-3",
+				"stem": "",
+				"choices": [
+					"mich",
+					"mir",
+					"mein"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"sich etwas einpacken\": when there is also an object (eine Dose), the reflexive pronoun is dative: \"packe mir … ein\".",
+					"hr": "„sich etwas einpacken“: kad postoji i objekt (eine Dose), povratna zamjenica je u dativu: „packe mir … ein“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-reflexive-dative"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0015-4",
+				"stem": "",
+				"choices": [
+					"stellen",
+					"stehen",
+					"steht"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"in den Kühlschrank\" answers \"where to?\" (accusative), so the action verb \"stellen\". \"stehen\" answers \"where?\".",
+					"hr": "„in den Kühlschrank“ odgovara na „kamo?“ (akuzativ), zato glagol radnje „stellen“. „stehen“ odgovara na „gdje?“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-stellen-stehen"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0015-5",
+				"stem": "",
+				"choices": [
+					"darf",
+					"dürft",
+					"dürfen"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The subject is \"wir\", so the form is \"dürfen\" (\"nicht dürfen\" = not allowed).",
+					"hr": "Subjekt je „wir“, zato je oblik „dürfen“ („nicht dürfen“ = nije dopušteno)."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-sollen-duerfen"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0016",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Großer Erfolg beim Jugendturnier\n\nAm letzten Sonntag fand auf dem Sportplatz des TSV Rotenburg unser jährliches Fußballturnier für Kinder unter zwölf Jahren statt. Insgesamt kamen zehn Mannschaften aus der Umgebung. [1] Mannschaft spielte viermal, und jedes Spiel dauerte 15 Minuten. Trotz der Hitze waren die Kinder mit großer Begeisterung dabei, und viele Eltern feuerten sie vom Spielfeldrand aus an. Im Finale gewann unsere E-Jugend mit 2:1 gegen die [2] Mannschaft aus Bremervörde. Das entscheidende Tor schoss Emil Kaya kurz vor Schluss. [3] Tor war sicher das schönste des ganzen Tages. Nach dem Spiel überreichte der Bürgermeister [4] den Pokal, und jedes Kind bekam eine Medaille. Ein großer Dank geht an alle Helferinnen und Helfer, die Kuchen gebacken und Getränke verkauft haben. Ohne sie wäre das Turnier nicht möglich [5]. Wir freuen uns schon auf nächstes Jahr!\n\nEure Jugendabteilung"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0016-1",
+				"stem": "",
+				"choices": [
+					"Jede",
+					"Jeder",
+					"Alle"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Mannschaft\" is feminine singular, so \"Jede\". \"alle\" is used with a plural noun.",
+					"hr": "„Mannschaft“ je ženskog roda u jednini, zato „Jede“. „alle“ ide uz imenicu u množini."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-dieser-jeder"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0016-2",
+				"stem": "",
+				"choices": [
+					"starke",
+					"starken",
+					"starker"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"gegen\" takes the accusative; after \"die\" (accusative feminine singular) the adjective ends in -e: \"die starke Mannschaft\".",
+					"hr": "„gegen“ traži akuzativ; nakon „die“ (akuzativ ženskog roda jednine) pridjev završava na -e: „die starke Mannschaft“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-adj-definite"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0016-3",
+				"stem": "",
+				"choices": [
+					"Emil",
+					"Emiles",
+					"Emils"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Possession with a name: name + s, no article: \"Emils Tor\".",
+					"hr": "Posvojnost s imenom: ime + s, bez člana: „Emils Tor“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-genitive-names"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0016-4",
+				"stem": "",
+				"choices": [
+					"die Kinder",
+					"den Kindern",
+					"der Kinder"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"überreichen\": the person gets the dative, the thing the accusative; dative plural: \"den Kindern\".",
+					"hr": "„überreichen“: osoba je u dativu, stvar u akuzativu; dativ množine: „den Kindern“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:a2-dative-accusative"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0016-5",
+				"stem": "",
+				"choices": [
+					"sein",
+					"war",
+					"gewesen"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Konjunktiv II in the past: \"wäre … möglich gewesen\" (wäre + Partizip II of sein).",
+					"hr": "Konjunktiv II u prošlosti: „wäre … möglich gewesen“ (wäre + particip II glagola sein)."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-konjunktiv-past"
+				}
+			}
+		]
+	}
+]
