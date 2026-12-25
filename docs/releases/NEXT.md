@@ -28,6 +28,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   elided word reads each piece: *l'uomo* gives *l'* (the) and *uomo* (man), *dell'acqua* gives *dell'* and *acqua*,
   with the typographic apostrophe (l’uomo) too, while *po'* stays one word. The Italian dictionaries follow as data
   packs.
+- **Italian grammar lessons.** An Italian workspace gets 100 grammar lessons explained in English or in German: nine
+  on sounds and spelling (with IPA: open and closed e and o, double consonants), then ≈ A1 to B1, from articles and
+  the present tense to the passato prossimo, pronouns, the congiuntivo and if clauses, each with fill-the-gap practice
+  and, where the word order is fixed, word-order practice. Standard Italian is taught; regional forms are named as
+  regional. Written for qinqin by an AI model and reviewed by agents acting as native teachers; no person has reviewed
+  them yet.
 - **English dictionary packs.** English can be installed as a study language with about 90,000 words: British spelling
   and Received Pronunciation IPA, American words and spellings labelled ("American spelling · in Britain: colour")
   with the American IPA beside the British one, English definitions, German and Croatian meanings, and a form index
