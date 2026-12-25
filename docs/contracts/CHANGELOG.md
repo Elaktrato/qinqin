@@ -5,13 +5,20 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## English Starter words (contract 312)
+## English Starter words (contract 313)
 
 - **`starter/stages.json`**: `thresholds`, `finalStage` and `stages` gain `en` (English) with Russian's three stages;
   the reading is the word as it is written, as Malay's (an English front never shows IPA). Two new histories cover
   it.
 - The server's Starter sets gain `starter-en` (163 words of British English, each naming its `en-words` key, with a
   German and a Croatian review gloss).
+
+## The `print` bridge feature (contract 312)
+
+- **`version/version.json`**: the server's `bridge.features` gains **`print`**: the web app prints a page (the
+  printable sheets, the practice exam report) through the shell's `QinqinPrint` plugin, since the Android WebView
+  ignores `window.print()`. The level stays 1; a shell without it warns `shellOutdated` (missing `print`) on its
+  first-run screen, and the web app's Print says the app cannot print.
 
 ## Your year (contract 311)
 
