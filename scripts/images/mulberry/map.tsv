@@ -477,6 +477,7 @@ it	cinque|numeral	0	five	100	manual	Italian Starter: five
 it	colazione|noun	0	breakfast_1	100	manual	Italian Starter: breakfast
 it	correre|verb	0	run_to	100	manual	Italian Starter: to run
 it	cucinare|verb	0	cook_to	100	manual	Italian Starter: to cook
+it	denaro|noun	0	money	100	manual	Italian Starter: money
 it	dieci|numeral	0	ten	100	manual	Italian Starter: ten
 it	due|numeral	0	two	100	manual	Italian Starter: two
 it	estate|noun	0	summer	100	manual	Italian Starter: summer
@@ -504,7 +505,6 @@ it	rosso|adjective	0	red	100	manual	Italian Starter: red
 it	sei|numeral	0	six	100	manual	Italian Starter: six
 it	sentire|verb	0	hear_to	100	manual	Italian Starter: to hear
 it	sette|numeral	0	seven	100	manual	Italian Starter: seven
-it	soldi|noun	0	money	100	manual	Italian Starter: money
 it	sorella|noun	0	sister	100	manual	Italian Starter: sister
 it	tavolo|noun	0	table	100	manual	Italian Starter: table
 it	tè|noun	0	teapot	100	manual	Italian Starter: tea

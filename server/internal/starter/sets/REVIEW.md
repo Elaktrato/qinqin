@@ -656,11 +656,14 @@ an English and a German review gloss: Italian is learnt here with English (`enwi
 Mulberry rows, keyed by the same keys.
 
 **How it was made.** An agent acting as an Italian teacher of beginners drafted the list from the Spanish set's
-pictures (148 of 151 kept; carta, vestido and oír dropped for misleading first meanings). One agent then reviewed it as
+pictures (148 of 151 kept; carta, vestido and oír dropped for misleading first meanings, then lettera took carta's
+envelope once its first meaning was fixed). One agent then reviewed it as
 two teachers, of English-speaking adults in Florence and of German-speaking adults at a Volkshochschule, and decided
 together.
 
-**What the review changed.** Added sentire (to hear; the Spanish set's oír picture). donna and figlia (two female
+**What the review changed.** Added sentire (to hear; the Spanish set's oír picture), so only vestido's picture is
+left out (150 words). The code review then swapped soldi for denaro: the dictionary does not mark soldi plural-only, so
+the front would have read il soldi. donna and figlia (two female
 figures) and a run of six food words were spread out. Kept: anguria (cocomero is as standard in central and southern
 Italy, but its first meaning was odd), madre and padre beside figlio, figlia, nonno and nonna, estate and latte (false
 friends for English speakers, but the only words). Not added: vestito (its first German meaning is "der Anzug", a suit,

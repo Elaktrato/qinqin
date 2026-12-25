@@ -78,7 +78,7 @@
   {"form": "formaggio", "key": "formaggio|noun", "gloss": "cheese", "glossDe": "Käse", "picture": {"pack": "images-openmoji", "concept": "1F9C0", "target": "formaggio|noun"}},
   {"form": "bicicletta", "key": "bicicletta|noun", "gloss": "bicycle", "glossDe": "Fahrrad", "picture": {"pack": "images-openmoji", "concept": "1F6B2", "target": "bicicletta|noun"}},
   {"form": "orecchio", "key": "orecchio|noun", "gloss": "ear", "glossDe": "Ohr", "picture": {"pack": "images-openmoji", "concept": "1F442", "target": "orecchio|noun"}},
-  {"form": "soldi", "key": "soldi|noun", "gloss": "money", "glossDe": "Geld", "picture": {"pack": "images-mulberry", "concept": "money", "target": "soldi|noun"}},
+  {"form": "denaro", "key": "denaro|noun", "gloss": "money", "glossDe": "Geld", "picture": {"pack": "images-mulberry", "concept": "money", "target": "denaro|noun"}},
   {"form": "fratello", "key": "fratello|noun", "gloss": "brother", "glossDe": "Bruder", "picture": {"pack": "images-mulberry", "concept": "brother", "target": "fratello|noun"}},
   {"form": "albero", "key": "albero|noun", "gloss": "tree", "glossDe": "Baum", "picture": {"pack": "images-openmoji", "concept": "1F333", "target": "albero|noun"}},
   {"form": "maiale", "key": "maiale|noun", "gloss": "pig", "glossDe": "Schwein", "picture": {"pack": "images-openmoji", "concept": "1F416", "target": "maiale|noun"}},

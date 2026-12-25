@@ -11,7 +11,9 @@ import (
 // itFixture is the cut of the Italian packs the Starter set is resolved against (testdata/it, Italian plan I7):
 // it-words is a remote pack, not repository content, so the test keeps every it-words entry of a written form the set
 // uses (each one the resolver could choose between: riso the laughter and the rice, rosa the flower and the colour),
-// with only its `grammar` and `variety` attrs, and those entries' meanings in enwiktionary-it-en and dewiktionary-it-de.
+// with only its `grammar` and `variety` attrs, and those entries' meanings in enwiktionary-it-en and dewiktionary-it-de
+// (as the build that made it wrote them: the Starter words' meaning fixes reach it when it is rewritten from the next
+// build).
 var itFixture = filepath.Join("testdata", "it")
 
 // itFixturePacks are the packs of the fixture, in import order: the language-only words first, then one meaning pack
@@ -112,9 +114,15 @@ func TestItalianSetNamesItsKeysGendersAndBothGlosses(t *testing.T) {
 		}
 		var g struct {
 			Gender string `json:"gender"`
+			Number string `json:"number"`
 		}
 		if strings.HasPrefix(pos, "noun") && (json.Unmarshal([]byte(a["grammar"]), &g) != nil || g.Gender == "") {
 			t.Errorf("%s: a noun without a gender (grammar %s)", w.Key, a["grammar"])
+		}
+		// A noun written as a plural (-i) takes the plural article only when the data says plural-only (i pantaloni):
+		// soldi without it would be shown as "il soldi".
+		if strings.HasPrefix(pos, "noun") && strings.HasSuffix(w.Form, "i") && g.Number != "plural-only" {
+			t.Errorf("%s: a plural-looking noun not marked plural-only (grammar %s)", w.Key, a["grammar"])
 		}
 		for _, p := range itFixturePacks[1:] {
 			if !meanings[p.dir][w.Key] {
