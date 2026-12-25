@@ -232,19 +232,21 @@ func TestFrenchLinkLimits(t *testing.T) {
 }
 
 // TestFrenchRulesCheck: the rules check refuses a French section that reads another Tatoeba language and a rareLemmas
-// line that names one lemma twice.
+// line that names one lemma twice, and a commonShare below 0 or not below nameShare.
 func TestFrenchRulesCheck(t *testing.T) {
 	for name, edit := range map[string]func(*FiledRules){
-		"tatoeba must be fra": func(f *FiledRules) { f.Tatoeba = "ita" },
-		"need two different":  func(f *FiledRules) { f.RareLemmas = map[string]string{"voir": "voir"} },
-		"context rules":       func(f *FiledRules) { f.Context = &ContextRules{} },
+		"tatoeba must be fra":  func(f *FiledRules) { f.Tatoeba = "ita" },
+		"need two different":   func(f *FiledRules) { f.RareLemmas = map[string]string{"voir": "voir"} },
+		"context rules":        func(f *FiledRules) { f.Context = &ContextRules{} },
+		"commonShare must be":  func(f *FiledRules) { f.CommonShare = -0.1 },
+		"commonShare must be ": func(f *FiledRules) { f.CommonShare = f.NameShare },
 	} {
 		r, err := loadRules("rules.json")
 		if err != nil {
 			t.Fatal(err)
 		}
 		edit(r.French)
-		if err := r.check(); err == nil || !strings.Contains(err.Error(), name) {
+		if err := r.check(); err == nil || !strings.Contains(err.Error(), strings.TrimSpace(name)) {
 			t.Errorf("%s: check said %v", name, err)
 		}
 	}
@@ -253,7 +255,7 @@ func TestFrenchRulesCheck(t *testing.T) {
 // TestFrenchStartNotName: a common word that starts a sentence and is mostly written small inside sentences is the
 // common word, not a name written alike (Cette is ce's, not the town Cette, at most a tenth of capitals: commonShare);
 // with too few sightings, or with a capital more often (3 of 10, the shape of Cuba beside a cube), it keeps the name
-// rows.
+// rows; with commonShare unset (every other language) the rule is off.
 func TestFrenchStartNotName(t *testing.T) {
 	rr, err := loadRules("rules.json")
 	if err != nil {
@@ -268,7 +270,8 @@ func TestFrenchStartNotName(t *testing.T) {
 	for _, c := range []struct {
 		small, capital int
 		want           string
-	}{{3, 0, "ce|determiner"}, {0, 0, "Cette|name"}, {7, 3, "Cette|name"}, {19, 1, "ce|determiner"}} {
+		off            bool // commonShare unset, as in every other language
+	}{{3, 0, "ce|determiner", false}, {0, 0, "Cette|name", false}, {7, 3, "Cette|name", false}, {19, 1, "ce|determiner", false}, {19, 0, "Cette|name", true}} {
 		names := newNameCounts()
 		for range c.small {
 			names.add(joinPieces(splitWords("Il aime cette maison.", frenchLang), frenchLang, words))
@@ -276,7 +279,11 @@ func TestFrenchStartNotName(t *testing.T) {
 		for range c.capital {
 			names.add(joinPieces(splitWords("Il aime Cette.", frenchLang), frenchLang, words))
 		}
-		l := &wordLinker{forms: forms, words: words, names: names, rules: rr.French, skip: map[string]bool{}, headwords: true, held: map[string]bool{}}
+		rules := *rr.French
+		if c.off {
+			rules.CommonShare = 0
+		}
+		l := &wordLinker{forms: forms, words: words, names: names, rules: &rules, skip: map[string]bool{}, headwords: true, held: map[string]bool{}}
 		toks := joinPieces(splitWords("Cette maison.", frenchLang), frenchLang, words)
 		if got, _, _ := l.link(toks, 0); got.key != c.want {
 			t.Errorf("Cette seen %d times small and %d with a capital inside sentences: %q, want %q", c.small, c.capital, got.key, c.want)
