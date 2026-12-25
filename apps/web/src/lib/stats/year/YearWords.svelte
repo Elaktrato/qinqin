@@ -14,6 +14,7 @@
 
 	const points = $derived(known.points);
 	const lastCount = $derived(points.at(-1)?.count ?? 0);
+	// Only a gain is named, as on the tile: a flat or falling year shows in the line itself.
 	const gain = $derived(Math.max(0, lastCount - known.start));
 	const most = $derived(review.hardest[0]?.again ?? 0);
 </script>
@@ -21,9 +22,13 @@
 {#if points.length > 1 && lastCount > 0}
 	<section aria-labelledby="year-known-heading">
 		<SectionHeading id="year-known-heading" text={t('stats.year.known.heading')}>
-			{#snippet actions()}<span class="meta">
-					{t('stats.year.stat.knownGain', { count: gain, n: formatNumber(gain), year: String(review.year) })}
-				</span>{/snippet}
+			{#snippet actions()}{#if gain > 0}<span class="meta">
+						{t('stats.year.stat.knownGain', {
+							count: gain,
+							n: formatNumber(gain),
+							year: String(review.year)
+						})}
+					</span>{/if}{/snippet}
 		</SectionHeading>
 		<TrendLine
 			label={t('stats.year.known.label', {
