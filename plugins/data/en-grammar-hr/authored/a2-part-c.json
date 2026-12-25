@@ -1,0 +1,1528 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 21,
+			"label": "If it rains, we will stay at home",
+			"lesson": {
+				"id": "a2-first-conditional",
+				"level": "a2",
+				"title": "First conditional: If it rains, we'll stay at home",
+				"summary": "Za stvarne mogućnosti u budućnosti: if + present simple, a u drugom dijelu rečenice will + osnovni oblik glagola. U rečenici s if nema will. Unless znači ako ne. When koristiš kad je nešto sigurno, if kad je samo moguće.",
+				"pattern": [
+					"If + present simple, will + osnovni oblik: If it rains, we'll stay at home.",
+					"will + osnovni oblik + if + present simple: We'll stay at home if it rains.",
+					"unless = if not (ako ne): You won't pass unless you study."
+				],
+				"body": [
+					"First conditional (prvi kondicional, realna pogodbena rečenica) koristiš kad govoriš o nečemu što se u budućnosti stvarno može dogoditi i o posljedici toga: If it rains tomorrow, we'll stay at home (Ako sutra bude padala kiša, ostat ćemo kod kuće). Rečenica ima dva dijela. U dijelu s if (ako), u uvjetu, stoji present simple: if it rains, if I see him (ako ga vidim), if you don't hurry (ako se ne požuriš). U glavnoj rečenici, posljedici, stoji will + osnovni oblik glagola, obično skraćeno u 'll: we'll stay (ostat ćemo), I'll tell him (reći ću mu), you'll miss the bus (propustit ćeš autobus). Niječni oblik je won't: If you don't hurry, you won't catch the train (Ako se ne požuriš, nećeš stići na vlak). Pazi i na subjekt: hrvatski kaže ako pada kiša, a engleski uvijek treba it, dakle if it rains, nikad if rains.",
+					"Najvažnija pogreška: u rečenici s if nema will, iako je uvjet u budućnosti. Kaže se If I see Tom, I'll tell him (Ako vidim Toma, reći ću mu), a ne If I will see Tom. Hrvatski ti tu ne pomaže, jer često kažeš ako budem imao vremena (futur drugi), pa se čini da treba budućnost. U engleskom ipak stoji present simple. Will dolazi samo u glavnu rečenicu: reći ću mu je I'll tell him. Ni would (kondicional, bih) ne ide u ovu rečenicu; would je za malo vjerojatne ili zamišljene situacije i dolazi u kasnijoj lekciji.",
+					"Dva dijela mogu stajati bilo kojim redom. Ako rečenica s if stoji na početku, stavljaš zarez: If the shop is closed, I'll go to the supermarket (Ako je dućan zatvoren, otići ću u supermarket). Ako stoji na kraju, obično nema zareza: I'll go to the supermarket if the shop is closed. Tu je engleski isti kao hrvatski. Moguća su i pitanja: What will you do if the shop is closed? (Što ćeš napraviti ako dućan bude zatvoren?)",
+					"Unless znači if not, dakle ako ne ili osim ako: You won't pass the exam unless you study harder (Nećeš položiti ispit ako ne budeš više učio). Nakon unless rečenica je potvrdna: unless you study, a ne unless you don't study, iako hrvatski kaže ako ne učiš. Još jedna razlika: hrvatsko kad i ako ne poklapaju se posve s when (kad) i if (ako). If uzimaš kad je nešto samo moguće (If I have time, I'll come: ako budem imao vremena, doći ću). When uzimaš kad je sigurno da će se nešto dogoditi, a otvoreno je samo kada: When I get home, I'll call you (Kad dođem kući, nazvat ću te). Ni nakon when nema will."
+				],
+				"examples": [
+					{
+						"id": "a2-first-conditional-1",
+						"text": "If it rains tomorrow, we'll stay at home.",
+						"translation": "Ako sutra bude padala kiša, ostat ćemo kod kuće.",
+						"focus": "rains",
+						"distractors": [
+							"will rain",
+							"rained",
+							"rain"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-first-conditional-2",
+						"text": "If I see Tom, I'll tell him.",
+						"translation": "Ako vidim Toma, reći ću mu.",
+						"focus": "see",
+						"distractors": [
+							"will see",
+							"saw",
+							"sees"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-first-conditional-3",
+						"text": "If you don't hurry, you'll miss the bus.",
+						"translation": "Ako se ne požuriš, propustit ćeš autobus.",
+						"focus": "you'll miss",
+						"distractors": [
+							"you would miss",
+							"you missed",
+							"you will missed"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-first-conditional-4",
+						"text": "You won't pass the exam unless you study harder.",
+						"translation": "Nećeš položiti ispit ako ne budeš više učio.",
+						"focus": "unless",
+						"distractors": [
+							"except",
+							"without",
+							"if not"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-first-conditional-5",
+						"text": "What will you do if the shop is closed?",
+						"translation": "Što ćeš napraviti ako dućan bude zatvoren?",
+						"focus": "is",
+						"distractors": [
+							"will be",
+							"would be",
+							"be"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-first-conditional-6",
+						"text": "She'll be really happy if you send her a card.",
+						"translation": "Bit će jako sretna ako joj pošalješ čestitku.",
+						"focus": "send",
+						"distractors": [
+							"will send",
+							"sent",
+							"sends"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-first-conditional-7",
+						"text": "I'll call you when I get home.",
+						"translation": "Nazvat ću te kad dođem kući.",
+						"focus": "get",
+						"distractors": [
+							"will get",
+							"got",
+							"gets"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"if",
+					"unless",
+					"will",
+					"rain"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "The man who lives next door",
+			"lesson": {
+				"id": "a2-relative-clauses",
+				"level": "a2",
+				"title": "Odnosne rečenice: the man who lives next door, the book I bought",
+				"summary": "Odnosne rečenice koje određuju govore na koju se osobu ili stvar misli: who za osobe, which za stvari, that za oboje, where za mjesta, whose za pripadanje. Ako je zamjenica objekt, može otpasti (the book I bought). Bez zareza i bez dodatne zamjenice.",
+				"pattern": [
+					"osoba + who / that: the man who lives next door; stvar + which / that: the bus that goes to the station",
+					"mjesto + where: the café where we met; pripadanje + whose: a friend whose sister is a pilot",
+					"objekt: the book (that) I bought, ne the book I bought it"
+				],
+				"body": [
+					"Odnosna rečenica pobliže opisuje imenicu. U ovoj lekciji riječ je o odnosnim rečenicama koje određuju (defining relative clauses): one kažu na koju se osobu ili stvar misli, a bez njih rečenica ne bi bila jasna. The man who lives next door is a doctor (Čovjek koji živi u susjedstvu liječnik je). U hrvatskom se odnosna zamjenica mijenja po rodu, broju i padežu: koji, koja, koje, kojeg, kojem. U engleskom je mnogo jednostavnije: who (koji, tko) stoji za osobe, which (koji) za stvari i životinje, a that ide za oboje i u govoru je vrlo čest: the bus that goes to the station (autobus koji vozi do kolodvora). Where (gdje, u kojem) koristiš za mjesta: the café where we first met (kafić u kojem smo se upoznali). Whose (čiji, čija, čije) pokazuje pripadanje: a friend whose sister is a pilot (prijatelj čija je sestra pilotkinja). Ne miješaj whose s who's, skraćenim oblikom od who is.",
+					"Hrvatski govornici ponekad uzimaju what kao odnosnu zamjenicu, jer u hrvatskom što može značiti koji (čovjek što stoji ondje) ili sve što. The film what we saw na engleskom je pogrešno; točno je the film that we saw ili the film which we saw. What stoji samo bez imenice ispred sebe i tada znači ono što: What you said is true (Ono što si rekao istina je).",
+					"Ako je odnosna zamjenica subjekt odnosne rečenice, mora stajati: Do you know anyone who speaks Japanese? (Poznaješ li nekoga tko govori japanski?) Ako je objekt, dakle iza nje dolazi vlastiti subjekt kao I ili we, može otpasti, a Britanci je u razgovoru vrlo često izostave: the book I bought yesterday (knjiga koju sam jučer kupio), the film we saw (film koji smo gledali). Važno: odnosna zamjenica zamjenjuje objekt, pa ga ne smiješ ponoviti s it (ga, ju) ili him (njega). Kaže se the man who I met, a ne the man who I met him; the film we saw, a ne the film we saw it. Ta je pogreška kod hrvatskih govornika česta, jer se u hrvatskom kaže i film što smo ga gledali, s dodatnim ga.",
+					"Odnosne rečenice koje određuju u engleskom stoje bez zareza: The woman who lives upstairs is a nurse (Žena koja živi na katu iznad medicinska je sestra). Zarez bi značio da je rečenica samo dodatna informacija, a tada that više ne ide. Tu je engleski isti kao hrvatski: ni po hrvatskom pravopisu odnosna rečenica koja određuje ne dobiva zarez, a zarezima se odvaja samo ona koja dodatno objašnjava (Moj brat, koji živi u Splitu, liječnik je). Ako zarez ispred koji stavljaš iz navike, odvikni se od toga u oba jezika."
+				],
+				"examples": [
+					{
+						"id": "a2-relative-clauses-1",
+						"text": "The man who lives next door is a doctor.",
+						"translation": "Čovjek koji živi u susjedstvu liječnik je.",
+						"focus": "who",
+						"distractors": [
+							"which",
+							"what",
+							"whose"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-clauses-2",
+						"text": "Is this the bus that goes to the station?",
+						"translation": "Je li ovo autobus koji vozi do kolodvora?",
+						"focus": "that",
+						"distractors": [
+							"what",
+							"who",
+							"where"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-clauses-3",
+						"text": "That's the café where we first met.",
+						"translation": "To je kafić u kojem smo se upoznali.",
+						"focus": "where",
+						"distractors": [
+							"which",
+							"who",
+							"what"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-clauses-4",
+						"text": "I've got a friend whose sister is a pilot.",
+						"translation": "Imam prijatelja čija je sestra pilotkinja.",
+						"focus": "whose",
+						"distractors": [
+							"who's",
+							"who",
+							"which"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-clauses-5",
+						"text": "The film we saw last night was brilliant.",
+						"translation": "Film koji smo sinoć gledali bio je odličan.",
+						"focus": "we saw",
+						"distractors": [
+							"we saw it",
+							"what we saw",
+							"which we saw it"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-clauses-6",
+						"text": "Do you know anyone who speaks Japanese?",
+						"translation": "Poznaješ li nekoga tko govori japanski?",
+						"focus": "who speaks",
+						"distractors": [
+							"speaks",
+							"who speak",
+							"which speaks"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-clauses-7",
+						"text": "Here's the key which opens the back door.",
+						"translation": "Evo ključa koji otvara stražnja vrata.",
+						"focus": "which",
+						"distractors": [
+							"who",
+							"where",
+							"what"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"who",
+					"which",
+					"that",
+					"where",
+					"whose"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "used to: I used to play football",
+			"lesson": {
+				"id": "a2-used-to",
+				"level": "a2",
+				"title": "used to: I used to play football (prije sam ...)",
+				"summary": "Used to + osnovni oblik opisuje navike i stanja u prošlosti koja danas više ne vrijede: I used to smoke. Pitanje i niječni oblik s did: Did you use to...? I didn't use to... Za sadašnjost nema used to; tada uzimaš present simple, često s usually.",
+				"pattern": [
+					"used to + osnovni oblik: I used to smoke. There used to be a cinema here.",
+					"pitanje i niječni oblik: Did you use to live here? We didn't use to have a car.",
+					"sadašnjost: I usually get up at seven (ne I use to)"
+				],
+				"body": [
+					"S used to + osnovni oblik glagola kažeš da je nešto prije redovito bilo tako, a danas više nije: I used to smoke, but I stopped five years ago (Nekad sam pušio, ali sam prestao prije pet godina). U hrvatskom za to obično kažeš prije ili nekad + perfekt: pušio sam, igrao sam. Engleski taj smisao ima već u used to. Used to ide za ponavljane radnje (I used to play football, nekad sam igrao nogomet) i za stanja (She used to be very shy, prije je bila jako sramežljiva). S there: There used to be a cinema in our street (Nekad je u našoj ulici bilo kino). Izgovara se /ˈjuːs tə/, s bezvučnim s, a ne kao glagol use (koristiti) sa z.",
+					"Pitanje i niječni oblik tvoriš s did, a budući da did već pokazuje prošlost, iza njega stoji use bez d: Did you use to live in Manchester? (Jesi li prije živio u Manchesteru?), We didn't use to have a car (Prije nismo imali auto). Često ćeš vidjeti napisano Did you used to, ali u nastavi i u pažljivom engleskom vrijedi use. U svim tim rečenicama možeš uzeti i past simple: I played football when I was young (Igrao sam nogomet kad sam bio mlad). Used to samo jače naglašava da je to bila navika koja je prošla. Used to nije engleski nesvršeni vid: igrao sam može biti I played, I was playing ili I used to play, ovisno o tome što želiš reći.",
+					"Used to postoji samo u prošlosti. Za navike u sadašnjosti uzimaš present simple, često s usually (obično): These days I usually get up at seven (Sad obično ustajem u sedam). I use to get up at seven je pogrešno. Ne miješaj used to ni s be used to + -ing (biti naviknut na nešto, I'm used to getting up early, naviknut sam rano ustajati); to je druga struktura i dolazi u kasnijoj lekciji. Zato je I was used to smoke dvostruko pogrešno."
+				],
+				"examples": [
+					{
+						"id": "a2-used-to-1",
+						"text": "I used to smoke, but I stopped five years ago.",
+						"translation": "Nekad sam pušio, ali sam prestao prije pet godina.",
+						"focus": "used to",
+						"distractors": [
+							"use to",
+							"was used to",
+							"usually"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-used-to-2",
+						"text": "Did you use to live in Manchester?",
+						"translation": "Jesi li prije živio u Manchesteru?",
+						"focus": "use",
+						"distractors": [
+							"used",
+							"using",
+							"uses"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-used-to-3",
+						"text": "We didn't use to have a car.",
+						"translation": "Prije nismo imali auto.",
+						"focus": "use",
+						"distractors": [
+							"used",
+							"uses",
+							"using"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-used-to-4",
+						"text": "There used to be a cinema in our street.",
+						"translation": "Nekad je u našoj ulici bilo kino.",
+						"focus": "used to be",
+						"distractors": [
+							"was used to be",
+							"use to be",
+							"used to being"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-used-to-5",
+						"text": "When I was a child, I used to spend every summer on my grandparents' farm.",
+						"translation": "Kad sam bio dijete, svako sam ljeto provodio na farmi kod djeda i bake.",
+						"focus": "used to spend",
+						"distractors": [
+							"use to spend",
+							"was used to spend",
+							"used to spending"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-used-to-6",
+						"text": "These days I usually get up at seven.",
+						"translation": "Sad obično ustajem u sedam.",
+						"focus": "usually",
+						"distractors": [
+							"use to",
+							"used to",
+							"am used to"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-used-to-7",
+						"text": "She used to be very shy, but now she loves parties.",
+						"translation": "Prije je bila jako sramežljiva, a sad obožava zabave.",
+						"focus": "used to be",
+						"distractors": [
+							"was used to be",
+							"use to be",
+							"is used to be"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"use",
+					"usually",
+					"smoke"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Phrasal verbs: get up, turn on",
+			"lesson": {
+				"id": "a2-phrasal-verbs",
+				"level": "a2",
+				"title": "Phrasal verbs: get up, turn on, look after",
+				"summary": "Phrasal verb je glagol s česticom kao up, on, off, koji zajedno s njom dobiva novo značenje: get up, look for, give up. Kod mnogih od njih imenica može stajati ispred ili iza čestice, a zamjenica uvijek u sredini: turn it on. Neki se ne mogu razdvojiti: look after the children.",
+				"pattern": [
+					"glagol + čestica: get up, give up, find out, look for, look after",
+					"razdvojivi: turn the light on / turn on the light, ali samo turn it on",
+					"nerazdvojivi: look after the children, look for them"
+				],
+				"body": [
+					"Phrasal verb sastoji se od glagola i male čestice kao up, down, on, off, out ili for. Zajedno često imaju značenje koje ne možeš pogoditi iz pojedinih riječi: give up (odustati, prestati s nečim), find out (saznati), look after (brinuti se o nekome, čuvati), pick up (pokupiti, doći po nekoga). Phrasal verbs su u britanskom svakodnevnom engleskom posvuda, mnogo češći od formalnijih glagola od jedne riječi: kaže se He gave up smoking (Prestao je pušiti) i Can you find out when the train leaves? (Možeš li saznati kad polazi vlak?). Uči ih kao riječi, uvijek s primjerom rečenice. Česticu ne smiješ zamijeniti: give up i give in (popustiti) znače različito. Hrvatski slično značenje često izražava prefiksom: get up (ustati), turn on (upaliti), put on (obući), take off (skinuti), wake up (probuditi se).",
+					"Mnogi phrasal verbs s objektom su razdvojivi: imenica može stajati ispred ili iza čestice. Turn the light on i turn on the light (Upali svjetlo) oba su točna, isto kao Take your shoes off i Take off your shoes (Izuj cipele). Ali ako je objekt zamjenica kao it, them, him ili you, mora stajati između glagola i čestice: Turn it on, a ne turn on it; Put it on (Obuci ga), a ne put on it; I'll pick you up (Doći ću po tebe), a ne I'll pick up you. To je najčešća pogreška s phrasal verbs. Pazi i da it ne izostaviš: hrvatski kaže samo Upali!, a engleski Turn it on.",
+					"Neki se phrasal verbs ne mogu razdvojiti; objekt uvijek stoji iza čestice, čak i kad je zamjenica. Među njima su look after (brinuti se o, čuvati) i look for (tražiti): My grandmother looks after the children (Baka čuva djecu), I'm looking for my glasses (Tražim naočale), Can you help me look for them? (Možeš li mi pomoći da ih potražim?) Ovdje je čestica zapravo prijedlog. Je li glagol razdvojiv, reći će ti rječnik; većina s for, after i into nije. Neki phrasal verbs nemaju objekt: get up (ustati), wake up (probuditi se), go out (izaći)."
+				],
+				"examples": [
+					{
+						"id": "a2-phrasal-verbs-1",
+						"text": "The TV is too loud. Can you turn it down?",
+						"translation": "Televizor je preglasan. Možeš li ga utišati?",
+						"focus": "turn it down",
+						"distractors": [
+							"turn down it",
+							"it turn down",
+							"turn it under"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-phrasal-verbs-2",
+						"text": "I've lost my glasses. Can you help me look for them?",
+						"translation": "Izgubio sam naočale. Možeš li mi pomoći da ih potražim?",
+						"focus": "for",
+						"distractors": [
+							"up",
+							"out",
+							"on"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-phrasal-verbs-3",
+						"text": "Here's your coat. Put it on, it's freezing outside.",
+						"translation": "Evo ti kaputa. Obuci ga, vani je ledeno.",
+						"focus": "Put it on",
+						"distractors": [
+							"Put on it",
+							"Puts it on",
+							"On put it"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-phrasal-verbs-4",
+						"text": "My grandmother looks after the children on Fridays.",
+						"translation": "Petkom mi baka čuva djecu.",
+						"focus": "looks after the children",
+						"distractors": [
+							"looks the children after",
+							"looks after of the children"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-phrasal-verbs-5",
+						"text": "He gave up smoking last year.",
+						"translation": "Prošle je godine prestao pušiti.",
+						"focus": "gave up",
+						"distractors": [
+							"gave off",
+							"gave out",
+							"gave in"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-phrasal-verbs-6",
+						"text": "Can you find out when the next train leaves?",
+						"translation": "Možeš li saznati kad polazi sljedeći vlak?",
+						"focus": "find out",
+						"distractors": [
+							"find up",
+							"found out",
+							"find off"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-phrasal-verbs-7",
+						"text": "I'll pick you up at the station at eight.",
+						"translation": "Doći ću po tebe na kolodvor u osam.",
+						"focus": "pick you up",
+						"distractors": [
+							"pick up you",
+							"you pick up",
+							"pick you on"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-phrasal-verbs-8",
+						"text": "Take your shoes off before you come in, please.",
+						"translation": "Izuj cipele prije nego što uđeš, molim te.",
+						"focus": "off",
+						"distractors": [
+							"of",
+							"out",
+							"down"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"get",
+					"turn",
+					"put",
+					"look",
+					"give",
+					"find",
+					"pick",
+					"take"
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "into, out of, across: movement",
+			"lesson": {
+				"id": "a2-prepositions-movement",
+				"level": "a2",
+				"title": "Prijedlozi kretanja: into, out of, across, through, past",
+				"summary": "Prijedlozi kretanja pokazuju smjer: to, into, out of, onto, across, through, along, past, up, down, over, towards. Go home i come home stoje bez to. Arrive in za gradove i zemlje, arrive at za zgrade i mjesta, nikad arrive to.",
+				"pattern": [
+					"to (u, na, do), into (u, unutra), out of (iz, van), onto (na)",
+					"across (preko), through (kroz), along (duž, uz), past (pokraj, mimo), towards (prema)",
+					"go home (bez to); arrive in London, arrive at the hotel; get on / off the bus, get in / out of the car"
+				],
+				"body": [
+					"Prijedlozi kretanja kažu kamo se netko kreće ili kojim putem. To znači u, na ili do kad ideš nekamo: go to school (ići u školu), fly to Spain (letjeti u Španjolsku). Into znači u, unutra: He jumped into the pool (Skočio je u bazen). Out of je suprotno, iz, van: She took her phone out of her bag (Izvadila je mobitel iz torbe). Onto znači na, odozgo na nešto: The cat jumped onto the sofa (Mačka je skočila na kauč). Across znači s jedne strane na drugu, preko: walk across the bridge (prijeći most pješice). Through znači kroz: The train goes through a tunnel (Vlak prolazi kroz tunel). Along znači duž, uz: walk along the river (hodati uz rijeku). Past znači pokraj, mimo: go past the church (proći pokraj crkve); ne piši ga kao passed, prošlo vrijeme od pass. Tu su još up (gore, uz), down (dolje, niz), over (preko nečega) i towards (prema).",
+					"U hrvatskom smjer često pokazuje padež: u kuhinji (gdje, lokativ) prema u kuhinju (kamo, akuzativ). Engleski za to ima posebne riječi: in i on za mjesto, into i onto za kretanje. Ipak, nakon nekih glagola kao get, put ili jump u svakodnevnom govoru za kretanje stoji i in ili on: get in the car (ući u auto), put it in the fridge (stavi to u hladnjak). Riječ home (kuća, dom) posebna je: nakon go, come i get home stoji bez prijedloga. I'm going home (Idem kući), What time did you get home? (Kad si došao kući?). I'm going to home ili at home za smjer je pogrešno; at home znači kod kuće, dakle gdje jesi.",
+					"Arrive (stići, doći) nikad ne stoji s to, iako hrvatski kaže stići u London ili doći na kolodvor. Za gradove i zemlje kažeš arrive in: What time did you arrive in London? (Kad si stigao u London?) Za zgrade, kolodvore, zračne luke i druga mjesta kažeš arrive at: We arrived at the hotel just before midnight (U hotel smo stigli malo prije ponoći). Kod prijevoznih sredstava ovisi o tome možeš li u njima stajati i hodati ili sjediš na njima: autobusi, vlakovi, zrakoplovi, brodovi, ali i bicikli imaju get on (ući, sjesti na) i get off (izaći, sići): Get off the bus at the next stop (Izađi iz autobusa na sljedećoj stanici). U automobilu i taksiju sjediš unutra, zato get in i get out of: Get in the car, we're late! (Uđi u auto, kasnimo!)"
+				],
+				"examples": [
+					{
+						"id": "a2-prepositions-movement-1",
+						"text": "He jumped into the pool.",
+						"translation": "Skočio je u bazen.",
+						"focus": "into",
+						"distractors": [
+							"onto",
+							"to",
+							"in to"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-movement-2",
+						"text": "She took her phone out of her bag.",
+						"translation": "Izvadila je mobitel iz torbe.",
+						"focus": "out of",
+						"distractors": [
+							"out",
+							"off",
+							"from out"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-movement-3",
+						"text": "I'm tired. I'm going home.",
+						"translation": "Umoran sam. Idem kući.",
+						"focus": "going home",
+						"distractors": [
+							"going to home",
+							"going at home",
+							"going in home"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-movement-4",
+						"text": "What time did you arrive in London?",
+						"translation": "Kad si stigao u London?",
+						"focus": "in",
+						"distractors": [
+							"to",
+							"on",
+							"into"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-movement-5",
+						"text": "We arrived at the hotel just before midnight.",
+						"translation": "U hotel smo stigli malo prije ponoći.",
+						"focus": "at",
+						"distractors": [
+							"to",
+							"on",
+							"into"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-movement-6",
+						"text": "Get off the bus at the next stop.",
+						"translation": "Izađi iz autobusa na sljedećoj stanici.",
+						"focus": "off",
+						"distractors": [
+							"out",
+							"down",
+							"away"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-movement-7",
+						"text": "Get in the car, we're late!",
+						"translation": "Uđi u auto, kasnimo!",
+						"focus": "in",
+						"distractors": [
+							"on",
+							"onto",
+							"up"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-movement-8",
+						"text": "Walk across the bridge and go past the church.",
+						"translation": "Prijeđi preko mosta i prođi pokraj crkve.",
+						"focus": "past",
+						"distractors": [
+							"passed",
+							"pass",
+							"over"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"into",
+					"across",
+					"through",
+					"along",
+					"past",
+					"arrive",
+					"home"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "all, every, each and both",
+			"lesson": {
+				"id": "a2-all-every-each",
+				"level": "a2",
+				"title": "all, every, each i both: svi, svaki, oba",
+				"summary": "Every stoji s jedninom (every day, every child), all s množinom ili nebrojivim imenicama (all children, all day = cijeli dan). Each naglašava pojedine članove (each of them). Both znači oba, obje. All i both stoje iza be i ispred glavnog glagola: They are all here, We both like jazz.",
+				"pattern": [
+					"every / each + jednina: every child, each room has; all + množina: all the shops are",
+					"each of / both of / all of + the, my, them: each of the students, both of them",
+					"mjesto u rečenici: They are all here. We both like jazz."
+				],
+				"body": [
+					"Every i all znače otprilike svaki ili svi, ali stoje s različitim oblicima. Every stoji s imenicom u jednini i glagolom u jednini (samo s brojevima, kao every two weeks, svaka dva tjedna, slijedi množina): Every child in the class has got a tablet (Svako dijete u razredu ima tablet). All stoji s imenicom u množini ili s nebrojivom imenicom: All the shops are closed on Sunday (Nedjeljom su sve trgovine zatvorene). Every children ili all child ne postoje. Pazi kod izraza za vrijeme: every day znači svaki dan, a all day cijeli dan: Yesterday I was in bed all day with a cold (Jučer sam cijeli dan bio u krevetu s prehladom). Isto tako all morning (cijelo jutro), all week (cijeli tjedan). Ako baš hoćeš reći whole (cijeli), treba ti član: the whole day, nikad samo whole day.",
+					"Each (svaki pojedini) sličan je every, ali naglašava pojedine članove skupine, često male: Each room has its own bathroom (Svaka soba ima vlastitu kupaonicu). I each stoji s jedninom. Ispred the, my, these ili zamjenice trebaš of: each of the students (svaki od učenika), each of them (svaki od njih). Every tako ne može stajati; every of them je pogrešno, kažeš every one of them ili jednostavno each of them.",
+					"Both znači oba, obje ili oboje i uvijek se odnosi na točno dvoje: I've got two sisters, and both of them live in Leeds (Imam dvije sestre i obje žive u Leedsu). Both of stoji ispred them, us, the i my, a ispred the i my of može i otpasti: both my sisters. Za više od dvoje uzimaš all. All i both mogu stajati i iza subjekta. Tada dolaze iza be i pomoćnih glagola, a ispred glavnog glagola: They are all here (Svi su tu), We both like jazz (Oboje volimo jazz). Hrvatski ima slobodan red riječi (oboje volimo jazz, jazz volimo oboje), a engleski nema: We like both jazz je pogrešno, both stoji ispred like."
+				],
+				"examples": [
+					{
+						"id": "a2-all-every-each-1",
+						"text": "Every child in the class has got a tablet.",
+						"translation": "Svako dijete u razredu ima tablet.",
+						"focus": "Every child",
+						"distractors": [
+							"All child",
+							"Every children",
+							"All the child"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-all-every-each-2",
+						"text": "All the shops are closed on Sunday.",
+						"translation": "Nedjeljom su sve trgovine zatvorene.",
+						"focus": "All",
+						"distractors": [
+							"Every",
+							"Each"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-all-every-each-3",
+						"text": "Yesterday I was in bed all day with a cold.",
+						"translation": "Jučer sam cijeli dan bio u krevetu s prehladom.",
+						"focus": "all day",
+						"distractors": [
+							"every day",
+							"all the days",
+							"whole day"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-all-every-each-4",
+						"text": "The teacher spoke to each of the students.",
+						"translation": "Učiteljica je razgovarala sa svakim pojedinim učenikom.",
+						"focus": "each of",
+						"distractors": [
+							"every of",
+							"each",
+							"every"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-all-every-each-5",
+						"text": "We both like jazz.",
+						"translation": "Oboje volimo jazz.",
+						"focus": "We both like",
+						"distractors": [
+							"Both we like",
+							"We like both"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-all-every-each-6",
+						"text": "They are all here now, so we can start.",
+						"translation": "Sad su svi tu, pa možemo početi.",
+						"focus": "all",
+						"distractors": [
+							"every",
+							"each of",
+							"whole"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-all-every-each-7",
+						"text": "I've got two sisters, and both of them live in Leeds.",
+						"translation": "Imam dvije sestre i obje žive u Leedsu.",
+						"focus": "both of them",
+						"distractors": [
+							"both them",
+							"all of them",
+							"them both of"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-all-every-each-8",
+						"text": "Each room has its own bathroom.",
+						"translation": "Svaka soba ima vlastitu kupaonicu.",
+						"focus": "has",
+						"distractors": [
+							"have",
+							"are having"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"all",
+					"every",
+					"each",
+					"both"
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "before, after, when, until, while",
+			"lesson": {
+				"id": "a2-time-clauses",
+				"level": "a2",
+				"title": "Vremenske rečenice: before, after, when, until, while, as soon as",
+				"summary": "Nakon before, after, when, while, until i as soon as za budućnost stoji present simple, a ne will: after I finish. Until znači do (cijelo vrijeme), by znači najkasnije do. During stoji s imenicom, while s rečenicom.",
+				"pattern": [
+					"when / before / after / until / as soon as + present simple, will u glavnoj rečenici",
+					"until five (cijelo vrijeme do pet) / by five (najkasnije do pet)",
+					"during + imenica: during the film; while + rečenica: while you were out"
+				],
+				"body": [
+					"Vremenske rečenice počinju s before (prije nego što), after (nakon što), when (kad), while (dok), until ili till (dok ne, do) i as soon as (čim). Kad govoriš o budućnosti, u vremenskoj rečenici stoji present simple, a ne will, isto kao nakon if: I'll call you as soon as I get to the airport (Nazvat ću te čim stignem u zračnu luku), After we finish dinner, we'll watch a film (Nakon što završimo s večerom, gledat ćemo film), Brush your teeth before you go to bed (Operi zube prije nego što odeš u krevet). Hrvatski ovdje ima svršeni prezent (čim stignem) ili futur drugi (kad budem stigao), a engleski samo present simple. Will stoji samo u glavnoj rečenici. Kao i kod if, vremenska rečenica može stajati naprijed ili straga; naprijed dobiva zarez.",
+					"Until i by na hrvatskom se oba često prevode s do, ali znače različito. Until (ili till) kaže da nešto traje cijelo vrijeme do nekog trenutka: I'll be here until five (Bit ću ovdje do pet), Wait here until I come back (Čekaj ovdje dok se ne vratim). Primijeti da hrvatski kaže dok se ne vratim, s ne, a engleski until I come back, bez not. By znači najkasnije, ne kasnije od: Please send me the report by Friday (Molim te, pošalji mi izvještaj do petka). Ako bi na hrvatskom mogao reći najkasnije do, točan je by. Send it until Friday tipična je pogreška.",
+					"During i while znače tijekom ili dok, ali during je prijedlog i stoji s imenicom: I fell asleep during the film (Zaspao sam tijekom filma). While je veznik i uvodi cijelu rečenicu sa subjektom i glagolom: Somebody called while you were out (Netko je zvao dok te nije bilo). Hrvatski to razlikuje jednako: tijekom + imenica, dok + rečenica. While the film ili during you were out zato je pogrešno."
+				],
+				"examples": [
+					{
+						"id": "a2-time-clauses-1",
+						"text": "I'll call you as soon as I get to the airport.",
+						"translation": "Nazvat ću te čim stignem u zračnu luku.",
+						"focus": "get",
+						"distractors": [
+							"will get",
+							"got",
+							"am getting"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-clauses-2",
+						"text": "Wait here until I come back.",
+						"translation": "Čekaj ovdje dok se ne vratim.",
+						"focus": "until",
+						"distractors": [
+							"by",
+							"during",
+							"while"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-clauses-3",
+						"text": "Please send me the report by Friday.",
+						"translation": "Molim te, pošalji mi izvještaj do petka.",
+						"focus": "by",
+						"distractors": [
+							"until",
+							"till",
+							"during"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-clauses-4",
+						"text": "I fell asleep during the film.",
+						"translation": "Zaspao sam tijekom filma.",
+						"focus": "during",
+						"distractors": [
+							"while",
+							"for",
+							"when"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-clauses-5",
+						"text": "Somebody called while you were out.",
+						"translation": "Netko je zvao dok te nije bilo.",
+						"focus": "while",
+						"distractors": [
+							"during",
+							"until",
+							"by"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-clauses-6",
+						"text": "Brush your teeth before you go to bed.",
+						"translation": "Operi zube prije nego što odeš u krevet.",
+						"focus": "go",
+						"distractors": [
+							"will go",
+							"went",
+							"goes"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-clauses-7",
+						"text": "After we finish dinner, we'll watch a film.",
+						"translation": "Nakon što završimo s večerom, gledat ćemo film.",
+						"focus": "finish",
+						"distractors": [
+							"will finish",
+							"finished",
+							"finishes"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"before",
+					"after",
+					"until",
+					"while",
+					"during",
+					"soon"
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "a few, a little, few, little",
+			"lesson": {
+				"id": "a2-few-little",
+				"level": "a2",
+				"title": "a few, a little, few, little: nekoliko, malo, premalo",
+				"summary": "A few stoji s množinom, a little s nebrojivim imenicama; oba znače nekoliko, malo i zvuče pozitivno. Bez a, few i little znače malo, nedovoljno i zvuče negativno. U razgovoru se često kaže a bit of. Quite a few znači prilično mnogo.",
+				"pattern": [
+					"a few + množina (nekoliko): a few questions; a little + nebrojivo (malo): a little milk",
+					"few / little bez a = malo, premalo: very few people, very little time",
+					"a bit of + nebrojivo (u govoru): a bit of Spanish; quite a few = prilično mnogo"
+				],
+				"body": [
+					"Few i little znače malu količinu. Few stoji s brojivim imenicama u množini, little s nebrojivim imenicama: a few questions (nekoliko pitanja), a few minutes (nekoliko minuta), ali a little milk (malo mlijeka), a little time (malo vremena). To je ista razlika kao kod many i much. Hrvatski ovdje pomaže: gdje bi rekao nekoliko ili par, obično je a few; gdje bi rekao malo uz nešto što se ne broji, a little.",
+					"Mali član a mijenja značenje. A few i a little su pozitivni: nečega ima, i to je dovoljno. Don't worry, we've still got a few minutes (Ne brini, imamo još nekoliko minuta). Few i little bez a su negativni: gotovo ništa, nedovoljno, kao hrvatsko malo u smislu premalo. Very few people came to the party (Na zabavu je došlo vrlo malo ljudi), We've got very little time, so let's hurry (Imamo vrlo malo vremena, pa požurimo). Budući da hrvatski nema članove, lako je a izostaviti, ali ovdje a mijenja smisao rečenice. Few i little sami zvuče pomalo formalno; u razgovoru obično stoje s very ili se kaže not many i not much.",
+					"U govoru Britanci umjesto a little vrlo često kažu a bit of: I speak a bit of Spanish (Govorim pomalo španjolski), Can I have a bit of cake? (Mogu li dobiti malo kolača?) Of je pritom obavezan, a bit Spanish je pogrešno. Quite a few, suprotno očekivanju, znači prilično mnogo: There are quite a few good restaurants near here (Ovdje u blizini ima dosta dobrih restorana)."
+				],
+				"examples": [
+					{
+						"id": "a2-few-little-1",
+						"text": "Can I ask you a few questions?",
+						"translation": "Mogu li ti postaviti nekoliko pitanja?",
+						"focus": "a few",
+						"distractors": [
+							"a little",
+							"few",
+							"a bit"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-few-little-2",
+						"text": "Would you like a little milk in your tea?",
+						"translation": "Želiš li malo mlijeka u čaj?",
+						"focus": "a little",
+						"distractors": [
+							"a few",
+							"little",
+							"few"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-few-little-3",
+						"text": "Very few people came to the party.",
+						"translation": "Na zabavu je došlo vrlo malo ljudi.",
+						"focus": "few",
+						"distractors": [
+							"little",
+							"a few",
+							"less"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-few-little-4",
+						"text": "We've got very little time, so let's hurry.",
+						"translation": "Imamo vrlo malo vremena, pa požurimo.",
+						"focus": "little",
+						"distractors": [
+							"few",
+							"a little",
+							"less"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-few-little-5",
+						"text": "I speak a bit of Spanish.",
+						"translation": "Govorim pomalo španjolski.",
+						"focus": "a bit of",
+						"distractors": [
+							"a bit",
+							"a few",
+							"few"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-few-little-6",
+						"text": "There are quite a few good restaurants near here.",
+						"translation": "Ovdje u blizini ima dosta dobrih restorana.",
+						"focus": "quite a few",
+						"distractors": [
+							"quite a little",
+							"quite few",
+							"quite little"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-few-little-7",
+						"text": "Don't worry, we've still got a few minutes before the train leaves.",
+						"translation": "Ne brini, imamo još nekoliko minuta prije nego što vlak krene.",
+						"focus": "a few",
+						"distractors": [
+							"few",
+							"a little",
+							"little"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"few",
+					"little",
+					"bit",
+					"quite"
+				]
+			}
+		},
+		{
+			"row": 29,
+			"label": "the red one, the new ones",
+			"lesson": {
+				"id": "a2-one-ones",
+				"level": "a2",
+				"title": "one i ones: the red one, the brown ones",
+				"summary": "One i ones zamjenjuju brojivu imenicu da je ne moraš ponavljati, osobito iza pridjeva ili iza this, that, which: I prefer the brown ones. Uz nebrojive imenice nema one: I like white wine more than red.",
+				"pattern": [
+					"the / a + pridjev + one (jednina) / ones (množina): a new one, the brown ones",
+					"this one, that one, which one: Which one is yours?",
+					"nebrojivo bez one: white wine or red, ne red one"
+				],
+				"body": [
+					"U hrvatskom pridjev može stajati sam: Ne sviđaju mi se crne cipele, radije ću smeđe. U engleskom to ne ide; iza the, a ili this pridjev ne može stajati sam. Da ne moraš ponavljati imenicu, umećeš one (jednina) ili ones (množina): I don't like the black shoes. I prefer the brown ones (Ne sviđaju mi se crne cipele. Više mi se sviđaju smeđe). My old phone was slow, so I bought a new one (Moj stari mobitel bio je spor, pa sam kupio novi). Novi je dakle a new one, a ne a new. To je tipična pogreška hrvatskih govornika: hrvatski pridjev ima nastavke za rod, broj i padež, pa je jasno na što se odnosi, a engleski pridjev nema nastavaka i treba one.",
+					"One stoji i iza this, that i which: Do you want this cake or that one? (Hoćeš li ovaj kolač ili onaj?), There are three bags here. Which one is yours? (Ovdje su tri torbe. Koja je tvoja?). U množini se obično kaže these i those bez ones, ali which ones je uobičajeno. Uz a dolazi one samo s pridjevom (a clean one, jednu čistu); bez pridjeva kažeš samo one, bez a: Have you got a pen? Yes, I've got one (Imaš li olovku? Da, imam).",
+					"One zamjenjuje samo brojive imenice. Uz nebrojive imenice kao wine (vino), milk (mlijeko), bread (kruh) ili music (glazba) pridjev ostaje sam: I like white wine more than red (Više volim bijelo vino nego crno). Red one ovdje bi bilo pogrešno, jer se vino ne broji. Primijeti i da je red wine na hrvatskom crno vino. Ni iza brojeva bez pridjeva obično nema one: I've got two (imam dva). Umjesto my one obično kažeš samo mine: It's mine (To je moje)."
+				],
+				"examples": [
+					{
+						"id": "a2-one-ones-1",
+						"text": "I don't like the black shoes. I prefer the brown ones.",
+						"translation": "Ne sviđaju mi se crne cipele. Više mi se sviđaju smeđe.",
+						"focus": "brown ones",
+						"distractors": [
+							"brown",
+							"brown one",
+							"brown them"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-one-ones-2",
+						"text": "These cups are dirty. Can you get me a clean one?",
+						"translation": "Ove su šalice prljave. Možeš li mi donijeti jednu čistu?",
+						"focus": "a clean one",
+						"distractors": [
+							"a clean",
+							"clean one",
+							"a clean it"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-one-ones-3",
+						"text": "There are three bags here. Which one is yours?",
+						"translation": "Ovdje su tri torbe. Koja je tvoja?",
+						"focus": "one",
+						"distractors": [
+							"ones",
+							"it",
+							"this"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-one-ones-4",
+						"text": "I like white wine more than red.",
+						"translation": "Više volim bijelo vino nego crno.",
+						"focus": "than red",
+						"distractors": [
+							"than red one",
+							"than red ones"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-one-ones-5",
+						"text": "My old phone was slow, so I bought a new one.",
+						"translation": "Moj stari mobitel bio je spor, pa sam kupio novi.",
+						"focus": "a new one",
+						"distractors": [
+							"a new",
+							"new one",
+							"a new ones"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-one-ones-6",
+						"text": "Do you want this cake or that one?",
+						"translation": "Hoćeš li ovaj kolač ili onaj?",
+						"focus": "that one",
+						"distractors": [
+							"that ones",
+							"those one",
+							"that it"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-one-ones-7",
+						"text": "These apples are nice, but the green ones are sweeter.",
+						"translation": "Ove su jabuke dobre, ali zelene su slađe.",
+						"focus": "green ones",
+						"distractors": [
+							"green",
+							"green one",
+							"green apple"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"one"
+				]
+			}
+		},
+		{
+			"row": 30,
+			"label": "bored or boring?",
+			"lesson": {
+				"id": "a2-adjectives-ed-ing",
+				"level": "a2",
+				"title": "Pridjevi na -ed i -ing: bored ili boring?",
+				"summary": "Pridjevi na -ed kažu kako se netko osjeća (I'm bored, dosadno mi je), pridjevi na -ing što izaziva taj osjećaj (The film is boring, film je dosadan). Više pridjeva stoji čvrstim redom: mišljenje, veličina, starost, boja, materijal.",
+				"pattern": [
+					"-ed: kako se netko osjeća: bored, interested, tired, excited, surprised",
+					"-ing: što izaziva osjećaj: boring, interesting, tiring, exciting, surprising",
+					"red: mišljenje, veličina, starost, boja, materijal: a nice little old wooden box"
+				],
+				"body": [
+					"Uz mnoge glagole za osjećaje postoje dva pridjeva. Pridjev na -ed opisuje kako se osoba osjeća: I'm bored (Dosadno mi je), We were very surprised (Bili smo jako iznenađeni), The kids are so excited (Djeca su jako uzbuđena). Pridjev na -ing opisuje stvar ili osobu koja izaziva taj osjećaj: The film was boring (Film je bio dosadan), It was a long, tiring journey (Bilo je to dugo, naporno putovanje). Drugi parovi su interested i interesting (zainteresiran, zanimljiv), tired i tiring (umoran, zamoran), excited i exciting (uzbuđen, uzbudljiv).",
+					"Hrvatski kaže dosadno mi je, s osobom u dativu, a riječ dosadno zvuči kao boring. Zato hrvatski govornici lako kažu I'm boring kad misle I'm bored. Ali I'm boring znači Ja sam dosadan, dakle dosadna osoba, a to o sebi vjerojatno ne želiš reći. Slično: Are you interested in history? (Zanima li te povijest?), a ne Are you interesting in history. Engleski ovdje, za razliku od hrvatskog, uvijek ima osobu kao subjekt na početku: I'm bored, I'm interested. Pravilo za pamćenje: za osjećaj osobe uzimaš -ed; ako kažeš -ing o osobi, opisuješ kako ona djeluje na druge.",
+					"Kad više pridjeva stoji ispred imenice, u engleskom slijede čvrst red: najprije mišljenje (nice, beautiful, lovely), zatim veličina (big, little), starost (old, new), boja (red, black) i materijal (wooden, glass). Dakle a nice little old wooden box (lijepa mala stara drvena kutija) i He bought a beautiful old wooden table (Kupio je prekrasan stari drveni stol). Izvorni govornici o tome ne razmišljaju, ali drugačiji red njima odmah zvuči pogrešno. Hrvatski red ovdje je uglavnom isti, samo slobodniji. Više od dva ili tri pridjeva u svakodnevnom se govoru rijetko koristi."
+				],
+				"examples": [
+					{
+						"id": "a2-adjectives-ed-ing-1",
+						"text": "The film was so boring that I fell asleep.",
+						"translation": "Film je bio tako dosadan da sam zaspao.",
+						"focus": "boring",
+						"distractors": [
+							"bored",
+							"boredom"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adjectives-ed-ing-2",
+						"text": "I'm so bored. Shall we go for a walk?",
+						"translation": "Baš mi je dosadno. Hoćemo li u šetnju?",
+						"focus": "bored",
+						"distractors": [
+							"boring",
+							"boredom"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adjectives-ed-ing-3",
+						"text": "Are you interested in history?",
+						"translation": "Zanima li te povijest?",
+						"focus": "interested",
+						"distractors": [
+							"interesting",
+							"interest"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adjectives-ed-ing-4",
+						"text": "It was a long, tiring journey.",
+						"translation": "Bilo je to dugo, naporno putovanje.",
+						"focus": "tiring",
+						"distractors": [
+							"tired",
+							"tiredly"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adjectives-ed-ing-5",
+						"text": "We were very surprised to see him.",
+						"translation": "Bili smo jako iznenađeni kad smo ga vidjeli.",
+						"focus": "surprised",
+						"distractors": [
+							"surprising",
+							"surprise"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adjectives-ed-ing-6",
+						"text": "The kids are so excited about the holiday.",
+						"translation": "Djeca su jako uzbuđena zbog praznika.",
+						"focus": "excited",
+						"distractors": [
+							"exciting",
+							"excite"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adjectives-ed-ing-7",
+						"text": "He bought a beautiful old wooden table.",
+						"translation": "Kupio je prekrasan stari drveni stol.",
+						"focus": "beautiful old wooden",
+						"distractors": [
+							"wooden old beautiful",
+							"old beautiful wooden",
+							"beautiful wooden old"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"bored",
+					"boring",
+					"interested",
+					"interesting",
+					"tired",
+					"excited",
+					"surprised"
+				]
+			}
+		}
+	]
+}

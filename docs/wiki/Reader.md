@@ -160,7 +160,7 @@ Below is the list of words you do not know yet, most frequent first (50 at a tim
 
 ## Listen first and questions about a chapter
 
-**Listen first** (the eye button in the reader's top row, beside **Read aloud**) reads the chapter to you from its
+**Listen first** (the eye button in the reader's top row, beside **Read aloud**; a phone narrower than 400 px has no room for it, and **Read aloud** with **Hide the text** in the read-aloud bar does the same) reads the chapter to you from its
 start with the text blurred, so you train your ear before you read: the sentence being read still shows where it is,
 but the text cannot be read or looked up. It uses the same voice, speed and shadowing as read aloud (your AI voice,
 the server's natural voice or the device's) and stops at the end of the chapter instead of going on to the next one.

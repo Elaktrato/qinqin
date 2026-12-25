@@ -1,0 +1,12 @@
+{
+  "id": "en-grammar-de",
+  "name": "Englische Grammatik auf Deutsch (britisch, ≈ A1–B2)",
+  "version": "1.0",
+  "type": "grammar",
+  "language": "en",
+  "glossLanguage": "de",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "English grammar lessons (British English) explained in German, written for qinqin by an AI model (Claude, Anthropic); qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin). The selection and order of grammar points per level are qinqin's own; the CEFR levels are estimates. Reviewed by agents acting as teachers of English and native German speakers, not yet by a person (REVIEW.md).",
+  "format": "json",
+  "notice": "English grammar lessons with explanations in German, for German speakers, written for qinqin and released under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Credit: qinqin contributors, CC BY-SA 4.0, [the qinqin repository](https://github.com/Elaktrato/qinqin).\n\nThe English taught is British English: British spelling and usage, and the British pronunciation (RP) in the IPA readings of the sounds lessons; American forms are named as American, never taught as the norm. An AI model (Claude, by Anthropic) wrote the explanations, example sentences, IPA readings, translations and exercise answers. They were reviewed by agents acting as British teachers of English, exam writers and native German speakers who teach English, not yet by a person, so an explanation, a transcription or an exercise answer can be wrong; corrections are welcome.\n\nThe CEFR describes what a learner can do, not which grammar to teach: the choice of grammar points per level and their order are qinqin's own, no Cambridge English or British Council material is reproduced, and the levels (\"≈ A1\" to \"≈ B2\") are estimates, not official ones. The Croatian-explained pack en-grammar-hr teaches the same lessons with the same English examples."
+}

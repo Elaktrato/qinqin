@@ -155,7 +155,9 @@ export const PROJECT_PACKS = [
 	'pt-course',
 	'es-course',
 	'qinqin',
-	'qinqin-extras'
+	'qinqin-extras',
+	'en-grammar-de',
+	'en-grammar-hr'
 ];
 export const PROJECT_CREDIT = 'qinqin contributors, CC BY-SA 4.0';
 
@@ -687,7 +689,9 @@ export const ENGLISH_PACKS = {
 	'en-frequency': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'en-hr-ai': { kind: 'meanings', gloss: 'hr', licence: 'CC BY-SA 4.0' },
 	'en-sentences-tatoeba-de': { kind: 'sentences', gloss: 'de', licence: 'CC BY 2.0 FR' },
-	'en-sentences-tatoeba-hr': { kind: 'sentences', gloss: 'hr', licence: 'CC BY 2.0 FR' }
+	'en-sentences-tatoeba-hr': { kind: 'sentences', gloss: 'hr', licence: 'CC BY 2.0 FR' },
+	'en-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY-SA 4.0' },
+	'en-grammar-hr': { kind: 'project', gloss: 'hr', licence: 'CC BY-SA 4.0' }
 };
 
 // ---- Rule t: the French packs ----
