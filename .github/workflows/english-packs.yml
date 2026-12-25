@@ -4,7 +4,9 @@ name: english-packs
 # with `go run ./tools/englishpacks build`: en-words (the language-only words: headword, British and American IPA,
 # variety labels; no meanings), enwiktionary-en-en, dewiktionary-en-de and enwiktionary-en-hr (one meaning pack per
 # language pair: English definitions, German from German Wiktionary and English Wiktionary's translation tables,
-# Croatian from those tables), en-forms (the form index) and en-frequency (FrequencyWords' list grouped by headword),
+# Croatian from those tables), en-forms (the form index), en-frequency (FrequencyWords' list grouped by headword) and
+# en-hr-ai (the AI's Croatian meanings for frequent words without a Croatian line, from the committed
+# server/tools/englishpacks/ai-glosses.jsonl.gz; gaps.tsv in the report lists the words still to answer),
 # from kaikki.org's extracts of English and German Wiktionary and FrequencyWords' pinned list
 # (server/tools/englishpacks/pin.json), whose most frequent forms keep their words; and en-sentences-tatoeba-de and
 # en-sentences-tatoeba-hr (`go run ./tools/tatoeba english`: Tatoeba's English sentences with German or Croatian
@@ -120,7 +122,7 @@ jobs:
             --enwikt-url "$(cat "$up/enwikt.download.url")" --dewikt-url "$(cat "$up/dewikt.download.url")" \
             --freq "$up/en_full.txt" --version "$version" --out "$RUNNER_TEMP/packs"
           mkdir -p "$RUNNER_TEMP/report"
-          mv "$RUNNER_TEMP/packs/REPORT.md" "$RUNNER_TEMP/packs/review-sample.tsv" "$RUNNER_TEMP/report/"
+          mv "$RUNNER_TEMP/packs/REPORT.md" "$RUNNER_TEMP/packs/review-sample.tsv" "$RUNNER_TEMP/packs/gaps.tsv" "$RUNNER_TEMP/report/"
           cat "$RUNNER_TEMP/report/REPORT.md" >> "$GITHUB_STEP_SUMMARY"
           # The review sample in the log too (gzip, base64, between markers): some sandboxes can read job logs but not
           # artifacts.
@@ -225,7 +227,7 @@ jobs:
         run: |
           set -euo pipefail
           release="data-$(date -u +%F)"
-          ids="en-words enwiktionary-en-en dewiktionary-en-de enwiktionary-en-hr en-forms en-frequency en-sentences-tatoeba-de en-sentences-tatoeba-hr"
+          ids="en-words enwiktionary-en-en dewiktionary-en-de enwiktionary-en-hr en-forms en-frequency en-hr-ai en-sentences-tatoeba-de en-sentences-tatoeba-hr"
           for id in $ids; do
             # This build replaces any pin of the same pack.
             sed -i "/^$id\t/d" ../plugins/data/remote-packs.tsv

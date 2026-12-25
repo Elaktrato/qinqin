@@ -1208,7 +1208,7 @@
       "am": "be", "were": "be", "came": "come", "comes": "come", "sent": "send", "seen": "see", "saw": "see",
       "heard": "hear", "found": "find", "felt": "feel", "won": "win", "thought": "think", "said": "say", "ran": "run",
       "ate": "eat", "killed": "kill", "asked": "ask", "wanted": "want", "called": "call", "tried": "try", "left": "leave",
-      "done": "do", "being": "be", "used": "use"
+      "done": "do", "being": "be", "used": "use", "wore": "wear"
     },
     "preferPos": ["article", "pronoun", "determiner", "preposition", "conjunction", "verb", "noun", "adjective", "adverb", "numeral", "interjection"],
     "preferReadings": {
