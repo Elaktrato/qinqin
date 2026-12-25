@@ -183,7 +183,7 @@ export function jaTargets(levels, jmdict, picture, levelNames) {
  * is not given per sense.
  */
 export function senseRows(language) {
-	return !['ru', 'de', 'pt', 'es', 'ms', 'ko', 'lt', 'en'].includes(language);
+	return !['ru', 'de', 'pt', 'es', 'it', 'ms', 'ko', 'lt', 'en'].includes(language);
 }
 
 const stressOf = (w) => w.readings?.find((r) => r.type === 'stress')?.value ?? w.written;

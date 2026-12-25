@@ -4,7 +4,7 @@
 //   node scripts/build-topic-labels.mjs [--check]
 //       the labels files server/internal/topics/labels/<lang>.json from the
 //       committed inputs (no network, no agent): the batches in
-//       scripts/topics/<lang>/batch-NN.json (zh, ja, ru, de, pt, es, ms, ko, lt, en), the picture mapping
+//       scripts/topics/<lang>/batch-NN.json (zh, ja, ru, de, pt, es, ms, ko, lt, en, it), the picture mapping
 //       scripts/images/openmoji/map.tsv, the concept groups
 //       scripts/topics/openmoji-groups.tsv, the group -> topic table
 //       scripts/topics/openmoji-topics.tsv and, for Korean, the tables from the
@@ -37,7 +37,7 @@ import {
 } from './topics-lib.mjs';
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-export const LANGS = ['zh', 'ja', 'ru', 'de', 'pt', 'es', 'ms', 'ko', 'lt', 'en'];
+export const LANGS = ['zh', 'ja', 'ru', 'de', 'pt', 'es', 'ms', 'ko', 'lt', 'en', 'it'];
 const OUT = (lang) => join(root, 'server/internal/topics/labels', `${lang}.json`);
 
 /** Everything the build and the agent step read, from the committed files. */
@@ -52,7 +52,7 @@ export function inputs() {
 	// labels likewise (#207): the Starter set's picture rows label no word. Malay's labels come only from the reviewed
 	// batches too (#210), as do Lithuanian's (#206) and English's; Korean's from its batches (#209): its Starter pictures are for cards.
 	// Russian's and German's likewise: their picture rows (Starter set, the 2026-12-24 picture review) are for cards.
-	const batchOnly = new Set(['pt', 'es', 'ms', 'ko', 'lt', 'ru', 'de', 'en']);
+	const batchOnly = new Set(['pt', 'es', 'ms', 'ko', 'lt', 'ru', 'de', 'en', 'it']);
 	const picture = (lang) => (batchOnly.has(lang) ? new Map() : pictureTopics(map, lang, groups, topicOf));
 	const koTable = (name, header) => parseTsv(readFileSync(join(root, 'scripts/topics', name), 'utf8'), header);
 	const koTopicOf = koTopics(koTable('ko-categories.tsv', KO_CATEGORIES_HEADER), koTable('ko-krdict-topics.tsv', KO_TOPICS_HEADER), ids);

@@ -55,7 +55,7 @@ func levelList(t *testing.T, path string) (map[string][][2]string, []string) {
 
 // TestShippedFilesParse loads the embedded labels of every language that has them.
 func TestShippedFilesParse(t *testing.T) {
-	for _, language := range []string{"zh", "ja", "ru", "pt", "es", "ms", "ko", "lt", "en"} {
+	for _, language := range []string{"zh", "ja", "ru", "pt", "es", "ms", "ko", "lt", "en", "it"} {
 		f, err := topics.Load(language)
 		if err != nil {
 			t.Fatalf("%s: %v", language, err)
@@ -271,5 +271,26 @@ func TestEnglishLabels(t *testing.T) {
 	}
 	if got := f.TopicsFor("bus", ""); !slices.Contains(got, "transport") {
 		t.Errorf("bus by form: %v, want transport", got)
+	}
+}
+
+// TestItalianLabels: the Italian labels are keyed by the it-words entry ("<word>|<part of speech>", the entry the
+// it-levels form resolves to), carry no reading and label whole words.
+func TestItalianLabels(t *testing.T) {
+	f, err := topics.Load("it")
+	if err != nil || f == nil {
+		t.Fatalf("it: %v %v", f, err)
+	}
+	for _, l := range f.Labels {
+		word, _, ok := strings.Cut(l.Key, "|")
+		if !ok || word != l.Form || l.Reading != "" || l.Sense != 0 {
+			t.Fatalf("label %+v: want the it-words key of the form, no reading and no sense", l)
+		}
+	}
+	if got := f.TopicsForKey("pane|noun"); !slices.Contains(got, "food") {
+		t.Errorf("pane: %v, want food among its topics", got)
+	}
+	if got := f.TopicsFor("treno", ""); !slices.Contains(got, "transport") {
+		t.Errorf("treno by form: %v, want transport", got)
 	}
 }
