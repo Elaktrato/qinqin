@@ -13,6 +13,14 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   **`graded/catalogue.json`**: each entry gains **`questions`**, a list per chapter (empty where a chapter has none).
   The Reader shows them under the chapter and offers **Listen first** (the chapter read aloud with its text hidden).
 
+## Similar-words drill (contract 309)
+
+- **`drills/drills.json`** `registry` gains **`similar-words`** (Go `drills.IDs`, web `DRILL_IDS`): a sentence with a
+  gap and two to four words of a similar meaning (知道 · 认识, wissen · kennen); only one fits. Its item is a group id
+  of the language's similar-word data (`zhidao-renshi`), its mode `choose`, with `asked` and `given` (`drills/README.md`,
+  "Similar words"). **`events/activity.json`** gains the rule `drill.similar-words` (feature `practice`);
+  **`notebook/notebook.json`** puts it in the `words` group.
+
 ## Italian, and elided words in a lookup (contract 308)
 
 - **`languages/profiles.json`**: an **`it`** profile (Standard Italian: Latin script, read word by word, folding
