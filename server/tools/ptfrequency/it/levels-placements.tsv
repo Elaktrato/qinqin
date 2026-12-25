@@ -570,6 +570,7 @@ spesso	A1	function-words
 stagione	A1	seasons
 TV	A1	house
 un po'	A1	function-words
+stamattina	A1	time
 # A2
 vita	A2	nouns-basic
 problema	A2	nouns-basic
@@ -1396,6 +1397,7 @@ sveglia	A2	house
 salotto	A2	house
 trasferirsi	A2	verbs
 spettacolo	A2	leisure
+sereno	A2	weather
 
 # Kept out of every level: forms whose word is the card, in the order of it-frequency
 sono	-	verb form; the infinitive is the card (essere)
