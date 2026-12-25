@@ -1215,6 +1215,10 @@ export interface ApiAnswers {
 	'GET /api/origin-packs': OriginPackBody[];
 	'GET /api/packages': DatapkgCatalogue;
 	'GET /api/people/{id}': PersonAnswer;
+	'GET /api/phrasebooks': {
+		packs: PhrasebookPackBody[];
+	};
+	'GET /api/phrasebooks/{id}': PhrasebookBody;
 	'GET /api/pitch-packs': PitchPackBody[];
 	'GET /api/problem-reports': {
 		reports: OwnReport[];
@@ -1246,6 +1250,7 @@ export interface ApiAnswers {
 	};
 	'POST /api/reader/comprehension': ComprehensionAnswer;
 	'POST /api/reader/comprehension/judge': Verdict;
+	'POST /api/reader/explain': ExplainAnswer;
 	'POST /api/reader/story': StoryAnswer;
 	'GET /api/recognize': {
 		ai: Status;
@@ -2161,6 +2166,12 @@ export interface ApiBodies {
 		quote: string;
 		answer: string;
 		explanationLanguage?: string;
+	};
+	'POST /api/reader/explain': {
+		language: string;
+		sentence: string;
+		explanationLanguage?: string;
+		again?: boolean;
 	};
 	'POST /api/reader/story': {
 		workspaceId: number;
@@ -3803,6 +3814,23 @@ export interface Expansion {
 	reading: SearchReading | null;
 }
 
+export interface ExplainAnswer {
+	translation: string;
+	words: ExplainWord[];
+	grammar: GrammarPoint[];
+	provider: string;
+	model: string;
+	createdAt: string;
+	saved: boolean;
+}
+
+export interface ExplainWord {
+	text: string;
+	reading: string;
+	meaning: string;
+	role: string;
+}
+
 export interface ExportDictionary {
 	packId: string;
 	name: string;
@@ -4171,6 +4199,14 @@ export interface GrammarMistake {
 	annotationId: string;
 	quote: string;
 	correction: string;
+}
+
+export interface GrammarPoint {
+	point: string;
+	note: string;
+	pack: string;
+	lesson: string;
+	title: string;
 }
 
 export interface GroupDashboardAnswer {
@@ -5246,6 +5282,43 @@ export interface PersonSpent {
 	limits: Effective;
 }
 
+export interface Phrase {
+	text: string;
+	reading: string;
+	translation: Record<string, string>;
+	note?: Record<string, string>;
+	hear?: boolean;
+}
+
+export interface PhrasebookBody {
+	packId: string;
+	name: string;
+	version: string;
+	language: string;
+	license: string;
+	attribution: string;
+	notice: string;
+	hash: string;
+	mark: string;
+	translations: string[];
+	phrases: number;
+	situations: Situation[];
+}
+
+export interface PhrasebookPackBody {
+	packId: string;
+	name: string;
+	version: string;
+	language: string;
+	license: string;
+	attribution: string;
+	notice: string;
+	hash: string;
+	mark: string;
+	translations: string[];
+	phrases: number;
+}
+
 export interface PictureJSON {
 	packId: string;
 	concept: string;
@@ -6140,6 +6213,12 @@ export interface SharednotesGroupRef {
 export interface SharednotesPerson {
 	userId: number;
 	username: string;
+}
+
+export interface Situation {
+	id: string;
+	tip?: Record<string, string>;
+	phrases: Phrase[];
 }
 
 export interface SkippedRow {

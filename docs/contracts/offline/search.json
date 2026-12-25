@@ -3056,9 +3056,14 @@
   },
   {
    "lang": "fr",
-   "prefixes": [],
+   "prefixes": [
+    "maison",
+    "Maison"
+   ],
    "query": "maison",
-   "spellings": []
+   "spellings": [
+    "Maison"
+   ]
   },
   {
    "lang": "ru",

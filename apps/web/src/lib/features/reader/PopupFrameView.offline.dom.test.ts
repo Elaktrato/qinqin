@@ -95,3 +95,46 @@ describe('PopupFrameView offline (#455)', () => {
 		expect(screen.queryByText('Offline match')).toBeNull();
 	});
 });
+
+describe('PopupFrameView Explain this sentence', () => {
+	function mountExplain(explain: ((s: string) => void) | null, paragraph: string, depth = 1) {
+		const lookup = {
+			popups: { shiftHeld: false, enter() {}, leave() {}, move() {} },
+			hold() {},
+			closeFrame() {}
+		} as unknown as LookupController;
+		const frame: PopupFrame = {
+			id: 1,
+			depth,
+			anchor: { x: 10, y: 10, w: 20, h: 20 },
+			text: '书店',
+			offset: 0,
+			results: [result({ start: 6, end: 8 })]
+		};
+		const info = {
+			mode: 'selection',
+			lang: 'zh',
+			textLang: 'zh-Hans',
+			note: '',
+			paragraph
+		} as unknown as StackInfo;
+		render(PopupFrameView, {
+			props: { frame, info, lookup, studyWorkspaceId: null, sheet: true, explain },
+			context: ctx.context
+		});
+	}
+
+	it("the root popup offers the word's sentence", async () => {
+		const explain = vi.fn();
+		mountExplain(explain, '我很累。我去书店。他也去。');
+		screen.getByRole('button', { name: 'Explain this sentence' }).click();
+		expect(explain).toHaveBeenCalledWith('我去书店。');
+	});
+
+	it('offers nothing without explain, without a paragraph or in a nested popup', () => {
+		mountExplain(null, '我去书店。');
+		mountExplain(vi.fn(), '');
+		mountExplain(vi.fn(), '我去书店。', 2);
+		expect(screen.queryByRole('button', { name: 'Explain this sentence' })).toBeNull();
+	});
+});

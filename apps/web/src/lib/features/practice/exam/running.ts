@@ -3,7 +3,16 @@
 // whose time is up is handed in the next time the practice exams open (ExamArea); one never opened again is dropped
 // RUNNING_TTL_MS after its time ended.
 
-import { isAnswer, parseItem, isSection, type ExamAnswer, type ExamItem, type Scoring, type Section } from './pack';
+import {
+	isAnswer,
+	parseItem,
+	isSection,
+	scoringOf,
+	type ExamAnswer,
+	type ExamItem,
+	type Scoring,
+	type Section
+} from './pack';
 import type { StudyEventBody } from '#lib/api/types.ts';
 import type { ExamMode } from './exam';
 
@@ -89,7 +98,7 @@ export function parseRunning(raw: string | null, now: number): RunningExam | nul
 		pack: v.pack,
 		version: typeof v.version === 'string' ? v.version : '',
 		level: typeof v.level === 'string' ? v.level : '',
-		scoring: v.scoring === 'hsk' ? 'hsk' : 'jlpt',
+		scoring: scoringOf(v.scoring),
 		mode,
 		minutes,
 		startedAt,

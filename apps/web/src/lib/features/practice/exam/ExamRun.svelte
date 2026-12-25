@@ -27,7 +27,7 @@
 	import ExamBank from './ExamBank.svelte';
 	import ExamQuestionGrid from './ExamQuestionGrid.svelte';
 	import { questionsOf } from './exam';
-	import { choiceMark, instructionOf, sectionLabel, typeLabel } from './labels';
+	import { choiceMark, choiceStyle, instructionOf, sectionLabel, typeLabel } from './labels';
 	import { SECTIONS } from './pack';
 	import { clockText, screensOf, secondsLeft, type RunningExam } from './running';
 
@@ -57,7 +57,7 @@
 	const screen = $derived(screens[Math.min(index, screens.length - 1)]);
 	const current = $derived(Array.from({ length: screen.count }, (_, i) => screen.first + i));
 	const hasText = $derived(screen.item.texts.length > 0 || screen.item.bank !== undefined);
-	const letters = $derived(exam.scoring === 'hsk');
+	const marks = $derived(choiceStyle(exam.scoring));
 	const answered = $derived(all.filter(({ q }) => Object.hasOwn(exam.answers, q.id)).length);
 	const open = $derived(all.length - answered);
 	const flaggedCount = $derived(all.filter(({ q }) => exam.flagged.includes(q.id)).length);
@@ -98,11 +98,11 @@
 	const optionsOf = (choices: readonly string[]) =>
 		choices.map((c, i) => ({
 			value: String(i),
-			label: t('practice.exam.run.choice', { n: choiceMark(i, letters), choice: plainText(c) }),
+			label: t('practice.exam.run.choice', { n: choiceMark(i, marks), choice: plainText(c) }),
 			...(rubyReading(c) !== '' ? { sub: rubyReading(c) } : {})
 		}));
 	const marksOf = (choices: readonly string[]) =>
-		choices.map((_, i) => ({ value: String(i), label: choiceMark(i, letters) }));
+		choices.map((_, i) => ({ value: String(i), label: choiceMark(i, marks) }));
 	const screenOf = (n: number) =>
 		Math.max(
 			0,
@@ -207,7 +207,7 @@
 			{#if hasText}
 				<div class="text">
 					{#if screen.item.texts.length > 0}<ExamPassage texts={screen.item.texts} {lang} />{/if}
-					{#if screen.item.bank !== undefined}<ExamBank bank={screen.item.bank} {lang} {letters} />{/if}
+					{#if screen.item.bank !== undefined}<ExamBank bank={screen.item.bank} {lang} {marks} />{/if}
 				</div>
 			{/if}
 			<div class="question">

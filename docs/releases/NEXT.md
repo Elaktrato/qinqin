@@ -19,6 +19,29 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   marks as regional (Tuscan *babbo* beside *papà*; French words of Quebec or Belgium) or as an old spelling (*giuoco*
   for *gioco*, Spanish spellings no longer used), and take the common word written the same way when there is one,
   as they already did for Brazilian Portuguese and American English words.
+- **Explain this sentence in the Reader.** The lookup of a word in a book, and the selection bar on a phone, can ask
+  your AI key to explain the sentence: a translation, every word with its reading, meaning and role, and the grammar
+  points, each linked to the installed grammar lesson that teaches it. The answer is saved, so the same sentence costs
+  only once.
+- **French as a study language (first step).** A French workspace reads its texts word by word with the French flag
+  and a voice of France, and a lookup of an elided word reads each piece: *l'homme* gives *l'* (the) and *homme* (man),
+  *qu'il* gives *qu'* and *il*, while *aujourd'hui* stays one word. The Reader's free libraries list Project Gutenberg's French books. The French dictionaries (about 107,000 words with
+  France's pronunciation, verb tables, English and German meanings) follow as data packs.
+- **Phrasebook.** Courses has a **Phrasebook** for each study language: about 300 travel sentences in 14 situations
+  (from the pharmacy and the train station to allergies and emergencies), each with its reading, its meaning, audio
+  and a **Show this** button that fills the screen in large type for the person you talk to. It works offline once
+  opened, and **Keep audio offline** saves a situation's server-voice audio on the device. Written for qinqin and
+  reviewed by agents acting as native-speaker teachers (CC BY-SA 4.0); run `qinqin seed` once after the update
+  (Docker: `docker compose exec qinqin qinqin seed`) to install the phrasebooks.
+- **Printable study sheets.** Export on a deck page or in the card browser now also offers **Print or save as PDF**:
+  a word list (with the meanings or the words left blank to test yourself on paper) or, for Chinese and Japanese, a
+  writing sheet with each character's stroke order and practice boxes to trace and fill. The Android app prints
+  through Android's print screen (also for the practice exam report), so it needs the new app version; an older app
+  warns on its first screen that the server uses a feature it lacks.
+- **Your year in review.** Progress → **Your 2026 in review** looks back at a calendar year: days studied, time,
+  reviews, new cards, words known and the longest streak, a chart of time, reviews, new cards, reading or points by
+  day, week or month (tap a column to read it), your weekly rhythm, every day of the year shaded, when in the day you
+  study, how you answered, your hardest words, records and most read books. It fits a few weeks of data too.
 - **Listen first in the Reader.** The new eye button beside **Read aloud** reads a chapter to you with the text
   blurred, then you show the text when you are ready, so any book or graded story becomes listening practice. Graded
   readers in Chinese and German now end each chapter with three questions about it, in the text's language with an
@@ -70,6 +93,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   hands-free sound the same on every device. Settings → Sound and speaking can play a sample sentence in these
   languages, with the natural voice or the AI voice. Croatian, Lithuanian, Malay and Korean have no such voice yet and
   keep the AI or device voice.
+- **More German drills.** Practice gains five German drills: **Cases** (your nouns in short sentences: für den
+  Hund, mit dem Hund, wegen des Hundes), **Plurals** (der Hund → die Hunde, against Hünde, Hunden, Hünder),
+  **Adjective endings** (mit einem guten Freund, kalter Kaffee), **Separable verbs** (Ich rufe dich morgen an, not
+  Ich anrufe dich; with dass and in the perfect, and verbs like verstehen that never split) and **Word order** (tap
+  the blocks of a sentence into order: the verb second, at the end after weil and dass, A1 to B1). Meanings and
+  translations are in Croatian when the app is in Croatian, else in English.
 - **Sound pairs.** A new listening drill in Practice for Korean, German, Russian, Spanish, European Portuguese and
   Japanese: a word plays with no text and you pick it among two or three words that differ in one sound (불 · 뿔 · 풀,
   Miete · Mitte, был · бил, pero · perro, mala · malha, おばさん · おばあさん). Afterwards you can play the words side
@@ -418,6 +447,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Simple German news.** nachrichtenleicht.de (Deutschlandfunk's news in simple German, about A2) is a suggested feed
   in the Reader.
 - Study all says so when the selected Chinese words are single characters, which have fewer exercises.
+- **Korean practice exams.** Korean workspaces get Practice → Practice exams in the style of the reading part of
+  TOPIK I (`ko-exam-topik1`, 640 questions, about sixteen full exams, 60 minutes): what a text is about, words and forms
+  for a gap, notices, matching content, the writer's main idea, sentences to put in order, a sentence to place, and
+  texts with two questions, choices marked ①–④. TOPIK has levels instead of a pass mark, so the report shows the
+  level the reading score reaches (level 1 from 40 of 100, level 2 from 70). Written for qinqin and checked by
+  reviewers who solved every question blind; not yet reviewed by a native speaker.
 - **HSK practice exams.** Chinese workspaces get Practice → Practice exams in the style of the new HSK, starting with
   HSK 3 (`zh-exam-hsk3`, 561 questions): matching replies, words for the gaps, short texts with
   three choices, and characters typed from pinyin; and HSK 4 (`zh-exam-hsk4`, 494 questions, reading only), which
@@ -428,6 +463,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   text to put in order (HSK 5). The report scores each section out of 100 with an estimated pass at 60%. Exams are
   written in simplified characters and shown in traditional to learners who read traditional. Written for qinqin and
   checked by a reviewer who solved them blind; not yet reviewed by a native speaker.
+- **German practice exams.** German workspaces get Practice → Practice exams, starting with A1 and A2 (`de-exam-a1`, `de-exam-a2`): words
+  and grammar for the gap, a short text with numbered gaps, short messages, notices to match to people's situations
+  and a longer text, three choices marked a, b, c. The report scores vocabulary, grammar and reading out of 100 each
+  with an estimated pass at 60%, and links the grammar lessons to repeat in the German grammar pack you have
+  (English or Croatian). Written for qinqin and checked by AI reviewers; not connected with any exam provider and not
+  yet reviewed by a native speaker.
 - **Word Salad, Cloze and Tones for one-character Chinese words.** 是, 我 and the other words written with one character
   (the course's first units) now get Word Salad, Tone and Cloze cards in Study all, with example sentences from the new
   bundled pack `zh-sentences-tatoeba-chars` (Tatoeba sentences of `zh-sentences-tatoeba` filed under 1,390 characters).

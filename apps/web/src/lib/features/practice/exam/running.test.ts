@@ -64,6 +64,12 @@ describe('the running exam', () => {
 		expect(parseRunning(JSON.stringify({ ...exam, minutes: 0 }), start)).toBeNull();
 	});
 
+	it('keeps the scoring of an HSK or TOPIK exam, and reads an unknown one as the JLPT', () => {
+		for (const scoring of ['hsk', 'topik'] as const)
+			expect(parseRunning(JSON.stringify({ ...exam, scoring }), start)?.scoring).toBe(scoring);
+		expect(parseRunning(JSON.stringify({ ...exam, scoring: 'toefl' }), start)?.scoring).toBe('jlpt');
+	});
+
 	it('keeps going when storage throws', () => {
 		const broken = {
 			setItem: () => {

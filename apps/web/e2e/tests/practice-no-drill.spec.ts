@@ -1,6 +1,6 @@
 // The Practice area without a drill for the workspace language, on a 360 px phone. Every language with a profile
-// (Chinese, Japanese, Korean, Spanish, Russian) has a drill (sentence dictation at least), so this spec's server also
-// holds a one-word French pack (fixtures/no-drill; no other spec sees it): in the French workspace /practice still
+// (Chinese, Japanese, Korean, Spanish, Russian, French...) has a drill (sentence dictation at least), so this spec's server
+// also holds a one-word Dutch pack (fixtures/no-drill; no other spec sees it): in the Dutch workspace /practice still
 // answers, says no drill applies, and Practice is not in the navigation.
 
 import { test as base, expect } from '../support/fixtures';
@@ -27,8 +27,8 @@ test('without a drill for the language, /practice answers and Practice stays out
 	page,
 	learner
 }) => {
-	expect(learner.workspaces.fr, 'a French workspace from the seeded pack').toBeDefined();
-	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.fr);
+	expect(learner.workspaces.nl, 'a Dutch workspace from the seeded pack').toBeDefined();
+	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.nl);
 	await page.goto('/practice');
 	await expect(page.getByText('No drills for this language yet.')).toBeVisible();
 	await expectNoSidewaysScroll(page, '/practice (no drill)');

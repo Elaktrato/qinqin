@@ -68,7 +68,7 @@ describe('the drill registry', () => {
 		for (const language of ['ja', 'ko', 'de', 'es', 'pt', 'ru', 'lt', 'ru-RU', 'ko-KR']) {
 			expect(DRILL_LANGUAGES.conjugation(language)).toBe(true);
 		}
-		for (const language of ['zh', 'ms', 'fr']) expect(DRILL_LANGUAGES.conjugation(language)).toBe(false);
+		for (const language of ['zh', 'ms', 'nl']) expect(DRILL_LANGUAGES.conjugation(language)).toBe(false);
 	});
 
 	it('offers German its sentence dictation and translation exercises (its own profile)', () => {
@@ -78,10 +78,15 @@ describe('the drill registry', () => {
 			'sentence-dictation',
 			'sound-pairs',
 			'similar-words',
-			'articles'
+			'articles',
+			'plurals',
+			'cases',
+			'adjective-endings',
+			'separable-verbs',
+			'word-order'
 		]);
 		expect(availableDrillIds('de-AT', null)).toContain('sentence-dictation');
-		expect(availableDrillIds('fr', null)).toEqual([]);
+		expect(availableDrillIds('nl', null)).toEqual([]);
 	});
 
 	it('offers Russian its gender, aspect-pair and case-ending drills by its profile (#722), translation (#728), and German none of them', () => {
@@ -101,7 +106,7 @@ describe('the drill registry', () => {
 		expect(DRILL_LANGUAGES.articles('ru')).toBe(false);
 	});
 
-	it('offers Portuguese its gender, plural and verb-form drills by its profile (#746), and Russian and German none of the last two', () => {
+	it('offers Portuguese its gender, plural and verb-form drills by its profile (#746), and Russian none of the last two, German its plurals', () => {
 		expect(availableDrillIds('pt', null)).toEqual([
 			'conjugation',
 			'translation',
@@ -113,10 +118,9 @@ describe('the drill registry', () => {
 			'verb-forms'
 		]);
 		expect(availableDrillIds('pt-BR', null)).toContain('verb-forms');
-		for (const id of ['plurals', 'verb-forms']) {
-			expect(DRILL_LANGUAGES[id]('ru')).toBe(false);
-			expect(DRILL_LANGUAGES[id]('de')).toBe(false);
-		}
+		for (const id of ['plurals', 'verb-forms']) expect(DRILL_LANGUAGES[id]('ru')).toBe(false);
+		expect(DRILL_LANGUAGES.plurals('de')).toBe(true);
+		expect(DRILL_LANGUAGES['verb-forms']('de')).toBe(false);
 		expect(DRILL_LANGUAGES.articles('pt')).toBe(false);
 	});
 

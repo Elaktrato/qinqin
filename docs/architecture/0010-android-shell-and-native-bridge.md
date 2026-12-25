@@ -97,8 +97,8 @@ UI in native code.
   bars (what shows where the WebView does not paint under them) and the icon appearance.
 - **Bridge level and features** (`docs/contracts/version/`): the shell knows what it implements (SHELL_BRIDGE in
   `apps/android/src/firstrun/verify.ts`: level 1, features `files`, `haptics`, `keep-awake`, `local-notifications`,
-  `share`, `status-bar`, `tts`; the server lists the features its web app uses when present, the same seven,
-  contract 3) and warns on its first-run screen when
+  `print`, `share`, `status-bar`, `tts`; the server lists the features its web app uses when present, the same eight,
+  contract 3; `print` since contract 312) and warns on its first-run screen when
   `bridgeCompatibility` against the server's `/api/version` says `shellOutdated` or `serverOutdated`. A server
   never refuses a shell, and the shell never refuses a server. The web app raises the level when it starts to
   rely on a shell behaviour an older shell lacks.
@@ -130,7 +130,8 @@ UI in native code.
   wave in Say it, #519; `speech.ts`),
   `QinqinFiles` (Storage Access Framework save, chunked: `files.ts`), `QinqinShare` (share sheet, and the queue of
   what arrives from outside: shared text, "Look up in qinqin" from the text selection menu through an activity alias,
-  a tapped notification's route: `share.ts`, `incoming.ts`), `QinqinNotifications` (permission, schedule, replace the
+  a tapped notification's route: `share.ts`, `incoming.ts`), `QinqinPrint` (Android's print service for the page, whose
+  dialog saves a PDF too, since the WebView ignores `window.print()`: `print.ts`), `QinqinNotifications` (permission, schedule, replace the
   whole planned set touching only what changed (#594), and cancel with AlarmManager inexact alarms and NotificationCompat, a boot receiver that arms stored ones again:
   `notifications.ts`), and `QinqinShell.keepAwake` and `.vibrate` (`awake.ts`, `haptics.ts`). The camera and the
   photo picker need no plugin: Capacitor's WebView file chooser serves `input[type=file]`, and the manifest does

@@ -299,6 +299,10 @@
 				/>
 			</section>
 
+			<p class="year-link">
+				<a class="link" href="/stats/year">{t('stats.year.link', { year: view.today.slice(0, 4) })}</a>
+			</p>
+
 			{#if view.activityFailed}
 				<p class="quiet" role="status">{t('stats.overview.activityFailed')}</p>
 			{/if}
@@ -385,6 +389,9 @@
 	}
 	.link:hover {
 		text-decoration: underline;
+	}
+	.year-link {
+		margin: 0;
 	}
 	.shape {
 		display: flex;
