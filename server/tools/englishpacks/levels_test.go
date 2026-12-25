@@ -40,6 +40,9 @@ func TestCommittedLevelsPlacements(t *testing.T) {
 	got := map[string]string{}
 	for _, lv := range lf.Levels {
 		for _, e := range lv.Entries {
+			if prev, ok := got[e.Form]; ok {
+				t.Errorf("%s is in en-levels twice (%s and %s)", e.Form, prev, lv.Name)
+			}
 			got[e.Form] = lv.Name
 		}
 	}

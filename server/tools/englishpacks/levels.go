@@ -117,11 +117,16 @@ func buildLevels(c levelsConfig, out io.Writer) error {
 	if err != nil {
 		return err
 	}
-	// FrequencyWords is lower-case, so a capitalised word (Greek, Indian, Ms) takes its lower-case form's rank when that
-	// ranks it higher: its own count is only what en-frequency's capitalised forms gathered.
+	// FrequencyWords writes every word in lower case, so en-frequency gave greek's count to the lower-case entry: a
+	// capitalised word (Greek, Indian, Ms) takes its lower-case form's rank when that ranks it higher and the lower-case
+	// form has no level of its own (may and May, march and March are two words, each with its own count).
+	placed := map[string]bool{}
+	for _, p := range ps {
+		placed[p.Word] = true
+	}
 	for _, p := range ps {
 		lower := strings.ToLower(p.Word)
-		if r, ok := ranks[lower]; ok && lower != p.Word {
+		if r, ok := ranks[lower]; ok && lower != p.Word && !placed[lower] {
 			if own, ok := ranks[p.Word]; !ok || r < own {
 				ranks[p.Word] = r
 			}
