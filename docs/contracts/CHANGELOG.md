@@ -5,13 +5,22 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Similar-words drill (contract 307)
+## Similar-words drill (contract 308)
 
 - **`drills/drills.json`** `registry` gains **`similar-words`** (Go `drills.IDs`, web `DRILL_IDS`): a sentence with a
   gap and two to four words of a similar meaning (知道 · 认识, wissen · kennen); only one fits. Its item is a group id
   of the language's similar-word data (`zhidao-renshi`), its mode `choose`, with `asked` and `given` (`drills/README.md`,
   "Similar words"). **`events/activity.json`** gains the rule `drill.similar-words` (feature `practice`);
   **`notebook/notebook.json`** puts it in the `words` group.
+
+## Starter decks skip English words of North America (contract 307)
+
+- **`frequency/starter-variety.json`** (`frequency/README.md`, "Variety"): the attr `variety` value `US` (an English word
+  or spelling of North America only) joins `BR` and `pre1990` as a variety not taught: its row takes no place in a
+  Top 500/1000/2000 deck. New case: the pack `us`.
+- A row whose best entry is of a variety not taught now takes the first other word entry written so (and read so)
+  whose variety is taught, by priority, then id, before it is skipped (in the fixture, *money*: the noun, not a US slang
+  adjective that sorts first). New case: the pack `mixed`.
 
 ## English entries: the US variety and the American IPA (contract 306)
 
