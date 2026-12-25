@@ -432,7 +432,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   in the Reader.
 - Study all says so when the selected Chinese words are single characters, which have fewer exercises.
 - **Korean practice exams.** Korean workspaces get Practice → Practice exams in the style of the reading part of
-  TOPIK I (`ko-exam-topik1`, 200 questions, about five full exams, 60 minutes): what a text is about, words and forms
+  TOPIK I (`ko-exam-topik1`, 640 questions, about sixteen full exams, 60 minutes): what a text is about, words and forms
   for a gap, notices, matching content, the writer's main idea, sentences to put in order, a sentence to place, and
   texts with two questions, choices marked ①–④. TOPIK has levels instead of a pass mark, so the report shows the
   level the reading score reaches (level 1 from 40 of 100, level 2 from 70). Written for qinqin and checked by

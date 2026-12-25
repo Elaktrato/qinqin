@@ -1,422 +1,1346 @@
 [
-  {
-    "id": "topik1-short-text-0001",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "민수 씨는 매일 밤 자기 전에 일기를 씁니다. 일기는 한국어로 씁니다. 처음에는 두세 줄만 썼지만 지금은 열 줄쯤 씁니다. 주말에는 한국 친구가 일기를 읽고 틀린 곳을 고쳐 줍니다."
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "topik1-short-text-0001-1",
-        "stem": "내용과 같은 것은 무엇입니까?",
-        "choices": [
-          "민수 씨는 아침에 일기를 씁니다.",
-          "민수 씨는 전보다 일기를 길게 씁니다.",
-          "민수 씨는 영어로 일기를 씁니다.",
-          "한국 친구가 매일 일기를 고쳐 줍니다."
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "Minsu went from two or three lines to about ten, so his diary is longer than before. He writes at night, in Korean, and his friend corrects it only at weekends."
-        }
-      }
-    ]
+ {
+  "id": "topik1-short-text-0001",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "민수 씨는 매일 밤 자기 전에 일기를 씁니다. 일기는 한국어로 씁니다. 처음에는 두세 줄만 썼지만 지금은 열 줄쯤 씁니다. 주말에는 한국 친구가 일기를 읽고 틀린 곳을 고쳐 줍니다."
+    }
+   ]
   },
-  {
-    "id": "topik1-short-text-0002",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "제 남동생은 고등학생입니다. 동생은 그림 그리기를 아주 좋아합니다. 그래서 주말마다 미술관에 갑니다. 나중에 화가가 되고 싶어 합니다."
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "topik1-short-text-0002-1",
-        "stem": "내용과 같은 것은 무엇입니까?",
-        "choices": [
-          "동생은 대학교에 다니는 학생입니다.",
-          "동생은 노래 부르기를 아주 좋아합니다.",
-          "동생은 선생님이 되고 싶어 합니다.",
-          "동생은 주말에 미술관에 자주 갑니다."
-        ],
-        "answer": 3,
-        "explanation": {
-          "en": "The brother goes to art museums every weekend, so he goes often at weekends. He is a high-school student who likes drawing and wants to be a painter."
-        }
-      }
-    ]
+  "questions": [
+   {
+    "id": "topik1-short-text-0001-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "민수 씨는 아침에 일기를 씁니다.",
+     "민수 씨는 전보다 일기를 길게 씁니다.",
+     "민수 씨는 영어로 일기를 씁니다.",
+     "한국 친구가 매일 일기를 고쳐 줍니다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "Minsu went from two or three lines to about ten, so his diary is longer than before. He writes at night, in Korean, and his friend corrects it only at weekends."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0002",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "제 남동생은 고등학생입니다. 동생은 그림 그리기를 아주 좋아합니다. 그래서 주말마다 미술관에 갑니다. 나중에 화가가 되고 싶어 합니다."
+    }
+   ]
   },
-  {
-    "id": "topik1-short-text-0003",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "마이클 씨는 토요일마다 도서관에 갑니다. 도서관에서 한국 어린이 책을 읽습니다. 어린이 책은 쉽고 그림이 많아서 재미있습니다. 마이클 씨는 지금까지 열 권을 읽었습니다."
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "topik1-short-text-0003-1",
-        "stem": "내용과 같은 것은 무엇입니까?",
-        "choices": [
-          "마이클 씨가 읽는 책에는 그림이 많습니다.",
-          "마이클 씨는 일요일마다 도서관에 갑니다.",
-          "마이클 씨는 어려운 책을 읽습니다.",
-          "마이클 씨는 지금까지 다섯 권을 읽었습니다."
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "The children's books Michael reads have many pictures. He goes on Saturdays, the books are easy, and he has read ten."
-        }
-      }
-    ]
+  "questions": [
+   {
+    "id": "topik1-short-text-0002-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "동생은 대학교에 다니는 학생입니다.",
+     "동생은 노래 부르기를 아주 좋아합니다.",
+     "동생은 선생님이 되고 싶어 합니다.",
+     "동생은 주말에 미술관에 자주 갑니다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The brother goes to art museums every weekend, so he goes often at weekends. He is a high-school student who likes drawing and wants to be a painter."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0003",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "마이클 씨는 토요일마다 도서관에 갑니다. 도서관에서 한국 어린이 책을 읽습니다. 어린이 책은 쉽고 그림이 많아서 재미있습니다. 마이클 씨는 지금까지 열 권을 읽었습니다."
+    }
+   ]
   },
-  {
-    "id": "topik1-short-text-0004",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "왕웨이 씨는 할머니와 같이 삽니다. 할머니는 다리가 아프셔서 밖에 자주 나가지 않으십니다. 그래서 왕웨이 씨가 매주 수요일에 시장에서 장을 봅니다. 그날 저녁에는 할머니가 좋아하시는 음식을 만듭니다."
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "topik1-short-text-0004-1",
-        "stem": "내용과 같은 것은 무엇입니까?",
-        "choices": [
-          "할머니께서 시장에서 음식을 사 오십니다.",
-          "왕웨이 씨는 부모님과 같이 삽니다.",
-          "왕웨이 씨는 일주일에 한 번 시장에 갑니다.",
-          "왕웨이 씨는 매주 금요일에 시장에서 장을 봅니다."
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "Wang Wei shops at the market every Wednesday, once a week. The grandmother rarely goes out, he lives with her, not his parents, and the shopping is on Wednesday, not Friday."
-        }
-      }
-    ]
+  "questions": [
+   {
+    "id": "topik1-short-text-0003-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "마이클 씨가 읽는 책에는 그림이 많습니다.",
+     "마이클 씨는 일요일마다 도서관에 갑니다.",
+     "마이클 씨는 어려운 책을 읽습니다.",
+     "마이클 씨는 지금까지 다섯 권을 읽었습니다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "The children's books Michael reads have many pictures. He goes on Saturdays, the books are easy, and he has read ten."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0004",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "왕웨이 씨는 할머니와 같이 삽니다. 할머니는 다리가 아프셔서 밖에 자주 나가지 않으십니다. 그래서 왕웨이 씨가 매주 수요일에 시장에서 장을 봅니다. 그날 저녁에는 할머니가 좋아하시는 음식을 만듭니다."
+    }
+   ]
   },
-  {
-    "id": "topik1-short-text-0005",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "지난 일요일에 조카와 같이 동물원에 갔습니다. 조카는 다섯 살입니다. 우리는 버스를 타고 한 시간쯤 갔습니다. 조카는 동물원에서 코끼리를 제일 좋아했습니다."
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "topik1-short-text-0005-1",
-        "stem": "내용과 같은 것은 무엇입니까?",
-        "choices": [
-          "조카는 코끼리를 다른 동물보다 좋아했습니다.",
-          "저는 토요일에 동물원에 갔습니다.",
-          "저는 지하철을 타고 동물원에 갔습니다.",
-          "조카는 올해 일곱 살이 되었습니다."
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "The nephew liked the elephants best. The trip was on Sunday, by bus, and the child is five."
-        }
-      }
-    ]
+  "questions": [
+   {
+    "id": "topik1-short-text-0004-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "할머니께서 시장에서 음식을 사 오십니다.",
+     "왕웨이 씨는 부모님과 같이 삽니다.",
+     "왕웨이 씨는 일주일에 한 번 시장에 갑니다.",
+     "왕웨이 씨는 매주 금요일에 시장에서 장을 봅니다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "Wang Wei shops at the market every Wednesday, once a week. The grandmother rarely goes out, he lives with her, not his parents, and the shopping is on Wednesday, not Friday."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0005",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "지난 일요일에 조카와 같이 동물원에 갔습니다. 조카는 다섯 살입니다. 우리는 버스를 타고 한 시간쯤 갔습니다. 조카는 동물원에서 코끼리를 제일 좋아했습니다."
+    }
+   ]
   },
-  {
-    "id": "topik1-short-text-0006",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "사토 씨는 은행에서 일합니다. 매일 지하철을 타고 출근합니다. 일은 저녁 6시에 끝납니다. 금요일에는 일이 끝난 후에 같이 일하는 사람들과 저녁을 먹습니다."
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "topik1-short-text-0006-1",
-        "stem": "내용과 같은 것은 무엇입니까?",
-        "choices": [
-          "사토 씨는 매일 버스를 타고 회사에 출근합니다.",
-          "사토 씨는 금요일에 회사 사람들과 식사합니다.",
-          "사토 씨는 병원에서 일합니다.",
-          "사토 씨의 일은 매일 오후 다섯 시에 끝납니다."
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "Sato has dinner with his co-workers after work on Fridays. He goes by subway, works at a bank and finishes at 6, not 5."
-        }
-      }
-    ]
+  "questions": [
+   {
+    "id": "topik1-short-text-0005-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "조카는 코끼리를 다른 동물보다 좋아했습니다.",
+     "저는 토요일에 동물원에 갔습니다.",
+     "저는 지하철을 타고 동물원에 갔습니다.",
+     "조카는 올해 일곱 살이 되었습니다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "The nephew liked the elephants best. The trip was on Sunday, by bus, and the child is five."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0006",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "사토 씨는 은행에서 일합니다. 매일 지하철을 타고 출근합니다. 일은 저녁 6시에 끝납니다. 금요일에는 일이 끝난 후에 같이 일하는 사람들과 저녁을 먹습니다."
+    }
+   ]
   },
-  {
-    "id": "topik1-short-text-0007",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "제 취미는 사진 찍기입니다. 주말에는 카메라를 가지고 산에 갑니다. 봄에는 꽃 사진을 많이 찍고, 가을에는 단풍 사진을 찍습니다. 다음 달에는 친구들에게 제 사진을 보여 주려고 합니다."
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "topik1-short-text-0007-1",
-        "stem": "내용과 같은 것은 무엇입니까?",
-        "choices": [
-          "저는 평일에 산에 갑니다.",
-          "저는 바다 사진을 많이 찍습니다.",
-          "저는 지난달에 친구들에게 사진을 보여 줬습니다.",
-          "저는 봄과 가을에 다른 사진을 찍습니다."
-        ],
-        "answer": 3,
-        "explanation": {
-          "en": "The writer takes flowers in spring and autumn leaves in autumn, so the photos differ between the two seasons. The trips are at weekends and the showing is planned for next month."
-        }
-      }
-    ]
+  "questions": [
+   {
+    "id": "topik1-short-text-0006-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "사토 씨는 매일 버스를 타고 회사에 출근합니다.",
+     "사토 씨는 금요일에 회사 사람들과 식사합니다.",
+     "사토 씨는 병원에서 일합니다.",
+     "사토 씨의 일은 매일 오후 다섯 시에 끝납니다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "Sato has dinner with his co-workers after work on Fridays. He goes by subway, works at a bank and finishes at 6, not 5."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0007",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "제 취미는 사진 찍기입니다. 주말에는 카메라를 가지고 산에 갑니다. 봄에는 꽃 사진을 많이 찍고, 가을에는 단풍 사진을 찍습니다. 다음 달에는 친구들에게 제 사진을 보여 주려고 합니다."
+    }
+   ]
   },
-  {
-    "id": "topik1-short-text-0008",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "우리 옆집에는 미국에서 온 제니 씨가 삽니다. 제니 씨는 고등학교에서 영어를 가르칩니다. 저는 일요일마다 제니 씨에게 영어를 배웁니다. 그리고 제니 씨는 저에게 한국어를 배웁니다."
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "topik1-short-text-0008-1",
-        "stem": "내용과 같은 것은 무엇입니까?",
-        "choices": [
-          "제니 씨는 중학교에서 영어를 가르칩니다.",
-          "저는 토요일마다 제니 씨에게 영어를 배웁니다.",
-          "저와 제니 씨는 서로 말을 가르쳐 줍니다.",
-          "제니 씨는 영국에서 왔습니다."
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "The writer learns English from Jenny and Jenny learns Korean from the writer, so they teach each other. Jenny teaches at a high school, the lessons are on Sundays, and she is from America."
-        }
-      }
-    ]
+  "questions": [
+   {
+    "id": "topik1-short-text-0007-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "저는 평일에 산에 갑니다.",
+     "저는 바다 사진을 많이 찍습니다.",
+     "저는 지난달에 친구들에게 사진을 보여 줬습니다.",
+     "저는 봄과 가을에 다른 사진을 찍습니다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The writer takes flowers in spring and autumn leaves in autumn, so the photos differ between the two seasons. The trips are at weekends and the showing is planned for next month."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0008",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "우리 옆집에는 미국에서 온 제니 씨가 삽니다. 제니 씨는 고등학교에서 영어를 가르칩니다. 저는 일요일마다 제니 씨에게 영어를 배웁니다. 그리고 제니 씨는 저에게 한국어를 배웁니다."
+    }
+   ]
   },
-  {
-    "id": "topik1-short-text-0009",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "지난 월요일 아침에 계단에서 넘어져서 다리를 다쳤습니다. 다리가 너무 아파서 걸을 수 없었습니다. 그래서 회사에 가지 않고 병원에 갔습니다. 지금은 조금 좋아졌지만 아직 오래 걸을 수 없습니다."
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "topik1-short-text-0009-1",
-        "stem": "내용과 같은 것은 무엇입니까?",
-        "choices": [
-          "저는 팔을 많이 다쳤습니다.",
-          "저는 다쳐서 회사를 쉬었습니다.",
-          "저는 지난 금요일에 다리를 다쳤습니다.",
-          "저는 지금 오래 걸을 수 있습니다."
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "The writer hurt a leg and went to hospital instead of work, so they missed work. It was the leg, not an arm, it happened on Monday, and the writer still cannot walk for long."
-        }
-      }
-    ]
+  "questions": [
+   {
+    "id": "topik1-short-text-0008-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "제니 씨는 중학교에서 영어를 가르칩니다.",
+     "저는 토요일마다 제니 씨에게 영어를 배웁니다.",
+     "저와 제니 씨는 서로 말을 가르쳐 줍니다.",
+     "제니 씨는 영국에서 왔습니다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "The writer learns English from Jenny and Jenny learns Korean from the writer, so they teach each other. Jenny teaches at a high school, the lessons are on Sundays, and she is from America."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0009",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "지난 월요일 아침에 계단에서 넘어져서 다리를 다쳤습니다. 다리가 너무 아파서 걸을 수 없었습니다. 그래서 회사에 가지 않고 병원에 갔습니다. 지금은 조금 좋아졌지만 아직 오래 걸을 수 없습니다."
+    }
+   ]
   },
-  {
-    "id": "topik1-short-text-0010",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "제 언니는 간호사입니다. 언니는 병원에서 밤에 일할 때가 많습니다. 그래서 낮에 자주 잡니다. 쉬는 날에는 저와 같이 영화를 봅니다."
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "topik1-short-text-0010-1",
-        "stem": "내용과 같은 것은 무엇입니까?",
-        "choices": [
-          "언니는 낮에 자는 날이 많습니다.",
-          "언니는 병원에서 일하는 의사입니다.",
-          "언니는 주로 낮에 병원에서 일합니다.",
-          "언니는 쉬는 날에 혼자 영화를 봅니다."
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "Because she often works nights, the sister often sleeps during the day. She is a nurse, not a doctor, and she watches films with the writer."
-        }
-      }
-    ]
+  "questions": [
+   {
+    "id": "topik1-short-text-0009-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "저는 팔을 많이 다쳤습니다.",
+     "저는 다쳐서 회사를 쉬었습니다.",
+     "저는 지난 금요일에 다리를 다쳤습니다.",
+     "저는 지금 오래 걸을 수 있습니다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "The writer hurt a leg and went to hospital instead of work, so they missed work. It was the leg, not an arm, it happened on Monday, and the writer still cannot walk for long."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0010",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "제 언니는 간호사입니다. 언니는 병원에서 밤에 일할 때가 많습니다. 그래서 낮에 자주 잡니다. 쉬는 날에는 저와 같이 영화를 봅니다."
+    }
+   ]
   },
-  {
-    "id": "topik1-short-text-0011",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "김 선생님은 중학교에서 음악을 가르치십니다. 선생님은 피아노를 아주 잘 치십니다. 수업 시간에는 피아노를 치면서 학생들과 같이 노래를 부르십니다. 학생들은 김 선생님의 수업을 좋아합니다."
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "topik1-short-text-0011-1",
-        "stem": "내용과 같은 것은 무엇입니까?",
-        "choices": [
-          "김 선생님은 초등학교 선생님이십니다.",
-          "김 선생님은 기타를 잘 치십니다.",
-          "학생들은 김 선생님의 수업을 싫어합니다.",
-          "김 선생님은 수업 때 학생들과 노래하십니다."
-        ],
-        "answer": 3,
-        "explanation": {
-          "en": "Mr Kim sings with his students in class. He teaches at a middle school, plays the piano, and the students like his class."
-        }
-      }
-    ]
+  "questions": [
+   {
+    "id": "topik1-short-text-0010-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "언니는 낮에 자는 날이 많습니다.",
+     "언니는 병원에서 일하는 의사입니다.",
+     "언니는 주로 낮에 병원에서 일합니다.",
+     "언니는 쉬는 날에 혼자 영화를 봅니다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Because she often works nights, the sister often sleeps during the day. She is a nurse, not a doctor, and she watches films with the writer."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0011",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "김 선생님은 중학교에서 음악을 가르치십니다. 선생님은 피아노를 아주 잘 치십니다. 수업 시간에는 피아노를 치면서 학생들과 같이 노래를 부르십니다. 학생들은 김 선생님의 수업을 좋아합니다."
+    }
+   ]
   },
-  {
-    "id": "topik1-short-text-0012",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "저는 지금 한국에서 혼자 살고 있습니다. 부모님은 베트남에 계십니다. 저는 한 달에 한 번 부모님께 편지를 씁니다. 어머니께서는 전화보다 편지를 더 좋아하십니다."
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "topik1-short-text-0012-1",
-        "stem": "내용과 같은 것은 무엇입니까?",
-        "choices": [
-          "저는 일주일에 한 번 편지를 씁니다.",
-          "부모님은 한국에 계십니다.",
-          "저는 부모님과 같이 살지 않습니다.",
-          "어머니께서는 편지보다 전화를 더 좋아하십니다."
-        ],
-        "answer": 2,
-        "explanation": {
-          "en": "The writer lives alone in Korea while the parents are in Vietnam. Letters go once a month, and the mother prefers letters to calls."
-        }
-      }
-    ]
+  "questions": [
+   {
+    "id": "topik1-short-text-0011-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "김 선생님은 초등학교 선생님이십니다.",
+     "김 선생님은 기타를 잘 치십니다.",
+     "학생들은 김 선생님의 수업을 싫어합니다.",
+     "김 선생님은 수업 때 학생들과 노래하십니다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "Mr Kim sings with his students in class. He teaches at a middle school, plays the piano, and the students like his class."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0012",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "저는 지금 한국에서 혼자 살고 있습니다. 부모님은 베트남에 계십니다. 저는 한 달에 한 번 부모님께 편지를 씁니다. 어머니께서는 전화보다 편지를 더 좋아하십니다."
+    }
+   ]
   },
-  {
-    "id": "topik1-short-text-0013",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "저는 어제 처음 치과에 갔습니다. 며칠 전부터 이가 아파서 밥을 잘 먹을 수 없었습니다. 의사 선생님은 30분쯤 제 이를 보셨습니다. 다음 주 화요일에 한 번 더 가야 합니다."
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "topik1-short-text-0013-1",
-        "stem": "내용과 같은 것은 무엇입니까?",
-        "choices": [
-          "저는 치과에 자주 갑니다.",
-          "의사 선생님은 한 시간쯤 이를 보셨습니다.",
-          "저는 다음 주 목요일에 치과에 갑니다.",
-          "저는 치과에 또 가야 합니다."
-        ],
-        "answer": 3,
-        "explanation": {
-          "en": "The writer must go back next Tuesday, so another visit is needed. It was the first visit, it took 30 minutes, and the next one is on Tuesday."
-        }
-      }
-    ]
+  "questions": [
+   {
+    "id": "topik1-short-text-0012-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "저는 일주일에 한 번 편지를 씁니다.",
+     "부모님은 한국에 계십니다.",
+     "저는 부모님과 같이 살지 않습니다.",
+     "어머니께서는 편지보다 전화를 더 좋아하십니다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "The writer lives alone in Korea while the parents are in Vietnam. Letters go once a month, and the mother prefers letters to calls."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0013",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "저는 어제 처음 치과에 갔습니다. 며칠 전부터 이가 아파서 밥을 잘 먹을 수 없었습니다. 의사 선생님은 30분쯤 제 이를 보셨습니다. 다음 주 화요일에 한 번 더 가야 합니다."
+    }
+   ]
   },
-  {
-    "id": "topik1-short-text-0014",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "저는 일요일마다 아버지와 배드민턴을 칩니다. 집 앞 공원에서 한 시간쯤 칩니다. 처음에는 아버지가 항상 이겼습니다. 그런데 요즘은 제가 자주 이깁니다."
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "topik1-short-text-0014-1",
-        "stem": "내용과 같은 것은 무엇입니까?",
-        "choices": [
-          "요즘은 아버지가 저에게 자주 집니다.",
-          "저는 토요일마다 배드민턴을 칩니다.",
-          "저는 체육관에서 배드민턴을 칩니다.",
-          "처음부터 제가 아버지를 자주 이겼습니다."
-        ],
-        "answer": 0,
-        "explanation": {
-          "en": "These days the father often loses to the writer (the writer often wins). They play on Sundays in the park, and at first the father always won."
-        }
-      }
-    ]
+  "questions": [
+   {
+    "id": "topik1-short-text-0013-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "저는 치과에 자주 갑니다.",
+     "의사 선생님은 한 시간쯤 이를 보셨습니다.",
+     "저는 다음 주 목요일에 치과에 갑니다.",
+     "저는 치과에 또 가야 합니다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The writer must go back next Tuesday, so another visit is needed. It was the first visit, it took 30 minutes, and the next one is on Tuesday."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0014",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "저는 일요일마다 아버지와 배드민턴을 칩니다. 집 앞 공원에서 한 시간쯤 칩니다. 처음에는 아버지가 항상 이겼습니다. 그런데 요즘은 제가 자주 이깁니다."
+    }
+   ]
   },
-  {
-    "id": "topik1-short-text-0015",
-    "section": "reading",
-    "type": "short-text",
-    "passage": {
-      "texts": [
-        {
-          "text": "우리 아버지는 매일 아침 6시에 일어나서 신문을 읽으십니다. 그리고 어머니와 같이 아침을 드십니다. 아버지 회사는 집에서 가까워서 걸어서 출근하십니다. 저녁에는 텔레비전으로 뉴스를 보십니다."
-        }
-      ]
-    },
-    "questions": [
-      {
-        "id": "topik1-short-text-0015-1",
-        "stem": "내용과 같은 것은 무엇입니까?",
-        "choices": [
-          "아버지는 저녁에 신문을 읽으십니다.",
-          "아버지는 회사에 걸어서 가십니다.",
-          "아버지는 혼자 아침을 드십니다.",
-          "아버지 회사는 집에서 멉니다."
-        ],
-        "answer": 1,
-        "explanation": {
-          "en": "The father's office is close, so he walks to work. He reads the paper in the morning, not the evening, and eats breakfast with the mother."
-        }
-      }
-    ]
-  }
+  "questions": [
+   {
+    "id": "topik1-short-text-0014-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "요즘은 아버지가 저에게 자주 집니다.",
+     "저는 토요일마다 배드민턴을 칩니다.",
+     "저는 체육관에서 배드민턴을 칩니다.",
+     "처음부터 제가 아버지를 자주 이겼습니다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "These days the father often loses to the writer (the writer often wins). They play on Sundays in the park, and at first the father always won."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0015",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "우리 아버지는 매일 아침 6시에 일어나서 신문을 읽으십니다. 그리고 어머니와 같이 아침을 드십니다. 아버지 회사는 집에서 가까워서 걸어서 출근하십니다. 저녁에는 텔레비전으로 뉴스를 보십니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-short-text-0015-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "아버지는 저녁에 신문을 읽으십니다.",
+     "아버지는 회사에 걸어서 가십니다.",
+     "아버지는 혼자 아침을 드십니다.",
+     "아버지 회사는 집에서 멉니다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "The father's office is close, so he walks to work. He reads the paper in the morning, not the evening, and eats breakfast with the mother."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0016",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "지영 씨는 매주 화요일 저녁에 요리 학원에 다닙니다. 학원에서는 한국 음식을 배웁니다. 지난주에는 김치전을 만들었습니다. 다음 주에는 떡볶이를 배울 겁니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-short-text-0016-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "지영 씨는 화요일 아침마다 요리 학원에 갑니다.",
+     "지영 씨는 지난주에 떡볶이를 만들었습니다.",
+     "지영 씨는 학원에서 중국 음식을 배웁니다.",
+     "지영 씨는 일주일에 한 번 요리를 배웁니다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "She goes every Tuesday evening, i.e. once a week; she made kimchi pancakes last week and will make tteokbokki next week."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0017",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "우리 할아버지는 올해 일흔 살이십니다. 할아버지는 매일 아침 일찍 동네 산에 올라가십니다. 그래서 아직도 아주 건강하십니다. 비가 오는 날에는 집에서 책을 읽으십니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-short-text-0017-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "할아버지는 올해 여든 살이십니다.",
+     "할아버지는 저녁마다 동네 산에 올라가십니다.",
+     "할아버지는 비가 오면 집에 계십니다.",
+     "할아버지는 요즘 건강이 나쁘십니다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "On rainy days grandfather reads at home; he is seventy, climbs in the morning and is healthy."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0018",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "저는 지난달부터 회사 근처 꽃집에서 꽃을 삽니다. 금요일마다 꽃을 조금 사서 책상 위에 둡니다. 꽃이 있으면 일할 때 기분이 좋습니다. 이번 주에는 노란 장미를 샀습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-short-text-0018-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "저는 회사 책상 위에 꽃을 둡니다.",
+     "저는 매일 꽃집에서 꽃을 삽니다.",
+     "저는 이번 주에 빨간 장미를 샀습니다.",
+     "저는 작년부터 꽃을 사기 시작했습니다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "The writer puts the flowers on the desk; they buy them on Fridays only, started last month and bought yellow roses."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0019",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "하루카 씨는 한국어 단어를 외우는 것이 어려웠습니다. 그래서 집에 있는 물건에 한국어 이름을 쓴 종이를 붙였습니다. 아침마다 그 종이를 보면서 단어를 소리 내어 읽습니다. 지금은 쉬운 단어는 거의 다 압니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-short-text-0019-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "하루카 씨는 집에 있는 물건으로 단어를 공부합니다.",
+     "하루카 씨는 학교 교실에 종이를 붙였습니다.",
+     "하루카 씨는 저녁마다 그 종이를 보면서 읽습니다.",
+     "하루카 씨는 지금도 쉬운 단어를 잘 모릅니다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "She learns words from paper labels on things at home. The labels are at home, not in a classroom, she reads them in the morning, and she now knows almost all easy words."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0020",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "우리 가족은 일요일 아침마다 같이 청소를 합니다. 아버지는 창문을 닦으시고 어머니는 부엌을 청소하십니다. 저는 제 방과 화장실을 청소합니다. 청소가 끝나면 같이 짜장면을 시켜 먹습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-short-text-0020-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "어머니께서 창문을 닦으십니다.",
+     "청소가 끝난 후에 가족이 같이 먹습니다.",
+     "저는 부엌을 청소합니다.",
+     "우리 가족은 토요일 아침마다 같이 청소합니다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "After cleaning they order jajangmyeon together; father does the windows, mother the kitchen, and it is on Sundays."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0021",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "카를로스 씨는 멕시코에서 온 대학생입니다. 카를로스 씨는 학교 기숙사에서 삽니다. 기숙사가 학교 안에 있어서 아침에 늦게 일어나도 괜찮습니다. 방은 작지만 기숙사 식당이 싸서 좋습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-short-text-0021-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "카를로스 씨는 스페인에서 왔습니다.",
+     "카를로스 씨가 사는 곳은 학교 안에 있습니다.",
+     "카를로스 씨의 방은 아주 넓습니다.",
+     "카를로스 씨는 아침마다 일찍 일어나야 합니다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "The dormitory he lives in is on campus; he is from Mexico, the room is small and he can get up late."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0022",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "수진 씨는 매일 아침 버스에서 영어 라디오를 듣습니다. 회사까지 40분 걸려서 시간이 많습니다. 처음에는 잘 못 들었지만 지금은 많이 들립니다. 내년에 일 때문에 미국에 갈 겁니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-short-text-0022-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "수진 씨는 지하철에서 라디오를 듣습니다.",
+     "수진 씨의 회사까지 20분 걸립니다.",
+     "수진 씨는 출근할 때 영어를 듣습니다.",
+     "수진 씨는 작년에 미국에 갔습니다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "She listens to English radio on the bus to work; it takes 40 minutes and the US trip is next year."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0023",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "어제는 동생의 초등학교 운동회였습니다. 동생은 달리기에서 1등을 했습니다. 어머니와 저는 동생을 보고 박수를 많이 쳤습니다. 운동회가 끝나고 우리는 같이 아이스크림을 먹었습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-short-text-0023-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "동생이 달리기에서 제일 빨랐습니다.",
+     "동생은 달리기에서 2등을 했습니다.",
+     "동생의 운동회는 오늘 있었습니다.",
+     "운동회 전에 아이스크림을 먹었습니다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Coming first (1등) means the brother was the fastest; sports day was yesterday and ice cream came afterwards."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0024",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "제 친구 올가 씨는 러시아 사람입니다. 올가 씨는 추운 날씨를 좋아합니다. 그래서 한국의 여름을 힘들어합니다. 여름에는 밖에 잘 나가지 않고 집에서 에어컨을 켜고 쉽니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-short-text-0024-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "올가 씨는 더운 날씨를 좋아합니다.",
+     "올가 씨는 중국에서 온 사람입니다.",
+     "올가 씨는 더운 날에 주로 집에 있습니다.",
+     "올가 씨는 여름에 밖에서 친구들과 자주 놉니다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "In summer Olga rarely goes out and rests at home; she likes cold weather and is Russian."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0025",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "저는 회사에서 점심을 먹은 후에 30분쯤 산책을 합니다. 회사 뒤에 작은 강이 있어서 강 옆을 걷습니다. 산책을 하면 오후에 잠이 오지 않습니다. 비가 오는 날에는 회사 안에서 계단을 걸어서 올라갑니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-short-text-0025-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "저는 점심을 먹기 전에 산책합니다.",
+     "회사 앞에 큰 강이 있습니다.",
+     "비가 오면 운동하지 않고 쉽니다.",
+     "저는 점심 식사 후에 걷습니다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The writer walks after lunch; the river is small and behind the office, and on rainy days they use the stairs."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0026",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "민지 씨는 고양이 두 마리를 키웁니다. 한 마리는 하얗고 한 마리는 까맣습니다. 민지 씨가 출근하면 고양이들은 낮에 계속 잡니다. 저녁에 민지 씨가 돌아오면 고양이들이 문 앞에서 기다립니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-short-text-0026-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "민지 씨는 개 두 마리를 키웁니다.",
+     "고양이들은 낮에 집에서 많이 놉니다.",
+     "두 고양이는 색깔이 서로 다릅니다.",
+     "민지 씨는 아침에 집에 돌아옵니다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "One cat is white and the other black; they sleep all day and Minji comes home in the evening."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0027",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "저는 고등학교 때 친구 세 명과 한 달에 한 번 만납니다. 우리는 모두 다른 도시에 삽니다. 그래서 만날 때마다 장소를 바꿉니다. 이번 달에는 대전에서 만났습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-short-text-0027-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "친구들과 만나는 곳은 매번 다릅니다.",
+     "친구들과 일주일에 한 번 만납니다.",
+     "친구들은 모두 같은 도시에 살고 있습니다.",
+     "우리는 대학교 때 만난 친구입니다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "They change the meeting place each time; they meet monthly, live in different cities and are high-school friends."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0028",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "왕밍 씨는 중국 식당의 요리사입니다. 왕밍 씨가 일하는 식당은 월요일에 쉽니다. 쉬는 날에는 다른 식당에 가서 음식을 먹어 봅니다. 맛있는 음식이 있으면 집에서 만들어 봅니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-short-text-0028-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "왕밍 씨는 일본 식당에서 일합니다.",
+     "왕밍 씨의 식당은 일요일에 쉽니다.",
+     "왕밍 씨는 쉬는 날에 집에만 있습니다.",
+     "왕밍 씨는 월요일에 일하지 않습니다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The restaurant is closed on Mondays, so he does not work then; on his day off he goes out to other restaurants."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0029",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "우리 동네에는 오래된 서점이 있습니다. 주인 할아버지는 40년 동안 이 서점을 하셨습니다. 할아버지는 손님에게 맞는 책을 잘 골라 주십니다. 저는 한 달에 두 번쯤 이 서점에 갑니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-short-text-0029-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "이 서점은 얼마 전에 새로 생겼습니다.",
+     "저는 일주일에 두 번 서점에 갑니다.",
+     "할아버지가 손님에게 책을 골라 주십니다.",
+     "서점 주인은 젊은 사람입니다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "The old owner finds books that suit each customer; the shop is old, the owner elderly and the writer goes twice a month."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0030",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "리사 씨는 독일에서 온 회사원입니다. 리사 씨는 전에 김을 못 먹었습니다. 그런데 한국에 온 후에 조금씩 먹어 보았습니다. 지금은 김을 아주 잘 먹고, 김밥을 제일 좋아합니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-short-text-0030-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "리사 씨는 프랑스에서 온 회사원입니다.",
+     "리사 씨는 지금 김을 먹을 수 있습니다.",
+     "리사 씨는 처음부터 김을 아주 잘 먹었습니다.",
+     "리사 씨는 떡볶이를 제일 좋아합니다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "Lisa now eats 김 very well, so she can eat it now; at first she could not, she is from Germany, and she likes gimbap best."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0031",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "저는 토요일마다 동네 도서관에서 일을 돕습니다. 돈은 받지 않습니다. 사람들이 돌려준 책을 다시 책장에 넣습니다. 일이 끝나면 읽고 싶은 책을 빌려서 집에 옵니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-short-text-0031-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "저는 일요일마다 도서관에서 일합니다.",
+     "저는 도서관 일을 하고 돈을 받습니다.",
+     "저는 책을 빌려서 도서관에서 읽습니다.",
+     "저는 일이 끝난 후에 책을 빌립니다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The writer borrows a book when the work is finished. The work is on Saturdays, unpaid, and the borrowed books are taken home."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0032",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "저는 어제 친구와 같이 볼링장에 갔습니다. 저는 볼링이 처음이라서 공이 자꾸 옆으로 갔습니다. 친구는 볼링을 잘해서 저에게 가르쳐 주었습니다. 세 번째 게임에서는 점수가 조금 좋아졌습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-short-text-0032-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "저는 어제 처음으로 볼링을 쳤습니다.",
+     "저는 혼자 볼링장에 갔습니다.",
+     "친구도 볼링을 잘 못 칩니다.",
+     "첫 번째 게임 점수가 가장 좋았습니다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "It was the writer's first time bowling; the friend went too, bowls well, and the score improved in the third game."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0033",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "우리 어머니는 은행에서 30년 동안 일하시고 작년에 그만두셨습니다. 요즘은 문화 센터에서 중국어를 배우십니다. 내년에 아버지와 같이 중국에 여행을 가실 겁니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-short-text-0033-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "어머니께서는 요즘 주민 센터에서 일본어를 배우십니다.",
+     "어머니께서는 지금 은행에 다니지 않으십니다.",
+     "어머니께서는 혼자 여행을 가실 겁니다.",
+     "어머니께서는 은행에서 10년 일하셨습니다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "Mother left the bank last year; she studies Chinese, will travel with father, and worked there 30 years."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0034",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "엠마 씨는 주말마다 집에서 빵을 만듭니다. 월요일에는 그 빵을 회사에 가지고 가서 사람들과 나눠 먹습니다. 사람들은 엠마 씨의 초콜릿 빵을 제일 좋아합니다. 엠마 씨는 나중에 작은 빵집을 하고 싶어 합니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-short-text-0034-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "엠마 씨는 회사 사람들과 빵을 같이 먹습니다.",
+     "엠마 씨는 주말마다 빵집에서 빵을 삽니다.",
+     "사람들은 엠마 씨의 치즈 빵을 제일 좋아합니다.",
+     "엠마 씨는 지금 작은 빵집을 하고 있습니다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Emma shares her bread with colleagues on Mondays; she bakes it herself, the chocolate bread is the favourite, and the bakery is only a future wish."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0035",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "저는 지난주에 감기에 걸렸습니다. 열이 나고 목이 아파서 사흘 동안 학교에 못 갔습니다. 그때 같이 사는 친구가 저에게 죽을 끓여 주었습니다. 지금은 다 나아서 오늘부터 다시 학교에 갑니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-short-text-0035-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "저는 감기 때문에 일주일 동안 학교에 못 갔습니다.",
+     "제가 같이 사는 친구에게 죽을 끓여 주었습니다.",
+     "저는 아직 감기가 다 낫지 않았습니다.",
+     "저는 감기 때문에 학교를 며칠 쉬었습니다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The writer missed three days of school; the flatmate made the porridge and the writer is now well."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0036",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "박 부장님은 우리 회사에서 가장 일찍 출근하십니다. 매일 아침 7시에 회사 체육관에서 운동을 하십니다. 그리고 8시 반부터 일을 시작하십니다. 저녁에는 6시에 퇴근하십니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-short-text-0036-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "박 부장님은 회사에 가장 늦게 오십니다.",
+     "박 부장님은 일을 시작하기 전에 운동하십니다.",
+     "박 부장님은 저녁 7시에 퇴근하십니다.",
+     "박 부장님은 9시부터 일을 하십니다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "He exercises at 7 and starts work at 8:30, so exercise comes first; he arrives earliest and leaves at 6, not 7."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0037",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "제 여동생은 어릴 때 개를 무서워했습니다. 큰 개 때문에 많이 놀란 적이 있기 때문입니다. 그런데 작년에 우리 집에 작은 강아지가 왔습니다. 지금은 동생이 그 강아지와 제일 잘 놉니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-short-text-0037-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "동생은 어릴 때부터 개를 아주 좋아했습니다.",
+     "동생은 지금 강아지를 무서워하지 않습니다.",
+     "강아지는 올해 우리 집에 왔습니다.",
+     "우리 집 강아지는 아주 큽니다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "The sister now plays with the puppy best of all, so she is no longer afraid; the puppy is small and came last year."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0038",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "안나 씨는 매달 마지막 토요일에 친구들과 책 모임을 합니다. 한 달 동안 모두 같은 책을 읽고 모여서 이야기합니다. 이번 달 책은 짧은 소설이었습니다. 다음 모임은 안나 씨 집에서 합니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-short-text-0038-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "모임 사람들은 한 달 동안 서로 다른 책을 읽습니다.",
+     "모임은 매달 첫째 토요일에 있습니다.",
+     "다음 모임은 학교 앞 카페에서 합니다.",
+     "안나 씨는 한 달에 한 번 책 모임에 갑니다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The club meets on the last Saturday of every month; everyone reads the same book and the next meeting is at Anna's home."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0039",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "저는 어제 한국에서 처음 택시를 탔습니다. 주소를 한국어로 말하기 어려워서 휴대폰으로 지도를 보여 드렸습니다. 기사님은 친절하게 웃으셨습니다. 집까지 15분쯤 걸렸고 9,000원이 나왔습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-short-text-0039-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "저는 한국에서 택시를 자주 탔습니다.",
+     "저는 기사님께 지도를 보여 드렸습니다.",
+     "집까지 택시로 30분쯤 걸렸습니다.",
+     "택시 요금이 만 원보다 많았습니다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "The writer showed the driver a map on the phone; it was the first ride, took 15 minutes and cost 9,000 won."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0040",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "우리 할머니는 시골에서 사과나무를 키우십니다. 가을이 되면 우리 가족은 할머니 댁에 가서 사과 따는 일을 돕습니다. 사과가 아주 많아서 이틀 동안 일합니다. 집에 올 때는 사과를 한 상자 가지고 옵니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-short-text-0040-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "할머니께서는 도시에 있는 아파트에 사십니다.",
+     "사과는 하루에 다 딸 수 있습니다.",
+     "우리 가족은 가을에 할머니를 도와드립니다.",
+     "우리 가족은 봄에 사과를 땁니다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "The family picks apples at grandmother's in autumn; she lives in the countryside and picking takes two days."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0041",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "마크 씨는 사진관에서 일합니다. 마크 씨는 주로 아이들 사진을 찍습니다. 아이들이 잘 웃지 않으면 장난감을 보여 줍니다. 그러면 아이들이 웃어서 사진이 예쁘게 나옵니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-short-text-0041-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "마크 씨는 주로 어른들 사진을 찍습니다.",
+     "마크 씨는 주로 학교에서 사진을 찍습니다.",
+     "마크 씨는 사진을 찍을 때 장난감을 씁니다.",
+     "아이들은 장난감을 보면 많이 웁니다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "Mark shows toys to make children smile; he mainly photographs children and works at a photo studio, not at a school."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0042",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "저는 매일 밤 자기 전에 다음 날 입을 옷을 준비합니다. 아침에 옷을 고르면 시간이 오래 걸리기 때문입니다. 그래서 아침에는 밥을 먹을 시간도 있습니다. 오늘은 파란 바지를 입었습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-short-text-0042-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "저는 아침을 먹을 시간이 없습니다.",
+     "저는 오늘 하얀 바지를 입었습니다.",
+     "저는 아침에 입을 옷을 고릅니다.",
+     "저는 입을 옷을 전날 밤에 정합니다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The writer chooses clothes the night before, which leaves time for breakfast; today's trousers are blue."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0043",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "유나 씨는 주말에 집에서 동생들과 같이 있습니다. 부모님께서 주말에도 가게에서 일하시기 때문입니다. 유나 씨는 동생들에게 점심을 만들어 주고 숙제도 도와줍니다. 일요일 저녁에는 가족이 다 같이 밖에서 저녁을 먹습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-short-text-0043-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "유나 씨는 주말에 가게에서 일합니다.",
+     "부모님께서 주말에 동생들의 숙제를 도와주십니다.",
+     "유나 씨의 부모님은 주말에도 일하십니다.",
+     "토요일 저녁에 가족이 밖에서 식사합니다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "Her parents work at the shop even at weekends while Yuna stays at home with her siblings; she helps with the homework and the family eats out on Sunday."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0044",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "저는 오늘 처음으로 한국 은행에서 통장을 만들었습니다. 여권을 가지고 갔습니다. 은행 직원이 영어로 설명해 줘서 쉬웠습니다. 모두 30분쯤 걸렸습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-short-text-0044-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "은행 직원이 영어로 이야기해 주었습니다.",
+     "저는 한국 은행에 자주 갔습니다.",
+     "저는 여권을 집에 두고 갔습니다.",
+     "통장을 만들 때 모두 한 시간쯤 걸렸습니다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "The clerk explained in English; it was the first visit, the passport was brought and it took 30 minutes."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0045",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "하산 씨는 시장에서 과일 가게를 합니다. 아침 6시에 가게 문을 엽니다. 자주 오는 손님에게는 과일을 하나씩 더 줍니다. 그래서 하산 씨 가게에는 항상 손님이 많습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-short-text-0045-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "하산 씨 가게에 사람들이 많이 옵니다.",
+     "하산 씨는 시장에서 채소 가게를 합니다.",
+     "하산 씨는 아침 9시에 문을 엽니다.",
+     "하산 씨는 손님에게 과일을 두 개씩 더 줍니다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Many people come to the shop (the text says it always has many customers); it sells fruit, opens at 6, and regular customers get one extra piece, not two."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0046",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "어제는 어머니의 생신이었습니다. 저와 오빠는 돈을 모아서 어머니께 제주도 비행기 표를 두 장 선물했습니다. 어머니는 다음 달에 아버지와 같이 제주도에 가십니다. 어머니는 기뻐서 우셨습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-short-text-0046-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "부모님은 어제 제주도에 가셨습니다.",
+     "저와 오빠가 같이 선물을 준비했습니다.",
+     "저는 혼자 돈을 모아서 부모님 선물을 샀습니다.",
+     "아버지는 기뻐서 우셨습니다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "The writer and her brother saved together for the gift; the trip is next month and it was mother who cried."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0047",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "박 아저씨는 우리 아파트에서 일하십니다. 아저씨는 아침마다 아파트 앞을 깨끗하게 청소하십니다. 아이들이 학교에 갈 때는 길을 건너는 것을 도와주십니다. 그래서 아파트 사람들은 모두 아저씨를 좋아합니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-short-text-0047-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "아저씨는 저녁마다 아파트 앞을 깨끗하게 청소하십니다.",
+     "아파트 사람들은 아저씨를 잘 모릅니다.",
+     "아저씨는 학교 앞에서 일하십니다.",
+     "아저씨는 학교에 가는 아이들을 도와주십니다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "He helps children cross the road on their way to school; he cleans in the morning and works at the apartment."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-short-text-0048",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "지난 금요일에 우리 회사에 새 직원이 왔습니다. 이름은 최서연 씨이고 디자인 팀에서 일합니다. 서연 씨는 회사 근처에 살아서 걸어서 출근합니다. 오늘 점심시간에 저와 같이 회사 앞 국숫집에 갔습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-short-text-0048-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "서연 씨는 지난 월요일에 회사에 처음 왔습니다.",
+     "서연 씨는 버스를 타고 출근합니다.",
+     "저는 오늘 서연 씨와 저녁을 먹었습니다.",
+     "서연 씨는 회사에서 가까운 곳에 삽니다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "Seoyeon lives near the office and walks to work; she started last Friday and they had lunch, not dinner."
+    }
+   }
+  ]
+ }
 ]
