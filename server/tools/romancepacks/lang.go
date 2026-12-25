@@ -57,6 +57,8 @@ type language struct {
 	PronounPrefixes []string
 	// FillOtherColumn is the column of fill-checks-<code>.tsv that lists the meanings to label as the other variety.
 	FillOtherColumn string
+	// Elide writes an article before a word where they join (French l'arbre); nil writes them with a space.
+	Elide func(article, word string) string
 	// HistoricPast reports that the past tagged "historic" (French passé simple) is the table's preterite.
 	HistoricPast bool
 }

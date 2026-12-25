@@ -553,17 +553,26 @@ func (lx *lexicon) addGerman(e kEntry) {
 	default:
 		target = cands[0]
 		guessed := true
-		// A noun's gender tells homographs apart (le livre "Buch", la livre "Pfund"), else an IPA only one of them has.
+		// A noun's gender tells homographs apart (le livre "Buch", la livre "Pfund"), else an IPA only one of them has;
+		// with several of the page's gender, only they are candidates.
 		if g := germanGender(e.Tags); pos == "noun" && g != "" {
-			if c := lx.only(cands, func(l *lemma) bool { gl, _ := lx.lang.entryGender(l.entry); return gl == g }); c != nil {
-				target, guessed = c, false
+			same := slices.DeleteFunc(slices.Clone(cands), func(l *lemma) bool { gl, _ := lx.lang.entryGender(l.entry); return gl != g })
+			switch len(same) {
+			case 0:
+			case 1:
+				target, guessed = same[0], false
 				lx.st.deByGender++
+			default:
+				cands, target = same, same[0]
 			}
 		}
 		for _, s := range e.Sounds {
 			ipa := bareIPA(s.IPA)
-			if !guessed || ipa == "" {
+			if !guessed {
 				break
+			}
+			if ipa == "" {
+				continue
 			}
 			if c := lx.only(cands, func(l *lemma) bool {
 				return slices.ContainsFunc(l.ipa, func(x string) bool { return bareIPA(x) == ipa })

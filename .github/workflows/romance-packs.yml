@@ -66,7 +66,7 @@ jobs:
             *) echo "::error::unknown language '$lang' (label '$LABEL'): want fr or it"; exit 1 ;;
           esac
           # Stop before gigabytes of downloads when the tool has no settings file for the language yet.
-          if ! grep -qs "Code: \"$lang\"" server/tools/romancepacks/lang_*.go; then
+          if ! grep -qsE "Code:[[:space:]]+\"$lang\"" server/tools/romancepacks/lang_*.go; then
             echo "::error::server/tools/romancepacks registers no language $lang (no lang_$lang.go)"
             exit 1
           fi

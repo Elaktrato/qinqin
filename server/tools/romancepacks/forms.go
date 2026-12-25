@@ -131,10 +131,6 @@ func (lg *language) verbForms(forms []kForm, st *tableStats) []formRow {
 			return
 		}
 		combined := slices.Contains(f.Tags, "combined-form")
-		if pronominal && !combined && slices.Contains(f.Tags, "infinitive") && !strings.HasSuffix(form, "se") {
-			// The pronominal table's infinitive with a person (Spanish hablarme): a combined form.
-			combined = true
-		}
 		tags := lg.slotTags(f.Tags)
 		if tags == nil || pronominal && !combined && tags[0] != gVerb && tags[0] != gInfinitive && tags[0] != gGerund {
 			return

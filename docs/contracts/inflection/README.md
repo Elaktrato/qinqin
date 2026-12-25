@@ -62,8 +62,8 @@ The French writer (`fr-words`, `server/tools/romancepacks --language fr`; the Fr
 `imperfect-subjunctive` with the persons the source gives (an impersonal verb's pleut, pleuvent: the other cells stay
 empty); the imperative with the persons the source gives (`2s`, `1p`, `2p`); `gerund` (the present participle,
 *parlant*); the masculine singular past participle; and `auxiliary`, the auxiliary of the compound tenses (`avoir` or
-`être`, from the source's compound infinitive). A pronominal verb's forms are written without their object pronoun
-(*s'absenter*: `absente`, never `m'absente`). Forms with a space (compound tenses), transcriptions among the source's
+`être`, from the source's compound infinitive). A pronominal verb's forms are written without the object pronoun before
+them (*s'absenter*: `absente`, never `m'absente`); its imperative keeps the pronoun after it (`absente-toi`). Forms with a space (compound tenses), transcriptions among the source's
 forms and forms of the other regions only are not tabled. The grammar is the Portuguese shape: `gender` `common` for
 one form of both genders (le/la élève). Another spelling's entry (`spelling`) has no tables; one as correct as its
 headword's (no `variety`) keeps its own forms in `fr-forms`.

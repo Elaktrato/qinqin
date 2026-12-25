@@ -174,6 +174,7 @@ func TestWordsAndTables(t *testing.T) {
 	for key, want := range map[string]string{
 		"bonjour|interjection": "/bɔ̃.ʒuʁ/", // the untagged phonemic line, not France's narrow [bõ.ʒuə̯ʁ] nor Quebec's
 		"char|noun":            "/ʃaʁ/",     // not Quebec's /ʃɑʁ/
+		"le|article":           "/lə/",      // not the line tagged Paris, /lø/
 		"taco|noun":            "[tako]",    // a word only German Wiktionary has: its IPA
 	} {
 		if got := ipa(key); got != want {
@@ -417,6 +418,25 @@ func TestTenseOf(t *testing.T) {
 		if got := french.tenseOf(c.tags); got != c.want {
 			t.Errorf("tenseOf(%v) = %q, want %q", c.tags, got, c.want)
 		}
+	}
+}
+
+func TestRegionNamed(t *testing.T) {
+	for gloss, want := range map[string]bool{
+		"(North America) car":                     true,
+		"(Quebec, colloquial) car":                true,
+		"(slang, vulgar, usually imperative) go!": false, // "us" inside usually is no region
+		"(comparison) more":                       false,
+	} {
+		if got := french.regionNamed(gloss); got != want {
+			t.Errorf("regionNamed(%q) = %v, want %v", gloss, got, want)
+		}
+	}
+	if got := frenchArticle("le", "arbre"); got != "l'arbre" {
+		t.Errorf("frenchArticle(le, arbre) = %q", got)
+	}
+	if got := frenchArticle("la", "table"); got != "la table" {
+		t.Errorf("frenchArticle(la, table) = %q", got)
 	}
 }
 

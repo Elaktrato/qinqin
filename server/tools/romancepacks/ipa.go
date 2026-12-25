@@ -17,7 +17,7 @@ type ipaStats struct {
 // the reading is the first phonemic transcription (/…/) that no tag gives to the other regions, one tagged with the
 // taught variety as a whole coming before an untagged one; only without any, the first phonetic one ([…]; bonjour's
 // narrow [bõ.ʒuə̯ʁ] tagged France gives way to the untagged /bɔ̃.ʒuʁ/). A transcription
-// of one region of the taught variety (Toulouse) or one tagged dialectal is left out. One reading: the others are
+// of one region of the taught variety (Paris, Toulouse, Southern France) or one tagged dialectal is left out. One reading: the others are
 // other accents.
 func (l *language) taughtIPA(sounds []kSound, st *ipaStats) []string {
 	var taught, plain []string
@@ -70,10 +70,15 @@ func (l *language) taughtIPA(sounds []kSound, st *ipaStats) []string {
 // regionalSound reports whether a pronunciation's tags give it to one region of the taught variety, or call it
 // dialectal, rather than to the variety as a whole.
 func (l *language) regionalSound(tags []string) bool {
+	taught := slices.ContainsFunc(tags, func(t string) bool { return slices.Contains(l.TaughtTags, t) })
 	return slices.ContainsFunc(tags, func(t string) bool {
-		return t == "dialectal" || (slices.Contains(l.TaughtTags, t) && !slices.Contains(l.MainTags, t))
+		return t == "dialectal" || (slices.Contains(l.TaughtTags, t) && !slices.Contains(l.MainTags, t)) ||
+			taught && slices.Contains(directionTags, t) // jaune: "France, Southern" /ʒɔn/
 	})
 }
+
+// directionTags qualify a region tag to a part of it (Southern France).
+var directionTags = []string{"Southern", "Northern", "Western", "Eastern", "South", "North", "West", "East"}
 
 // bareIPA is a transcription without its slashes or brackets, syllable dots, spaces, stress marks and the liaison
 // and length marks, to compare two editions' transcriptions of one word (German Wiktionary's are mostly phonemic).

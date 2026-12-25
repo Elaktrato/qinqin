@@ -151,8 +151,11 @@ func (l *language) regionNamed(gloss string) bool {
 	if slices.ContainsFunc(slices.Concat(l.TaughtWords, l.OtherWords), func(w string) bool { return strings.Contains(lb, w) }) {
 		return true
 	}
+	parts := strings.FieldsFunc(lb, func(r rune) bool { return r == ',' || r == ';' })
 	return slices.ContainsFunc(slices.Concat(l.TaughtTags, l.OtherTags), func(t string) bool {
-		return strings.Contains(lb, strings.ToLower(strings.ReplaceAll(t, "-", " ")))
+		name := strings.ToLower(strings.ReplaceAll(t, "-", " "))
+		// A whole label part ("US", "North America"), never a substring ("usually").
+		return slices.ContainsFunc(parts, func(w string) bool { return strings.TrimSpace(w) == name })
 	})
 }
 

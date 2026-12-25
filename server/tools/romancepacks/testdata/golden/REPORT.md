@@ -10,7 +10,7 @@
 - form pages (the form index's): 6, of which entries too (pronoun forms, female nouns, comparatives): 1; English pages with meanings: 33
 - other-spelling pages: 5 (alternative spelling 1, common 2, misspelling 1, post-1990 spelling 1)
 - other spellings linked to a headword: 2; to one the extract lacks (kept as entries with their line): 0; misspellings left out: 1
-- sense labels read: de common 18, en FR 1, en common 99, en regional 12
+- sense labels read: de common 18, en common 100, en regional 12
 - German pages: joined to an entry 9 (by gender among homographs 2, by IPA 0), new entries 2, without a meaning 0
 
 ## fr-words
@@ -18,7 +18,7 @@
 - entries: 38 (common 35, common (a spelling) 2, regional 1); keys over 100 characters left out: 0
 - IPA of France: 36 entries; only a regional pronunciation (none written): 0; none: 0
 - grammar: 36; conjugations: 7 (with their auxiliary: 7)
-- tenses with fewer than six persons (kept, the cells empty): 7; regional forms left out of the tables: 0; verb forms with a space left out: 0; later tables read only for the form index: 1; one-word forms with pronouns indexed: 1
+- tenses with fewer than six persons (kept, the cells empty): 7; regional forms left out of the tables: 0; verb forms with a space left out: 0; later tables read only for the form index: 1; one-word forms with pronouns indexed: 0
 - form tags read (the most common): verb|conditional,plural,third-person 7; verb|conditional,singular,third-person 7; verb|future,indicative,plural,third-person 7; verb|future,indicative,singular,third-person 7; verb|gerund,participle,present 7; verb|historic,indicative,past,plural,third-person 7; verb|historic,indicative,past,singular,third-person 7; verb|imperfect,indicative,plural,third-person 7; verb|imperfect,indicative,singular,third-person 7; verb|imperfect,plural,subjunctive,third-person 7; verb|imperfect,singular,subjunctive,third-person 7; verb|indicative,plural,present,third-person 7; verb|indicative,present,singular,third-person 7; verb|participle,past 7; verb|plural,present,subjunctive,third-person 7; verb|present,singular,subjunctive,third-person 7; verb|conditional,first-person,plural 6; verb|conditional,first-person,singular 6; verb|conditional,plural,second-person 6; verb|conditional,second-person,singular 6; verb|first-person,future,indicative,plural 6; verb|first-person,future,indicative,singular 6; verb|first-person,historic,indicative,past,plural 6; verb|first-person,historic,indicative,past,singular 6; verb|first-person,imperative,plural 6; verb|first-person,imperfect,indicative,plural 6; verb|first-person,imperfect,indicative,singular 6; verb|first-person,imperfect,plural,subjunctive 6; verb|first-person,imperfect,singular,subjunctive 6; verb|first-person,indicative,plural,present 6
 
 ## enwiktionary-fr-en

@@ -1,6 +1,10 @@
 package main
 
-import "regexp"
+import (
+	"regexp"
+	"strings"
+	"unicode"
+)
 
 // French: the French of France is taught; the words and senses of Quebec, Canada, Louisiana, Belgium,
 // Switzerland and Africa are kept and labelled.
@@ -10,9 +14,10 @@ var french = register(&language{
 	DewiktURL: "https://kaikki.org/dewiktionary/Französisch/",
 
 	Taught: "FR", Other: "regional", TaughtName: "France", OtherName: "regional",
-	TaughtTags: []string{"France", "Paris", "Europe", "Alsace", "Lorraine", "Normandy", "Picardy", "Lyon", "Toulouse",
+	TaughtTags: []string{"France", "Paris", "Alsace", "Lorraine", "Normandy", "Picardy", "Lyon", "Toulouse",
 		"Savoie", "Southern-France", "Northern-France", "Brittany", "Provence", "Marseille", "Corsica"},
-	MainTags: []string{"France", "Paris", "Europe"},
+	// A pronunciation tagged Paris or one region of France is that place's (le: /lø/), not the standard.
+	MainTags: []string{"France"},
 	OtherTags: []string{"Quebec", "Western-Quebec", "Canada", "Canadian", "Canadian-French", "Acadia", "Acadian", "Louisiana",
 		"North-America", "New-England", "Newfoundland", "Ontario", "Montreal", "US", "Belgium", "Wallonia", "Brussels",
 		"Switzerland", "Valais", "Fribourg", "Geneva", "Vaud", "Luxembourg", "Africa", "Southern-Africa", "West-Africa",
@@ -20,7 +25,9 @@ var french = register(&language{
 		"Madagascar", "Mauritius", "Reunion", "Antilles", "Haiti", "Guadeloupe", "Martinique", "French-Guiana", "Guyana",
 		"New-Caledonia", "Vietnam", "Lebanon"},
 	GeneralOther: []string{"North-America"},
-	TaughtWords:  []string{"frankreich", "france", "europ"},
+	// "Europe" (France, Belgium and Switzerland together) is no region of either: a sense tagged with it stays common
+	// and keeps its label.
+	TaughtWords: []string{"frankreich", "france"},
 	OtherWords: []string{"kanada", "canada", "québec", "quebec", "louisian", "akadi", "acadi", "belgi", "schweiz", "switzerland",
 		"swiss", "luxemb", "afrika", "africa", "maghreb", "marokk", "morocc", "algeri", "tunesi", "tunisia", "senegal",
 		"kongo", "congo", "ruanda", "rwanda", "antill", "haiti", "réunion", "reunion", "neukaledon", "new caledonia"},
@@ -46,4 +53,15 @@ var french = register(&language{
 	HistoricPast:     true,
 	PronounPrefixes:  []string{"me ", "te ", "se ", "nous ", "vous ", "m'", "t'", "s'", "m’", "t’", "s’"},
 	FillOtherColumn:  "regional",
+	Elide:            frenchArticle,
 })
+
+// frenchArticle is le or la before a word, elided before a vowel or an h (l'arbre, l'heure; an aspirated h, le
+// héros, is not told apart: the source gives no mark).
+func frenchArticle(article, word string) string {
+	r := []rune(strings.ToLower(word))
+	if (article == "le" || article == "la") && len(r) > 0 && (strings.ContainsRune("aàâeéèêëiîïoôuùûüyœæh", r[0]) || !unicode.IsLetter(r[0])) {
+		return "l'" + word
+	}
+	return article + " " + word
+}
