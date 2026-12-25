@@ -23,6 +23,12 @@ vi.mock('./dom', async (orig) => ({
 	highlightSpan: () => ({ p: 0, start: 2, end: 3, clamped: false })
 }));
 
+const server = vi.hoisted(() => ({ pending: null as Promise<unknown> | null }));
+vi.mock('#lib/api/lookup.ts', async (orig) => ({
+	...(await orig<typeof import('#lib/api/lookup.ts')>()),
+	lookupAt: async () => (server.pending ? await server.pending : [])
+}));
+
 import { LookupController } from './useLookup.svelte';
 
 let ctl: LookupController;
@@ -54,6 +60,7 @@ beforeEach(() => {
 	clock = 1000;
 	layout.gone = false;
 	outside.on = false;
+	server.pending = null;
 	document.body.innerHTML = `<div id="text"><p data-p="0"><span data-r="0">私は水<rt>みず</rt></span></p></div>`;
 	container = document.getElementById('text')!;
 	ctl = new LookupController({
@@ -195,6 +202,20 @@ describe('a touch selection', () => {
 		expect(document.activeElement).toBe(container.querySelector('[data-p]'));
 		expect(ctl.picked).toBeNull();
 		expect(window.getSelection()?.isCollapsed).toBe(true);
+	});
+});
+
+describe('a touch selection while a tap lookup is on its way', () => {
+	it('keeps the bar: the late lookup opens nothing', async () => {
+		let answer!: (r: LookupResult[]) => void;
+		server.pending = new Promise((resolve) => (answer = resolve));
+		const opening = ctl.openAt(0, 2);
+		press('touch');
+		await select();
+		answer([{ entryId: 5, term: '水', matched: '水', start: 2, end: 3 } as unknown as LookupResult]);
+		await opening;
+		expect(ctl.info).toBeNull();
+		expect(ctl.picked).not.toBeNull();
 	});
 });
 

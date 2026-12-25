@@ -601,7 +601,7 @@ export class LookupController implements PopupHost {
 	 */
 	keepWordAbove(sheetTop: number): void {
 		// The selection bar's selection likewise stays above the bar.
-		const span = this.info?.mode === 'selection' ? this.#selectionSpan : (this.picked?.span ?? null);
+		const span = this.info?.mode === 'selection' ? this.#selectionSpan : untrack(() => this.picked?.span ?? null);
 		const range = span && this.#rangeOf(span);
 		if (!range) return;
 		const scroller = this.#word?.isConnected ? scrollParent(this.#word) : null;
@@ -677,7 +677,7 @@ export class LookupController implements PopupHost {
 		}
 		if (this.#touchSelecting) {
 			// A finger selects to copy as often as to look up: the page stays selected, the bar offers both.
-			if (this.info) this.close();
+			this.close(); // a tap's lookup still on its way must not open over the bar
 			this.#word = paragraphElement(container, span.p);
 			this.selectedSpan = forHighlight;
 			this.picked = { span, target, paragraph: text, copy: copyTextOf(selection.getRangeAt(0)) };
