@@ -2007,7 +2007,8 @@ and senses labelled Tuscany, Northern, Southern, Switzerland and other regions a
 the norm. The Spanish rules apply: one language pair per dictionary pack (it→en or it→de), shared data in language-only
 `it-*` packs, every licence read again from the source's own page when the packs are built. The packs are built by
 `server/tools/romancepacks --language it` (shared with French), then the frequency, levels and Tatoeba sentence packs in
-the same `romance-packs` run; nothing is pinned yet.
+the same `romance-packs` run. The eight packs are pinned on the `data-2026-12-25` release (romance-packs run
+51819819933, kaikki extracts and Tatoeba exports of 2026-12-25).
 
 **Sources surveyed (2026-12-25)**
 
