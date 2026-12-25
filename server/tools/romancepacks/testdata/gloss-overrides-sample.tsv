@@ -1,0 +1,6 @@
+# Sample gloss overrides for the golden build.
+lang	key	gloss	new	reason
+en	pognon|noun	(colloquial) dough, dosh, bread (money)	(slang) dough, dosh, cash (money)	test: a register label
+de	livre|noun	Buch	-	test: a removal
+de	livre|noun	+	Buch, das	test: added first
+en	chien|noun	no such gloss	dog	test: finds no gloss

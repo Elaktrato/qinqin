@@ -39,7 +39,8 @@
 //      server/internal/starter/sets, the counters table under server/internal/counters/table, the look-alike sets
 //      under apps/web/src/lib/features/practice/lookAlikes/data, the grammar drills' data under
 //      apps/web/src/lib/features/practice/grammarData, the sound pairs under
-//      apps/web/src/lib/features/practice/soundPairs and the JLPT word lists
+//      apps/web/src/lib/features/practice/soundPairs, the similar words under
+//      apps/web/src/lib/features/practice/similarWords and the JLPT word lists
 //      under scripts/jlpt-words) state license "CC-BY-SA-4.0" (Starter lists also carry
 //      the credit) and have a NOTICE beside them; there is no CC0 exception (LICENSING.md).
 //   j. every font pack under plugins/data (type font; #234's Latin reading faces)
@@ -68,6 +69,7 @@
 //      version (derivedProblems).
 //   s. the English packs (ENGLISH_PACKS): rule l for "language": "en" (docs/sources.md, "English"); an English pack
 //      with English definitions states no "glossLanguage", as every English meaning pack.
+//   t. the French packs (FRENCH_PACKS): rule l for "language": "fr" (docs/sources.md, "French").
 //
 // Exit code 0 when everything agrees, 1 with one message per problem.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -143,7 +145,9 @@ export const PROJECT_PACKS = [
 	'pt-course',
 	'es-course',
 	'qinqin',
-	'qinqin-extras'
+	'qinqin-extras',
+	'en-grammar-de',
+	'en-grammar-hr'
 ];
 export const PROJECT_CREDIT = 'qinqin contributors, CC BY-SA 4.0';
 
@@ -266,6 +270,8 @@ const EMBEDDED_PROJECT_DATA = [
 	['apps/web/src/lib/features/practice/grammarData', true],
 	// The sound-pair drill's contrasts and word sets, bundled in the web app.
 	['apps/web/src/lib/features/practice/soundPairs', true],
+	// The similar-words drill's groups, glosses, notes and examples, bundled in the web app.
+	['apps/web/src/lib/features/practice/similarWords', true],
 	// The estimated JLPT word list's project lists (#219): TSV files, so only their NOTICE is checked.
 	['scripts/jlpt-words', false]
 ];
@@ -666,10 +672,25 @@ export const ENGLISH_PACKS = {
 	'en-frequency': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'en-hr-ai': { kind: 'meanings', gloss: 'hr', licence: 'CC BY-SA 4.0' },
 	'en-sentences-tatoeba-de': { kind: 'sentences', gloss: 'de', licence: 'CC BY 2.0 FR' },
-	'en-sentences-tatoeba-hr': { kind: 'sentences', gloss: 'hr', licence: 'CC BY 2.0 FR' }
+	'en-sentences-tatoeba-hr': { kind: 'sentences', gloss: 'hr', licence: 'CC BY 2.0 FR' },
+	'en-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY-SA 4.0' },
+	'en-grammar-hr': { kind: 'project', gloss: 'hr', licence: 'CC BY-SA 4.0' }
 };
 
-/** The languages whose packs follow the one-pair rule, each with its table (rules l, m, n, o, p, q and s). */
+// ---- Rule t: the French packs ----
+
+/**
+ * The French packs server/tools/romancepacks builds (docs/sources.md, "French"), with the kinds, meaning languages and
+ * licences of rule l.
+ */
+export const FRENCH_PACKS = {
+	'fr-words': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'fr-forms': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'enwiktionary-fr-en': { kind: 'meanings', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'dewiktionary-fr-de': { kind: 'meanings', gloss: 'de', licence: 'CC BY-SA 4.0' }
+};
+
+/** The languages whose packs follow the one-pair rule, each with its table (rules l, m, n, o, p, q, s and t). */
 const ONE_PAIR_LANGUAGES = [
 	{ lang: 'ru', name: 'Russian', table: RUSSIAN_PACKS, tableName: 'RUSSIAN_PACKS', section: 'Russian' },
 	{
@@ -689,7 +710,8 @@ const ONE_PAIR_LANGUAGES = [
 		tableName: 'LITHUANIAN_PACKS',
 		section: 'Lithuanian (#206)'
 	},
-	{ lang: 'en', name: 'English', table: ENGLISH_PACKS, tableName: 'ENGLISH_PACKS', section: 'English' }
+	{ lang: 'en', name: 'English', table: ENGLISH_PACKS, tableName: 'ENGLISH_PACKS', section: 'English' },
+	{ lang: 'fr', name: 'French', table: FRENCH_PACKS, tableName: 'FRENCH_PACKS', section: 'French' }
 ];
 
 /**
@@ -1039,7 +1061,8 @@ export function checkSources(root) {
 		...Object.keys(KOREAN_PACKS),
 		...Object.keys(SPANISH_PACKS),
 		...Object.keys(LITHUANIAN_PACKS),
-		...Object.keys(ENGLISH_PACKS)
+		...Object.keys(ENGLISH_PACKS),
+		...Object.keys(FRENCH_PACKS)
 	]);
 	const manifests = new Map(); // manifest id -> [dir, manifest] (plugins/data), for rule l
 

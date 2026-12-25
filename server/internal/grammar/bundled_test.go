@@ -520,22 +520,30 @@ func TestBundledRussianGrammarPacks(t *testing.T) {
 // TestBundledPortugueseGrammarPacks checks the committed European Portuguese packs (#740, #738): pt-grammar (explained
 // in English) and pt-grammar-de (explained in German), by the rules of checkBundledGrammarPair.
 func TestBundledPortugueseGrammarPacks(t *testing.T) {
-	checkBundledGrammarPair(t, "pt", "pt-grammar", "pt-grammar-de", "chqyç", 10)
+	checkBundledGrammarPair(t, "pt", "pt-grammar", "pt-grammar-de", "sounds,a1,a2,b1", 10, "chqyç")
 }
 
 // TestBundledSpanishGrammarPacks checks the committed Spanish packs (#207): es-grammar (explained in English) and
 // es-grammar-de (explained in German), by the rules of checkBundledGrammarPair; the IPA is Madrid's, which writes no
 // c, h, q, v, y, z or ñ.
 func TestBundledSpanishGrammarPacks(t *testing.T) {
-	checkBundledGrammarPair(t, "es", "es-grammar", "es-grammar-de", "chqvyzñç", 10)
+	checkBundledGrammarPair(t, "es", "es-grammar", "es-grammar-de", "sounds,a1,a2,b1", 10, "chqvyzñç")
 }
 
-// checkBundledGrammarPair checks a committed pair of grammar packs of language, enID explained in English and deID in
-// German: they have the same levels without a badge (the first, sounds, holds the sounds-and-spelling lessons, tagged
-// pronunciation, every example with its IPA) and the same lessons in the same order, neither naming the other as
+// TestBundledEnglishGrammarPacks checks the committed English packs (E5): en-grammar-de (British English explained in
+// German) and its Croatian twin en-grammar-hr, by the rules of checkBundledGrammarPair: five levels, seven sounds
+// lessons, the British IPA (no spelling letters c, q, x, y, r, o).
+func TestBundledEnglishGrammarPacks(t *testing.T) {
+	checkBundledGrammarPair(t, "en", "en-grammar-de", "en-grammar-hr", "sounds,a1,a2,b1,b2", 7, "cqxyro")
+}
+
+// checkBundledGrammarPair checks a committed pair of grammar packs of language, srcID and twinID, its twin in another
+// explanation language (es-grammar in English and es-grammar-de in German, en-grammar-de and en-grammar-hr): they have
+// the same levels (wantLevels) without a badge (the first, sounds, holds at least minSounds sounds-and-spelling
+// lessons, tagged pronunciation, every example with its IPA) and the same lessons in the same order, neither naming the other as
 // sameAs; a reading, where an example has one, is IPA between slashes without any letter of notIPA; every focus is a
 // whole-word gap that occurs once; both import, and the Grammar list of the language shows the two packs.
-func checkBundledGrammarPair(t *testing.T, language, enID, deID, notIPA string, minSounds int) {
+func checkBundledGrammarPair(t *testing.T, language, srcID, twinID, wantLevels string, minSounds int, notIPA string) {
 	t.Helper()
 	read := func(id string) grammar.Data {
 		dir := filepath.Join("..", "..", "..", "plugins", "data", id)
@@ -552,8 +560,8 @@ func checkBundledGrammarPair(t *testing.T, language, enID, deID, notIPA string, 
 		}
 		return data
 	}
-	en, de := read(enID), read(deID)
-	for _, data := range []grammar.Data{en, de} {
+	src, twin := read(srcID), read(twinID)
+	for _, data := range []grammar.Data{src, twin} {
 		var levels []string
 		for _, l := range data.Levels {
 			levels = append(levels, l.ID)
@@ -561,8 +569,8 @@ func checkBundledGrammarPair(t *testing.T, language, enID, deID, notIPA string, 
 				t.Errorf("level %s: scheme levels %+v, want none (no levels pack)", l.ID, l.SchemeLevels)
 			}
 		}
-		if strings.Join(levels, ",") != "sounds,a1,a2,b1" {
-			t.Fatalf("levels = %v, want sounds,a1,a2,b1", levels)
+		if strings.Join(levels, ",") != wantLevels {
+			t.Fatalf("levels = %v, want %s", levels, wantLevels)
 		}
 		// The sounds-and-spelling lessons (#738): tagged pronunciation, and every example has its IPA.
 		sounds := 0
@@ -588,21 +596,21 @@ func checkBundledGrammarPair(t *testing.T, language, enID, deID, notIPA string, 
 			t.Fatalf("lessons = %d, want 80..130", len(data.Lessons))
 		}
 	}
-	if len(en.Lessons) != len(de.Lessons) {
-		t.Fatalf("%s has %d lessons, %s %d", enID, len(en.Lessons), deID, len(de.Lessons))
+	if len(src.Lessons) != len(twin.Lessons) {
+		t.Fatalf("%s has %d lessons, %s %d", srcID, len(src.Lessons), twinID, len(twin.Lessons))
 	}
-	for i, l := range de.Lessons {
-		if l.ID != en.Lessons[i].ID || l.Level != en.Lessons[i].Level {
-			t.Errorf("lesson %d: %s %s (%s), %s %s (%s)", i, deID, l.ID, l.Level, enID, en.Lessons[i].ID, en.Lessons[i].Level)
+	for i, l := range twin.Lessons {
+		if l.ID != src.Lessons[i].ID || l.Level != src.Lessons[i].Level {
+			t.Errorf("lesson %d: %s %s (%s), %s %s (%s)", i, twinID, l.ID, l.Level, srcID, src.Lessons[i].ID, src.Lessons[i].Level)
 		}
 		// No sameAs: the Grammar page would show the German lesson only inside its English row.
-		if len(l.SameAs) != 0 || len(en.Lessons[i].SameAs) != 0 {
-			t.Errorf("%s: sameAs %v / %v, want none", l.ID, l.SameAs, en.Lessons[i].SameAs)
+		if len(l.SameAs) != 0 || len(src.Lessons[i].SameAs) != 0 {
+			t.Errorf("%s: sameAs %v / %v, want none", l.ID, l.SameAs, src.Lessons[i].SameAs)
 		}
 	}
 	wordChar := func(r rune) bool { return unicode.IsLetter(r) || unicode.IsDigit(r) }
 	readings := 0
-	for _, data := range []grammar.Data{en, de} {
+	for _, data := range []grammar.Data{src, twin} {
 		for _, l := range data.Lessons {
 			for _, e := range l.Examples {
 				if e.Reading != "" {
@@ -629,7 +637,7 @@ func checkBundledGrammarPair(t *testing.T, language, enID, deID, notIPA string, 
 	}
 	sqlDB := dbtest.Open(t)
 	ctx := t.Context()
-	for _, id := range []string{enID, deID} {
+	for _, id := range []string{srcID, twinID} {
 		pk, err := pack.LoadPack(filepath.Join("..", "..", "..", "plugins", "data", id))
 		if err != nil {
 			t.Fatal(err)
@@ -639,7 +647,7 @@ func checkBundledGrammarPair(t *testing.T, language, enID, deID, notIPA string, 
 		}
 	}
 	packs, err := grammar.ListPacks(ctx, sqlDB, language)
-	if err != nil || len(packs) != 2 || len(packs[0].Lessons) != len(en.Lessons) || len(packs[1].Lessons) != len(de.Lessons) {
+	if err != nil || len(packs) != 2 || len(packs[0].Lessons) != len(src.Lessons) || len(packs[1].Lessons) != len(twin.Lessons) {
 		t.Fatalf("ListPacks = %d packs, %v", len(packs), err)
 	}
 }
@@ -827,7 +835,7 @@ func TestBundledLithuanianGrammar(t *testing.T) {
 // it-grammar-de (explained in German), by the rules of checkBundledGrammarPair; nine sounds lessons, and the IPA of
 // standard Italian, which writes no c, h, q, x or y.
 func TestBundledItalianGrammarPacks(t *testing.T) {
-	checkBundledGrammarPair(t, "it", "it-grammar", "it-grammar-de", "chqxy", 9)
+	checkBundledGrammarPair(t, "it", "it-grammar", "it-grammar-de", "sounds,a1,a2,b1", 9, "chqxy")
 	// The translation changes only the explanations: the examples and their exercises are the same.
 	read := func(id string) grammar.Data {
 		data, err := grammar.ReadData(filepath.Join("..", "..", "..", "plugins", "data", id))

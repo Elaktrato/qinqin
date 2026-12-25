@@ -1,0 +1,1660 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 11,
+			"label": "Present simple: I work, she works",
+			"lesson": {
+				"id": "a1-present-simple",
+				"level": "a1",
+				"title": "Present simple: I work, she works",
+				"summary": "Present simple osnovno je sadašnje vrijeme engleskog glagola. Koristiš ga za navike, rutine i činjenice. Samo uz he, she i it glagol dobiva -s: I work, ali she works. Ne izriče ono što se događa upravo sada.",
+				"pattern": [
+					"I / you / we / they work – he / she / it works",
+					"-es nakon s, x, sh, ch i o (watches, goes); suglasnik + y postaje -ies (studies); have postaje has",
+					"navike i činjenice: She works in a bank. Water boils at a hundred degrees."
+				],
+				"body": [
+					"Present simple (jednostavni prezent) tvoriš od osnovnog oblika glagola bez to: I work (radim), you work (radiš, radite), we work (radimo), they work (rade). U hrvatskome se nastavak mijenja u gotovo svakoj osobi; u engleskome postoji samo jedna promjena: u trećem licu jednine, dakle uz he (on), she (ona) i it (ono; služi i za stvari i životinje), glagol dobiva -s: she works (ona radi). To vrijedi i iza imena ili imenice u jednini: Tom works (Tom radi), my sister lives in Leeds (moja sestra živi u Leedsu). Budući da engleski glagol gotovo nema nastavaka, subjekt se u izjavnoj rečenici ne izostavlja: radim je I work, nikad samo work. Upravo taj -s učenici najčešće zaborave (she work) ili ga stave uz krivu osobu (they works). Zapamti: he, she, it, uz njih ide -s.",
+					"Pravopis: iza s, ss, x, sh i ch pišeš -es: watch postaje watches (gleda), wash postaje washes (pere), fix postaje fixes (popravlja), miss postaje misses (propušta, nedostaje mu). Tako i go postaje goes (ide), a do postaje does (radi). Ako je ispred y suglasnik, y postaje -ies: study postaje studies (studira, uči), carry postaje carries (nosi). Ako je ispred y samoglasnik, dodaješ samo -s: play postaje plays (igra se, svira), buy postaje buys (kupuje). Nepravilan je have (imati): he has (on ima). Izgovor: iza bezvučnih glasova p, t, k, f nastavak zvuči kao s (works, stops, likes); iza zvučnih glasova i samoglasnika kao z (lives, plays, goes); iza s, z, š, ž, č i dž čini vlastiti slog, iz (watches, washes, closes). Pazi na kraj riječi: hrvatski se čita kako se piše, pa lako izgovoriš s kako je napisan, lajvs, a engleski ovdje traži pravo z, lajvz. Does zvuči otprilike daz, s kratkim a, a says (kaže) izgovara se sez, s kratkim e, i ne rimuje se s days.",
+					"Present simple koristiš za navike i rutine (I get up at seven, ustajem u sedam; she goes to the gym twice a week, ona ide u teretanu dvaput tjedno), za ono što je trajno tako (He lives in Bristol, on živi u Bristolu; my brother works in a hospital, moj brat radi u bolnici) i za opće činjenice (Water boils at a hundred degrees, voda vrije na sto stupnjeva). Pazi na lažnog prijatelja: gym je teretana, a ne gimnazija. Važno: hrvatsko radim može značiti dvoje, radim općenito ili radim upravo sada. Engleski to strogo razdvaja. I work in a shop (radim u trgovini) opisuje tvoj posao, ali ne i ono što radiš u ovom trenutku. Ono što se upravo događa kažeš s present continuous, I'm working (upravo radim), koji učiš u posebnoj lekciji. Pitanja i niječne rečenice s do i does slijede u sljedećoj lekciji."
+				],
+				"examples": [
+					{
+						"id": "a1-present-simple-1",
+						"text": "My brother works in a hospital.",
+						"translation": "Moj brat radi u bolnici.",
+						"focus": "works",
+						"distractors": [
+							"work",
+							"working",
+							"is work"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-simple-2",
+						"text": "She watches the news every evening.",
+						"translation": "Ona svake večeri gleda vijesti.",
+						"focus": "watches",
+						"distractors": [
+							"watchs",
+							"watch",
+							"is watch"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-simple-3",
+						"text": "Tom studies French at university.",
+						"translation": "Tom studira francuski na sveučilištu.",
+						"focus": "studies",
+						"distractors": [
+							"studys",
+							"study",
+							"studyes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-simple-4",
+						"text": "We live in a small flat near the station.",
+						"translation": "Živimo u malom stanu blizu kolodvora.",
+						"focus": "live",
+						"distractors": [
+							"lives",
+							"living",
+							"are live"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-simple-5",
+						"text": "I usually walk to work, but today I'm taking the bus.",
+						"translation": "Obično idem pješice na posao, ali danas idem autobusom.",
+						"focus": "walk",
+						"distractors": [
+							"walks",
+							"am walk",
+							"walking"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-simple-6",
+						"text": "My sister has two children.",
+						"translation": "Moja sestra ima dvoje djece.",
+						"focus": "has",
+						"distractors": [
+							"have",
+							"haves",
+							"is have"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-simple-7",
+						"text": "The shop opens at nine and closes at six.",
+						"translation": "Trgovina se otvara u devet, a zatvara u šest.",
+						"focus": "opens",
+						"distractors": [
+							"open",
+							"opening",
+							"to open"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-simple-8",
+						"text": "He goes to the gym twice a week.",
+						"translation": "On ide u teretanu dvaput tjedno.",
+						"focus": "goes",
+						"distractors": [
+							"go",
+							"gos",
+							"is go"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"work",
+					"go",
+					"watch",
+					"study",
+					"have",
+					"live"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Present simple questions and negatives: do and does",
+			"lesson": {
+				"id": "a1-present-simple-questions",
+				"level": "a1",
+				"title": "Pitanja i niječne rečenice u present simpleu: do i does",
+				"summary": "Pitanja u present simpleu tvoriš s do ili does ispred subjekta, a niječne rečenice s don't ili doesn't ispred glagola. Glagol iza toga uvijek stoji u osnovnom obliku: Does she work here? She doesn't work here. Be i can ne trebaju do (kao ni have got).",
+				"pattern": [
+					"Do I / you / we / they + osnovni oblik...? – Does he / she / it + osnovni oblik...?",
+					"I / you / we / they don't + osnovni oblik – he / she / it doesn't + osnovni oblik",
+					"kratki odgovori: Yes, I do. / No, she doesn't. – ali: Are you...? Yes, I am. Can you...? No, I can't."
+				],
+				"body": [
+					"U hrvatskome pitanje često tvoriš samo intonacijom (Radiš ovdje?) ili s li (Radiš li ovdje?). U engleskome to nije dovoljno: upitna rečenica s običnim glagolom treba pomoćni glagol, a Work you here? je pogrešno. Pomoćni glagol do (uz he, she i it: does) stoji ispred subjekta: Do you work here? (Radiš li ovdje?), Does she like coffee? (Voli li ona kavu?). Do ovdje nema vlastitog značenja, samo je znak pitanja, otprilike kao hrvatsko li. S upitnom riječi radi jednako: Where do you live? (Gdje živiš?). Upitne riječi imaju svoju lekciju.",
+					"U hrvatskome niječeš s ne ispred glagola: Ne radim. U engleskome don't (do not) ili doesn't (does not) stoji ispred glagola: I don't work on Fridays (petkom ne radim), he doesn't eat meat (on ne jede meso). I not work je pogrešno. U razgovoru se gotovo uvijek kaže don't i doesn't; do not i does not zvuče službeno ili naglašeno. Pazi i na ovo: hrvatski voli dvostruku negaciju (nemam ništa, nitko ne zna), a engleska rečenica trpi samo jednu: My parents don't have a car (moji roditelji nemaju auto), I don't have anything (nemam ništa), ne I don't have nothing.",
+					"Nastavak -s trećeg lica seli se: čim u rečenici stoji does ili doesn't, does nosi -s, a glavni glagol stoji u osnovnom obliku. Dakle Does he live here? (Živi li on ovdje?), ne Does he lives here?, i She doesn't know (ona ne zna), ne She doesn't knows. I has se vraća u have: Does she have a car? (Ima li ona auto?), She doesn't have time (ona nema vremena). To je jedna od najčešćih pogrešaka uopće; kod svakog does provjeri stoji li glagol iza njega doista bez -s.",
+					"Na pitanje na koje se odgovara s da ili ne kratko odgovaraš pomoćnim glagolom, ne glavnim: Do you speak English? – Yes, I do. (Govoriš li engleski? – Govorim.) Does she work here? – No, she doesn't. (Radi li ona ovdje? – Ne radi.) Hrvatski u odgovoru ponavlja glagol, engleski ponavlja pomoćni glagol; Yes, I speak kao kratki odgovor je pogrešno, a golo Yes ili No na engleskome često zvuči prekratko. Do ne trebaju be (biti) i can (moći, znati), kao ni have got (imati) iz lekcije o have got (Have you got a car?, Imaš li auto?). Kod njih samo zamijeniš mjesta: Are you tired? (Jesi li umoran?) – Yes, I am. Can you swim? (Znaš li plivati?) – No, I can't. Do you are tired? i Do you can swim? su pogrešni, a niječni oblici su isn't, aren't ili can't, ne doesn't be ili don't can."
+				],
+				"examples": [
+					{
+						"id": "a1-present-simple-questions-1",
+						"text": "Do you like spicy food?",
+						"translation": "Voliš li ljutu hranu?",
+						"focus": "Do",
+						"distractors": [
+							"Does",
+							"Are",
+							"Have"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-simple-questions-2",
+						"text": "Does your sister live in Manchester?",
+						"translation": "Živi li tvoja sestra u Manchesteru?",
+						"focus": "live",
+						"distractors": [
+							"lives",
+							"living",
+							"lived"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-simple-questions-3",
+						"text": "He doesn't eat meat.",
+						"translation": "On ne jede meso.",
+						"focus": "doesn't",
+						"distractors": [
+							"don't",
+							"isn't",
+							"not"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-simple-questions-4",
+						"text": "I don't work on Fridays.",
+						"translation": "Petkom ne radim.",
+						"focus": "don't",
+						"distractors": [
+							"doesn't",
+							"not",
+							"am not"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-simple-questions-5",
+						"text": "My parents don't have a car.",
+						"translation": "Moji roditelji nemaju auto.",
+						"focus": "have",
+						"distractors": [
+							"has",
+							"haves",
+							"having"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-simple-questions-6",
+						"text": "Do you speak English? – Yes, I do.",
+						"translation": "Govoriš li engleski? – Govorim.",
+						"focus": "do",
+						"distractors": [
+							"am",
+							"does",
+							"have"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-simple-questions-7",
+						"text": "Does she work here? – No, she doesn't.",
+						"translation": "Radi li ona ovdje? – Ne radi.",
+						"focus": "doesn't",
+						"distractors": [
+							"don't",
+							"isn't",
+							"not work"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-simple-questions-8",
+						"text": "Are you tired? – Yes, I am.",
+						"translation": "Jesi li umoran? – Jesam.",
+						"focus": "Are",
+						"distractors": [
+							"Do",
+							"Does",
+							"Have"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"do",
+					"not"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Questions with what, where, who and how",
+			"lesson": {
+				"id": "a1-question-words",
+				"level": "a1",
+				"title": "Upitne riječi: what, where, who, how i druge",
+				"summary": "Upitnim riječima pitaš za informacije. Iza njih obično dolazi isti red kao u pitanju na koje se odgovara s da ili ne: upitna riječ + pomoćni glagol + subjekt + glagol (Where do you live?). Prijedlozi stoje na kraju: Where are you from? Who are you waiting for?",
+				"pattern": [
+					"upitna riječ + do / does / am / is / are / can + subjekt + glagol...?",
+					"Where do you live? What time does the film start? How old are you?",
+					"prijedlog na kraju: Where are you from? Who are you waiting for?"
+				],
+				"body": [
+					"Najvažnije upitne riječi su what (što), where (gdje, kamo), when (kada), who (tko, koga, komu), why (zašto), how (kako), which (koji, koja, koje, od ponuđenog) i whose (čiji): Whose bag is this? (Čija je ovo torba?). S how tvoriš daljnja pitanja: how old (koliko star), how often (koliko često), how much (koliko, za nebrojivo i za cijenu: How much is this jacket?, Koliko košta ova jakna?) i how many (koliko, za brojivo u množini: How many brothers and sisters have you got?, Koliko braće i sestara imaš?). Hrvatsko koliko tako se dijeli na dvije riječi, pa pazi može li se ono za što pitaš brojiti. Za vrijeme pitaš s what time (u koliko sati, koliko je sati). Za ime pitaš What's your name? (Kako se zoveš?), ne How is your name?, jer se hrvatsko kako ovdje ne prevodi s how.",
+					"Iza upitne riječi dolazi isti red kao u pitanju na koje se odgovara s da ili ne: najprije pomoćni glagol, zatim subjekt, a onda glavni glagol. Kod običnih glagola u present simpleu pomoćni glagol je do ili does: Where do you live? (Gdje živiš?), What does she do? (Čime se ona bavi?), What time does the film start? (U koliko sati počinje film?). Hrvatski red riječi je slobodan, pa možeš reći i Gdje ti živiš? i Gdje živiš ti?; engleski tu slobodu nema, pa su Where you live? i Where live you? pogrešni. Kod be i can samo zamijeniš mjesta: Where is the station? (Gdje je kolodvor?), How old are you? (Koliko imaš godina?), How can I help? (Kako mogu pomoći?). Iznimka: kad who ili what pita za sam subjekt, nema do: Who lives here? (Tko ovdje živi?), What happened? (Što se dogodilo?).",
+					"What ili which? Oba često znače koji. What pitaš otvoreno, bez zadanog izbora: What music do you like? (Koju glazbu voliš?). Which uzimaš kad je riječ o malom, poznatom izboru: Which colour do you want, red or blue? (Koju boju želiš, crvenu ili plavu?). Kod navedenog izbora i what je često moguć, ali which je ondje uobičajen.",
+					"Ako pitanje ima prijedlog, on u engleskome stoji na kraju rečenice, a ne na početku kao u hrvatskome: Where are you from? (Odakle si?), Who are you waiting for? (Koga čekaš?), What are you looking at? (Što gledaš?). Hrvatski ovdje često nema ni prijedloga (Koga čekaš?), ali engleski glagol wait (čekati) traži for, a look (gledati) traži at. From where are you? je pogrešno, a For whom are you waiting? zvuči vrlo kruto i staromodno."
+				],
+				"examples": [
+					{
+						"id": "a1-question-words-1",
+						"text": "Where do you live? – In Leeds.",
+						"translation": "Gdje živiš? – U Leedsu.",
+						"focus": "Where",
+						"distractors": [
+							"Who",
+							"What",
+							"Which"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-2",
+						"text": "Who are you waiting for?",
+						"translation": "Koga čekaš?",
+						"focus": "Who",
+						"distractors": [
+							"Where",
+							"How",
+							"Whose"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-3",
+						"text": "How many brothers and sisters have you got?",
+						"translation": "Koliko braće i sestara imaš?",
+						"focus": "many",
+						"distractors": [
+							"much",
+							"often",
+							"old"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-4",
+						"text": "How much is this jacket?",
+						"translation": "Koliko košta ova jakna?",
+						"focus": "much",
+						"distractors": [
+							"many",
+							"price",
+							"cost"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-5",
+						"text": "What time does the film start?",
+						"translation": "U koliko sati počinje film?",
+						"focus": "does the film start",
+						"distractors": [
+							"the film starts",
+							"does the film starts",
+							"the film does start"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-6",
+						"text": "Where are you from? – I'm from Glasgow.",
+						"translation": "Odakle si? – Iz Glasgowa sam.",
+						"focus": "Where are you from",
+						"distractors": [
+							"From where are you",
+							"Where from are you",
+							"Where you are from"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-7",
+						"text": "Which colour do you want, red or blue?",
+						"translation": "Koju boju želiš, crvenu ili plavu?",
+						"focus": "Which",
+						"distractors": [
+							"Who",
+							"Whose",
+							"How"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-8",
+						"text": "How often do you go swimming?",
+						"translation": "Koliko često ideš na plivanje?",
+						"focus": "often",
+						"distractors": [
+							"many",
+							"time",
+							"old"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"what",
+					"where",
+					"when",
+					"who",
+					"why",
+					"how",
+					"which",
+					"whose",
+					"much",
+					"many"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "always, usually, often, never",
+			"lesson": {
+				"id": "a1-frequency-adverbs",
+				"level": "a1",
+				"title": "Koliko često? always, usually, often, sometimes, never",
+				"summary": "Prilozi učestalosti always, usually, often, sometimes, rarely i never stoje ispred glavnog glagola (I often walk to work), ali iza be (She is always late). Never je već niječan, pa ne ide uz not. Izrazi poput once a week ili every day obično stoje na kraju rečenice.",
+				"pattern": [
+					"always, usually, often, sometimes, rarely, never + glavni glagol: I often walk to work.",
+					"iza am / is / are: She is always late. They are never at home.",
+					"once a week, twice a month, every day obično na kraju: I go swimming twice a week."
+				],
+				"body": [
+					"Ovi prilozi govore koliko se često nešto događa: always (uvijek), usually (obično), often (često), sometimes (ponekad), rarely (rijetko) i never (nikad). Koristiš ih ponajprije s present simpleom, jer je riječ o navikama: I usually get up at seven (obično ustajem u sedam).",
+					"Njihovo je uobičajeno mjesto ispred glavnog glagola: I often walk to work (često idem pješice na posao), we usually have dinner at seven (obično večeramo u sedam). U hrvatskome prilog može stajati gotovo bilo gdje (Često idem pješice, Idem često pješice), pa se lako kaže I walk often to work; to je pogrešno. Ako je glagol oblik od be (am, is, are), prilog stoji iza njega: She is always late (ona uvijek kasni), they are never at home (nikad nisu kod kuće). U pitanjima i niječnim rečenicama stoji iza subjekta i ispred glavnog glagola: Do you usually walk? (Ideš li obično pješice?), I don't often eat meat (ne jedem često meso).",
+					"Never je već nijekanje. U hrvatskome kažeš nikad ne pijem kavu, s dvije niječne riječi; u engleskome je dovoljna jedna: He never drinks coffee (on nikad ne pije kavu), a He doesn't never drink coffee je u standardnom engleskom pogrešno. Isto tako I never have time (nikad nemam vremena), ne I never have no time. Umjesto never možeš reći not ever, što zvuči malo naglašenije: I don't ever drink coffee (nikad ne pijem kavu). U pitanjima koristiš ever (ikad, uopće): Do you ever go to the cinema? (Ideš li ikad u kino?).",
+					"Sometimes i usually smiju stajati i na početku rečenice: Sometimes I take the bus (ponekad idem autobusom), Usually we eat at seven (obično jedemo u sedam). Always i never u izjavnim rečenicama, naprotiv, ne stoje na početku; Always I take the bus je pogrešno. U zapovijedima to ide: Never give up (nikad ne odustaj). Točne odrednice poput once a week (jednom tjedno), twice a month (dvaput mjesečno), three times a year (triput godišnje) i every day (svaki dan) obično stoje na kraju rečenice: I go swimming twice a week (idem na plivanje dvaput tjedno). Za njih pitaš s How often...? (Koliko često...?)."
+				],
+				"examples": [
+					{
+						"id": "a1-frequency-adverbs-1",
+						"text": "I often walk to work.",
+						"translation": "Često idem pješice na posao.",
+						"focus": "often walk",
+						"distractors": [
+							"walk often",
+							"often am walking",
+							"am often walk"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-2",
+						"text": "She is always late for meetings.",
+						"translation": "Ona uvijek kasni na sastanke.",
+						"focus": "is always",
+						"distractors": [
+							"always be",
+							"are always",
+							"does always"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-3",
+						"text": "We usually have dinner at seven.",
+						"translation": "Obično večeramo u sedam.",
+						"focus": "usually have",
+						"distractors": [
+							"have usually",
+							"are usually have",
+							"usually having"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-4",
+						"text": "He never drinks coffee.",
+						"translation": "On nikad ne pije kavu.",
+						"focus": "never drinks",
+						"distractors": [
+							"doesn't never drink",
+							"never drink",
+							"drinks never"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-5",
+						"text": "Do you ever go to the cinema?",
+						"translation": "Ideš li ikad u kino?",
+						"focus": "ever",
+						"distractors": [
+							"every",
+							"once",
+							"yet"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-6",
+						"text": "Sometimes I take the bus, but I usually cycle.",
+						"translation": "Ponekad idem autobusom, ali obično vozim bicikl.",
+						"focus": "Sometimes",
+						"distractors": [
+							"Always",
+							"Never",
+							"Ever"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-7",
+						"text": "I go swimming twice a week.",
+						"translation": "Idem na plivanje dvaput tjedno.",
+						"focus": "twice a week",
+						"distractors": [
+							"two times in week",
+							"twice in the week",
+							"twice the week"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-8",
+						"text": "How often do you visit your parents? – Every Sunday.",
+						"translation": "Koliko često posjećuješ roditelje? – Svake nedjelje.",
+						"focus": "Every",
+						"distractors": [
+							"All",
+							"The every",
+							"Any"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"always",
+					"usually",
+					"often",
+					"sometimes",
+					"rarely",
+					"never",
+					"ever",
+					"once",
+					"twice",
+					"every"
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "can and can't",
+			"lesson": {
+				"id": "a1-can",
+				"level": "a1",
+				"title": "can i can't: znati, moći i smjeti",
+				"summary": "Can izriče sposobnost (I can swim), dopuštenje (Can I sit here?) i molbu (Can you help me?). Ima isti oblik za sve osobe, bez -s i bez to: She can drive. Niječni oblik je can't ili cannot. Britanski izgovor: can slabo kən, can't kɑːnt.",
+				"pattern": [
+					"subjekt + can / can't + osnovni oblik: I can swim. She can't drive.",
+					"Can + subjekt + osnovni oblik...? Can I sit here? Can you help me? – Yes, I can. / No, I can't.",
+					"izgovor: can slabo kən, can't britanski kɑːnt (dugo a kao u car)"
+				],
+				"body": [
+					"Can pokriva tri hrvatska glagola. Znači znati ili moći kad je riječ o sposobnosti: I can swim (znam plivati), my grandmother can speak three languages (moja baka govori tri jezika). Znači moći ili smjeti kad je riječ o dopuštenju: Can I sit here? (Mogu li sjesti ovdje?), we can't park here (ovdje ne smijemo parkirati). Hrvatski kaže i znam engleski, bez drugog glagola; engleski treba glagol: I can speak English (govorim engleski), a I can English je pogrešno.",
+					"Can je modalni glagol i ponaša se drukčije od običnih glagola. Ima isti oblik za sve osobe, pa ni uz he, she i it nema -s: She can drive (ona zna voziti), ne She cans drive. Iza njega stoji osnovni oblik bez to: She can drive, ne She can to drive ni She can drives. Can ne treba ni do: pitanje tvoriš zamjenom mjesta, Can you swim? (Znaš li plivati?), ne Do you can swim?, a niječni oblik je can't, I can't swim (ne znam plivati), ne I don't can swim. U pisanom i službenom jeziku niječni oblik glasi cannot, u jednoj riječi. Kratki odgovori: Yes, I can. No, I can't.",
+					"S Can you...? nekoga moliš za nešto: Can you help me with this bag, please? (Možeš li mi pomoći s ovom torbom?), Can you open the window? (Možeš li otvoriti prozor?). S Can I...? moliš za dopuštenje ili nešto naručuješ: Can I have a coffee, please? (Mogu li dobiti kavu?). S please (molim) to zvuči ljubazno i sasvim obično. Engleski nema razliku između ti i Vi: isti Can you...? kažeš prijatelju i nepoznatoj osobi, a ljubaznost nose please i ton.",
+					"Pazi na izgovor. U rečenici je can nenaglašen i zvuči slabo, kən, s kratkim, nejasnim samoglasnikom kojega hrvatski nema: I can swim. Can't je, naprotiv, uvijek naglašen i u britanskom engleskom ima dugo a kao u car (auto): kɑːnt. Završni t često se jedva čuje, pa can't prepoznaješ po dugom, naglašenom samoglasniku. Ako oba izgovoriš s istim kratkim hrvatskim a, kan i kant, slušatelj ih teško razlikuje. U američkom engleskom can't ima glas iz cat (mačka), kænt, nešto između a i e; to čuješ u filmovima. U kratkom odgovoru Yes, I can riječ can je naglašena i ima puni samoglasnik iz cat, kæn."
+				],
+				"examples": [
+					{
+						"id": "a1-can-1",
+						"text": "My daughter can swim, but she can't ride a bike yet.",
+						"translation": "Moja kći zna plivati, ali još ne zna voziti bicikl.",
+						"focus": "can't ride",
+						"distractors": [
+							"doesn't can ride",
+							"can't to ride",
+							"can't rides"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-can-2",
+						"text": "My grandmother can speak three languages.",
+						"translation": "Moja baka govori tri jezika.",
+						"focus": "can speak",
+						"distractors": [
+							"cans speak",
+							"can to speak",
+							"can speaks"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-can-3",
+						"text": "Can I sit here? – Yes, of course.",
+						"translation": "Mogu li sjesti ovdje? – Da, naravno.",
+						"focus": "Can I sit",
+						"distractors": [
+							"Do I can sit",
+							"Can I to sit",
+							"Can sit I"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-can-4",
+						"text": "Can you help me with this bag, please?",
+						"translation": "Možeš li mi, molim te, pomoći s ovom torbom?",
+						"focus": "Can you help",
+						"distractors": [
+							"Do you can help",
+							"Can help you",
+							"Can you to help"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-can-5",
+						"text": "I'm sorry, I can't come to your party on Saturday.",
+						"translation": "Žao mi je, ne mogu doći na tvoju zabavu u subotu.",
+						"focus": "can't come",
+						"distractors": [
+							"don't can come",
+							"can't to come",
+							"can't coming"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-can-6",
+						"text": "Can he play the piano? – Yes, he can.",
+						"translation": "Zna li on svirati klavir? – Zna.",
+						"focus": "can",
+						"distractors": [
+							"does",
+							"is",
+							"cans"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-can-7",
+						"text": "We cannot park here. It's a bus stop.",
+						"translation": "Ovdje ne smijemo parkirati. To je autobusno stajalište.",
+						"focus": "cannot",
+						"distractors": [
+							"can not to",
+							"don't can",
+							"not can"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"can",
+					"cannot"
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "Instructions: Open the door, Let's go",
+			"lesson": {
+				"id": "a1-imperatives",
+				"level": "a1",
+				"title": "Zapovijedi i prijedlozi: Open the door, Don't worry, Let's go",
+				"summary": "Za upute i pozive uzimaš osnovni oblik glagola bez subjekta: Sit down, Come in. Niječno s Don't: Don't worry. Please ih čini ljubaznijima. S Let's + osnovni oblik nešto predlažeš: Let's go, Let's not wait.",
+				"pattern": [
+					"osnovni oblik bez subjekta: Sit down. Come in. Open the window, please.",
+					"niječno: Don't + osnovni oblik: Don't worry. Don't be late.",
+					"prijedlog: Let's + osnovni oblik: Let's go. Let's not wait."
+				],
+				"body": [
+					"Imperativ (zapovjedni način) u engleskome je jednostavno osnovni oblik glagola, bez subjekta: Sit down (sjedni, sjednite), Come in (uđi, uđite). Hrvatski ima različite oblike za ti i za vi (vi služi i za persiranje); engleski ima jedan jedini oblik za sve. Koristiš ga za upute, opis puta i recepte (Turn left at the traffic lights, skrenite lijevo na semaforu) te za pozive (Help yourself, posluži se).",
+					"Niječni oblik tvoriš s Don't + osnovni oblik: Don't worry (ne brini), Don't touch that (ne diraj to). To vrijedi i za be (biti): Be careful (budi oprezan), ali Don't be late (nemoj kasniti). Hrvatski kaže ne diraj ili nemoj dirati; engleski uvijek treba don't, pa su Not touch, No touch i Be not late pogrešni. Do not se piše na natpisima i u službenim uputama: Do not enter (zabranjen ulaz).",
+					"Goli imperativ u engleskome brzo zvuči kao naredba, više nego u hrvatskome. Please (molim) na početku ili na kraju čini ga ljubaznijim: Please sit down, Sit down, please. Kod nepoznatih ljudi ili kolega radije pitaš s Can you...? (Možeš li...?, Možete li...?), što učiš u lekciji o can. Pozivi i dobre želje, naprotiv, i bez please zvuče prijateljski: Come in (uđi), Have a nice weekend (ugodan vikend).",
+					"S Let's (skraćeno od let us) + osnovni oblik predlažeš nešto što uključuje i tebe, kao hrvatsko hajdemo ili prvo lice množine: Let's go (idemo), Let's have a coffee (popijmo kavu). Niječni oblik je Let's not + osnovni oblik: Let's not wait (nemojmo čekati). Iza Let's nema to ni oblika na -ing: Let's to go i Let's going su pogrešni. Složiti se možeš s Yes, let's (da, može) ili Good idea (dobra ideja)."
+				],
+				"examples": [
+					{
+						"id": "a1-imperatives-1",
+						"text": "Come in and sit down.",
+						"translation": "Uđi i sjedni.",
+						"focus": "sit",
+						"distractors": [
+							"sits",
+							"sitting",
+							"you sit"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-imperatives-2",
+						"text": "Don't worry, it's not your fault.",
+						"translation": "Ne brini, nije to tvoja krivnja.",
+						"focus": "Don't",
+						"distractors": [
+							"Not",
+							"No",
+							"Doesn't"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-imperatives-3",
+						"text": "Don't be late tomorrow.",
+						"translation": "Nemoj sutra kasniti.",
+						"focus": "Don't be",
+						"distractors": [
+							"Be not",
+							"Not be",
+							"Don't are"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-imperatives-4",
+						"text": "Let's have a coffee before the meeting.",
+						"translation": "Popijmo kavu prije sastanka.",
+						"focus": "Let's have",
+						"distractors": [
+							"Let's to have",
+							"Let's having",
+							"Let us to have"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-imperatives-5",
+						"text": "It's raining. Let's not go for a walk today.",
+						"translation": "Pada kiša. Nemojmo danas ići u šetnju.",
+						"focus": "Let's not go",
+						"distractors": [
+							"Let's no go",
+							"Not let's go",
+							"Let's not to go"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-imperatives-6",
+						"text": "Turn left at the traffic lights.",
+						"translation": "Skrenite lijevo na semaforu.",
+						"focus": "Turn",
+						"distractors": [
+							"Turns",
+							"Turning",
+							"You turning"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-imperatives-7",
+						"text": "Please close the window, children.",
+						"translation": "Djeco, zatvorite, molim vas, prozor.",
+						"focus": "close",
+						"distractors": [
+							"closes",
+							"to close",
+							"closing"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-imperatives-8",
+						"text": "Be careful, the plate is hot.",
+						"translation": "Pazi, tanjur je vruć.",
+						"focus": "Be",
+						"distractors": [
+							"Are",
+							"Is",
+							"You are"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"let",
+					"please",
+					"do"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Present continuous: I am working",
+			"lesson": {
+				"id": "a1-present-continuous",
+				"level": "a1",
+				"title": "Present continuous: I am working",
+				"summary": "Present continuous (am, is, are + glagol s -ing) opisuje ono što se događa sada ili u ovom razdoblju: She's working, I'm reading a good book. Pitanja tvoriš s am, is, are ispred subjekta, bez do. Hrvatski ovdje koristi obični prezent.",
+				"pattern": [
+					"am / is / are + glagol-ing: I'm working. She's reading. They're watching TV.",
+					"Are you working? Is it raining? – I'm not working. He isn't listening.",
+					"-ing: work → working, make → making, run → running, lie → lying"
+				],
+				"body": [
+					"Present continuous (trajni prezent) tvoriš od am, is ili are i glagola s -ing: I am working (upravo radim), you are working, he, she ili it is working, we are working, they are working. U razgovoru se gotovo uvijek skraćuje: I'm, you're, he's, she's, it's, we're, they're. Oblik od be ne smije nedostajati; She working je pogrešno, mora biti She's working. Ne smije nedostajati ni subjekt: pada kiša na engleskome je It's raining, s it kao subjektom, iako hrvatska rečenica subjekta nema.",
+					"Present continuous koristiš za ono što se događa upravo u ovom trenutku (Look, it's snowing!, gle, pada snijeg!) i za ono što traje u ovom razdoblju, iako to ne radiš baš sada: I'm reading a good book at the moment (trenutno čitam dobru knjigu). Hrvatski u oba slučaja koristi obični prezent, često s riječima upravo ili trenutno, pa se lako kaže Sorry, I can't talk, I drive; ispravno je I'm driving (upravo vozim). Tipični signali su now (sada), at the moment (trenutno), Look! (Gle!) i Listen! (Slušaj!). Ne miješaj continuous s nesvršenim vidom: čitam svaki dan ima nesvršeni glagol, a na engleskome je to present simple, I read every day (čitam svaki dan). Continuous znači radnju koja je upravo u tijeku ili privremena.",
+					"Pravopis oblika na -ing: obično samo dodaš -ing, work (raditi) postaje working, read (čitati) postaje reading. Nijemi e na kraju otpada: make postaje making (praviti), write postaje writing (pisati); ali be postaje being, a see postaje seeing. Ako kratki glagol završava naglašenim kratkim samoglasnikom i jednim suglasnikom, suglasnik se udvostručuje: run postaje running (trčati), sit postaje sitting (sjediti), swim postaje swimming (plivati), stop postaje stopping (zaustaviti se). U britanskom engleskom udvostručuje se i l u travel, travelling (putovati); u američkom se piše traveling. Ie postaje y: lie postaje lying (ležati), die postaje dying (umirati).",
+					"Za pitanje stavljaš am, is ili are ispred subjekta, do ne trebaš: Are you listening? (Slušaš li?), Is it raining? (Pada li kiša?), What are you doing? (Što radiš?). Kratki odgovori: Yes, I am. No, it isn't. Niječni oblik tvoriš s not iza be: I'm not working (trenutno ne radim), he isn't working (on trenutno ne radi), they aren't coming (oni ne dolaze). Do you working? i I don't working su pogrešni."
+				],
+				"examples": [
+					{
+						"id": "a1-present-continuous-1",
+						"text": "Look! It's snowing.",
+						"translation": "Gle! Pada snijeg.",
+						"focus": "snowing",
+						"distractors": [
+							"snows",
+							"to snow",
+							"snowwing"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-continuous-2",
+						"text": "Sorry, I can't talk now. I'm driving.",
+						"translation": "Oprosti, sada ne mogu razgovarati. Vozim.",
+						"focus": "I'm driving",
+						"distractors": [
+							"I drive",
+							"I driving",
+							"I'm driveing"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-continuous-3",
+						"text": "She's making dinner at the moment.",
+						"translation": "Ona trenutno sprema večeru.",
+						"focus": "making",
+						"distractors": [
+							"makeing",
+							"make",
+							"makes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-continuous-4",
+						"text": "The children are running in the garden.",
+						"translation": "Djeca trče po vrtu.",
+						"focus": "running",
+						"distractors": [
+							"runing",
+							"run",
+							"runs"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-continuous-5",
+						"text": "Are you listening to me?",
+						"translation": "Slušaš li me?",
+						"focus": "Are",
+						"distractors": [
+							"Do",
+							"Is",
+							"Does"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-continuous-6",
+						"text": "He isn't working today. He's at home with a cold.",
+						"translation": "On danas ne radi. Kod kuće je, prehlađen je.",
+						"focus": "isn't working",
+						"distractors": [
+							"doesn't working",
+							"not working",
+							"isn't work"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-continuous-7",
+						"text": "What are you reading at the moment?",
+						"translation": "Što trenutno čitaš?",
+						"focus": "are you reading",
+						"distractors": [
+							"do you reading",
+							"you are reading",
+							"are you read"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-continuous-8",
+						"text": "I'm lying on the sofa and watching TV.",
+						"translation": "Ležim na kauču i gledam televiziju.",
+						"focus": "lying",
+						"distractors": [
+							"lieing",
+							"lie",
+							"lyeing"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"be",
+					"now",
+					"moment"
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "I work or I am working?",
+			"lesson": {
+				"id": "a1-simple-or-continuous",
+				"level": "a1",
+				"title": "I work ili I am working? Present simple ili present continuous",
+				"summary": "Present simple opisuje navike i trajne činjenice (I live in Zagreb), present continuous ono što se događa sada ili privremeno (I'm staying with friends this week). Glagoli poput know, like, want i need obično ne dolaze u obliku s -ing.",
+				"pattern": [
+					"simple: navika, nešto trajno: I live in Zagreb. I usually walk to work.",
+					"continuous: sada, privremeno: I'm staying with friends this week. Listen! Someone is knocking.",
+					"obično bez -ing: know, like, want, need, believe, understand, belong (I know, ne I'm knowing)"
+				],
+				"body": [
+					"Hrvatski za sadašnjost ima jedan oblik, živim, radim, a riječima poput upravo ili trenutno kaže da nešto vrijedi samo sada. Engleski kod svakog glagola bira između dva oblika. Present simple stoji za navike i za ono što je trajno tako; present continuous za ono što se događa upravo sada ili samo neko vrijeme. I live in Zagreb, but I'm staying with friends this week (živim u Zagrebu, ali ovaj tjedan sam kod prijatelja): Zagreb je tvoje stalno mjesto stanovanja, tjedan kod prijatelja je privremen. Pazi: to nije razlika između svršenog i nesvršenog vida. Živim je nesvršen glagol, a na engleskome može biti i simple i continuous, ovisno o tome je li stanje trajno ili privremeno.",
+					"Neke riječi obično idu uz jedan od dva oblika. Uz present simple idu always (uvijek), usually (obično), often (često), never (nikad), every day (svaki dan) i on Mondays (ponedjeljkom): I usually walk to work (obično idem pješice na posao). Uz present continuous idu now (sada), at the moment (trenutno), today (danas), this week (ovaj tjedan), Look! (Gle!) i Listen! (Slušaj!): Listen! Someone is knocking at the door (slušaj, netko kuca na vrata). Te riječi pomažu, ali odlučuje značenje: radi li se o uobičajenom ili o onome što je upravo u tijeku?",
+					"Neki glagoli ne opisuju radnju, nego stanje: know (znati, poznavati), like (sviđati se, voljeti), want (htjeti), need (trebati), believe (vjerovati), understand (razumjeti) i belong (pripadati). Oni obično stoje u present simpleu, čak i kad govoriš o ovom trenutku: I know the answer (znam odgovor), ne I'm knowing; Do you understand? (Razumiješ li?); This umbrella belongs to my sister (ovaj kišobran pripada mojoj sestri); I don't need a bag (ne treba mi vrećica). Tko u glavi prevodi trenutno mi treba, lako kaže I'm needing; to je pogrešno. Pazi i na subjekt: hrvatski kaže sviđa mi se kava, a engleski I like coffee (volim kavu), s osobom kao subjektom.",
+					"Klasičan par: What do you do? (Čime se baviš?) pita za tvoje zanimanje i odgovara se present simpleom, na primjer I'm a nurse (medicinska sestra sam) ili I work in a bank (radim u banci). What are you doing? (Što radiš?) pita čime si zauzet u ovom trenutku: I'm cooking (kuham)."
+				],
+				"examples": [
+					{
+						"id": "a1-simple-or-continuous-1",
+						"text": "I live in Zagreb, but I'm staying with friends this week.",
+						"translation": "Živim u Zagrebu, ali ovaj tjedan sam kod prijatelja.",
+						"focus": "I'm staying",
+						"distractors": [
+							"I stay",
+							"I'm stay",
+							"I staying"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-simple-or-continuous-2",
+						"text": "What do you do? – I'm a nurse.",
+						"translation": "Čime se baviš? – Medicinska sestra sam.",
+						"focus": "do you do",
+						"distractors": [
+							"are you doing",
+							"you do",
+							"do you doing"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-simple-or-continuous-3",
+						"text": "Listen! Someone is knocking at the door.",
+						"translation": "Slušaj! Netko kuca na vrata.",
+						"focus": "is knocking",
+						"distractors": [
+							"knocks",
+							"knock",
+							"is knock"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-simple-or-continuous-4",
+						"text": "Do you know the answer?",
+						"translation": "Znaš li odgovor?",
+						"focus": "Do you know",
+						"distractors": [
+							"Are you knowing",
+							"Do you knowing",
+							"Know you"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-simple-or-continuous-5",
+						"text": "This umbrella belongs to my sister.",
+						"translation": "Ovaj kišobran pripada mojoj sestri.",
+						"focus": "belongs",
+						"distractors": [
+							"is belonging",
+							"belong",
+							"belonging"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-simple-or-continuous-6",
+						"text": "She doesn't like coffee, but she loves tea.",
+						"translation": "Ona ne voli kavu, ali obožava čaj.",
+						"focus": "doesn't like",
+						"distractors": [
+							"isn't liking",
+							"doesn't likes",
+							"not like"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-simple-or-continuous-7",
+						"text": "It's raining, so take an umbrella.",
+						"translation": "Pada kiša, pa ponesi kišobran.",
+						"focus": "It's raining",
+						"distractors": [
+							"It rains",
+							"It raining",
+							"It's rain"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-simple-or-continuous-8",
+						"text": "I don't need a bag, thanks.",
+						"translation": "Ne treba mi vrećica, hvala.",
+						"focus": "I don't need",
+						"distractors": [
+							"I'm not needing",
+							"I not need",
+							"I don't needing"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"know",
+					"like",
+					"want",
+					"need",
+					"believe",
+					"understand",
+					"belong"
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Adjectives: a big house",
+			"lesson": {
+				"id": "a1-adjectives",
+				"level": "a1",
+				"title": "Pridjevi: a big house, the house is big",
+				"summary": "Engleski pridjevi nikad se ne mijenjaju po rodu, broju ili padežu: a big house, big houses, in a big house. Stoje ispred imenice ili iza be (The house is big). Very i really ih pojačavaju. Umjesto imenice pridjev ne stoji sam: the red one.",
+				"pattern": [
+					"jedan oblik za sve: a big house, a big dog, big houses, in a big house",
+					"ispred imenice ili iza be: an old car – The car is old.",
+					"very / really + pridjev: a very good film, It's really cold."
+				],
+				"body": [
+					"U hrvatskome se pridjev mijenja po rodu, broju i padežu: velika kuća, veliki pas, velike kuće, u velikoj kući. U engleskome uvijek ostaje isti: a big house (velika kuća), a big dog (veliki pas), big houses (velike kuće), in a big house (u velikoj kući). Nema nastavaka, a ni u množini pridjev ne dobiva -s: new shoes (nove cipele), ne news shoes. To je pravo olakšanje; samo pazi da ne preneseš nastavke iz hrvatskoga. Primijeti i član: hrvatski kaže samo velika kuća, a engleski a big house, s a ispred pridjeva.",
+					"Pridjev stoji ili neposredno ispred imenice, an old car (stari auto), ili iza oblika od be: The car is old (auto je star). Iza imenice ga ne stavljaš; a car old je pogrešno. Više pridjeva stoji jedan do drugoga ispred imenice: She's got long dark hair (ima dugu tamnu kosu). Hair (kosa) je, kao i u hrvatskome, jednina, pa za kosu na glavi ne kažeš hairs.",
+					"S very (vrlo, jako) i really (stvarno, baš) pojačavaš pridjev: a very good film (vrlo dobar film), It's really cold today (danas je baš hladno). Really zvuči malo opuštenije od very. Much (mnogo) ovdje ne ide; much good i much cold su pogrešni. Uoči i it u It's really cold: hrvatski kaže samo hladno je, a engleska rečenica treba subjekt.",
+					"Pridjev u engleskome ne stoji sam umjesto imenice. Gdje na hrvatskome kažeš uzet ću crvenu, u engleskome trebaš riječ one (jedan, jedna): I'll take the red one (uzet ću crvenu), I prefer the red one (draža mi je crvena). Hrvatski rod ovdje ne pomaže: košulja je ona, ali na engleskome je to the red one ili it, nikad she. Više o one naučit ćeš u kasnijoj lekciji."
+				],
+				"examples": [
+					{
+						"id": "a1-adjectives-1",
+						"text": "They live in a big house near the sea.",
+						"translation": "Žive u velikoj kući blizu mora.",
+						"focus": "a big house",
+						"distractors": [
+							"a house big",
+							"a bigs house",
+							"big a house"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-2",
+						"text": "I need some new shoes.",
+						"translation": "Trebam nove cipele.",
+						"focus": "new",
+						"distractors": [
+							"news",
+							"newes",
+							"new's"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-3",
+						"text": "The coffee here is very good.",
+						"translation": "Kava je ovdje vrlo dobra.",
+						"focus": "very good",
+						"distractors": [
+							"much good",
+							"very much good",
+							"good very"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-4",
+						"text": "Their garden is beautiful in summer.",
+						"translation": "Njihov je vrt ljeti prekrasan.",
+						"focus": "beautiful",
+						"distractors": [
+							"beautifully",
+							"beautifuls",
+							"beauty"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-5",
+						"text": "She's got long dark hair.",
+						"translation": "Ima dugu tamnu kosu.",
+						"focus": "long dark",
+						"distractors": [
+							"longe dark",
+							"longs darks",
+							"dark longs"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-6",
+						"text": "It's really cold today.",
+						"translation": "Danas je baš hladno.",
+						"focus": "really cold",
+						"distractors": [
+							"really colds",
+							"much cold",
+							"cold really"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-7",
+						"text": "My grandparents have got two old cats.",
+						"translation": "Moji djed i baka imaju dvije stare mačke.",
+						"focus": "old",
+						"distractors": [
+							"olds",
+							"olde",
+							"old's"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-8",
+						"text": "I don't like the blue shirt. I prefer the red one.",
+						"translation": "Ne sviđa mi se plava košulja. Draža mi je crvena.",
+						"focus": "one",
+						"distractors": [
+							"this",
+							"it",
+							"that"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"big",
+					"small",
+					"old",
+					"new",
+					"very",
+					"really"
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "in, on, at: where things are",
+			"lesson": {
+				"id": "a1-prepositions-place",
+				"level": "a1",
+				"title": "in, on, at i drugi prijedlozi: gdje se nešto nalazi",
+				"summary": "In stoji za unutra (in the box, in London), on za površinu (on the table, on the wall) te za autobus i vlak, at za točku ili mjesto neke aktivnosti (at the door, at home, at work). Uz to under, next to, between, behind, in front of, opposite i near.",
+				"pattern": [
+					"in: unutra, u gradu i zemlji (in the box, in London); on: na površini (on the table, on the wall, on the bus)",
+					"at: na točki ili mjestu aktivnosti (at the door, at home, at work, at school)",
+					"under, next to, between, behind, in front of, opposite, near"
+				],
+				"body": [
+					"In (u) koristiš za nešto što se nalazi unutar nečega: in the box (u kutiji), in the kitchen (u kuhinji), in London (u Londonu), in Croatia (u Hrvatskoj), in the car (u autu). On (na) stoji za površinu, i za okomitu: on the table (na stolu), on the floor (na podu), on the wall (na zidu). Za autobus, vlak i zrakoplov također se kaže on: on the bus (u autobusu), on the train (u vlaku), on the plane (u zrakoplovu). U autu i taksiju ostaje in: in the car, in a taxi. Hrvatski ovdje kaže u, pa ti lako izleti in the bus; ispravno je on the bus.",
+					"At (kod, na, u) stoji za točku ili za mjesto na kojem se nešto radi: at the door (na vratima, kod vrata), at the bus stop (na autobusnom stajalištu), at a party (na zabavi). Bez člana stoje at home (kod kuće), at work (na poslu) i at school (u školi): She's at work (ona je na poslu). In home, at the work ili on work su pogrešni. Hrvatsko na odgovara čas engleskom on, čas at: na stolu je on the table, ali na poslu je at work. Zato prijedlog uči zajedno s imenicom.",
+					"Ostali prijedlozi mjesta: under (ispod), next to (pored, do), between (između), behind (iza), in front of (ispred), opposite (nasuprot) i near (blizu). Hrvatsko ispred kod mjesta je in front of, ne before: Let's meet in front of the station (nađimo se ispred kolodvora). Iza opposite i near ne stoji of: The bank is opposite the post office (banka je nasuprot pošti), We live near York (živimo blizu Yorka). Next to, naprotiv, uvijek treba to: next to the window (pored prozora).",
+					"U britanskom engleskom neki izrazi stoje bez the: in hospital (u bolnici, kao pacijent), in bed (u krevetu), at school, at work, at home. My grandmother is in hospital (baka mi je u bolnici) znači dakle da je tvoja baka ondje kao pacijentica. U američkom engleskom kaže se in the hospital. Inače engleska imenica u jednini obično traži član, pa ga izvan takvih ustaljenih izraza ne izostavljaj: on the table, ne on table."
+				],
+				"examples": [
+					{
+						"id": "a1-prepositions-place-1",
+						"text": "The chemist's is between the bank and the café.",
+						"translation": "Ljekarna je između banke i kafića.",
+						"focus": "between",
+						"distractors": [
+							"among",
+							"next",
+							"from"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-2",
+						"text": "There's a picture of my grandparents on the wall.",
+						"translation": "Na zidu visi slika mojih djeda i bake.",
+						"focus": "on",
+						"distractors": [
+							"in",
+							"at",
+							"onto"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-3",
+						"text": "I'm sorry, she isn't here. She's at work.",
+						"translation": "Žao mi je, nije tu. Na poslu je.",
+						"focus": "at work",
+						"distractors": [
+							"on work",
+							"at the work",
+							"by work"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-4",
+						"text": "We live in a small village near York.",
+						"translation": "Živimo u malom selu blizu Yorka.",
+						"focus": "in",
+						"distractors": [
+							"at",
+							"on",
+							"to"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-5",
+						"text": "Let's meet in front of the station at eight.",
+						"translation": "Nađimo se u osam ispred kolodvora.",
+						"focus": "in front of",
+						"distractors": [
+							"before",
+							"in front",
+							"in the front of"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-6",
+						"text": "My grandmother is in hospital with a broken leg.",
+						"translation": "Moja baka leži u bolnici sa slomljenom nogom.",
+						"focus": "in hospital",
+						"distractors": [
+							"at hospital",
+							"on hospital",
+							"by hospital"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-7",
+						"text": "The bank is opposite the post office.",
+						"translation": "Banka je nasuprot pošti.",
+						"focus": "opposite",
+						"distractors": [
+							"opposite of",
+							"in front",
+							"against"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-8",
+						"text": "Sorry, I can't hear you. I'm on the bus.",
+						"translation": "Oprosti, ne čujem te. U autobusu sam.",
+						"focus": "on",
+						"distractors": [
+							"at",
+							"of",
+							"to"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"in",
+					"on",
+					"at",
+					"under",
+					"next",
+					"between",
+					"behind",
+					"front",
+					"opposite",
+					"near",
+					"hospital",
+					"bed"
+				]
+			}
+		}
+	]
+}

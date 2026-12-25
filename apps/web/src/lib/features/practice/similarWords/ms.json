@@ -1,0 +1,309 @@
+{
+	"version": 1,
+	"license": "CC-BY-SA-4.0",
+	"attribution": "Groups of words with a similar meaning: the groups, glosses, notes and example sentences, written for this project and reviewed by agents acting as native teachers, not yet by a person (REVIEW.md). Credit: qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin).",
+	"humanReviewed": false,
+	"language": "ms",
+	"groups": [
+		{
+			"id": "tahu-kenal",
+			"words": [
+				{
+					"text": "tahu",
+					"gloss": {
+						"en": "to know (a fact, information)"
+					}
+				},
+				{
+					"text": "kenal",
+					"gloss": {
+						"en": "to know (a person, a place), be acquainted with"
+					}
+				}
+			],
+			"note": {
+				"en": "tahu is for facts and information. kenal is knowing a person or being familiar with something; berkenalan is getting to know someone."
+			},
+			"examples": [
+				{
+					"text": "Saya tidak ___ di mana dia tinggal.",
+					"word": "tahu",
+					"meaning": {
+						"en": "I don't know where he lives."
+					}
+				},
+				{
+					"text": "Awak ___ abang saya?",
+					"word": "kenal",
+					"meaning": {
+						"en": "Do you know my older brother?"
+					}
+				},
+				{
+					"text": "Saya sudah ___ dia sejak sekolah rendah.",
+					"word": "kenal",
+					"meaning": {
+						"en": "I've known her since primary school."
+					}
+				},
+				{
+					"text": "Awak ___ pukul berapa sekarang?",
+					"word": "tahu",
+					"meaning": {
+						"en": "Do you know what time it is?"
+					}
+				}
+			]
+		},
+		{
+			"id": "tidak-bukan",
+			"words": [
+				{
+					"text": "tidak",
+					"gloss": {
+						"en": "not (with verbs and adjectives)"
+					}
+				},
+				{
+					"text": "bukan",
+					"gloss": {
+						"en": "not (with nouns and pronouns)"
+					}
+				}
+			],
+			"note": {
+				"en": "tidak negates verbs and adjectives: tidak suka, tidak besar. bukan negates nouns and pronouns (bukan guru) and also corrects: bukan ini, tetapi itu."
+			},
+			"examples": [
+				{
+					"text": "Saya ___ suka kopi.",
+					"word": "tidak",
+					"meaning": {
+						"en": "I don't like coffee."
+					}
+				},
+				{
+					"text": "Dia ___ guru, dia doktor.",
+					"word": "bukan",
+					"meaning": {
+						"en": "She isn't a teacher, she's a doctor."
+					}
+				},
+				{
+					"text": "Rumah itu ___ besar.",
+					"word": "tidak",
+					"meaning": {
+						"en": "That house isn't big."
+					}
+				},
+				{
+					"text": "Ini ___ beg saya.",
+					"word": "bukan",
+					"meaning": {
+						"en": "This isn't my bag."
+					}
+				}
+			]
+		},
+		{
+			"id": "belajar-mengajar",
+			"words": [
+				{
+					"text": "belajar",
+					"gloss": {
+						"en": "to learn, to study"
+					}
+				},
+				{
+					"text": "mengajar",
+					"gloss": {
+						"en": "to teach"
+					}
+				}
+			],
+			"note": {
+				"en": "belajar is learning or studying. mengajar is teaching: the teacher mengajar, the pupils belajar. Both come from ajar."
+			},
+			"examples": [
+				{
+					"text": "Saya ___ bahasa Melayu di universiti.",
+					"word": "belajar",
+					"meaning": {
+						"en": "I study Malay at university."
+					}
+				},
+				{
+					"text": "Ibu saya ___ di sekolah rendah.",
+					"word": "mengajar",
+					"meaning": {
+						"en": "My mother teaches at a primary school."
+					}
+				},
+				{
+					"text": "Dia ___ anak-anak bermain piano.",
+					"word": "mengajar",
+					"meaning": {
+						"en": "She teaches children to play the piano."
+					}
+				},
+				{
+					"text": "Adik saya sedang ___ untuk peperiksaan.",
+					"word": "belajar",
+					"meaning": {
+						"en": "My younger brother is studying for an exam."
+					}
+				}
+			]
+		},
+		{
+			"id": "kali-masa",
+			"words": [
+				{
+					"text": "kali",
+					"gloss": {
+						"en": "time (one occasion)"
+					}
+				},
+				{
+					"text": "masa",
+					"gloss": {
+						"en": "time (an amount of time)"
+					}
+				}
+			],
+			"note": {
+				"en": "kali is one occasion: dua kali, kali pertama. masa is time as an amount: tidak ada masa, ambil masa."
+			},
+			"examples": [
+				{
+					"text": "Saya pernah ke Pulau Pinang dua ___.",
+					"word": "kali",
+					"meaning": {
+						"en": "I've been to Penang twice."
+					}
+				},
+				{
+					"text": "Saya tidak ada ___ hari ini.",
+					"word": "masa",
+					"meaning": {
+						"en": "I don't have time today."
+					}
+				},
+				{
+					"text": "Ini ___ pertama saya ke Kuala Lumpur.",
+					"word": "kali",
+					"meaning": {
+						"en": "This is my first time in Kuala Lumpur."
+					}
+				},
+				{
+					"text": "Belajar bahasa baharu mengambil ___.",
+					"word": "masa",
+					"meaning": {
+						"en": "Learning a new language takes time."
+					}
+				}
+			]
+		},
+		{
+			"id": "sudah-masih",
+			"words": [
+				{
+					"text": "sudah",
+					"gloss": {
+						"en": "already"
+					}
+				},
+				{
+					"text": "masih",
+					"gloss": {
+						"en": "still"
+					}
+				}
+			],
+			"note": {
+				"en": "sudah is something that has already happened. masih is something still going on."
+			},
+			"examples": [
+				{
+					"text": "Kereta api itu ___ bertolak.",
+					"word": "sudah",
+					"meaning": {
+						"en": "The train has already left."
+					}
+				},
+				{
+					"text": "Walaupun sudah tua, datuk saya ___ kuat.",
+					"word": "masih",
+					"meaning": {
+						"en": "Although he's old, my grandfather is still strong."
+					}
+				},
+				{
+					"text": "Saya ___ makan, terima kasih.",
+					"word": "sudah",
+					"meaning": {
+						"en": "I've already eaten, thank you."
+					}
+				},
+				{
+					"text": "Sudah sepuluh tahun, tetapi dia ___ bekerja di syarikat yang sama.",
+					"word": "masih",
+					"meaning": {
+						"en": "It's been ten years, but he still works at the same company."
+					}
+				}
+			]
+		},
+		{
+			"id": "pergi-datang",
+			"words": [
+				{
+					"text": "pergi",
+					"gloss": {
+						"en": "to go (away from here)"
+					}
+				},
+				{
+					"text": "datang",
+					"gloss": {
+						"en": "to come (here, towards the speaker)"
+					}
+				}
+			],
+			"note": {
+				"en": "pergi is going away from where you are. datang is coming towards the speaker or the place being talked about."
+			},
+			"examples": [
+				{
+					"text": "Esok saya akan ___ ke Melaka.",
+					"word": "pergi",
+					"meaning": {
+						"en": "Tomorrow I'm going to Melaka."
+					}
+				},
+				{
+					"text": "Bila awak mahu ___ ke rumah saya?",
+					"word": "datang",
+					"meaning": {
+						"en": "When do you want to come to my house?"
+					}
+				},
+				{
+					"text": "Dia ___ ke sini semalam.",
+					"word": "datang",
+					"meaning": {
+						"en": "He came here yesterday."
+					}
+				},
+				{
+					"text": "Jom kita ___ ke pasar.",
+					"word": "pergi",
+					"meaning": {
+						"en": "Let's go to the market."
+					}
+				}
+			]
+		}
+	]
+}
