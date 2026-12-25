@@ -428,6 +428,13 @@ func TestSenseOrder(t *testing.T) {
 	if want := []string{"Mann", "Stein", "Gerede"}; !slices.Equal(got, want) {
 		t.Errorf("senseOrder = %v, want %v", got, want)
 	}
+	order := func(e kEntry) []string {
+		var out []string
+		for _, tr := range senseOrder(e) {
+			out = append(out, tr.Word)
+		}
+		return out
+	}
 	// son: the adopted son's table is the second sense's own, and the everyday table's label shares too few words with
 	// the first sense to stand there by itself; as the page-level label closest to the first sense, which has no table,
 	// it moves there. A label naming no word of the first sense stays last.
@@ -441,19 +448,8 @@ func TestSenseOrder(t *testing.T) {
 			{Code: "de", Word: "Sohn", Sense: "a male person in relation to his parents"},
 		},
 	}
-	got = nil
-	for _, tr := range senseOrder(son) {
-		got = append(got, tr.Word)
-	}
-	if want := []string{"Sohn", "Adoptivsohn", "Wortspiel"}; !slices.Equal(got, want) {
+	if got, want := order(son), []string{"Sohn", "Adoptivsohn", "Wortspiel"}; !slices.Equal(got, want) {
 		t.Errorf("son: senseOrder = %v, want %v", got, want)
-	}
-	order := func(e kEntry) []string {
-		var out []string
-		for _, tr := range senseOrder(e) {
-			out = append(out, tr.Word)
-		}
-		return out
 	}
 	for _, c := range []struct {
 		name string
@@ -481,13 +477,38 @@ func TestSenseOrder(t *testing.T) {
 			},
 			Translations: []kTranslation{{Code: "de", Word: "Briefkasten", Sense: "container for letters"}, {Code: "de", Word: "Laden", Sense: "small shop selling sweets"}},
 		}, []string{"Briefkasten", "Laden"}},
+		{"a table without a German or Croatian line neither wins nor blocks the move", kEntry{
+			Senses: []kSense{
+				{Glosses: []string{"One's male offspring."}},
+				{Glosses: []string{"A male adopted person in relation to his adoptive parents."}, Translations: []kTranslation{{Code: "de", Word: "Adoptivsohn"}}},
+			},
+			Translations: []kTranslation{{Code: "fr", Word: "rejeton", Sense: "offspring, scion"}, {Code: "de", Word: "Sohn", Sense: "a male person in relation to his parents"}},
+		}, []string{"Sohn", "rejeton", "Adoptivsohn"}},
+		{"a label that named no sense needs more than one common word", kEntry{
+			Senses: []kSense{
+				{Glosses: []string{"A person who sells fish."}},
+				{Glosses: []string{"A dog."}, Translations: []kTranslation{{Code: "de", Word: "Hund"}}},
+			},
+			Translations: []kTranslation{{Code: "de", Word: "Spieler", Sense: "(card games) person who plays poorly"}},
+		}, []string{"Hund", "Spieler"}},
+		{"a Croatian line makes a sense's own table", kEntry{
+			Senses:       []kSense{{Glosses: []string{"A female child."}, Translations: []kTranslation{{Code: "sh", Word: "djevojčica"}}}, {Glosses: []string{"A woman."}}},
+			Translations: []kTranslation{{Code: "de", Word: "Mädchen", Sense: "young female person"}},
+		}, []string{"djevojčica", "Mädchen"}},
 	} {
 		if got := order(c.e); !slices.Equal(got, c.want) {
 			t.Errorf("%s: senseOrder = %v, want %v", c.name, got, c.want)
 		}
 	}
+	// Only a label loses its tail: a gloss keeps "see", and "see-through" is no cross-reference.
+	if w := labelWords("To look; see with the eyes."); !w["see"] || !w["eyes"] {
+		t.Errorf("a gloss keeps its words: %v", w)
+	}
+	if w := tableLabelWords("(see-through) transparent fabric"); !w["transparent"] || !w["through"] {
+		t.Errorf("see-through: %v", w)
+	}
 	for _, label := range []string{"blue-coloured — See also navy blue", "blue-coloured – see also navy", "blue-coloured - see also navy", "blue-coloured (see also navy)", "blue-coloured; see also navy"} {
-		if w := labelWords(label); w["see"] || w["navy"] || !w["blue"] || !w["coloured"] {
+		if w := tableLabelWords(label); w["see"] || w["navy"] || !w["blue"] || !w["coloured"] {
 			t.Errorf("%q: label words %v", label, w)
 		}
 	}

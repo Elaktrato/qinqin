@@ -936,9 +936,9 @@ German or Croatian line:
   word) and the German and Croatian meanings, keyed to the `en-words` entries. The German and Croatian
   words come from English Wiktionary's translation tables, by sense ("(to move) gehen, fahren"), in the order of the senses (a table Wiktionary keeps for the whole
   page stands at the sense its label names, its "see also" left out: *man*'s "adult male human" first; when the first,
-  everyday sense has no table, the page's table whose label shares the most words with it, at least one, stands there,
-  unless the match put it at a sense with no table of its own: *son*'s "a male person in relation to his parents"
-  before the adopted son's); a word with no German
+  everyday sense has no German or Croatian table, the page's table whose label shares the most words with it stands
+  there, unless the match put it at a sense with no table of its own; a label that named no sense needs two shared
+  words or a third of its own: *son*'s "a male person in relation to his parents" before the adopted son's); a word with no German
   line there takes German Wiktionary's meanings. The Croatian lines are the Serbo-Croatian ones in Latin script,
   without the tone marks (*kȕća*: *kuća*) and without the lines marked Serbian, Bosnian or ekavian (*smjer*, not
   *smer*). The teacher review's meaning fixes go in `server/tools/englishpacks/gloss-overrides.tsv`, applied by the
