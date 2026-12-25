@@ -114,6 +114,7 @@
 			"Februar",
 			"Französisch",
 			"Glück",
+			"Herz",
 			"Hunger",
 			"Italienisch",
 			"Januar",
@@ -127,7 +128,16 @@
 			"September",
 			"Spanisch"
 		],
-		"plurals": []
+		"plurals": [
+			"Ding",
+			"Kerl",
+			"Kumpel",
+			"Magen",
+			"Onkel",
+			"Schluck",
+			"Tunnel",
+			"Wort"
+		]
 	},
 	"adjectiveEndings": {
 		"frames": {
