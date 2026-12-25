@@ -285,8 +285,8 @@ const IT_SOURCE = 'Italian grammar explained in English. ' + IT_SOURCE_TAIL;
 const IT_DE_SOURCE = 'Italian grammar explained in German, for German speakers. ' + IT_SOURCE_TAIL;
 const FR_SOURCE_TAIL =
 	'The French taught is the French of France (standard pronunciation, the spelling most French texts use, with the\n' +
-	'1990 corrections accepted but not required); Quebec, Belgian, Swiss and African forms are named as regional, never\n' +
-	'taught as the norm. The CEFR describes what a learner can do, not which grammar to teach, and no DELF, DALF or\n' +
+	'1990 corrections accepted but not required); regional forms (the Belgian and Swiss septante and nonante) are named as\n' +
+	'regional, never taught as the norm. The CEFR describes what a learner can do, not which grammar to teach, and no DELF, DALF or\n' +
 	'France Education International text is reproduced: the selection and order of grammar points per level are\n' +
 	'qinqin\u2019s own, and the levels are estimates. Explanations, examples, IPA, translations and exercises were\n' +
 	'written by an AI model (Claude, Anthropic) and reviewed by agents acting as native-speaker teachers, not yet by a\n' +
@@ -687,7 +687,7 @@ export function checkItIpa(reading) {
 }
 
 // The IPA of the French packs: a broad transcription of the standard French of France between slashes, as fr-words'
-// IPA writes it: the oral vowels (with ɛ, ɔ, ø, œ, ə and the open a only), the nasal vowels written with the
+// IPA writes it: the oral vowels (with ɛ, ɔ, ø, œ, ə, and a beside the back ɑ that the dictionaries keep in pâte), the nasal vowels written with the
 // combining tilde (U+0303: ɑ̃ ɛ̃ ɔ̃ œ̃), the glides j, w and ɥ, the uvular ʁ, the linking mark ‿ of a liaison, the
 // syllable dot and spaces. French has no lexical stress, so no stress mark is written; the length mark ː is refused
 // too. A letter of the spelling (c, h, q, x, r) is refused; y is the vowel of tu.
@@ -696,7 +696,7 @@ const FR_NASAL_BASES = new Set([...'ɑɛɔœ']);
 export function checkFrIpa(reading) {
 	if (!/^\/[^/]+\/$/.test(reading)) return 'want the IPA between slashes, like /ʒə paʁl fʁɑ̃sɛ/';
 	const chars = Array.from(reading.slice(1, -1).normalize('NFD'));
-	if (!chars.some((ch) => ch !== ' ')) return 'want a transcription, not only spaces';
+	if (!chars.some((ch) => !' .\u203f'.includes(ch))) return 'want a transcription, not only spaces, dots and linking marks';
 	for (const [i, ch] of chars.entries()) {
 		if (!FR_IPA.has(ch)) return `${JSON.stringify(ch)} is not a symbol of the French IPA (spelling letters, stress and length marks, capitals and punctuation are refused)`;
 		// Only the four nasal vowels take the tilde: ã or ñ is the spelling, not the IPA.

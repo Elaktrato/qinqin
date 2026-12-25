@@ -366,7 +366,7 @@ unverified facts marked unverified) must stay the same in both places.
   answers, and a broad IPA transcription where the sound teaches something, **written for qinqin by an AI model
   (Claude, Anthropic) and released under CC BY-SA 4.0** (credit: "qinqin contributors, CC BY-SA 4.0",
   https://github.com/Elaktrato/qinqin; `plugins/data/fr-grammar` and `plugins/data/fr-grammar-de`, each with
-  `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). The French is that of France; Quebec, Belgian, Swiss and African forms
+  `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). The French is that of France; regional forms (Belgian and Swiss)
   appear only in the explanations, labelled. The CEFR publishes no grammar list and no DELF, DALF or France Education
   International material was used: the choice and order of points are qinqin's own and the levels are estimates.
   Every lesson was **reviewed by agents acting as native teachers of French** in rounds until one had no findings

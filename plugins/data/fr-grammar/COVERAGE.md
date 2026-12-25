@@ -1,8 +1,8 @@
 # French grammar — coverage
 
 French grammar explained in English. The French taught is the French of France (standard pronunciation, the spelling most French texts use, with the
-1990 corrections accepted but not required); Quebec, Belgian, Swiss and African forms are named as regional, never
-taught as the norm. The CEFR describes what a learner can do, not which grammar to teach, and no DELF, DALF or
+1990 corrections accepted but not required); regional forms (the Belgian and Swiss septante and nonante) are named as
+regional, never taught as the norm. The CEFR describes what a learner can do, not which grammar to teach, and no DELF, DALF or
 France Education International text is reproduced: the selection and order of grammar points per level are
 qinqin’s own, and the levels are estimates. Explanations, examples, IPA, translations and exercises were
 written by an AI model (Claude, Anthropic) and reviewed by agents acting as native-speaker teachers, not yet by a

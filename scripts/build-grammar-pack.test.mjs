@@ -1007,6 +1007,7 @@ test('the fr packs are fr-grammar and its twin fr-grammar-de with a sounds level
 	assert.match(checkFrIpa('/ã/'), /not a nasal vowel/);
 	assert.match(checkFrIpa('/ɲ̃/'), /not a nasal vowel/);
 	assert.match(checkFrIpa('/ /'), /not only spaces/);
+	assert.match(checkFrIpa('/ . ‿/'), /not only spaces/);
 });
 
 const frExample = (id, contrast = false) => ({
