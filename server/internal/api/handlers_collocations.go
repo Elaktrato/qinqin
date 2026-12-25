@@ -127,7 +127,7 @@ func (s *dictAPI) handleCollocationDrillWords(w http.ResponseWriter, r *http.Req
 		return
 	}
 	out := collocationDrillAnswer{Words: []collocationDrillWord{}}
-	pools := map[string][]collocations.Row{}
+	pools := map[string]*collocations.Pool{}
 	seen := map[int64]bool{}
 	for _, e := range entries {
 		if seen[e.ID] {
@@ -159,7 +159,7 @@ func (s *dictAPI) handleCollocationDrillWords(w http.ResponseWriter, r *http.Req
 			if len(word.Collocations) == collocationDrillPerWord {
 				break
 			}
-			choices := collocations.Choices(row, partners, pool, collocationDrillChoices)
+			choices := pool.Choices(row, partners, collocationDrillChoices)
 			if len(choices) < collocationDrillChoices {
 				continue
 			}

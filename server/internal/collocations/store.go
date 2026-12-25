@@ -260,26 +260,27 @@ var poolCache = struct {
 
 type cachedPool struct {
 	hash string
-	rows []Row
+	pool *Pool
 }
 
-// CachedDrillPool is DrillPool(p, DrillPoolSize), read once per content of the pack and kept in memory (a few
-// hundred kilobytes a pack). The rows are shared: callers must not change them.
-func CachedDrillPool(ctx context.Context, sqlDB *sql.DB, p PackInfo) ([]Row, error) {
+// CachedDrillPool is NewPool(DrillPool(p, DrillPoolSize)), built once per content of the pack and kept in memory (a
+// few hundred kilobytes a pack). The pool is shared and read-only.
+func CachedDrillPool(ctx context.Context, sqlDB *sql.DB, p PackInfo) (*Pool, error) {
 	poolCache.Lock()
 	c, ok := poolCache.byPack[p.PackID]
 	poolCache.Unlock()
 	if ok && c.hash == p.ContentHash {
-		return c.rows, nil
+		return c.pool, nil
 	}
 	rows, err := DrillPool(ctx, sqlDB, p.PackID, DrillPoolSize)
 	if err != nil {
 		return nil, err
 	}
+	pool := NewPool(rows)
 	poolCache.Lock()
-	poolCache.byPack[p.PackID] = cachedPool{hash: p.ContentHash, rows: rows}
+	poolCache.byPack[p.PackID] = cachedPool{hash: p.ContentHash, pool: pool}
 	poolCache.Unlock()
-	return rows, nil
+	return pool, nil
 }
 
 // DrillPool is the pool a drill's wrong choices come from: one row per distinct partner of the pack (its first row,
