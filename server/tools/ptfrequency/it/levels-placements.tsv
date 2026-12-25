@@ -567,6 +567,7 @@ cappuccino	A1	food
 cornetto	A1	food
 spaghetti	A1	food
 spesso	A1	function-words
+stagione	A1	seasons
 # A2
 vita	A2	nouns-basic
 problema	A2	nouns-basic
@@ -1366,6 +1367,13 @@ pentola	A2	restaurant
 padella	A2	restaurant
 cuocere	A2	restaurant
 tempo libero	A2	leisure
+cui	A2	function-words
+accanto	A2	function-words
+ognuno	A2	function-words
+etto	A2	shopping
+meteo	A2	weather
+mestiere	A2	work
+ciliegia	A2	food
 
 # Kept out of every level: forms whose word is the card, in the order of it-frequency
 sono	-	verb form; the infinitive is the card (essere)
@@ -1386,7 +1394,7 @@ alle	-	contraction; del, al, nel, dal, sul and the articles are the cards (le)
 ero	-	verb form; the infinitive is the card (essere)
 sentito	-	participle; the infinitive is the card (sentire)
 trovato	-	participle; the infinitive is the card (trovare)
-ai	-	contraction; del, al, nel, dal, sul and the articles are the cards (avere/i)
+ai	-	contraction of a + i; al is the card
 bella	-	feminine or plural form; the masculine singular is the card (bello)
 degli	-	contraction; del, al, nel, dal, sul and the articles are the cards (di/gli)
 tuoi	-	feminine or plural form; the masculine singular is the card (tuo)
@@ -1426,7 +1434,7 @@ resta	-	verb form; the infinitive is the card (restare)
 nello	-	contraction; del, al, nel, dal, sul and the articles are the cards (in/lo)
 colpito	-	participle; the infinitive is the card (colpire)
 sparato	-	participle; the infinitive is the card (sparare)
-do	-	verb form; the infinitive is the card (dare/dovere)
+do	-	verb form; dare is the card
 manca	-	verb form; the infinitive is the card (mancare)
 riuscito	-	participle; the infinitive is the card (riuscire)
 conosciuto	-	participle; the infinitive is the card (conoscere)
@@ -1434,11 +1442,11 @@ dagli	-	contraction; del, al, nel, dal, sul and the articles are the cards (da/g
 mentito	-	participle; the infinitive is the card (mentire)
 temo	-	verb form; the infinitive is the card (temere)
 svegliato	-	participle; the infinitive is the card (svegliare)
-scorsa	-	participle; the infinitive is the card (scorrere)
+scorsa	-	feminine of scorso; scorso is the card
 coinvolto	-	participle; the infinitive is the card (coinvolgere)
 coi	-	contraction; del, al, nel, dal, sul and the articles are the cards (con/i)
 trovata	-	participle; the infinitive is the card (trovare)
-de	-	verb form; the infinitive is the card (dovere)
+de	-	junk or dialect
 pagato	-	participle; the infinitive is the card (pagare)
 conta	-	verb form; the infinitive is the card (contare)
 passa	-	verb form; the infinitive is the card (passare)
@@ -1659,3 +1667,12 @@ all'	-	contraction; al is the card
 nell'	-	contraction; nel is the card
 dall'	-	contraction; dal is the card
 sull'	-	contraction; sul is the card
+ve	-	vi before lo, la, ne (vi is the card)
+nato	-	participle; nascere is the card
+mandato	-	mostly the participle of mandare
+seduto	-	participle; sedere is the card
+nascosto	-	participle; nascondere is the card
+scomparso	-	participle; scomparire is the card
+presa	-	participle; prendere is the card
+bastardo	-	vulgar
+contea	-	counts from dubbed American shows
