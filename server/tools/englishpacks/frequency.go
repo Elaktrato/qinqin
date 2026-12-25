@@ -295,11 +295,11 @@ func frequencyManifest(version, commit string) packkit.Manifest {
 }
 
 // writeFrequency writes en-frequency from the full list and returns its report.
-func writeFrequency(c buildConfig, lx *lexicon, inputs []string) (string, error) {
+func writeFrequency(c buildConfig, lx *lexicon, inputs []string) (string, []string, error) {
 	var st freqStats
 	counts, err := countFrequency(c.freq, freqTargets(lx), &st)
 	if err != nil {
-		return "", fmt.Errorf("%s: %w", c.freq, err)
+		return "", nil, fmt.Errorf("%s: %w", c.freq, err)
 	}
 	ranked := make([]string, 0, len(counts))
 	for w, n := range counts {
@@ -308,12 +308,12 @@ func writeFrequency(c buildConfig, lx *lexicon, inputs []string) (string, error)
 		}
 	}
 	if len(ranked) == 0 {
-		return "", fmt.Errorf("%s: no form matched a word", c.freq)
+		return "", nil, fmt.Errorf("%s: no form matched a word", c.freq)
 	}
 	slices.SortFunc(ranked, func(a, b string) int { return cmp.Or(cmp.Compare(counts[b], counts[a]), cmp.Compare(a, b)) })
 	data, err := frequencyCSV(ranked)
 	if err != nil {
-		return "", err
+		return "", nil, err
 	}
 	m := frequencyManifest(c.version, c.freqCommit)
 	if err := packkit.WritePack(filepath.Join(c.out, idFrequency), m, map[string][]byte{
@@ -322,13 +322,13 @@ func writeFrequency(c buildConfig, lx *lexicon, inputs []string) (string, error)
 			"), grouped by the words and forms of en-words and en-forms (English Wiktionary via kaikki.org).")),
 		"ATTRIBUTION.md": []byte(attribution(m, append(slices.Clone(inputs), fmt.Sprintf("%d words ranked", len(ranked)))...)),
 	}); err != nil {
-		return "", err
+		return "", nil, err
 	}
 	pct := strconv.FormatFloat(100*float64(st.matchedCount)/float64(max(st.all, 1)), 'f', 1, 64)
 	return fmt.Sprintf("\n## en-frequency\n\n- list lines: %d (malformed %d); a word or a form of one: %d (%s%% of the running words; "+
 		"shared among several words %d); no word: %d\n- words ranked: %d\n- the first 40: %s\n- the most frequent forms with no word: %s\n",
 		st.lines, st.bad, st.matched, pct, st.shared, st.unmatched, len(ranked), strings.Join(ranked[:min(40, len(ranked))], ", "),
-		strings.Join(st.topUnmatched, ", ")), nil
+		strings.Join(st.topUnmatched, ", ")), ranked, nil
 }
 
 // freqInput is the list's line in ATTRIBUTION.md.

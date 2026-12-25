@@ -1887,6 +1887,7 @@ kept)
 | `dewiktionary-en-de` | German meanings: English Wiktionary's German translation lines, else German Wiktionary's | CC BY-SA 4.0 | `server/tools/englishpacks` |
 | `enwiktionary-en-hr` | Croatian meanings from English Wiktionary's Croatian and Serbo-Croatian translation lines (Latin, not marked Serbian, Bosnian or ekavian, tone marks taken off) | CC BY-SA 4.0 | `server/tools/englishpacks` |
 | `en-frequency` | word frequency: FrequencyWords' counts added to each form's headword through `en-forms` (went: go), an American spelling's to its British headword (color: colour) | CC BY-SA 4.0 | `server/tools/englishpacks` |
+| `en-hr-ai` | **AI English–Croatian meanings**: Croatian meanings for frequent English words whose entries have no Croatian translation line, written by an AI model (Claude, Anthropic) from English Wiktionary's definitions and checked once by agents acting as teachers; not checked one by one | CC BY-SA 4.0 (made from Wiktionary's text, so under its licence) | the AI's answers, committed as `server/tools/englishpacks/ai-glosses.jsonl.gz`, for the entries of the build's `gaps.tsv` |
 | `en-sentences-tatoeba-de` | Tatoeba's English sentences with German translations, filed under `en-words` through `en-forms` | CC BY 2.0 FR (some CC0 1.0); the filing CC BY-SA 4.0 | `go run ./tools/tatoeba english` (the `english-packs` workflow) |
 | `en-sentences-tatoeba-hr` | Tatoeba's English sentences with Croatian translations, filed the same way | CC BY 2.0 FR (some CC0 1.0); the filing CC BY-SA 4.0 | `go run ./tools/tatoeba english` |
 
