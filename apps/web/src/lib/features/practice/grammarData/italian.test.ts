@@ -59,7 +59,8 @@ describe('Italian articles by the first sound (Italian plan I6)', () => {
 		for (const w of ['hotel', 'whisky', 'yogurt', 'psicologo', 'pneumatico', 'gnocco', 'jeans'])
 			expect(italianArticleUnsure(w), w).toBe(true);
 		for (const w of ['SMS', 'RPG', 'S.', 'nov.']) expect(italianArticleUnsure(w), w).toBe(true);
-		for (const w of ['libro', 'studente', 'amico', 'zio', 'Roma']) expect(italianArticleUnsure(w), w).toBe(false);
+		for (const w of ['libro', 'studente', 'amico', 'zio', 'Roma', 'effetto serra', 'essere umano'])
+			expect(italianArticleUnsure(w), w).toBe(false);
 	});
 });
 

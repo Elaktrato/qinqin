@@ -170,10 +170,11 @@ come from the noun's first sound (`grammarData/italianArticles.ts`), the file's 
 s + consonant, z, gn, ps, pn, x, y and i + vowel) or l' (before a vowel or h + vowel), la or l'; i, gli or le. An
 elided article is joined to the noun without a space (l'amico).
 
-- **`genders`** (Italian): the choices are the two definite articles the noun would take (il and la, lo and la), or
-  un and un' where both would be l' (acqua). A noun beginning with h, w, y, k, j, x, ps, pn or gn, or not written
-  in letters only, or with two capitals (SMS, read by its letter names: l'SMS) is never asked (its article varies). The meaning shown in the three Italian drills is the first gloss whose leading labels say neither
-  archaic, obsolete nor dated, or the first gloss when every one does.
+- **`genders`** (Italian): the choices are the two definite articles the noun would take (il and la, lo and la), or un
+  and un' where both would be l' (acqua). A noun beginning with h, w, y, k, j, x, ps, pn or gn, or with a character
+  other than letters, spaces and hyphens (S.p.A., po'), or with two capitals (SMS, read by its letter names: l'SMS) is
+  never asked (its article varies). The meaning shown in the three Italian drills is the first gloss whose leading
+  labels say neither archaic, obsolete nor dated, or the first gloss when every one does.
 - **`plurals`** (Italian): a noun with gender `m` or `f`, not `plural-only`, written in letters only, exactly one
   plural (or none, for a noun ending in an accented vowel or a consonant, which is its own plural: città, film), whose
   plural is not just -o or -e to -i nor -a to -e. A noun ending in an accented vowel or a consonant is asked only when
