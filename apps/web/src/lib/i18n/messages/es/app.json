@@ -88,6 +88,8 @@
 	"app.home.start.known": "Ya sé algo",
 	"app.home.start.knownSub": "Marca un nivel como conocido.",
 	"app.home.start.later": "Ahora no",
+	"app.home.start.next": "Estudiar {level} a continuación",
+	"app.home.start.nextSub": "Las palabras de {scheme} {level}, el nivel siguiente al que ya sabes.",
 	"app.home.start.starter": "Empezar con las palabras más útiles",
 	"app.home.start.starterSub": "Un mazo pequeño para arrancar, en modo Inicial.",
 	"app.home.start.title": "¿Cómo quieres empezar?",

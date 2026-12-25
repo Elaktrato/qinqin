@@ -88,6 +88,8 @@
 	"app.home.start.known": "Ich kann schon etwas",
 	"app.home.start.knownSub": "Eine Stufe als bekannt markieren.",
 	"app.home.start.later": "Nicht jetzt",
+	"app.home.start.next": "Als Nächstes {level} lernen",
+	"app.home.start.nextSub": "Die Wörter von {scheme} {level}, die Stufe nach der, die du kannst.",
 	"app.home.start.starter": "Mit den nützlichsten Wörtern beginnen",
 	"app.home.start.starterSub": "Ein kleines Deck für den Anfang, im Starter-Modus.",
 	"app.home.start.title": "Wie möchtest du anfangen?",

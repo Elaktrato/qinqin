@@ -88,6 +88,8 @@
 	"app.home.start.known": "Šiek tiek jau moku",
 	"app.home.start.knownSub": "Pažymėkite lygį kaip išmoktą.",
 	"app.home.start.later": "Ne dabar",
+	"app.home.start.next": "Toliau mokytis {level}",
+	"app.home.start.nextSub": "{scheme} {level} žodžiai – kitas lygis po to, kurį mokate.",
 	"app.home.start.starter": "Pradėti nuo naudingiausių žodžių",
 	"app.home.start.starterSub": "Nedidelė kaladė pradžiai, pradedančiųjų režimu.",
 	"app.home.start.title": "Kaip norėtumėte pradėti?",
