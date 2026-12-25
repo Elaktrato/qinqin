@@ -188,7 +188,7 @@ func TestShippedSets(t *testing.T) {
 			t.Errorf("%s: the attribution does not say the set was reviewed by agents: %q", s.ID, s.Attribution)
 		}
 	}
-	for _, want := range []string{"de", "en", "es", "it", "ja", "ko", "lt", "ms", "pt", "ru", "zh"} {
+	for _, want := range []string{"de", "en", "es", "fr", "it", "ja", "ko", "lt", "ms", "pt", "ru", "zh"} {
 		if !languages[want] {
 			t.Errorf("no set for %s", want)
 		}

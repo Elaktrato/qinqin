@@ -11,6 +11,7 @@ import {
 	type StarterProfile,
 	type StarterReview,
 	withArticle,
+	withFrenchArticle,
 	withGermanArticle,
 	withItalianArticle
 } from './starter';
@@ -105,6 +106,15 @@ describe('starter contract: an Italian noun with its article (Italian plan I7)',
 		it(row.name, () => {
 			const attrs = { grammar: row.grammar };
 			expect(withItalianArticle({ language: 'it', written: row.written, readings: [], attrs })).toBe(row.reading);
+		});
+	}
+});
+
+describe('starter contract: a French noun with its article', () => {
+	for (const row of fixture.frArticles) {
+		it(row.name, () => {
+			const attrs = { grammar: row.grammar };
+			expect(withFrenchArticle({ language: 'fr', written: row.written, readings: [], attrs })).toBe(row.reading);
 		});
 	}
 });

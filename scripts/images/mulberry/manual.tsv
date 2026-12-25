@@ -2097,3 +2097,48 @@ it	nonno|noun	0	grandfather	Italian Starter: grandfather
 it	estate|noun	0	summer	Italian Starter: summer
 it	frigorifero|noun	0	fridge	Italian Starter: fridge
 it	colazione|noun	0	breakfast_1	Italian Starter: breakfast
+fr	mère|noun	0	mum_parent	French Starter: mother
+fr	zéro|numeral	0	Zero	French Starter: zero
+fr	un|numeral	0	one	French Starter: one
+fr	deux|numeral	0	two	French Starter: two
+fr	trois|numeral	0	three	French Starter: three
+fr	quatre|numeral	0	four	French Starter: four
+fr	cinq|numeral	0	five	French Starter: five
+fr	thé|noun	0	teapot	French Starter: tea
+fr	père|noun	0	dad_parent	French Starter: father
+fr	lait|noun	0	milk_bottle	French Starter: milk
+fr	table|noun	0	table	French Starter: table
+fr	fils|noun	0	son	French Starter: son
+fr	rouge|adjective	0	red	French Starter: red
+fr	bleu|adjective	0	blue_dark	French Starter: blue
+fr	vert|adjective	0	green	French Starter: green
+fr	jaune|adjective	0	yellow	French Starter: yellow
+fr	café|noun	0	coffee	French Starter: coffee
+fr	boire|verb	0	drink_to	French Starter: to drink
+fr	six|numeral	0	six	French Starter: six
+fr	sept|numeral	0	seven	French Starter: seven
+fr	huit|numeral	0	eight	French Starter: eight
+fr	neuf|numeral	0	nine	French Starter: nine
+fr	dix|numeral	0	ten	French Starter: ten
+fr	argent|noun	0	money	French Starter: money
+fr	frère|noun	0	brother	French Starter: brother
+fr	soupe|noun	0	soup	French Starter: soup
+fr	tête|noun	0	head	French Starter: head
+fr	sœur|noun	0	sister	French Starter: sister
+fr	nager|verb	0	swim_to	French Starter: to swim
+fr	entendre|verb	0	hear_to	French Starter: to hear
+fr	pantalon|noun	0	trousers	French Starter: trousers
+fr	grand-mère|noun	0	grandmother	French Starter: grandmother
+fr	chemise|noun	0	shirt	French Starter: shirt
+fr	cuisiner|verb	0	cook_to	French Starter: to cook
+fr	verre|noun	0	glass_drinking	French Starter: glass
+fr	noir|adjective	0	black	French Starter: black
+fr	blanc|adjective	0	white	French Starter: white
+fr	marron|adjective	0	brown	French Starter: brown
+fr	rose|adjective	0	pink	French Starter: pink
+fr	hiver|noun	0	winter	French Starter: winter
+fr	courir|verb	0	run_to	French Starter: to run
+fr	grand-père|noun	0	grandfather	French Starter: grandfather
+fr	été|noun	0	summer	French Starter: summer
+fr	réfrigérateur|noun	0	fridge	French Starter: fridge
+fr	petit déjeuner|noun	0	breakfast_1	French Starter: breakfast

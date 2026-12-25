@@ -87,7 +87,12 @@ too; its reading is the word as it is written, as Malay's (an English front neve
 gendered article to learn with a noun). Italian has Russian's stages too; its reading is a noun with its definite article by
 its first sound, from the entry's `grammar` attr (il gatto, lo zaino, l'acqua joined, la casa; i, gli, le for a
 plural-only noun: gli occhiali; `itArticles` in `stages.json`); a noun of common gender or with no gender and every
-other word stay bare, and IPA is never on a front.
+other word stay bare, and IPA is never on a front. French has Russian's stages too; its reading is a noun with its definite
+article from the entry's `grammar` attr (le chat, la maison); where the article is elided before a vowel or a mute h
+the gender follows, since l' hides it (l'eau (f.), l'arbre (m.), l'hôtel (m.)); an aspirated h of the project's list
+keeps le or la (le hibou, la hache), y keeps le (le yaourt); a plural-only noun takes les and its gender (les lunettes
+(f.)); `frArticles` in `stages.json`. A noun of common gender or with no gender and every other word stay bare, and IPA
+is never on a front.
 
 - **Kana are shown as the dictionary stores them.** A loanword's reading is katakana (コーヒー) and stays katakana: the
   "hiragana" stages show the entry's first `kana` reading, never a conversion.

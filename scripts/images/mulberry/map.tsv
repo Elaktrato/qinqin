@@ -466,6 +466,51 @@ es	verano|noun	0	summer	100	manual	#207 Starter: summer
 es	verde|adjective	0	green	100	manual	#207 Starter: green
 es	vino|noun	0	wine	100	manual	pictures review: vino = wine
 es	yogur|noun	0	yogurt	100	manual	pictures review: yogur = yogurt
+fr	argent|noun	0	money	100	manual	French Starter: money
+fr	blanc|adjective	0	white	100	manual	French Starter: white
+fr	bleu|adjective	0	blue_dark	100	manual	French Starter: blue
+fr	boire|verb	0	drink_to	100	manual	French Starter: to drink
+fr	café|noun	0	coffee	100	manual	French Starter: coffee
+fr	chemise|noun	0	shirt	100	manual	French Starter: shirt
+fr	cinq|numeral	0	five	100	manual	French Starter: five
+fr	courir|verb	0	run_to	100	manual	French Starter: to run
+fr	cuisiner|verb	0	cook_to	100	manual	French Starter: to cook
+fr	deux|numeral	0	two	100	manual	French Starter: two
+fr	dix|numeral	0	ten	100	manual	French Starter: ten
+fr	entendre|verb	0	hear_to	100	manual	French Starter: to hear
+fr	été|noun	0	summer	100	manual	French Starter: summer
+fr	fils|noun	0	son	100	manual	French Starter: son
+fr	frère|noun	0	brother	100	manual	French Starter: brother
+fr	grand-mère|noun	0	grandmother	100	manual	French Starter: grandmother
+fr	grand-père|noun	0	grandfather	100	manual	French Starter: grandfather
+fr	hiver|noun	0	winter	100	manual	French Starter: winter
+fr	huit|numeral	0	eight	100	manual	French Starter: eight
+fr	jaune|adjective	0	yellow	100	manual	French Starter: yellow
+fr	lait|noun	0	milk_bottle	100	manual	French Starter: milk
+fr	marron|adjective	0	brown	100	manual	French Starter: brown
+fr	mère|noun	0	mum_parent	100	manual	French Starter: mother
+fr	nager|verb	0	swim_to	100	manual	French Starter: to swim
+fr	neuf|numeral	0	nine	100	manual	French Starter: nine
+fr	noir|adjective	0	black	100	manual	French Starter: black
+fr	pantalon|noun	0	trousers	100	manual	French Starter: trousers
+fr	père|noun	0	dad_parent	100	manual	French Starter: father
+fr	petit déjeuner|noun	0	breakfast_1	100	manual	French Starter: breakfast
+fr	quatre|numeral	0	four	100	manual	French Starter: four
+fr	réfrigérateur|noun	0	fridge	100	manual	French Starter: fridge
+fr	rose|adjective	0	pink	100	manual	French Starter: pink
+fr	rouge|adjective	0	red	100	manual	French Starter: red
+fr	sept|numeral	0	seven	100	manual	French Starter: seven
+fr	six|numeral	0	six	100	manual	French Starter: six
+fr	sœur|noun	0	sister	100	manual	French Starter: sister
+fr	soupe|noun	0	soup	100	manual	French Starter: soup
+fr	table|noun	0	table	100	manual	French Starter: table
+fr	tête|noun	0	head	100	manual	French Starter: head
+fr	thé|noun	0	teapot	100	manual	French Starter: tea
+fr	trois|numeral	0	three	100	manual	French Starter: three
+fr	un|numeral	0	one	100	manual	French Starter: one
+fr	verre|noun	0	glass_drinking	100	manual	French Starter: glass
+fr	vert|adjective	0	green	100	manual	French Starter: green
+fr	zéro|numeral	0	Zero	100	manual	French Starter: zero
 it	arancia|noun	0	orange	100	manual	Italian Starter: orange
 it	bere|verb	0	drink_to	100	manual	Italian Starter: to drink
 it	bianco|adjective	0	white	100	manual	Italian Starter: white

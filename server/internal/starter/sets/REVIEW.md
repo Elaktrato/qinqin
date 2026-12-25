@@ -674,3 +674,42 @@ succo, uomo ("person"), topo ("mouse, rat"), insegnante (German "die Lehrerin" o
 alphabet, next to an envelope) and sentire ("to feel") became lines in `server/tools/romancepacks/gloss-overrides-it.tsv`.
 
 **Follow-ups.** topo's entry lists the feminine topa, whose first English meaning is vulgar.
+
+## French (2026-12-25)
+
+`starter-fr.json`: 150 everyday words of the French of France, each named by its `fr-words` key (`chat|noun`; the
+book is `livre|noun`; the mouse is `souris|noun`; pink is `rose|adjective`) and written as
+the key gives it, with no reading, and with an English and a German review gloss: French is learnt here with English
+(`enwiktionary-fr-en`) or German (`dewiktionary-fr-de`) meanings. No word is one `fr-words` marks `regional` or `old`.
+Pictures: 105 OpenMoji and 45 Mulberry rows, keyed by the same keys.
+
+**The front.** A noun is shown with its definite article, so its gender is learnt with it: le chat, la maison. Where
+the article is elided (before a vowel or a mute h) l' hides the gender, so the gender follows in the way French
+dictionaries write it: l'eau (f.), l'arbre (m.), l'hôtel (m.). Italian shows l'acqua alone; its gender drill asks un
+or un' where the article is l', and the French gender drill asks un or une the same way, but a Starter front with an
+indefinite article reads oddly for the mass nouns of the set (une eau, un argent), so the front keeps l' and adds the
+gender. An aspirated h keeps le or la (the project's list in `frenchArticles.ts`: le hibou, la hache); the set has no
+such word. Every noun of the set has a gender of its own (a noun of common gender, enfant, médecin, bus, would stand
+bare), so enfant, médecin and bus are not in it (autobus is).
+
+**How it was made.** The agent that built it drafted the list from the concepts and pictures of the Italian set, then reviewed it in two teacher roles, of English-speaking adults in
+Paris and of German-speaking adults at a Volkshochschule, and decided as the builder. No fresh review agents could be
+started in that session; a review by fresh agents or a person is still open.
+
+**What the review changed.** Left out: enfant and médecin (common gender), bus (common gender in the data; autobus
+instead), glace (its first meaning is ice, next to an ice cream), lunettes (not marked plural-only, so the front would
+read la lunettes), orange (no German meaning in the pack; poire instead). Added: banane, pizza, lapin, singe, poire.
+fille is the girl (OpenMoji's girl, beside garçon's boy; its first meaning is girl, daughter second), and the
+daughter's picture is not used. Kept: réfrigérateur (frigo is what people say, but it is colloquial), télévision
+(télé likewise), autobus, petit déjeuner (the pack's headword; petit-déjeuner is a spelling of it), professeur (the
+masculine; professeure is in its feminine forms).
+
+**Meanings fixed in the packs.** The first meanings of voiture ("(historical) car"), argent (silver), cochon
+("(obsolete) piglet"), hôtel (the town house), lettre (the letter of the alphabet, next to an envelope) and verre (the
+substance, next to a drinking glass), and the German definitions in place of a translation (Katze, Mutter, Mädchen,
+Junge, Wasser, Sonne, Apfel, Mund, Schlüssel, Zug, Fuß, Fahrrad, Kirche, Straßenbahn, Bank, Schokolade, Großvater,
+Auto, Schwein, Kaffee, trinken, Geld, Brief, Glas) became lines in `server/tools/romancepacks/gloss-overrides-fr.tsv`.
+They reach the packs and `testdata/fr` with the next build.
+
+**Follow-ups.** Many German first meanings are definitions (das Tier jener Gattung…); the lines above fix the Starter
+words only.

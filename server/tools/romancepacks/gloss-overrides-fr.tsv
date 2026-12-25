@@ -4,3 +4,34 @@
 # the reason. The rules are spanishpacks/gloss-overrides.tsv's (tools/internal/packkit). A line that finds no gloss is
 # listed in REPORT.md.
 lang	key	gloss	new	reason
+# 2026-12-25 teacher review of the French Starter words' first meanings, agents acting as teachers of French.
+en	voiture|noun	+	car	Starter words: the historical carriage came first; the everyday meaning is car
+en	argent|noun	+	money	Starter words: silver came first; the everyday meaning is money
+en	cochon|noun	+	pig	Starter words: an obsolete piglet came first
+en	hôtel|noun	+	hotel	Starter words: the town house came first; the everyday meaning is hotel
+en	lettre|noun	+	letter (written message)	Starter words: the letter of the alphabet came first, next to an envelope
+en	verre|noun	+	glass (for drinking)	Starter words: the substance came first, next to a drinking glass
+de	argent|noun	+	das Geld	Starter words: Silber came first; the everyday meaning is Geld
+de	lettre|noun	+	der Brief	Starter words: a definition of the letter of the alphabet came first
+de	verre|noun	+	das Glas	Starter words: a definition of the substance came first
+de	voiture|noun	+	das Auto	Starter words: a definition, not a translation
+de	cochon|noun	+	das Schwein	Starter words: a definition, not a translation
+de	chat|noun	+	die Katze	Starter words: a definition, not a translation
+de	mère|noun	+	die Mutter	Starter words: a definition first, not a translation
+de	fille|noun	+	das Mädchen	Starter words: a definition, not a translation
+de	garçon|noun	+	der Junge	Starter words: a definition, not a translation
+de	eau|noun	+	das Wasser	Starter words: a definition, not a translation
+de	soleil|noun	+	die Sonne	Starter words: a definition, not a translation
+de	pomme|noun	+	der Apfel	Starter words: a definition, not a translation
+de	bouche|noun	+	der Mund	Starter words: a definition, not a translation
+de	clé|noun	+	der Schlüssel	Starter words: a definition, not a translation
+de	train|noun	+	der Zug	Starter words: a definition, not a translation
+de	pied|noun	+	der Fuß	Starter words: a definition, not a translation
+de	vélo|noun	+	das Fahrrad	Starter words: a definition, not a translation
+de	église|noun	+	die Kirche	Starter words: a definition, not a translation
+de	tramway|noun	+	die Straßenbahn	Starter words: a definition, not a translation
+de	banque|noun	+	die Bank	Starter words: a definition, not a translation
+de	chocolat|noun	+	die Schokolade	Starter words: a definition, not a translation
+de	grand-père|noun	+	der Großvater	Starter words: a definition, not a translation
+de	café|noun	+	der Kaffee	Starter words: the beans came first; the drink is Kaffee
+de	boire|verb	+	trinken	Starter words: a definition, not a translation
