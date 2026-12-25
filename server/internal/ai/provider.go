@@ -127,6 +127,8 @@ type Provider interface {
 	ExamTutor(ctx context.Context, c Credentials, r ExamTutorRequest) (ExamTutorReply, error)
 	Mnemonic(ctx context.Context, c Credentials, r MnemonicRequest) (MnemonicReply, error)
 	Story(ctx context.Context, c Credentials, r StoryRequest) (StoryReply, error)
+	// Explain explains how a sentence is built (explain.go).
+	Explain(ctx context.Context, c Credentials, r ExplainRequest) (ExplainReply, error)
 }
 
 // CallCounter is implemented by adapters whose key check may take more than
