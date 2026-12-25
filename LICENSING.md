@@ -90,7 +90,7 @@ are kept in the built files.
 
 Content written by the qinqin project is under
 [Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/).
-That covers the German course (`de-course`), the Spanish course (`es-course`), the Malay course (`ms-course`), the Lithuanian course (`lt-course`), the Korean course (`ko-course`), the grammar packs (`zh-grammar`, `ja-grammar`, `de-grammar-hr`, `de-grammar-en`, `ru-grammar`, `ru-grammar-de`, `pt-grammar`, `pt-grammar-de`, `es-grammar`, `es-grammar-de`, `ko-grammar`, `ko-grammar-de`, `ms-grammar`, `lt-grammar`), the Russian theme decks (`ru-decks`: the choice of words, their order and the deck titles and notes; the words are named by their OpenRussian entry keys, and their stress and meanings are shown from the CC BY-SA dictionary packs), the Portuguese theme decks (`pt-decks`: the same; the words are named by their `pt-words` entry keys, and their pronunciation and meanings are shown from the CC BY-SA Wiktionary packs), the Spanish theme decks (`es-decks`: the same; the words are named by their `es-words` entry keys, and their pronunciation and meanings are shown from the CC BY-SA Wiktionary packs), the Korean theme decks (`ko-decks`: the same; the words are named by their `ko-words` entry keys, `krdict:<id>`, and their pronunciation and meanings are shown from the CC BY-SA 2.0 KR Basic Korean Dictionary packs), the Lithuanian theme decks (`lt-decks`: the same; the words are named by their `lt-words` or `lt-words-ai` entry keys, and their accents and meanings are shown from the dictionary packs), the Japanese lemmatizer rule table (`ja-lemma`)
+That covers the German course (`de-course`), the Spanish course (`es-course`), the Malay course (`ms-course`), the Lithuanian course (`lt-course`), the Korean course (`ko-course`), the grammar packs (`zh-grammar`, `ja-grammar`, `de-grammar-hr`, `de-grammar-en`, `ru-grammar`, `ru-grammar-de`, `pt-grammar`, `pt-grammar-de`, `es-grammar`, `es-grammar-de`, `ko-grammar`, `ko-grammar-de`, `ms-grammar`, `lt-grammar`, `en-grammar-de`, `en-grammar-hr`, `it-grammar`, `it-grammar-de`), the Russian theme decks (`ru-decks`: the choice of words, their order and the deck titles and notes; the words are named by their OpenRussian entry keys, and their stress and meanings are shown from the CC BY-SA dictionary packs), the Portuguese theme decks (`pt-decks`: the same; the words are named by their `pt-words` entry keys, and their pronunciation and meanings are shown from the CC BY-SA Wiktionary packs), the Spanish theme decks (`es-decks`: the same; the words are named by their `es-words` entry keys, and their pronunciation and meanings are shown from the CC BY-SA Wiktionary packs), the Korean theme decks (`ko-decks`: the same; the words are named by their `ko-words` entry keys, `krdict:<id>`, and their pronunciation and meanings are shown from the CC BY-SA 2.0 KR Basic Korean Dictionary packs), the Lithuanian theme decks (`lt-decks`: the same; the words are named by their `lt-words` or `lt-words-ai` entry keys, and their accents and meanings are shown from the dictionary packs), the Japanese lemmatizer rule table (`ja-lemma`)
 and the qinqin colour themes (`qinqin`, `qinqin-extras`), in the packs under `plugins/data/` and in the copies
 embedded in the server (`server/internal/lemma/tables/ja.json`, `server/internal/themes/builtin/qinqin*`). Each pack carries the full legal code in its `LICENSE` file; the lemma table
 has a `NOTICE` next to it.
@@ -181,6 +181,14 @@ a learner has to hear and sets of two or three real words that differ only in th
 project and is under CC BY-SA 4.0, with the `NOTICE` beside it and the credit in each file (rule i). It copies no
 dictionary or textbook. Reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md` beside
 it).
+
+### The similar-words data: CC BY-SA 4.0
+
+The data of the similar-words drill (`apps/web/src/lib/features/practice/similarWords/*.json`: per language groups of
+words with a similar meaning, their glosses, a note on when to use which and example sentences) is chosen and written
+by the project and is under CC BY-SA 4.0, with the `NOTICE` beside it and the credit in each file (rule i). It copies
+no dictionary or textbook. Reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md`
+beside it).
 
 ### The topic labels: CC BY-SA 4.0
 

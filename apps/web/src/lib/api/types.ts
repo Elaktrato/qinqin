@@ -615,7 +615,19 @@ export interface GradedText {
 	chapters: number;
 	names: string[];
 	glosses: GradedGloss[];
+	/** The questions of each chapter, a list per chapter in chapter order (empty where a chapter has none); an older
+	 * server (before the questions came) leaves it out. */
+	questions?: GradedQuestion[][];
 	humanReviewed: boolean;
+}
+
+/** A multiple-choice question about a graded text or chapter (docs/contracts/graded/README.md, Text file): in the
+ * text's language, with a short English meaning of the question and each option; answer is the right option's index. */
+export interface GradedQuestion {
+	question: string;
+	meaning: string;
+	options: { text: string; meaning: string }[];
+	answer: number;
 }
 
 export interface SourceResult {
