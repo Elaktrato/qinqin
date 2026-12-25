@@ -71,7 +71,7 @@ answer and counts nowhere.
 source (goals, the weekly summary): `tone-pairs` (#180, items and rules in `tones/pairs.json`), `conjugation`
 (#178, `conjugation/`), `measure-words`, `counters`, `counter-readings` (#179, `counters/`), `look-alikes` (#228,
 `lookalikes/`), `translation` (#307, `translation/`), `sentence-dictation` (`dictation/`), `hear-tones` and `hear-pitch` (contract 211, below), `sound-pairs` (contract 302, "Sound pairs" below), `articles` (German der/die/das), `genders`, `aspect-pairs` and
-`case-endings` (Russian, #722, "Grammar drills" below), `plurals` and `verb-forms` (Portuguese, #746, and Spanish,
+`case-endings` (Russian, #722, "Grammar drills" below), `plurals` (also German) and `verb-forms` (Portuguese, #746, and Spanish,
 #207, "Grammar drills"), `affixes` and `classifiers` (Malay, "Grammar drills"), `particles`, `polite-forms` and `number-readings` (Korean, #209, "Grammar drills"), `cases`, `adjective-endings`, `separable-verbs` and `word-order` (German, "Grammar drills"). Go `drills.IDs` and the web's `DRILL_IDS`
 (`lib/studycore/drills.ts`) must equal it (both decode the fixture).
 
@@ -102,7 +102,7 @@ their wrong choices, one sentence frame per case with one gap `___`, the other f
 (`о` → `об`, `с` → `со`, by a pattern of the answer form and a word list), the skip lists (words matched by their
 letters without stress marks: `all`, per drill, per case) and `askOnly`, the nouns a case is asked of when only some
 are (the dative: people, animals, food and drink, weather and seasons, meals and events, messages and gifts). A file
-with a problem is not used. Each answer is mode `choose`, grade 3 (right) or 1 (wrong), with `given`.
+with a problem is not used. Each answer is mode `choose` (German's `word-order`: `order`), grade 3 (right) or 1 (wrong), with `given`.
 
 - **`genders`**: a noun whose `grammar` gives one gender `m`, `f` or `n`; not common gender, plural-only, a noun
   without a gender or a word of the skip lists `all` and `genders`. `given` is the gender picked.
