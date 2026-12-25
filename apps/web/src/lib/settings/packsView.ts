@@ -48,7 +48,8 @@ export const PACK_TYPE_LABELS: Readonly<Record<PackType, string>> = labelRecord(
 	'lemma-forms': 'packs.type.lemmaForms',
 	decks: 'packs.type.decks',
 	exam: 'packs.type.exam',
-	families: 'packs.type.families'
+	families: 'packs.type.families',
+	phrasebook: 'packs.type.phrasebook'
 });
 
 // The server's list order (docs/contracts/packages/pack-types.json).
@@ -73,7 +74,8 @@ const TYPE_ORDER: PackType[] = [
 	'lemma-forms',
 	'decks',
 	'exam',
-	'families'
+	'families',
+	'phrasebook'
 ];
 
 /** packLanguages is the languages a listed pack covers: a strokes pack's list, else its one language. */
@@ -192,7 +194,8 @@ const UNINSTALL: Record<PackType, MessageKey> = {
 	'lemma-forms': 'packs.uninstall.lemmaForms',
 	decks: 'packs.uninstall.decks',
 	exam: 'packs.uninstall.exam',
-	families: 'packs.uninstall.families'
+	families: 'packs.uninstall.families',
+	phrasebook: 'packs.uninstall.phrasebook'
 };
 
 /** uninstallWarning says what an uninstall removes and what stays. */

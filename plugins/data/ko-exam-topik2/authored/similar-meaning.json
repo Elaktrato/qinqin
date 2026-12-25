@@ -1,0 +1,171 @@
+[
+ {
+  "id": "topik2-similar-meaning-0001",
+  "section": "reading",
+  "type": "similar-meaning",
+  "stem": "아무리 발에 맞는 신발이라도 새 신발은 처음 며칠 동안 발이 조금 __아프기 마련이다__.",
+  "choices": [
+   "아플 리가 없다",
+   "아플 뻔했다",
+   "아픈 법이다",
+   "아픈 척한다"
+  ],
+  "answer": 2,
+  "explanation": {
+   "en": "-기 마련이다 and -는/(으)ㄴ 법이다 both say that something naturally happens. -(으)ㄹ 리가 없다 says the opposite (it cannot happen)."
+  }
+ },
+ {
+  "id": "topik2-similar-meaning-0002",
+  "section": "reading",
+  "type": "similar-meaning",
+  "stem": "도장 열 개를 모으면 커피 한 잔을 무료로 주니까 열 잔 값으로 열한 잔을 __마시는 셈이다__.",
+  "choices": [
+   "마시는 것과 마찬가지이다",
+   "마실 뻔했다",
+   "마시기로 했다",
+   "마셔야 한다"
+  ],
+  "answer": 0,
+  "explanation": {
+   "en": "-는 셈이다 means 'it amounts to', the same as -는 것과 마찬가지이다. The other choices express a near miss, a decision and an obligation."
+  }
+ },
+ {
+  "id": "topik2-similar-meaning-0003",
+  "section": "reading",
+  "type": "similar-meaning",
+  "stem": "새로 생긴 동네 빵집은 값에 비해 맛이 좋아서 한번 __가 볼 만하다__.",
+  "choices": [
+   "가 볼 수밖에 없다",
+   "가 보기로 했다",
+   "가 본 적이 있다",
+   "가 볼 가치가 있다"
+  ],
+  "answer": 3,
+  "explanation": {
+   "en": "-(으)ㄹ 만하다 means something is worth doing, like -(으)ㄹ 가치가 있다. -(으)ㄹ 수밖에 없다 means there is no other choice, which is stronger and different."
+  }
+ },
+ {
+  "id": "topik2-similar-meaning-0004",
+  "section": "reading",
+  "type": "similar-meaning",
+  "stem": "우리 마트는 비닐봉지 사용을 __줄이고자__ 손님들에게 장바구니를 빌려주고 있다.",
+  "choices": [
+   "줄이다가",
+   "줄이려고",
+   "줄이는 대신",
+   "줄인 덕분에"
+  ],
+  "answer": 1,
+  "explanation": {
+   "en": "-고자 is a formal way of stating a purpose, the same as -(으)려고. 줄인 덕분에 would make the reduction a past cause, not the goal."
+  }
+ },
+ {
+  "id": "topik2-similar-meaning-0005",
+  "section": "reading",
+  "type": "similar-meaning",
+  "stem": "장마철에 빨래를 실내에서 __말린 탓에__ 옷에서 이상한 냄새가 난다.",
+  "choices": [
+   "말렸기 때문에",
+   "말리는 대신에",
+   "말리려면",
+   "말리다가"
+  ],
+  "answer": 0,
+  "explanation": {
+   "en": "-(으)ㄴ 탓에 gives the cause of a bad result, like -았/었기 때문에. -다가 describes an action being interrupted, not a cause."
+  }
+ },
+ {
+  "id": "topik2-similar-meaning-0006",
+  "section": "reading",
+  "type": "similar-meaning",
+  "stem": "그 청소기는 옆 사람과 대화를 못 __할 정도로__ 소리가 크다.",
+  "choices": [
+   "하는 김에",
+   "하기 위해",
+   "할 만큼",
+   "하는 대신"
+  ],
+  "answer": 2,
+  "explanation": {
+   "en": "-(으)ㄹ 정도로 and -(으)ㄹ 만큼 both express degree: so loud that you cannot talk. -기 위해 states a purpose and does not fit."
+  }
+ },
+ {
+  "id": "topik2-similar-meaning-0007",
+  "section": "reading",
+  "type": "similar-meaning",
+  "stem": "주말에는 매장이 붐비니까 원하는 색상이 벌써 __다 팔렸을지도 모른다__.",
+  "choices": [
+   "다 팔렸을 리가 없다",
+   "다 팔린 적이 있다",
+   "다 팔렸으면 좋겠다",
+   "다 팔렸을 수도 있다"
+  ],
+  "answer": 3,
+  "explanation": {
+   "en": "-(으)ㄹ지도 모르다 expresses a possibility, the same as -(으)ㄹ 수도 있다. -(으)ㄹ 리가 없다 denies the possibility."
+  },
+  "tests": {
+   "grammar": "ko-grammar:l4-ljido"
+  }
+ },
+ {
+  "id": "topik2-similar-meaning-0008",
+  "section": "reading",
+  "type": "similar-meaning",
+  "stem": "냉장고 구석에 넣어 두고 깜빡 잊고 있는 사이에 과일이 다 __상해 버렸다__.",
+  "choices": [
+   "상할 뻔했다",
+   "상하고 말았다",
+   "상하는 중이었다",
+   "상할 리가 없었다"
+  ],
+  "answer": 1,
+  "explanation": {
+   "en": "-아/어 버리다 here stresses a regrettable, completed result, like -고 말다. -(으)ㄹ 뻔했다 means it almost happened but did not."
+  },
+  "tests": {
+   "grammar": "ko-grammar:l4-a-beorida"
+  }
+ },
+ {
+  "id": "topik2-similar-meaning-0009",
+  "section": "reading",
+  "type": "similar-meaning",
+  "stem": "갑자기 전기가 나갈 때를 대비해서 손전등과 건전지를 서랍에 __넣어 두었다__.",
+  "choices": [
+   "넣어 보았다",
+   "넣으려고 했다",
+   "넣어 놓았다",
+   "넣을 뻔했다"
+  ],
+  "answer": 2,
+  "explanation": {
+   "en": "-아/어 두다 and -아/어 놓다 both mean doing something in advance and keeping the result. -아/어 보다 only means trying something."
+  },
+  "tests": {
+   "grammar": "ko-grammar:l4-a-duda"
+  }
+ },
+ {
+  "id": "topik2-similar-meaning-0010",
+  "section": "reading",
+  "type": "similar-meaning",
+  "stem": "밤늦게까지 휴대폰을 보다가 잠들면 다음 날 아침에 늦잠을 __자기 십상이다__.",
+  "choices": [
+   "자기 어렵다",
+   "자기 쉽다",
+   "자기로 한다",
+   "자기 위해서이다"
+  ],
+  "answer": 1,
+  "explanation": {
+   "en": "-기 십상이다 means something very easily happens, the same as -기 쉽다. 자기 어렵다 says the opposite."
+  }
+ }
+]

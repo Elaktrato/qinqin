@@ -34,16 +34,17 @@
 	import ExamStem from './ExamStem.svelte';
 	import { choiceMark, choiceStyle, examTitle, sectionLabel, typeLabel } from './labels';
 	import {
-		COMBINED_MAX,
-		HSK_PART_MAX,
-		PART_MAX,
-		PART_MINIMUM,
 		byType,
+		COMBINED_MAX,
 		explanationOf,
+		HSK_PART_MAX,
 		lessonLinks,
 		missedGrammar,
 		missedQuestions,
 		missedWords,
+		PART_MAX,
+		PART_MINIMUM,
+		passageInReport,
 		scoreExam,
 		type Missed
 	} from './report';
@@ -87,14 +88,18 @@
 	}
 
 	const title = $derived(
-		t(
-			s.passed
-				? s.partOnly
-					? 'practice.exam.report.onTrack'
-					: 'practice.exam.report.likelyPass'
-				: 'practice.exam.report.notYet',
-			{ score: s.total, max: s.max }
-		)
+		s.scoring === 'topik'
+			? s.topikLevel !== null
+				? t('practice.exam.report.topikLevel', { level: s.topikLevel, score: s.total, max: s.max })
+				: t('practice.exam.report.topikBelow', { level: s.topikMarks[0].level, score: s.total, max: s.max })
+			: t(
+					s.passed
+						? s.partOnly
+							? 'practice.exam.report.onTrack'
+							: 'practice.exam.report.likelyPass'
+						: 'practice.exam.report.notYet',
+					{ score: s.total, max: s.max }
+				)
 	);
 	const underMinimum = $derived(
 		!s.partOnly && !s.combined && s.total >= s.passMark && !s.passed
@@ -104,13 +109,22 @@
 			: ''
 	);
 	const line = $derived(
-		underMinimum ||
-			t('practice.exam.report.line', {
-				mark: s.passMark,
-				right: s.right,
-				questions: s.questions,
-				minutes: minutesOf(record.seconds)
-			})
+		s.scoring === 'topik'
+			? t('practice.exam.report.topikLine', {
+					marks: s.topikMarks
+						.map((m) => t('practice.exam.report.topikMark', { level: m.level, mark: m.mark }))
+						.join(' · '),
+					right: s.right,
+					questions: s.questions,
+					minutes: minutesOf(record.seconds)
+				})
+			: underMinimum ||
+					t('practice.exam.report.line', {
+						mark: s.passMark,
+						right: s.right,
+						questions: s.questions,
+						minutes: minutesOf(record.seconds)
+					})
 	);
 
 	// Grammar lessons, from the installed grammar packs: titled, and in another installed pack of the language when the
@@ -240,15 +254,17 @@
 		score={{ value: s.total, max: s.max, text: t('practice.exam.report.points', { score: s.total, max: s.max }) }}
 	/>
 	<p class="estimate">
-		{s.scoring === 'hsk'
-			? t('practice.exam.report.estimateHsk')
-			: s.scoring === 'cefr'
-				? t('practice.exam.report.estimateCefr')
-				: s.partOnly
-					? t('practice.exam.report.estimatePart')
-					: s.combined
-						? t('practice.exam.report.estimateCombined')
-						: t('practice.exam.report.estimate')}
+		{s.scoring === 'topik'
+			? t('practice.exam.report.estimateTopik')
+			: s.scoring === 'hsk'
+				? t('practice.exam.report.estimateHsk')
+				: s.scoring === 'cefr'
+					? t('practice.exam.report.estimateCefr')
+					: s.partOnly
+						? t('practice.exam.report.estimatePart')
+						: s.combined
+							? t('practice.exam.report.estimateCombined')
+							: t('practice.exam.report.estimate')}
 	</p>
 
 	<Section title={t('practice.exam.report.byPart')}>
@@ -440,7 +456,7 @@
 						{#if openQ[m.q.id] || paper}
 							{@const why = explanationOf(m.q, installed.get(m.q.id), getLanguage())}
 							<div class="detail">
-								{#if m.item.texts.length > 0 && (m.item.type === 'text-grammar' || m.item.type === 'cloze' || m.item.type === 'passage-sentences' || m.q.stem.trim() === '')}
+								{#if m.item.texts.length > 0 && (passageInReport(m.item.type) || m.q.stem.trim() === '')}
 									<ExamPassage texts={m.item.texts} {lang} />
 								{/if}
 								{#if m.q.stem.trim()}<ExamStem

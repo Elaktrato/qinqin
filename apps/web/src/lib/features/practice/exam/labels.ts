@@ -4,6 +4,7 @@
 import { t, type MessageKey } from '#lib/i18n/index.ts';
 import type { Scoring, Section } from './pack';
 import type { ExamMode } from './exam';
+import type { ExamScore } from './report';
 
 const SECTION_KEYS: Readonly<Record<Section, MessageKey>> = {
 	vocab: 'practice.exam.section.vocab',
@@ -34,26 +35,54 @@ const TYPE_KEYS: Readonly<Record<string, MessageKey>> = {
 	cloze: 'practice.exam.type.cloze',
 	'paragraph-order': 'practice.exam.type.paragraphOrder',
 	'match-texts': 'practice.exam.type.matchTexts',
-	'write-character': 'practice.exam.type.writeCharacter'
+	'write-character': 'practice.exam.type.writeCharacter',
+	topic: 'practice.exam.type.topic',
+	blank: 'practice.exam.type.blank',
+	'similar-meaning': 'practice.exam.type.similarMeaning',
+	'main-idea': 'practice.exam.type.mainIdea',
+	'sentence-sequence': 'practice.exam.type.sentenceSequence',
+	'insert-sentence': 'practice.exam.type.insertSentence',
+	headline: 'practice.exam.type.headline',
+	'cloze-long': 'practice.exam.type.clozeLong'
 };
 
 export const sectionLabel = (s: Section): string => t(SECTION_KEYS[s]);
 
 export const typeLabel = (type: string): string => (Object.hasOwn(TYPE_KEYS, type) ? t(TYPE_KEYS[type]) : type);
 
-/** The level as the paper names it: "n1" is N1, "hsk3" is HSK 3. */
-export const levelLabel = (level: string): string => level.toUpperCase().replace(/^HSK(\d)/, 'HSK $1');
+/** The level as the paper names it: "n1" is N1, "hsk3" is HSK 3, "topik1" is TOPIK I. */
+export const levelLabel = (level: string): string =>
+	level
+		.toUpperCase()
+		.replace(/^HSK(\d)/, 'HSK $1')
+		.replace(/^(TOPIK)([12])$/, (_, name: string, n: string) => `${name} ${ROMAN[Number(n)]}`);
 
-/** How a paper marks its choices: 1–4 as on the JLPT, A–G as on the HSK, a–g as on German CEFR exams. */
-export type ChoiceStyle = 'digits' | 'upper' | 'lower';
+/** TOPIK names its two papers with Roman numerals. */
+const ROMAN = ['', 'I', 'II'];
+
+/** How a paper marks its choices: 1–4 as on the JLPT, A–G as on the HSK, a–g as on German CEFR exams, ①–④ as on the TOPIK. */
+export type ChoiceStyle = 'digits' | 'upper' | 'lower' | 'circled';
 
 /** choiceStyle: the choice marks of a paper scored so. */
 export const choiceStyle = (scoring: Scoring): ChoiceStyle =>
-	scoring === 'hsk' ? 'upper' : scoring === 'cefr' ? 'lower' : 'digits';
+	scoring === 'hsk' ? 'upper' : scoring === 'cefr' ? 'lower' : scoring === 'topik' ? 'circled' : 'digits';
 
 /** The mark of choice (or bank option) i, from 0 (a bank has up to 7 options). */
-export const choiceMark = (i: number, style: ChoiceStyle): string =>
-	style === 'upper' ? String.fromCharCode(65 + i) : style === 'lower' ? String.fromCharCode(97 + i) : String(i + 1);
+export function choiceMark(i: number, style: ChoiceStyle): string {
+	if (style === 'upper') return String.fromCharCode(65 + i);
+	if (style === 'lower') return String.fromCharCode(97 + i);
+	// ① is U+2460; the circled numbers run on to ⑳.
+	if (style === 'circled' && i < 20) return String.fromCharCode(0x2460 + i);
+	return String(i + 1);
+}
+
+/** A report's score in a list: "52 / 120 · likely pass", or for TOPIK "75 / 100 · level 2". */
+export function scoreValue(s: ExamScore): string {
+	const score = { score: s.total, max: s.max };
+	if (s.scoring === 'topik' && s.topikLevel !== null)
+		return t('practice.exam.score.valueLevel', { ...score, level: s.topikLevel });
+	return t(s.passed && s.scoring !== 'topik' ? 'practice.exam.score.valuePass' : 'practice.exam.score.value', score);
+}
 
 /** "N1 full exam", "N1 short exam", "N1 reading". */
 export function examTitle(level: string, mode: ExamMode, part?: Section): string {

@@ -1,0 +1,842 @@
+[
+ {
+  "id": "topik2-long-text-0001",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "재개발 소식을 들은 지 꼭 일 년 만에 준호는 어린 시절을 보낸 골목을 다시 찾았다. 골목 입구의 구멍가게는 이미 문을 닫았고, 유리창에는 '철거 예정'이라는 빨간 글씨가 붙어 있었다. 그는 천천히 걸음을 옮기며 담벼락에 손을 대 보았다. 동생과 키를 재며 새겨 놓았던 금이 아직도 희미하게 남아 있었다. 그 금 앞에서 준호는 한참 동안 움직이지 못했다. 이사 가던 날, 다시는 이 동네에 오지 않겠다고 큰소리를 쳤던 자신이 떠올랐다. 그때는 좁고 낡은 이 골목이 그렇게 부끄러울 수가 없었다. 그런데 이제 곧 사라진다고 생각하니 벽돌 하나하나가 아깝게 느껴졌다. 그는 휴대 전화를 꺼내 담벼락의 금을 사진으로 남겼다. '조금만 더 일찍 와 볼걸.' 준호는 혼잣말을 하며 오래도록 골목 끝을 바라보았다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0001-1",
+    "stem": "'조금만 더 일찍 와 볼걸.'에 나타난 '준호'의 심정으로 알맞은 것은 무엇입니까?",
+    "choices": [
+     "홀가분하고 시원하다",
+     "부끄럽고 창피하다",
+     "설레고 기대된다",
+     "후회스럽고 아쉽다"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "-(으)ㄹ걸 expresses regret: the alley is about to disappear and he wishes he had come sooner. He felt ashamed of the alley only as a child, not now."
+    }
+   },
+   {
+    "id": "topik2-long-text-0001-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "골목 입구의 구멍가게는 지금도 문을 열고 있다.",
+     "준호는 예전에 이 골목을 부끄럽게 여겼다.",
+     "준호는 동생과 함께 오래된 골목을 찾아갔다.",
+     "담벼락에 새긴 금은 완전히 지워져 있었다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "The text says that back then the narrow old alley embarrassed him (부끄러울 수가 없었다). The shop is closed, he came alone, and the marks are still faintly visible."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0002",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "서연이 야간 학교에 처음 출근한 날, 교실에는 학생 여섯 명이 전부였다. 모두 낮에 일을 마치고 온 어른들이었고, 그중 몇은 서연의 부모님보다 나이가 많아 보였다. 학생들은 새 선생님을 힐끔힐끔 쳐다볼 뿐 좀처럼 입을 열지 않았다. 준비해 온 자기소개도, 분위기를 풀려고 생각해 둔 질문도 아무 반응을 얻지 못했다. 수업이 끝나고 혼자 교실을 정리하던 서연은 자신이 이곳에 맞지 않는 사람이 아닐까 하는 생각에 한숨을 쉬었다. 그때 문이 살짝 열리더니 식당에서 일한다던 중년의 여자가 들어왔다. 그녀는 아무 말 없이 따뜻한 두유 한 병을 교탁 위에 올려놓고는 서둘러 나가 버렸다. 병에는 삐뚤삐뚤한 글씨로 '선생님, 다음 주에도 오실 거죠?'라고 적힌 쪽지가 붙어 있었다. 서연은 쪽지를 손에 쥔 채 한동안 창밖을 바라보았다. 교문 앞에서 학생들이 서연의 교실 창문을 올려다보며 손을 흔들고 있었다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0002-1",
+    "stem": "'쪽지를 손에 쥔 채 한동안 창밖을 바라보았다'에 나타난 '서연'의 심정으로 알맞은 것은 무엇입니까?",
+    "choices": [
+     "뭉클하고 고맙다",
+     "서운하고 섭섭하다",
+     "걱정스럽고 불안하다",
+     "당황스럽고 어이없다"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "After a discouraging first day, the student's drink and note asking whether she will come again move her. She was worried earlier, but the note changes that feeling."
+    }
+   },
+   {
+    "id": "topik2-long-text-0002-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "학생들은 첫날부터 서연에게 말을 많이 걸었다.",
+     "그 여자는 두유를 건네며 서연에게 직접 질문했다.",
+     "서연이 준비한 질문에 학생들은 적극적으로 대답했다.",
+     "학생들은 모두 낮에 직장에 다니는 어른들이었다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The students were adults who came after a day's work. They hardly spoke, the woman said nothing and left a note, and the prepared questions got no response."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0003",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "목공소에 들어온 지 삼 년째 되던 가을, 은주는 처음으로 혼자 나무 의자 하나를 만들었다. 못을 하나도 쓰지 않고 나무와 나무를 끼워 맞추는 옛 방식 그대로였다. 은주는 일주일 동안 밤늦게까지 남아 다듬은 의자를 스승의 작업대 앞에 조심스럽게 내려놓았다. 이번만큼은 칭찬 한마디쯤은 들을 수 있으리라 믿었다. 그러나 스승은 의자를 이리저리 돌려 보더니 나무망치로 이음새를 두드려 의자를 조각조각 분해해 버렸다. \"다시 만들어라.\" 짧은 한마디만 남기고 스승은 작업실을 나가 버렸다. 은주는 바닥에 흩어진 나뭇조각을 내려다보며 그 자리에 한참 서 있었다. 무엇이 잘못되었는지 한마디 설명도 듣지 못했다는 생각에 손끝이 떨렸다. 그날 밤, 잠을 이루지 못한 은주는 작업실로 내려가 조각들을 하나하나 살펴보았다. 불빛에 비춰 보니 다리 하나의 끝이 다른 것보다 아주 조금 가늘게 깎여 있었다. 그대로 두었다면 머지않아 의자가 흔들렸을 것이다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0003-1",
+    "stem": "'무엇이 잘못되었는지 한마디 설명도 듣지 못했다는 생각에 손끝이 떨렸다'에 나타난 '은주'의 심정으로 알맞은 것은 무엇입니까?",
+    "choices": [
+     "미안하고 부끄럽다",
+     "억울하고 분하다",
+     "뿌듯하고 자랑스럽다",
+     "홀가분하고 시원하다"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "Her work has been taken apart without a word of explanation, so her trembling shows she feels wronged and resentful (억울하고 분하다). Shame could come only later, when she finds the flaw that night, and pride was her feeling before the master's reaction."
+    }
+   },
+   {
+    "id": "topik2-long-text-0003-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "스승은 의자의 문제점을 그 자리에서 자세히 설명해 주었다.",
+     "은주는 스승의 도움을 받아 의자를 만들었다.",
+     "은주가 만든 의자는 다리 굵기가 고르지 않았다.",
+     "은주는 다음 날 아침에 나뭇조각을 살펴보았다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "One leg end was shaved slightly thinner than the others. The master explained nothing, Eunju made the chair alone, and she examined the pieces that same night."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0004",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "새벽 네 시, 병동의 복도는 기계 소리만 낮게 울릴 뿐 조용했다. 간호사 해진은 밤새 한 번도 앉지 못한 다리를 주무르며 간호사실 의자에 몸을 기댔다. 사흘 전 응급실을 거쳐 올라온 302호 할아버지는 그동안 의식이 오락가락해 해진의 이름은커녕 자기 이름도 제대로 대지 못했다. 해진은 두 시간마다 병실에 들러 열을 재고 할아버지의 손을 잡아 주었다. 다른 환자들의 호출이 이어지는 바람에 저녁 식사도 거른 터였다. 그때 302호의 호출 벨이 울렸다. 혹시 상태가 나빠진 것은 아닐까 싶어 해진은 정신없이 병실로 달려갔다. 그런데 침대에 앉아 있던 할아버지가 또렷한 목소리로 물었다. \"밤새 내 손 잡아 준 사람이 간호사님 맞지요?\" 해진은 대답 대신 고개를 끄덕였다. 병실을 나서는 그녀의 발걸음은 들어올 때와 달리 한결 가벼웠다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0004-1",
+    "stem": "'병실을 나서는 그녀의 발걸음은 들어올 때와 달리 한결 가벼웠다'에 나타난 '해진'의 심정으로 알맞은 것은 무엇입니까?",
+    "choices": [
+     "피곤해서 짜증스럽다",
+     "실수를 해서 불안하다",
+     "보람을 느껴 뿌듯하다",
+     "오해를 받아 억울하다"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "The patient has woken up clearly and remembers her care through the night, so her tiredness gives way to a sense of reward. She was anxious only while running to the room."
+    }
+   },
+   {
+    "id": "topik2-long-text-0004-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "할아버지는 그날 밤 처음 병원에 실려 왔다.",
+     "해진은 그날 밤 저녁 식사를 걸렀다.",
+     "해진은 호출 벨 소리를 듣고 천천히 걸어갔다.",
+     "할아버지는 해진의 이름을 정확하게 불렀다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "She skipped dinner because of continuous calls (저녁 식사도 거른 터였다). The patient came three days ago, she ran to the room, and he never said her name."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0005",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "장마가 시작된 첫날, 시장 골목은 오가는 사람 없이 빗소리만 가득했다. 할머니는 비닐 천막 아래 쪼그려 앉아 새벽에 밭에서 뽑아 온 상추와 깻잎을 바라보았다. 오늘 다 팔지 못하면 내일은 시들어 아무도 사 가지 않을 것이었다. 지나가는 사람이 있으면 '싱싱해요, 싸게 줄게요.'라고 외쳐 보았지만 다들 우산을 깊이 쓴 채 바쁘게 지나갔다. 점심때가 지나도록 판 것은 깻잎 두 묶음이 전부였다. 할머니는 이제 그만 짐을 싸야겠다며 무거운 허리를 폈다. 그때 교복을 입은 남학생 하나가 천막 앞에 멈춰 섰다. 학생은 쑥스러운 듯 머리를 긁더니 남은 채소를 전부 달라고 했다. \"할머니, 우리 엄마가 할머니 채소가 제일 맛있대요.\" 할머니는 채소를 봉지에 담다가 손을 멈추고 학생의 얼굴을 다시 들여다보았다. 토요일마다 상추를 사 가던 젊은 엄마의 웃는 얼굴이 그 위로 겹쳐 보였다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0005-1",
+    "stem": "'이제 그만 짐을 싸야겠다며 무거운 허리를 폈다'에 나타난 '할머니'의 심정으로 알맞은 것은 무엇입니까?",
+    "choices": [
+     "자랑스럽고 뿌듯하다",
+     "화가 나고 억울하다",
+     "들뜨고 설렌다",
+     "기운이 빠지고 허탈하다"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "She has sold almost nothing all morning and her vegetables will wilt by tomorrow, so giving up leaves her drained and empty-handed. Nothing has happened yet to make her proud or excited."
+    }
+   },
+   {
+    "id": "topik2-long-text-0005-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "학생의 어머니는 할머니의 단골이었다.",
+     "할머니는 오전에 채소를 꽤 많이 팔았다.",
+     "학생은 상추 몇 묶음만 골라서 샀다.",
+     "그날 시장 골목은 손님들로 붐볐다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "The grandmother recognises in the boy the young mother who bought lettuce every Saturday. She sold only two bundles, the boy bought everything left, and the market was empty."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0006",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "습지는 오랫동안 쓸모없는 땅으로 여겨져 왔다. 농사를 짓기도 어렵고 건물을 세우기에도 적당하지 않았기 때문에 많은 습지가 메워져 농경지나 공장 부지로 바뀌었다. 그런데 최근 습지가 기후 변화를 늦추는 데 큰 역할을 한다는 사실이 밝혀지면서 이에 대한 인식이 달라지고 있다. 습지에 사는 식물은 자라면서 공기 중의 이산화 탄소를 흡수하는데, 이 식물이 죽으면 물에 잠긴 채 천천히 쌓이게 된다. 물속에는 산소가 부족해 식물이 잘 썩지 않으므로 그 안에 담긴 탄소도 수천 년 동안 땅속에 갇혀 있게 된다. 한 연구에 따르면 같은 넓이일 때 습지가 저장하는 탄소의 양은 숲보다 몇 배나 많다. 문제는 습지가 한번 파괴되면 （　　） 점이다. 땅을 파헤치거나 물을 빼내면 쌓여 있던 식물이 공기와 닿아 썩으면서 저장되어 있던 탄소가 한꺼번에 공기 중으로 나오기 때문이다. 따라서 습지를 보호하는 것은 새로운 숲을 만드는 것만큼이나 중요한 기후 대책이라고 할 수 있다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0006-1",
+    "stem": "（　　）에 들어갈 내용으로 가장 알맞은 것은 무엇입니까?",
+    "choices": [
+     "탄소를 저장하는 양이 더 늘어난다는",
+     "오히려 탄소를 내뿜는 곳으로 바뀐다는",
+     "다른 곳에 새로운 습지가 생겨난다는",
+     "주변 숲의 나무가 더 잘 자란다는"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "The next sentence explains that a drained wetland releases its stored carbon all at once, so a destroyed wetland becomes a source of carbon instead of a store."
+    }
+   },
+   {
+    "id": "topik2-long-text-0006-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "물에 잠긴 습지 식물은 쉽게 분해되지 않는다.",
+     "습지는 예전부터 가치 있는 땅으로 보호받아 왔다.",
+     "같은 넓이라면 숲이 습지보다 탄소를 더 많이 저장한다.",
+     "습지의 물을 빼면 탄소가 땅속에 더 오래 남는다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Because water lacks oxygen, dead plants hardly rot. Wetlands were long seen as useless, they store several times more carbon than forests, and draining releases carbon."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0007",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "감염병을 막는 가장 효과적인 방법 가운데 하나는 예방 접종이다. 백신을 맞으면 우리 몸은 실제로 병에 걸리지 않고도 그 병을 일으키는 균이나 바이러스를 기억하게 되어, 나중에 진짜 병원체가 들어왔을 때 빠르게 맞서 싸울 수 있다. 그런데 예방 접종은 접종을 받은 사람만 보호하는 것이 아니다. 한 집단에서 충분히 많은 사람이 면역을 갖게 되면 병원체가 옮겨 갈 대상을 찾지 못해 감염이 널리 퍼지지 못한다. 그 결과 （　　） 사람들까지 간접적으로 보호를 받게 되는데, 이를 '집단 면역'이라고 한다. 갓 태어난 아기나 몸이 약해 접종이 어려운 환자들이 바로 이런 보호가 필요한 사람들이다. 집단 면역이 생기기 위해 필요한 접종률은 병에 따라 다른데, 전파력이 강한 병일수록 더 많은 사람이 접종해야 한다. 따라서 건강한 사람이 '나는 걸려도 괜찮다'며 접종을 미루면, 그 피해는 가장 약한 이웃에게 돌아갈 수 있다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0007-1",
+    "stem": "（　　）에 들어갈 내용으로 가장 알맞은 것은 무엇입니까?",
+    "choices": [
+     "이미 접종을 모두 마친",
+     "다른 나라에 사는",
+     "병에 걸려 면역이 생긴",
+     "백신을 맞을 수 없는"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "Herd immunity indirectly protects people who cannot be protected by a vaccine themselves; the next sentence names newborns and patients too weak to be vaccinated. People already vaccinated or immune are protected directly."
+    }
+   },
+   {
+    "id": "topik2-long-text-0007-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "전파력이 강한 병일수록 적은 사람만 접종해도 된다.",
+     "병마다 집단 면역에 필요한 접종률이 다르다.",
+     "집단 면역은 갓 태어난 아기에게는 효과가 없다.",
+     "건강한 사람이 접종을 미루면 피해는 본인에게만 돌아간다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "The needed vaccination rate depends on the disease (병에 따라 다른데). A more contagious disease needs more vaccinated people, newborns are exactly the people herd immunity protects, and a healthy person who delays harms weaker neighbours."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0008",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "사람이 세상을 떠나면 그가 남긴 집이나 돈은 법에 따라 가족에게 상속된다. 그렇다면 그가 생전에 사용하던 이메일, 사진 저장 공간, 사회 관계망 서비스 계정은 어떻게 될까? 이처럼 고인이 인터넷 공간에 남긴 기록과 자료를 '디지털 유산'이라고 부른다. 디지털 유산은 가족에게 소중한 추억이 될 수 있지만, 동시에 고인의 사생활이 담겨 있어 다루기가 까다롭다. 고인이 가족에게도 보여 주고 싶지 않았던 대화나 사진이 있을 수 있기 때문이다. 현재 많은 인터넷 서비스는 계정 주인의 개인 정보를 보호한다는 이유로 가족이 요청하더라도 계정에 들어갈 수 있도록 허락하지 않는다. 그래서 일부 서비스는 이용자가 （　　） 미리 정해 둘 수 있는 기능을 내놓았다. 이 기능을 이용하면 자신이 일정 기간 접속하지 않을 경우 계정을 삭제할지, 아니면 특정 가족에게 넘겨줄지 스스로 선택할 수 있다. 전문가들은 디지털 유산을 둘러싼 갈등을 줄이려면 이러한 결정을 살아 있을 때 해 두는 것이 바람직하다고 조언한다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0008-1",
+    "stem": "（　　）에 들어갈 내용으로 가장 알맞은 것은 무엇입니까?",
+    "choices": [
+     "비밀번호를 얼마나 자주 바꿀지",
+     "어떤 광고를 받아 볼지",
+     "자신의 계정을 어떻게 처리할지",
+     "사진을 어디에 저장할지"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "The next sentence explains the feature: users choose in advance whether their account is deleted or passed to a family member, i.e. how it will be handled after they are gone."
+    }
+   },
+   {
+    "id": "topik2-long-text-0008-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "디지털 유산은 집이나 돈처럼 법에 따라 가족에게 자동으로 넘어간다.",
+     "고인의 계정에는 사생활과 관련된 자료가 거의 남아 있지 않다.",
+     "전문가들은 계정 처리를 가족이 사망 후에 결정하라고 조언한다.",
+     "많은 서비스는 가족이 원해도 고인의 계정을 열어 주지 않는다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "Many services refuse family access to protect the owner's privacy. The law is said to cover houses and money, accounts often hold private material, and experts advise deciding while alive."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0009",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "한지는 닥나무 껍질로 만드는 한국의 전통 종이로, 오랜 세월이 지나도 쉽게 상하지 않는 것으로 알려져 있다. 실제로 천 년이 넘도록 형태를 그대로 유지하고 있는 한지 기록물도 남아 있다. 한지가 이렇게 오래가는 비결은 재료와 만드는 과정에 있다. 우선 한지의 재료인 닥나무 섬유는 길고 질겨서 종이로 만들었을 때 잘 찢어지지 않는다. 또 한지를 만들 때는 잿물처럼 성질이 약한 재료를 사용하기 때문에 （　　）. 오늘날 대량으로 생산되는 종이가 강한 화학 약품으로 처리되어 시간이 지나면 누렇게 변하고 쉽게 부서지는 것과 대조적이다. 게다가 한지는 섬유가 그물처럼 얽혀 있어 바람이 잘 통하고 습기를 조절하는 능력도 뛰어나다. 이러한 특성 덕분에 최근에는 해외의 박물관에서도 오래된 문화재를 복원할 때 한지를 사용하는 사례가 늘고 있다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0009-1",
+    "stem": "（　　）에 들어갈 내용으로 가장 알맞은 것은 무엇입니까?",
+    "choices": [
+     "종이의 색깔이 빨리 누렇게 변한다",
+     "섬유가 상하지 않아 종이가 오래 보존된다",
+     "종이를 만드는 시간이 크게 줄어든다",
+     "종이가 얇아져서 글씨를 쓰기가 훨씬 쉬워진다"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "The sentence contrasts mild materials with the strong chemicals that make modern paper yellow and brittle, so mild materials keep the fibres undamaged. Turning yellow is what happens to modern paper."
+    }
+   },
+   {
+    "id": "topik2-long-text-0009-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "한지는 바람이 통해 습도 조절에 유리하다.",
+     "닥나무 섬유는 짧고 약해서 쉽게 찢어진다.",
+     "현대의 종이는 한지보다 오래 보존된다.",
+     "해외 박물관에서는 한지 사용을 줄이고 있다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Its net-like fibres let air through and control moisture. The fibres are long and tough, modern paper becomes brittle, and museums abroad use hanji more and more."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0010",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "자동차가 대중화된 이후 많은 도시는 주거 지역과 상업 지역, 업무 지역을 서로 멀리 떨어뜨려 계획해 왔다. 그 결과 사람들은 출근을 하거나 장을 보기 위해 매일 먼 거리를 이동해야 했고, 도로는 늘 차들로 꽉 막혔다. 이러한 문제를 해결하기 위해 최근 주목받는 것이 '15분 도시'라는 개념이다. 이는 집에서 걷거나 자전거를 타고 15분 안에 직장, 학교, 병원, 공원 등 （　　） 도시를 만들자는 것이다. 이동 거리가 짧아지면 자동차 이용이 줄어 공기가 깨끗해지고, 출퇴근에 쓰던 시간을 가족이나 취미에 쓸 수 있게 된다. 또한 동네 안에서 이웃과 마주칠 기회가 많아져 공동체가 살아나는 효과도 기대할 수 있다. 하지만 이를 실현하려면 동네마다 다양한 시설을 고르게 배치해야 하므로 많은 비용이 든다. 이미 개발이 끝난 대도시에서는 땅을 확보하기 어렵다는 점도 해결해야 할 과제이다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0010-1",
+    "stem": "（　　）에 들어갈 내용으로 가장 알맞은 것은 무엇입니까?",
+    "choices": [
+     "자동차로만 빠르게 이동할 수 있는",
+     "모든 시설을 한 건물 안에 모아 놓은",
+     "주거 지역과 업무 지역을 멀리 떨어뜨린",
+     "일상에 필요한 시설에 모두 갈 수 있는"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The idea is that everyday places (work, school, hospital, park) can all be reached on foot or by bike within 15 minutes. Separating zones and relying on cars are the problems it answers."
+    }
+   },
+   {
+    "id": "topik2-long-text-0010-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "15분 도시는 자동차 이용을 늘리는 것을 목표로 한다.",
+     "15분 도시를 만들려면 상당한 예산이 필요하다.",
+     "대도시에서는 15분 도시에 필요한 땅을 쉽게 구한다.",
+     "과거 도시들은 주거 지역과 상업 지역을 가까이 두었다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "Spreading facilities evenly costs a lot (많은 비용이 든다). The concept reduces car use, land is hard to find in big cities, and past cities separated the zones."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0011",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "우리나라 중·고등학생 상당수는 아침 7시 이전에 일어나 졸린 눈으로 등교한다. 이에 대해 학생들이 일찍 자면 될 일이라고 말하는 사람도 있지만, 이는 청소년의 몸을 제대로 이해하지 못한 주장이다. 청소년기에는 잠을 부르는 호르몬이 성인보다 늦게 나오기 때문에, 밤늦게까지 잠이 오지 않는 것은 （　　） 자연스러운 현상이다. 그런데도 학교는 성인의 생활 리듬에 맞추어 수업을 시작하고 있다. 수면이 부족한 학생은 수업에 집중하기 어려울 뿐만 아니라 우울감을 느끼거나 사고를 당할 위험도 높다. 실제로 등교 시간을 한 시간 늦춘 몇몇 학교에서는 학생들의 지각과 결석이 줄고 수업 태도가 좋아졌다는 결과가 보고되었다. 물론 등교 시간을 늦추면 맞벌이 부모의 출근 시간과 맞지 않는 등 해결해야 할 문제도 있다. 그러나 이는 아침 돌봄 프로그램을 마련하는 방식으로 충분히 보완할 수 있다. 이제는 학생들의 건강과 학습을 위해 등교 시간을 다시 생각해 볼 때이다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0011-1",
+    "stem": "필자가 이 글을 쓴 목적은 무엇입니까?",
+    "choices": [
+     "학생들에게 일찍 잠자리에 드는 습관을 기르라고 권하려고",
+     "청소년을 위해 등교 시간을 늦추자고 주장하려고",
+     "맞벌이 부모를 위한 아침 돌봄 프로그램을 소개하려고",
+     "수면 부족이 우울감을 일으키는 원리를 설명하려고"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "The writer argues that schools should rethink (delay) start times because teenagers' bodies fall asleep later. The writer explicitly rejects 'just go to bed earlier', and childcare is only a side remedy."
+    }
+   },
+   {
+    "id": "topik2-long-text-0011-2",
+    "stem": "（　　）에 들어갈 내용으로 가장 알맞은 것은 무엇입니까?",
+    "choices": [
+     "게으른 습관 때문에 생기는",
+     "스마트폰을 많이 써서 생기는",
+     "의지가 약해서 생기는",
+     "몸의 변화에 따라 생기는"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The sentence gives a hormonal cause (호르몬이 늦게 나오기 때문에), so staying awake late comes from bodily change, which is why it is 'natural'. The other choices blame the student, which the writer rejects."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0012",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "평균 수명이 늘어나면서 정년을 연장해야 한다는 목소리가 커지고 있다. 60세에 은퇴한 뒤에도 20년 넘게 살아가야 하는데, 연금만으로는 생활비를 감당하기 어려운 사람이 많기 때문이다. 정년 연장은 노인 빈곤 문제를 줄이고, 숙련된 인력이 계속 일할 수 있다는 점에서 분명 의미가 있다. 그러나 정년을 일률적으로 늘리는 것만이 （　　）. 기업의 입장에서는 높은 임금을 받는 고령 직원을 오래 고용해야 하므로 그만큼 신규 채용을 줄일 가능성이 있다. 이렇게 되면 가뜩이나 일자리를 구하기 어려운 청년들과 세대 간 갈등이 깊어질 수 있다. 따라서 정년을 늘리더라도 일정 나이 이후에는 임금을 조정하거나, 근무 시간을 줄여 일과 휴식을 병행할 수 있는 제도를 함께 마련해야 한다. 노인과 청년이 일자리를 두고 다투는 것이 아니라 함께 일할 수 있는 방법을 찾는 것이 무엇보다 중요하다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0012-1",
+    "stem": "필자의 태도로 알맞은 것은 무엇입니까?",
+    "choices": [
+     "정년 연장이 청년 실업의 주된 원인이라며 반대한다.",
+     "정년을 늘리면 노인 문제가 모두 해결될 것이라고 기대한다.",
+     "정년 연장에 찬성하지만 보완이 필요하다고 본다.",
+     "기업이 고령 직원의 임금을 더 올려야 한다고 요구한다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "The writer grants that a later retirement age has real value but asks for pay adjustment and shorter hours alongside it. The writer does not oppose it outright, and suggests adjusting rather than raising older workers' pay."
+    }
+   },
+   {
+    "id": "topik2-long-text-0012-2",
+    "stem": "（　　）에 들어갈 내용으로 가장 알맞은 것은 무엇입니까?",
+    "choices": [
+     "피할 수 없는 선택이다",
+     "최선의 해결책은 아니다",
+     "가장 확실한 방법이다",
+     "기업에 도움이 되는 길이다"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "그러나 turns from the benefits to the problems that follow (fewer new hires, conflict between generations), so simply raising the age for everyone is not the best solution."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0013",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "최근 일부 학교와 시험 기관에서 인공지능에게 학생들의 글쓰기 답안을 채점하게 하는 방안을 검토하고 있다. 인공지능은 수천 장의 답안을 몇 분 만에 채점할 수 있고, 채점자의 기분이나 피로에 따라 점수가 달라지는 일도 없다는 것이 그 이유이다. 그러나 나는 인공지능에게 채점을 전적으로 맡기는 데에 반대한다. 인공지능은 기존의 답안들을 학습하여 점수를 매기기 때문에, 익숙한 구조와 표현을 사용한 글에 높은 점수를 주는 경향이 있다. 반면 새로운 시각이나 독창적인 표현을 담은 글은 （　　） 낮은 점수를 받을 수 있다. 이런 채점이 계속되면 학생들은 자기 생각을 담기보다 인공지능이 좋아할 만한 틀에 맞추어 글을 쓰게 될 것이다. 또한 학생이 왜 그 점수를 받았는지 납득할 만한 설명을 듣기도 어렵다. 인공지능은 맞춤법이나 문장 길이처럼 객관적인 부분을 확인하는 도구로 쓰고, 최종 판단은 반드시 사람이 내려야 한다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0013-1",
+    "stem": "필자가 이 글을 쓴 목적은 무엇입니까?",
+    "choices": [
+     "채점의 최종 판단은 사람이 해야 한다고 주장하려고",
+     "인공지능 채점의 빠른 속도와 정확성을 널리 알리려고",
+     "학생들에게 독창적인 글쓰기 방법을 가르치려고",
+     "채점자의 피로를 줄이는 방법을 제안하려고"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "The writer opposes leaving grading entirely to AI and concludes that a person must make the final judgement. Speed and fatigue are the other side's reasons, not the writer's point."
+    }
+   },
+   {
+    "id": "topik2-long-text-0013-2",
+    "stem": "（　　）에 들어갈 내용으로 가장 알맞은 것은 무엇입니까?",
+    "choices": [
+     "기존 기준과 다르다는 이유로",
+     "맞춤법이 정확하다는 이유로",
+     "분량이 충분하다는 이유로",
+     "익숙한 표현이 많다는 이유로"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Since the AI rewards familiar patterns learned from earlier answers, an original essay is marked down because it departs from what it learned. Familiar expressions earn high marks, the opposite."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0014",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "한 철만 입고 버리는 값싼 옷이 넘쳐 나고 있다. 유행을 빠르게 반영한 옷을 싼값에 대량으로 파는 이른바 '패스트 패션'이 인기를 끌면서 사람들이 옷을 사는 횟수는 크게 늘었지만, 한 벌을 입는 기간은 오히려 짧아졌다. 문제는 이렇게 버려진 옷의 대부분이 재활용되지 못하고 땅에 묻히거나 태워진다는 것이다. 게다가 옷 한 벌을 만드는 데에는 엄청난 양의 물과 에너지가 들어간다. 그런데도 많은 사람들은 헌 옷 수거함에 옷을 넣으면 （　　） 생각하며 마음의 부담을 덜곤 한다. 하지만 수거된 옷 중 실제로 누군가 다시 입게 되는 것은 극히 일부에 지나지 않는다. 결국 환경을 지키는 가장 확실한 방법은 옷을 잘 버리는 것이 아니라 덜 사는 것이다. 기업 역시 판매량을 늘리는 데에만 몰두할 것이 아니라 오래 입을 수 있는 옷을 만들고 수선 서비스를 제공하는 등 책임 있는 자세를 보여야 한다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0014-1",
+    "stem": "필자의 태도로 알맞은 것은 무엇입니까?",
+    "choices": [
+     "헌 옷 수거함을 더 많이 설치해야 한다고 요구한다.",
+     "패스트 패션 덕분에 선택이 넓어졌다고 평가한다.",
+     "옷을 적게 사는 소비 습관이 필요하다고 강조한다.",
+     "옷의 재활용 기술이 충분히 발전했다고 낙관한다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "The writer concludes that the surest way is not to throw clothes away well but to buy fewer. The writer doubts collection bins and says most clothes are not recycled."
+    }
+   },
+   {
+    "id": "topik2-long-text-0014-2",
+    "stem": "（　　）에 들어갈 내용으로 가장 알맞은 것은 무엇입니까?",
+    "choices": [
+     "곧바로 버려질 것이라고",
+     "새 옷을 더 싸게 살 수 있다고",
+     "누군가 다시 입을 것이라고",
+     "환경이 더 나빠질 것이라고"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "People ease their conscience (마음의 부담을 덜곤) by believing the clothes will be worn again, and the next sentence (하지만 … 극히 일부) corrects exactly that belief."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0015",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "건강에 대한 관심이 높아지면서 하루에 영양제를 대여섯 알씩 챙겨 먹는 사람이 드물지 않다. 바쁜 생활 속에서 식사를 제대로 하기 어려우니 영양제로라도 부족한 영양을 채우겠다는 것이다. 그러나 영양제를 많이 먹는다고 해서 그만큼 건강해지는 것은 아니다. 어떤 영양소는 몸에 필요한 양보다 많이 들어오면 그대로 몸 밖으로 빠져나가고, 일부는 오히려 몸에 쌓여 간이나 신장에 부담을 준다. 게다가 영양제를 믿고 （　　） 사람도 적지 않다. 아침은 커피 한 잔으로 넘기고 점심은 인스턴트식품으로 해결하면서도, 영양제를 먹었으니 괜찮다고 생각하는 것이다. 하지만 음식에는 아직 밝혀지지 않은 성분까지 포함하여 여러 영양소가 함께 들어 있어, 알약 몇 개가 이를 대신할 수 없다. 영양제는 의사의 진단을 통해 특정 영양소가 부족하다는 것이 확인되었을 때 보충하는 수단으로 쓰여야 한다. 건강을 지키는 데 지름길은 없으며, 골고루 먹는 식사가 여전히 가장 좋은 약이다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0015-1",
+    "stem": "필자가 이 글을 쓴 목적은 무엇입니까?",
+    "choices": [
+     "영양제보다 균형 잡힌 식사가 중요하다고 주장하려고",
+     "바쁜 직장인에게 알맞은 영양제를 추천하려고",
+     "영양소가 몸 밖으로 빠져나가는 원리를 설명하려고",
+     "영양제의 판매 방식을 비판하고 규제를 요구하려고"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "The writer argues that supplements cannot replace food and concludes that a varied diet is still the best medicine. How nutrients leave the body is only a supporting detail."
+    }
+   },
+   {
+    "id": "topik2-long-text-0015-2",
+    "stem": "（　　）에 들어갈 내용으로 가장 알맞은 것은 무엇입니까?",
+    "choices": [
+     "운동을 열심히 하는",
+     "병원에 자주 가는",
+     "끼니를 대충 때우는",
+     "음식을 골고루 챙겨 먹는"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "The next sentence describes people who skip proper meals (coffee for breakfast, instant food for lunch) because they took supplements, so they neglect their meals."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0016",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "○○시가 최근 발표한 조사 결과에 따르면 혼자 사는 20~30대 청년 가운데 소득의 3분의 1 이상을 월세로 내는 사람이 절반에 가까운 것으로 나타났다. 이들 중 상당수는 창문이 없거나 햇빛이 거의 들지 않는 좁은 방에서 생활하고 있었다. 높은 주거비 탓에 저축을 하지 못하니 목돈이 필요한 전세로 옮기기는 더욱 어려워지는 악순환이 이어지고 있다. 그동안 정부와 지방 자치 단체는 청년을 위한 공공 임대 주택을 꾸준히 늘려 왔다. 그러나 대부분 도심에서 멀리 떨어진 곳에 지어져, 직장이나 학교가 시내에 있는 청년들에게는 그림의 떡이나 다름없다. 실제로 일부 단지는 입주자를 구하지 못해 빈집으로 남아 있다고 한다. 청년 주거 문제를 해결하려면 단순히 주택 수를 늘리는 데 그쳐서는 안 된다. 도심의 낡은 건물이나 비어 있는 사무실을 고쳐 주택으로 활용하는 등 청년들이 실제로 살고 싶어 하는 곳에 집을 마련해야 한다. 주거 정책의 성과는 몇 채를 지었느냐가 아니라 얼마나 많은 청년이 그곳에서 살고 있느냐로 평가되어야 할 것이다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0016-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "청년들이 선호하는 전세를 위해 대출 지원을 늘려야 한다.",
+     "공공 임대 주택은 이미 충분하므로 더 이상 지을 필요가 없다.",
+     "청년 주거 정책은 공급량보다 실제 거주 여부를 중시해야 한다.",
+     "청년들은 주거비를 줄이려면 도시 외곽으로 이사해야 한다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "The editorial argues that housing policy should be judged by how many young people actually live in the homes, not by how many were built. It never says enough homes exist or proposes loans."
+    }
+   },
+   {
+    "id": "topik2-long-text-0016-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "일부 공공 임대 주택은 입주자가 없어 비어 있다.",
+     "조사 대상 청년 대부분은 햇빛이 잘 드는 방에 살았다.",
+     "공공 임대 주택은 주로 도심 한가운데에 지어졌다.",
+     "월세로 소득의 3분의 1 이상을 내는 청년은 열에 하나다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Some complexes found no tenants and stand empty. Many young people live in dark rooms, the housing was built far from the centre, and the share is close to half, not one in ten."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0017",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "홀로 사는 노인이 빠르게 늘고 있다. 한 조사에 따르면 혼자 사는 65세 이상 노인 가운데 일주일 동안 다른 사람과 대화를 나눈 시간이 한 시간도 되지 않는 경우가 열 명 중 세 명에 이르렀다. 외로움은 단순히 마음의 문제에 그치지 않는다. 오랫동안 사회적으로 고립된 노인은 우울증에 걸리기 쉽고, 식사를 거르거나 대충 때우는 일이 잦아 건강도 빠르게 나빠진다. 이런 가운데 ○○구의 '함께 밥상' 사업이 눈길을 끈다. 동네 복지관에서 일주일에 세 번 노인들이 모여 함께 점심을 먹는 이 사업은 처음에는 끼니를 해결해 주려는 목적으로 시작되었다. 그런데 참여자들이 서로 안부를 묻고, 며칠 보이지 않는 이웃의 집을 찾아가 보는 등 자연스럽게 서로를 돌보는 관계가 만들어졌다. 노인 돌봄은 흔히 누군가 일방적으로 도움을 주는 일로만 생각되지만, 사실 노인들에게 더 필요한 것은 누군가와 연결되어 있다는 느낌이다. 지역 사회가 노인들이 스스로 관계를 맺을 수 있는 자리를 만드는 데 힘을 쏟아야 하는 이유가 여기에 있다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0017-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "지역 사회가 노인들의 관계 맺기를 도와야 한다.",
+     "혼자 사는 노인에게는 무엇보다 무료 식사 제공이 중요하다.",
+     "노인의 우울증은 전문적인 의료 치료로만 해결할 수 있다.",
+     "노인들은 가족과 함께 살아야 외로움을 느끼지 않는다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "The text concludes that what older people need most is a sense of connection, so communities should create places to form relationships. Free meals were only the programme's starting point."
+    }
+   },
+   {
+    "id": "topik2-long-text-0017-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "'함께 밥상'은 매일 저녁 동네 복지관에서 열린다.",
+     "대화 시간이 한 시간 미만인 노인은 열 명 중 한 명이었다.",
+     "참여한 노인들은 서로의 집을 찾아가는 것을 꺼렸다.",
+     "'함께 밥상'은 원래 식사 지원을 위해 시작되었다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "It began to provide meals (끼니를 해결해 주려는 목적). It is lunch three times a week, the figure is three in ten, and participants did visit neighbours."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0018",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "지난달 ○○군에서 한밤중에 심한 복통을 호소한 70대 주민이 가까운 병원을 찾지 못해 두 시간 넘게 구급차 안에서 머물러야 했다. 군내에 하나뿐인 응급실이 의사를 구하지 못해 야간 진료를 중단했기 때문이다. 이 주민은 결국 100km 가까이 떨어진 도시의 병원으로 옮겨지고 나서야 치료를 받을 수 있었다. 이런 일은 비단 이 지역만의 문제가 아니다. 많은 농어촌 지역에서 의사들이 생활 환경과 자녀 교육 등을 이유로 근무를 꺼리면서 의료 인력이 대도시로만 몰리고 있다. 그 결과 어디에 사느냐에 따라 생명을 지킬 기회가 달라지는 상황이 벌어지고 있다. 지방 병원에 근무하는 의사에게 높은 보수를 주는 것만으로는 한계가 있다. 일정 기간 지역에서 근무하는 조건으로 의대생에게 장학금을 지원하거나, 원격 진료와 응급 헬기 이송 체계를 갖추는 등 여러 방안을 함께 추진해야 한다. 응급 의료는 시장의 논리에만 맡겨서는 안 되는 공공의 영역이다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0018-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "지방 병원 의사의 보수만 올리면 인력 문제가 해결된다.",
+     "응급 의료의 지역 격차는 공공의 책임으로 해결해야 한다.",
+     "농어촌 주민들은 응급 상황에 대비해 도시로 옮겨야 한다.",
+     "응급실 운영 여부는 병원의 수익을 기준으로 정해야 한다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "The report calls emergency care a public matter that must not be left to the market and asks for several measures together. It says higher pay alone has limits."
+    }
+   },
+   {
+    "id": "topik2-long-text-0018-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "○○군에는 밤에도 운영하는 응급실이 여러 곳 있다.",
+     "그 주민은 가까운 응급실에서 곧바로 치료를 받았다.",
+     "의사들은 대체로 농어촌 지역 근무를 선호한다.",
+     "그 주민은 먼 도시의 병원에서 치료를 받았다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "He was treated only after being taken to a city almost 100 km away. The county's only emergency room had stopped night care, and doctors avoid rural posts."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0019",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "돌담마다 그림이 그려진 바닷가 ○○마을이 관광객 증가로 몸살을 앓고 있다. 한 영화의 촬영지로 알려진 뒤 주말이면 하루 1만 명이 넘는 관광객이 이 작은 어촌을 찾는다. 일부 관광객은 사람이 사는 집의 대문을 함부로 열고 들어오거나, 이른 아침부터 큰 소리로 떠들며 사진을 찍는다. 견디다 못한 주민들은 하나둘 마을을 떠났고, 빈집은 기념품 가게와 카페로 바뀌었다. 이대로라면 마을은 사람이 살지 않는 거대한 세트장으로 변할지도 모른다. 이 마을의 가치는 돌담에 그려진 그림에만 있는 것이 아니다. 대대로 바다에 기대어 살아온 주민들의 생활 방식이야말로 지켜야 할 유산이다. 따라서 하루 방문객 수를 제한하고 주민들이 사는 골목은 미리 예약한 사람만 정해진 시간에 둘러볼 수 있게 하는 등 적극적인 관리가 필요하다. 관광 수입이 줄어들 수 있다는 걱정도 있지만, 주민이 떠난 마을은 결국 관광객의 발길도 끊기게 될 것이다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0019-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "관광 수입을 늘리려면 빈집을 상업 시설로 바꿔야 한다.",
+     "돌담의 그림만 잘 보존하면 마을의 가치는 유지된다.",
+     "영화 촬영을 더 많이 유치해 마을을 널리 알려야 한다.",
+     "관광지가 된 마을은 주민의 생활을 지키며 관리해야 한다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The writer says the residents' way of life is the real heritage and calls for limits on visitors. Preserving only the painted walls is exactly the view the writer rejects."
+    }
+   },
+   {
+    "id": "topik2-long-text-0019-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "관광객이 늘자 마을로 이사 오는 주민이 많아졌다.",
+     "이 마을은 현재 하루 방문객 수를 제한하고 있다.",
+     "영화에 나온 뒤 마을을 찾는 사람이 크게 늘었다.",
+     "마을의 빈집들은 지금도 대부분 비어 있다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "Over 10,000 visitors a day came after it became known as a film location. Residents left, visitor limits are only proposed, and empty houses became shops and cafés."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-long-text-0020",
+  "section": "reading",
+  "type": "long-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "올해 ○○도에서만 초등학교 열두 곳이 문을 닫는다. 학생 수가 계속 줄어 한 학년에 한두 명밖에 남지 않자 교육 당국이 인근 학교와 통합하기로 결정한 것이다. 교육 당국은 학생이 너무 적으면 친구들과 어울리며 배우는 경험이 부족해지고, 학교 운영에도 많은 비용이 든다는 점을 이유로 들었다. 그러나 학교가 사라진 마을의 사정은 다르다. 아이들은 매일 한 시간 가까이 버스를 타고 먼 학교까지 다녀야 하고, 어린 자녀를 둔 젊은 가정은 아예 마을을 떠날 생각을 하게 된다. 학교가 문을 닫으면 젊은 사람이 떠나고, 젊은 사람이 떠나면 마을이 더 빠르게 비어 가는 셈이다. 농촌에서 학교는 단순한 교육 시설이 아니라 주민들이 모이고 마을의 행사가 열리는 중심 공간이기도 하다. 따라서 학교 통폐합 여부를 학생 수와 비용만으로 결정해서는 안 된다. 작은 학교를 지역 주민을 위한 도서관이나 문화 시설과 함께 운영하는 등 학교를 살리면서 효율도 높일 수 있는 방안을 찾아야 한다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-long-text-0020-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "학교 통폐합은 마을에 미칠 영향까지 고려해야 한다.",
+     "학생 수가 적은 학교는 교육 효과를 위해 빨리 통합해야 한다.",
+     "농촌 학생들을 위해 통학 버스를 더 많이 운행해야 한다.",
+     "젊은 가정이 도시로 떠나는 것은 막을 수 없는 흐름이다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "The writer argues that closures must not be decided by numbers and cost alone, because the school is the centre of village life. Quick mergers are the authorities' view, which the writer questions."
+    }
+   },
+   {
+    "id": "topik2-long-text-0020-2",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "○○도에서는 올해 초등학교 열두 곳이 새로 문을 연다.",
+     "교육 당국은 비용 문제를 통합 이유로 들지 않았다.",
+     "통합 후 아이들은 버스로 먼 학교에 다니게 된다.",
+     "문을 닫는 학교에는 한 학년에 학생이 스무 명 넘게 있다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "Children will ride a bus for nearly an hour to a distant school. Twelve schools are closing, cost was one of the reasons given, and only one or two pupils remain per grade."
+    }
+   }
+  ]
+ }
+]

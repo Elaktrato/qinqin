@@ -15,6 +15,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **Phrasebook.** Courses has a **Phrasebook** for each study language: about 300 travel sentences in 14 situations
+  (from the pharmacy and the train station to allergies and emergencies), each with its reading, its meaning, audio
+  and a **Show this** button that fills the screen in large type for the person you talk to. It works offline once
+  opened, and **Keep audio offline** saves a situation's server-voice audio on the device. Written for qinqin and
+  reviewed by agents acting as native-speaker teachers (CC BY-SA 4.0); run `qinqin seed` once after the update
+  (Docker: `docker compose exec qinqin qinqin seed`) to install the phrasebooks.
 - **Printable study sheets.** Export on a deck page or in the card browser now also offers **Print or save as PDF**:
   a word list (with the meanings or the words left blank to test yourself on paper) or, for Chinese and Japanese, a
   writing sheet with each character's stroke order and practice boxes to trace and fill. The Android app prints
@@ -79,6 +85,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   hands-free sound the same on every device. Settings → Sound and speaking can play a sample sentence in these
   languages, with the natural voice or the AI voice. Croatian, Lithuanian, Malay and Korean have no such voice yet and
   keep the AI or device voice.
+- **More German drills.** Practice gains five German drills: **Cases** (your nouns in short sentences: für den
+  Hund, mit dem Hund, wegen des Hundes), **Plurals** (der Hund → die Hunde, against Hünde, Hunden, Hünder),
+  **Adjective endings** (mit einem guten Freund, kalter Kaffee), **Separable verbs** (Ich rufe dich morgen an, not
+  Ich anrufe dich; with dass and in the perfect, and verbs like verstehen that never split) and **Word order** (tap
+  the blocks of a sentence into order: the verb second, at the end after weil and dass, A1 to B1). Meanings and
+  translations are in Croatian when the app is in Croatian, else in English.
 - **Sound pairs.** A new listening drill in Practice for Korean, German, Russian, Spanish, European Portuguese and
   Japanese: a word plays with no text and you pick it among two or three words that differ in one sound (불 · 뿔 · 풀,
   Miete · Mitte, был · бил, pero · perro, mala · malha, おばさん · おばあさん). Afterwards you can play the words side
@@ -431,6 +443,14 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Simple German news.** nachrichtenleicht.de (Deutschlandfunk's news in simple German, about A2) is a suggested feed
   in the Reader.
 - Study all says so when the selected Chinese words are single characters, which have fewer exercises.
+- **Korean practice exams.** Korean workspaces get Practice → Practice exams in the style of the reading part of
+  TOPIK I (`ko-exam-topik1`, 640 questions, about sixteen full exams, 60 minutes): what a text is about, words and forms
+  for a gap, notices, matching content, the writer's main idea, sentences to put in order, a sentence to place, and
+  texts with two questions, choices marked ①–④. TOPIK has levels instead of a pass mark, so the report shows the
+  level the reading score reaches (level 1 from 40 of 100, level 2 from 70). Written for qinqin and checked by
+  reviewers who solved every question blind; not yet reviewed by a native speaker. TOPIK II (`ko-exam-topik2`, levels
+  3–6, 250 questions, about five full exams of 50 questions in 70 minutes) adds grammar gaps, expressions of the same
+  meaning, graphs, headlines, longer cloze texts, editorials and fiction; its report shows level 3 to 6.
 - **HSK practice exams.** Chinese workspaces get Practice → Practice exams in the style of the new HSK, starting with
   HSK 3 (`zh-exam-hsk3`, 561 questions): matching replies, words for the gaps, short texts with
   three choices, and characters typed from pinyin; and HSK 4 (`zh-exam-hsk4`, 494 questions, reading only), which

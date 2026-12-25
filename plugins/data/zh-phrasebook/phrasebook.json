@@ -1,0 +1,2571 @@
+{
+ "version": 1,
+ "language": "zh",
+ "mark": "旅游常用语",
+ "translations": [
+  "en"
+ ],
+ "situations": [
+  {
+   "id": "essentials",
+   "tip": {
+    "en": "不好意思 is the everyday 'excuse me' for getting attention or a small apology; keep 对不起 for real apologies. Many people will happily read a phrase on your screen or type a reply into a translation app."
+   },
+   "phrases": [
+    {
+     "text": "你好！",
+     "reading": "Nǐ hǎo!",
+     "translation": {
+      "en": "Hello!"
+     }
+    },
+    {
+     "text": "您好！",
+     "reading": "Nín hǎo!",
+     "translation": {
+      "en": "Hello! (polite)"
+     },
+     "note": {
+      "en": "您 is the polite 'you': use it with older people, staff and officials."
+     }
+    },
+    {
+     "text": "谢谢！",
+     "reading": "Xièxie!",
+     "translation": {
+      "en": "Thank you!"
+     }
+    },
+    {
+     "text": "不好意思。",
+     "reading": "Bù hǎoyìsi.",
+     "translation": {
+      "en": "Excuse me. / Sorry."
+     },
+     "note": {
+      "en": "To get someone's attention or for a small slip."
+     }
+    },
+    {
+     "text": "请问，洗手间在哪儿？",
+     "reading": "Qǐngwèn, xǐshǒujiān zài nǎr?",
+     "translation": {
+      "en": "Excuse me, where is the toilet?"
+     },
+     "note": {
+      "en": "厕所 (cèsuǒ) is also common; bring tissues, not every toilet has paper."
+     }
+    },
+    {
+     "text": "我听不懂。",
+     "reading": "Wǒ tīng bu dǒng.",
+     "translation": {
+      "en": "I don't understand."
+     }
+    },
+    {
+     "text": "请说慢一点儿。",
+     "reading": "Qǐng shuō màn yìdiǎnr.",
+     "translation": {
+      "en": "Please speak a little more slowly."
+     }
+    },
+    {
+     "text": "请再说一遍。",
+     "reading": "Qǐng zài shuō yí biàn.",
+     "translation": {
+      "en": "Please say that again."
+     }
+    },
+    {
+     "text": "你会说英语吗？",
+     "reading": "Nǐ huì shuō Yīngyǔ ma?",
+     "translation": {
+      "en": "Do you speak English?"
+     }
+    },
+    {
+     "text": "能帮我写下来吗？",
+     "reading": "Néng bāng wǒ xiě xiàlai ma?",
+     "translation": {
+      "en": "Could you write it down for me?"
+     }
+    },
+    {
+     "text": "能帮我一下吗？",
+     "reading": "Néng bāng wǒ yíxià ma?",
+     "translation": {
+      "en": "Could you help me?"
+     }
+    },
+    {
+     "text": "这个用中文怎么说？",
+     "reading": "Zhège yòng Zhōngwén zěnme shuō?",
+     "translation": {
+      "en": "How do you say this in Chinese?"
+     }
+    },
+    {
+     "text": "这是什么意思？",
+     "reading": "Zhè shì shénme yìsi?",
+     "translation": {
+      "en": "What does this mean?"
+     }
+    },
+    {
+     "text": "对。",
+     "reading": "Duì.",
+     "translation": {
+      "en": "Yes, that's right."
+     },
+     "note": {
+      "en": "Chinese has no single 'yes': you repeat the verb (是, 有, 要) or say 对."
+     }
+    },
+    {
+     "text": "不是。",
+     "reading": "Bú shì.",
+     "translation": {
+      "en": "No, it isn't."
+     }
+    },
+    {
+     "text": "好的。",
+     "reading": "Hǎo de.",
+     "translation": {
+      "en": "OK."
+     }
+    },
+    {
+     "text": "不用了，谢谢。",
+     "reading": "Búyòng le, xièxie.",
+     "translation": {
+      "en": "No, thank you."
+     },
+     "note": {
+      "en": "To turn down an offer."
+     }
+    },
+    {
+     "text": "对不起。",
+     "reading": "Duìbuqǐ.",
+     "translation": {
+      "en": "I'm sorry."
+     }
+    },
+    {
+     "text": "没关系。",
+     "reading": "Méi guānxi.",
+     "translation": {
+      "en": "That's all right."
+     }
+    },
+    {
+     "text": "我会说一点儿中文。",
+     "reading": "Wǒ huì shuō yìdiǎnr Zhōngwén.",
+     "translation": {
+      "en": "I speak a little Chinese."
+     }
+    },
+    {
+     "text": "再见！",
+     "reading": "Zàijiàn!",
+     "translation": {
+      "en": "Goodbye!"
+     }
+    },
+    {
+     "text": "不客气。",
+     "reading": "Bú kèqi.",
+     "translation": {
+      "en": "You're welcome."
+     },
+     "hear": true
+    },
+    {
+     "text": "没事儿。",
+     "reading": "Méi shìr.",
+     "translation": {
+      "en": "No problem. / It's nothing."
+     },
+     "hear": true
+    },
+    {
+     "text": "你说什么？",
+     "reading": "Nǐ shuō shénme?",
+     "translation": {
+      "en": "What did you say?"
+     },
+     "hear": true
+    },
+    {
+     "text": "稍等一下。",
+     "reading": "Shāo děng yíxià.",
+     "translation": {
+      "en": "Just a moment."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "transport",
+   "tip": {
+    "en": "Train tickets are bought with your passport, in the railway's official app or at the ticket office (售票处); the passport is then your ticket at the gates. If a gate won't read it, use the staffed lane (人工通道). On metros and buses you can pay with a QR code in a payment app or buy a single ticket from a machine."
+   },
+   "phrases": [
+    {
+     "text": "我要一张去上海的高铁票。",
+     "reading": "Wǒ yào yì zhāng qù Shànghǎi de gāotiě piào.",
+     "translation": {
+      "en": "I'd like a high-speed train ticket to Shanghai."
+     }
+    },
+    {
+     "text": "有没有明天上午的票？",
+     "reading": "Yǒu méiyǒu míngtiān shàngwǔ de piào?",
+     "translation": {
+      "en": "Are there any tickets for tomorrow morning?"
+     }
+    },
+    {
+     "text": "二等座还有吗？",
+     "reading": "Èrděngzuò hái yǒu ma?",
+     "translation": {
+      "en": "Are there any second-class seats left?"
+     }
+    },
+    {
+     "text": "请问，在几号检票口检票？",
+     "reading": "Qǐngwèn, zài jǐ hào jiǎnpiàokǒu jiǎn piào?",
+     "translation": {
+      "en": "Excuse me, at which gate do we board?"
+     }
+    },
+    {
+     "text": "这趟车几点开？",
+     "reading": "Zhè tàng chē jǐ diǎn kāi?",
+     "translation": {
+      "en": "What time does this train leave?"
+     }
+    },
+    {
+     "text": "这趟车停南京吗？",
+     "reading": "Zhè tàng chē tíng Nánjīng ma?",
+     "translation": {
+      "en": "Does this train stop in Nanjing?"
+     }
+    },
+    {
+     "text": "这路车去火车站吗？",
+     "reading": "Zhè lù chē qù huǒchēzhàn ma?",
+     "translation": {
+      "en": "Does this bus go to the railway station?"
+     }
+    },
+    {
+     "text": "去天安门在哪儿下车？",
+     "reading": "Qù Tiān'ānmén zài nǎr xià chē?",
+     "translation": {
+      "en": "Where do I get off for Tiananmen?"
+     }
+    },
+    {
+     "text": "去机场坐几号线？",
+     "reading": "Qù jīchǎng zuò jǐ hào xiàn?",
+     "translation": {
+      "en": "Which metro line goes to the airport?"
+     }
+    },
+    {
+     "text": "在哪儿换乘？",
+     "reading": "Zài nǎr huànchéng?",
+     "translation": {
+      "en": "Where do I change?"
+     }
+    },
+    {
+     "text": "到了人民广场麻烦告诉我一下。",
+     "reading": "Dàole Rénmín Guǎngchǎng máfan gàosu wǒ yíxià.",
+     "translation": {
+      "en": "Please tell me when we get to People's Square."
+     }
+    },
+    {
+     "text": "师傅，去火车站。",
+     "reading": "Shīfu, qù huǒchēzhàn.",
+     "translation": {
+      "en": "To the railway station, please."
+     },
+     "note": {
+      "en": "师傅 is the usual polite way to address a taxi driver."
+     }
+    },
+    {
+     "text": "师傅，去这个地址。",
+     "reading": "Shīfu, qù zhège dìzhǐ.",
+     "translation": {
+      "en": "To this address, please."
+     },
+     "note": {
+      "en": "Show the address written in Chinese characters."
+     }
+    },
+    {
+     "text": "师傅，打表吧。",
+     "reading": "Shīfu, dǎ biǎo ba.",
+     "translation": {
+      "en": "Use the meter, please."
+     }
+    },
+    {
+     "text": "师傅，就在这儿停吧。",
+     "reading": "Shīfu, jiù zài zhèr tíng ba.",
+     "translation": {
+      "en": "Stop here, please."
+     }
+    },
+    {
+     "text": "就在前面停吧。",
+     "reading": "Jiù zài qiánmiàn tíng ba.",
+     "translation": {
+      "en": "Just stop up ahead, please."
+     }
+    },
+    {
+     "text": "麻烦开一下后备箱。",
+     "reading": "Máfan kāi yíxià hòubèixiāng.",
+     "translation": {
+      "en": "Could you open the boot, please?"
+     }
+    },
+    {
+     "text": "去机场要多长时间？",
+     "reading": "Qù jīchǎng yào duō cháng shíjiān?",
+     "translation": {
+      "en": "How long does it take to the airport?"
+     }
+    },
+    {
+     "text": "对不起，这是我的座位。",
+     "reading": "Duìbuqǐ, zhè shì wǒ de zuòwèi.",
+     "translation": {
+      "en": "Excuse me, this is my seat."
+     }
+    },
+    {
+     "text": "我要一个靠窗的座位。",
+     "reading": "Wǒ yào yí ge kào chuāng de zuòwèi.",
+     "translation": {
+      "en": "I'd like a window seat."
+     }
+    },
+    {
+     "text": "请问，这个航班在几号登机口登机？",
+     "reading": "Qǐngwèn, zhège hángbān zài jǐ hào dēngjīkǒu dēngjī?",
+     "translation": {
+      "en": "Excuse me, which gate does this flight board at?"
+     },
+     "note": {
+      "en": "Point at your boarding pass."
+     }
+    },
+    {
+     "text": "请出示一下您的护照。",
+     "reading": "Qǐng chūshì yíxià nín de hùzhào.",
+     "translation": {
+      "en": "Please show your passport."
+     },
+     "hear": true
+    },
+    {
+     "text": "您去哪儿？",
+     "reading": "Nín qù nǎr?",
+     "translation": {
+      "en": "Where are you going?"
+     },
+     "hear": true
+    },
+    {
+     "text": "下一站，人民广场。",
+     "reading": "Xià yí zhàn, Rénmín Guǎngchǎng.",
+     "translation": {
+      "en": "Next stop, People's Square."
+     },
+     "hear": true
+    },
+    {
+     "text": "已经卖完了。",
+     "reading": "Yǐjīng màiwán le.",
+     "translation": {
+      "en": "They're sold out."
+     },
+     "hear": true
+    },
+    {
+     "text": "这趟车晚点了。",
+     "reading": "Zhè tàng chē wǎndiǎn le.",
+     "translation": {
+      "en": "This train is delayed."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "directions",
+   "tip": {
+    "en": "Foreign map apps often work badly in China; a Chinese map app is more reliable. Metro stations have several exits marked with letters or numbers (A口, B口, 1号口): ask which one is closest before you leave the station."
+   },
+   "phrases": [
+    {
+     "text": "请问，地铁站怎么走？",
+     "reading": "Qǐngwèn, dìtiězhàn zěnme zǒu?",
+     "translation": {
+      "en": "Excuse me, how do I get to the metro station?"
+     }
+    },
+    {
+     "text": "请问，最近的地铁站在哪儿？",
+     "reading": "Qǐngwèn, zuìjìn de dìtiězhàn zài nǎr?",
+     "translation": {
+      "en": "Excuse me, where is the nearest metro station?"
+     }
+    },
+    {
+     "text": "我想去这个地方。",
+     "reading": "Wǒ xiǎng qù zhège dìfang.",
+     "translation": {
+      "en": "I'd like to go to this place."
+     },
+     "note": {
+      "en": "Show the name or address on your phone."
+     }
+    },
+    {
+     "text": "火车站离这儿远吗？",
+     "reading": "Huǒchēzhàn lí zhèr yuǎn ma?",
+     "translation": {
+      "en": "Is the railway station far from here?"
+     }
+    },
+    {
+     "text": "走路能到吗？",
+     "reading": "Zǒulù néng dào ma?",
+     "translation": {
+      "en": "Can I walk there?"
+     }
+    },
+    {
+     "text": "走路要多长时间？",
+     "reading": "Zǒulù yào duō cháng shíjiān?",
+     "translation": {
+      "en": "How long does it take on foot?"
+     }
+    },
+    {
+     "text": "能在地图上指给我看吗？",
+     "reading": "Néng zài dìtú shang zhǐ gěi wǒ kàn ma?",
+     "translation": {
+      "en": "Could you show me on the map?"
+     }
+    },
+    {
+     "text": "我迷路了。",
+     "reading": "Wǒ mílù le.",
+     "translation": {
+      "en": "I'm lost."
+     }
+    },
+    {
+     "text": "去故宫是走这边吗？",
+     "reading": "Qù Gùgōng shì zǒu zhèbian ma?",
+     "translation": {
+      "en": "Is this the way to the Forbidden City?"
+     }
+    },
+    {
+     "text": "是往左拐还是往右拐？",
+     "reading": "Shì wǎng zuǒ guǎi háishi wǎng yòu guǎi?",
+     "translation": {
+      "en": "Do I turn left or right?"
+     }
+    },
+    {
+     "text": "一直往前走吗？",
+     "reading": "Yìzhí wǎng qián zǒu ma?",
+     "translation": {
+      "en": "Do I go straight on?"
+     }
+    },
+    {
+     "text": "从哪个口出？",
+     "reading": "Cóng nǎge kǒu chū?",
+     "translation": {
+      "en": "Which exit do I take?"
+     }
+    },
+    {
+     "text": "可以坐公交车去吗？",
+     "reading": "Kěyǐ zuò gōngjiāochē qù ma?",
+     "translation": {
+      "en": "Can I get there by bus?"
+     }
+    },
+    {
+     "text": "附近有超市吗？",
+     "reading": "Fùjìn yǒu chāoshì ma?",
+     "translation": {
+      "en": "Is there a supermarket nearby?"
+     }
+    },
+    {
+     "text": "附近有公共厕所吗？",
+     "reading": "Fùjìn yǒu gōnggòng cèsuǒ ma?",
+     "translation": {
+      "en": "Is there a public toilet nearby?"
+     }
+    },
+    {
+     "text": "我现在在哪儿？",
+     "reading": "Wǒ xiànzài zài nǎr?",
+     "translation": {
+      "en": "Where am I now?"
+     },
+     "note": {
+      "en": "Hold out your map so they can point."
+     }
+    },
+    {
+     "text": "一直走，到路口往右拐。",
+     "reading": "Yìzhí zǒu, dào lùkǒu wǎng yòu guǎi.",
+     "translation": {
+      "en": "Go straight on, then turn right at the crossing."
+     },
+     "hear": true
+    },
+    {
+     "text": "不远，走路十分钟。",
+     "reading": "Bù yuǎn, zǒulù shí fēnzhōng.",
+     "translation": {
+      "en": "Not far, ten minutes on foot."
+     },
+     "hear": true
+    },
+    {
+     "text": "过了红绿灯就是。",
+     "reading": "Guòle hónglǜdēng jiù shì.",
+     "translation": {
+      "en": "It's just past the traffic lights."
+     },
+     "hear": true
+    },
+    {
+     "text": "就在前面。",
+     "reading": "Jiù zài qiánmiàn.",
+     "translation": {
+      "en": "It's just ahead."
+     },
+     "hear": true
+    },
+    {
+     "text": "你走错方向了。",
+     "reading": "Nǐ zǒu cuò fāngxiàng le.",
+     "translation": {
+      "en": "You're going the wrong way."
+     },
+     "hear": true
+    },
+    {
+     "text": "我也不太清楚。",
+     "reading": "Wǒ yě bú tài qīngchu.",
+     "translation": {
+      "en": "I'm not sure either."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "hotel",
+   "tip": {
+    "en": "Hotels register foreign guests with your passport, and not every small guesthouse (民宿) is set up for this: check that your booking accepts foreign guests. A deposit (押金) is usual at check-in and is returned at check-out."
+   },
+   "phrases": [
+    {
+     "text": "你好，我预订了一个房间。",
+     "reading": "Nǐ hǎo, wǒ yùdìngle yí ge fángjiān.",
+     "translation": {
+      "en": "Hello, I've booked a room."
+     }
+    },
+    {
+     "text": "我姓史密斯，订了三个晚上。",
+     "reading": "Wǒ xìng Shǐmìsī, dìngle sān ge wǎnshang.",
+     "translation": {
+      "en": "My name is Smith, I booked three nights."
+     },
+     "note": {
+      "en": "Or just show the booking on your phone."
+     }
+    },
+    {
+     "text": "这是我的护照。",
+     "reading": "Zhè shì wǒ de hùzhào.",
+     "translation": {
+      "en": "Here is my passport."
+     }
+    },
+    {
+     "text": "包括早餐吗？",
+     "reading": "Bāokuò zǎocān ma?",
+     "translation": {
+      "en": "Is breakfast included?"
+     }
+    },
+    {
+     "text": "早餐几点到几点？",
+     "reading": "Zǎocān jǐ diǎn dào jǐ diǎn?",
+     "translation": {
+      "en": "From what time to what time is breakfast?"
+     }
+    },
+    {
+     "text": "早餐在几楼？",
+     "reading": "Zǎocān zài jǐ lóu?",
+     "translation": {
+      "en": "Which floor is breakfast on?"
+     }
+    },
+    {
+     "text": "Wi-Fi密码是多少？",
+     "reading": "Wi-Fi mìmǎ shì duōshao?",
+     "translation": {
+      "en": "What's the Wi-Fi password?"
+     },
+     "note": {
+      "en": "Wi-Fi is said in English; 无线网 (wúxiàn wǎng) is the Chinese word."
+     }
+    },
+    {
+     "text": "我的房卡不能用了。",
+     "reading": "Wǒ de fángkǎ bù néng yòng le.",
+     "translation": {
+      "en": "My key card doesn't work."
+     }
+    },
+    {
+     "text": "空调坏了，请派人来看看。",
+     "reading": "Kōngtiáo huài le, qǐng pài rén lái kànkan.",
+     "translation": {
+      "en": "The air conditioning is broken, please send someone to look at it."
+     }
+    },
+    {
+     "text": "房间里没有热水。",
+     "reading": "Fángjiān li méiyǒu rèshuǐ.",
+     "translation": {
+      "en": "There's no hot water in the room."
+     }
+    },
+    {
+     "text": "能再送两条毛巾吗？",
+     "reading": "Néng zài sòng liǎng tiáo máojīn ma?",
+     "translation": {
+      "en": "Could you bring two more towels?"
+     }
+    },
+    {
+     "text": "能六点半叫醒我吗？",
+     "reading": "Néng liù diǎn bàn jiàoxǐng wǒ ma?",
+     "translation": {
+      "en": "Could you wake me at half past six?"
+     }
+    },
+    {
+     "text": "明天几点退房？",
+     "reading": "Míngtiān jǐ diǎn tuì fáng?",
+     "translation": {
+      "en": "What time is checkout tomorrow?"
+     }
+    },
+    {
+     "text": "我要退房。",
+     "reading": "Wǒ yào tuì fáng.",
+     "translation": {
+      "en": "I'd like to check out."
+     }
+    },
+    {
+     "text": "可以晚一点儿退房吗？",
+     "reading": "Kěyǐ wǎn yìdiǎnr tuì fáng ma?",
+     "translation": {
+      "en": "Could I check out a bit later?"
+     }
+    },
+    {
+     "text": "可以寄存行李吗？",
+     "reading": "Kěyǐ jìcún xíngli ma?",
+     "translation": {
+      "en": "Can I leave my luggage here?"
+     }
+    },
+    {
+     "text": "请帮我叫一辆出租车。",
+     "reading": "Qǐng bāng wǒ jiào yí liàng chūzūchē.",
+     "translation": {
+      "en": "Please call a taxi for me."
+     }
+    },
+    {
+     "text": "押金多少钱？",
+     "reading": "Yājīn duōshao qián?",
+     "translation": {
+      "en": "How much is the deposit?"
+     }
+    },
+    {
+     "text": "请出示一下您的护照。",
+     "reading": "Qǐng chūshì yíxià nín de hùzhào.",
+     "translation": {
+      "en": "Please show your passport."
+     },
+     "hear": true
+    },
+    {
+     "text": "您要大床房还是双床房？",
+     "reading": "Nín yào dàchuángfáng háishi shuāngchuángfáng?",
+     "translation": {
+      "en": "Would you like a double room or a twin room?"
+     },
+     "hear": true
+    },
+    {
+     "text": "押金是三百块，退房的时候退给您。",
+     "reading": "Yājīn shì sānbǎi kuài, tuì fáng de shíhou tuì gěi nín.",
+     "translation": {
+      "en": "The deposit is 300 yuan; you get it back when you check out."
+     },
+     "hear": true
+    },
+    {
+     "text": "您的房间在八楼。",
+     "reading": "Nín de fángjiān zài bā lóu.",
+     "translation": {
+      "en": "Your room is on the eighth floor."
+     },
+     "hear": true
+    },
+    {
+     "text": "早餐在二楼，七点到十点。",
+     "reading": "Zǎocān zài èr lóu, qī diǎn dào shí diǎn.",
+     "translation": {
+      "en": "Breakfast is on the second floor, from seven to ten."
+     },
+     "hear": true,
+     "note": {
+      "en": "In China 一楼 is the ground floor, so 二楼 is one floor up."
+     }
+    }
+   ]
+  },
+  {
+   "id": "eating",
+   "tip": {
+    "en": "There is no tipping in China. Many restaurants let you order and pay by scanning the QR code on the table; you can also pay at the counter by phone or in cash. Some charge a little for tea or the sealed set of tableware."
+   },
+   "phrases": [
+    {
+     "text": "你好，两位。",
+     "reading": "Nǐ hǎo, liǎng wèi.",
+     "translation": {
+      "en": "Hello, a table for two."
+     },
+     "note": {
+      "en": "Staff greet you with 几位？ (how many?); answer with the number + 位."
+     }
+    },
+    {
+     "text": "有菜单吗？",
+     "reading": "Yǒu càidān ma?",
+     "translation": {
+      "en": "Do you have a menu?"
+     }
+    },
+    {
+     "text": "有英文菜单吗？",
+     "reading": "Yǒu Yīngwén càidān ma?",
+     "translation": {
+      "en": "Do you have an English menu?"
+     }
+    },
+    {
+     "text": "是扫码点菜吗？",
+     "reading": "Shì sǎo mǎ diǎn cài ma?",
+     "translation": {
+      "en": "Do we order by scanning the code?"
+     }
+    },
+    {
+     "text": "服务员，点菜！",
+     "reading": "Fúwùyuán, diǎn cài!",
+     "translation": {
+      "en": "Excuse me, we'd like to order!"
+     },
+     "note": {
+      "en": "Calling out to staff is normal; 你好 works too."
+     }
+    },
+    {
+     "text": "你们这儿有什么推荐的？",
+     "reading": "Nǐmen zhèr yǒu shénme tuījiàn de?",
+     "translation": {
+      "en": "What do you recommend here?"
+     }
+    },
+    {
+     "text": "我要这个。",
+     "reading": "Wǒ yào zhège.",
+     "translation": {
+      "en": "I'd like this one."
+     },
+     "note": {
+      "en": "Point at the menu or the picture."
+     }
+    },
+    {
+     "text": "来一个宫保鸡丁，一碗米饭。",
+     "reading": "Lái yí ge gōngbǎo jīdīng, yì wǎn mǐfàn.",
+     "translation": {
+      "en": "One kung pao chicken and a bowl of rice."
+     }
+    },
+    {
+     "text": "这个菜辣不辣？",
+     "reading": "Zhège cài là bu là?",
+     "translation": {
+      "en": "Is this dish spicy?"
+     }
+    },
+    {
+     "text": "少放点儿辣。",
+     "reading": "Shǎo fàng diǎnr là.",
+     "translation": {
+      "en": "Not too spicy, please."
+     }
+    },
+    {
+     "text": "不要香菜。",
+     "reading": "Búyào xiāngcài.",
+     "translation": {
+      "en": "No coriander, please."
+     }
+    },
+    {
+     "text": "请给我一杯热水。",
+     "reading": "Qǐng gěi wǒ yì bēi rèshuǐ.",
+     "translation": {
+      "en": "A glass of hot water, please."
+     },
+     "note": {
+      "en": "Hot or warm water is the usual drink; ask for 冰的 if you want it cold."
+     }
+    },
+    {
+     "text": "两瓶啤酒，要冰的。",
+     "reading": "Liǎng píng píjiǔ, yào bīng de.",
+     "translation": {
+      "en": "Two bottles of beer, cold ones."
+     }
+    },
+    {
+     "text": "能给我一双筷子吗？",
+     "reading": "Néng gěi wǒ yì shuāng kuàizi ma?",
+     "translation": {
+      "en": "Could I have a pair of chopsticks?"
+     }
+    },
+    {
+     "text": "一杯热拿铁，大杯。",
+     "reading": "Yì bēi rè nátiě, dà bēi.",
+     "translation": {
+      "en": "One hot latte, large."
+     }
+    },
+    {
+     "text": "太好吃了！",
+     "reading": "Tài hǎochī le!",
+     "translation": {
+      "en": "This is delicious!"
+     }
+    },
+    {
+     "text": "你好，结账。",
+     "reading": "Nǐ hǎo, jiézhàng.",
+     "translation": {
+      "en": "Hello, the bill, please."
+     },
+     "note": {
+      "en": "买单 (mǎi dān) means the same."
+     }
+    },
+    {
+     "text": "可以扫码付款吗？",
+     "reading": "Kěyǐ sǎo mǎ fùkuǎn ma?",
+     "translation": {
+      "en": "Can I pay by scanning a code?"
+     }
+    },
+    {
+     "text": "可以用现金吗？",
+     "reading": "Kěyǐ yòng xiànjīn ma?",
+     "translation": {
+      "en": "Can I pay in cash?"
+     }
+    },
+    {
+     "text": "剩下的帮我们打包。",
+     "reading": "Shèngxià de bāng wǒmen dǎbāo.",
+     "translation": {
+      "en": "Please pack the leftovers for us."
+     }
+    },
+    {
+     "text": "几位？",
+     "reading": "Jǐ wèi?",
+     "translation": {
+      "en": "How many people?"
+     },
+     "hear": true
+    },
+    {
+     "text": "在这儿吃还是带走？",
+     "reading": "Zài zhèr chī háishi dàizǒu?",
+     "translation": {
+      "en": "For here or to take away?"
+     },
+     "hear": true
+    },
+    {
+     "text": "扫桌上的二维码点菜。",
+     "reading": "Sǎo zhuō shang de èrwéimǎ diǎn cài.",
+     "translation": {
+      "en": "Scan the QR code on the table to order."
+     },
+     "hear": true
+    },
+    {
+     "text": "还要别的吗？",
+     "reading": "Hái yào bié de ma?",
+     "translation": {
+      "en": "Anything else?"
+     },
+     "hear": true
+    },
+    {
+     "text": "一共八十六块。",
+     "reading": "Yígòng bāshíliù kuài.",
+     "translation": {
+      "en": "That's 86 yuan altogether."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "diet",
+   "tip": {
+    "en": "Peanut oil is widely used for cooking, and 'vegetarian' (素) dishes may still be cooked in lard or meat stock or with oyster sauce. Show the phrase to the staff and ask them to check with the cook."
+   },
+   "phrases": [
+    {
+     "text": "我对花生过敏。",
+     "reading": "Wǒ duì huāshēng guòmǐn.",
+     "translation": {
+      "en": "I'm allergic to peanuts."
+     }
+    },
+    {
+     "text": "我对坚果过敏，比如核桃、腰果、杏仁，很严重。",
+     "reading": "Wǒ duì jiānguǒ guòmǐn, bǐrú hétao, yāoguǒ, xìngrén, hěn yánzhòng.",
+     "translation": {
+      "en": "I'm allergic to nuts such as walnuts, cashews and almonds; it's serious."
+     }
+    },
+    {
+     "text": "吃了会有生命危险，请一定告诉厨师。",
+     "reading": "Chīle huì yǒu shēngmìng wēixiǎn, qǐng yídìng gàosu chúshī.",
+     "translation": {
+      "en": "Eating it could be life-threatening; please be sure to tell the cook."
+     }
+    },
+    {
+     "text": "我对虾、蟹和贝类过敏。",
+     "reading": "Wǒ duì xiā, xiè hé bèilèi guòmǐn.",
+     "translation": {
+      "en": "I'm allergic to shellfish (prawns, crab, mussels and the like)."
+     }
+    },
+    {
+     "text": "我对麸质过敏，不能吃小麦和面粉做的东西，酱油也不行。",
+     "reading": "Wǒ duì fūzhì guòmǐn, bù néng chī xiǎomài hé miànfěn zuò de dōngxi, jiàngyóu yě bù xíng.",
+     "translation": {
+      "en": "I'm allergic to gluten: I can't eat anything made with wheat or flour, not even soy sauce."
+     },
+     "note": {
+      "en": "麸质 is not widely known; naming wheat, flour (so noodles, dumplings, buns) and soy sauce makes it clear."
+     }
+    },
+    {
+     "text": "我对牛奶和奶制品过敏。",
+     "reading": "Wǒ duì niúnǎi hé nǎizhìpǐn guòmǐn.",
+     "translation": {
+      "en": "I'm allergic to milk and dairy products."
+     }
+    },
+    {
+     "text": "我对鸡蛋过敏。",
+     "reading": "Wǒ duì jīdàn guòmǐn.",
+     "translation": {
+      "en": "I'm allergic to eggs."
+     }
+    },
+    {
+     "text": "我对芝麻过敏，香油也不行。",
+     "reading": "Wǒ duì zhīma guòmǐn, xiāngyóu yě bù xíng.",
+     "translation": {
+      "en": "I'm allergic to sesame, sesame oil too."
+     },
+     "note": {
+      "en": "香油 is sesame oil, used in many cold dishes and dressings."
+     }
+    },
+    {
+     "text": "这个菜里有花生吗？",
+     "reading": "Zhège cài li yǒu huāshēng ma?",
+     "translation": {
+      "en": "Are there peanuts in this dish?"
+     }
+    },
+    {
+     "text": "请不要放花生，也不要用花生油。",
+     "reading": "Qǐng búyào fàng huāshēng, yě búyào yòng huāshēngyóu.",
+     "translation": {
+      "en": "Please no peanuts, and no peanut oil."
+     }
+    },
+    {
+     "text": "这里面放了什么？",
+     "reading": "Zhè lǐmiàn fàngle shénme?",
+     "translation": {
+      "en": "What's in this?"
+     }
+    },
+    {
+     "text": "我吃素，这个菜里有肉吗？",
+     "reading": "Wǒ chī sù, zhège cài li yǒu ròu ma?",
+     "translation": {
+      "en": "I'm vegetarian; is there meat in this dish?"
+     }
+    },
+    {
+     "text": "不要放肉，也不要用猪油和肉汤。",
+     "reading": "Búyào fàng ròu, yě búyào yòng zhūyóu hé ròutāng.",
+     "translation": {
+      "en": "No meat, and no lard or meat stock."
+     }
+    },
+    {
+     "text": "我吃全素，不吃肉、鱼、鸡蛋和奶制品。",
+     "reading": "Wǒ chī quánsù, bù chī ròu, yú, jīdàn hé nǎizhìpǐn.",
+     "translation": {
+      "en": "I'm vegan: no meat, fish, eggs or dairy."
+     }
+    },
+    {
+     "text": "我不吃猪肉。",
+     "reading": "Wǒ bù chī zhūròu.",
+     "translation": {
+      "en": "I don't eat pork."
+     }
+    },
+    {
+     "text": "我不吃肉。",
+     "reading": "Wǒ bù chī ròu.",
+     "translation": {
+      "en": "I don't eat meat."
+     }
+    },
+    {
+     "text": "我不吃鱼和海鲜。",
+     "reading": "Wǒ bù chī yú hé hǎixiān.",
+     "translation": {
+      "en": "I don't eat fish or seafood."
+     }
+    },
+    {
+     "text": "能用干净的锅单独做吗？",
+     "reading": "Néng yòng gānjìng de guō dāndú zuò ma?",
+     "translation": {
+      "en": "Could you cook it separately in a clean wok?"
+     }
+    },
+    {
+     "text": "我不能吃辣，请不要放辣椒。",
+     "reading": "Wǒ bù néng chī là, qǐng búyào fàng làjiāo.",
+     "translation": {
+      "en": "I can't eat spicy food, please don't add chilli."
+     }
+    },
+    {
+     "text": "附近有清真餐厅吗？",
+     "reading": "Fùjìn yǒu qīngzhēn cāntīng ma?",
+     "translation": {
+      "en": "Is there a halal restaurant nearby?"
+     }
+    },
+    {
+     "text": "这个菜有花生。",
+     "reading": "Zhège cài yǒu huāshēng.",
+     "translation": {
+      "en": "This dish has peanuts in it."
+     },
+     "hear": true
+    },
+    {
+     "text": "可以不放。",
+     "reading": "Kěyǐ bú fàng.",
+     "translation": {
+      "en": "We can leave it out."
+     },
+     "hear": true
+    },
+    {
+     "text": "我问一下厨师。",
+     "reading": "Wǒ wèn yíxià chúshī.",
+     "translation": {
+      "en": "I'll ask the cook."
+     },
+     "hear": true
+    },
+    {
+     "text": "这个做不了。",
+     "reading": "Zhège zuò bu liǎo.",
+     "translation": {
+      "en": "We can't make this one that way."
+     },
+     "hear": true
+    },
+    {
+     "text": "汤是用骨头熬的。",
+     "reading": "Tāng shì yòng gǔtou áo de.",
+     "translation": {
+      "en": "The soup is made from bone stock."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "shopping",
+   "tip": {
+    "en": "Bargaining is normal at markets and small stalls, not in supermarkets or malls. Shops with a 离境退税 sign refund VAT to foreign visitors who spend above a minimum in one shop on one day (200 yuan since 2025); ask in the shop. Plastic bags usually cost a little."
+   },
+   "phrases": [
+    {
+     "text": "这个多少钱？",
+     "reading": "Zhège duōshao qián?",
+     "translation": {
+      "en": "How much is this?"
+     }
+    },
+    {
+     "text": "我随便看看。",
+     "reading": "Wǒ suíbiàn kànkan.",
+     "translation": {
+      "en": "I'm just looking."
+     }
+    },
+    {
+     "text": "有没有大一号的？",
+     "reading": "Yǒu méiyǒu dà yí hào de?",
+     "translation": {
+      "en": "Do you have one a size bigger?"
+     }
+    },
+    {
+     "text": "有小一号的吗？",
+     "reading": "Yǒu xiǎo yí hào de ma?",
+     "translation": {
+      "en": "Do you have one a size smaller?"
+     }
+    },
+    {
+     "text": "有没有别的颜色？",
+     "reading": "Yǒu méiyǒu bié de yánsè?",
+     "translation": {
+      "en": "Do you have other colours?"
+     }
+    },
+    {
+     "text": "我可以试试吗？",
+     "reading": "Wǒ kěyǐ shìshi ma?",
+     "translation": {
+      "en": "Can I try it on?"
+     }
+    },
+    {
+     "text": "试衣间在哪儿？",
+     "reading": "Shìyījiān zài nǎr?",
+     "translation": {
+      "en": "Where's the fitting room?"
+     }
+    },
+    {
+     "text": "就要这个吧。",
+     "reading": "Jiù yào zhège ba.",
+     "translation": {
+      "en": "I'll take this one."
+     }
+    },
+    {
+     "text": "太贵了，便宜一点儿吧！",
+     "reading": "Tài guì le, piányi yìdiǎnr ba!",
+     "translation": {
+      "en": "That's too expensive, make it a bit cheaper!"
+     },
+     "note": {
+      "en": "At markets only."
+     }
+    },
+    {
+     "text": "我再看看。",
+     "reading": "Wǒ zài kànkan.",
+     "translation": {
+      "en": "I'll keep looking."
+     },
+     "note": {
+      "en": "A polite way to walk away."
+     }
+    },
+    {
+     "text": "可以扫码付款吗？",
+     "reading": "Kěyǐ sǎo mǎ fùkuǎn ma?",
+     "translation": {
+      "en": "Can I pay by scanning a code?"
+     }
+    },
+    {
+     "text": "我扫你还是你扫我？",
+     "reading": "Wǒ sǎo nǐ háishi nǐ sǎo wǒ?",
+     "translation": {
+      "en": "Shall I scan your code, or will you scan mine?"
+     }
+    },
+    {
+     "text": "可以刷卡吗？我没有现金。",
+     "reading": "Kěyǐ shuā kǎ ma? Wǒ méiyǒu xiànjīn.",
+     "translation": {
+      "en": "Can I pay by card? I have no cash."
+     }
+    },
+    {
+     "text": "能给我一个袋子吗？",
+     "reading": "Néng gěi wǒ yí ge dàizi ma?",
+     "translation": {
+      "en": "Could I have a bag?"
+     }
+    },
+    {
+     "text": "能给我小票吗？",
+     "reading": "Néng gěi wǒ xiǎopiào ma?",
+     "translation": {
+      "en": "Could I have the receipt?"
+     }
+    },
+    {
+     "text": "能给我开张发票吗？",
+     "reading": "Néng gěi wǒ kāi zhāng fāpiào ma?",
+     "translation": {
+      "en": "Could you give me an official receipt?"
+     },
+     "note": {
+      "en": "A 发票 is the official tax receipt, e.g. for business expenses."
+     }
+    },
+    {
+     "text": "外国游客可以退税吗？",
+     "reading": "Wàiguó yóukè kěyǐ tuìshuì ma?",
+     "translation": {
+      "en": "Can foreign visitors get a tax refund?"
+     }
+    },
+    {
+     "text": "欢迎光临！",
+     "reading": "Huānyíng guānglín!",
+     "translation": {
+      "en": "Welcome!"
+     },
+     "hear": true
+    },
+    {
+     "text": "需要袋子吗？",
+     "reading": "Xūyào dàizi ma?",
+     "translation": {
+      "en": "Do you need a bag?"
+     },
+     "hear": true
+    },
+    {
+     "text": "您穿多大码的？",
+     "reading": "Nín chuān duō dà mǎ de?",
+     "translation": {
+      "en": "What size do you wear?"
+     },
+     "hear": true
+    },
+    {
+     "text": "扫这儿就行。",
+     "reading": "Sǎo zhèr jiù xíng.",
+     "translation": {
+      "en": "Just scan here."
+     },
+     "hear": true
+    },
+    {
+     "text": "这已经是最低价了。",
+     "reading": "Zhè yǐjīng shì zuì dī jià le.",
+     "translation": {
+      "en": "That's already the lowest price."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "sightseeing",
+   "tip": {
+    "en": "Many big sights and museums need a booking in advance with your passport number, often online and sometimes days ahead on holidays; bring the same passport to get in. Many museums close on Mondays."
+   },
+   "phrases": [
+    {
+     "text": "门票多少钱一张？",
+     "reading": "Ménpiào duōshao qián yì zhāng?",
+     "translation": {
+      "en": "How much is one ticket?"
+     }
+    },
+    {
+     "text": "两张成人票。",
+     "reading": "Liǎng zhāng chéngrén piào.",
+     "translation": {
+      "en": "Two adult tickets, please."
+     }
+    },
+    {
+     "text": "有学生票吗？",
+     "reading": "Yǒu xuésheng piào ma?",
+     "translation": {
+      "en": "Are there student tickets?"
+     }
+    },
+    {
+     "text": "外国学生证可以用吗？",
+     "reading": "Wàiguó xuéshengzhèng kěyǐ yòng ma?",
+     "translation": {
+      "en": "Can I use a foreign student card?"
+     }
+    },
+    {
+     "text": "儿童票多少钱？",
+     "reading": "Értóng piào duōshao qián?",
+     "translation": {
+      "en": "How much is a child's ticket?"
+     }
+    },
+    {
+     "text": "参观要提前预约吗？",
+     "reading": "Cānguān yào tíqián yùyuē ma?",
+     "translation": {
+      "en": "Do you need to book in advance to visit?"
+     }
+    },
+    {
+     "text": "几点开门？几点关门？",
+     "reading": "Jǐ diǎn kāi mén? Jǐ diǎn guān mén?",
+     "translation": {
+      "en": "What time do you open? What time do you close?"
+     }
+    },
+    {
+     "text": "今天开放吗？",
+     "reading": "Jīntiān kāifàng ma?",
+     "translation": {
+      "en": "Is it open today?"
+     }
+    },
+    {
+     "text": "入口在哪儿？",
+     "reading": "Rùkǒu zài nǎr?",
+     "translation": {
+      "en": "Where is the entrance?"
+     }
+    },
+    {
+     "text": "有没有英文导游？",
+     "reading": "Yǒu méiyǒu Yīngwén dǎoyóu?",
+     "translation": {
+      "en": "Is there an English-speaking guide?"
+     }
+    },
+    {
+     "text": "有语音导览吗？",
+     "reading": "Yǒu yǔyīn dǎolǎn ma?",
+     "translation": {
+      "en": "Is there an audio guide?"
+     }
+    },
+    {
+     "text": "参观一共要多长时间？",
+     "reading": "Cānguān yígòng yào duō cháng shíjiān?",
+     "translation": {
+      "en": "How long does the visit take altogether?"
+     }
+    },
+    {
+     "text": "这儿可以拍照吗？",
+     "reading": "Zhèr kěyǐ pāizhào ma?",
+     "translation": {
+      "en": "May I take photos here?"
+     }
+    },
+    {
+     "text": "能帮我们拍张照片吗？",
+     "reading": "Néng bāng wǒmen pāi zhāng zhàopiàn ma?",
+     "translation": {
+      "en": "Could you take a photo of us?"
+     }
+    },
+    {
+     "text": "再拍一张，好吗？",
+     "reading": "Zài pāi yì zhāng, hǎo ma?",
+     "translation": {
+      "en": "Could you take one more?"
+     }
+    },
+    {
+     "text": "有地图吗？",
+     "reading": "Yǒu dìtú ma?",
+     "translation": {
+      "en": "Do you have a map?"
+     }
+    },
+    {
+     "text": "行李可以寄存吗？",
+     "reading": "Xíngli kěyǐ jìcún ma?",
+     "translation": {
+      "en": "Can I leave my bags somewhere?"
+     }
+    },
+    {
+     "text": "请出示一下您的护照。",
+     "reading": "Qǐng chūshì yíxià nín de hùzhào.",
+     "translation": {
+      "en": "Please show your passport."
+     },
+     "hear": true
+    },
+    {
+     "text": "今天的票已经约满了。",
+     "reading": "Jīntiān de piào yǐjīng yuē mǎn le.",
+     "translation": {
+      "en": "Today's tickets are fully booked."
+     },
+     "hear": true
+    },
+    {
+     "text": "博物馆周一闭馆。",
+     "reading": "Bówùguǎn zhōuyī bì guǎn.",
+     "translation": {
+      "en": "The museum is closed on Mondays."
+     },
+     "hear": true
+    },
+    {
+     "text": "下午四点停止入场。",
+     "reading": "Xiàwǔ sì diǎn tíngzhǐ rùchǎng.",
+     "translation": {
+      "en": "Last entry is at four in the afternoon."
+     },
+     "hear": true
+    },
+    {
+     "text": "里面不能用闪光灯。",
+     "reading": "Lǐmiàn bù néng yòng shǎnguāngdēng.",
+     "translation": {
+      "en": "You can't use a flash inside."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "smalltalk",
+   "tip": {
+    "en": "Compliments are politely brushed aside (哪里哪里). Questions about your age, job, salary or family are friendly curiosity, not rudeness; a smile and a short answer, or 保密 (it's a secret), is fine."
+   },
+   "phrases": [
+    {
+     "text": "你好，认识你很高兴。",
+     "reading": "Nǐ hǎo, rènshi nǐ hěn gāoxìng.",
+     "translation": {
+      "en": "Hello, nice to meet you."
+     }
+    },
+    {
+     "text": "我叫安娜。",
+     "reading": "Wǒ jiào Ānnà.",
+     "translation": {
+      "en": "My name is Anna."
+     }
+    },
+    {
+     "text": "我是英国人。",
+     "reading": "Wǒ shì Yīngguó rén.",
+     "translation": {
+      "en": "I'm British."
+     }
+    },
+    {
+     "text": "我是从伦敦来的。",
+     "reading": "Wǒ shì cóng Lúndūn lái de.",
+     "translation": {
+      "en": "I'm from London."
+     }
+    },
+    {
+     "text": "你是哪儿人？",
+     "reading": "Nǐ shì nǎr rén?",
+     "translation": {
+      "en": "Where are you from?"
+     },
+     "note": {
+      "en": "Between Chinese people this asks which city or province."
+     }
+    },
+    {
+     "text": "我在学中文。",
+     "reading": "Wǒ zài xué Zhōngwén.",
+     "translation": {
+      "en": "I'm learning Chinese."
+     }
+    },
+    {
+     "text": "我的中文不太好。",
+     "reading": "Wǒ de Zhōngwén bú tài hǎo.",
+     "translation": {
+      "en": "My Chinese isn't very good."
+     }
+    },
+    {
+     "text": "这是我第一次来中国。",
+     "reading": "Zhè shì wǒ dì yī cì lái Zhōngguó.",
+     "translation": {
+      "en": "This is my first time in China."
+     }
+    },
+    {
+     "text": "我是来旅游的。",
+     "reading": "Wǒ shì lái lǚyóu de.",
+     "translation": {
+      "en": "I'm here as a tourist."
+     }
+    },
+    {
+     "text": "这儿真漂亮！",
+     "reading": "Zhèr zhēn piàoliang!",
+     "translation": {
+      "en": "It's beautiful here!"
+     }
+    },
+    {
+     "text": "今天天气真好！",
+     "reading": "Jīntiān tiānqì zhēn hǎo!",
+     "translation": {
+      "en": "Lovely weather today!"
+     }
+    },
+    {
+     "text": "今天好热啊！",
+     "reading": "Jīntiān hǎo rè a!",
+     "translation": {
+      "en": "It's so hot today!"
+     }
+    },
+    {
+     "text": "这儿有什么好玩的地方？",
+     "reading": "Zhèr yǒu shénme hǎowán de dìfang?",
+     "translation": {
+      "en": "What's worth seeing around here?"
+     }
+    },
+    {
+     "text": "这儿有什么特色菜？",
+     "reading": "Zhèr yǒu shénme tèsè cài?",
+     "translation": {
+      "en": "What are the local dishes here?"
+     }
+    },
+    {
+     "text": "我很喜欢中国菜。",
+     "reading": "Wǒ hěn xǐhuan Zhōngguó cài.",
+     "translation": {
+      "en": "I really like Chinese food."
+     }
+    },
+    {
+     "text": "哪里哪里，还差得远呢。",
+     "reading": "Nǎlǐ nǎlǐ, hái chà de yuǎn ne.",
+     "translation": {
+      "en": "Oh, not at all, I've still got a long way to go."
+     },
+     "note": {
+      "en": "The modest answer to a compliment."
+     }
+    },
+    {
+     "text": "你是哪国人？",
+     "reading": "Nǐ shì nǎ guó rén?",
+     "translation": {
+      "en": "Which country are you from?"
+     },
+     "hear": true
+    },
+    {
+     "text": "你的中文说得真好！",
+     "reading": "Nǐ de Zhōngwén shuō de zhēn hǎo!",
+     "translation": {
+      "en": "Your Chinese is really good!"
+     },
+     "hear": true
+    },
+    {
+     "text": "你来中国多久了？",
+     "reading": "Nǐ lái Zhōngguó duō jiǔ le?",
+     "translation": {
+      "en": "How long have you been in China?"
+     },
+     "hear": true
+    },
+    {
+     "text": "你喜欢中国吗？",
+     "reading": "Nǐ xǐhuan Zhōngguó ma?",
+     "translation": {
+      "en": "Do you like China?"
+     },
+     "hear": true
+    },
+    {
+     "text": "你吃得惯吗？",
+     "reading": "Nǐ chī de guàn ma?",
+     "translation": {
+      "en": "Are you used to the food?"
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "pharmacy",
+   "tip": {
+    "en": "Pharmacies (药店, often with a green cross) are everywhere and many open late. Staff can advise on common complaints; antibiotics need a prescription. Many medicines on the shelf are Chinese medicine (中药): ask for 西药 if you want Western medicine."
+   },
+   "phrases": [
+    {
+     "text": "附近有药店吗？",
+     "reading": "Fùjìn yǒu yàodiàn ma?",
+     "translation": {
+      "en": "Is there a pharmacy nearby?"
+     }
+    },
+    {
+     "text": "有治头疼的药吗？",
+     "reading": "Yǒu zhì tóuténg de yào ma?",
+     "translation": {
+      "en": "Do you have anything for a headache?"
+     }
+    },
+    {
+     "text": "我感冒了，有感冒药吗？",
+     "reading": "Wǒ gǎnmào le, yǒu gǎnmàoyào ma?",
+     "translation": {
+      "en": "I've got a cold; do you have cold medicine?"
+     }
+    },
+    {
+     "text": "我咳嗽，有止咳药吗？",
+     "reading": "Wǒ késou, yǒu zhǐké yào ma?",
+     "translation": {
+      "en": "I have a cough; do you have cough medicine?"
+     }
+    },
+    {
+     "text": "我嗓子疼，有什么药吗？",
+     "reading": "Wǒ sǎngzi téng, yǒu shénme yào ma?",
+     "translation": {
+      "en": "I have a sore throat; do you have anything for it?"
+     }
+    },
+    {
+     "text": "我拉肚子了，有没有治拉肚子的药？",
+     "reading": "Wǒ lā dùzi le, yǒu méiyǒu zhì lā dùzi de yào?",
+     "translation": {
+      "en": "I've got diarrhoea, do you have anything for it?"
+     }
+    },
+    {
+     "text": "有退烧药吗？",
+     "reading": "Yǒu tuìshāoyào ma?",
+     "translation": {
+      "en": "Do you have something for a fever?"
+     }
+    },
+    {
+     "text": "我胃不舒服。",
+     "reading": "Wǒ wèi bù shūfu.",
+     "translation": {
+      "en": "I have an upset stomach."
+     }
+    },
+    {
+     "text": "有晕车药吗？",
+     "reading": "Yǒu yùnchēyào ma?",
+     "translation": {
+      "en": "Do you have anything for travel sickness?"
+     }
+    },
+    {
+     "text": "有创可贴吗？",
+     "reading": "Yǒu chuāngkětiē ma?",
+     "translation": {
+      "en": "Do you have plasters?"
+     }
+    },
+    {
+     "text": "这个药需要处方吗？",
+     "reading": "Zhège yào xūyào chǔfāng ma?",
+     "translation": {
+      "en": "Do I need a prescription for this?"
+     }
+    },
+    {
+     "text": "有没有西药？",
+     "reading": "Yǒu méiyǒu xīyào?",
+     "translation": {
+      "en": "Do you have Western medicine?"
+     }
+    },
+    {
+     "text": "这个药一天吃几次？",
+     "reading": "Zhège yào yì tiān chī jǐ cì?",
+     "translation": {
+      "en": "How many times a day do I take this?"
+     }
+    },
+    {
+     "text": "一次吃几片？",
+     "reading": "Yí cì chī jǐ piàn?",
+     "translation": {
+      "en": "How many tablets each time?"
+     }
+    },
+    {
+     "text": "饭前吃还是饭后吃？",
+     "reading": "Fàn qián chī háishi fàn hòu chī?",
+     "translation": {
+      "en": "Before or after meals?"
+     }
+    },
+    {
+     "text": "这个药会让人犯困吗？",
+     "reading": "Zhège yào huì ràng rén fàn kùn ma?",
+     "translation": {
+      "en": "Does this medicine make you drowsy?"
+     }
+    },
+    {
+     "text": "小孩可以吃吗？",
+     "reading": "Xiǎohái kěyǐ chī ma?",
+     "translation": {
+      "en": "Can children take it?"
+     }
+    },
+    {
+     "text": "你哪儿不舒服？",
+     "reading": "Nǐ nǎr bù shūfu?",
+     "translation": {
+      "en": "What's wrong? (Where don't you feel well?)"
+     },
+     "hear": true
+    },
+    {
+     "text": "你对什么药过敏吗？",
+     "reading": "Nǐ duì shénme yào guòmǐn ma?",
+     "translation": {
+      "en": "Are you allergic to any medicines?"
+     },
+     "hear": true
+    },
+    {
+     "text": "一天三次，一次两片，饭后吃。",
+     "reading": "Yì tiān sān cì, yí cì liǎng piàn, fàn hòu chī.",
+     "translation": {
+      "en": "Three times a day, two tablets each time, after meals."
+     },
+     "hear": true
+    },
+    {
+     "text": "这种药需要处方。",
+     "reading": "Zhè zhǒng yào xūyào chǔfāng.",
+     "translation": {
+      "en": "This medicine needs a prescription."
+     },
+     "hear": true
+    },
+    {
+     "text": "多喝热水，多休息。",
+     "reading": "Duō hē rèshuǐ, duō xiūxi.",
+     "translation": {
+      "en": "Drink plenty of hot water and get lots of rest."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "doctor",
+   "tip": {
+    "en": "In China you see a doctor at a hospital, not a family doctor. First register (挂号) at the counter or a machine and say which department; you usually pay before tests and medicine. Some big-city hospitals have an international department. Keep all receipts and records for your insurance."
+   },
+   "phrases": [
+    {
+     "text": "我需要看医生。",
+     "reading": "Wǒ xūyào kàn yīshēng.",
+     "translation": {
+      "en": "I need a doctor."
+     }
+    },
+    {
+     "text": "最近的医院在哪儿？",
+     "reading": "Zuìjìn de yīyuàn zài nǎr?",
+     "translation": {
+      "en": "Where is the nearest hospital?"
+     }
+    },
+    {
+     "text": "我要看急诊。",
+     "reading": "Wǒ yào kàn jízhěn.",
+     "translation": {
+      "en": "I need the emergency department."
+     }
+    },
+    {
+     "text": "有会说英语的医生吗？",
+     "reading": "Yǒu huì shuō Yīngyǔ de yīshēng ma?",
+     "translation": {
+      "en": "Is there a doctor who speaks English?"
+     }
+    },
+    {
+     "text": "我要挂号，看内科。",
+     "reading": "Wǒ yào guàhào, kàn nèikē.",
+     "translation": {
+      "en": "I'd like to register for internal medicine."
+     }
+    },
+    {
+     "text": "这儿疼。",
+     "reading": "Zhèr téng.",
+     "translation": {
+      "en": "It hurts here."
+     }
+    },
+    {
+     "text": "我发烧了，三十九度。",
+     "reading": "Wǒ fāshāo le, sānshíjiǔ dù.",
+     "translation": {
+      "en": "I have a fever, 39 degrees."
+     }
+    },
+    {
+     "text": "我肚子疼得厉害。",
+     "reading": "Wǒ dùzi téng de lìhai.",
+     "translation": {
+      "en": "I have a bad stomach ache."
+     }
+    },
+    {
+     "text": "我头晕，想吐。",
+     "reading": "Wǒ tóuyūn, xiǎng tù.",
+     "translation": {
+      "en": "I feel dizzy and sick."
+     }
+    },
+    {
+     "text": "我从昨天开始不舒服。",
+     "reading": "Wǒ cóng zuótiān kāishǐ bù shūfu.",
+     "translation": {
+      "en": "I've been feeling unwell since yesterday."
+     }
+    },
+    {
+     "text": "我的脚扭了。",
+     "reading": "Wǒ de jiǎo niǔ le.",
+     "translation": {
+      "en": "I've twisted my ankle."
+     }
+    },
+    {
+     "text": "我对青霉素过敏。",
+     "reading": "Wǒ duì qīngméisù guòmǐn.",
+     "translation": {
+      "en": "I'm allergic to penicillin."
+     }
+    },
+    {
+     "text": "我有糖尿病。",
+     "reading": "Wǒ yǒu tángniàobìng.",
+     "translation": {
+      "en": "I'm diabetic."
+     }
+    },
+    {
+     "text": "我有高血压。",
+     "reading": "Wǒ yǒu gāoxuèyā.",
+     "translation": {
+      "en": "I have high blood pressure."
+     }
+    },
+    {
+     "text": "我怀孕了。",
+     "reading": "Wǒ huáiyùn le.",
+     "translation": {
+      "en": "I'm pregnant."
+     }
+    },
+    {
+     "text": "我在吃这种药。",
+     "reading": "Wǒ zài chī zhè zhǒng yào.",
+     "translation": {
+      "en": "I'm taking this medicine."
+     },
+     "note": {
+      "en": "Show the box or the name on your phone."
+     }
+    },
+    {
+     "text": "严重吗？",
+     "reading": "Yánzhòng ma?",
+     "translation": {
+      "en": "Is it serious?"
+     }
+    },
+    {
+     "text": "在哪儿交费？",
+     "reading": "Zài nǎr jiāofèi?",
+     "translation": {
+      "en": "Where do I pay?"
+     }
+    },
+    {
+     "text": "我有旅游保险。",
+     "reading": "Wǒ yǒu lǚyóu bǎoxiǎn.",
+     "translation": {
+      "en": "I have travel insurance."
+     }
+    },
+    {
+     "text": "能给我开一个诊断证明吗？我要给保险公司。",
+     "reading": "Néng gěi wǒ kāi yí ge zhěnduàn zhèngmíng ma? Wǒ yào gěi bǎoxiǎn gōngsī.",
+     "translation": {
+      "en": "Could you give me a medical certificate? It's for my insurance."
+     }
+    },
+    {
+     "text": "哪儿疼？",
+     "reading": "Nǎr téng?",
+     "translation": {
+      "en": "Where does it hurt?"
+     },
+     "hear": true
+    },
+    {
+     "text": "先去挂号。",
+     "reading": "Xiān qù guàhào.",
+     "translation": {
+      "en": "Register first."
+     },
+     "hear": true
+    },
+    {
+     "text": "有没有药物过敏？",
+     "reading": "Yǒu méiyǒu yàowù guòmǐn?",
+     "translation": {
+      "en": "Do you have any drug allergies?"
+     },
+     "hear": true
+    },
+    {
+     "text": "先验个血。",
+     "reading": "Xiān yàn ge xiě.",
+     "translation": {
+      "en": "Let's do a blood test first."
+     },
+     "hear": true
+    },
+    {
+     "text": "你应该多休息，多喝热水。",
+     "reading": "Nǐ yīnggāi duō xiūxi, duō hē rèshuǐ.",
+     "translation": {
+      "en": "You should rest a lot and drink plenty of hot water."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "emergency",
+   "tip": {
+    "en": "Emergency numbers: 110 police, 120 ambulance, 119 fire, 122 traffic accidents. If you lose your passport, report it to the police, who issue a loss certificate, then contact your embassy, then the exit-entry office for a new visa or entry document."
+   },
+   "phrases": [
+    {
+     "text": "救命啊！",
+     "reading": "Jiùmìng a!",
+     "translation": {
+      "en": "Help!"
+     }
+    },
+    {
+     "text": "快叫救护车！",
+     "reading": "Kuài jiào jiùhùchē!",
+     "translation": {
+      "en": "Call an ambulance, quick!"
+     }
+    },
+    {
+     "text": "请帮我打120！",
+     "reading": "Qǐng bāng wǒ dǎ yāo èr líng!",
+     "translation": {
+      "en": "Please call 120 (ambulance) for me!"
+     },
+     "note": {
+      "en": "In phone numbers 1 is read yāo."
+     }
+    },
+    {
+     "text": "请帮我报警。",
+     "reading": "Qǐng bāng wǒ bàojǐng.",
+     "translation": {
+      "en": "Please call the police for me."
+     }
+    },
+    {
+     "text": "快打110！",
+     "reading": "Kuài dǎ yāo yāo líng!",
+     "translation": {
+      "en": "Call 110, quick!"
+     }
+    },
+    {
+     "text": "着火了！快打119！",
+     "reading": "Zháohuǒ le! Kuài dǎ yāo yāo jiǔ!",
+     "translation": {
+      "en": "Fire! Call 119, quick!"
+     }
+    },
+    {
+     "text": "有人受伤了！",
+     "reading": "Yǒu rén shòushāng le!",
+     "translation": {
+      "en": "Someone's hurt!"
+     }
+    },
+    {
+     "text": "出车祸了！",
+     "reading": "Chū chēhuò le!",
+     "translation": {
+      "en": "There's been an accident!"
+     }
+    },
+    {
+     "text": "抓小偷！",
+     "reading": "Zhuā xiǎotōu!",
+     "translation": {
+      "en": "Stop, thief!"
+     }
+    },
+    {
+     "text": "我的护照丢了。",
+     "reading": "Wǒ de hùzhào diū le.",
+     "translation": {
+      "en": "I've lost my passport."
+     }
+    },
+    {
+     "text": "我的手机丢了。",
+     "reading": "Wǒ de shǒujī diū le.",
+     "translation": {
+      "en": "I've lost my phone."
+     }
+    },
+    {
+     "text": "我的包被偷了。",
+     "reading": "Wǒ de bāo bèi tōu le.",
+     "translation": {
+      "en": "My bag has been stolen."
+     }
+    },
+    {
+     "text": "我的钱包被偷了。",
+     "reading": "Wǒ de qiánbāo bèi tōu le.",
+     "translation": {
+      "en": "My wallet has been stolen."
+     }
+    },
+    {
+     "text": "我把护照落在出租车上了。",
+     "reading": "Wǒ bǎ hùzhào là zài chūzūchē shang le.",
+     "translation": {
+      "en": "I left my passport in a taxi."
+     }
+    },
+    {
+     "text": "最近的派出所在哪儿？",
+     "reading": "Zuìjìn de pàichūsuǒ zài nǎr?",
+     "translation": {
+      "en": "Where's the nearest police station?"
+     }
+    },
+    {
+     "text": "我需要一个报警证明，给保险公司。",
+     "reading": "Wǒ xūyào yí ge bàojǐng zhèngmíng, gěi bǎoxiǎn gōngsī.",
+     "translation": {
+      "en": "I need a police report for the insurance company."
+     }
+    },
+    {
+     "text": "我要联系我们国家的大使馆。",
+     "reading": "Wǒ yào liánxì wǒmen guójiā de dàshǐguǎn.",
+     "translation": {
+      "en": "I need to contact my embassy."
+     }
+    },
+    {
+     "text": "我不会说中文，有人会说英语吗？",
+     "reading": "Wǒ bú huì shuō Zhōngwén, yǒu rén huì shuō Yīngyǔ ma?",
+     "translation": {
+      "en": "I don't speak Chinese; does anyone speak English?"
+     }
+    },
+    {
+     "text": "怎么了？",
+     "reading": "Zěnme le?",
+     "translation": {
+      "en": "What happened?"
+     },
+     "hear": true
+    },
+    {
+     "text": "你在哪儿？",
+     "reading": "Nǐ zài nǎr?",
+     "translation": {
+      "en": "Where are you?"
+     },
+     "hear": true
+    },
+    {
+     "text": "别着急，慢慢说。",
+     "reading": "Bié zháojí, mànmàn shuō.",
+     "translation": {
+      "en": "Don't worry, take your time."
+     },
+     "hear": true
+    },
+    {
+     "text": "什么时候丢的？",
+     "reading": "Shénme shíhou diū de?",
+     "translation": {
+      "en": "When did you lose it?"
+     },
+     "hear": true
+    },
+    {
+     "text": "请写一下丢失的东西。",
+     "reading": "Qǐng xiě yíxià diūshī de dōngxi.",
+     "translation": {
+      "en": "Please write down what you have lost."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "phone",
+   "tip": {
+    "en": "A Chinese SIM card is registered with your passport at a mobile operator's shop (big airports have counters). Many foreign websites and apps don't work on Chinese networks; a roaming SIM or eSIM from home usually avoids this. Set up your payment apps before the trip."
+   },
+   "phrases": [
+    {
+     "text": "我想办一张手机卡。",
+     "reading": "Wǒ xiǎng bàn yì zhāng shǒujīkǎ.",
+     "translation": {
+      "en": "I'd like to get a SIM card."
+     }
+    },
+    {
+     "text": "办卡要带护照吗？",
+     "reading": "Bàn kǎ yào dài hùzhào ma?",
+     "translation": {
+      "en": "Do I need my passport to get a SIM card?"
+     }
+    },
+    {
+     "text": "可以办eSIM吗？",
+     "reading": "Kěyǐ bàn eSIM ma?",
+     "translation": {
+      "en": "Can I get an eSIM?"
+     },
+     "note": {
+      "en": "Phone eSIMs are new in China and not every shop can issue one on a foreign passport; a travel eSIM bought before the trip is simpler."
+     }
+    },
+    {
+     "text": "一个月有多少流量？",
+     "reading": "Yí ge yuè yǒu duōshao liúliàng?",
+     "translation": {
+      "en": "How much data is there per month?"
+     }
+    },
+    {
+     "text": "我想加一个流量包。",
+     "reading": "Wǒ xiǎng jiā yí ge liúliàngbāo.",
+     "translation": {
+      "en": "I'd like to add a data package."
+     }
+    },
+    {
+     "text": "我想充话费。",
+     "reading": "Wǒ xiǎng chōng huàfèi.",
+     "translation": {
+      "en": "I'd like to top up my phone credit."
+     }
+    },
+    {
+     "text": "这儿有Wi-Fi吗？密码是多少？",
+     "reading": "Zhèr yǒu Wi-Fi ma? Mìmǎ shì duōshao?",
+     "translation": {
+      "en": "Is there Wi-Fi here? What's the password?"
+     }
+    },
+    {
+     "text": "我连不上网。",
+     "reading": "Wǒ lián bu shàng wǎng.",
+     "translation": {
+      "en": "I can't connect to the internet."
+     }
+    },
+    {
+     "text": "我收不到验证码。",
+     "reading": "Wǒ shōu bu dào yànzhèngmǎ.",
+     "translation": {
+      "en": "I'm not getting the verification code."
+     }
+    },
+    {
+     "text": "我的手机没电了，能在这儿充电吗？",
+     "reading": "Wǒ de shǒujī méi diàn le, néng zài zhèr chōngdiàn ma?",
+     "translation": {
+      "en": "My phone's battery is dead, can I charge it here?"
+     }
+    },
+    {
+     "text": "有充电线吗？",
+     "reading": "Yǒu chōngdiànxiàn ma?",
+     "translation": {
+      "en": "Do you have a charging cable?"
+     }
+    },
+    {
+     "text": "我想借一个充电宝。",
+     "reading": "Wǒ xiǎng jiè yí ge chōngdiànbǎo.",
+     "translation": {
+      "en": "I'd like to rent a power bank."
+     },
+     "note": {
+      "en": "Rental power banks stand in many shops and cafés; you scan a code to take one."
+     }
+    },
+    {
+     "text": "能帮我叫一辆出租车吗？",
+     "reading": "Néng bāng wǒ jiào yí liàng chūzūchē ma?",
+     "translation": {
+      "en": "Could you call a taxi for me?"
+     }
+    },
+    {
+     "text": "能借用一下您的手机吗？",
+     "reading": "Néng jièyòng yíxià nín de shǒujī ma?",
+     "translation": {
+      "en": "Could I use your phone for a moment?"
+     }
+    },
+    {
+     "text": "喂，你好。",
+     "reading": "Wéi, nǐ hǎo.",
+     "translation": {
+      "en": "Hello? (on the phone)"
+     }
+    },
+    {
+     "text": "信号不好，我听不清楚。",
+     "reading": "Xìnhào bù hǎo, wǒ tīng bu qīngchu.",
+     "translation": {
+      "en": "The signal is bad, I can't hear you clearly."
+     }
+    },
+    {
+     "text": "我一会儿再打给你。",
+     "reading": "Wǒ yíhuìr zài dǎ gěi nǐ.",
+     "translation": {
+      "en": "I'll call you back in a moment."
+     }
+    },
+    {
+     "text": "你的手机号是多少？",
+     "reading": "Nǐ de shǒujīhào shì duōshao?",
+     "translation": {
+      "en": "What's your mobile number?"
+     }
+    },
+    {
+     "text": "请出示一下您的护照。",
+     "reading": "Qǐng chūshì yíxià nín de hùzhào.",
+     "translation": {
+      "en": "Please show your passport."
+     },
+     "hear": true
+    },
+    {
+     "text": "您要多少流量的套餐？",
+     "reading": "Nín yào duōshao liúliàng de tàocān?",
+     "translation": {
+      "en": "How much data would you like in your plan?"
+     },
+     "hear": true
+    },
+    {
+     "text": "扫码就能借。",
+     "reading": "Sǎo mǎ jiù néng jiè.",
+     "translation": {
+      "en": "Just scan the code to rent one."
+     },
+     "hear": true
+    },
+    {
+     "text": "您手机尾号是多少？",
+     "reading": "Nín shǒujī wěihào shì duōshao?",
+     "translation": {
+      "en": "What are the last four digits of your phone number?"
+     },
+     "note": {
+      "en": "Drivers and couriers ask this to check it's you."
+     },
+     "hear": true
+    },
+    {
+     "text": "您拨打的电话已关机。",
+     "reading": "Nín bōdǎ de diànhuà yǐ guānjī.",
+     "translation": {
+      "en": "The number you are calling is switched off."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "problems",
+   "tip": {
+    "en": "Stay calm and polite: 不好意思，是不是搞错了？ gets further than open anger. Train tickets can be changed (改签) or refunded (退票) in the railway app or at the station; when the railway delays or cancels the train, there is normally no fee."
+   },
+   "phrases": [
+    {
+     "text": "火车晚点多长时间？",
+     "reading": "Huǒchē wǎndiǎn duō cháng shíjiān?",
+     "translation": {
+      "en": "How long is the train delayed?"
+     }
+    },
+    {
+     "text": "我们的航班取消了，怎么办？",
+     "reading": "Wǒmen de hángbān qǔxiāo le, zěnme bàn?",
+     "translation": {
+      "en": "Our flight has been cancelled, what do we do?"
+     }
+    },
+    {
+     "text": "我想改签到下午的车。",
+     "reading": "Wǒ xiǎng gǎiqiān dào xiàwǔ de chē.",
+     "translation": {
+      "en": "I'd like to change to an afternoon train."
+     }
+    },
+    {
+     "text": "退票要手续费吗？",
+     "reading": "Tuì piào yào shǒuxùfèi ma?",
+     "translation": {
+      "en": "Is there a fee for a refund?"
+     }
+    },
+    {
+     "text": "不好意思，这不是我点的菜。",
+     "reading": "Bù hǎoyìsi, zhè bú shì wǒ diǎn de cài.",
+     "translation": {
+      "en": "Excuse me, this isn't the dish I ordered."
+     }
+    },
+    {
+     "text": "麻烦你催一下，我们的菜还没上。",
+     "reading": "Máfan nǐ cuī yíxià, wǒmen de cài hái méi shàng.",
+     "translation": {
+      "en": "Could you chase it up? Our food hasn't come yet."
+     }
+    },
+    {
+     "text": "我已经等了半个小时了。",
+     "reading": "Wǒ yǐjīng děngle bàn ge xiǎoshí le.",
+     "translation": {
+      "en": "I've already waited half an hour."
+     }
+    },
+    {
+     "text": "不好意思，是不是搞错了？",
+     "reading": "Bù hǎoyìsi, shì bu shì gǎocuò le?",
+     "translation": {
+      "en": "Sorry, could there be a mistake?"
+     }
+    },
+    {
+     "text": "账单好像不对。",
+     "reading": "Zhàngdān hǎoxiàng bú duì.",
+     "translation": {
+      "en": "The bill doesn't seem right."
+     }
+    },
+    {
+     "text": "我付了两次钱。",
+     "reading": "Wǒ fùle liǎng cì qián.",
+     "translation": {
+      "en": "I've been charged twice."
+     }
+    },
+    {
+     "text": "房间太吵了，能换个房间吗？",
+     "reading": "Fángjiān tài chǎo le, néng huàn ge fángjiān ma?",
+     "translation": {
+      "en": "The room is too noisy, could I change rooms?"
+     }
+    },
+    {
+     "text": "这个坏了，能换一个吗？",
+     "reading": "Zhège huài le, néng huàn yí ge ma?",
+     "translation": {
+      "en": "This is broken, could I exchange it?"
+     }
+    },
+    {
+     "text": "我想退货，这是小票。",
+     "reading": "Wǒ xiǎng tuìhuò, zhè shì xiǎopiào.",
+     "translation": {
+      "en": "I'd like to return this; here's the receipt."
+     }
+    },
+    {
+     "text": "我想退款。",
+     "reading": "Wǒ xiǎng tuì kuǎn.",
+     "translation": {
+      "en": "I'd like a refund."
+     }
+    },
+    {
+     "text": "我能改一下预订吗？",
+     "reading": "Wǒ néng gǎi yíxià yùdìng ma?",
+     "translation": {
+      "en": "Can I change my booking?"
+     }
+    },
+    {
+     "text": "我想晚一天入住。",
+     "reading": "Wǒ xiǎng wǎn yì tiān rùzhù.",
+     "translation": {
+      "en": "I'd like to check in one day later."
+     }
+    },
+    {
+     "text": "我想取消预订。",
+     "reading": "Wǒ xiǎng qǔxiāo yùdìng.",
+     "translation": {
+      "en": "I'd like to cancel my booking."
+     }
+    },
+    {
+     "text": "我想跟你们经理谈一谈。",
+     "reading": "Wǒ xiǎng gēn nǐmen jīnglǐ tán yi tán.",
+     "translation": {
+      "en": "I'd like to talk to your manager."
+     }
+    },
+    {
+     "text": "真抱歉，是我们的问题。",
+     "reading": "Zhēn bàoqiàn, shì wǒmen de wèntí.",
+     "translation": {
+      "en": "We're very sorry, it's our fault."
+     },
+     "hear": true
+    },
+    {
+     "text": "马上给您换。",
+     "reading": "Mǎshàng gěi nín huàn.",
+     "translation": {
+      "en": "We'll change it for you right away."
+     },
+     "hear": true
+    },
+    {
+     "text": "请稍等，我去问一下。",
+     "reading": "Qǐng shāo děng, wǒ qù wèn yíxià.",
+     "translation": {
+      "en": "One moment, please, I'll go and ask."
+     },
+     "hear": true
+    },
+    {
+     "text": "由于天气原因，航班取消了。",
+     "reading": "Yóuyú tiānqì yuányīn, hángbān qǔxiāo le.",
+     "translation": {
+      "en": "Because of the weather, the flight has been cancelled."
+     },
+     "hear": true
+    },
+    {
+     "text": "列车晚点的话，改签和退票都不收手续费。",
+     "reading": "Lièchē wǎndiǎn dehuà, gǎiqiān hé tuì piào dōu bù shōu shǒuxùfèi.",
+     "translation": {
+      "en": "If the train is delayed, changes and refunds are free of charge."
+     },
+     "hear": true
+    }
+   ]
+  }
+ ]
+}

@@ -38,7 +38,11 @@ export type GrammarDrill =
 	| 'classifiers'
 	| 'particles'
 	| 'polite-forms'
-	| 'number-readings';
+	| 'number-readings'
+	| 'cases'
+	| 'adjective-endings'
+	| 'separable-verbs'
+	| 'word-order';
 
 export interface LanguageProfile {
 	/** The primary subtag, or `*` for the fallback. */
@@ -79,7 +83,9 @@ export interface LanguageProfile {
 	 * `verb-forms` (a verb's form for a person and tense), Portuguese's (#746) and Spanish's (#207); `affixes` (a verb's
 	 * prefixed form, meN-, di- or ber-, in a sentence) and `classifiers` (a noun's counting word), Malay's; `particles`
 	 * (이/가, 은/는 or 을/를 in a short frame), `polite-forms` (a verb's polite present or past from its class) and
-	 * `number-readings` (a number with a counter, native or Sino-Korean), Korean's (#209).
+	 * `number-readings` (a number with a counter, native or Sino-Korean), Korean's (#209); `cases` (der, die, das, den,
+	 * dem or des in a frame), `adjective-endings`, `plurals` (by German plural patterns), `separable-verbs` and
+	 * `word-order`, German's.
 	 */
 	grammarDrills: readonly GrammarDrill[];
 	/**
@@ -363,7 +369,7 @@ export const PROFILES: readonly LanguageProfile[] = [
 		wordCounts: true,
 		translation: true,
 		compounds: true,
-		grammarDrills: [],
+		grammarDrills: ['cases', 'adjective-endings', 'plurals', 'separable-verbs', 'word-order'],
 		clitics: {},
 		ipa: false,
 		hanja: false,

@@ -323,7 +323,9 @@ describe('classify: the server route table', () => {
 		'GET /api/themes/own',
 		'GET /api/fonts',
 		'GET /api/exam-packs',
-		'GET /api/exam-packs/{id}'
+		'GET /api/exam-packs/{id}',
+		'GET /api/phrasebooks',
+		'GET /api/phrasebooks/{id}'
 	]);
 
 	function sample(pattern: string): string {
