@@ -19,6 +19,9 @@ const translated = (language: string) => profileOf(language).translation;
 /** The primary languages with sound-pair data (the files in soundPairs/). */
 export const SOUND_PAIR_LANGUAGES: readonly string[] = ['de', 'es', 'ja', 'ko', 'pt', 'ru'];
 
+/** The languages with similar-word data (similarWords/data.ts, SIMILAR_WORD_FILES; a test checks the two lists match). */
+export const SIMILAR_WORD_LANGUAGES: readonly string[] = ['de', 'en', 'es', 'ja', 'ko', 'lt', 'ms', 'pt', 'ru', 'zh'];
+
 /** The sample drill's id: the test harness, offered only behind the developer flag (drills.ts). */
 export const SAMPLE_DRILL = 'sample';
 
@@ -40,6 +43,8 @@ export const DRILL_LANGUAGES: Readonly<Record<string, (language: string) => bool
 	'hear-pitch': japanese,
 	// The languages with sound-pair data (soundPairs/data.ts, SOUND_PAIR_FILES; a test checks the two lists match).
 	'sound-pairs': (language: string) => SOUND_PAIR_LANGUAGES.includes(primaryLanguage(language)),
+	// The languages with similar-word data (similarWords/data.ts, SIMILAR_WORD_FILES).
+	'similar-words': (language: string) => SIMILAR_WORD_LANGUAGES.includes(primaryLanguage(language)),
 	// The gender of a noun from its article line (the profile's gender aid: German's dictionary gives the article).
 	articles: (language: string) => profileOf(language).genderAid === 'article',
 	// The gender of a noun from its entry's grammar attr, where the profile lists the drill (Russian's ru-words, #722;
@@ -49,7 +54,7 @@ export const DRILL_LANGUAGES: Readonly<Record<string, (language: string) => bool
 	'aspect-pairs': (language: string) => profileOf(language).grammarDrills.includes('aspect-pairs'),
 	'case-endings': (language: string) => profileOf(language).grammarDrills.includes('case-endings'),
 	// European Portuguese's plurals of -ão, -l and -m and its verb forms (#746); Spanish's plurals that change a letter
-	// or an accent and its verb forms with vosotros (#207).
+	// or an accent and its verb forms with vosotros (#207); German's plurals from the article line.
 	plurals: (language: string) => profileOf(language).grammarDrills.includes('plurals'),
 	'verb-forms': (language: string) => profileOf(language).grammarDrills.includes('verb-forms'),
 	// Malay's verb prefixes (meN-, di-, ber-) in a sentence and its counting words (orang, ekor, buah …).
@@ -59,6 +64,11 @@ export const DRILL_LANGUAGES: Readonly<Record<string, (language: string) => bool
 	particles: (language: string) => profileOf(language).grammarDrills.includes('particles'),
 	'polite-forms': (language: string) => profileOf(language).grammarDrills.includes('polite-forms'),
 	'number-readings': (language: string) => profileOf(language).grammarDrills.includes('number-readings'),
+	// German's cases, adjective endings, separable verbs and word order, from its own drill data (and plurals above).
+	cases: (language: string) => profileOf(language).grammarDrills.includes('cases'),
+	'adjective-endings': (language: string) => profileOf(language).grammarDrills.includes('adjective-endings'),
+	'separable-verbs': (language: string) => profileOf(language).grammarDrills.includes('separable-verbs'),
+	'word-order': (language: string) => profileOf(language).grammarDrills.includes('word-order'),
 	[SAMPLE_DRILL]: () => true
 });
 

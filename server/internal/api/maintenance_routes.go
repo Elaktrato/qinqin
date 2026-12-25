@@ -324,6 +324,8 @@ var maintenanceClasses = map[string]maintClass{
 	"GET /api/exam-packs":                                   mRead,
 	"GET /api/exam-packs/{id}":                              mRead,
 	"POST /api/exam-packs/words":                            mRead, // resolves the words sent
+	"GET /api/phrasebooks":                                  mRead,
+	"GET /api/phrasebooks/{id}":                             mRead,
 	"GET /api/grammar":                                      mRead,
 	"GET /api/grammar/{pack}/{lesson}":                      mRead,
 	"GET /api/audio/entries/{id}":                           mRead,

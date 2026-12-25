@@ -3,11 +3,13 @@
 // declared known (Setup's "I know some already", the level check: a known mark's batch scope ends in the level's name,
 // "JLPT words (approximate) · ≈ N4"); else the easiest level. Pure.
 
-/** A level's place from easy to hard, by its name: JLPT counts down (N5 = 1 … N1 = 5), others up (HSK 1 = 1); null
- * for a name without a number. */
-export function levelRank(level: string): { scale: 'jlpt' | 'plain'; rank: number } | null {
+/** A level's place from easy to hard, by its name: JLPT counts down (N5 = 1 … N1 = 5), CEFR goes A1 = 1 … C2 = 6,
+ * others count up (HSK 1 = 1); null for a name without a number. */
+export function levelRank(level: string): { scale: 'jlpt' | 'cefr' | 'plain'; rank: number } | null {
 	const jlpt = /\bN\s?([1-5])\b/iu.exec(level);
 	if (jlpt !== null) return { scale: 'jlpt', rank: 6 - Number(jlpt[1]) };
+	const cefr = /\b([ABC])([12])\b/iu.exec(level);
+	if (cefr !== null) return { scale: 'cefr', rank: 'abc'.indexOf(cefr[1].toLowerCase()) * 2 + Number(cefr[2]) };
 	const plain = /(\d+)(?!.*\d)/u.exec(level);
 	return plain === null ? null : { scale: 'plain', rank: Number(plain[1]) };
 }

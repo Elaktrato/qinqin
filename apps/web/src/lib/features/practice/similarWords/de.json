@@ -1,0 +1,800 @@
+{
+	"version": 1,
+	"license": "CC-BY-SA-4.0",
+	"attribution": "Groups of words with a similar meaning: the groups, glosses, notes and example sentences, written for this project and reviewed by agents acting as native teachers, not yet by a person (REVIEW.md). Credit: qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin).",
+	"humanReviewed": false,
+	"language": "de",
+	"groups": [
+		{
+			"id": "wissen-kennen",
+			"words": [
+				{
+					"text": "wissen",
+					"gloss": {
+						"en": "to know (a fact, information)",
+						"hr": "znati (činjenicu, podatak)"
+					}
+				},
+				{
+					"text": "kennen",
+					"gloss": {
+						"en": "to know (a person, a place, a thing), be familiar with",
+						"hr": "poznavati (osobu, mjesto, stvar)"
+					}
+				}
+			],
+			"note": {
+				"en": "wissen is for facts and information, often followed by dass, wo, wie or ob. kennen is for people, places and things you are familiar with, and always takes a direct object.",
+				"hr": "wissen se koristi za činjenice i podatke, često s dass, wo, wie ili ob – kao hrvatski znati. kennen znači poznavati osobe, mjesta i stvari i uvijek ima izravni objekt."
+			},
+			"examples": [
+				{
+					"text": "Ich ___ nicht, wo er wohnt.",
+					"word": "wissen",
+					"fill": "weiß",
+					"meaning": {
+						"en": "I don't know where he lives.",
+						"hr": "Ne znam gdje on živi."
+					}
+				},
+				{
+					"text": "___ du meinen Bruder?",
+					"word": "kennen",
+					"fill": "Kennst",
+					"meaning": {
+						"en": "Do you know my brother?",
+						"hr": "Poznaješ li mog brata?"
+					}
+				},
+				{
+					"text": "Ich ___ diese Stadt sehr gut.",
+					"word": "kennen",
+					"fill": "kenne",
+					"meaning": {
+						"en": "I know this city very well.",
+						"hr": "Jako dobro poznajem ovaj grad."
+					}
+				},
+				{
+					"text": "___ du, wie spät es ist?",
+					"word": "wissen",
+					"fill": "Weißt",
+					"meaning": {
+						"en": "Do you know what time it is?",
+						"hr": "Znaš li koliko je sati?"
+					}
+				}
+			]
+		},
+		{
+			"id": "legen-liegen",
+			"words": [
+				{
+					"text": "legen",
+					"gloss": {
+						"en": "to lay, to put (down flat): an action",
+						"hr": "položiti, staviti (da leži): radnja"
+					}
+				},
+				{
+					"text": "liegen",
+					"gloss": {
+						"en": "to lie, to be (lying somewhere): a position",
+						"hr": "ležati: položaj"
+					}
+				}
+			],
+			"note": {
+				"en": "legen is the action of putting something down flat and takes the accusative after a preposition (auf den Tisch). liegen is where something lies and takes the dative (auf dem Tisch).",
+				"hr": "legen je radnja (staviti nešto da leži) i iza prijedloga traži akuzativ (auf den Tisch). liegen kaže gdje nešto leži i traži dativ (auf dem Tisch)."
+			},
+			"examples": [
+				{
+					"text": "Ich ___ das Buch auf den Tisch.",
+					"word": "legen",
+					"fill": "lege",
+					"meaning": {
+						"en": "I put the book on the table.",
+						"hr": "Stavljam knjigu na stol."
+					}
+				},
+				{
+					"text": "Das Buch ___ auf dem Tisch.",
+					"word": "liegen",
+					"fill": "liegt",
+					"meaning": {
+						"en": "The book is lying on the table.",
+						"hr": "Knjiga leži na stolu."
+					}
+				},
+				{
+					"text": "Er ___ den ganzen Tag im Bett.",
+					"word": "liegen",
+					"fill": "liegt",
+					"meaning": {
+						"en": "He lies in bed all day.",
+						"hr": "Cijeli dan leži u krevetu."
+					}
+				},
+				{
+					"text": "___ den Schlüssel bitte in die Schublade.",
+					"word": "legen",
+					"fill": "Leg",
+					"meaning": {
+						"en": "Please put the key in the drawer.",
+						"hr": "Stavi, molim te, ključ u ladicu."
+					}
+				}
+			]
+		},
+		{
+			"id": "stellen-stehen",
+			"words": [
+				{
+					"text": "stellen",
+					"gloss": {
+						"en": "to put, to stand (upright): an action",
+						"hr": "staviti, postaviti (uspravno): radnja"
+					}
+				},
+				{
+					"text": "stehen",
+					"gloss": {
+						"en": "to stand, to be (standing somewhere): a position",
+						"hr": "stajati: položaj"
+					}
+				}
+			],
+			"note": {
+				"en": "stellen is putting something upright (a bottle, a chair, a vase) and takes the accusative after a preposition. stehen is where it stands and takes the dative.",
+				"hr": "stellen znači staviti nešto uspravno (bocu, stolicu, vazu) i iza prijedloga traži akuzativ. stehen kaže gdje nešto stoji i traži dativ."
+			},
+			"examples": [
+				{
+					"text": "Ich ___ die Milch in den Kühlschrank.",
+					"word": "stellen",
+					"fill": "stelle",
+					"meaning": {
+						"en": "I put the milk in the fridge.",
+						"hr": "Stavljam mlijeko u hladnjak."
+					}
+				},
+				{
+					"text": "Die Vase ___ auf dem Tisch.",
+					"word": "stehen",
+					"fill": "steht",
+					"meaning": {
+						"en": "The vase is on the table.",
+						"hr": "Vaza stoji na stolu."
+					}
+				},
+				{
+					"text": "Wo ___ dein Auto?",
+					"word": "stehen",
+					"fill": "steht",
+					"meaning": {
+						"en": "Where is your car parked?",
+						"hr": "Gdje ti je parkiran auto?"
+					}
+				},
+				{
+					"text": "___ die Stühle bitte an die Wand.",
+					"word": "stellen",
+					"fill": "Stell",
+					"meaning": {
+						"en": "Please put the chairs against the wall.",
+						"hr": "Stavi, molim te, stolice uza zid."
+					}
+				}
+			]
+		},
+		{
+			"id": "fragen-bitten",
+			"words": [
+				{
+					"text": "fragen",
+					"gloss": {
+						"en": "to ask (a question)",
+						"hr": "pitati"
+					}
+				},
+				{
+					"text": "bitten",
+					"gloss": {
+						"en": "to ask (for something), to request",
+						"hr": "moliti, zamoliti"
+					}
+				}
+			],
+			"note": {
+				"en": "fragen is asking a question; what you ask about takes nach. bitten is asking someone to do or give something; what you ask for takes um.",
+				"hr": "fragen znači postaviti pitanje (pitati za nešto: nach). bitten znači zamoliti nekoga za nešto ili da nešto učini (moliti za nešto: um)."
+			},
+			"examples": [
+				{
+					"text": "Darf ich dich etwas ___?",
+					"word": "fragen",
+					"meaning": {
+						"en": "May I ask you something?",
+						"hr": "Smijem li te nešto pitati?"
+					}
+				},
+				{
+					"text": "Ich ___ dich um Hilfe.",
+					"word": "bitten",
+					"fill": "bitte",
+					"meaning": {
+						"en": "I'm asking you for help.",
+						"hr": "Molim te za pomoć."
+					}
+				},
+				{
+					"text": "Er hat mich nach dem Weg ___.",
+					"word": "fragen",
+					"fill": "gefragt",
+					"meaning": {
+						"en": "He asked me the way.",
+						"hr": "Pitao me za put."
+					}
+				},
+				{
+					"text": "Sie hat uns ___, leise zu sein.",
+					"word": "bitten",
+					"fill": "gebeten",
+					"meaning": {
+						"en": "She asked us to be quiet.",
+						"hr": "Zamolila nas je da budemo tihi."
+					}
+				}
+			]
+		},
+		{
+			"id": "lernen-studieren",
+			"words": [
+				{
+					"text": "lernen",
+					"gloss": {
+						"en": "to learn (a skill, words, for a test)",
+						"hr": "učiti (vještinu, riječi, za ispit)"
+					}
+				},
+				{
+					"text": "studieren",
+					"gloss": {
+						"en": "to study (at university, a subject as a degree)",
+						"hr": "studirati"
+					}
+				}
+			],
+			"note": {
+				"en": "lernen is learning in general: words, a skill, for an exam. studieren is studying at a university or college: Er studiert Medizin. School pupils lernen, they do not studieren.",
+				"hr": "lernen je učenje općenito: riječi, vještina, učenje za ispit. studieren znači studirati na sveučilištu: Er studiert Medizin. Učenici u školi lernen, ne studieren."
+			},
+			"examples": [
+				{
+					"text": "Mein Bruder ___ Medizin in Wien.",
+					"word": "studieren",
+					"fill": "studiert",
+					"meaning": {
+						"en": "My brother is studying medicine in Vienna.",
+						"hr": "Moj brat studira medicinu u Beču."
+					}
+				},
+				{
+					"text": "Ich ___ jeden Tag zehn neue Wörter.",
+					"word": "lernen",
+					"fill": "lerne",
+					"meaning": {
+						"en": "I learn ten new words every day.",
+						"hr": "Svaki dan naučim deset novih riječi."
+					}
+				},
+				{
+					"text": "Sie hat mit sechs Jahren Klavier spielen ___.",
+					"word": "lernen",
+					"fill": "gelernt",
+					"meaning": {
+						"en": "She learned to play the piano at six.",
+						"hr": "Naučila je svirati klavir sa šest godina."
+					}
+				},
+				{
+					"text": "Nach dem Abitur will er Informatik ___.",
+					"word": "studieren",
+					"meaning": {
+						"en": "After his school-leaving exams he wants to study computer science.",
+						"hr": "Nakon mature želi studirati informatiku."
+					}
+				}
+			]
+		},
+		{
+			"id": "wenn-als",
+			"words": [
+				{
+					"text": "wenn",
+					"gloss": {
+						"en": "when (whenever; now or in the future); if",
+						"hr": "kad (god); ako"
+					}
+				},
+				{
+					"text": "als",
+					"gloss": {
+						"en": "when (once, in the past)",
+						"hr": "kad (jednom, u prošlosti)"
+					}
+				}
+			],
+			"note": {
+				"en": "als is for a single event or period in the past. wenn is for things that happen again and again (also in the past: immer wenn) and for the present and future; it also means \"if\".",
+				"hr": "als se koristi za jedan događaj ili razdoblje u prošlosti. wenn se koristi za ono što se ponavlja (i u prošlosti: immer wenn) te za sadašnjost i budućnost; znači i „ako”."
+			},
+			"examples": [
+				{
+					"text": "___ ich ein Kind war, wohnten wir in Berlin.",
+					"word": "als",
+					"fill": "Als",
+					"meaning": {
+						"en": "When I was a child, we lived in Berlin.",
+						"hr": "Kad sam bio dijete, živjeli smo u Berlinu."
+					}
+				},
+				{
+					"text": "___ es regnet, bleibe ich zu Hause.",
+					"word": "wenn",
+					"fill": "Wenn",
+					"meaning": {
+						"en": "When it rains, I stay at home.",
+						"hr": "Kad pada kiša, ostajem kod kuće."
+					}
+				},
+				{
+					"text": "___ ich ihn gestern sah, war er sehr müde.",
+					"word": "als",
+					"fill": "Als",
+					"meaning": {
+						"en": "When I saw him yesterday, he was very tired.",
+						"hr": "Kad sam ga jučer vidio, bio je jako umoran."
+					}
+				},
+				{
+					"text": "Immer ___ sie zu Besuch kommt, bringt sie Kuchen mit.",
+					"word": "wenn",
+					"meaning": {
+						"en": "Whenever she visits, she brings cake.",
+						"hr": "Kad god dođe u posjet, donese kolač."
+					}
+				}
+			]
+		},
+		{
+			"id": "seit-vor",
+			"words": [
+				{
+					"text": "seit",
+					"gloss": {
+						"en": "since, for (until now)",
+						"hr": "od, već (do sada)"
+					}
+				},
+				{
+					"text": "vor",
+					"gloss": {
+						"en": "ago",
+						"hr": "prije"
+					}
+				}
+			],
+			"note": {
+				"en": "seit is for something that started in the past and is still going on, usually with the present tense. vor says how long ago something happened and finished.",
+				"hr": "seit se koristi za nešto što je počelo u prošlosti i još traje, obično s prezentom. vor kaže prije koliko se vremena nešto dogodilo i završilo."
+			},
+			"examples": [
+				{
+					"text": "Ich wohne ___ drei Jahren hier.",
+					"word": "seit",
+					"meaning": {
+						"en": "I've lived here for three years.",
+						"hr": "Ovdje živim već tri godine."
+					}
+				},
+				{
+					"text": "___ drei Jahren bin ich nach Wien gezogen.",
+					"word": "vor",
+					"fill": "Vor",
+					"meaning": {
+						"en": "I moved to Vienna three years ago.",
+						"hr": "Prije tri godine preselio sam se u Beč."
+					}
+				},
+				{
+					"text": "Er ist ___ einer Stunde gegangen.",
+					"word": "vor",
+					"meaning": {
+						"en": "He left an hour ago.",
+						"hr": "Otišao je prije sat vremena."
+					}
+				},
+				{
+					"text": "___ Montag bin ich krank.",
+					"word": "seit",
+					"fill": "Seit",
+					"meaning": {
+						"en": "I've been ill since Monday.",
+						"hr": "Bolestan sam od ponedjeljka."
+					}
+				}
+			]
+		},
+		{
+			"id": "ob-wenn",
+			"words": [
+				{
+					"text": "ob",
+					"gloss": {
+						"en": "whether, if (an open question)",
+						"hr": "je li, … li (neupravno pitanje)"
+					}
+				},
+				{
+					"text": "wenn",
+					"gloss": {
+						"en": "if, when (a condition)",
+						"hr": "ako, kad"
+					}
+				}
+			],
+			"note": {
+				"en": "ob introduces a yes-or-no question inside a sentence: Ich weiß nicht, ob … wenn sets a condition: Wenn du Zeit hast, … English uses \"if\" for both.",
+				"hr": "ob uvodi neupravno pitanje na koje je odgovor da ili ne: Ich weiß nicht, ob … (Ne znam je li …). wenn uvodi uvjet: Wenn du Zeit hast, … (Ako imaš vremena, …)."
+			},
+			"examples": [
+				{
+					"text": "Ich weiß nicht, ___ er heute kommt.",
+					"word": "ob",
+					"meaning": {
+						"en": "I don't know whether he's coming today.",
+						"hr": "Ne znam hoće li danas doći."
+					}
+				},
+				{
+					"text": "___ du Zeit hast, ruf mich an.",
+					"word": "wenn",
+					"fill": "Wenn",
+					"meaning": {
+						"en": "If you have time, call me.",
+						"hr": "Ako imaš vremena, nazovi me."
+					}
+				},
+				{
+					"text": "Sie fragt, ___ wir mitkommen.",
+					"word": "ob",
+					"meaning": {
+						"en": "She's asking whether we're coming along.",
+						"hr": "Pita idemo li s njima."
+					}
+				},
+				{
+					"text": "___ es morgen schön ist, gehen wir schwimmen.",
+					"word": "wenn",
+					"fill": "Wenn",
+					"meaning": {
+						"en": "If the weather is nice tomorrow, we'll go swimming.",
+						"hr": "Ako sutra bude lijepo vrijeme, idemo plivati."
+					}
+				}
+			]
+		},
+		{
+			"id": "sagen-sprechen-erzaehlen",
+			"words": [
+				{
+					"text": "sagen",
+					"gloss": {
+						"en": "to say",
+						"hr": "reći, kazati"
+					}
+				},
+				{
+					"text": "sprechen",
+					"gloss": {
+						"en": "to speak, to talk",
+						"hr": "govoriti, razgovarati"
+					}
+				},
+				{
+					"text": "erzählen",
+					"gloss": {
+						"en": "to tell (a story, what happened)",
+						"hr": "pričati, ispričati"
+					}
+				}
+			],
+			"note": {
+				"en": "sagen gives the words: Er sagt, dass … sprechen is the activity of speaking or talking (mit jemandem) and speaking a language. erzählen is telling a story or recounting what happened.",
+				"hr": "sagen prenosi što je rečeno: Er sagt, dass … sprechen je govorenje ili razgovor (mit jemandem) i govorenje nekog jezika. erzählen znači pričati priču ili ispričati što se dogodilo."
+			},
+			"examples": [
+				{
+					"text": "Wie ___ man das auf Deutsch?",
+					"word": "sagen",
+					"fill": "sagt",
+					"meaning": {
+						"en": "How do you say that in German?",
+						"hr": "Kako se to kaže na njemačkom?"
+					}
+				},
+				{
+					"text": "___ Sie Deutsch?",
+					"word": "sprechen",
+					"fill": "Sprechen",
+					"meaning": {
+						"en": "Do you speak German?",
+						"hr": "Govorite li njemački?"
+					}
+				},
+				{
+					"text": "Opa ___ uns oft Geschichten aus seiner Jugend.",
+					"word": "erzählen",
+					"fill": "erzählt",
+					"meaning": {
+						"en": "Grandpa often tells us stories from his youth.",
+						"hr": "Djed nam često priča priče iz svoje mladosti."
+					}
+				},
+				{
+					"text": "Ich muss dringend mit dir ___.",
+					"word": "sprechen",
+					"meaning": {
+						"en": "I urgently need to talk to you.",
+						"hr": "Hitno moram razgovarati s tobom."
+					}
+				},
+				{
+					"text": "Können Sie mir ___, wo der Bahnhof ist?",
+					"word": "sagen",
+					"meaning": {
+						"en": "Can you tell me where the station is?",
+						"hr": "Možete li mi reći gdje je kolodvor?"
+					}
+				}
+			]
+		},
+		{
+			"id": "aber-sondern",
+			"words": [
+				{
+					"text": "aber",
+					"gloss": {
+						"en": "but",
+						"hr": "ali"
+					}
+				},
+				{
+					"text": "sondern",
+					"gloss": {
+						"en": "but (rather), after a negation",
+						"hr": "nego, već"
+					}
+				}
+			],
+			"note": {
+				"en": "sondern corrects a negated part: nicht A, sondern B. aber adds a contrast without correcting anything.",
+				"hr": "sondern ispravlja zanijekani dio: nicht A, sondern B (ne A, nego B). aber samo dodaje suprotnost, kao hrvatski ali."
+			},
+			"examples": [
+				{
+					"text": "Das Kleid ist nicht rot, ___ blau.",
+					"word": "sondern",
+					"meaning": {
+						"en": "The dress isn't red but blue.",
+						"hr": "Haljina nije crvena, nego plava."
+					}
+				},
+				{
+					"text": "Ich bin müde, ___ ich gehe noch spazieren.",
+					"word": "aber",
+					"meaning": {
+						"en": "I'm tired, but I'm still going for a walk.",
+						"hr": "Umoran sam, ali ipak idem u šetnju."
+					}
+				},
+				{
+					"text": "Er kommt nicht heute, ___ morgen.",
+					"word": "sondern",
+					"meaning": {
+						"en": "He isn't coming today but tomorrow.",
+						"hr": "Ne dolazi danas, nego sutra."
+					}
+				},
+				{
+					"text": "Das Restaurant ist teuer, ___ sehr gut.",
+					"word": "aber",
+					"meaning": {
+						"en": "The restaurant is expensive, but very good.",
+						"hr": "Restoran je skup, ali jako dobar."
+					}
+				}
+			]
+		},
+		{
+			"id": "warten-erwarten",
+			"words": [
+				{
+					"text": "warten",
+					"gloss": {
+						"en": "to wait (for: auf)",
+						"hr": "čekati"
+					}
+				},
+				{
+					"text": "erwarten",
+					"gloss": {
+						"en": "to expect; to be expecting (guests, a baby)",
+						"hr": "očekivati"
+					}
+				}
+			],
+			"note": {
+				"en": "warten is waiting and takes auf for what you wait for. erwarten is expecting something to happen or someone to come, with a direct object.",
+				"hr": "warten znači čekati, a ono što se čeka ide s auf. erwarten znači očekivati da se nešto dogodi ili da netko dođe, s izravnim objektom."
+			},
+			"examples": [
+				{
+					"text": "Ich ___ seit zwanzig Minuten auf den Bus.",
+					"word": "warten",
+					"fill": "warte",
+					"meaning": {
+						"en": "I've been waiting for the bus for twenty minutes.",
+						"hr": "Čekam autobus već dvadeset minuta."
+					}
+				},
+				{
+					"text": "Wir ___ morgen Gäste.",
+					"word": "erwarten",
+					"meaning": {
+						"en": "We're expecting guests tomorrow.",
+						"hr": "Sutra očekujemo goste."
+					}
+				},
+				{
+					"text": "Sie ___ im Mai ein Baby.",
+					"word": "erwarten",
+					"fill": "erwartet",
+					"meaning": {
+						"en": "She's expecting a baby in May.",
+						"hr": "U svibnju očekuje dijete."
+					}
+				},
+				{
+					"text": "___ Sie bitte einen Moment!",
+					"word": "warten",
+					"fill": "Warten",
+					"meaning": {
+						"en": "Please wait a moment!",
+						"hr": "Molim vas, pričekajte trenutak!"
+					}
+				}
+			]
+		},
+		{
+			"id": "bekommen-werden",
+			"words": [
+				{
+					"text": "bekommen",
+					"gloss": {
+						"en": "to get, to receive",
+						"hr": "dobiti"
+					}
+				},
+				{
+					"text": "werden",
+					"gloss": {
+						"en": "to become, to get (+ adjective)",
+						"hr": "postati"
+					}
+				}
+			],
+			"note": {
+				"en": "bekommen means receiving something, never \"become\". werden is becoming: a job (Arzt werden) or a state (es wird dunkel).",
+				"hr": "bekommen znači dobiti nešto. werden znači postati: zanimanje (Arzt werden) ili stanje (es wird dunkel – smrkava se)."
+			},
+			"examples": [
+				{
+					"text": "Ich habe heute einen Brief ___.",
+					"word": "bekommen",
+					"meaning": {
+						"en": "I got a letter today.",
+						"hr": "Danas sam dobio pismo."
+					}
+				},
+				{
+					"text": "Er will Arzt ___.",
+					"word": "werden",
+					"meaning": {
+						"en": "He wants to become a doctor.",
+						"hr": "Želi postati liječnik."
+					}
+				},
+				{
+					"text": "Im Winter ___ es früh dunkel.",
+					"word": "werden",
+					"fill": "wird",
+					"meaning": {
+						"en": "In winter it gets dark early.",
+						"hr": "Zimi se rano smrači."
+					}
+				},
+				{
+					"text": "Was ___ du zum Geburtstag?",
+					"word": "bekommen",
+					"fill": "bekommst",
+					"meaning": {
+						"en": "What are you getting for your birthday?",
+						"hr": "Što dobivaš za rođendan?"
+					}
+				}
+			]
+		},
+		{
+			"id": "kennenlernen-treffen",
+			"words": [
+				{
+					"text": "kennenlernen",
+					"gloss": {
+						"en": "to meet (for the first time), to get to know",
+						"hr": "upoznati"
+					}
+				},
+				{
+					"text": "treffen",
+					"gloss": {
+						"en": "to meet (someone you know, by arrangement or by chance)",
+						"hr": "sresti, naći se"
+					}
+				}
+			],
+			"note": {
+				"en": "kennenlernen is meeting someone for the first time or getting to know a place. treffen is meeting someone you already know, by arrangement (sich treffen) or by chance.",
+				"hr": "kennenlernen znači upoznati nekoga prvi put ili upoznati mjesto. treffen znači sresti nekoga koga već poznaješ, dogovoreno (sich treffen – naći se) ili slučajno."
+			},
+			"examples": [
+				{
+					"text": "Freut mich, Sie ___!",
+					"word": "kennenlernen",
+					"fill": "kennenzulernen",
+					"meaning": {
+						"en": "Nice to meet you!",
+						"hr": "Drago mi je što smo se upoznali!"
+					}
+				},
+				{
+					"text": "Wir ___ uns morgen um acht vor dem Kino.",
+					"word": "treffen",
+					"meaning": {
+						"en": "We're meeting tomorrow at eight in front of the cinema.",
+						"hr": "Nalazimo se sutra u osam ispred kina."
+					}
+				},
+				{
+					"text": "Ich würde dich gern besser ___.",
+					"word": "kennenlernen",
+					"meaning": {
+						"en": "I'd like to get to know you better.",
+						"hr": "Želio bih te bolje upoznati."
+					}
+				},
+				{
+					"text": "Gestern habe ich zufällig einen alten Freund ___.",
+					"word": "treffen",
+					"fill": "getroffen",
+					"meaning": {
+						"en": "Yesterday I ran into an old friend.",
+						"hr": "Jučer sam slučajno sreo starog prijatelja."
+					}
+				}
+			]
+		}
+	]
+}

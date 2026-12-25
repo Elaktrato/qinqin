@@ -13,6 +13,10 @@ import { classifiersDrill } from './classifiers/classifiersDrill';
 import { gendersDrill } from './genders/gendersDrill';
 import { pluralsDrill } from './plurals/pluralsDrill';
 import { verbFormsDrill } from './verbForms/verbFormsDrill';
+import { casesDrill } from './cases/casesDrill';
+import { adjectiveEndingsDrill } from './adjectiveEndings/adjectiveEndingsDrill';
+import { separableVerbsDrill } from './separableVerbs/separableVerbsDrill';
+import { wordOrderDrill } from './wordOrder/wordOrderDrill';
 import { particlesDrill } from './particles/particlesDrill';
 import { politeFormsDrill } from './politeForms/politeFormsDrill';
 import { numberReadingsDrill } from './numberReadings/numberReadingsDrill';
@@ -20,6 +24,7 @@ import { devDrillIds } from './applies';
 import { hearPitchDrill } from './hearPitch/hearPitchDrill';
 import { hearTonesDrill } from './hearTones/hearTonesDrill';
 import { soundPairsDrill } from './soundPairs/soundPairsDrill';
+import { similarWordsDrill } from './similarWords/similarWordsDrill';
 import { conjugationDrill } from './conjugation/conjugationDrill';
 import { sentenceDictationDrill } from './dictation/dictationDrill';
 import { counterReadingsDrill, countersDrill, measureWordsDrill } from './counters/counterDrills';
@@ -41,17 +46,22 @@ export const DRILLS: readonly DrillDef[] = Object.freeze<DrillDef[]>([
 	hearTonesDrill, // contract 211
 	hearPitchDrill, // contract 211
 	soundPairsDrill, // hear a word among two or three that differ in one sound (ko, de, ru, es, pt, ja)
+	similarWordsDrill, // the word of a similar meaning that fits a sentence (知道 · 认识, wissen · kennen)
 	articlesDrill, // der, die or das (German)
 	gendersDrill, // the gender of a Russian noun (#722), a Portuguese or Spanish noun's article (#746, #207)
 	aspectPairsDrill, // a Russian verb's aspect partner (#722)
 	caseEndingsDrill, // a Russian noun's case in a short sentence (#722)
-	pluralsDrill, // a Portuguese or Spanish noun's plural (#746, #207)
+	pluralsDrill, // a Portuguese, Spanish or German noun's plural (#746, #207)
 	verbFormsDrill, // a Portuguese or Spanish verb's form for a person and tense (#746, #207)
 	affixesDrill, // a Malay verb's prefix (meN-, di-, ber-) in a sentence
 	classifiersDrill, // a Malay noun's counting word (orang, ekor, buah …)
 	particlesDrill, // a Korean noun's subject, topic or object particle in a short frame (#209)
 	politeFormsDrill, // a Korean verb's polite present or past (#209)
-	numberReadingsDrill // a Korean number with its counter, native or Sino-Korean (#209)
+	numberReadingsDrill, // a Korean number with its counter, native or Sino-Korean (#209)
+	casesDrill, // a German noun's definite article in a case frame (mit dem Hund)
+	adjectiveEndingsDrill, // a German adjective's ending after der, ein or no article
+	separableVerbsDrill, // the right sentence with a German separable or inseparable verb
+	wordOrderDrill // a German sentence's blocks put in order
 ]);
 
 /** devDrills: the harness drills this device's developer flag names. */

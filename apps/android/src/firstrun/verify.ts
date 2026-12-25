@@ -32,7 +32,7 @@ export function bridgeCompatibility(server: Bridge, shell: Bridge): BridgeCompat
  */
 export const SHELL_BRIDGE: Bridge = {
 	level: 1,
-	features: ['files', 'haptics', 'keep-awake', 'local-notifications', 'share', 'status-bar', 'tts']
+	features: ['files', 'haptics', 'keep-awake', 'local-notifications', 'print', 'share', 'status-bar', 'tts']
 };
 
 export interface HttpAnswer {

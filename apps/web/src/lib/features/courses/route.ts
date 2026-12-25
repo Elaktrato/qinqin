@@ -10,10 +10,14 @@ export type CourseRoute =
 	| { view: 'test'; course: string; unit: string }
 	| { view: 'exam'; course: string; section: string }
 	/** A placement exam (#224): the section exam of `section`, as a step of placement. */
-	| { view: 'placement'; course: string; section: string };
+	| { view: 'placement'; course: string; section: string }
+	/** The phrasebook of the workspace's language (docs/contracts/phrasebooks/): its situations, or one of them. */
+	| { view: 'phrasebook'; situation: string | null };
 
 /** The path segment the player lives under. */
 export const PLAY = 'play';
+/** The path segment of the phrasebook (no course id is a bare word: they start with their language, `ja-keigo`). */
+export const PHRASEBOOK = 'phrasebook';
 
 function decode(part: string): string | null {
 	try {
@@ -29,6 +33,7 @@ export function parseCourseRoute(rest: string): CourseRoute {
 	const parts = raw.map(decode);
 	if (parts.some((p) => p === null)) return { view: 'overview' };
 	const p = parts as string[];
+	if (p[0] === PHRASEBOOK && p.length <= 2) return { view: 'phrasebook', situation: p[1] ?? null };
 	if (p.length === 1 && p[0] !== PLAY) return { view: 'roadmap', course: p[0] };
 	if (p[0] === PLAY && p.length === 4) {
 		if (p[3] === 'test') return { view: 'test', course: p[1], unit: p[2] };
@@ -57,5 +62,9 @@ export function courseHref(route: CourseRoute): string {
 			return `/courses/${PLAY}/${enc(route.course)}/section/${enc(route.section)}/exam`;
 		case 'placement':
 			return `/courses/${PLAY}/${enc(route.course)}/section/${enc(route.section)}/placement`;
+		case 'phrasebook':
+			return route.situation === null
+				? `/courses/${PHRASEBOOK}`
+				: `/courses/${PHRASEBOOK}/${enc(route.situation)}`;
 	}
 }

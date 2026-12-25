@@ -1,0 +1,612 @@
+[
+  {
+    "id": "topik1-blank-0001",
+    "section": "reading",
+    "type": "blank",
+    "stem": "책을 빌리고 싶습니다. 그래서 （　　）에 갑니다.",
+    "choices": [
+      "수영장",
+      "우체국",
+      "도서관",
+      "미용실"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "You borrow books at a library (도서관)."
+    },
+    "tests": {
+      "word": {
+        "form": "도서관"
+      }
+    }
+  },
+  {
+    "id": "topik1-blank-0002",
+    "section": "reading",
+    "type": "blank",
+    "stem": "손이 너무 차갑습니다. （　　）을 끼세요.",
+    "choices": [
+      "장갑",
+      "신발",
+      "양말",
+      "우산"
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "Cold hands call for gloves (장갑); 끼다 is also the verb used for gloves, not for shoes, socks or an umbrella."
+    },
+    "tests": {
+      "word": {
+        "form": "장갑"
+      }
+    }
+  },
+  {
+    "id": "topik1-blank-0003",
+    "section": "reading",
+    "type": "blank",
+    "stem": "이 가방은 너무 （　　）. 더 싼 가방을 보여 주세요.",
+    "choices": [
+      "싸요",
+      "작아요",
+      "가벼워요",
+      "비싸요"
+    ],
+    "answer": 3,
+    "explanation": {
+      "en": "The speaker asks for a cheaper bag, so this one is too expensive (비싸요)."
+    },
+    "tests": {
+      "word": {
+        "form": "비싸다"
+      }
+    }
+  },
+  {
+    "id": "topik1-blank-0004",
+    "section": "reading",
+    "type": "blank",
+    "stem": "수업에 늦었어요. （　　） 가야 해요.",
+    "choices": [
+      "천천히",
+      "빨리",
+      "가끔",
+      "늦게"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "Someone who is late for class has to go quickly (빨리), not slowly or late."
+    },
+    "tests": {
+      "word": {
+        "form": "빨리"
+      }
+    }
+  },
+  {
+    "id": "topik1-blank-0005",
+    "section": "reading",
+    "type": "blank",
+    "stem": "저는 매일 아침 공원（　　） 운동을 합니다. 공원이 집 앞에 있습니다.",
+    "choices": [
+      "에서",
+      "에",
+      "을",
+      "의"
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "에서 marks the place where an action (exercising) happens; 에 marks a destination or location of existence."
+    },
+    "tests": {
+      "grammar": "ko-grammar:l1-eseo"
+    }
+  },
+  {
+    "id": "topik1-blank-0006",
+    "section": "reading",
+    "type": "blank",
+    "stem": "오늘은 시장에서 생선이 아주 쌌어요. 그래서 생선（　　） 두 마리 샀어요.",
+    "choices": [
+      "이",
+      "에",
+      "을",
+      "의"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "생선 is the object of 샀어요, so it takes the object particle 을."
+    },
+    "tests": {
+      "grammar": "ko-grammar:l1-object"
+    }
+  },
+  {
+    "id": "topik1-blank-0007",
+    "section": "reading",
+    "type": "blank",
+    "stem": "목이 마릅니다. 시원한 （　　）을 마시고 싶습니다.",
+    "choices": [
+      "빵",
+      "물",
+      "밥",
+      "옷"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "A thirsty person wants to drink water (물); bread, rice and clothes are not drunk."
+    },
+    "tests": {
+      "word": {
+        "form": "물"
+      }
+    }
+  },
+  {
+    "id": "topik1-blank-0008",
+    "section": "reading",
+    "type": "blank",
+    "stem": "내일 제주도에 가요. 비행기를 타러 아침 일찍 （　　）에 가요.",
+    "choices": [
+      "시장",
+      "학교",
+      "서점",
+      "공항"
+    ],
+    "answer": 3,
+    "explanation": {
+      "en": "You go to the airport (공항) to take a plane."
+    },
+    "tests": {
+      "word": {
+        "form": "공항"
+      }
+    }
+  },
+  {
+    "id": "topik1-blank-0009",
+    "section": "reading",
+    "type": "blank",
+    "stem": "어제 늦게 잤어요. 그래서 오늘 아침에 아주 （　　）.",
+    "choices": [
+      "피곤했어요",
+      "기뻤어요",
+      "시원했어요",
+      "깨끗했어요"
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "Going to bed late makes you tired (피곤했어요) the next morning."
+    },
+    "tests": {
+      "word": {
+        "form": "피곤하다"
+      }
+    }
+  },
+  {
+    "id": "topik1-blank-0010",
+    "section": "reading",
+    "type": "blank",
+    "stem": "왕웨이 씨는 커피를 정말 좋아해요. 그래서 커피를 （　　） 마셔요.",
+    "choices": [
+      "아직",
+      "벌써",
+      "자주",
+      "거의"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "Someone who loves coffee drinks it often (자주); 아직 and 벌써 do not fit a habit, and 거의 goes with a negative verb."
+    },
+    "tests": {
+      "word": {
+        "form": "자주"
+      }
+    }
+  },
+  {
+    "id": "topik1-blank-0011",
+    "section": "reading",
+    "type": "blank",
+    "stem": "어제는 날씨가 （　　） 오늘은 따뜻해요. 그래서 공원에 가려고 해요.",
+    "choices": [
+      "추워서",
+      "추웠으면",
+      "추웠으니까",
+      "추웠지만"
+    ],
+    "answer": 3,
+    "explanation": {
+      "en": "-지만 contrasts two facts: yesterday was cold, but today is warm. -아서/어서 and -(으)니까 would make yesterday's cold the reason for today's warmth, and -(으)면 does not fit a known past fact."
+    },
+    "tests": {
+      "grammar": "ko-grammar:l2-jiman"
+    }
+  },
+  {
+    "id": "topik1-blank-0012",
+    "section": "reading",
+    "type": "blank",
+    "stem": "점심을 （　　） 식당에 갔어요. 그런데 식당이 문을 닫았어요.",
+    "choices": [
+      "먹으면",
+      "먹으러",
+      "먹지만",
+      "먹어야"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "-(으)러 before 가다 gives the purpose of going: they went to the restaurant to eat lunch."
+    },
+    "tests": {
+      "grammar": "ko-grammar:l2-reo"
+    }
+  },
+  {
+    "id": "topik1-blank-0013",
+    "section": "reading",
+    "type": "blank",
+    "stem": "내일 친구 결혼식에 가요. 그래서 오늘 （　　）에 가서 머리를 할 거예요.",
+    "choices": [
+      "미용실",
+      "빵집",
+      "꽃집",
+      "약국"
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "Before a friend's wedding you get your hair done (머리를 하다) at a hair salon (미용실)."
+    },
+    "tests": {
+      "word": {
+        "form": "미용실"
+      }
+    }
+  },
+  {
+    "id": "topik1-blank-0014",
+    "section": "reading",
+    "type": "blank",
+    "stem": "다음 주에 시험이 있습니다. 그래서 요즘 열심히 （　　）를 합니다.",
+    "choices": [
+      "청소",
+      "요리",
+      "공부",
+      "빨래"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "Before a test you study (공부) hard."
+    },
+    "tests": {
+      "word": {
+        "form": "공부"
+      }
+    }
+  },
+  {
+    "id": "topik1-blank-0015",
+    "section": "reading",
+    "type": "blank",
+    "stem": "방이 너무 더워요. 창문을 좀 （　　）.",
+    "choices": [
+      "닫아 주세요",
+      "열어 주세요",
+      "씻어 주세요",
+      "찾아 주세요"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "When a room is hot you ask someone to open (열어 주세요) the window, not close it."
+    },
+    "tests": {
+      "word": {
+        "form": "열다"
+      }
+    }
+  },
+  {
+    "id": "topik1-blank-0016",
+    "section": "reading",
+    "type": "blank",
+    "stem": "선생님, 말씀이 너무 빨라요. （　　） 말씀해 주세요.",
+    "choices": [
+      "빨리",
+      "벌써",
+      "아직",
+      "천천히"
+    ],
+    "answer": 3,
+    "explanation": {
+      "en": "If the teacher speaks too fast, you ask for slowly (천천히); 빨리 says the opposite."
+    },
+    "tests": {
+      "word": {
+        "form": "천천히"
+      }
+    }
+  },
+  {
+    "id": "topik1-blank-0017",
+    "section": "reading",
+    "type": "blank",
+    "stem": "지금 길이 많이 （　　） 지하철을 타세요. 지하철이 더 빨라요.",
+    "choices": [
+      "막혀서",
+      "막히지만",
+      "막히니까",
+      "막히러"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "Before a request like -(으)세요 the reason takes -(으)니까; -아서/어서 cannot go with a request, and -지만 and -(으)러 do not give a reason."
+    },
+    "tests": {
+      "grammar": "ko-grammar:l2-nikka"
+    }
+  },
+  {
+    "id": "topik1-blank-0018",
+    "section": "reading",
+    "type": "blank",
+    "stem": "이번 주말에 시간이 （　　） 연락하세요. 같이 영화를 봐요.",
+    "choices": [
+      "있으면",
+      "있지만",
+      "있어서",
+      "있고"
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "-(으)면 gives the condition: call me if you have time. -아서/어서 and -고 cannot be followed by a request here, and -지만 makes no sense."
+    },
+    "tests": {
+      "grammar": "ko-grammar:l2-myeon"
+    }
+  },
+  {
+    "id": "topik1-blank-0019",
+    "section": "reading",
+    "type": "blank",
+    "stem": "저는 음악 듣는 것을 좋아해요. 그래서 새 （　　）를 샀어요.",
+    "choices": [
+      "냉장고",
+      "의자",
+      "시계",
+      "라디오"
+    ],
+    "answer": 3,
+    "explanation": {
+      "en": "Someone who likes listening to music buys a new radio (라디오); a fridge, a chair or a clock is not for music."
+    },
+    "tests": {
+      "word": {
+        "form": "라디오"
+      }
+    }
+  },
+  {
+    "id": "topik1-blank-0020",
+    "section": "reading",
+    "type": "blank",
+    "stem": "이 동네의 길을 잘 몰라요. 그래서 （　　）를 보면서 걸어요.",
+    "choices": [
+      "시계",
+      "지도",
+      "우유",
+      "의자"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "When you do not know the streets you walk looking at a map (지도)."
+    },
+    "tests": {
+      "word": {
+        "form": "지도"
+      }
+    }
+  },
+  {
+    "id": "topik1-blank-0021",
+    "section": "reading",
+    "type": "blank",
+    "stem": "제 동생은 키가 아주 （　　）. 그래서 농구를 잘해요.",
+    "choices": [
+      "작아요",
+      "많아요",
+      "커요",
+      "짧아요"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "Being tall (키가 커요) helps at basketball; 키 goes with 크다/작다, not with 많다 or 짧다."
+    },
+    "tests": {
+      "word": {
+        "form": "크다"
+      }
+    }
+  },
+  {
+    "id": "topik1-blank-0022",
+    "section": "reading",
+    "type": "blank",
+    "stem": "밥을 먹기 전에 （　　） 손을 씻으세요. 그리고 식탁에 앉으세요.",
+    "choices": [
+      "먼저",
+      "나중에",
+      "아직",
+      "벌써"
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "Before eating you wash your hands first (먼저); 나중에 (later) contradicts 먹기 전에."
+    },
+    "tests": {
+      "word": {
+        "form": "먼저"
+      }
+    }
+  },
+  {
+    "id": "topik1-blank-0023",
+    "section": "reading",
+    "type": "blank",
+    "stem": "여기는 수영장입니다. 물에 （　　） 샤워를 하세요.",
+    "choices": [
+      "들어간 후에",
+      "들어가기 전에",
+      "들어가러",
+      "들어가지만"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "You shower before getting into the pool: -기 전에 means 'before'. A shower after getting into the water makes no sense."
+    },
+    "tests": {
+      "grammar": "ko-grammar:l2-before-after"
+    }
+  },
+  {
+    "id": "topik1-blank-0024",
+    "section": "reading",
+    "type": "blank",
+    "stem": "동생이 지금 다른 도시에 살아요. 그래서 저는 매주 동생（　　） 전화를 해요.",
+    "choices": [
+      "에서",
+      "의",
+      "을",
+      "에게"
+    ],
+    "answer": 3,
+    "explanation": {
+      "en": "에게 marks the person you call (to my younger sibling)."
+    },
+    "tests": {
+      "grammar": "ko-grammar:l2-ege"
+    }
+  },
+  {
+    "id": "topik1-blank-0025",
+    "section": "reading",
+    "type": "blank",
+    "stem": "오늘 오후에 비가 많이 올 거예요. （　　）을 가지고 가세요.",
+    "choices": [
+      "우산",
+      "사진",
+      "가방",
+      "신문"
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "If it is going to rain, take an umbrella (우산)."
+    },
+    "tests": {
+      "word": {
+        "form": "우산"
+      }
+    }
+  },
+  {
+    "id": "topik1-blank-0026",
+    "section": "reading",
+    "type": "blank",
+    "stem": "편지를 쓰고 싶어요. 그런데 （　　）이 없어요. 좀 빌려 주세요.",
+    "choices": [
+      "이불",
+      "얼음",
+      "볼펜",
+      "시간"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "To write a letter you need a pen (볼펜), and a pen is something you can borrow."
+    },
+    "tests": {
+      "word": {
+        "form": "볼펜"
+      }
+    }
+  },
+  {
+    "id": "topik1-blank-0027",
+    "section": "reading",
+    "type": "blank",
+    "stem": "저는 노래를 잘 못 불러요. 하지만 춤은 잘 （　　）.",
+    "choices": [
+      "써요",
+      "읽어요",
+      "타요",
+      "춰요"
+    ],
+    "answer": 3,
+    "explanation": {
+      "en": "The verb for dancing is 추다: 춤을 춰요."
+    },
+    "tests": {
+      "word": {
+        "form": "추다"
+      }
+    }
+  },
+  {
+    "id": "topik1-blank-0028",
+    "section": "reading",
+    "type": "blank",
+    "stem": "민수 씨는 열 시에 회사에 왔어요. 그런데 회의는 아홉 시 반에 （　　） 끝났어요.",
+    "choices": [
+      "아직",
+      "벌써",
+      "자주",
+      "천천히"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "The meeting had already (벌써) ended when Minsu arrived; 아직 needs a negative verb."
+    },
+    "tests": {
+      "word": {
+        "form": "벌써"
+      }
+    }
+  },
+  {
+    "id": "topik1-blank-0029",
+    "section": "reading",
+    "type": "blank",
+    "stem": "이 수박은 저 수박（　　） 더 커요. 그래서 이것을 살게요.",
+    "choices": [
+      "처럼",
+      "의",
+      "보다",
+      "을"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "보다 marks what is compared: bigger than that watermelon."
+    },
+    "tests": {
+      "grammar": "ko-grammar:l2-boda"
+    }
+  },
+  {
+    "id": "topik1-blank-0030",
+    "section": "reading",
+    "type": "blank",
+    "stem": "은행은 오전 9시（　　） 오후 4시까지 문을 열어요. 토요일에는 문을 닫아요.",
+    "choices": [
+      "에게",
+      "부터",
+      "처럼",
+      "보다"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "부터 ... 까지 means 'from ... until': open from 9 a.m. until 4 p.m."
+    },
+    "tests": {
+      "grammar": "ko-grammar:l2-buteo-kkaji"
+    }
+  }
+]

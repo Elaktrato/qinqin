@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { plainText, rubyReading, stemPieces, textBlocks } from './stem';
+import { plainText, printsGaps, rubyReading, stemPieces, textBlocks } from './stem';
 
 describe('stemPieces', () => {
 	it('splits underlines, blanks and numbered blanks from the text', () => {
@@ -16,6 +16,16 @@ describe('stemPieces', () => {
 		]);
 		expect(stemPieces('ふつうの文')).toEqual([{ kind: 'text', text: 'ふつうの文' }]);
 	});
+
+	it('splits a gap of spaces between full-width brackets, not brackets with text', () => {
+		expect(stemPieces('Ich （　　） aus Polen.（ ）（ja）')).toEqual([
+			{ kind: 'text', text: 'Ich ' },
+			{ kind: 'gap', text: '（　　）' },
+			{ kind: 'text', text: ' aus Polen.' },
+			{ kind: 'gap', text: '（ ）' },
+			{ kind: 'text', text: '（ja）' }
+		]);
+	});
 });
 
 describe('pinyin over each word', () => {
@@ -23,7 +33,7 @@ describe('pinyin over each word', () => {
 		expect(stemPieces('{你|nǐ}{喝|hē}（　　）{吗|ma}？')).toEqual([
 			{ kind: 'ruby', text: '你', reading: 'nǐ' },
 			{ kind: 'ruby', text: '喝', reading: 'hē' },
-			{ kind: 'text', text: '（　　）' },
+			{ kind: 'gap', text: '（　　）' },
 			{ kind: 'ruby', text: '吗', reading: 'ma' },
 			{ kind: 'text', text: '？' }
 		]);
@@ -64,5 +74,12 @@ describe('textBlocks', () => {
 			},
 			{ kind: 'paragraph', lines: ['後書き'] }
 		]);
+	});
+});
+
+describe('printsGaps', () => {
+	it('prints the brackets on Japanese, Chinese and Korean papers only', () => {
+		for (const lang of ['ja', 'zh', 'zh-Hant', 'ko']) expect(printsGaps(lang)).toBe(true);
+		for (const lang of ['de', 'hr', 'en']) expect(printsGaps(lang)).toBe(false);
 	});
 });

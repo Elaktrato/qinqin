@@ -1048,6 +1048,14 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/phrasebooks",
+		"access": "public"
+	},
+	{
+		"pattern": "GET /api/phrasebooks/{id}",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/pitch-packs",
 		"access": "public"
 	},

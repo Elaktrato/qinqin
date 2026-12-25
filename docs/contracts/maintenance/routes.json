@@ -1050,6 +1050,14 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/phrasebooks",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/phrasebooks/{id}",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/pitch-packs",
 			"class": "read"
 		},

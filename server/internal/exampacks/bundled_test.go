@@ -309,3 +309,45 @@ func TestBundledChineseHSK5And6Import(t *testing.T) {
 		}
 	}
 }
+
+// The committed ko-exam-topik1 pack imports: a TOPIK-scored, four-choice reading paper whose every question type has
+// enough items for a full exam.
+func TestBundledKoreanTOPIK1Import(t *testing.T) {
+	p, err := pack.LoadPack("../../../plugins/data/ko-exam-topik1")
+	if err != nil {
+		t.Fatal(err)
+	}
+	ctx := context.Background()
+	sqlDB := dbtest.Open(t)
+	if _, err := exampacks.Import(ctx, sqlDB, p); err != nil {
+		t.Fatal(err)
+	}
+	got, err := exampacks.Get(ctx, sqlDB, "ko-exam-topik1")
+	if err != nil || got.File == nil || got.Level != "topik1" || got.Language != "ko" {
+		t.Fatalf("Get = %+v, %v", got, err)
+	}
+	paper := got.File.Paper
+	if paper.ScoringOf() != exampacks.ScoringTOPIK || paper.ChoicesOf() != 4 || paper.PinyinOf() {
+		t.Errorf("paper scoring %q, choices %d, pinyin %v", paper.ScoringOf(), paper.ChoicesOf(), paper.PinyinOf())
+	}
+	count := map[string]int{}
+	for _, it := range got.File.Items {
+		count[it.Type]++
+	}
+	questions := 0
+	for _, pt := range paper.Types {
+		if count[pt.Type] < pt.Items {
+			t.Errorf("%s: %d items, a full exam draws %d", pt.Type, count[pt.Type], pt.Items)
+		}
+		for _, it := range got.File.Items {
+			if it.Type == pt.Type {
+				questions += len(it.QuestionsOf()) * pt.Items
+				break
+			}
+		}
+	}
+	// As on the TOPIK I reading paper: 40 questions.
+	if questions != 40 {
+		t.Errorf("a full exam has %d questions, want 40", questions)
+	}
+}

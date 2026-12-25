@@ -108,6 +108,9 @@ func (s *dictAPI) routes() []route {
 		{"GET /api/exam-packs", s.handleListExamPacks, accPublic, nil, noTok, ownServer},
 		{"GET /api/exam-packs/{id}", s.handleExamPack, accUser, nil, noTok, ownServer},
 		{"POST /api/exam-packs/words", s.handleExamWords, accUser, nil, noTok, ownServer},
+		// Phrasebooks: phrases by situation; the list is public (credits), the phrases signed in.
+		{"GET /api/phrasebooks", s.handleListPhrasebooks, accPublic, nil, noTok, ownServer},
+		{"GET /api/phrasebooks/{id}", s.handlePhrasebook, accUser, nil, noTok, ownServer},
 		{"GET /api/grammar", s.handleListGrammar, accPublic, nil, tokReadGlobal, ownServer},
 		{"GET /api/grammar/{pack}/{lesson}", s.handleGrammarLesson, accUser, nil, tokReadGlobal, ownServer},
 		{"GET /api/audio/entries/{id}", s.handleAudioEntry, accUser, nil, tokReadAny, ownServer},
