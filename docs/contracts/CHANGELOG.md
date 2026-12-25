@@ -5,6 +5,15 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Words that go together (contract 307)
+
+- **`collocations/`** (new): the `collocations` pack type (format `collocations-tsv`: word, phrase, partner, reading,
+  meaning per line), how a word's phrases are found, `GET /api/entries/{id}/collocations` (up to 40 phrases, total,
+  credit), `POST /api/drills/collocations/words` (up to 3 phrases per word, each with its partner and 3 wrong choices)
+  and `GET /api/collocation-packs`; the drill `collocations` (mode `choose`). **`packages/pack-types.json`**: the
+  type `collocations` (registry `collocation_packs`, no package). Fixtures: `pack.json`, `choices.json`,
+  `answer.json`.
+
 ## English entries: the US variety and the American IPA (contract 306)
 
 - **`inflection/README.md`**: the entry attr `variety` gains `US` (en-words: a word or spelling of North America only;

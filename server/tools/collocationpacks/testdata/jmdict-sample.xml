@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE JMdict [
+<!ENTITY n "noun (common) (futsuumeishi)">
+<!ENTITY exp "expressions (phrases, clauses, etc.)">
+<!ENTITY v5r "Godan verb with 'ru' ending">
+<!ENTITY v1 "Ichidan verb">
+<!ENTITY v5u "Godan verb with 'u' ending">
+<!ENTITY adj-i "adjective (keiyoushi)">
+]>
+<JMdict>
+<entry><ent_seq>1</ent_seq><k_ele><keb>電話</keb></k_ele><r_ele><reb>でんわ</reb></r_ele><sense><pos>&n;</pos><gloss>telephone</gloss></sense></entry>
+<entry><ent_seq>2</ent_seq><k_ele><keb>切る</keb></k_ele><r_ele><reb>きる</reb></r_ele><sense><pos>&v5r;</pos><gloss>to cut</gloss></sense></entry>
+<entry><ent_seq>3</ent_seq><k_ele><keb>電話を切る</keb></k_ele><r_ele><reb>でんわをきる</reb></r_ele><sense><pos>&exp;</pos><pos>&v5r;</pos><gloss>to hang up</gloss><gloss>to end a call</gloss><gloss>third</gloss></sense></entry>
+<entry><ent_seq>4</ent_seq><k_ele><keb>気</keb></k_ele><r_ele><reb>き</reb></r_ele><sense><pos>&n;</pos><gloss>spirit</gloss></sense></entry>
+<entry><ent_seq>5</ent_seq><k_ele><keb>合う</keb></k_ele><r_ele><reb>あう</reb></r_ele><sense><pos>&v5u;</pos><gloss>to fit</gloss></sense></entry>
+<entry><ent_seq>6</ent_seq><k_ele><keb>気が合う</keb></k_ele><r_ele><reb>きがあう</reb></r_ele><sense><pos>&exp;</pos><pos>&v5u;</pos><gloss>to get along</gloss></sense></entry>
+<entry><ent_seq>7</ent_seq><k_ele><keb>奏で合う</keb></k_ele><r_ele><reb>かなであう</reb></r_ele><sense><pos>&exp;</pos><gloss>to play together</gloss></sense></entry>
+<entry><ent_seq>8</ent_seq><k_ele><keb>猫に小判</keb></k_ele><r_ele><reb>ねこにこばん</reb></r_ele><sense><pos>&exp;</pos><gloss>pearls before swine</gloss></sense></entry>
+<entry><ent_seq>9</ent_seq><r_ele><reb>ねこ</reb></r_ele><sense><pos>&n;</pos><gloss>cat</gloss></sense></entry>
+</JMdict>
