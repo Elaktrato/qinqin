@@ -6,6 +6,7 @@
 // and selections into text offsets. The timing (grace, aborts, stale
 // results) lives in the DOM-free HoverLookup and NestedScan, what a tap is
 // in tapGesture, and where the word scrolls to in keepAbove.
+import { untrack } from 'svelte';
 import { isImeKey } from '#lib/ui/ime.ts';
 import { defaultMatcher } from '#lib/shortcuts/bindings.ts';
 import { lookupAt } from '#lib/api/lookup.ts';
@@ -32,7 +33,9 @@ import { offsetFromRun, paragraphString, sliceCodePoints } from './paragraphText
 import { anchorOf, inPopup, onLookupBackdrop, PopupPointer } from './popupPointer.svelte';
 import type { PopupHost } from './popupHost';
 import { PopupStack } from './popupStack.svelte';
-import { lookupSelection, selectionSpanTarget } from './selectionLookup';
+import { copyTextOf } from './copySelection';
+import { inPicked, leaveBar, PICKED_PRESS_MS, samePlace } from './pickedBar';
+import { lookupSelection, selectionSpanTarget, type PickedSelection, type SelectionAt } from './selectionLookup';
 import { TAP_IGNORE, TAP_SETTLE_MS, TapTracker, tapProbes, touchClick, type PointerSample } from './tapGesture';
 
 // The registry's `reader.close` (#306, a fixed key: Escape); a handled event is not ours.
@@ -160,6 +163,13 @@ export class LookupController implements PopupHost {
 	#now: () => number;
 	/** The open sticky stack was opened by a tap (not a selection). */
 	tapped = false;
+	/** The last primary press was a finger or a pen: the selection it makes goes to the selection bar, not a lookup. */
+	#touchSelecting = false;
+	/** When the last press on the selection bar went down: a selection it cleared keeps the bar a moment. */
+	#pickedPressAt = -Infinity;
+	#downOnBar = false;
+	/** A touch selection the selection bar acts on; null otherwise. */
+	picked = $state.raw<PickedSelection | null>(null);
 	/**
 	 * The selection a selection popup was opened for, as the highlighter
 	 * needs it (untrimmed, clamped to its first paragraph); null otherwise.
@@ -205,7 +215,13 @@ export class LookupController implements PopupHost {
 				// Handled: the shell's back button reads this as "closed something" and does not also go back.
 				e.preventDefault();
 				this.closeTop();
+			} else if (this.picked && !isImeKey(e) && isCloseKey(e)) {
+				e.preventDefault();
+				this.dismissPicked();
 			}
+			// A keyboard selection (Shift+arrow, Ctrl+A) opens a lookup; keys on the bar itself select nothing.
+			const selects = e.shiftKey || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'a');
+			if (selects && !inPicked(e.target)) this.#touchSelecting = false;
 			this.popups.key(e);
 		};
 		const onDown = (e: PointerEvent) => {
@@ -215,6 +231,11 @@ export class LookupController implements PopupHost {
 			clearTimeout(this.#tapTimer);
 			const sample = this.#sample(e);
 			this.#tap.down(sample);
+			const onBar = inPicked(e.target);
+			this.#downOnBar = onBar;
+			if (onBar) this.#pickedPressAt = sample.at;
+			else if (this.picked && (window.getSelection()?.isCollapsed ?? true)) this.dismissPicked(false);
+			if (sample.primary && !onBar) this.#touchSelecting = sample.type === 'touch' || sample.type === 'pen';
 			// The phone sheet is modal: a press beside it lands on its backdrop.
 			// The sheet stays (modal) until the finger lifts, so the release
 			// reaches us; the browser's click after it is swallowed, since by
@@ -233,6 +254,8 @@ export class LookupController implements PopupHost {
 		const onUp = (e: PointerEvent) => {
 			const sample = this.#sample(e);
 			if (sample.type === 'touch' || sample.type === 'pen') this.#lastTouchUp = sample.at;
+			// The selection may go only after the release (Android): the bar's moment counts from here too.
+			if (inPicked(e.target)) this.#pickedPressAt = sample.at;
 			const point = this.#tap.up(sample);
 			const behind = this.#onBackdrop;
 			this.#onBackdrop = false;
@@ -376,6 +399,7 @@ export class LookupController implements PopupHost {
 		this.#selectionAbort = null;
 		this.#selectionSpan = null;
 		this.selectedSpan = null;
+		this.picked = leaveBar(() => this.picked, this.wordParagraph()); // effects call close()
 		clearTimeout(this.#selectionTimer);
 		cancelAnimationFrame(this.#frame);
 		this.#frame = 0;
@@ -573,8 +597,9 @@ export class LookupController implements PopupHost {
 	 * scroll closes.
 	 */
 	keepWordAbove(sheetTop: number): void {
-		if (this.info?.mode !== 'selection' || !this.#selectionSpan) return;
-		const range = this.#rangeOf(this.#selectionSpan);
+		// The selection bar's selection likewise stays above the bar.
+		const span = this.info?.mode === 'selection' ? this.#selectionSpan : untrack(() => this.picked?.span ?? null);
+		const range = span && this.#rangeOf(span);
 		if (!range) return;
 		const scroller = this.#word?.isConnected ? scrollParent(this.#word) : null;
 		const top = scroller ? scroller.getBoundingClientRect().top : 0;
@@ -584,8 +609,8 @@ export class LookupController implements PopupHost {
 	}
 
 	#showHover(shown: HoverShown): void {
-		// A sticky selection stack is never replaced by a hover result.
-		if (this.info?.mode === 'selection') return;
+		// A sticky selection stack, or the selection bar, is never replaced by a hover result.
+		if (this.info?.mode === 'selection' || this.picked) return;
 		const range = this.#rangeOf(shown.span);
 		if (!range) return this.#hover.close();
 		this.#highlight(range);
@@ -621,13 +646,18 @@ export class LookupController implements PopupHost {
 	async #resolveSelection(): Promise<void> {
 		const container = this.#opts.container();
 		const selection = typeof window === 'undefined' ? null : window.getSelection();
-		if (!container || !selection || selection.rangeCount === 0 || selection.isCollapsed) return;
+		if (!container || !selection || selection.rangeCount === 0 || selection.isCollapsed) {
+			// The selection is gone (a tap elsewhere, the phone's own Copy): so is the bar.
+			const tookIt = this.#downOnBar && this.#now() - this.#pickedPressAt <= PICKED_PRESS_MS;
+			if (this.picked && !tookIt) this.dismissPicked(false);
+			return;
+		}
 		const found = selectionSpan(container, selection.getRangeAt(0), this.#opts.runsOf);
 		const runs = found && this.#opts.runsOf(found.p);
-		if (!found || !runs) return;
-		const text = paragraphString(runs);
-		const target = selectionSpanTarget(text, found.start, found.end);
-		if (!target) return;
+		const text = runs ? paragraphString(runs) : '';
+		const target = found && runs ? selectionSpanTarget(text, found.start, found.end) : null;
+		// Nothing to look up selected (outside the text, only punctuation): the bar's old selection is gone too.
+		if (!found || !target) return void (this.picked && this.dismissPicked(false));
 		const span = { p: found.p, start: target.start, end: target.end };
 		const forHighlight = highlightSpan(container, selection.getRangeAt(0), this.#opts.runsOf);
 		const shown = this.#selectionSpan;
@@ -642,6 +672,35 @@ export class LookupController implements PopupHost {
 			this.selectedSpan = forHighlight;
 			return;
 		}
+		if (this.#touchSelecting) {
+			// A finger selects to copy as often as to look up: the page stays selected, the bar offers both.
+			if (!samePlace(this.picked?.span, span)) this.close(); // a tap lookup on its way must not open over the bar
+			this.#word = paragraphElement(container, span.p);
+			this.selectedSpan = forHighlight;
+			this.picked = { span, target, paragraph: text, copy: copyTextOf(selection.getRangeAt(0)) };
+			return;
+		}
+		await this.#openSelection(container, { span, target, paragraph: text }, forHighlight);
+	}
+
+	/** The selection bar's Look up: the lookup a mouse selection opens. */
+	lookUpPicked = async (): Promise<void> => {
+		const picked = this.picked;
+		const container = this.#opts.container();
+		if (!picked || !container) return;
+		if (!this.#rangeOf(picked.span)) return this.dismissPicked(false); // the text changed under it
+		await this.#openSelection(container, picked, this.selectedSpan);
+	};
+
+	/** Closes the selection bar; with `deselect` (Escape) the page's selection goes too. */
+	dismissPicked(deselect = true): void {
+		this.picked = leaveBar(() => this.picked, this.wordParagraph());
+		this.selectedSpan = null;
+		if (deselect && typeof window !== 'undefined') window.getSelection()?.removeAllRanges();
+	}
+
+	async #openSelection(container: HTMLElement, at: SelectionAt, forHighlight: ParagraphSpan | null): Promise<void> {
+		const { span, target, paragraph: text } = at;
 		const range = this.#rangeOf(span);
 		if (!range) return;
 		this.close();

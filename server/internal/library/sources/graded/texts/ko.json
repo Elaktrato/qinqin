@@ -36,6 +36,65 @@
      "reading": "",
      "meaning": "Korean (the language)"
     }
+   ],
+   "questions": [
+    {
+     "question": "한 사람은 회사원이에요. 다른 사람은 무슨 일을 해요?",
+     "meaning": "One is an office worker. What does the other do?",
+     "options": [
+      {
+       "text": "대학생이에요.",
+       "meaning": "They're a university student."
+      },
+      {
+       "text": "선생님이에요.",
+       "meaning": "They're a teacher."
+      },
+      {
+       "text": "의사예요.",
+       "meaning": "They're a doctor."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "대학생은 무엇을 공부해요?",
+     "meaning": "What does the university student study?",
+     "options": [
+      {
+       "text": "독일어",
+       "meaning": "German"
+      },
+      {
+       "text": "한국말",
+       "meaning": "Korean"
+      },
+      {
+       "text": "영어",
+       "meaning": "English"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "두 사람은 같이 무엇을 할 거예요?",
+     "meaning": "What are the two going to do together?",
+     "options": [
+      {
+       "text": "밥을 먹을 거예요.",
+       "meaning": "They'll eat a meal."
+      },
+      {
+       "text": "영화를 볼 거예요.",
+       "meaning": "They'll watch a film."
+      },
+      {
+       "text": "커피를 마실 거예요.",
+       "meaning": "They'll drink coffee."
+      }
+     ],
+     "answer": 2
+    }
    ]
   },
   {
@@ -53,7 +112,66 @@
     "박지은",
     "부산"
    ],
-   "glosses": []
+   "glosses": [],
+   "questions": [
+    {
+     "question": "박지은 씨는 어디에 살아요?",
+     "meaning": "Where does Park Ji-eun live?",
+     "options": [
+      {
+       "text": "부산",
+       "meaning": "Busan"
+      },
+      {
+       "text": "서울",
+       "meaning": "Seoul"
+      },
+      {
+       "text": "대구",
+       "meaning": "Daegu"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "어머니는 무슨 일을 해요?",
+     "meaning": "What does the mother do?",
+     "options": [
+      {
+       "text": "은행에서 일해요.",
+       "meaning": "She works at a bank."
+      },
+      {
+       "text": "고등학교에서 일해요.",
+       "meaning": "She works at a high school."
+      },
+      {
+       "text": "식당에서 일해요.",
+       "meaning": "She works at a restaurant."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "주말에 가족은 어디에 가요?",
+     "meaning": "Where does the family go at weekends?",
+     "options": [
+      {
+       "text": "산",
+       "meaning": "the mountains"
+      },
+      {
+       "text": "시장",
+       "meaning": "the market"
+      },
+      {
+       "text": "바다",
+       "meaning": "the sea"
+      }
+     ],
+     "answer": 2
+    }
+   ]
   },
   {
    "id": "ko-b-cafe",
@@ -72,7 +190,66 @@
     "— 감사합니다. 맛있게 드세요!"
    ],
    "names": [],
-   "glosses": []
+   "glosses": [],
+   "questions": [
+    {
+     "question": "손님은 무엇을 주문해요?",
+     "meaning": "What does the customer order?",
+     "options": [
+      {
+       "text": "따뜻한 커피와 케이크",
+       "meaning": "a hot coffee and a cake"
+      },
+      {
+       "text": "차가운 커피와 빵",
+       "meaning": "an iced coffee and bread"
+      },
+      {
+       "text": "따뜻한 차와 케이크",
+       "meaning": "a hot tea and a cake"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "모두 얼마예요?",
+     "meaning": "How much is it altogether?",
+     "options": [
+      {
+       "text": "오천 원",
+       "meaning": "five thousand won"
+      },
+      {
+       "text": "만 원",
+       "meaning": "ten thousand won"
+      },
+      {
+       "text": "이만 원",
+       "meaning": "twenty thousand won"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "손님은 커피와 케이크를 어떻게 해요?",
+     "meaning": "What does the customer do with the order?",
+     "options": [
+      {
+       "text": "카페에서 먹고 가요.",
+       "meaning": "Eats in the café."
+      },
+      {
+       "text": "친구에게 줘요.",
+       "meaning": "Gives it to a friend."
+      },
+      {
+       "text": "가지고 가요.",
+       "meaning": "Takes it away."
+      }
+     ],
+     "answer": 2
+    }
+   ]
   },
   {
    "id": "ko-b-weekend",
@@ -91,6 +268,65 @@
      "word": "떡볶이",
      "reading": "",
      "meaning": "spicy rice cakes"
+    }
+   ],
+   "questions": [
+    {
+     "question": "토요일에 친구하고 어디에 갔어요?",
+     "meaning": "Where did I go with my friend on Saturday?",
+     "options": [
+      {
+       "text": "시장",
+       "meaning": "the market"
+      },
+      {
+       "text": "백화점",
+       "meaning": "a department store"
+      },
+      {
+       "text": "공원",
+       "meaning": "a park"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "떡볶이는 어땠어요?",
+     "meaning": "How was the tteokbokki?",
+     "options": [
+      {
+       "text": "맵지 않고 맛없었어요.",
+       "meaning": "Not spicy and not tasty."
+      },
+      {
+       "text": "조금 매웠지만 맛있었어요.",
+       "meaning": "A bit spicy but tasty."
+      },
+      {
+       "text": "아주 맵고 비쌌어요.",
+       "meaning": "Very spicy and expensive."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "저는 시장에서 무엇을 샀어요?",
+     "meaning": "What did I buy at the market?",
+     "options": [
+      {
+       "text": "가방",
+       "meaning": "a bag"
+      },
+      {
+       "text": "신발",
+       "meaning": "shoes"
+      },
+      {
+       "text": "모자",
+       "meaning": "a hat"
+      }
+     ],
+     "answer": 2
     }
    ]
   },
@@ -121,6 +357,65 @@
      "reading": "",
      "meaning": "palace"
     }
+   ],
+   "questions": [
+    {
+     "question": "서울 가운데에는 무엇이 있어요?",
+     "meaning": "What is in the middle of Seoul?",
+     "options": [
+      {
+       "text": "한강",
+       "meaning": "the Han River"
+      },
+      {
+       "text": "큰 산",
+       "meaning": "a big mountain"
+      },
+      {
+       "text": "바다",
+       "meaning": "the sea"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "사람들은 한강 공원에서 무엇을 해요?",
+     "meaning": "What do people do in the Han River parks?",
+     "options": [
+      {
+       "text": "수영을 하거나 낚시를 해요.",
+       "meaning": "Swim or fish."
+      },
+      {
+       "text": "자전거를 타거나 산책을 해요.",
+       "meaning": "Ride bikes or go for walks."
+      },
+      {
+       "text": "쇼핑을 하거나 영화를 봐요.",
+       "meaning": "Shop or watch films."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "서울에서는 무엇으로 어디든지 갈 수 있어요?",
+     "meaning": "How can you get anywhere in Seoul?",
+     "options": [
+      {
+       "text": "택시",
+       "meaning": "by taxi"
+      },
+      {
+       "text": "자전거",
+       "meaning": "by bike"
+      },
+      {
+       "text": "지하철",
+       "meaning": "by subway"
+      }
+     ],
+     "answer": 2
+    }
    ]
   },
   {
@@ -149,6 +444,65 @@
        "reading": "논",
        "meaning": "rice field"
       }
+     ],
+     "questions": [
+      {
+       "question": "에밀리 씨는 어느 나라 사람이에요?",
+       "meaning": "Where is Emily from?",
+       "options": [
+        {
+         "text": "미국",
+         "meaning": "America"
+        },
+        {
+         "text": "독일",
+         "meaning": "Germany"
+        },
+        {
+         "text": "영국",
+         "meaning": "Britain"
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "부산까지 기차로 얼마나 걸려요?",
+       "meaning": "How long does the train to Busan take?",
+       "options": [
+        {
+         "text": "한 시간쯤",
+         "meaning": "about an hour"
+        },
+        {
+         "text": "두 시간 반쯤",
+         "meaning": "about two and a half hours"
+        },
+        {
+         "text": "다섯 시간쯤",
+         "meaning": "about five hours"
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "기차 안에서 두 사람은 무엇을 먹어요?",
+       "meaning": "What do the two eat on the train?",
+       "options": [
+        {
+         "text": "빵",
+         "meaning": "bread"
+        },
+        {
+         "text": "떡볶이",
+         "meaning": "tteokbokki"
+        },
+        {
+         "text": "김밥",
+         "meaning": "gimbap"
+        }
+       ],
+       "answer": 2
+      }
      ]
     },
     {
@@ -165,6 +519,65 @@
        "word": "모래",
        "reading": "모래",
        "meaning": "sand"
+      }
+     ],
+     "questions": [
+      {
+       "question": "두 사람은 먼저 어디에 가요?",
+       "meaning": "Where do the two go first?",
+       "options": [
+        {
+         "text": "해운대",
+         "meaning": "Haeundae"
+        },
+        {
+         "text": "광안리",
+         "meaning": "Gwangalli"
+        },
+        {
+         "text": "시장",
+         "meaning": "the market"
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "지수 씨는 왜 바다에서 수영을 안 해요?",
+       "meaning": "Why doesn't Jisu swim in the sea?",
+       "options": [
+        {
+         "text": "물이 차가워서요.",
+         "meaning": "Because the water is cold."
+        },
+        {
+         "text": "수영을 못 해서요.",
+         "meaning": "Because she can't swim."
+        },
+        {
+         "text": "사람이 많아서요.",
+         "meaning": "Because there are many people."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "저녁은 어디에서 먹어요?",
+       "meaning": "Where do they eat dinner?",
+       "options": [
+        {
+         "text": "호텔 식당",
+         "meaning": "the hotel restaurant"
+        },
+        {
+         "text": "기차 안",
+         "meaning": "on the train"
+        },
+        {
+         "text": "바다 옆 식당",
+         "meaning": "a restaurant by the sea"
+        }
+       ],
+       "answer": 2
       }
      ]
     },
@@ -198,6 +611,65 @@
        "reading": "무서워하다",
        "meaning": "to be scared"
       }
+     ],
+     "questions": [
+      {
+       "question": "자갈치 시장은 어떤 시장이에요?",
+       "meaning": "What kind of market is Jagalchi?",
+       "options": [
+        {
+         "text": "생선 시장",
+         "meaning": "a fish market"
+        },
+        {
+         "text": "옷 시장",
+         "meaning": "a clothes market"
+        },
+        {
+         "text": "과일 시장",
+         "meaning": "a fruit market"
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "두 사람은 이 층 식당에서 무엇을 먹어요?",
+       "meaning": "What do the two eat at the restaurant upstairs?",
+       "options": [
+        {
+         "text": "국밥",
+         "meaning": "rice soup"
+        },
+        {
+         "text": "회",
+         "meaning": "raw fish"
+        },
+        {
+         "text": "김밥",
+         "meaning": "gimbap"
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "회를 먹고 에밀리 씨는 뭐라고 해요?",
+       "meaning": "What does Emily say after trying the raw fish?",
+       "options": [
+        {
+         "text": "너무 무서워요!",
+         "meaning": "It's too scary!"
+        },
+        {
+         "text": "맛이 없어요!",
+         "meaning": "It's not tasty!"
+        },
+        {
+         "text": "생각보다 맛있어요!",
+         "meaning": "It's tastier than I thought!"
+        }
+       ],
+       "answer": 2
+      }
      ]
     },
     {
@@ -221,6 +693,65 @@
        "reading": "정류장",
        "meaning": "(bus) stop"
       }
+     ],
+     "questions": [
+      {
+       "question": "감천 마을의 집들은 어때요?",
+       "meaning": "What are the houses in Gamcheon village like?",
+       "options": [
+        {
+         "text": "작고 색깔이 예뻐요.",
+         "meaning": "Small and prettily coloured."
+        },
+        {
+         "text": "크고 하얀색이에요.",
+         "meaning": "Big and white."
+        },
+        {
+         "text": "높고 새로운 건물이에요.",
+         "meaning": "Tall, new buildings."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "마을에서 무슨 일이 있었어요?",
+       "meaning": "What happened in the village?",
+       "options": [
+        {
+         "text": "지도를 잃어버렸어요.",
+         "meaning": "They lost the map."
+        },
+        {
+         "text": "길을 잃었어요.",
+         "meaning": "They got lost."
+        },
+        {
+         "text": "버스를 놓쳤어요.",
+         "meaning": "They missed the bus."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "할머니 말씀으로는 계단으로 내려가면 무엇이 있어요?",
+       "meaning": "According to the grandmother, what is at the bottom of the steps?",
+       "options": [
+        {
+         "text": "식당",
+         "meaning": "a restaurant"
+        },
+        {
+         "text": "지하철역",
+         "meaning": "a subway station"
+        },
+        {
+         "text": "버스 정류장",
+         "meaning": "a bus stop"
+        }
+       ],
+       "answer": 2
+      }
      ]
     },
     {
@@ -242,6 +773,65 @@
        "word": "회",
        "reading": "회",
        "meaning": "raw fish (sliced)"
+      }
+     ],
+     "questions": [
+      {
+       "question": "그날 저녁에 두 사람은 무엇을 먹어요?",
+       "meaning": "What do the two eat that evening?",
+       "options": [
+        {
+         "text": "돼지국밥",
+         "meaning": "pork and rice soup"
+        },
+        {
+         "text": "회",
+         "meaning": "raw fish"
+        },
+        {
+         "text": "떡볶이",
+         "meaning": "tteokbokki"
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "밤에 광안리에서 무엇을 봐요?",
+       "meaning": "What do they see at Gwangalli at night?",
+       "options": [
+        {
+         "text": "불꽃놀이",
+         "meaning": "fireworks"
+        },
+        {
+         "text": "불이 켜진 다리",
+         "meaning": "the bridge lit up"
+        },
+        {
+         "text": "큰 배",
+         "meaning": "a big ship"
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "에밀리 씨는 다음에 언제 부산에 오고 싶어요?",
+       "meaning": "When does Emily want to come to Busan next time?",
+       "options": [
+        {
+         "text": "봄에",
+         "meaning": "in spring"
+        },
+        {
+         "text": "여름에",
+         "meaning": "in summer"
+        },
+        {
+         "text": "겨울에",
+         "meaning": "in winter"
+        }
+       ],
+       "answer": 2
       }
      ]
     }
@@ -286,6 +876,65 @@
      "reading": "",
      "meaning": "last stop, terminus"
     }
+   ],
+   "questions": [
+    {
+     "question": "민호 씨는 가방을 어디에 두고 내렸어요?",
+     "meaning": "Where did Minho leave his bag?",
+     "options": [
+      {
+       "text": "지하철",
+       "meaning": "on the subway"
+      },
+      {
+       "text": "버스",
+       "meaning": "on the bus"
+      },
+      {
+       "text": "택시",
+       "meaning": "in a taxi"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "가방 안에 없었던 것은 무엇이에요?",
+     "meaning": "What was NOT in the bag?",
+     "options": [
+      {
+       "text": "지갑",
+       "meaning": "a wallet"
+      },
+      {
+       "text": "카메라",
+       "meaning": "a camera"
+      },
+      {
+       "text": "노트북",
+       "meaning": "a laptop"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "가방은 어디에서 찾았어요?",
+     "meaning": "Where did he get the bag back?",
+     "options": [
+      {
+       "text": "경찰서",
+       "meaning": "at the police station"
+      },
+      {
+       "text": "유실물 센터",
+       "meaning": "at the lost property centre"
+      },
+      {
+       "text": "종점 역 사무실",
+       "meaning": "at the office of the end-of-line station"
+      }
+     ],
+     "answer": 2
+    }
    ]
   },
   {
@@ -323,6 +972,65 @@
      "reading": "",
      "meaning": "seasoning paste"
     }
+   ],
+   "questions": [
+    {
+     "question": "김장은 보통 언제 해요?",
+     "meaning": "When is kimjang usually done?",
+     "options": [
+      {
+       "text": "늦가을",
+       "meaning": "late autumn"
+      },
+      {
+       "text": "이른 봄",
+       "meaning": "early spring"
+      },
+      {
+       "text": "한여름",
+       "meaning": "midsummer"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "김장을 할 때 누가 같이 일해요?",
+     "meaning": "Who works together at kimjang?",
+     "options": [
+      {
+       "text": "회사 동료들",
+       "meaning": "colleagues"
+      },
+      {
+       "text": "가족이나 이웃",
+       "meaning": "family or neighbours"
+      },
+      {
+       "text": "학교 친구들",
+       "meaning": "school friends"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "일이 끝나면 무엇을 먹어요?",
+     "meaning": "What do people eat when the work is done?",
+     "options": [
+      {
+       "text": "떡국과 전",
+       "meaning": "rice-cake soup and pancakes"
+      },
+      {
+       "text": "송편과 과일",
+       "meaning": "songpyeon and fruit"
+      },
+      {
+       "text": "삶은 고기와 김치",
+       "meaning": "boiled meat and kimchi"
+      }
+     ],
+     "answer": 2
+    }
    ]
   },
   {
@@ -348,6 +1056,65 @@
      "word": "처방해",
      "reading": "",
      "meaning": "prescribe"
+    }
+   ],
+   "questions": [
+    {
+     "question": "환자는 언제부터 목이 아팠어요?",
+     "meaning": "Since when has the patient had a sore throat?",
+     "options": [
+      {
+       "text": "사흘 전부터",
+       "meaning": "since three days ago"
+      },
+      {
+       "text": "일주일 전부터",
+       "meaning": "since a week ago"
+      },
+      {
+       "text": "어제부터",
+       "meaning": "since yesterday"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "의사는 무슨 병이라고 해요?",
+     "meaning": "What does the doctor say it is?",
+     "options": [
+      {
+       "text": "알레르기",
+       "meaning": "an allergy"
+      },
+      {
+       "text": "감기",
+       "meaning": "a cold"
+      },
+      {
+       "text": "배탈",
+       "meaning": "an upset stomach"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "약은 언제 먹어야 해요?",
+     "meaning": "When should the medicine be taken?",
+     "options": [
+      {
+       "text": "하루에 한 번, 자기 전에",
+       "meaning": "once a day, before bed"
+      },
+      {
+       "text": "하루에 두 번, 식사 전에",
+       "meaning": "twice a day, before meals"
+      },
+      {
+       "text": "하루에 세 번, 식사 후에",
+       "meaning": "three times a day, after meals"
+      }
+     ],
+     "answer": 2
     }
    ]
   },
@@ -383,6 +1150,65 @@
      "reading": "",
      "meaning": "half-moon rice cakes"
     }
+   ],
+   "questions": [
+    {
+     "question": "추석은 보통 어느 계절에 있어요?",
+     "meaning": "In which season is Chuseok usually?",
+     "options": [
+      {
+       "text": "가을",
+       "meaning": "autumn"
+      },
+      {
+       "text": "겨울",
+       "meaning": "winter"
+      },
+      {
+       "text": "봄",
+       "meaning": "spring"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "추석 전날 가족들은 무엇을 만들어요?",
+     "meaning": "What do families make the day before Chuseok?",
+     "options": [
+      {
+       "text": "떡국",
+       "meaning": "rice-cake soup"
+      },
+      {
+       "text": "송편",
+       "meaning": "songpyeon"
+      },
+      {
+       "text": "김치",
+       "meaning": "kimchi"
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "추석 밤에는 무엇을 하면서 소원을 빌어요?",
+     "meaning": "What do people do while making wishes on Chuseok night?",
+     "options": [
+      {
+       "text": "불꽃놀이를 보면서",
+       "meaning": "watching fireworks"
+      },
+      {
+       "text": "노래를 부르면서",
+       "meaning": "singing songs"
+      },
+      {
+       "text": "보름달을 보면서",
+       "meaning": "looking at the full moon"
+      }
+     ],
+     "answer": 2
+    }
    ]
   },
   {
@@ -407,6 +1233,65 @@
      "word": "가파르고",
      "reading": "",
      "meaning": "steep"
+    }
+   ],
+   "questions": [
+    {
+     "question": "마크 씨는 누구와 산에 갔어요?",
+     "meaning": "Who did Mark go to the mountain with?",
+     "options": [
+      {
+       "text": "회사 동료들",
+       "meaning": "colleagues from work"
+      },
+      {
+       "text": "대학교 친구들",
+       "meaning": "university friends"
+      },
+      {
+       "text": "가족",
+       "meaning": "his family"
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "마크 씨는 왜 조금 부끄러웠어요?",
+     "meaning": "Why was Mark a little embarrassed?",
+     "options": [
+      {
+       "text": "등산복이 너무 화려해서요.",
+       "meaning": "His hiking clothes were too flashy."
+      },
+      {
+       "text": "운동화를 신고 와서요.",
+       "meaning": "He had come in trainers."
+      },
+      {
+       "text": "너무 늦게 와서요.",
+       "meaning": "He arrived too late."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "정상까지 얼마나 걸렸어요?",
+     "meaning": "How long did it take to reach the top?",
+     "options": [
+      {
+       "text": "네 시간쯤",
+       "meaning": "about four hours"
+      },
+      {
+       "text": "한 시간쯤",
+       "meaning": "about an hour"
+      },
+      {
+       "text": "두 시간쯤",
+       "meaning": "about two hours"
+      }
+     ],
+     "answer": 2
     }
    ]
   },
@@ -440,6 +1325,65 @@
        "word": "고생해요",
        "reading": "고생하다",
        "meaning": "to have a hard time"
+      }
+     ],
+     "questions": [
+      {
+       "question": "사라 씨는 한국에서 무슨 일을 해요?",
+       "meaning": "What does Sarah do in Korea?",
+       "options": [
+        {
+         "text": "영어를 가르쳐요.",
+         "meaning": "She teaches English."
+        },
+        {
+         "text": "회사에 다녀요.",
+         "meaning": "She works at a company."
+        },
+        {
+         "text": "한국어를 배워요.",
+         "meaning": "She studies Korean."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "두 사람은 무엇을 타고 갔어요?",
+       "meaning": "How did the two travel?",
+       "options": [
+        {
+         "text": "기차",
+         "meaning": "by train"
+        },
+        {
+         "text": "차",
+         "meaning": "by car"
+        },
+        {
+         "text": "버스",
+         "meaning": "by bus"
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "할머니 댁까지 가는 데 얼마나 걸렸어요?",
+       "meaning": "How long did it take to get to Grandma's?",
+       "options": [
+        {
+         "text": "세 시간",
+         "meaning": "three hours"
+        },
+        {
+         "text": "네 시간",
+         "meaning": "four hours"
+        },
+        {
+         "text": "여섯 시간",
+         "meaning": "six hours"
+        }
+       ],
+       "answer": 2
       }
      ]
     },
@@ -481,6 +1425,65 @@
        "word": "서툴렀지만",
        "reading": "서투르다",
        "meaning": "to be clumsy, inexperienced"
+      }
+     ],
+     "questions": [
+      {
+       "question": "부엌에는 무슨 냄새가 가득했어요?",
+       "meaning": "What smell filled the kitchen?",
+       "options": [
+        {
+         "text": "고소한 기름 냄새",
+         "meaning": "a nutty smell of oil"
+        },
+        {
+         "text": "매운 김치 냄새",
+         "meaning": "a spicy smell of kimchi"
+        },
+        {
+         "text": "구운 생선 냄새",
+         "meaning": "a smell of grilled fish"
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "사라 씨는 무엇을 도왔어요?",
+       "meaning": "What did Sarah help with?",
+       "options": [
+        {
+         "text": "떡을 만드는 것",
+         "meaning": "making rice cakes"
+        },
+        {
+         "text": "전을 부치는 것",
+         "meaning": "frying jeon pancakes"
+        },
+        {
+         "text": "국을 끓이는 것",
+         "meaning": "boiling soup"
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "할머니는 사라 씨에게 뭐라고 하셨어요?",
+       "meaning": "What did Grandma say to Sarah?",
+       "options": [
+        {
+         "text": "천천히 해도 괜찮아.",
+         "meaning": "It's fine to go slowly."
+        },
+        {
+         "text": "음식을 더 먹어.",
+         "meaning": "Eat some more food."
+        },
+        {
+         "text": "우리 손녀보다 잘하네!",
+         "meaning": "You're better than my granddaughter!"
+        }
+       ],
+       "answer": 2
       }
      ]
     },
@@ -524,6 +1527,65 @@
        "reading": "세뱃돈",
        "meaning": "New Year's money"
       }
+     ],
+     "questions": [
+      {
+       "question": "설날 아침에 사라 씨는 무엇을 입었어요?",
+       "meaning": "What did Sarah wear on New Year's morning?",
+       "options": [
+        {
+         "text": "할머니가 빌려주신 한복",
+         "meaning": "a hanbok Grandma lent her"
+        },
+        {
+         "text": "새로 산 한복",
+         "meaning": "a newly bought hanbok"
+        },
+        {
+         "text": "영국에서 가져온 옷",
+         "meaning": "clothes she brought from Britain"
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "떡국을 한 그릇 먹으면 어떻게 돼요?",
+       "meaning": "What happens when you eat a bowl of tteokguk?",
+       "options": [
+        {
+         "text": "돈을 많이 벌어요.",
+         "meaning": "You earn a lot of money."
+        },
+        {
+         "text": "나이를 한 살 더 먹어요.",
+         "meaning": "You become a year older."
+        },
+        {
+         "text": "건강해져요.",
+         "meaning": "You become healthy."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "세배를 한 후에 어른들은 무엇을 주셨어요?",
+       "meaning": "What did the elders give after the New Year's bow?",
+       "options": [
+        {
+         "text": "떡",
+         "meaning": "rice cakes"
+        },
+        {
+         "text": "선물",
+         "meaning": "presents"
+        },
+        {
+         "text": "세뱃돈",
+         "meaning": "New Year's money"
+        }
+       ],
+       "answer": 2
+      }
      ]
     },
     {
@@ -555,6 +1617,65 @@
        "reading": "손뼉",
        "meaning": "palm (손뼉을 치다: to clap)"
       }
+     ],
+     "questions": [
+      {
+       "question": "윷놀이는 무엇을 던져서 해요?",
+       "meaning": "What is thrown in yunnori?",
+       "options": [
+        {
+         "text": "나무 막대기 네 개",
+         "meaning": "four wooden sticks"
+        },
+        {
+         "text": "작은 공 두 개",
+         "meaning": "two small balls"
+        },
+        {
+         "text": "돌 여섯 개",
+         "meaning": "six stones"
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "사라 씨는 누구와 한 팀이 되었어요?",
+       "meaning": "Who was on Sarah's team?",
+       "options": [
+        {
+         "text": "할머니",
+         "meaning": "Grandma"
+        },
+        {
+         "text": "준호 씨",
+         "meaning": "Junho"
+        },
+        {
+         "text": "준호 씨의 아버지",
+         "meaning": "Junho's father"
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "마지막에 무엇이 나왔어요?",
+       "meaning": "What came up at the end?",
+       "options": [
+        {
+         "text": "도",
+         "meaning": "do"
+        },
+        {
+         "text": "걸",
+         "meaning": "geol"
+        },
+        {
+         "text": "모",
+         "meaning": "mo"
+        }
+       ],
+       "answer": 2
+      }
      ]
     },
     {
@@ -582,6 +1703,65 @@
        "word": "끄덕였다",
        "reading": "끄덕이다",
        "meaning": "to nod"
+      }
+     ],
+     "questions": [
+      {
+       "question": "떠나기 전에 할머니는 두 사람에게 무엇을 주셨어요?",
+       "meaning": "What did Grandma give the two before they left?",
+       "options": [
+        {
+         "text": "남은 음식",
+         "meaning": "leftover food"
+        },
+        {
+         "text": "꽃",
+         "meaning": "flowers"
+        },
+        {
+         "text": "사진",
+         "meaning": "a photo"
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "차 안에서 사라 씨는 무엇이 생각났어요?",
+       "meaning": "What did Sarah think of in the car?",
+       "options": [
+        {
+         "text": "영국의 생일 파티",
+         "meaning": "birthday parties in Britain"
+        },
+        {
+         "text": "영국의 크리스마스",
+         "meaning": "Christmas in Britain"
+        },
+        {
+         "text": "영국의 여름 방학",
+         "meaning": "summer holidays in Britain"
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "사라 씨는 명절에 대해 어떻게 생각해요?",
+       "meaning": "What does Sarah think about holidays?",
+       "options": [
+        {
+         "text": "영국 명절이 한국 명절보다 더 좋아요.",
+         "meaning": "British holidays are better than Korean ones."
+        },
+        {
+         "text": "한국 명절은 영국 명절과 아주 달라요.",
+         "meaning": "Korean holidays are very different from British ones."
+        },
+        {
+         "text": "나라는 달라도 마음은 비슷해요.",
+         "meaning": "Countries differ, but the feeling is similar."
+        }
+       ],
+       "answer": 2
       }
      ]
     }
