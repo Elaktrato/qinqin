@@ -5857,6 +5857,70 @@
 				],
 				"type": "object"
 			},
+			"ExplainAnswer": {
+				"properties": {
+					"translation": {
+						"type": "string"
+					},
+					"words": {
+						"items": {
+							"$ref": "#/components/schemas/ExplainWord"
+						},
+						"type": "array"
+					},
+					"grammar": {
+						"items": {
+							"$ref": "#/components/schemas/GrammarPoint"
+						},
+						"type": "array"
+					},
+					"provider": {
+						"type": "string"
+					},
+					"model": {
+						"type": "string"
+					},
+					"createdAt": {
+						"type": "string"
+					},
+					"saved": {
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"translation",
+					"words",
+					"grammar",
+					"provider",
+					"model",
+					"createdAt",
+					"saved"
+				],
+				"type": "object"
+			},
+			"ExplainWord": {
+				"properties": {
+					"text": {
+						"type": "string"
+					},
+					"reading": {
+						"type": "string"
+					},
+					"meaning": {
+						"type": "string"
+					},
+					"role": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"text",
+					"reading",
+					"meaning",
+					"role"
+				],
+				"type": "object"
+			},
 			"ExportDictionary": {
 				"properties": {
 					"packId": {
@@ -7215,6 +7279,33 @@
 					"annotationId",
 					"quote",
 					"correction"
+				],
+				"type": "object"
+			},
+			"GrammarPoint": {
+				"properties": {
+					"point": {
+						"type": "string"
+					},
+					"note": {
+						"type": "string"
+					},
+					"pack": {
+						"type": "string"
+					},
+					"lesson": {
+						"type": "string"
+					},
+					"title": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"point",
+					"note",
+					"pack",
+					"lesson",
+					"title"
 				],
 				"type": "object"
 			},
@@ -11175,6 +11266,152 @@
 				],
 				"type": "object"
 			},
+			"Phrase": {
+				"properties": {
+					"text": {
+						"type": "string"
+					},
+					"reading": {
+						"type": "string"
+					},
+					"translation": {
+						"additionalProperties": {
+							"type": "string"
+						},
+						"type": "object"
+					},
+					"note": {
+						"additionalProperties": {
+							"type": "string"
+						},
+						"type": "object"
+					},
+					"hear": {
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"text",
+					"reading",
+					"translation"
+				],
+				"type": "object"
+			},
+			"PhrasebookBody": {
+				"properties": {
+					"packId": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"version": {
+						"type": "string"
+					},
+					"language": {
+						"type": "string"
+					},
+					"license": {
+						"type": "string"
+					},
+					"attribution": {
+						"type": "string"
+					},
+					"notice": {
+						"type": "string"
+					},
+					"hash": {
+						"type": "string"
+					},
+					"mark": {
+						"type": "string"
+					},
+					"translations": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"phrases": {
+						"type": "number"
+					},
+					"situations": {
+						"items": {
+							"$ref": "#/components/schemas/Situation"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"packId",
+					"name",
+					"version",
+					"language",
+					"license",
+					"attribution",
+					"notice",
+					"hash",
+					"mark",
+					"translations",
+					"phrases",
+					"situations"
+				],
+				"type": "object"
+			},
+			"PhrasebookPackBody": {
+				"properties": {
+					"packId": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"version": {
+						"type": "string"
+					},
+					"language": {
+						"type": "string"
+					},
+					"license": {
+						"type": "string"
+					},
+					"attribution": {
+						"type": "string"
+					},
+					"notice": {
+						"type": "string"
+					},
+					"hash": {
+						"type": "string"
+					},
+					"mark": {
+						"type": "string"
+					},
+					"translations": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"phrases": {
+						"type": "number"
+					}
+				},
+				"required": [
+					"packId",
+					"name",
+					"version",
+					"language",
+					"license",
+					"attribution",
+					"notice",
+					"hash",
+					"mark",
+					"translations",
+					"phrases"
+				],
+				"type": "object"
+			},
 			"PictureJSON": {
 				"properties": {
 					"packId": {
@@ -14541,6 +14778,30 @@
 				"required": [
 					"userId",
 					"username"
+				],
+				"type": "object"
+			},
+			"Situation": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"tip": {
+						"additionalProperties": {
+							"type": "string"
+						},
+						"type": "object"
+					},
+					"phrases": {
+						"items": {
+							"$ref": "#/components/schemas/Phrase"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"id",
+					"phrases"
 				],
 				"type": "object"
 			},
@@ -43744,6 +44005,102 @@
 				"x-qinqin-owner": "shared"
 			}
 		},
+		"/api/phrasebooks": {
+			"get": {
+				"description": "Serves GET /api/phrasebooks?language=: the installed phrasebook packs of the language, or of every language without one, by pack id, each with its credits, content hash, explanation languages and phrase count, from the registry rows alone. Public, like the other pack lists: a pack's credits are public.",
+				"operationId": "get_api_phrasebooks",
+				"parameters": [
+					{
+						"in": "query",
+						"name": "language",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"packs": {
+											"items": {
+												"$ref": "#/components/schemas/PhrasebookPackBody"
+											},
+											"type": "array"
+										}
+									},
+									"required": [
+										"packs"
+									],
+									"type": "object"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [],
+				"summary": "The installed phrasebook packs of the language, or of every language without one, by pack id, each…",
+				"tags": [
+					"phrasebooks"
+				],
+				"x-qinqin-access": "public",
+				"x-qinqin-owner": "server"
+			}
+		},
+		"/api/phrasebooks/{id}": {
+			"get": {
+				"description": "Serves GET /api/phrasebooks/{id}: the phrasebook pack with the manifest id `id` and all its situations and phrases, read whole so the app keeps it for offline use. Signed in. A pack whose stored file this server cannot read answers with no situations.",
+				"operationId": "get_api_phrasebooks_id",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/PhrasebookBody"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "The phrasebook pack with the manifest id `id` and all its situations and phrases, read whole so the…",
+				"tags": [
+					"phrasebooks"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "server"
+			}
+		},
 		"/api/pitch-packs": {
 			"get": {
 				"description": "Serves GET /api/pitch-packs with every installed pitch pack's credits, by pack id.",
@@ -44560,6 +44917,64 @@
 					}
 				],
 				"summary": "Whether the short answer answers the question, with a short, kind explanation and the passage's…",
+				"tags": [
+					"reader"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "self"
+			}
+		},
+		"/api/reader/explain": {
+			"post": {
+				"description": "Serves POST /api/reader/explain {language, sentence, explanationLanguage?, again?}: how the sentence is built, word by word, with its translation and grammar points (each linked to the installed lesson that teaches it, when one does), in the explanation language (English without one). An answer saved for the same sentence is sent without a provider call (saved: true) unless again is true, which asks the provider anew and replaces it. 422 empty and 413 too_long for the sentence; an answer without a translation or words is bad_reply.",
+				"operationId": "post_api_reader_explain",
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"properties": {
+									"language": {
+										"type": "string"
+									},
+									"sentence": {
+										"type": "string"
+									},
+									"explanationLanguage": {
+										"type": "string"
+									},
+									"again": {
+										"type": "boolean"
+									}
+								},
+								"type": "object"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ExplainAnswer"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "How the sentence is built, word by word, with its translation and grammar points…",
 				"tags": [
 					"reader"
 				],
@@ -48946,6 +49361,9 @@
 		},
 		{
 			"name": "people"
+		},
+		{
+			"name": "phrasebooks"
 		},
 		{
 			"name": "pitch-packs"

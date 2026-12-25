@@ -4,9 +4,7 @@ import (
 	"bufio"
 	"bytes"
 	"cmp"
-	"crypto/sha256"
 	"encoding/csv"
-	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -22,45 +20,6 @@ import (
 	"qinqin/internal/lemma"
 	"qinqin/tools/internal/packkit"
 )
-
-// listPin is pin.json: where the list comes from, its licence and its size
-// and SHA-256.
-type listPin struct {
-	Repository string `json:"repository"`
-	Commit     string `json:"commit"`
-	Path       string `json:"path"`
-	Bytes      int64  `json:"bytes"`
-	SHA256     string `json:"sha256"`
-	Licence    string `json:"licence"`
-}
-
-func checkListPin(path, list string) (listPin, error) {
-	var p listPin
-	b, err := os.ReadFile(path)
-	if err != nil {
-		return p, err
-	}
-	if err := json.Unmarshal(b, &p); err != nil {
-		return p, fmt.Errorf("%s: %w", path, err)
-	}
-	if p.Commit == "" || p.Path == "" || p.Bytes <= 0 || p.SHA256 == "" || p.Licence != "CC BY-SA 4.0" {
-		return p, fmt.Errorf("%s: needs the commit, the path, the size, the SHA-256 and the licence CC BY-SA 4.0", path)
-	}
-	f, err := os.Open(list)
-	if err != nil {
-		return p, err
-	}
-	defer f.Close()
-	h := sha256.New()
-	n, err := io.Copy(h, f)
-	if err != nil {
-		return p, err
-	}
-	if got := hex.EncodeToString(h.Sum(nil)); n != p.Bytes || got != p.SHA256 {
-		return p, fmt.Errorf("%s: %d bytes, sha256 %s; the pin says %d bytes, sha256 %s: download %s at %s", list, n, got, p.Bytes, p.SHA256, p.Path, p.Commit)
-	}
-	return p, nil
-}
 
 // word is one pt-words entry a count can go to. noCount says why it takes no count of its own (formentries.go): it is
 // a form of another word, whose count the form gives.
@@ -426,6 +385,9 @@ type freqStats struct {
 	stoppedNames                      []string // listed forms of a stoplisted name (Jack: jack)
 	formEntries                       []string // entries that are a form of another word, with their headword's count
 	formsOf                           []string // entries a sense calls the plural or feminine of a word (markFormsOf)
+	names                             int      // names left out (language.namesUncounted)
+	pronominal                        int      // forms of a verb and its pronominal verb, counted for the verb (finalaccent.go)
+	finalAccent                       []string // forms counted for the word written with its last accent (finalaccent.go)
 	unaccented                        []string // forms counted for the word they are written without its accents (unaccented.go)
 	notEstablished                    int      // counts not given to a word that is not established for the form
 	words, rows                       int
@@ -551,6 +513,8 @@ func (ix *index) rank(r io.Reader, stop stoplist, sp spellings, br brazilian, st
 		}
 	}
 	mapped, st.unaccented = ix.unaccented(mapped)
+	mapped, st.finalAccent = ix.finalAccent(mapped)
+	mapped, st.pronominal = ix.pronominalBase(mapped)
 	mapped = slices.DeleteFunc(mapped, func(m listedForm) bool { return len(m.words) == 0 })
 	evidence := ix.evidence(mapped)
 	headCount := map[string]int64{}
@@ -592,6 +556,10 @@ func (ix *index) rank(r io.Reader, stop stoplist, sp spellings, br brazilian, st
 		w := ix.words[i]
 		if stop.stops(w) {
 			st.stopped = append(st.stopped, fmt.Sprintf("%s (%d)", w.key, counts[i]))
+			continue
+		}
+		if lg.namesUncounted && (w.pos == "name" || ix.capitalTwin(i)) {
+			st.names++
 			continue
 		}
 		if instead, ok := br[w.written]; ok && w.variety != lg.other {
@@ -751,6 +719,11 @@ func frequencyReport(c config, pin listPin, ix *index, stop stoplist, st freqSta
 	fmt.Fprintf(&b, "- entries that are a form of another word and take no count of their own (formentries.go; their form counts for that word): %s; the most frequent: %s\n", ix.formEntryCounts(), first(st.formEntries, 80))
 	fmt.Fprintf(&b, "- entries a sense calls the plural or feminine of a word with at least half their headword's count as evidence, no count of their own: %d: %s\n", len(st.formsOf), first(st.formsOf, 80))
 	fmt.Fprintf(&b, "- forms counted for the word they are written without its accents (unaccented.go: historia for história, not historiar): %d: %s\n", len(st.unaccented), strings.Join(st.unaccented, ", "))
+	if lg.finalAccent {
+		fmt.Fprintf(&b, "- names left out (it-words keeps them as words, part of speech name; the Top decks are no place for John or Londra), and words in capitals beside a lower-case word of their part of speech (Suo, suo): %d\n", st.names)
+		fmt.Fprintf(&b, "- forms of a verb and of a pronominal verb made from it, counted only for the verb (sono: essere, not esserci): %d\n", st.pronominal)
+		fmt.Fprintf(&b, "- forms counted for the word written with its last accent (finalaccent.go: piu for più, perchè for perché): %d: %s\n", len(st.finalAccent), first(st.finalAccent, 60))
+	}
 	fmt.Fprintf(&b, "- no word: %d (%s%%)\n", st.unmapped, pct(st.unmappedCount))
 	fmt.Fprintf(&b, "- counts not given to a word of the form that is not established (under half the best one's evidence): %d\n", st.notEstablished)
 	fmt.Fprintf(&b, "- spellings.tsv lines that matched no listed form or no word: %d %s\n", len(st.unusedSpellings), strings.Join(st.unusedSpellings, ", "))

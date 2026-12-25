@@ -36,6 +36,10 @@ across them. Drill work counts in the heatmap, the weekly summary, goals, EXP an
   | particles (Korean, #209, `features/practice/particles/`; mode `choose`): `particles` | frame × noun: `<frame id>:<noun>` | `eat:사과` |
   | polite forms (Korean, #209, `features/practice/politeForms/`; mode `choose`): `polite-forms` | verb × tense: `<dictionary form>:<tense>` | `먹다:past` |
   | number readings (Korean, #209, `features/practice/numberReadings/`; mode `choose`): `number-readings` | counter × number: `<counter>:<number>` | `개:3` |
+  | cases (German nouns, `features/practice/cases/`; mode `choose`): `cases` | noun × case: `<entryId>:<case>` | `5678:dative-plural` |
+  | adjective endings (German, `features/practice/adjectiveEndings/`; mode `choose`): `adjective-endings` | determiner × case × gender: `<determiner>:<case>:<gender>` | `indefinite:dative:m` |
+  | separable verbs (German, `features/practice/separableVerbs/`; mode `choose`): `separable-verbs` | verb × sentence kind: `<verb>:<kind>` | `anrufen:perfect` |
+  | word order (German, `features/practice/wordOrder/`; mode `order`): `word-order` | the sentence's id in the data | `zu-hause-weil` |
 
 - The **schedule key is the item**, whatever the mode: a drill that wants separate schedules per direction puts the
   direction into its item keys.
@@ -68,8 +72,8 @@ answer and counts nowhere.
 source (goals, the weekly summary): `tone-pairs` (#180, items and rules in `tones/pairs.json`), `conjugation`
 (#178, `conjugation/`), `measure-words`, `counters`, `counter-readings` (#179, `counters/`), `look-alikes` (#228,
 `lookalikes/`), `translation` (#307, `translation/`), `sentence-dictation` (`dictation/`), `hear-tones` and `hear-pitch` (contract 211, below), `sound-pairs` (contract 302, "Sound pairs" below), `similar-words` (contract 309, "Similar words" below), `articles` (German der/die/das), `genders`, `aspect-pairs` and
-`case-endings` (Russian, #722, "Grammar drills" below), `plurals` and `verb-forms` (Portuguese, #746, and Spanish,
-#207, "Grammar drills"), `affixes` and `classifiers` (Malay, "Grammar drills"), `particles`, `polite-forms` and `number-readings` (Korean, #209, "Grammar drills"). Go `drills.IDs` and the web's `DRILL_IDS`
+`case-endings` (Russian, #722, "Grammar drills" below), `plurals` (also German) and `verb-forms` (Portuguese, #746, and Spanish,
+#207, "Grammar drills"), `affixes` and `classifiers` (Malay, "Grammar drills"), `particles`, `polite-forms` and `number-readings` (Korean, #209, "Grammar drills"), `cases`, `adjective-endings`, `separable-verbs` and `word-order` (German, "Grammar drills"). Go `drills.IDs` and the web's `DRILL_IDS`
 (`lib/studycore/drills.ts`) must equal it (both decode the fixture).
 
 ### Adding a drill
@@ -90,7 +94,8 @@ source (goals, the weekly summary): `tone-pairs` (#180, items and rules in `tone
 ### Grammar drills (#722)
 
 Three web drills for a language whose profile names them (`languages/profiles.json`): `genders` where `genderAid` is
-`grammar`, `aspect-pairs` and `case-endings` where `grammarDrills` lists them (Russian); Korean's three below. They read the learner's
+`grammar`, `aspect-pairs` and `case-endings` where `grammarDrills` lists them (Russian); Korean's three and German's
+five below. They read the learner's
 studied cards' entries (`POST /api/entries/bases`: the `stress` reading, the `grammar` and `declension` attrs,
 `inflection/`) and the language's drill data (`apps/web/src/lib/features/practice/grammarData/<language>.json`, written
 for the project, CC BY-SA 4.0, reviewed by agents acting as native teachers): the aspect pairs and the verbs kept out of
@@ -98,7 +103,7 @@ their wrong choices, one sentence frame per case with one gap `___`, the other f
 (`о` → `об`, `с` → `со`, by a pattern of the answer form and a word list), the skip lists (words matched by their
 letters without stress marks: `all`, per drill, per case) and `askOnly`, the nouns a case is asked of when only some
 are (the dative: people, animals, food and drink, weather and seasons, meals and events, messages and gifts). A file
-with a problem is not used. Each answer is mode `choose`, grade 3 (right) or 1 (wrong), with `given`.
+with a problem is not used. Each answer is mode `choose` (German's `word-order`: `order`), grade 3 (right) or 1 (wrong), with `given`.
 
 - **`genders`**: a noun whose `grammar` gives one gender `m`, `f` or `n`; not common gender, plural-only, a noun
   without a gender or a word of the skip lists `all` and `genders`. `given` is the gender picked.
@@ -204,6 +209,64 @@ problem is not used.
   differs (셋 개, 스물 살) and the months 6 and 10 as they are not said (육월, 십월), distinct, at least two (개월 below 6 has none and no
   item: 세 개월 is heard in speech), in an order
   fixed by the item. `given` is the reading picked.
+
+**German** lists `cases`, `adjective-endings`, `plurals`, `separable-verbs` and `word-order`. Its drill data
+(`grammarData/de.json`, parsed by `grammarData/german.ts`) holds the case frames (a case `accusative`, `dative`,
+`genitive` or `dative-plural` and a text with one gap `___` for the article and the noun; every case has one), the
+nouns never asked in the plural (`noPlural`), the plural-only nouns (`pluralOnly`), skip lists `cases` and `plurals`
+(words matched by their written form), the adjective frames (per case nominative, accusative and dative a singular, a
+plural and an optional mass text, one gap each) and phrases (an adjective, an optional stem before the ending, a noun
+with its gender `m`, `f` or `n` and its plural, or `mass: true` and no plural, and an optional `possessive: false`
+for a noun odd after meine in the plural; every gender has a count and a mass
+noun), the verbs (the infinitive, its prefix, `separable`, the subject as inside a sentence, the present form without
+a separable prefix or with an inseparable one, the text after the verb, the perfect's auxiliary and the text after it,
+the participle, the main clause before dass, an English and a Croatian meaning) and the word-order sentences (an id, a
+level A1, A2 or B1, a rule, the blocks in order written as inside a sentence with `,` where a comma goes, an optional
+`fixed` 0 or 1 (1 when left out), optional `accept` orders of the same blocks with the same fixed start, the end mark
+and an English and a Croatian translation). A file whose `language` is not `de` or with a problem is not used. Meanings
+and translations show in Croatian for a Croatian interface, else in English. A German noun is a noun written with a
+capital whose entry has exactly one `article` line naming one article and the entry's written form, with at most one
+plural (`der Hund, die Hunde`), not an adjectival noun in its strong form (`der Erwachsener, die Erwachsene`) nor a
+`die` line whose plural is the word itself; its `declension` attr, where there is one, has cells with their article (`dem Hund`).
+
+- **`cases`**: per noun (not in the case skip list) one item per case it is asked in, in passes as `case-endings`. The
+  right article is the case's for the gender (accusative den, die, das; dative dem, der, dem; genitive des, der, des;
+  dative plural den); the choices are always der, die, das, den, dem, des. With a table (used only when its nominative
+  singular and plural name the line's, so not a homograph's) the noun's form is the case's first cell, or the article
+  and the written form where that is listed after a first cell with a dated -e (dem Tagebuche), whose article must be
+  the right one; without one the singular is the written form, the dative plural the line's plural with -n when it
+  ends in -e, -el or -er, the genitive is not asked, nor a singular case of a masculine or neuter noun whose plural is
+  the word plus -n or -en (der Junge, die Jungen) or that ends in -e and names no plural (der Glaube), nor the dative
+  of a die noun whose line names no plural (die Milch; die Leute). A `pluralOnly` noun, or one whose table has no singular, is asked only in the
+  dative plural; a `noPlural` noun never in it. The frame is the case's frames at the item's answers modulo their
+  number. `given` is the article picked.
+- **`adjective-endings`**: every slot of the determiners `definite`, `indefinite` and `none`, the three cases and the
+  genders `m`, `f`, `n` and `pl` (36), the data's own phrases, every slot a candidate from the start, in the order
+  der and ein nominative, der and ein accusative, none nominative and accusative, then the datives. A singular slot
+  with no determiner takes a mass phrase, every other slot a count one (the indefinite plural only one not marked
+  `possessive: false`); the phrase is the slot's at its answers
+  modulo their number (an order fixed by the slot). The determiner is der … (definite), ein … with meine, meinen in the
+  plural (indefinite), none; the ending is the weak, mixed or strong one; the dative plural noun takes -n as above. The
+  choices are the stem with -e, -en, -er, -es, -em. `given` is the form picked.
+- **`plurals`** (German): a German noun with a plural on its line, not `noPlural`, `pluralOnly` or in the plural skip
+  list. The choices are the plural and the forms the other patterns make, in this order: a feminine noun -nen (after
+  -in), -(e)n, umlaut + -e, -e, -s, the word; a noun in -er, -el, -en, -chen or -lein the word, umlaut, -n (after -er
+  or -el; -en after -lein), -s; another noun in -e: -n, -s, the word; another masculine -e, umlaut + -e, -en, umlaut +
+  -er, -er, -s; another neuter -e, umlaut + -er, -er, -s, -en, umlaut + -e (the umlaut on the last vowel before a
+  consonant once -e, -er, -el or -en is set aside; none where that vowel is no a, o, u, au or aa). Never one of the
+  table's nominative plurals, nor without a table -s after a noun in -a, -i, -o or -u, or a form in -e beside an -s
+  plural (nouns with other common double plurals, such as Wort, Onkel or Wagen, are in the plural skip list); at most four, at
+  least three, in an order fixed by the item.
+- **`separable-verbs`**: per verb three items, `present`, `subordinate`, `perfect`, the verbs the learner studies first
+  (by written form, in the order of first review), then the file's order, in passes. The choices are the right
+  sentence and two wrong ones, in an order fixed by the item: separable present unsplit in second place and split
+  before the text after the verb; subordinate split and unsplit in second place; perfect ge- before the prefix and
+  with no ge-; inseparable present split at the end and split before the text, subordinate as separable, perfect with
+  ge- before and after the prefix. `given` is the sentence picked.
+- **`word-order`**: per sentence one item, every sentence a candidate from the start, by level, the rules in turn
+  within a level. The question shows the fixed blocks and the others shuffled by the item and its answers so far (never
+  in a right order); the answer is right when the placed blocks are the sentence's order or an accepted one (commas
+  not counted). Mode `order`, grade 3 or 1, `given` the blocks placed joined with a space.
 
 ### Sound pairs
 

@@ -29,6 +29,7 @@
 	"sources.core.tsFsrs": "安排记忆卡片的复习。",
 	"sources.core.uqr": "在你的浏览器中绘制设置两步验证所用的二维码。该二维码绝不会被发送到任何地方。",
 	"sources.credit.counters": "量词和助数词专项练习中的日语助数词表以及对中文量词的修正，专为 qinqin 编写，由扮演教师的智能体审阅，尚未经过人工审阅。中文量词来自 CC-CEDICT 的注释（CC BY-SA 4.0）。",
+	"sources.credit.deGrammarDrills": "德语练习的格句框、形容词短语、可分与不可分动词及其句子、语序句子及其英语和克罗地亚语翻译，均为 qinqin 挑选和编写。已由扮演德语母语教师的智能体审阅，尚未经人工审阅。",
 	"sources.credit.esGrammarDrills": "西班牙语练习（名词的性、复数、动词形式）所用的冠词、人称提示和词表由 qinqin 选定并编写；单词及其形式和词义来自已安装的词典。尚未经过人工审核。",
 	"sources.credit.koGrammarDrills": "韩语练习（助词、礼貌形、数词）所用的句子框架、动词和形容词及其变化类型与礼貌形、量词由 qinqin 选定并编写。已由扮演韩语母语教师的 AI 代理审核，尚未经过人工审核。",
 	"sources.credit.lookAlikes": "练习中形近字专项练习的形近字组（中文和日语：字组、读音、释义、例词和说明）专为 qinqin 编写，由扮演教师的智能体审阅，尚未经过人工审阅。",

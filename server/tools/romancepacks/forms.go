@@ -174,13 +174,13 @@ func nominalForms(pos string, g grammar) []formRow {
 
 // beforeVowelForms are an adjective's masculine forms before a vowel (French bel, nouvel, vieil), which its grammar
 // has no slot for: ADJ masc sing rows.
-func beforeVowelForms(pos string, e kEntry) []formRow {
+func (lg *language) beforeVowelForms(pos string, e kEntry) []formRow {
 	if pos != "adjective" {
 		return nil
 	}
 	var out []formRow
 	for _, f := range e.Forms {
-		if form := formOK(f); form != "" && slices.Contains(f.Tags, "before-vowel") && !slices.Contains(f.Tags, "plural") {
+		if form := lg.formOK(f); form != "" && slices.Contains(f.Tags, "before-vowel") && !slices.Contains(f.Tags, "plural") {
 			out = append(out, formRow{form: form, tags: []string{gAdj, gMasc, gSing}})
 		}
 	}

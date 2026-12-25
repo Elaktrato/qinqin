@@ -174,6 +174,14 @@ chosen and written by the project and is under CC BY-SA 4.0, with the `NOTICE` b
 i). It copies no dictionary or textbook. Reviewed by agents acting as native-speaker teachers, not yet by a person
 (`REVIEW-ko.md` beside it).
 
+### The German drills' data: CC BY-SA 4.0
+
+The data of the German drills (`apps/web/src/lib/features/practice/grammarData/de.json`: the case frames, the adjective
+phrases, the separable and inseparable verbs with the parts of their sentences, and the word-order sentences with
+their English and Croatian translations) is chosen and written by the project and is under CC BY-SA 4.0, with the
+`NOTICE` beside it and the credit in the file (rule i). It copies no dictionary or textbook. Reviewed by agents acting
+as native German teachers, not yet by a person (`REVIEW-de.md` beside it).
+
 ### The sound-pair drill's data: CC BY-SA 4.0
 
 The data of the sound-pair drill (`apps/web/src/lib/features/practice/soundPairs/*.json`: per language the contrasts
@@ -411,6 +419,21 @@ The eight upstream packs are built by the `spanish-packs` workflow (`server/tool
 SHA-256) in `ATTRIBUTION.md`, and are remote packs pinned from the `data-2026-12-23` release. Like every BY-SA pack they
 are served by the running server and never compiled into the binary, the web build or the APK. They replace the
 hand-written CC0 demo dictionary `es-demo`, which is retired.
+
+### French data: CC BY-SA 4.0
+
+The packs for the French of France are recorded, with every source, in `docs/sources.md`, "French", and follow the
+Spanish rules above: one language pair per dictionary pack (fr→en or fr→de), the shared data in language-only packs
+with no meanings.
+
+| Packs | Licence | From |
+|---|---|---|
+| `fr-words`, `enwiktionary-fr-en`, `dewiktionary-fr-de`, `fr-forms` | CC BY-SA 4.0 | English and German Wiktionary, via kaikki.org |
+
+The four packs are built by the `romance-packs` workflow (`server/tools/romancepacks --language fr`), each with its
+licence as `LICENSE` and its credits and inputs (URL, size, SHA-256) in `ATTRIBUTION.md`, and are remote packs pinned
+from the `data-2026-12-25` release. Like every BY-SA pack they are served by the running server and never compiled into
+the binary, the web build or the APK.
 
 ### Malay data (#210): CC BY-SA 4.0, Tatoeba's CC BY 2.0 FR, and CC BY-SA 4.0 for what qinqin writes
 

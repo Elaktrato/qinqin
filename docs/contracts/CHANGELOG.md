@@ -5,6 +5,69 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Starter decks skip regional words and old spellings (contract 319)
+
+- **`frequency/starter-variety.json`** (`frequency/README.md`, "Variety"): the attr `variety` values `regional` (a word
+  of a region only, in the Romance packs: Italian teaches the Italian of Italy, French the French of France) and `old`
+  (a spelling or form no longer used; also the Spanish packs' value) join `BR`, `pre1990` and `US` as varieties not
+  taught: their rows take no place in a Top 500/1000/2000 deck. The fixture's lexicon entries and packs may name their
+  own `language` (`packLanguages`); new case: the Italian pack `italian` (Tuscan *babbo*, the old spelling *giuoco*).
+
+## Explain this sentence (contract 318)
+
+- **`explain/README.md`** (new): `POST /api/reader/explain {language, sentence, explanationLanguage?, again?}` answers
+  a sentence's translation, its words (reading, meaning, role) and grammar points linked to installed lessons, written
+  by the learner's AI key and saved per user, language, explanation language and sentence; a saved answer comes back
+  with `saved: true` and no provider call, `again: true` asks anew.
+
+## French (contract 317)
+
+- **`languages/profiles.json`**: an **`fr`** profile (the French of France: Latin script, read word by word, folding
+  `diacritics`, gender from the grammar attr, IPA, no compounds, translation exercises) with **`elision`** true:
+  *l'homme* is read as *l'* and *homme*, *qu'il* as *qu'* and *il*, while *aujourd'hui* stays whole. Resolve cases
+  `fr`, `fr-CA`, `FR_fr`.
+- **`offline/search.json`**: the `fr` case (*maison*) now has the capitalised spelling and prefixes of a profiled Latin
+  language (*Maison*), as Go's `lang.WrittenSpellings` and `lang.WrittenPrefixes` give them.
+- **`library/import.json`**: a text's chapter heading may be French *Chapitre* with a number (*Chapitre 1*, *CHAPITRE
+  IV*, *Chapitre 5 : La fin*, the colon after a space, a no-break space or a narrow no-break space as French writes
+  it; the other languages' headings keep their rule). New case.
+- `GET /api/sources`: Project Gutenberg lists `fr` among its languages (the French books of its catalogue).
+
+## Phrasebooks (contract 316)
+
+- **New `docs/contracts/phrasebooks/`**: the `phrasebook` pack type (format `phrasebook-json`, registry
+  `phrasebook_packs`, migration 151; `pack.json`): phrases of one language by situation, each with its reading, its
+  translations, an optional note and `hear`, and an optional tip per situation; the situation ids of
+  `situations.json`; `GET /api/phrasebooks?language=` (public, credits, hash, phrase count) and
+  `GET /api/phrasebooks/{id}` (signed in, every phrase), both kept by the service worker for offline use.
+  **`packages/pack-types.json`** gains `phrasebook`.
+
+## German drills: cases, adjective endings, separable verbs, word order (contract 315)
+
+- **`drills/drills.json`**: the registry gains `cases`, `adjective-endings`, `separable-verbs` and `word-order`
+  (German, `drills/README.md`, "Grammar drills"); **`events/activity.json`** a count rule for each, and
+  **`notebook/notebook.json`** puts them in the `grammar` group. **`languages/profiles.json`**: German's
+  `grammarDrills` are `cases`, `adjective-endings`, `plurals`, `separable-verbs` and `word-order` (German joins the
+  plural drill, by its article line). `word-order` answers are mode `order`.
+
+## TOPIK-style practice exams (contract 314)
+
+- **`exam-packs/README.md`**: a fourth scoring, `topik`: a paper of reading types only, scored right ÷ questions × 100
+  and read as the TOPIK level the score reaches (TOPIK I: level 1 from 40, level 2 from 70; TOPIK II: level 3 from 40,
+  4 from 50, 5 from 64, 6 from 77; the real marks scaled to the reading points). Eight new reading types for the
+  Korean papers: `topic`, `blank` (one gap), `similar-meaning` (one underline), `main-idea`, `sentence-sequence`,
+  `insert-sentence`, `headline` (texts with questions) and `cloze-long` (numbered blanks). The pack list and the `exam`
+  event carry `"scoring": "topik"`; a TOPIK paper marks its choices ①–④. **`exam-packs/items.json`**: cases for the
+  new types. First pack: `ko-exam-topik1`.
+
+## German practice exams: CEFR scoring and notices to match (contract 313)
+
+- **`exam-packs/README.md`**: a paper's `scoring` may be **`cefr`** (vocabulary, grammar and reading, each section
+  out of 100, a pass at 60% of the sections taken; no writing section; choices marked a, b, c), and an exam event
+  writes it like `hsk`. The new bank type **`match-texts`** (reading: short notices or ads, and situations that each
+  fit one of them). A gap `（　　）` is drawn as a blank line outside Japanese, Chinese and Korean stems.
+  **`exam-packs/items.json`**: a valid `match-texts` case and two refused ones. The first such pack is `de-exam-a1`.
+
 ## The `print` bridge feature (contract 312)
 
 - **`version/version.json`**: the server's `bridge.features` gains **`print`**: the web app prints a page (the

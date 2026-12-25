@@ -124,6 +124,8 @@ func TestPaperRules(t *testing.T) {
 		"null short":          strings.Replace(smallExam, `"short":0`, `"short":null`, 1),
 		"stem in capitals":    strings.Replace(smallExam, `"stem":"まだ`, `"STEM":"まだ`, 1),
 		"hsk with vocab":      strings.Replace(smallExam, `"minutes":110`, `"scoring":"hsk","minutes":110`, 1),
+		"topik with vocab":    strings.Replace(smallExam, `"minutes":110`, `"scoring":"topik","minutes":110`, 1),
+		"topik in capitals":   strings.Replace(smallTopik, `"scoring":"topik"`, `"scoring":"TOPIK"`, 1),
 		"reading before vocab": strings.Replace(smallExam,
 			`{"type":"context","items":1,"short":1,"instruction":{"ja":"選んでください。"}},{"type":"short-text","items":1,"short":0,"instruction":{"ja":"読んでください。"}}`,
 			`{"type":"short-text","items":1,"short":0,"instruction":{"ja":"読んでください。"}},{"type":"context","items":1,"short":1,"instruction":{"ja":"選んでください。"}}`, 1),
@@ -135,7 +137,22 @@ func TestPaperRules(t *testing.T) {
 	if _, err := exampacks.Parse([]byte(smallExam)); err != nil {
 		t.Fatal(err)
 	}
+	f, err := exampacks.Parse([]byte(smallTopik))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if f.Paper.ScoringOf() != exampacks.ScoringTOPIK {
+		t.Errorf("scoring %q, want topik", f.Paper.ScoringOf())
+	}
 }
+
+// smallTopik is a TOPIK-scored paper: reading types only (a blank question and a topic text).
+const smallTopik = `{"version":1,"language":"ko","level":"topik1","paper":{"scoring":"topik","minutes":60,"shortMinutes":20,"types":[` +
+	`{"type":"topic","items":1,"short":1,"instruction":{"ko":"무엇에 대한 이야기입니까?"}},` +
+	`{"type":"blank","items":1,"short":1,"instruction":{"ko":"알맞은 것을 고르십시오."}}]},"items":[` +
+	`{"id":"topik1-topic-0001","section":"reading","type":"topic","passage":{"texts":[{"text":"사과가 있습니다. 배도 있습니다."}]},"questions":[` +
+	`{"id":"topik1-topic-0001-1","stem":"무엇에 대한 이야기입니까?","choices":["과일","날씨","가족","운동"],"answer":0,"explanation":{"en":"Fruit."}}]},` +
+	`{"id":"topik1-blank-0001","section":"reading","type":"blank","stem":"덥습니다. 그래서 （　　）을 켭니다.","choices":["에어컨","우산","모자","시계"],"answer":0,"explanation":{"en":"Air conditioner."}}]}`
 
 // A pack's exam is parsed once per content hash: List and Get share it, and a re-import with other questions is
 // read anew, never served stale.

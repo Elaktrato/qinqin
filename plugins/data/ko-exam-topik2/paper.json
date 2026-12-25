@@ -1,0 +1,203 @@
+{
+	"level": "topik2",
+	"scoring": "topik",
+	"minutes": 70,
+	"shortMinutes": 30,
+	"types": [
+		{
+			"type": "blank",
+			"items": 2,
+			"short": 1,
+			"instruction": {
+				"ko": "（　　）에 들어갈 가장 알맞은 것을 고르십시오.",
+				"en": "Choose the best form for the gap.",
+				"de": "Wähle die passende Form für die Lücke.",
+				"es": "Elige la forma más adecuada para el hueco.",
+				"hr": "Odaberi oblik koji najbolje pristaje u prazninu.",
+				"ja": "（　　）に入る最も適切なものを選んでください。",
+				"zh-Hans": "请选出最适合填入（　　）的一项。",
+				"ms": "Pilih bentuk yang paling sesuai untuk tempat kosong."
+			}
+		},
+		{
+			"type": "similar-meaning",
+			"items": 2,
+			"short": 1,
+			"instruction": {
+				"ko": "밑줄 친 부분과 의미가 비슷한 것을 고르십시오.",
+				"en": "Choose the expression closest in meaning to the underlined part.",
+				"de": "Wähle den Ausdruck, der dem unterstrichenen Teil in der Bedeutung am nächsten kommt.",
+				"es": "Elige la expresión de significado más parecido a la parte subrayada.",
+				"hr": "Odaberi izraz najbližeg značenja podcrtanom dijelu.",
+				"ja": "下線部と意味が似ているものを選んでください。",
+				"zh-Hans": "请选出与画线部分意思相近的一项。",
+				"ms": "Pilih ungkapan yang paling hampir maksudnya dengan bahagian bergaris."
+			}
+		},
+		{
+			"type": "topic",
+			"items": 4,
+			"short": 2,
+			"instruction": {
+				"ko": "무엇에 대한 글인지 고르십시오.",
+				"en": "What is the text about? Choose the right answer.",
+				"de": "Worum geht es im Text? Wähle die richtige Antwort.",
+				"es": "¿De qué trata el texto? Elige la respuesta correcta.",
+				"hr": "O čemu je tekst? Odaberi točan odgovor.",
+				"ja": "何についての文か選んでください。",
+				"zh-Hans": "请选出这段文字是关于什么的。",
+				"ms": "Tentang apakah teks ini? Pilih jawapan yang betul."
+			}
+		},
+		{
+			"type": "info-search",
+			"items": 4,
+			"short": 2,
+			"instruction": {
+				"ko": "다음 글 또는 그래프의 내용과 같은 것을 고르십시오.",
+				"en": "Choose the statement that matches the text or graph.",
+				"de": "Wähle die Aussage, die zum Text oder zur Grafik passt.",
+				"es": "Elige la afirmación que coincide con el texto o el gráfico.",
+				"hr": "Odaberi tvrdnju koja odgovara tekstu ili grafikonu.",
+				"ja": "次の文章またはグラフの内容と同じものを選んでください。",
+				"zh-Hans": "请选出与短文或图表内容一致的一项。",
+				"ms": "Pilih kenyataan yang sepadan dengan teks atau graf itu."
+			}
+		},
+		{
+			"type": "sentence-sequence",
+			"items": 3,
+			"short": 1,
+			"instruction": {
+				"ko": "다음을 순서대로 맞게 배열한 것을 고르십시오.",
+				"en": "Choose the order that puts the sentences together correctly.",
+				"de": "Wähle die Reihenfolge, in der die Sätze richtig zusammenpassen.",
+				"es": "Elige el orden correcto de las oraciones.",
+				"hr": "Odaberi redoslijed u kojem rečenice pravilno slijede.",
+				"ja": "正しい順番に並べたものを選んでください。",
+				"zh-Hans": "请选出排列顺序正确的一项。",
+				"ms": "Pilih susunan ayat yang betul."
+			}
+		},
+		{
+			"type": "cloze",
+			"items": 4,
+			"short": 2,
+			"instruction": {
+				"ko": "다음을 읽고 [1]에 들어갈 내용으로 가장 알맞은 것을 고르십시오.",
+				"en": "Read the text and choose what best fills [1].",
+				"de": "Lies den Text und wähle, was am besten in [1] passt.",
+				"es": "Lee el texto y elige lo que mejor completa [1].",
+				"hr": "Pročitaj tekst i odaberi što najbolje popunjava [1].",
+				"ja": "次を読んで[1]に入る最も適切なものを選んでください。",
+				"zh-Hans": "阅读下文，选出最适合填入[1]的内容。",
+				"ms": "Baca teks itu dan pilih yang paling sesuai untuk [1]."
+			}
+		},
+		{
+			"type": "medium-text",
+			"items": 3,
+			"short": 1,
+			"instruction": {
+				"ko": "다음을 읽고 물음에 답하십시오.",
+				"en": "Read the text and answer the questions.",
+				"de": "Lies den Text und beantworte die Fragen.",
+				"es": "Lee el texto y responde a las preguntas.",
+				"hr": "Pročitaj tekst i odgovori na pitanja.",
+				"ja": "次を読んで問いに答えてください。",
+				"zh-Hans": "阅读下文，回答问题。",
+				"ms": "Baca teks itu dan jawab soalan-soalan."
+			}
+		},
+		{
+			"type": "headline",
+			"items": 3,
+			"short": 1,
+			"instruction": {
+				"ko": "다음은 신문 기사의 제목입니다. 가장 잘 설명한 것을 고르십시오.",
+				"en": "This is a newspaper headline. Choose the sentence that explains it best.",
+				"de": "Das ist eine Zeitungsschlagzeile. Wähle den Satz, der sie am besten erklärt.",
+				"es": "Es un titular de periódico. Elige la frase que mejor lo explica.",
+				"hr": "Ovo je novinski naslov. Odaberi rečenicu koja ga najbolje objašnjava.",
+				"ja": "次は新聞記事の見出しです。最もよく説明しているものを選んでください。",
+				"zh-Hans": "下面是报纸新闻的标题，请选出解释得最好的一项。",
+				"ms": "Ini tajuk berita akhbar. Pilih ayat yang paling tepat menerangkannya."
+			}
+		},
+		{
+			"type": "cloze-long",
+			"items": 4,
+			"short": 2,
+			"instruction": {
+				"ko": "다음을 읽고 [1]에 들어갈 내용으로 가장 알맞은 것을 고르십시오.",
+				"en": "Read the text and choose what best fills [1].",
+				"de": "Lies den Text und wähle, was am besten in [1] passt.",
+				"es": "Lee el texto y elige lo que mejor completa [1].",
+				"hr": "Pročitaj tekst i odaberi što najbolje popunjava [1].",
+				"ja": "次を読んで[1]に入る最も適切なものを選んでください。",
+				"zh-Hans": "阅读下文，选出最适合填入[1]的内容。",
+				"ms": "Baca teks itu dan pilih yang paling sesuai untuk [1]."
+			}
+		},
+		{
+			"type": "short-text",
+			"items": 3,
+			"short": 1,
+			"instruction": {
+				"ko": "다음을 읽고 내용이 같은 것을 고르십시오.",
+				"en": "Read the text and choose the statement that matches it.",
+				"de": "Lies den Text und wähle die Aussage, die dazu passt.",
+				"es": "Lee el texto y elige la afirmación que coincide con él.",
+				"hr": "Pročitaj tekst i odaberi tvrdnju koja mu odgovara.",
+				"ja": "次を読んで内容が同じものを選んでください。",
+				"zh-Hans": "阅读下文，选出与内容一致的一项。",
+				"ms": "Baca teks itu dan pilih kenyataan yang sepadan dengannya."
+			}
+		},
+		{
+			"type": "main-idea",
+			"items": 4,
+			"short": 2,
+			"instruction": {
+				"ko": "다음 글의 주제로 가장 알맞은 것을 고르십시오.",
+				"en": "Choose the best statement of the text's main point.",
+				"de": "Wähle die Aussage, die den Kern des Textes am besten wiedergibt.",
+				"es": "Elige la mejor formulación de la idea principal del texto.",
+				"hr": "Odaberi tvrdnju koja najbolje izražava glavnu misao teksta.",
+				"ja": "次の文章のテーマとして最も適切なものを選んでください。",
+				"zh-Hans": "请选出最适合作为本文主题的一项。",
+				"ms": "Pilih kenyataan yang paling tepat tentang isi utama teks itu."
+			}
+		},
+		{
+			"type": "insert-sentence",
+			"items": 3,
+			"short": 1,
+			"instruction": {
+				"ko": "주어진 문장이 들어갈 곳으로 가장 알맞은 것을 고르십시오.",
+				"en": "Choose the place where the given sentence fits best.",
+				"de": "Wähle die Stelle, an die der Satz am besten passt.",
+				"es": "Elige el lugar donde mejor encaja la oración dada.",
+				"hr": "Odaberi mjesto na koje zadana rečenica najbolje pristaje.",
+				"ja": "与えられた文が入るところとして最も適切なものを選んでください。",
+				"zh-Hans": "请选出给出的句子最适合放入的位置。",
+				"ms": "Pilih tempat yang paling sesuai untuk ayat yang diberikan."
+			}
+		},
+		{
+			"type": "long-text",
+			"items": 4,
+			"short": 2,
+			"instruction": {
+				"ko": "다음을 읽고 물음에 답하십시오.",
+				"en": "Read the text and answer the questions.",
+				"de": "Lies den Text und beantworte die Fragen.",
+				"es": "Lee el texto y responde a las preguntas.",
+				"hr": "Pročitaj tekst i odgovori na pitanja.",
+				"ja": "次を読んで問いに答えてください。",
+				"zh-Hans": "阅读下文，回答问题。",
+				"ms": "Baca teks itu dan jawab soalan-soalan."
+			}
+		}
+	]
+}

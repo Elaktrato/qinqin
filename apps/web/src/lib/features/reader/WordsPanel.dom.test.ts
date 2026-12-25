@@ -143,10 +143,10 @@ describe('WordsPanel', () => {
 	});
 
 	it('another language: no counts', () => {
-		mount({ lang: 'fr' });
+		mount({ lang: 'nl' });
 		expect(
 			screen.getByText(
-				'Word counts are available for Chinese, Japanese, Korean, German, Russian, Portuguese, Spanish, Lithuanian, Malay, English and Italian books'
+				'Word counts are available for Chinese, Japanese, Korean, German, Russian, Portuguese, Spanish, Lithuanian, Malay, English, Italian and French books'
 			)
 		).toBeTruthy();
 		expect(screen.queryByRole('checkbox')).toBeNull();

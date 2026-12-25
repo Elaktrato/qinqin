@@ -43,14 +43,26 @@ function marks(over: Partial<HighlightActions> = {}): HighlightActions {
 	return { color: 'yellow', ready: true, notice: '', pick: vi.fn(async () => true), note: vi.fn(), ...over };
 }
 
-function show(lookup = fakeLookup(), highlighter: HighlightActions | null = null) {
-	render(PickedBar, { props: { lookup: lookup as unknown as LookupController, highlighter } });
+function show(
+	lookup = fakeLookup(),
+	highlighter: HighlightActions | null = null,
+	explain: ((sentence: string) => void) | null = null
+) {
+	render(PickedBar, { props: { lookup: lookup as unknown as LookupController, highlighter, explain } });
 	return lookup;
 }
 
 const button = (name: string) => screen.getByRole('button', { name });
 
 describe('PickedBar', () => {
+	it('with explain, Explain opens the sentence the selection is in', async () => {
+		const explain = vi.fn();
+		show(fakeLookup(), null, explain);
+		expect(screen.getAllByRole('button').map((b) => b.textContent?.trim())).toEqual(['Look up', 'Copy', 'Explain']);
+		await fireEvent.click(button('Explain'));
+		expect(explain).toHaveBeenCalledWith('私は水を飲みます。');
+	});
+
 	it('outside a book offers Look up and Copy only', () => {
 		show();
 		expect(screen.getByRole('toolbar', { name: 'Selected text' })).toBeTruthy();

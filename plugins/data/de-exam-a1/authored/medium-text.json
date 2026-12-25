@@ -1,0 +1,1122 @@
+[
+	{
+		"id": "a1-medium-text-0001",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Lena,\n\nwie geht es dir? Ich habe jetzt eine neue Wohnung in Nürnberg! Sie ist nicht groß, aber sehr schön. Sie hat zwei Zimmer, eine kleine Küche und einen Balkon. Vom Balkon sehe ich einen Park. Die Wohnung ist nah am Bahnhof, ich gehe nur fünf Minuten zu Fuß. Zur Arbeit fahre ich jetzt mit der Straßenbahn, das dauert zwanzig Minuten.\n\nMeine Nachbarin heißt Frau Schulz. Sie ist sehr nett und hat eine Katze. Am Samstag hat sie mir einen Kuchen gebracht. Leider habe ich noch keinen Tisch und keine Lampe. Morgen kaufe ich mit meinem Bruder Emre einen Tisch und vier Stühle.\n\nMöchtest du mich im Mai besuchen? Dann kochen wir zusammen und ich zeige dir die Stadt.\n\nViele Grüße\nAyşe"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0001-1",
+				"stem": "Wie viele Zimmer hat Ayşes Wohnung?",
+				"choices": [
+					"eins",
+					"zwei",
+					"vier"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Ayşe writes: \"Sie hat zwei Zimmer\". Four is the number of chairs she wants to buy.",
+					"hr": "Ayşe piše: \"Sie hat zwei Zimmer\". Četiri je broj stolica koje želi kupiti."
+				}
+			},
+			{
+				"id": "a1-medium-text-0001-2",
+				"stem": "Wie fährt Ayşe zur Arbeit?",
+				"choices": [
+					"Zu Fuß.",
+					"Mit dem Auto.",
+					"Mit der Straßenbahn."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Zur Arbeit fahre ich jetzt mit der Straßenbahn.\" She walks only to the station.",
+					"hr": "\"Zur Arbeit fahre ich jetzt mit der Straßenbahn.\" Pješice ide samo do kolodvora."
+				}
+			},
+			{
+				"id": "a1-medium-text-0001-3",
+				"stem": "Frau Schulz …",
+				"choices": [
+					"ist Ayşes Schwester.",
+					"hat Ayşe einen Kuchen gebracht.",
+					"kauft morgen einen Tisch."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Am Samstag hat sie mir einen Kuchen gebracht.\" Ayşe buys the table with her brother.",
+					"hr": "\"Am Samstag hat sie mir einen Kuchen gebracht.\" Stol kupuje Ayşe sa svojim bratom."
+				}
+			},
+			{
+				"id": "a1-medium-text-0001-4",
+				"stem": "Was möchte Ayşe im Mai machen?",
+				"choices": [
+					"Mit Lena kochen.",
+					"Nach Nürnberg fahren.",
+					"Eine Lampe kaufen."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She invites Lena for May: \"Dann kochen wir zusammen\". Ayşe already lives in Nürnberg.",
+					"hr": "Poziva Lenu u svibnju: \"Dann kochen wir zusammen\". Ayşe već živi u Nürnbergu."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0002",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Mein Samstag\n\nAm Samstag stehe ich nie früh auf. Heute habe ich bis neun Uhr geschlafen. Dann habe ich einen Kaffee getrunken und bin zum Markt gegangen. Der Markt ist jeden Samstag auf dem großen Platz in der Stadt. Dort kaufe ich immer Obst und Gemüse. Heute habe ich Tomaten, Kartoffeln und Äpfel gekauft. Das Gemüse ist gut und nicht teuer.\n\nMittags habe ich eine Tomatensuppe gekocht, wie meine Mutter in Italien. Am Nachmittag hat es geregnet. Deshalb bin ich zu Hause geblieben und habe ein Buch gelesen. Am Abend sind meine Freunde Paul und Sofia gekommen. Wir haben zusammen Pizza gemacht und Musik gehört. Sofia hat auch einen Kuchen gekauft. Um zwölf Uhr in der Nacht sind die beiden nach Hause gegangen. Morgen schlafe ich wieder lange!\n\nMarco"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0002-1",
+				"stem": "Bis wann hat Marco heute geschlafen?",
+				"choices": [
+					"bis acht Uhr",
+					"bis neun Uhr",
+					"bis zwölf Uhr"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Heute habe ich bis neun Uhr geschlafen.\" At twelve o'clock at night his friends went home.",
+					"hr": "\"Heute habe ich bis neun Uhr geschlafen.\" U ponoć su prijatelji otišli kući."
+				}
+			},
+			{
+				"id": "a1-medium-text-0002-2",
+				"stem": "Was hat Marco auf dem Markt gekauft?",
+				"choices": [
+					"Tomaten, Kartoffeln und Äpfel",
+					"Kaffee, Pizza und Kuchen",
+					"Suppe, Brot und ein Buch"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Heute habe ich Tomaten, Kartoffeln und Äpfel gekauft.\"",
+					"hr": "\"Heute habe ich Tomaten, Kartoffeln und Äpfel gekauft.\""
+				}
+			},
+			{
+				"id": "a1-medium-text-0002-3",
+				"stem": "Warum ist Marco am Nachmittag zu Hause geblieben?",
+				"choices": [
+					"Er war müde.",
+					"Seine Freunde sind gekommen.",
+					"Es hat geregnet."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Am Nachmittag hat es geregnet. Deshalb bin ich zu Hause geblieben.\" His friends came only in the evening.",
+					"hr": "\"Am Nachmittag hat es geregnet. Deshalb bin ich zu Hause geblieben.\" Prijatelji su došli tek navečer."
+				}
+			},
+			{
+				"id": "a1-medium-text-0002-4",
+				"stem": "Was hat Sofia gekauft?",
+				"choices": [
+					"eine Pizza",
+					"einen Kuchen",
+					"eine Suppe"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Sofia hat auch einen Kuchen gekauft.\" The pizza they made together; Marco cooked the soup.",
+					"hr": "\"Sofia hat auch einen Kuchen gekauft.\" Pizzu su napravili zajedno, a juhu je skuhao Marco."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0003",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo zusammen,\n\nhier sind die Informationen für den Monat März. Im März beginnt unser Deutschkurs nicht um 18 Uhr, sondern schon um 17:30 Uhr. Der Kurs ist wie immer am Montag und am Mittwoch. Wir haben auch einen neuen Raum: Bitte kommen Sie in Raum 9, neben dem Büro.\n\nAm 15. März ist kein Unterricht. Unsere Lehrerin, Frau Novak, ist an diesem Tag nicht da. Am 22. März lernen wir nicht im Kurs: Wir gehen zusammen ins Museum. Wir treffen uns um 17:30 Uhr am Eingang. Das Ticket kostet 4 Euro.\n\nHaben Sie Fragen? Dann rufen Sie bitte im Büro an: 0341 556280. Das Büro ist von Montag bis Freitag von 9 bis 13 Uhr geöffnet.\n\nViele Grüße\nIhr Team der Sprachschule Babel"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0003-1",
+				"stem": "Im März beginnt der Kurs um …",
+				"choices": [
+					"17:30 Uhr.",
+					"18 Uhr.",
+					"13 Uhr."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Im März beginnt unser Deutschkurs nicht um 18 Uhr, sondern schon um 17:30 Uhr.\"",
+					"hr": "\"Im März beginnt unser Deutschkurs nicht um 18 Uhr, sondern schon um 17:30 Uhr.\""
+				}
+			},
+			{
+				"id": "a1-medium-text-0003-2",
+				"stem": "Warum ist am 15. März kein Unterricht?",
+				"choices": [
+					"Der Kurs hat einen neuen Raum.",
+					"Die Lehrerin ist nicht da.",
+					"Alle gehen ins Museum."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Unsere Lehrerin, Frau Novak, ist an diesem Tag nicht da.\" The museum visit is on 22 March.",
+					"hr": "\"Unsere Lehrerin, Frau Novak, ist an diesem Tag nicht da.\" Posjet muzeju je 22. ožujka."
+				}
+			},
+			{
+				"id": "a1-medium-text-0003-3",
+				"stem": "Was macht der Kurs am 22. März?",
+				"choices": [
+					"Er lernt in Raum 9.",
+					"Er beginnt um 18 Uhr.",
+					"Er geht ins Museum."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Am 22. März lernen wir nicht im Kurs: Wir gehen zusammen ins Museum.\" In March the course begins at 17:30, not at 18 Uhr.",
+					"hr": "\"Am 22. März lernen wir nicht im Kurs: Wir gehen zusammen ins Museum.\" U ožujku tečaj počinje u 17:30, a ne u 18 sati."
+				}
+			},
+			{
+				"id": "a1-medium-text-0003-4",
+				"stem": "Wann kann man im Büro anrufen?",
+				"choices": [
+					"Montag und Mittwoch ab 17:30 Uhr",
+					"Montag bis Freitag, 9 bis 13 Uhr",
+					"jeden Tag bis 18 Uhr"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Das Büro ist von Montag bis Freitag von 9 bis 13 Uhr geöffnet.\" Monday and Wednesday are the course days.",
+					"hr": "\"Das Büro ist von Montag bis Freitag von 9 bis 13 Uhr geöffnet.\" Ponedjeljak i srijeda su dani tečaja."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0004",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Eltern der Klasse 4a,\n\nam Mittwoch, 21. Mai, besuchen wir mit der Klasse einen Bauernhof in Grünbach. Wir treffen uns um 7:45 Uhr am Bahnhof, nicht an der Schule! Wir fahren eine Stunde mit dem Zug. Auf dem Bauernhof sehen die Kinder viele Tiere. Sie holen auch Eier und backen zusammen Brot.\n\nDas Mittagessen bekommen wir auf dem Bauernhof. Ihr Kind braucht also kein Essen, nur etwas zu trinken. Bitte geben Sie Ihrem Kind auch alte Schuhe mit, keine neuen Sportschuhe. Um 15 Uhr sind wir wieder am Bahnhof. Bitte holen Sie Ihr Kind dort ab.\n\nDie Fahrt und das Essen kosten zusammen 8 Euro. Bitte geben Sie mir das Geld bis Montag, 19. Mai.\n\nMit freundlichen Grüßen\nDaniel Šarić, Klassenlehrer"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0004-1",
+				"stem": "Wo treffen sich die Kinder am Mittwoch?",
+				"choices": [
+					"an der Schule",
+					"am Bahnhof",
+					"auf dem Bauernhof"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Wir treffen uns um 7:45 Uhr am Bahnhof, nicht an der Schule!\" They take the train to the farm.",
+					"hr": "\"Wir treffen uns um 7:45 Uhr am Bahnhof, nicht an der Schule!\" Na seosko imanje putuju vlakom."
+				}
+			},
+			{
+				"id": "a1-medium-text-0004-2",
+				"stem": "Was sollen die Kinder mitbringen?",
+				"choices": [
+					"ein Mittagessen",
+					"neue Sportschuhe",
+					"alte Schuhe"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Bitte geben Sie Ihrem Kind auch alte Schuhe mit, keine neuen Sportschuhe.\" Lunch is served at the farm.",
+					"hr": "\"Bitte geben Sie Ihrem Kind auch alte Schuhe mit, keine neuen Sportschuhe.\" Ručak dobivaju na imanju."
+				}
+			},
+			{
+				"id": "a1-medium-text-0004-3",
+				"stem": "Wann sind die Kinder wieder am Bahnhof?",
+				"choices": [
+					"um 7:45 Uhr",
+					"um 15 Uhr",
+					"um 8:45 Uhr"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Um 15 Uhr sind wir wieder am Bahnhof.\" At 7:45 they meet there in the morning.",
+					"hr": "\"Um 15 Uhr sind wir wieder am Bahnhof.\" U 7:45 se ujutro ondje sastaju."
+				}
+			},
+			{
+				"id": "a1-medium-text-0004-4",
+				"stem": "Die Eltern geben das Geld …",
+				"choices": [
+					"bis Montag.",
+					"am Mittwoch.",
+					"auf dem Bauernhof."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Bitte geben Sie mir das Geld bis Montag, 19. Mai.\" Wednesday is the day of the trip.",
+					"hr": "\"Bitte geben Sie mir das Geld bis Montag, 19. Mai.\" Srijeda je dan izleta."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0005",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Kolleginnen und Kollegen,\n\nvom 3. bis 7. Juli bekommt unser Büro im Haus A neue Fenster. In dieser Woche arbeiten wir alle im Haus B in der Hauptstraße 14. Am Montag um 8:30 Uhr gibt es dort ein Frühstück für alle.\n\nBitte kommen Sie mit dem Bus oder mit dem Fahrrad. In der Hauptstraße gibt es keinen Platz für Autos. Die Haltestelle für den Bus 7 ist direkt vor dem Haus.\n\nDas Restaurant im Haus A ist in dieser Woche auch zu. Im Haus B gibt es eine kleine Küche mit Kaffee und Tee. Mittags können Sie im Café Sonne neben Haus B essen.\n\nAb Montag, 10. Juli, arbeiten wir wieder im Haus A. Haben Sie Fragen? Dann rufen Sie bitte Herrn Kaya an, Telefon 245.\n\nViele Grüße\nSabine Krüger"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0005-1",
+				"stem": "Warum arbeiten die Kollegen eine Woche im Haus B?",
+				"choices": [
+					"Das Büro im Haus A bekommt neue Fenster.",
+					"Das Restaurant im Haus A ist neu.",
+					"Im Haus A gibt es keine Küche."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Vom 3. bis 7. Juli bekommt unser Büro im Haus A neue Fenster.\" So everyone works in house B that week.",
+					"hr": "\"Vom 3. bis 7. Juli bekommt unser Büro im Haus A neue Fenster.\" Zato taj tjedan svi rade u kući B."
+				}
+			},
+			{
+				"id": "a1-medium-text-0005-2",
+				"stem": "Was gibt es am Montag um 8:30 Uhr?",
+				"choices": [
+					"eine Party",
+					"ein Frühstück",
+					"ein Mittagessen"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Am Montag um 8:30 Uhr gibt es dort ein Frühstück für alle.\"",
+					"hr": "\"Am Montag um 8:30 Uhr gibt es dort ein Frühstück für alle.\""
+				}
+			},
+			{
+				"id": "a1-medium-text-0005-3",
+				"stem": "Wie sollen die Kollegen zum Haus B kommen?",
+				"choices": [
+					"mit dem Auto",
+					"mit dem Taxi",
+					"mit dem Bus oder dem Fahrrad"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Bitte kommen Sie mit dem Bus oder mit dem Fahrrad.\" There is no room for cars.",
+					"hr": "\"Bitte kommen Sie mit dem Bus oder mit dem Fahrrad.\" Za automobile nema mjesta."
+				}
+			},
+			{
+				"id": "a1-medium-text-0005-4",
+				"stem": "Wo kann man in dieser Woche mittags essen?",
+				"choices": [
+					"im Restaurant im Haus A",
+					"im Café Sonne",
+					"im Büro von Herrn Kaya"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Mittags können Sie im Café Sonne neben Haus B essen.\" The restaurant in house A is closed (\"zu\").",
+					"hr": "\"Mittags können Sie im Café Sonne neben Haus B essen.\" Restoran u kući A je zatvoren (\"zu\")."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0006",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Seit 30 Jahren im Bus\n\nGoran Petrović ist 64 Jahre alt und fährt seit 30 Jahren Bus in Kassel. Er kommt aus Kroatien, aus Split. 1994 ist er nach Deutschland gekommen. Zwei Jahre hat er in einem Hotel gearbeitet. Dann hat er gelernt, Bus zu fahren.\n\nHerr Petrović fährt oft den Bus 5 vom Bahnhof zum Krankenhaus. Viele Leute kennen ihn. „Die Kinder sagen jeden Morgen Hallo zu mir“, sagt er und lacht. Sein Tag beginnt sehr früh: Er steht um 4:30 Uhr auf und fährt um 5:30 Uhr den ersten Bus.\n\nAb November arbeitet Herr Petrović nicht mehr. Dann hat er mehr Zeit für seine Familie. Er hat zwei Töchter, beide wohnen in Kassel. Im Sommer möchte er mit seiner Frau Mira drei Monate in Split am Meer wohnen. „Aber dann fahre ich nicht Bus, ich fahre Fahrrad!“"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0006-1",
+				"stem": "Woher kommt Goran Petrović?",
+				"choices": [
+					"aus Kassel",
+					"aus Kroatien",
+					"aus Italien"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Er kommt aus Kroatien, aus Split.\" He lives and works in Kassel.",
+					"hr": "\"Er kommt aus Kroatien, aus Split.\" U Kasselu živi i radi."
+				}
+			},
+			{
+				"id": "a1-medium-text-0006-2",
+				"stem": "Was hat er die ersten zwei Jahre in Deutschland gemacht?",
+				"choices": [
+					"Er ist Bus gefahren.",
+					"Er hat in einem Hotel gearbeitet.",
+					"Er hat im Krankenhaus gearbeitet."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Zwei Jahre hat er in einem Hotel gearbeitet.\" He learned to drive a bus only later.",
+					"hr": "\"Zwei Jahre hat er in einem Hotel gearbeitet.\" Autobus je naučio voziti tek poslije."
+				}
+			},
+			{
+				"id": "a1-medium-text-0006-3",
+				"stem": "Um wie viel Uhr steht Herr Petrović auf?",
+				"choices": [
+					"um 4:30 Uhr",
+					"um 5:30 Uhr",
+					"um 6:30 Uhr"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Er steht um 4:30 Uhr auf.\" At 5:30 he drives the first bus.",
+					"hr": "\"Er steht um 4:30 Uhr auf.\" U 5:30 vozi prvi autobus."
+				}
+			},
+			{
+				"id": "a1-medium-text-0006-4",
+				"stem": "Was möchte er im Sommer machen?",
+				"choices": [
+					"mehr Bus fahren",
+					"seine Töchter in Kassel besuchen",
+					"mit seiner Frau in Split wohnen"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Im Sommer möchte er mit seiner Frau Mira drei Monate in Split am Meer wohnen.\" His daughters live in Kassel, like him.",
+					"hr": "\"Im Sommer möchte er mit seiner Frau Mira drei Monate in Split am Meer wohnen.\" Njegove kćeri žive u Kasselu, kao i on."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0007",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo ihr Lieben,\n\nam Freitag, 17. Oktober, habe ich Geburtstag, und das möchte ich mit euch feiern! Die Party beginnt um 20 Uhr. Meine Adresse: Ahornweg 3 in Mannheim, 4. Stock links.\n\nEs gibt Essen und Getränke. Ich koche Ćevapi, das ist ein Essen aus Kroatien. Für die Leute ohne Fleisch mache ich eine Gemüsesuppe. Ich brauche keine Geschenke! Aber ich habe noch nicht genug Stühle. Könnt ihr bitte einen Stuhl mitbringen? Mein Nachbar Herr Brandt kommt auch, er spielt Gitarre. Um 23 Uhr müssen wir in der Wohnung ruhig sein. Dann gehen wir alle zusammen tanzen!\n\nBitte schreibt mir bis Donnerstag, 16. Oktober: Kommt ihr? Mein Handy: 0176 2345789.\n\nBis bald\nLuka"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0007-1",
+				"stem": "Warum macht Luka eine Party?",
+				"choices": [
+					"Er hat Geburtstag.",
+					"Er hat eine neue Wohnung.",
+					"Er hat eine neue Arbeit."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Am Freitag, 17. Oktober, habe ich Geburtstag, und das möchte ich mit euch feiern!\"",
+					"hr": "\"Am Freitag, 17. Oktober, habe ich Geburtstag, und das möchte ich mit euch feiern!\" (Luka slavi rođendan.)"
+				}
+			},
+			{
+				"id": "a1-medium-text-0007-2",
+				"stem": "Was sollen die Freunde mitbringen?",
+				"choices": [
+					"einen Stuhl",
+					"ein Geschenk",
+					"eine Gitarre"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Könnt ihr bitte einen Stuhl mitbringen?\" Luka writes that he doesn't need presents, and his neighbour plays the guitar.",
+					"hr": "\"Könnt ihr bitte einen Stuhl mitbringen?\" Luka piše da ne treba poklone, a gitaru svira njegov susjed."
+				}
+			},
+			{
+				"id": "a1-medium-text-0007-3",
+				"stem": "Was machen die Freunde ab 23 Uhr?",
+				"choices": [
+					"Sie kommen zur Party.",
+					"Sie essen Ćevapi.",
+					"Sie gehen tanzen."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Um 23 Uhr müssen wir in der Wohnung ruhig sein. Dann gehen wir alle zusammen tanzen!\" The party begins at 20 Uhr.",
+					"hr": "\"Um 23 Uhr müssen wir in der Wohnung ruhig sein. Dann gehen wir alle zusammen tanzen!\" Zabava počinje u 20 sati."
+				}
+			},
+			{
+				"id": "a1-medium-text-0007-4",
+				"stem": "Bis wann sollen die Freunde Luka schreiben?",
+				"choices": [
+					"bis Freitag",
+					"bis Donnerstag",
+					"bis 20 Uhr"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Bitte schreibt mir bis Donnerstag, 16. Oktober.\" Friday is the day of the party.",
+					"hr": "\"Bitte schreibt mir bis Donnerstag, 16. Oktober.\" Petak je dan zabave."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0008",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Neues vom Sportclub Grün-Weiß\n\nLiebe Freundinnen und Freunde vom Club,\n\nder Sommer kommt! Ab 1. Mai spielen wir wieder Fußball im Stadtpark. Der Platz ist jeden Tag von 8 bis 21 Uhr frei.\n\nNeu: Wir haben jetzt einen Fußballkurs für Kinder von 6 bis 10 Jahren. Er ist jeden Dienstag von 16 bis 17 Uhr. Der Lehrer heißt Tobias Wagner. Der Kurs kostet 20 Euro im Monat.\n\nAm Sonntag, 25. Mai, feiern wir unser Sommerfest. Es gibt Wurst, Salat, Kuchen und Getränke. Um 15 Uhr spielen die Kinder gegen die Eltern.\n\nUnd noch eine Bitte: Die Duschen im Club sind im Moment nicht in Ordnung. Bitte duschen Sie zu Hause. Ab Juni kann man wieder im Club duschen.\n\nBis bald im Park!\nIhr Sportclub Grün-Weiß"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0008-1",
+				"stem": "Ab wann spielt der Club wieder im Park Fußball?",
+				"choices": [
+					"ab 1. Mai",
+					"ab 25. Mai",
+					"ab Juni"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Ab 1. Mai spielen wir wieder Fußball im Stadtpark.\"",
+					"hr": "\"Ab 1. Mai spielen wir wieder Fußball im Stadtpark.\""
+				}
+			},
+			{
+				"id": "a1-medium-text-0008-2",
+				"stem": "Der neue Kurs für Kinder ist …",
+				"choices": [
+					"am Sonntag.",
+					"am Dienstag.",
+					"jeden Tag."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Er ist jeden Dienstag von 16 bis 17 Uhr.\" Sunday 25 May is the summer party.",
+					"hr": "\"Er ist jeden Dienstag von 16 bis 17 Uhr.\" U nedjelju 25. svibnja je ljetna proslava."
+				}
+			},
+			{
+				"id": "a1-medium-text-0008-3",
+				"stem": "Was passiert am 25. Mai um 15 Uhr?",
+				"choices": [
+					"Der Kurs für Kinder beginnt.",
+					"Man kann wieder im Club duschen.",
+					"Die Kinder spielen gegen die Eltern."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Um 15 Uhr spielen die Kinder gegen die Eltern.\"",
+					"hr": "\"Um 15 Uhr spielen die Kinder gegen die Eltern.\""
+				}
+			},
+			{
+				"id": "a1-medium-text-0008-4",
+				"stem": "Warum sollen die Leute zu Hause duschen?",
+				"choices": [
+					"Die Duschen sind nicht in Ordnung.",
+					"Das Wasser im Club ist kalt.",
+					"Der Club ist am Abend zu."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Die Duschen im Club sind im Moment nicht in Ordnung.\"",
+					"hr": "\"Die Duschen im Club sind im Moment nicht in Ordnung.\""
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0009",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Meine Woche\n\nDiese Woche hatte ich viel zu tun. Von Montag bis Donnerstag habe ich im Supermarkt gearbeitet, immer von 7 bis 13 Uhr. Am Nachmittag bin ich dann in den Deutschkurs gegangen.\n\nAm Dienstag hatte ich nach dem Kurs einen Termin beim Arzt. Ich hatte oft Kopfschmerzen. Der Arzt sagt, ich brauche eine Brille! Am Donnerstag habe ich die Brille gekauft. Sie ist blau und hat 120 Euro gekostet.\n\nAm Freitag hatte ich frei. Ich habe lange mit meiner Schwester Leila telefoniert. Sie wohnt in Wien und studiert dort. Am Samstag hatte mein Sohn Karim Geburtstag. Er ist jetzt sieben. Wir waren mit fünf Kindern im Schwimmbad, das war toll. Am Sonntag habe ich nur geschlafen und gelesen – mit meiner neuen Brille!\n\nFatima"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0009-1",
+				"stem": "Wann arbeitet Fatima im Supermarkt?",
+				"choices": [
+					"am Freitag und Samstag",
+					"am Nachmittag",
+					"von 7 bis 13 Uhr"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Von Montag bis Donnerstag habe ich im Supermarkt gearbeitet, immer von 7 bis 13 Uhr.\" In the afternoon she goes to her course.",
+					"hr": "\"Von Montag bis Donnerstag habe ich im Supermarkt gearbeitet, immer von 7 bis 13 Uhr.\" Poslijepodne ide na tečaj."
+				}
+			},
+			{
+				"id": "a1-medium-text-0009-2",
+				"stem": "Warum war Fatima beim Arzt?",
+				"choices": [
+					"Sie hatte oft Kopfschmerzen.",
+					"Ihr Sohn war krank.",
+					"Sie wollte eine Brille kaufen."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Ich hatte oft Kopfschmerzen.\" Only the doctor told her she needs glasses.",
+					"hr": "\"Ich hatte oft Kopfschmerzen.\" Tek joj je liječnik rekao da treba naočale."
+				}
+			},
+			{
+				"id": "a1-medium-text-0009-3",
+				"stem": "Was hat Fatima am Freitag gemacht?",
+				"choices": [
+					"Sie hat eine Brille gekauft.",
+					"Sie ist ins Schwimmbad gegangen.",
+					"Sie hat mit ihrer Schwester telefoniert."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Am Freitag hatte ich frei. Ich habe lange mit meiner Schwester Leila telefoniert.\" She bought the glasses on Thursday.",
+					"hr": "\"Am Freitag hatte ich frei. Ich habe lange mit meiner Schwester Leila telefoniert.\" Naočale je kupila u četvrtak."
+				}
+			},
+			{
+				"id": "a1-medium-text-0009-4",
+				"stem": "Karim …",
+				"choices": [
+					"wohnt in Wien.",
+					"ist jetzt sieben Jahre alt.",
+					"hat eine neue Brille."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Am Samstag hatte mein Sohn Karim Geburtstag. Er ist jetzt sieben.\" Leila lives in Vienna.",
+					"hr": "\"Am Samstag hatte mein Sohn Karim Geburtstag. Er ist jetzt sieben.\" U Beču živi Leila."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0010",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo Jonas,\n\nviele Grüße von der Ostsee! Ich bin seit Samstag hier, mit meinem Mann Piotr und unserer Tochter Zofia. Wir wohnen in einer Ferienwohnung, nur fünf Minuten vom Meer. Die Wohnung hat einen kleinen Garten, und morgens frühstücken wir dort.\n\nDas Wetter ist leider nicht so gut. Es gibt viel Wind und es ist nicht warm. Ich finde das Wasser zu kalt, aber Zofia schwimmt jeden Tag im Meer. Gestern sind wir mit dem Fahrrad 30 Kilometer gefahren. Das war super, aber heute bin ich sehr müde! Am Abend essen wir oft im Garten und spielen Karten.\n\nAm Montag fahren wir mit dem Auto nach Hause. Wie geht es dir? Vielen Dank für deine Hilfe mit unseren Blumen!\n\nLiebe Grüße\nKatarzyna"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0010-1",
+				"stem": "Wo wohnt die Familie im Urlaub?",
+				"choices": [
+					"bei Freunden",
+					"in einem Hotel",
+					"in einer Ferienwohnung"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Wir wohnen in einer Ferienwohnung, nur fünf Minuten vom Meer.\"",
+					"hr": "\"Wir wohnen in einer Ferienwohnung, nur fünf Minuten vom Meer.\" (Stanuju u apartmanu za odmor.)"
+				}
+			},
+			{
+				"id": "a1-medium-text-0010-2",
+				"stem": "Wie ist das Wetter?",
+				"choices": [
+					"warm und sonnig",
+					"nicht warm und viel Wind",
+					"sehr heiß"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Es gibt viel Wind und es ist nicht warm.\"",
+					"hr": "\"Es gibt viel Wind und es ist nicht warm.\""
+				}
+			},
+			{
+				"id": "a1-medium-text-0010-3",
+				"stem": "Was hat die Familie gestern gemacht?",
+				"choices": [
+					"Sie ist Fahrrad gefahren.",
+					"Sie ist nach Hause gefahren.",
+					"Sie hat Blumen gekauft."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Gestern sind wir mit dem Fahrrad 30 Kilometer gefahren.\" They go home on Monday.",
+					"hr": "\"Gestern sind wir mit dem Fahrrad 30 Kilometer gefahren.\" Kući putuju u ponedjeljak."
+				}
+			},
+			{
+				"id": "a1-medium-text-0010-4",
+				"stem": "Wann fährt die Familie nach Hause?",
+				"choices": [
+					"am Samstag",
+					"heute Abend",
+					"am Montag"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Am Montag fahren wir mit dem Auto nach Hause.\" They arrived on Saturday.",
+					"hr": "\"Am Montag fahren wir mit dem Auto nach Hause.\" Stigli su u subotu."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0011",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Anna,\n\nleider kann ich bis Donnerstag nicht ins Büro kommen. Mein Sohn Emir ist krank. Er hat Fieber und Halsschmerzen. Gestern waren wir beim Arzt. Emir darf bis Donnerstag nicht in den Kindergarten gehen. Ich muss also zu Hause bleiben. Am Freitag bin ich wieder da.\n\nKannst du mir bitte helfen? Um 10 Uhr ruft Frau Lange an. Bitte sag ihr, ich rufe sie am Freitag an. Und am Donnerstag um 14 Uhr haben wir einen Termin mit Herrn Weber. Kannst du ohne mich zu dem Termin gehen? Alle Informationen für Herrn Weber sind im Schrank in meinem Büro, oben rechts.\n\nMein Handy ist an. Du kannst mich gern anrufen, aber bitte nicht zwischen 13 und 15 Uhr. Dann schläft Emir.\n\nVielen Dank und liebe Grüße\nKerem"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0011-1",
+				"stem": "Warum kommt Kerem nicht ins Büro?",
+				"choices": [
+					"Er ist selbst krank.",
+					"Sein Sohn ist krank.",
+					"Seine Frau ist krank."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Mein Sohn Emir ist krank.\" Emir may not go to kindergarten until Thursday, so Kerem stays at home with him.",
+					"hr": "\"Mein Sohn Emir ist krank.\" Emir ne smije ići u vrtić do četvrtka, pa Kerem ostaje kod kuće s njim."
+				}
+			},
+			{
+				"id": "a1-medium-text-0011-2",
+				"stem": "Was soll Anna Frau Lange sagen?",
+				"choices": [
+					"Der Termin ist am Donnerstag.",
+					"Kerem kommt um 10 Uhr.",
+					"Kerem ruft sie am Freitag an."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Bitte sag ihr, ich rufe sie am Freitag an.\" The Thursday appointment is with Mr Weber.",
+					"hr": "\"Bitte sag ihr, ich rufe sie am Freitag an.\" Termin u četvrtak je s gospodinom Weberom."
+				}
+			},
+			{
+				"id": "a1-medium-text-0011-3",
+				"stem": "Wo sind die Informationen für Herrn Weber?",
+				"choices": [
+					"auf Kerems Tisch",
+					"im Schrank in Kerems Büro",
+					"bei Frau Lange"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Alle Informationen für Herrn Weber sind im Schrank in meinem Büro, oben rechts.\"",
+					"hr": "\"Alle Informationen für Herrn Weber sind im Schrank in meinem Büro, oben rechts.\" (u ormaru u njegovu uredu)"
+				}
+			},
+			{
+				"id": "a1-medium-text-0011-4",
+				"stem": "Anna kann Kerem anrufen, aber …",
+				"choices": [
+					"nicht zwischen 13 und 15 Uhr.",
+					"nur am Freitag.",
+					"nicht vor 10 Uhr."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Du kannst mich gern anrufen, aber bitte nicht zwischen 13 und 15 Uhr. Dann schläft Emir.\"",
+					"hr": "\"Du kannst mich gern anrufen, aber bitte nicht zwischen 13 und 15 Uhr. Dann schläft Emir.\" (Tada Emir spava.)"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0012",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Nachbarinnen und Nachbarn im Haus Bergstraße 21,\n\nam Mittwoch, 9. April, gibt es von 8 bis 12 Uhr kein warmes Wasser im Haus. Kaltes Wasser gibt es wie immer. Bitte duschen Sie am Dienstagabend oder am Mittwochnachmittag.\n\nAm Samstag, 12. April, machen wir zusammen den Garten schön. Wir beginnen um 10 Uhr. Bitte kommen Sie in alter Kleidung. Mittags gibt es Suppe und Brot für alle. Familie Öztürk bringt Kaffee und Kuchen. Auch die Kinder können gern helfen!\n\nNoch eine Bitte: Die Fahrräder sollen nicht im Haus neben der Tür stehen. Dort ist kein Platz. Bitte stellen Sie Ihr Fahrrad hinter das Haus.\n\nHaben Sie Fragen? Ich wohne unten links. Sie können mich auch anrufen: 0711 482913.\n\nFreundliche Grüße\nIngrid Hahn"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0012-1",
+				"stem": "Was gibt es am 9. April von 8 bis 12 Uhr nicht?",
+				"choices": [
+					"kaltes Wasser",
+					"warmes Wasser",
+					"Internet"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Am Mittwoch, 9. April, gibt es von 8 bis 12 Uhr kein warmes Wasser im Haus. Kaltes Wasser gibt es wie immer.\"",
+					"hr": "\"Am Mittwoch, 9. April, gibt es von 8 bis 12 Uhr kein warmes Wasser im Haus. Kaltes Wasser gibt es wie immer.\""
+				}
+			},
+			{
+				"id": "a1-medium-text-0012-2",
+				"stem": "Was machen die Nachbarn am 12. April?",
+				"choices": [
+					"Sie duschen alle am Nachmittag.",
+					"Sie trinken bei Familie Öztürk Kaffee.",
+					"Sie arbeiten zusammen im Garten."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Am Samstag, 12. April, machen wir zusammen den Garten schön.\" The Öztürk family brings coffee to the garden.",
+					"hr": "\"Am Samstag, 12. April, machen wir zusammen den Garten schön.\" Obitelj Öztürk donosi kavu u vrt."
+				}
+			},
+			{
+				"id": "a1-medium-text-0012-3",
+				"stem": "Was sollen die Nachbarn im Garten tragen?",
+				"choices": [
+					"alte Kleidung",
+					"neue Hosen",
+					"eine Jacke"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Bitte kommen Sie in alter Kleidung.\"",
+					"hr": "\"Bitte kommen Sie in alter Kleidung.\""
+				}
+			},
+			{
+				"id": "a1-medium-text-0012-4",
+				"stem": "Wo sollen die Fahrräder stehen?",
+				"choices": [
+					"im Haus neben der Tür",
+					"vor dem Haus",
+					"hinter dem Haus"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Bitte stellen Sie Ihr Fahrrad hinter das Haus.\" Next to the door inside there is no room.",
+					"hr": "\"Bitte stellen Sie Ihr Fahrrad hinter das Haus.\" Unutra kraj vrata nema mjesta."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0013",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ein Wochenende im Harz\n\nAm Wochenende war ich mit meiner Freundin Hanna im Harz. Wir sind am Freitagnachmittag mit dem Zug von Berlin nach Wernigerode gefahren. Wir waren drei Stunden im Zug. Unser Hotel war klein und alt, aber sehr schön und warm.\n\nAm Samstag hat es den ganzen Tag geschneit. Aber wir sind vier Stunden im Schnee gelaufen. Mittags haben wir in einem kleinen Restaurant Kartoffelsuppe gegessen. Am Abend waren wir sehr müde und sind schon um zehn Uhr ins Bett gegangen.\n\nAm Sonntag war das Wetter super: Die Sonne hat geschienen! Wir sind mit einer alten Bahn auf den Brocken gefahren. Das ist ein Berg mit 1141 Metern. Oben war es sehr kalt, aber wir konnten sehr weit sehen. Um 17 Uhr sind wir wieder nach Berlin gefahren. Wir kommen bald wieder!\n\nJulia"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0013-1",
+				"stem": "Wie lange waren Julia und Hanna im Zug nach Wernigerode?",
+				"choices": [
+					"zwei Stunden",
+					"drei Stunden",
+					"vier Stunden"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Wir waren drei Stunden im Zug.\" Four hours is how long they walked in the snow.",
+					"hr": "\"Wir waren drei Stunden im Zug.\" Četiri sata su hodale po snijegu."
+				}
+			},
+			{
+				"id": "a1-medium-text-0013-2",
+				"stem": "Wie war das Wetter am Samstag?",
+				"choices": [
+					"Es hat geschneit.",
+					"Es hat geregnet.",
+					"Die Sonne hat geschienen."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Am Samstag hat es den ganzen Tag geschneit.\" The sun shone on Sunday.",
+					"hr": "\"Am Samstag hat es den ganzen Tag geschneit.\" Sunce je sjalo u nedjelju."
+				}
+			},
+			{
+				"id": "a1-medium-text-0013-3",
+				"stem": "Was haben die beiden am Sonntag gemacht?",
+				"choices": [
+					"Sie sind vier Stunden gelaufen.",
+					"Sie haben eine Suppe gekocht.",
+					"Sie sind auf einen Berg gefahren."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Wir sind mit einer alten Bahn auf den Brocken gefahren.\" They walked on Saturday.",
+					"hr": "\"Wir sind mit einer alten Bahn auf den Brocken gefahren.\" Hodale su u subotu."
+				}
+			},
+			{
+				"id": "a1-medium-text-0013-4",
+				"stem": "Der Brocken ist …",
+				"choices": [
+					"ein Berg.",
+					"ein Hotel.",
+					"ein Zug."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Das ist ein Berg mit 1141 Metern.\"",
+					"hr": "\"Das ist ein Berg mit 1141 Metern.\""
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0014",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Neues Café in der Schillerstraße\n\nSeit dem 1. September hat die Schillerstraße ein neues Café: das „Café Giulia“. Es ist das Café von Giulia Romano. Sie ist 34 Jahre alt und kommt aus Neapel in Italien. Vor zehn Jahren ist sie nach Freiburg gekommen. Hier hat sie acht Jahre in einem Restaurant in der Küche gearbeitet.\n\nIn ihrem Café gibt es Kaffee, Tee und Kuchen, aber auch kleine Pizzas und Salate. Den Kuchen macht ihr Mann Felix, jeden Morgen um fünf Uhr. Das Café ist von Dienstag bis Sonntag von 8 bis 18 Uhr für alle da. Am Montag ist es zu. Jeden Freitagabend gibt es Musik aus Italien.\n\n„Viele Gäste sind Studenten“, sagt Giulia, „aber auch alte Leute aus der Straße kommen gern.“ Ein Kaffee kostet 2,50 Euro, ein Stück Kuchen 3 Euro."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0014-1",
+				"stem": "Woher kommt Giulia Romano?",
+				"choices": [
+					"aus Freiburg",
+					"aus Italien",
+					"aus Spanien"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Sie kommt aus Neapel in Italien.\" She has lived in Freiburg for ten years.",
+					"hr": "\"Sie kommt aus Neapel in Italien.\" U Freiburgu živi deset godina."
+				}
+			},
+			{
+				"id": "a1-medium-text-0014-2",
+				"stem": "Wer macht den Kuchen?",
+				"choices": [
+					"Giulia",
+					"Giulias Mutter",
+					"Giulias Mann"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Den Kuchen macht ihr Mann Felix.\"",
+					"hr": "\"Den Kuchen macht ihr Mann Felix.\""
+				}
+			},
+			{
+				"id": "a1-medium-text-0014-3",
+				"stem": "Wann ist das Café zu?",
+				"choices": [
+					"am Montag",
+					"am Freitagabend",
+					"am Sonntag"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Am Montag ist es zu.\" On Friday evening there is music.",
+					"hr": "\"Am Montag ist es zu.\" U petak navečer ima glazbe."
+				}
+			},
+			{
+				"id": "a1-medium-text-0014-4",
+				"stem": "Was gibt es jeden Freitagabend?",
+				"choices": [
+					"Pizza für 2,50 Euro",
+					"Musik aus Italien",
+					"Kuchen für Studenten"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Jeden Freitagabend gibt es Musik aus Italien.\" 2.50 euros is the price of a coffee.",
+					"hr": "\"Jeden Freitagabend gibt es Musik aus Italien.\" Kava košta 2,50 eura."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0015",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Ana,\n\nbald bist du bei uns in Münster! Hier sind ein paar Informationen für dich.\n\nDu kommst am Sonntag, 6. Juli, um 15:40 Uhr am Bahnhof an. Ich hole dich mit dem Auto ab. Ich habe kurze, rote Haare und trage eine grüne Jacke.\n\nDein Zimmer ist oben, neben dem Zimmer von unserer Tochter Mia. Mia ist 16 und spricht ein bisschen Spanisch. Unser Sohn Ben ist 12 und spielt gern Fußball.\n\nFrühstück gibt es bei uns um 7 Uhr, Abendessen um 18:30 Uhr. Mittags isst du in der Sprachschule. Die Schule ist nicht weit: Mit dem Fahrrad brauchst du nur zehn Minuten. Du kannst das Fahrrad von Mia nehmen, sie fährt mit dem Bus.\n\nWir haben auch einen Hund, er heißt Bruno. Hast du ein Problem mit Hunden? Dann schreib uns bitte.\n\nBis bald!\nClaudia Becker"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0015-1",
+				"stem": "Wer holt Ana am Bahnhof ab?",
+				"choices": [
+					"Claudia Becker",
+					"Mia",
+					"Ben"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Claudia writes: \"Ich hole dich mit dem Auto ab.\"",
+					"hr": "Claudia piše: \"Ich hole dich mit dem Auto ab.\""
+				}
+			},
+			{
+				"id": "a1-medium-text-0015-2",
+				"stem": "Mia …",
+				"choices": [
+					"spielt gern Fußball.",
+					"spricht ein bisschen Spanisch.",
+					"ist 12 Jahre alt."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Mia ist 16 und spricht ein bisschen Spanisch.\" Ben is 12 and plays football.",
+					"hr": "\"Mia ist 16 und spricht ein bisschen Spanisch.\" Ben ima 12 godina i igra nogomet."
+				}
+			},
+			{
+				"id": "a1-medium-text-0015-3",
+				"stem": "Wo isst Ana mittags?",
+				"choices": [
+					"bei Familie Becker",
+					"im Restaurant",
+					"in der Sprachschule"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Mittags isst du in der Sprachschule.\" Breakfast and dinner are at the family's home.",
+					"hr": "\"Mittags isst du in der Sprachschule.\" Doručak i večera su kod obitelji."
+				}
+			},
+			{
+				"id": "a1-medium-text-0015-4",
+				"stem": "Womit braucht Ana nur zehn Minuten zur Schule?",
+				"choices": [
+					"mit dem Fahrrad",
+					"mit dem Auto",
+					"mit dem Bus"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Mit dem Fahrrad brauchst du nur zehn Minuten. Du kannst das Fahrrad von Mia nehmen.\" Mia takes the bus.",
+					"hr": "\"Mit dem Fahrrad brauchst du nur zehn Minuten. Du kannst das Fahrrad von Mia nehmen.\" Mia ide autobusom."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0016",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Willkommen im Hotel Lindenhof!\n\nHier finden Sie wichtige Informationen für Ihre Zeit bei uns.\n\nFrühstück: Das Frühstück ist unten im Restaurant. Von Montag bis Freitag gibt es Frühstück von 6:30 bis 10 Uhr, am Samstag und Sonntag von 7:30 bis 11 Uhr.\n\nFahrräder: An der Rezeption bekommen Sie Fahrräder. Ein Fahrrad kostet 12 Euro am Tag, ein Fahrrad für Kinder 6 Euro.\n\nSchlüssel: Wenn Sie nach Hause fahren, bringen Sie bitte den Schlüssel bis 11 Uhr an die Rezeption.\n\nStadt: Jeden Mittwoch fährt um 9 Uhr ein Bus vom Hotel zum Museum und in die Stadt. Der Bus kommt um 14 Uhr zurück. Das Ticket kostet 8 Euro.\n\nHaben Sie Fragen? Rufen Sie die Rezeption an, Telefon 9. Wir sind Tag und Nacht für Sie da.\n\nIhr Team vom Hotel Lindenhof"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0016-1",
+				"stem": "Wann gibt es am Sonntag Frühstück?",
+				"choices": [
+					"von 6:30 bis 10 Uhr",
+					"von 7:30 bis 11 Uhr",
+					"um 9 Uhr"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Am Samstag und Sonntag von 7:30 bis 11 Uhr.\" 6:30 to 10 is for weekdays.",
+					"hr": "\"Am Samstag und Sonntag von 7:30 bis 11 Uhr.\" Od 6:30 do 10 je radnim danom."
+				}
+			},
+			{
+				"id": "a1-medium-text-0016-2",
+				"stem": "Was kostet ein Fahrrad für Erwachsene?",
+				"choices": [
+					"12 Euro am Tag",
+					"8 Euro am Tag",
+					"6 Euro am Tag"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Ein Fahrrad kostet 12 Euro am Tag.\" 6 euros is for a children's bike, and 8 euros is the bus ticket.",
+					"hr": "\"Ein Fahrrad kostet 12 Euro am Tag.\" 6 eura je za dječji bicikl, a 8 eura košta karta za autobus."
+				}
+			},
+			{
+				"id": "a1-medium-text-0016-3",
+				"stem": "Wenn man nach Hause fährt, bringt man den Schlüssel …",
+				"choices": [
+					"bis 10 Uhr an die Rezeption.",
+					"um 9 Uhr zum Bus.",
+					"bis 11 Uhr an die Rezeption."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Bringen Sie bitte den Schlüssel bis 11 Uhr an die Rezeption.\"",
+					"hr": "\"Bringen Sie bitte den Schlüssel bis 11 Uhr an die Rezeption.\""
+				}
+			},
+			{
+				"id": "a1-medium-text-0016-4",
+				"stem": "Was gibt es jeden Mittwoch?",
+				"choices": [
+					"Fahrräder für 12 Euro",
+					"ein Frühstück im Garten",
+					"einen Bus zum Museum"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Jeden Mittwoch fährt um 9 Uhr ein Bus vom Hotel zum Museum und in die Stadt.\"",
+					"hr": "\"Jeden Mittwoch fährt um 9 Uhr ein Bus vom Hotel zum Museum und in die Stadt.\""
+				}
+			}
+		]
+	}
+]

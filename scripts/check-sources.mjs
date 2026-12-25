@@ -70,6 +70,7 @@
 //   s. the English packs (ENGLISH_PACKS): rule l for "language": "en" (docs/sources.md, "English"); an English pack
 //      with English definitions states no "glossLanguage", as every English meaning pack.
 //   t. the French packs (FRENCH_PACKS): rule l for "language": "fr" (docs/sources.md, "French").
+//   u. the Italian packs (ITALIAN_PACKS): rule l for "language": "it" (docs/sources.md, "Italian").
 //
 // Exit code 0 when everything agrees, 1 with one message per problem.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -129,6 +130,15 @@ export const PROJECT_PACKS = [
 	'ru-culture',
 	'lt-culture',
 	'ms-culture',
+	'ja-phrasebook',
+	'zh-phrasebook',
+	'es-phrasebook',
+	'de-phrasebook',
+	'ko-phrasebook',
+	'pt-phrasebook',
+	'ru-phrasebook',
+	'lt-phrasebook',
+	'ms-phrasebook',
 	'ja-exam-n1',
 	'ja-exam-n2',
 	'ja-exam-n3',
@@ -140,6 +150,12 @@ export const PROJECT_PACKS = [
 	'zh-exam-hsk4',
 	'zh-exam-hsk5',
 	'zh-exam-hsk6',
+	'de-exam-a1',
+	'de-exam-a2',
+	'de-exam-b1',
+	'de-exam-b2',
+	'ko-exam-topik1',
+	'ko-exam-topik2',
 	'ru-course',
 	'de-course',
 	'pt-course',
@@ -495,6 +511,7 @@ export const RUSSIAN_PACKS = {
 	'ru-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY-SA 4.0' },
 	'ru-course': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ru-travel': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ru-phrasebook': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ru-culture': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ru-decks': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'commons-audio-ru': { kind: 'local', gloss: 'en', licence: 'per file' }
@@ -556,6 +573,7 @@ export const PORTUGUESE_PACKS = {
 	'pt-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY-SA 4.0' },
 	'pt-course': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'pt-travel': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'pt-phrasebook': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'pt-culture': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'pt-paperwork': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'pt-decks': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
@@ -581,6 +599,7 @@ export const SPANISH_PACKS = {
 	'es-decks': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'es-course': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'es-travel': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'es-phrasebook': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'es-culture': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' }
 };
 
@@ -594,6 +613,7 @@ export const MALAY_PACKS = {
 	'ms-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ms-course': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ms-travel': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ms-phrasebook': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ms-culture': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ms-en-ai': { kind: 'meanings', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ms-sentences-tatoeba-en': { kind: 'sentences', gloss: 'en', licence: 'CC BY 2.0 FR' }
@@ -625,8 +645,11 @@ export const KOREAN_PACKS = {
 	'ko-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY-SA 4.0' },
 	'ko-course': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ko-travel': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ko-phrasebook': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ko-culture': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ko-decks': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ko-exam-topik1': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ko-exam-topik2': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'commons-audio-ko': { kind: 'local', gloss: 'en', licence: 'per file' }
 };
 
@@ -653,6 +676,7 @@ export const LITHUANIAN_PACKS = {
 	'lt-decks': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'lt-course': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'lt-travel': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'lt-phrasebook': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'lt-culture': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' }
 };
 
@@ -690,7 +714,21 @@ export const FRENCH_PACKS = {
 	'dewiktionary-fr-de': { kind: 'meanings', gloss: 'de', licence: 'CC BY-SA 4.0' }
 };
 
-/** The languages whose packs follow the one-pair rule, each with its table (rules l, m, n, o, p, q, s and t). */
+/** The Italian packs (rule u): built by server/tools/romancepacks --language it (docs/sources.md, "Italian"). */
+export const ITALIAN_PACKS = {
+	'it-words': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'it-forms': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'enwiktionary-it-en': { kind: 'meanings', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'dewiktionary-it-de': { kind: 'meanings', gloss: 'de', licence: 'CC BY-SA 4.0' },
+	'it-frequency': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'it-levels': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'it-sentences-tatoeba-en': { kind: 'sentences', gloss: 'en', licence: 'CC BY 2.0 FR' },
+	'it-sentences-tatoeba-de': { kind: 'sentences', gloss: 'de', licence: 'CC BY 2.0 FR' },
+	'it-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'it-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY-SA 4.0' }
+};
+
+/** The languages whose packs follow the one-pair rule, each with its table (rules l, m, n, o, p, q, s, t and u). */
 const ONE_PAIR_LANGUAGES = [
 	{ lang: 'ru', name: 'Russian', table: RUSSIAN_PACKS, tableName: 'RUSSIAN_PACKS', section: 'Russian' },
 	{
@@ -711,7 +749,8 @@ const ONE_PAIR_LANGUAGES = [
 		section: 'Lithuanian (#206)'
 	},
 	{ lang: 'en', name: 'English', table: ENGLISH_PACKS, tableName: 'ENGLISH_PACKS', section: 'English' },
-	{ lang: 'fr', name: 'French', table: FRENCH_PACKS, tableName: 'FRENCH_PACKS', section: 'French' }
+	{ lang: 'fr', name: 'French', table: FRENCH_PACKS, tableName: 'FRENCH_PACKS', section: 'French' },
+	{ lang: 'it', name: 'Italian', table: ITALIAN_PACKS, tableName: 'ITALIAN_PACKS', section: 'Italian' }
 ];
 
 /**
@@ -1062,7 +1101,8 @@ export function checkSources(root) {
 		...Object.keys(SPANISH_PACKS),
 		...Object.keys(LITHUANIAN_PACKS),
 		...Object.keys(ENGLISH_PACKS),
-		...Object.keys(FRENCH_PACKS)
+		...Object.keys(FRENCH_PACKS),
+		...Object.keys(ITALIAN_PACKS)
 	]);
 	const manifests = new Map(); // manifest id -> [dir, manifest] (plugins/data), for rule l
 

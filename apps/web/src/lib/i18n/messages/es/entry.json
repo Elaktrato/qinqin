@@ -347,6 +347,7 @@
 	"entry.translation.saveFailed": "No se pudo guardar la traducción.",
 	"entry.translation.tooLong": "Una traducción puede tener como máximo {max} caracteres.",
 	"entry.word.ipaUS": "pronunciación estadounidense: <word>{ipa}</word>",
+	"entry.word.spelling.for": "en lugar de <word>{word}</word>",
 	"entry.word.spelling.inBritain": "en el Reino Unido: <word>{word}</word>",
 	"entry.word.spelling.inSpain": "en España: <word>{word}</word>",
 	"entry.word.variety.americanSpelling": "grafía estadounidense",
@@ -354,6 +355,8 @@
 	"entry.word.variety.latinAmericanSpelling": "grafía hispanoamericana",
 	"entry.word.variety.northAmerica": "Norteamérica",
 	"entry.word.variety.oldSpelling": "grafía antigua",
+	"entry.word.variety.regional": "regional",
+	"entry.word.variety.regionalSpelling": "forma regional",
 	"entry.wordsWith.hanjaLabel": "Palabras que se escriben con {char} en hanja",
 	"entry.wordsWith.label": "Palabras que empiezan por {char}",
 	"entry.wordsWith.title": "Palabras"

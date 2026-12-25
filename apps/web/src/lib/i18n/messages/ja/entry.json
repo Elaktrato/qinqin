@@ -385,6 +385,7 @@
 	"entry.word.partner.perfective": "完了体：",
 	"entry.word.pluralOnly": "複数のみ",
 	"entry.word.singularOnly": "単数のみ",
+	"entry.word.spelling.for": "対応する語：<word>{word}</word>",
 	"entry.word.spelling.inBritain": "イギリスでは：<word>{word}</word>",
 	"entry.word.spelling.inPortugal": "ポルトガルでは：<word>{word}</word>",
 	"entry.word.spelling.inSpain": "スペインでは：<word>{word}</word>",
@@ -400,6 +401,8 @@
 	"entry.word.variety.oldSpelling": "旧綴り",
 	"entry.word.variety.otherSpelling": "別の綴り",
 	"entry.word.variety.pre1990": "1990年正書法協定前の綴り",
+	"entry.word.variety.regional": "地域語",
+	"entry.word.variety.regionalSpelling": "地域形",
 	"entry.wordsWith.hanjaLabel": "漢字表記に{char}を含む単語",
 	"entry.wordsWith.label": "{char}で始まる単語",
 	"entry.wordsWith.title": "単語"

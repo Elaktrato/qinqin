@@ -1044,6 +1044,14 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/phrasebooks",
+		"access": "public"
+	},
+	{
+		"pattern": "GET /api/phrasebooks/{id}",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/pitch-packs",
 		"access": "public"
 	},
@@ -1917,6 +1925,10 @@
 	},
 	{
 		"pattern": "POST /api/reader/comprehension/judge",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/reader/explain",
 		"access": "user"
 	},
 	{

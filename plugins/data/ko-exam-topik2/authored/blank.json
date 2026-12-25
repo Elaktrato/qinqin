@@ -1,0 +1,177 @@
+[
+ {
+  "id": "topik2-blank-0001",
+  "section": "reading",
+  "type": "blank",
+  "stem": "출근 시간에 승객이 한꺼번에 （　　） 열차를 두 대나 그냥 보내야 했다.",
+  "choices": [
+   "몰리도록",
+   "몰리는 바람에",
+   "몰리더라도",
+   "몰리려고"
+  ],
+  "answer": 1,
+  "explanation": {
+   "en": "-는 바람에 gives an unexpected cause that led to a bad result (having to let two trains go). -도록 (purpose/extent) and -려고 (intention) do not fit a crowd causing this, and -더라도 (even if) contradicts the result."
+  }
+ },
+ {
+  "id": "topik2-blank-0002",
+  "section": "reading",
+  "type": "blank",
+  "stem": "손님을 맞을 음식을 （　　） 하루 종일 휴대폰을 확인하지 못했다.",
+  "choices": [
+   "준비하느라고",
+   "준비하더니",
+   "준비할수록",
+   "준비하는 대신"
+  ],
+  "answer": 0,
+  "explanation": {
+   "en": "-느라고 says that being busy with one activity kept you from doing something else (checking the phone). -는 대신 (instead of) and -ㄹ수록 (the more) do not explain why something could not be done."
+  },
+  "tests": {
+   "grammar": "ko-grammar:l4-neurago"
+  }
+ },
+ {
+  "id": "topik2-blank-0003",
+  "section": "reading",
+  "type": "blank",
+  "stem": "이 가계부 앱은 지출 내역을 자동으로 （　　） 지난달과 비교한 그래프도 보여 준다.",
+  "choices": [
+   "정리해 주더라도",
+   "정리해 주느라고",
+   "정리해 줄 뿐만 아니라",
+   "정리해 주려다가"
+  ],
+  "answer": 2,
+  "explanation": {
+   "en": "-(으)ㄹ 뿐만 아니라 adds a second merit to a first one, matching 그래프도 ('also'). -더라도 (even if) and -느라고 (busy doing) make no sense between two features of the app."
+  },
+  "tests": {
+   "grammar": "ko-grammar:l4-ppunman"
+  }
+ },
+ {
+  "id": "topik2-blank-0004",
+  "section": "reading",
+  "type": "blank",
+  "stem": "주문하신 상품이 창고에 （　　） 바로 보내 드리겠습니다.",
+  "choices": [
+   "들어오더니",
+   "들어오느라고",
+   "들어오는 바람에",
+   "들어오는 대로"
+  ],
+  "answer": 3,
+  "explanation": {
+   "en": "-는 대로 means 'as soon as', fitting a promise to ship once stock arrives (바로). -더니 reports a past observation and -는 바람에 an unexpected cause, and neither can lead into a promise."
+  },
+  "tests": {
+   "grammar": "ko-grammar:l4-neun-daero"
+  }
+ },
+ {
+  "id": "topik2-blank-0005",
+  "section": "reading",
+  "type": "blank",
+  "stem": "약병은 아이들의 손이 （　　） 높은 곳에 보관해야 한다.",
+  "choices": [
+   "닿지 않았더니",
+   "닿지 않도록",
+   "닿지 않더라도",
+   "닿지 않느라고"
+  ],
+  "answer": 1,
+  "explanation": {
+   "en": "-도록 states the purpose of the action: store medicine high up so that children cannot reach it. -더라도 (even if they cannot reach) reverses the logic."
+  },
+  "tests": {
+   "grammar": "ko-grammar:l4-dorok"
+  }
+ },
+ {
+  "id": "topik2-blank-0006",
+  "section": "reading",
+  "type": "blank",
+  "stem": "퇴근길에 편의점에 자주 （　　） 간식값으로만 한 달에 10만 원 넘게 쓰게 되었다.",
+  "choices": [
+   "들르더라도",
+   "들르는 대신에",
+   "들르자마자",
+   "들르다 보니"
+  ],
+  "answer": 3,
+  "explanation": {
+   "en": "-다 보니 says that repeating an action led to a result one had not expected (-게 되었다). -자마자 (as soon as) describes a single moment, and -는 대신에 (instead of) gives no cause for the result."
+  }
+ },
+ {
+  "id": "topik2-blank-0007",
+  "section": "reading",
+  "type": "blank",
+  "stem": "오래 쓸 가구라면 값이 조금 （　　） 튼튼한 것으로 사는 게 낫다.",
+  "choices": [
+   "비싸더라도",
+   "비싼 덕분에",
+   "비싸길래",
+   "비싸서"
+  ],
+  "answer": 0,
+  "explanation": {
+   "en": "-더라도 concedes a drawback (a higher price) while still advising sturdy furniture. 비싸서 and 비싼 덕분에 would make the high price the reason to buy sturdy furniture, and -길래 gives a past reason for the speaker's own action, not general advice."
+  }
+ },
+ {
+  "id": "topik2-blank-0008",
+  "section": "reading",
+  "type": "blank",
+  "stem": "에어컨 온도를 낮게 （　　） 전기 요금이 더 많이 나온다.",
+  "choices": [
+   "설정하느라고",
+   "설정하려고",
+   "설정할수록",
+   "설정하는 김에"
+  ],
+  "answer": 2,
+  "explanation": {
+   "en": "-(으)ㄹ수록 expresses proportional change and matches 더 ('the lower you set it, the more you pay'). -려고 (intention) and -는 김에 (while at it) do not link a setting to a rising bill."
+  }
+ },
+ {
+  "id": "topik2-blank-0009",
+  "section": "reading",
+  "type": "blank",
+  "stem": "시들던 화분을 햇빛이 잘 드는 창가로 （　　） 잎이 다시 파랗게 살아났다.",
+  "choices": [
+   "옮겼더니",
+   "옮기려면",
+   "옮기더라도",
+   "옮기느라고"
+  ],
+  "answer": 0,
+  "explanation": {
+   "en": "-았/었더니 reports what the speaker did and the result discovered afterwards (the leaves recovered). -더라도 (even if) and -려면 (in order to) do not fit a past cause and its outcome."
+  }
+ },
+ {
+  "id": "topik2-blank-0010",
+  "section": "reading",
+  "type": "blank",
+  "stem": "제가 시장에 가서 장을 보고 （　　） 그동안 거실 청소 좀 해 줄래요?",
+  "choices": [
+   "오느라고",
+   "오는 바람에",
+   "왔더니",
+   "올 테니까"
+  ],
+  "answer": 3,
+  "explanation": {
+   "en": "-(으)ㄹ 테니까 states the speaker's own plan as the basis for a request to the listener. -느라고 and -는 바람에 cannot be followed by a request, and -았더니 reports a past result."
+  },
+  "tests": {
+   "grammar": "ko-grammar:l4-l-tenikka"
+  }
+ }
+]

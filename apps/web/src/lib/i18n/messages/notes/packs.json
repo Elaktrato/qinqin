@@ -53,6 +53,7 @@
 	"packs.type.glyphForms": "Pack type label in Server admin → Packs: packs of historical drawings of characters (#312).",
 	"packs.type.lemmaForms": "Pack type label in Server admin → Packs: form index packs, which list every inflected form of a language with its dictionary form (#716, Russian).",
 	"packs.type.origins": "Admin data pack list: the group of character origin packs.",
+	"packs.type.phrasebook": "Pack type label in Server admin → Packs: phrasebook packs, travel phrases by situation for one study language.",
 	"packs.type.pitch": "Admin data pack list: the group of Japanese pitch-accent packs (which mora the pitch falls after).",
 	"packs.type.speech": "Admin data pack list: the group of speech packs, the Kokoro and Piper models the server speaks with (the natural voice). \"Natural voice\" is a working term; keep it the same as in the natural-voice settings.",
 	"packs.uninstall.decks": "Admin: what happens when a deck pack (#726, theme decks) is uninstalled: its decks leave Ready-made decks; learners' copies are ordinary decks and stay. Keep `qinqin seed` as is.",
@@ -62,6 +63,7 @@
 	"packs.uninstall.glyphForms": "Warning before uninstalling a historical-forms pack (#312); `qinqin seed` is a command, keep it.",
 	"packs.uninstall.lemmaForms": "Admin: what happens when a form index pack is uninstalled (#716). Russian has no other way to find a word's dictionary form, so its lookups stop. Keep `qinqin seed` as is.",
 	"packs.uninstall.origins": "Admin: what happens when a character origin pack is uninstalled. Keep `qinqin seed` as is.",
+	"packs.uninstall.phrasebook": "Admin: what happens when a phrasebook pack is uninstalled: its phrases leave the phrasebook; audio kept on devices stays. Keep `qinqin seed` as is.",
 	"packs.uninstall.pitch": "Admin: what happens when a pitch-accent pack is uninstalled. Keep `qinqin seed` as is.",
 	"packs.uninstall.speech": "Admin: what happens when a speech pack is uninstalled. \"Available to install\" is the admin list the server fetches these packs from; keep its name the same as there.",
 	"packs.upload.title": "Section heading over the pack upload form (Server admin → Packs)."

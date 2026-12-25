@@ -45,6 +45,19 @@ func buildSample(t *testing.T) string {
 	return out
 }
 
+// buildItalianSample builds the Italian sample (no fill extracts: the fill's rules are French's tests').
+func buildItalianSample(t *testing.T) string {
+	t.Helper()
+	out := filepath.Join(t.TempDir(), "packs")
+	var log bytes.Buffer
+	err := run([]string{"build", "--language", "it", "--enwikt", "testdata/enwiktionary-it.jsonl", "--dewikt", "testdata/dewiktionary-it.jsonl",
+		"--version", "kaikki-sample", "--out", out, "--gloss-overrides", ""}, &log)
+	if err != nil {
+		t.Fatalf("build: %v\n%s", err, log.String())
+	}
+	return out
+}
+
 func readEntries[T any](t *testing.T, path string) []T {
 	t.Helper()
 	b, err := os.ReadFile(path)
@@ -74,8 +87,16 @@ func gunzip(t *testing.T, b []byte) []byte {
 // TestGolden: the build of the sample is testdata/golden, file for file (the LICENSE files are the CC BY-SA 4.0
 // text, checked apart; REPORT.md names the sample's SHA-256, which a changed sample changes).
 func TestGolden(t *testing.T) {
-	out := buildSample(t)
-	golden := "testdata/golden"
+	checkGolden(t, buildSample(t), "testdata/golden", french)
+}
+
+// TestGoldenItalian: the build of the Italian sample is testdata/golden-it, the same way.
+func TestGoldenItalian(t *testing.T) {
+	checkGolden(t, buildItalianSample(t), "testdata/golden-it", italian)
+}
+
+func checkGolden(t *testing.T, out, golden string, lg *language) {
+	t.Helper()
 	var files []string
 	err := filepath.WalkDir(out, func(path string, d os.DirEntry, err error) error {
 		if err != nil || d.IsDir() || d.Name() == "LICENSE" {
@@ -122,7 +143,7 @@ func TestGolden(t *testing.T) {
 			t.Errorf("%s differs from the golden file (run with -update after a deliberate change, and read the diff)", rel)
 		}
 	}
-	for _, id := range []string{french.idWords(), french.idMeaningEN(), french.idMeaningDE(), french.idForms()} {
+	for _, id := range []string{lg.idWords(), lg.idMeaningEN(), lg.idMeaningDE(), lg.idForms()} {
 		b, err := os.ReadFile(filepath.Join(out, id, "LICENSE"))
 		if err != nil || !strings.Contains(string(b), "Attribution-ShareAlike 4.0 International") {
 			t.Errorf("%s/LICENSE: %v", id, err)

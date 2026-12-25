@@ -321,6 +321,8 @@ var maintenanceClasses = map[string]maintClass{
 	"GET /api/exam-packs":                                   mRead,
 	"GET /api/exam-packs/{id}":                              mRead,
 	"POST /api/exam-packs/words":                            mRead, // resolves the words sent
+	"GET /api/phrasebooks":                                  mRead,
+	"GET /api/phrasebooks/{id}":                             mRead,
 	"GET /api/grammar":                                      mRead,
 	"GET /api/grammar/{pack}/{lesson}":                      mRead,
 	"GET /api/audio/entries/{id}":                           mRead,
@@ -417,6 +419,7 @@ var maintenanceClasses = map[string]maintClass{
 	"POST /api/translation/prompts/ai":                      mWrite,
 	"POST /api/reader/comprehension":                        mWrite, // an AI call writes its usage row (#235)
 	"POST /api/reader/comprehension/judge":                  mWrite,
+	"POST /api/reader/explain":                              mWrite, // an AI call writes its usage row and the saved answer
 	"POST /api/weekly/coach":                                mWrite, // an AI call writes its usage row
 	"POST /api/exams/tutor":                                 mWrite, // an AI call writes its usage row
 	"POST /api/reader/story":                                mWrite, // an AI call and a new book

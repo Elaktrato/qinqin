@@ -110,6 +110,22 @@
 			stroke-width="1"
 			vector-effect="non-scaling-stroke"
 		/>
+	{:else if kind === 'fr'}
+		<!-- France: blue, white and red bands of equal width, and a thin outline so the white band shows on white. -->
+		<rect width="10" height="20" fill="#000091" />
+		<rect x="10" width="10" height="20" fill="#ffffff" />
+		<rect x="20" width="10" height="20" fill="#e1000f" />
+		<rect
+			x="0.5"
+			y="0.5"
+			width="29"
+			height="19"
+			fill="none"
+			stroke="#000"
+			stroke-opacity="0.35"
+			stroke-width="1"
+			vector-effect="non-scaling-stroke"
+		/>
 	{:else if kind === 'kr'}
 		<!-- South Korea (#209): the white field, the red and blue taegeuk on the diagonal and the four black trigrams
 		     (geon ☰ top left, gon ☷ bottom right, gam ☵ top right, ri ☲ bottom left), drawn in the flag's own

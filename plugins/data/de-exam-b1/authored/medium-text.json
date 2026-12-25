@@ -1,0 +1,1122 @@
+[
+	{
+		"id": "b1-medium-text-0001",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Sophie,\n\ndanke für deine lange Nachricht! Entschuldige, dass ich erst jetzt antworte, aber die letzten Wochen waren sehr voll. Seit dem ersten Oktober arbeite ich nämlich in einer Bäckerei in der Altstadt. Mein Arbeitstag beginnt um vier Uhr morgens, deshalb gehe ich meistens schon um neun ins Bett. Am Anfang war das ziemlich schwer für mich, weil ich früher immer bis Mitternacht wach war. Inzwischen habe ich mich aber daran gewöhnt.\n\nDie Arbeit gefällt mir sehr. Mein Chef, Herr Albers, hat mir in der ersten Woche gezeigt, wie man Brezeln formt. Jetzt darf ich sogar allein die Brötchen für die Hotels in der Nähe backen. Nur das Brot macht er noch selbst, denn dafür braucht man viel Erfahrung. Die Kollegen sind nett, und mittags um zwölf habe ich schon Feierabend. Dann habe ich den ganzen Nachmittag frei.\n\nJetzt zu deiner Frage: Ja, ich würde dich gern im Dezember in Leipzig besuchen! Ich habe vom 20. bis zum 27. Dezember Urlaub. Wäre es für dich in Ordnung, wenn ich am 22. komme und drei Nächte bleibe? Ich könnte mit dem Zug fahren, das dauert nur gut zwei Stunden. Natürlich bringe ich dir etwas aus der Bäckerei mit – vielleicht einen Stollen, den ich selbst gebacken habe.\n\nSchreib mir bitte bald, ob das passt.\n\nViele Grüße\nEmre"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0001-1",
+				"stem": "Warum war die neue Arbeit für Emre am Anfang schwer?",
+				"choices": [
+					"Er musste jeden Tag bis Mitternacht arbeiten.",
+					"Er musste sehr früh aufstehen und war das nicht gewohnt.",
+					"Sein Chef hatte keine Zeit, ihm etwas zu zeigen."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "His day starts at four, but before he always stayed up until midnight, so he was not used to getting up so early.",
+					"hr": "Njegov dan počinje u četiri, a prije je uvijek bio budan do ponoći, pa nije bio naviknut tako rano ustajati."
+				}
+			},
+			{
+				"id": "b1-medium-text-0001-2",
+				"stem": "Was macht Emre inzwischen allein?",
+				"choices": [
+					"Er backt das Brot für die Bäckerei.",
+					"Er zeigt neuen Kollegen, wie man Brezeln formt.",
+					"Er backt die Brötchen für die Hotels."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He writes that he may now bake the rolls for the hotels on his own; the bread is still made by his boss.",
+					"hr": "Piše da sada smije sam peći pecivo za hotele; kruh još uvijek peče šef."
+				}
+			},
+			{
+				"id": "b1-medium-text-0001-3",
+				"stem": "Wann hat Emre Feierabend?",
+				"choices": [
+					"Um zwölf Uhr mittags.",
+					"Um vier Uhr nachmittags.",
+					"Um neun Uhr abends."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Mittags um zwölf habe ich schon Feierabend\": he finishes work at noon. Four is when he starts, nine is when he goes to bed.",
+					"hr": "„Mittags um zwölf habe ich schon Feierabend”: završava s poslom u podne. U četiri počinje raditi, a u devet ide spavati."
+				}
+			},
+			{
+				"id": "b1-medium-text-0001-4",
+				"stem": "Was schlägt Emre Sophie vor?",
+				"choices": [
+					"Er möchte vom 20. bis zum 27. Dezember bei ihr bleiben.",
+					"Er möchte ab dem 22. Dezember drei Nächte bei ihr bleiben.",
+					"Sophie soll ihn im Dezember in der Bäckerei besuchen."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "He asks if he may come on the 22nd and stay three nights; the 20th to the 27th is only his holiday.",
+					"hr": "Pita smije li doći 22. i ostati tri noći; od 20. do 27. samo je njegov godišnji odmor."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0002",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Information zum Betriebsausflug\n\nLiebe Kolleginnen und Kollegen,\n\nauch in diesem Jahr möchten wir uns mit einem gemeinsamen Ausflug für Ihre Arbeit bedanken. Er findet am Freitag, dem 13. Juni, statt. An diesem Tag bleibt unser Büro geschlossen, und alle Anrufe werden an einen Notdienst weitergeleitet.\n\nWir treffen uns um 8.30 Uhr auf dem Parkplatz vor dem Haupteingang. Von dort fährt uns ein Reisebus nach Cochem an der Mosel. Die Fahrt dauert ungefähr zwei Stunden. Am Vormittag haben Sie die Wahl: Entweder machen Sie eine Schifffahrt auf der Mosel, oder Sie nehmen an einer Führung durch die Burg teil. Wer nicht gut zu Fuß ist, sollte lieber das Schiff wählen, denn zur Burg muss man zwanzig Minuten bergauf gehen.\n\nUm 13 Uhr essen wir alle zusammen in einem Restaurant am Ufer. Sie können zwischen Fleisch, Fisch und einem vegetarischen Gericht wählen. Bitte geben Sie bei der Anmeldung an, was Sie möchten. Das Essen und die Fahrt bezahlt die Firma, Getränke zahlt jeder selbst.\n\nAm Nachmittag haben Sie frei und können allein durch die Altstadt bummeln. Der Bus fährt um 17 Uhr zurück, wir sind also gegen 19 Uhr wieder hier.\n\nBitte melden Sie sich bis zum 30. Mai im Intranet an. Partnerinnen und Partner können leider nicht mitkommen, weil der Bus nur 50 Plätze hat. Wer an diesem Tag nicht mitfahren kann, sagt bitte Frau Lindner in der Personalabteilung Bescheid.\n\nWir freuen uns auf einen schönen Tag mit Ihnen!\n\nIhre Geschäftsleitung\nMartin Ehlers"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0002-1",
+				"stem": "Was passiert am Tag des Ausflugs im Büro?",
+				"choices": [
+					"Ein Notdienst arbeitet dort bis zum Mittag.",
+					"Es ist zu, und Anrufe gehen an einen Notdienst.",
+					"Einige Kollegen arbeiten am Nachmittag weiter."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The office stays closed that day, and all calls are passed on to an emergency service („an einen Notdienst weitergeleitet“).",
+					"hr": "Ured je toga dana zatvoren, a svi se pozivi preusmjeravaju na dežurnu službu („an einen Notdienst weitergeleitet”)."
+				}
+			},
+			{
+				"id": "b1-medium-text-0002-2",
+				"stem": "Wem empfiehlt die Firma die Schifffahrt?",
+				"choices": [
+					"Allen, die nicht gut laufen können.",
+					"Allen, die sich für alte Burgen interessieren.",
+					"Allen, die kein Fleisch essen möchten."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "People who are not good on their feet („nicht gut zu Fuß“) should choose the boat, because the way to the castle is twenty minutes uphill.",
+					"hr": "Tko teško hoda („nicht gut zu Fuß”), neka izabere brod, jer se do dvorca ide dvadeset minuta uzbrdo."
+				}
+			},
+			{
+				"id": "b1-medium-text-0002-3",
+				"stem": "Was bezahlen die Mitarbeiter selbst?",
+				"choices": [
+					"Das Mittagessen am Ufer.",
+					"Die Busfahrt nach Cochem.",
+					"Ihre Getränke."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The company pays for the meal and the trip; „Getränke zahlt jeder selbst“.",
+					"hr": "Tvrtka plaća ručak i put, a „Getränke zahlt jeder selbst” (pića svatko plaća sam)."
+				}
+			},
+			{
+				"id": "b1-medium-text-0002-4",
+				"stem": "Warum dürfen Partnerinnen und Partner nicht mitfahren?",
+				"choices": [
+					"Im Bus gibt es nicht genug Plätze.",
+					"Das Restaurant ist zu klein.",
+					"Die Firma möchte weniger bezahlen."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Partners cannot come „weil der Bus nur 50 Plätze hat“: there are not enough seats.",
+					"hr": "Partneri ne mogu ići „weil der Bus nur 50 Plätze hat”: u autobusu nema dovoljno mjesta."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0003",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo Jana,\n\nwie geht es dir? Bei uns ist im Moment viel los, denn meine Schwester Mirela heiratet in drei Wochen! Du weißt ja, dass sie seit fünf Jahren mit Stefan zusammen ist. Letztes Jahr im Herbst hat er sie endlich gefragt, und jetzt planen wir alle mit.\n\nDie Hochzeit findet in einem kleinen Dorf in der Nähe von Split statt, wo unsere Großeltern wohnen. Etwa 120 Gäste kommen, die meisten aus Kroatien, aber auch Stefans Familie aus Hamburg. Weil viele seiner Verwandten kein Kroatisch sprechen, soll ich bei der Feier alles übersetzen. Ich bin schon ein bisschen nervös, obwohl ich beide Sprachen gut kann.\n\nAußerdem kümmere ich mich um die Musik. Mirela wollte zuerst eine Band, aber die war viel zu teuer. Deshalb habe ich einen DJ gefunden, der deutsche und kroatische Lieder spielt. Das Kleid hat Mirela schon letzten Monat gekauft, aber es muss noch etwas kürzer gemacht werden.\n\nJetzt habe ich eine Bitte an dich: Könntest du vom 12. bis zum 16. Juni meine Katze füttern? Ich fliege am 12. morgens und komme am 16. abends zurück. Den Schlüssel würde ich dir am Wochenende vorbeibringen. Als Dankeschön bringe ich dir natürlich Olivenöl von meinem Großvater mit – du weißt ja, wie gut das ist!\n\nLiebe Grüße\nIvana"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0003-1",
+				"stem": "Wo findet die Hochzeit statt?",
+				"choices": [
+					"In Hamburg, wo Stefans Familie lebt.",
+					"In dem Dorf, in dem die Großeltern wohnen.",
+					"Mitten in Split in einem großen Hotel."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The wedding is in a small village near Split \"wo unsere Großeltern wohnen\".",
+					"hr": "Vjenčanje je u malom selu blizu Splita, „wo unsere Großeltern wohnen”."
+				}
+			},
+			{
+				"id": "b1-medium-text-0003-2",
+				"stem": "Warum ist Ivana ein bisschen nervös?",
+				"choices": [
+					"Sie soll bei der Feier für die Gäste übersetzen.",
+					"Sie spricht nicht so gut Deutsch wie Kroatisch.",
+					"Sie hat noch keinen DJ für die Feier gefunden."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She has to translate everything for Stefan's relatives; she says she knows both languages well.",
+					"hr": "Mora sve prevoditi Stefanovoj rodbini; kaže da dobro zna oba jezika."
+				}
+			},
+			{
+				"id": "b1-medium-text-0003-3",
+				"stem": "Für die Musik auf der Hochzeit sorgt …",
+				"choices": [
+					"ein DJ mit deutschen und kroatischen Liedern.",
+					"eine Band, die Mirela sich gewünscht hat.",
+					"Stefans Familie aus Hamburg."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The band was too expensive, so Ivana found a DJ who plays German and Croatian songs.",
+					"hr": "Bend je bio preskup, pa je Ivana našla DJ-a koji pušta njemačke i hrvatske pjesme."
+				}
+			},
+			{
+				"id": "b1-medium-text-0003-4",
+				"stem": "Worum bittet Ivana ihre Freundin?",
+				"choices": [
+					"Sie soll sich um Ivanas Katze kümmern.",
+					"Sie soll Ivana zum Flughafen bringen.",
+					"Sie soll das Kleid kürzer machen."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She asks Jana to feed her cat (\"meine Katze füttern\") from 12 to 16 June.",
+					"hr": "Moli Janu da od 12. do 16. lipnja hrani njezinu mačku („meine Katze füttern”)."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0004",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Wandern im Harz – mit Regen und Glück\n\nLetztes Wochenende war ich mit meinem Freund Kemal im Harz. Wir hatten die Reise schon im Frühling geplant: zwei Tage wandern, eine Nacht in einer Hütte und am Sonntag auf den Brocken.\n\nAm Samstagmorgen sind wir mit dem Zug nach Wernigerode gefahren. Der Wetterbericht hatte Sonne versprochen, aber schon nach einer Stunde fing es an zu regnen. Kemal hatte seine Regenjacke zu Hause vergessen, also musste er sich im nächsten Ort eine teure Jacke kaufen. Er war nicht besonders glücklich darüber.\n\nDie Hütte, in der wir übernachtet haben, war einfach, aber gemütlich. Es gab kein WLAN, und das Handy hatte kaum Empfang. Zuerst fand ich das komisch, doch dann haben wir den ganzen Abend mit zwei Wanderern aus den Niederlanden Karten gespielt. Die Wirtin hat uns eine Suppe gekocht, die so gut war, dass Kemal sogar nach dem Rezept gefragt hat.\n\nAm Sonntag war der Himmel endlich blau. Wir sind früh losgegangen, damit wir oben nicht zu viele Leute treffen. Nach drei Stunden standen wir auf dem Gipfel und konnten sehr weit sehen. Für den Rückweg haben wir die alte Dampfbahn genommen, weil unsere Beine schon sehr müde waren.\n\nMein Tipp: Nehmt immer eine Regenjacke mit, egal was der Wetterbericht sagt. Und plant einen Abend ohne Handy – es lohnt sich!\n\nJonas"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0004-1",
+				"stem": "Warum musste Kemal eine Jacke kaufen?",
+				"choices": [
+					"Seine alte Jacke war kaputtgegangen.",
+					"Er hatte seine Regenjacke vergessen.",
+					"Er wollte eine Jacke als Andenken an den Harz."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Kemal hatte seine Regenjacke zu Hause vergessen\", so he had to buy one when it started to rain.",
+					"hr": "„Kemal hatte seine Regenjacke zu Hause vergessen”, pa je morao kupiti jaknu kad je počela kiša."
+				}
+			},
+			{
+				"id": "b1-medium-text-0004-2",
+				"stem": "Was haben die beiden am Abend in der Hütte gemacht?",
+				"choices": [
+					"Sie haben im Internet den Wetterbericht gelesen.",
+					"Sie haben mit anderen Wanderern Karten gespielt.",
+					"Sie haben für die Wirtin eine Suppe gekocht."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "They played cards all evening with two hikers from the Netherlands; there was no WiFi, and the landlady cooked the soup.",
+					"hr": "Cijelu su večer igrali karte s dvojicom planinara iz Nizozemske; interneta nije bilo, a juhu je skuhala vlasnica kolibe."
+				}
+			},
+			{
+				"id": "b1-medium-text-0004-3",
+				"stem": "Warum sind Jonas und Kemal am Sonntag früh losgegangen?",
+				"choices": [
+					"Sie wollten den Zug nach Hause noch erreichen.",
+					"Am Nachmittag sollte es wieder regnen.",
+					"Sie wollten oben nicht so vielen Leuten begegnen."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "They left early \"damit wir oben nicht zu viele Leute treffen\".",
+					"hr": "Krenuli su rano „damit wir oben nicht zu viele Leute treffen”."
+				}
+			},
+			{
+				"id": "b1-medium-text-0004-4",
+				"stem": "Wie sind die beiden vom Brocken zurückgekommen?",
+				"choices": [
+					"Zu Fuß in drei Stunden.",
+					"Mit einer alten Bahn.",
+					"Mit dem Bus bis zum Bahnhof."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Their legs were tired, so they took the old steam train back; the three hours were the way up.",
+					"hr": "Noge su im bile umorne, pa su se vratili starim parnim vlakom; tri sata trajao je uspon."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0005",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo Tim,\n\nhast du am Samstag, den 14. September, schon etwas vor? Ich habe endlich meine Meisterprüfung als Tischler bestanden und möchte das mit meinen besten Freunden feiern – und du gehörst natürlich dazu!\n\nDiesmal feiere ich nicht in einer Bar, sondern in der Hütte meines Onkels am Kranichsee. Sie liegt direkt am Wasser, etwa 50 Kilometer von der Stadt entfernt. Wer Lust hat, kann dort schwimmen oder mit dem Boot meines Onkels auf den See fahren. Am Abend grillen wir, und später machen wir ein Feuer am Ufer.\n\nMit den öffentlichen Verkehrsmitteln ist die Hütte leider schlecht zu erreichen. Der letzte Bus fährt schon um 18 Uhr. Deshalb organisiere ich Fahrgemeinschaften: Giulia und Ben fahren mit dem Auto und haben noch Plätze frei. Sie würden dich um 14 Uhr am Hauptbahnhof abholen. Übernachten kann man in der Hütte, es gibt Platz für zehn Leute. Bring also bitte einen Schlafsack mit.\n\nGeschenke brauche ich wirklich nicht. Wenn du trotzdem etwas mitbringen möchtest, wäre ein Salat oder ein Nachtisch super. Für Fleisch, Gemüse zum Grillen und Getränke sorge ich selbst.\n\nGib mir bitte bis zum 1. September Bescheid, ob du kommst, damit ich genug einkaufen kann. Und falls du jemanden mitbringen willst, ist das auch kein Problem – sag es mir nur vorher.\n\nIch freue mich auf dich!\nLuca"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0005-1",
+				"stem": "Wo feiert Luca seine bestandene Prüfung?",
+				"choices": [
+					"In einer Bar in der Stadt.",
+					"Auf einem Boot auf dem Kranichsee.",
+					"In einer Hütte, die seinem Onkel gehört."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He celebrates \"in der Hütte meines Onkels am Kranichsee\", not in a bar this time.",
+					"hr": "Slavi „in der Hütte meines Onkels am Kranichsee”, ovaj put ne u baru."
+				}
+			},
+			{
+				"id": "b1-medium-text-0005-2",
+				"stem": "Wie soll Tim zur Feier kommen?",
+				"choices": [
+					"Freunde nehmen ihn im Auto mit.",
+					"Er fährt um 18 Uhr mit dem Bus.",
+					"Luca holt ihn am Bahnhof ab."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Giulia and Ben have free seats and would pick him up at 2 pm at the main station; the last bus leaves at 6 pm.",
+					"hr": "Giulia i Ben imaju slobodna mjesta i pokupili bi ga u 14 sati na glavnom kolodvoru; zadnji autobus vozi u 18 sati."
+				}
+			},
+			{
+				"id": "b1-medium-text-0005-3",
+				"stem": "Was soll Tim auf jeden Fall mitnehmen?",
+				"choices": [
+					"Fleisch zum Grillen.",
+					"Ein Geschenk für Luca.",
+					"Einen Schlafsack."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Guests can sleep in the hut, so he asks: \"Bring also bitte einen Schlafsack mit.\" Meat he buys himself, and he wants no presents.",
+					"hr": "Gosti mogu spavati u kolibi, pa moli: „Bring also bitte einen Schlafsack mit.” Meso kupuje sam, a poklone ne želi."
+				}
+			},
+			{
+				"id": "b1-medium-text-0005-4",
+				"stem": "Warum soll Tim bis zum 1. September antworten?",
+				"choices": [
+					"Luca muss wissen, wie viel er einkaufen soll.",
+					"Danach sind keine Plätze im Auto mehr frei.",
+					"Lucas Onkel braucht die Hütte am 1. September."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "He wants an answer by 1 September \"damit ich genug einkaufen kann\".",
+					"hr": "Želi odgovor do 1. rujna „damit ich genug einkaufen kann”."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0006",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Abends ohne Handy – mein Experiment\n\nKennt ihr das? Man will nur kurz die Nachrichten lesen, und plötzlich ist es elf Uhr. Genau so waren meine Abende bis vor Kurzem. Deshalb habe ich im März etwas ausprobiert: Jeden Abend ab 20 Uhr lag mein Handy in einer Schublade im Flur, bis zum nächsten Morgen.\n\nDie ersten Tage waren wirklich seltsam. Ich habe immer wieder in die Tasche gegriffen, obwohl das Handy gar nicht da war. Meine Mutter war am Anfang beleidigt, weil ich ihr abends nicht mehr sofort geantwortet habe. Wir haben dann vereinbart, dass sie mich im Notfall auf dem Festnetz anruft. Das ist im ganzen Monat kein einziges Mal passiert.\n\nWas habe ich mit der freien Zeit gemacht? Zuerst habe ich endlich die drei Bücher gelesen, die seit Weihnachten neben meinem Bett lagen. Dann habe ich angefangen, wieder Gitarre zu spielen. Das hatte ich seit der Schulzeit nicht mehr gemacht. Und ich schlafe viel besser: Früher bin ich oft erst nach Mitternacht eingeschlafen, jetzt meistens schon vor elf.\n\nGanz ohne Probleme war es trotzdem nicht. Einmal habe ich eine Einladung zu einem Konzert zu spät gesehen, und die Karten waren schon weg.\n\nFür die Zukunft habe ich mir vorgenommen, das Experiment weiterzumachen, aber nur von Sonntag bis Donnerstag. Am Freitag und Samstag treffe ich mich oft mit Freunden, und dann möchte ich erreichbar sein.\n\nAgnieszka"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0006-1",
+				"stem": "Warum hat Agnieszka das Experiment gemacht?",
+				"choices": [
+					"Sie hat abends zu viel Zeit am Handy verbracht.",
+					"Ihr Handy war im März kaputt.",
+					"Ihre Mutter wollte, dass sie weniger telefoniert."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She says she often wanted to read the news briefly and suddenly it was eleven o'clock, so she tried evenings without the phone.",
+					"hr": "Kaže da je često htjela samo kratko pročitati vijesti, a odjednom bi bilo jedanaest sati, pa je isprobala večeri bez mobitela."
+				}
+			},
+			{
+				"id": "b1-medium-text-0006-2",
+				"stem": "Wie haben Agnieszka und ihre Mutter das Problem gelöst?",
+				"choices": [
+					"Agnieszka antwortet ihr jeden Abend vor 20 Uhr.",
+					"Die Mutter schreibt ihr nur noch am Wochenende.",
+					"Die Mutter ruft im Notfall auf dem Festnetz an."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "They agreed that her mother calls the landline in an emergency (\"im Notfall auf dem Festnetz\").",
+					"hr": "Dogovorile su se da je majka u hitnom slučaju zove na fiksni telefon („im Notfall auf dem Festnetz”)."
+				}
+			},
+			{
+				"id": "b1-medium-text-0006-3",
+				"stem": "Was hat sich durch das Experiment verändert?",
+				"choices": [
+					"Agnieszka schläft früher ein als vorher.",
+					"Agnieszka hat in der Schule Gitarre gelernt.",
+					"Agnieszka hat drei neue Bücher gekauft."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Before she often fell asleep after midnight, now usually before eleven. The books had been lying by her bed since Christmas.",
+					"hr": "Prije je često zaspala tek iza ponoći, a sada uglavnom prije jedanaest. Knjige su joj ležale kraj kreveta još od Božića."
+				}
+			},
+			{
+				"id": "b1-medium-text-0006-4",
+				"stem": "Was plant Agnieszka für die Zukunft?",
+				"choices": [
+					"Sie macht nur an manchen Abenden weiter.",
+					"Sie hört mit dem Experiment ganz auf.",
+					"Sie lässt ihr Handy auch am Wochenende im Flur."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She will continue only from Sunday to Thursday, because on Friday and Saturday she wants to be reachable for her friends.",
+					"hr": "Nastavit će samo od nedjelje do četvrtka jer petkom i subotom želi biti dostupna prijateljima."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0007",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Frau Becker,\n\nich hoffe, es geht Ihnen und allen im Reisebüro gut! Jetzt bin ich schon seit drei Monaten in unserer neuen Filiale in Rostock, und es wird Zeit, dass ich Ihnen endlich schreibe.\n\nDie Filiale liegt mitten in der Altstadt, nicht weit vom Hafen. Wir sind nur zu viert: Herr Krause, unser Chef, zwei junge Kolleginnen und ich. Weil hier so viele Touristen vorbeikommen, fragen die Leute oft gar nicht nach Reisen ins Ausland, sondern nach Stadtführungen und Ausflügen an die Ostsee. Das war am Anfang ganz neu für mich. Inzwischen begleite ich jeden Samstag eine Gruppe durch die Altstadt, und das macht mir besonders viel Spaß.\n\nEine Wohnung zu finden war leider nicht so einfach. Die ersten sechs Wochen habe ich bei einer Kollegin im Gästezimmer gewohnt. Seit Juli habe ich eine kleine Zweizimmerwohnung, nur zehn Minuten mit dem Fahrrad von der Arbeit entfernt.\n\nNatürlich vermisse ich manchmal unser altes Team und unsere Kaffeepausen am Freitag. Aber was ich bei Ihnen gelernt habe, hilft mir hier jeden Tag: Ich bleibe ruhig, auch wenn ein Kunde nervös oder unzufrieden ist.\n\nHaben Sie nicht Lust, mich einmal zu besuchen? Im Sommer ist es hier am Wasser wunderschön, und ich zeige Ihnen gern die Stadt. Bitte grüßen Sie auch Herrn Yilmaz von mir!\n\nHerzliche Grüße\nSamira Mansour"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0007-1",
+				"stem": "Wer ist Frau Becker?",
+				"choices": [
+					"Eine Frau, mit der Samira früher gearbeitet hat.",
+					"Samiras neue Chefin in Rostock.",
+					"Die Kollegin, bei der Samira gewohnt hat."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Samira asks about everyone \"im Reisebüro\" and writes \"was ich bei Ihnen gelernt habe\": she used to work with Frau Becker. Her new boss is Herr Krause.",
+					"hr": "Samira pita za sve „im Reisebüro” i piše „was ich bei Ihnen gelernt habe”: prije je radila s gospođom Becker. Njezin novi šef je gospodin Krause."
+				}
+			},
+			{
+				"id": "b1-medium-text-0007-2",
+				"stem": "Was ist in der neuen Filiale anders?",
+				"choices": [
+					"Die Kunden buchen dort vor allem Reisen ins Ausland.",
+					"Viele Kunden fragen nach Führungen und Ausflügen in der Gegend.",
+					"Samira arbeitet dort die meiste Zeit allein."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Because of the many tourists, people ask \"nach Stadtführungen und Ausflügen an die Ostsee\", not about trips abroad. The team has four people.",
+					"hr": "Zbog mnogo turista ljudi pitaju „nach Stadtführungen und Ausflügen an die Ostsee”, a ne za putovanja u inozemstvo. Tim ima četiri osobe."
+				}
+			},
+			{
+				"id": "b1-medium-text-0007-3",
+				"stem": "Wo wohnt Samira seit Juli?",
+				"choices": [
+					"Im Gästezimmer einer Kollegin.",
+					"In einer eigenen kleinen Wohnung.",
+					"In einer Wohnung direkt am Hafen."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Since July she has \"eine kleine Zweizimmerwohnung\". She stayed with a colleague only for the first six weeks.",
+					"hr": "Od srpnja ima „eine kleine Zweizimmerwohnung”. Kod kolegice je stanovala samo prvih šest tjedana."
+				}
+			},
+			{
+				"id": "b1-medium-text-0007-4",
+				"stem": "Was hilft Samira jeden Tag bei ihrer Arbeit?",
+				"choices": [
+					"Die Kaffeepausen mit dem alten Team.",
+					"Die Führungen durch die Altstadt.",
+					"Das, was sie bei Frau Becker gelernt hat."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Was ich bei Ihnen gelernt habe, hilft mir hier jeden Tag\": she stays calm with nervous or unhappy customers. She misses the coffee breaks.",
+					"hr": "„Was ich bei Ihnen gelernt habe, hilft mir hier jeden Tag”: ostaje mirna s nervoznim ili nezadovoljnim kupcima. Kave s timom joj nedostaju."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0008",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Mit dem Zug nach Kopenhagen\n\nDiesen Sommer wollten wir zum ersten Mal mit den Kindern nicht fliegen, sondern mit dem Zug in den Urlaub fahren. Unser Ziel war Kopenhagen, wo meine Cousine Lena seit zwei Jahren lebt. Hier erzähle ich euch, wie es war.\n\nWir sind an einem Freitag um sieben Uhr morgens in Köln losgefahren. Bis Hamburg lief alles perfekt. Dort hatten wir aber nur zwölf Minuten zum Umsteigen, und unser Zug kam mit 25 Minuten Verspätung an. Der Anschlusszug war natürlich weg. Am Infoschalter hat uns ein freundlicher Mitarbeiter geholfen, und wir konnten zwei Stunden später weiterfahren. Unsere reservierten Plätze waren damit allerdings verloren.\n\nDie Kinder fanden die Wartezeit übrigens gar nicht schlimm. Wir haben in einem Café am Bahnhof Pfannkuchen gegessen, und mein Sohn Mats durfte am Gleis die Züge zählen. Im zweiten Zug haben wir dann Karten gespielt und aus dem Fenster geschaut. Am schönsten war die Fahrt über die lange Brücke in Dänemark – die Kinder haben sogar ihre Tablets weggelegt.\n\nIn Kopenhagen kamen wir abends um neun an, fast drei Stunden später als geplant. Lena hat uns trotzdem mit einem großen Abendessen erwartet.\n\nWürde ich es noch einmal so machen? Ja, aber beim nächsten Mal plane ich mehr Zeit zum Umsteigen ein. Und ich packe mehr Essen ein, denn im Zug ist alles ziemlich teuer.\n\nNina"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0008-1",
+				"stem": "Warum hat die Familie in Hamburg den Anschlusszug verpasst?",
+				"choices": [
+					"Sie haben zu lange im Café gesessen.",
+					"Sie haben das richtige Gleis nicht gefunden.",
+					"Ihr Zug aus Köln hatte Verspätung."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "They had only twelve minutes to change, but their train arrived 25 minutes late.",
+					"hr": "Za presjedanje su imali samo dvanaest minuta, a njihov je vlak stigao s 25 minuta kašnjenja."
+				}
+			},
+			{
+				"id": "b1-medium-text-0008-2",
+				"stem": "Was war die Folge der Verspätung?",
+				"choices": [
+					"Sie mussten in Hamburg übernachten.",
+					"Sie hatten im zweiten Zug keine reservierten Plätze mehr.",
+					"Sie mussten neue Fahrkarten kaufen."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "They could continue two hours later, but \"unsere reservierten Plätze waren damit allerdings verloren\".",
+					"hr": "Mogli su nastaviti dva sata kasnije, ali „unsere reservierten Plätze waren damit allerdings verloren”."
+				}
+			},
+			{
+				"id": "b1-medium-text-0008-3",
+				"stem": "Was hat den Kindern auf der Reise besonders gefallen?",
+				"choices": [
+					"Die Spiele auf ihren Tablets.",
+					"Das Abendessen im Zug.",
+					"Die Fahrt über eine lange Brücke."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The nicest part was the long bridge in Denmark; the children even put their tablets away.",
+					"hr": "Najljepša je bila vožnja preko dugog mosta u Danskoj; djeca su čak odložila tablete."
+				}
+			},
+			{
+				"id": "b1-medium-text-0008-4",
+				"stem": "Was möchte Nina beim nächsten Mal anders machen?",
+				"choices": [
+					"Sie plant beim Umsteigen mehr Zeit ein.",
+					"Sie fliegt lieber nach Kopenhagen.",
+					"Sie kauft das Essen im Zug."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She will plan more time for changing trains and pack more food, because food on the train is expensive.",
+					"hr": "Planirat će više vremena za presjedanje i ponijeti više hrane jer je u vlaku sve skupo."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0009",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Oma,\n\nvielen Dank für dein Paket zu meinem Geburtstag! Der Pullover passt perfekt, und die Farbe gefällt mir sehr. Ich habe ihn gleich am nächsten Tag zur Uni angezogen. Und die Plätzchen waren so lecker, dass nach zwei Tagen keins mehr übrig war – meine Mitbewohner haben nämlich mitgegessen.\n\nBei mir ist gerade Prüfungszeit. Nächsten Dienstag schreibe ich eine Klausur in Statistik, und davor habe ich ehrlich gesagt ein bisschen Angst. Mathe war ja noch nie mein Lieblingsfach, das weißt du. Deshalb lerne ich jeden Nachmittag mit zwei Kommilitonen in der Bibliothek. Zusammen geht es viel besser als allein, weil wir uns die Aufgaben gegenseitig erklären. Die zweite Prüfung, eine mündliche in Psychologie, ist Ende Januar.\n\nDu hast gefragt, ob ich in den Semesterferien nach Hause komme. Ja, auf jeden Fall! Allerdings mache ich im März ein Praktikum bei einer Beratungsstelle hier in Münster. Ich komme also Anfang Februar, direkt nach der mündlichen Prüfung, und bleibe eine Woche. Papa hat versprochen, mich am Bahnhof abzuholen.\n\nDann können wir endlich wieder zusammen Karten spielen, und vielleicht zeigst du mir, wie man deinen Apfelkuchen backt. Das wollte ich schon so lange lernen!\n\nPass gut auf dich auf und grüß bitte auch Tante Ruth von mir.\n\nGanz liebe Grüße\ndein Tobias"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0009-1",
+				"stem": "Was ist mit den Plätzchen passiert?",
+				"choices": [
+					"Tobias hat sie zur Uni mitgenommen.",
+					"Tobias hat sie für die Prüfungszeit aufgehoben.",
+					"Tobias hat sie mit seinen Mitbewohnern gegessen."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After two days there were none left because his flatmates ate them too.",
+					"hr": "Nakon dva dana nije ostao nijedan jer su ih jeli i njegovi cimeri."
+				}
+			},
+			{
+				"id": "b1-medium-text-0009-2",
+				"stem": "Warum lernt Tobias mit anderen Studenten?",
+				"choices": [
+					"In der Bibliothek darf man nicht allein lernen.",
+					"Seine Kommilitonen sind sehr gut in Psychologie.",
+					"Sie können sich die Aufgaben gegenseitig erklären."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Zusammen geht es viel besser als allein, weil wir uns die Aufgaben gegenseitig erklären.\"",
+					"hr": "„Zusammen geht es viel besser als allein, weil wir uns die Aufgaben gegenseitig erklären.”"
+				}
+			},
+			{
+				"id": "b1-medium-text-0009-3",
+				"stem": "Tobias schreibt, dass er …",
+				"choices": [
+					"im März eine Woche nach Hause kommt.",
+					"Ende Januar eine Klausur in Statistik schreibt.",
+					"nach der mündlichen Prüfung nach Hause fährt."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He comes home at the beginning of February, directly after the oral exam, and stays a week; in March he does an internship.",
+					"hr": "Dolazi kući početkom veljače, odmah nakon usmenog ispita, i ostaje tjedan dana; u ožujku radi praksu."
+				}
+			},
+			{
+				"id": "b1-medium-text-0009-4",
+				"stem": "Was möchte Tobias bei seiner Oma lernen?",
+				"choices": [
+					"Wie man ihren Apfelkuchen backt.",
+					"Wie man Pullover strickt.",
+					"Wie man ein neues Kartenspiel spielt."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "He writes she could show him \"wie man deinen Apfelkuchen backt\"; cards they will just play together.",
+					"hr": "Piše da bi mu mogla pokazati „wie man deinen Apfelkuchen backt”; karte će samo zajedno igrati."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0010",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Mein Samstag bei der Tafel\n\nSeit drei Monaten helfe ich jeden zweiten Samstag bei der Tafel in unserem Stadtteil. Dort bekommen Menschen mit wenig Geld Lebensmittel, die Supermärkte und Bäckereien nicht mehr verkaufen können. Viele von euch haben mich gefragt, wie so ein Tag aussieht – also erzähle ich es euch.\n\nUm acht Uhr treffen sich die Fahrer und holen mit zwei Kleinbussen die Waren aus den Geschäften ab. Ich habe keinen Führerschein, deshalb bleibe ich im Lager. Zusammen mit Herrn Kowalski, einem Rentner, der schon seit zehn Jahren dabei ist, sortiere ich Obst und Gemüse. Was schlecht ist, kommt weg. Den Rest legen wir in Kisten.\n\nUm elf öffnet die Ausgabe. Jeder Kunde hat einen Ausweis mit einer Nummer, und die Nummern werden jede Woche in einer anderen Reihenfolge aufgerufen. So müssen nicht immer dieselben Leute am längsten warten. Ich stehe meistens beim Brot, weil ich da mit den Kunden ins Gespräch komme. Eine ältere Dame bringt mir manchmal sogar ein Stück selbst gebackenen Kuchen mit.\n\nAm Anfang hatte ich Sorge, dass die Arbeit traurig ist. Aber die Stimmung im Team ist sehr fröhlich, und man sieht sofort, dass man etwas Sinnvolles tut. Gegen 14 Uhr ist alles aufgeräumt, und wir trinken zusammen noch einen Kaffee.\n\nDie Tafel sucht übrigens immer Helfer, besonders Leute mit Führerschein. Wer Interesse hat, kann sich einfach bei mir melden!\n\nElif"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0010-1",
+				"stem": "Was macht Elif am Morgen bei der Tafel?",
+				"choices": [
+					"Sie holt mit dem Kleinbus die Waren ab.",
+					"Sie backt Kuchen für die Kunden.",
+					"Sie sortiert im Lager Obst und Gemüse."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She has no driving licence, so she stays in the store room and sorts fruit and vegetables.",
+					"hr": "Nema vozačku dozvolu, pa ostaje u skladištu i razvrstava voće i povrće."
+				}
+			},
+			{
+				"id": "b1-medium-text-0010-2",
+				"stem": "Warum werden die Nummern jede Woche anders aufgerufen?",
+				"choices": [
+					"Damit die Kunden ihren Ausweis zeigen müssen.",
+					"Damit nicht immer dieselben Kunden lange warten.",
+					"Damit es beim Brot keine langen Schlangen gibt."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The order changes so that \"nicht immer dieselben Leute am längsten warten\".",
+					"hr": "Redoslijed se mijenja da „nicht immer dieselben Leute am längsten warten”."
+				}
+			},
+			{
+				"id": "b1-medium-text-0010-3",
+				"stem": "Warum arbeitet Elif am liebsten beim Brot?",
+				"choices": [
+					"Dort kann sie mit den Kunden sprechen.",
+					"Dort bekommt sie selbst gebackenen Kuchen.",
+					"Dort arbeitet auch Herr Kowalski."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She stands by the bread \"weil ich da mit den Kunden ins Gespräch komme\"; the cake is only an occasional present.",
+					"hr": "Stoji kod kruha „weil ich da mit den Kunden ins Gespräch komme”; kolač je samo povremeni poklon."
+				}
+			},
+			{
+				"id": "b1-medium-text-0010-4",
+				"stem": "Was sagt Elif über die Arbeit bei der Tafel?",
+				"choices": [
+					"Die Stimmung ist besser, als sie gedacht hatte.",
+					"Die Arbeit ist oft traurig und anstrengend.",
+					"Die Tafel braucht im Moment keine neuen Helfer."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She was worried it would be sad, but the team is cheerful. The food bank is always looking for helpers.",
+					"hr": "Bojala se da će biti tužno, ali je ekipa vesela. Banka hrane uvijek traži pomagače."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0011",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi Marko,\n\nleider habe ich keine guten Nachrichten. Gestern hat mein Chef den neuen Schichtplan für Juni aufgehängt, und ich muss ausgerechnet am Turnierwochenende arbeiten. Zuerst habe ich gedacht, das ist ein Fehler, aber es stimmt leider: Zwei Kollegen sind in dieser Zeit im Urlaub, und die neue Kollegin fängt erst im Juli an. Ohne mich wäre am Samstag niemand im Lager.\n\nMein Chef hat sich bei mir entschuldigt. Als Dankeschön bekomme ich dafür im Juli eine ganze Woche frei, obwohl ich eigentlich keinen Urlaub mehr habe. Das ist ja schon mal etwas.\n\nDas bedeutet aber, dass ich beim Turnier in Graz nicht mitspielen kann. Das tut mir wirklich leid, weil wir uns so lange darauf gefreut haben. Ich habe schon mit unserem Trainer gesprochen: Mein Bruder Luka würde gern für mich einspringen. Er spielt zwar nicht ganz so gut wie ich (sag ihm das bitte nicht!), aber er ist schnell und kennt unser Team.\n\nAm Sonntag habe ich nur Frühschicht bis 14 Uhr. Wenn ich danach sofort mit dem Auto losfahre, schaffe ich es vielleicht noch rechtzeitig zum Finale. Dann wäre ich eben euer größter Fan am Spielfeldrand. Das Hotelzimmer habe ich ja schon bezahlt, und Luka könnte an meiner Stelle bei uns im Zimmer schlafen.\n\nKannst du mir sagen, ob das mit dem Zimmer für dich okay ist?\n\nBis bald\nDragan"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0011-1",
+				"stem": "Warum kann Dragan beim Turnier nicht mitspielen?",
+				"choices": [
+					"Er hat sich beim Training verletzt.",
+					"Er muss an diesem Wochenende arbeiten.",
+					"Er macht im Juni Urlaub."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "According to the new shift plan he has to work exactly on the tournament weekend („ausgerechnet am Turnierwochenende arbeiten“).",
+					"hr": "Prema novom rasporedu smjena mora raditi baš za vikend turnira („ausgerechnet am Turnierwochenende arbeiten”)."
+				}
+			},
+			{
+				"id": "b1-medium-text-0011-2",
+				"stem": "Was bekommt Dragan von seinem Chef?",
+				"choices": [
+					"Im Juli eine Woche frei.",
+					"Mehr Geld für das Wochenende.",
+					"Einen freien Sonntag im Juni."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "As a thank-you he gets „im Juli eine ganze Woche frei“. On Sunday he still works until 14:00.",
+					"hr": "Kao zahvalu dobiva „im Juli eine ganze Woche frei” (cijeli tjedan slobodno u srpnju). U nedjelju ipak radi do 14 sati."
+				}
+			},
+			{
+				"id": "b1-medium-text-0011-3",
+				"stem": "Wer soll beim Turnier für Dragan spielen?",
+				"choices": [
+					"Marko.",
+					"Der Trainer.",
+					"Sein Bruder."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "„Mein Bruder Luka würde gern für mich einspringen.“",
+					"hr": "„Mein Bruder Luka würde gern für mich einspringen.” (Moj brat Luka rado bi uskočio umjesto mene.)"
+				}
+			},
+			{
+				"id": "b1-medium-text-0011-4",
+				"stem": "Was plant Dragan für den Sonntag?",
+				"choices": [
+					"Er will nach der Arbeit noch zum Finale fahren.",
+					"Er schaut sich das Finale zu Hause im Fernsehen an.",
+					"Er tauscht die Schicht und spielt im Finale mit."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "His shift ends at 14:00; if he leaves right away he may arrive in time for the final and watch as a fan.",
+					"hr": "Smjena mu završava u 14 sati; ako odmah krene, možda stigne na finale i navija s ruba igrališta."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0012",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Mein erster Flohmarkt als Verkäuferin\n\nMein Kleiderschrank war so voll, dass die Türen nicht mehr richtig zugingen. Wegwerfen wollte ich die Sachen aber nicht, denn die meisten waren noch fast neu. Also habe ich mich für den Flohmarkt am Rheinufer angemeldet. Ein Stand hat 15 Euro gekostet.\n\nAm Abend vorher habe ich alles vorbereitet: Ich habe die Kleidung gewaschen, nach Größen sortiert und auf jedes Stück einen kleinen Zettel mit dem Preis geklebt. Meine Freundin Defne hat mir einen Kleiderständer geliehen, damit ich die Jacken und Kleider aufhängen kann.\n\nUm sechs Uhr morgens ging es los. Ich war ehrlich gesagt überrascht, wie früh schon die ersten Kunden da waren – noch bevor ich alles ausgepackt hatte. Fast alle wollten handeln. Am Anfang war das unangenehm für mich, weil ich so etwas nicht gewohnt bin. Aber bald hat es mir sogar Spaß gemacht. Ein Mann hat für meine alte Lederjacke nur 10 statt 30 Euro geboten. Am Ende haben wir uns auf 20 Euro geeinigt.\n\nMittags hat es plötzlich stark geregnet, und viele Besucher sind nach Hause gegangen. Ich habe meine Sachen schnell unter eine Plane gelegt.\n\nAm Ende hatte ich 185 Euro in der Kasse und ungefähr die Hälfte meiner Sachen verkauft. Den Rest habe ich einer Kleiderkammer geschenkt. Mein Schrank ist jetzt wieder ordentlich, und von dem Geld mache ich einen Ausflug ans Meer.\n\nLeyla"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0012-1",
+				"stem": "Warum wollte Leyla auf dem Flohmarkt verkaufen?",
+				"choices": [
+					"Ihr Schrank war voll, aber die Sachen waren noch gut.",
+					"Sie brauchte dringend 15 Euro.",
+					"Ihre Freundin Defne hatte sie darum gebeten."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Her wardrobe was too full, but she didn't want to throw the clothes away because most were almost new.",
+					"hr": "Ormar joj je bio prepun, ali nije htjela baciti odjeću jer je većina bila gotovo nova."
+				}
+			},
+			{
+				"id": "b1-medium-text-0012-2",
+				"stem": "Was hat Leyla am Morgen überrascht?",
+				"choices": [
+					"Niemand wollte über die Preise sprechen.",
+					"Es waren kaum Besucher auf dem Flohmarkt.",
+					"Die ersten Kunden kamen schon sehr früh."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The first customers came even before she had unpacked everything. Almost everyone wanted to bargain.",
+					"hr": "Prvi kupci došli su i prije nego što je sve raspakirala. Gotovo su se svi htjeli cjenkati."
+				}
+			},
+			{
+				"id": "b1-medium-text-0012-3",
+				"stem": "Für wie viel Geld hat Leyla die Lederjacke verkauft?",
+				"choices": [
+					"Für 20 Euro.",
+					"Für 10 Euro.",
+					"Für 30 Euro."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The man offered 10 instead of 30 euros, and in the end they agreed on 20 euros.",
+					"hr": "Čovjek je ponudio 10 umjesto 30 eura, a na kraju su se dogovorili za 20 eura."
+				}
+			},
+			{
+				"id": "b1-medium-text-0012-4",
+				"stem": "Was hat Leyla mit den übrigen Sachen gemacht?",
+				"choices": [
+					"Sie hat sie wieder in den Schrank gelegt.",
+					"Sie hat sie Defne gegeben.",
+					"Sie hat sie verschenkt."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She gave the rest to a clothing charity (\"einer Kleiderkammer geschenkt\").",
+					"hr": "Ostatak je poklonila humanitarnoj zbirci odjeće („einer Kleiderkammer geschenkt”)."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0013",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Familie Gruber,\n\nes ist schon fast ein Jahr her, dass ich mein Austauschjahr bei Ihnen in Innsbruck beendet habe. Ich denke oft an die schöne Zeit zurück, besonders an unsere Skitage und an die Sonntage mit Ihren Eltern auf dem Bauernhof.\n\nIn Krakau läuft alles gut. Im Juni habe ich mein Abitur gemacht, und im Oktober fange ich an, Germanistik zu studieren. Ohne das Jahr bei Ihnen hätte ich mich wahrscheinlich nicht für dieses Fach entschieden. Mein Deutsch ist so viel besser geworden, dass meine Lehrerin am Ende gar nicht glauben konnte, wie schnell ich spreche.\n\nUnd jetzt habe ich eine Frage: Meine Eltern und ich möchten Ende August eine Reise nach Österreich machen. Wir würden Sie sehr gern besuchen, wenn es Ihnen passt. Meine Eltern möchten sich endlich persönlich dafür bedanken, dass Sie sich so gut um mich gekümmert haben. Wir übernachten natürlich in einer Pension, Sie müssen also nichts vorbereiten. Wäre der 24. oder der 25. August für Sie möglich?\n\nNoch etwas: Meine Mutter möchte Ihnen gern etwas aus Polen mitbringen. Ich habe ihr erzählt, dass Felix so gern Süßes isst. Aber vielleicht haben Sie selbst einen Wunsch? Dann schreiben Sie es mir bitte.\n\nIch freue mich sehr, Sie alle wiederzusehen. Grüßen Sie bitte Felix und Lisa von mir – ich hoffe, Lisa hat ihre Führerscheinprüfung bestanden!\n\nHerzliche Grüße aus Krakau\nPaula"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0013-1",
+				"stem": "Was erfahren wir über Paulas Pläne?",
+				"choices": [
+					"Sie macht im Oktober ihr Abitur.",
+					"Sie macht ein zweites Austauschjahr in Innsbruck.",
+					"Sie studiert ab Oktober Germanistik."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She passed her Abitur in June and starts studying German studies (\"Germanistik\") in October.",
+					"hr": "Maturu je položila u lipnju, a u listopadu počinje studirati germanistiku („Germanistik”)."
+				}
+			},
+			{
+				"id": "b1-medium-text-0013-2",
+				"stem": "Warum möchten Paulas Eltern die Familie Gruber besuchen?",
+				"choices": [
+					"Sie wollen bei ihr übernachten.",
+					"Sie wollen sich bei ihr bedanken.",
+					"Sie wollen mit ihr Ski fahren."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Her parents want to thank the family personally for looking after Paula; they will sleep in a guesthouse.",
+					"hr": "Roditelji se žele osobno zahvaliti obitelji što se brinula o Pauli; spavat će u pansionu."
+				}
+			},
+			{
+				"id": "b1-medium-text-0013-3",
+				"stem": "Was soll Familie Gruber Paula mitteilen?",
+				"choices": [
+					"Welche Pension in Innsbruck gut ist.",
+					"Wann Lisa ihre Führerscheinprüfung hat.",
+					"Ob ein Besuch am 24. oder 25. August möglich ist."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She asks: \"Wäre der 24. oder der 25. August für Sie möglich?\"",
+					"hr": "Pita: „Wäre der 24. oder der 25. August für Sie möglich?”"
+				}
+			},
+			{
+				"id": "b1-medium-text-0013-4",
+				"stem": "Was schreibt Paula über das Geschenk?",
+				"choices": [
+					"Ihre Mutter hat schon Süßigkeiten gekauft.",
+					"Die Familie darf sich selbst etwas wünschen.",
+					"Felix hat sich etwas aus Polen gewünscht."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Her mother wants to bring something, and Paula asks whether the family has a wish of its own.",
+					"hr": "Njezina majka želi nešto donijeti, a Paula pita ima li obitelj sama neku želju."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0014",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ein neues Familienmitglied: Bruno\n\nLange haben wir überlegt, ob wir einen Hund haben möchten. Meine Frau Amina und ich arbeiten beide, und unsere Tochter Sara ist erst acht. Aber seit wir im Frühling in ein Haus mit Garten umgezogen sind, war klar: Jetzt ist die richtige Zeit.\n\nEinen Welpen vom Züchter wollten wir nicht. Stattdessen sind wir ins Tierheim gegangen. Dort hat uns eine Mitarbeiterin zuerst viele Fragen gestellt: Wie lange ist der Hund allein? Wer geht morgens mit ihm raus? Haben wir schon Erfahrung mit Hunden? Danach durften wir uns die Hunde ansehen. Sara wollte sofort einen kleinen weißen, aber der war schon reserviert.\n\nDann haben wir Bruno kennengelernt, einen braunen Mischling, ungefähr vier Jahre alt. Er war ruhig und hat sich sofort neben Sara gesetzt. Bevor wir ihn mitnehmen durften, mussten wir dreimal mit ihm spazieren gehen. So wollte das Tierheim sicher sein, dass wir gut zusammenpassen.\n\nSeit drei Wochen wohnt Bruno jetzt bei uns. Die ersten Nächte hat er viel gebellt, inzwischen schläft er ruhig in seinem Korb im Flur. Morgens geht Amina mit ihm, abends ich. Und Sara füttert ihn nach der Schule. Da ich zweimal pro Woche im Homeoffice arbeite, ist er nie länger als vier Stunden allein.\n\nUnser nächstes Projekt: eine Hundeschule. Bruno ist zwar lieb, aber an der Leine zieht er noch sehr stark.\n\nYusuf"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0014-1",
+				"stem": "Warum hat sich die Familie gerade jetzt für einen Hund entschieden?",
+				"choices": [
+					"Sara ist jetzt alt genug für einen Hund.",
+					"Sie wohnt jetzt in einem Haus mit Garten.",
+					"Amina arbeitet nicht mehr."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Since they moved into a house with a garden in spring, it was clear that now was the right time.",
+					"hr": "Otkad su se u proljeće preselili u kuću s vrtom, bilo je jasno da je sada pravo vrijeme."
+				}
+			},
+			{
+				"id": "b1-medium-text-0014-2",
+				"stem": "Warum hat die Familie den kleinen weißen Hund nicht genommen?",
+				"choices": [
+					"Er war für Sara zu wild.",
+					"Das Tierheim wollte ihn nicht abgeben.",
+					"Jemand anderes hatte ihn schon reserviert."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Sara wanted the little white dog, \"aber der war schon reserviert\".",
+					"hr": "Sara je htjela malog bijelog psa, „aber der war schon reserviert”."
+				}
+			},
+			{
+				"id": "b1-medium-text-0014-3",
+				"stem": "Was musste die Familie tun, bevor sie Bruno mitnehmen durfte?",
+				"choices": [
+					"Mehrmals mit ihm spazieren gehen.",
+					"Einen Kurs in der Hundeschule machen.",
+					"Einen Korb und eine Leine kaufen."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "They had to go for a walk with him three times so the shelter could be sure they fit together.",
+					"hr": "Morali su tri puta s njim ići u šetnju kako bi sklonište bilo sigurno da se dobro slažu."
+				}
+			},
+			{
+				"id": "b1-medium-text-0014-4",
+				"stem": "Was ist im Moment noch ein Problem mit Bruno?",
+				"choices": [
+					"Er bellt jede Nacht.",
+					"Er zieht stark an der Leine.",
+					"Er bleibt nicht gern allein."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "He used to bark the first nights, but now he sleeps quietly; the remaining problem is that he pulls hard on the lead.",
+					"hr": "Prvih je noći lajao, ali sada mirno spava; preostali je problem što jako vuče na povodcu."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0015",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo Carla,\n\nlange nichts gehört! Wie läuft es bei dir in der neuen Firma? Bei mir war in den letzten Wochen viel los, denn ich habe zum ersten Mal in meinem Leben ein Hoffest organisiert.\n\nDu weißt ja, dass in unserem Haus 18 Familien wohnen. Trotzdem kannte ich bis jetzt fast niemanden, wir haben uns im Treppenhaus nur kurz gegrüßt. Das fand ich schade. Deshalb habe ich im April einen Zettel an die Haustür gehängt und alle für einen Samstag im Mai in den Hof eingeladen.\n\nZuerst musste ich die Hausverwaltung um Erlaubnis fragen. Sie hatte nichts dagegen, wollte aber, dass die Musik um 22 Uhr aus ist. Jede Familie sollte etwas zu essen mitbringen, und Herr Dimitrov aus dem dritten Stock hat seinen großen Grill aufgebaut.\n\nIch hatte ehrlich gesagt Angst, dass nur fünf Leute kommen. Am Ende waren es fast fünfzig! Es gab Gerichte aus mindestens zehn Ländern, und die Kinder haben den ganzen Nachmittag im Hof Fußball gespielt. Nur das Wetter war nicht perfekt: Gegen sieben fing es an zu regnen, und wir mussten schnell alles in den Fahrradkeller tragen. Dort haben wir einfach weitergefeiert.\n\nSeit dem Fest ist vieles anders. Wir haben jetzt eine Chatgruppe für das ganze Haus. Dort leiht man sich eine Leiter, gibt Tipps oder fragt, wer im Urlaub die Blumen gießt.\n\nHast du Lust, dich bald mal nach der Arbeit zu treffen? Mittwochs bin ich in der Nähe vom Hauptbahnhof.\n\nLiebe Grüße\nHanna"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0015-1",
+				"stem": "Warum hat Hanna das Fest organisiert?",
+				"choices": [
+					"Die Hausverwaltung hatte sie darum gebeten.",
+					"Sie wollte die Leute im Haus kennenlernen.",
+					"Sie wollte ihren Geburtstag im Hof feiern."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She hardly knew anyone in the building and found that a pity, so she invited all the neighbours.",
+					"hr": "Gotovo nikoga u zgradi nije poznavala i bilo joj je žao, pa je pozvala sve susjede."
+				}
+			},
+			{
+				"id": "b1-medium-text-0015-2",
+				"stem": "Was wollte die Hausverwaltung?",
+				"choices": [
+					"Dass jede Familie etwas zu essen mitbringt.",
+					"Dass im Hof nicht gegrillt wird.",
+					"Dass es ab 22 Uhr keine Musik mehr gibt."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The management agreed but wanted „dass die Musik um 22 Uhr aus ist“. Bringing food was Hanna's idea.",
+					"hr": "Uprava zgrade se složila, ali je htjela „dass die Musik um 22 Uhr aus ist”. Donošenje hrane bila je Hannina ideja."
+				}
+			},
+			{
+				"id": "b1-medium-text-0015-3",
+				"stem": "Was haben die Gäste gemacht, als es zu regnen anfing?",
+				"choices": [
+					"Sie haben im Keller weitergefeiert.",
+					"Sie sind schnell nach Hause gegangen.",
+					"Sie haben im Treppenhaus gegessen."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "They carried everything into the bike cellar „und haben dort einfach weitergefeiert“.",
+					"hr": "Sve su odnijeli u podrum za bicikle i ondje su jednostavno nastavili slaviti („weitergefeiert”)."
+				}
+			},
+			{
+				"id": "b1-medium-text-0015-4",
+				"stem": "Was hat sich seit dem Fest verändert?",
+				"choices": [
+					"Die Nachbarn helfen sich jetzt gegenseitig.",
+					"Im Hof gibt es jetzt jeden Monat ein Fest.",
+					"Herr Dimitrov leiht allen seinen Grill."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "In the new chat group the neighbours lend each other things, give tips and water each other's plants.",
+					"hr": "U novoj grupi za dopisivanje susjedi jedni drugima posuđuju stvari, daju savjete i zalijevaju cvijeće."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0016",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Seit 30 Jahren am selben Platz\n\nWer dienstags oder samstags über den Wochenmarkt am Kirchplatz geht, kommt an Edith Hollmann kaum vorbei. Seit 30 Jahren verkauft die 61-Jährige dort Gemüse, Kartoffeln und Eier vom eigenen Hof in Elsdorf. Ihr Stand mit dem grünen Dach steht immer an derselben Stelle, direkt neben dem Brunnen.\n\nAngefangen hat alles mit einem kleinen Tisch und ein paar Kisten Kartoffeln. „Damals hat mein Mann den Hof geführt, und ich wollte etwas Eigenes machen“, erzählt sie. Heute arbeiten auf dem Hof sieben Menschen, und am Stand helfen ihr samstags zwei Studentinnen.\n\nAn Markttagen beginnt ihr Tag um vier Uhr. Dann lädt sie die Ware in den Wagen, um sechs baut sie den Stand auf. Am liebsten mag sie die Gespräche mit den Kunden, viele kennt sie seit Jahren mit Namen. Wer ein Gemüse nicht kennt, bekommt von ihr gleich ein Rezept dazu, manchmal auf einem Zettel, manchmal einfach erklärt. „Junge Leute wissen oft nicht, was man mit einer Steckrübe macht“, sagt sie und lacht.\n\nLeicht ist die Arbeit nicht. Im Winter steht sie stundenlang in der Kälte, und ein Sommer ohne Regen kann die halbe Ernte kosten. Trotzdem denkt sie noch lange nicht ans Aufhören. Ihr Sohn Moritz soll den Hof in ein paar Jahren übernehmen. Den Stand auf dem Markt möchte sie aber selbst behalten, solange es ihre Gesundheit erlaubt.\n\nZur Feier ihres Jubiläums bekommt am kommenden Samstag jeder Kunde eine kleine Tüte Äpfel geschenkt."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0016-1",
+				"stem": "Was erfährt man über Edith Hollmanns Stand?",
+				"choices": [
+					"Er steht jede Woche an einem anderen Platz.",
+					"Man findet ihn immer neben dem Brunnen.",
+					"Er gehört seit 30 Jahren ihrem Sohn."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Her stall „steht immer an derselben Stelle, direkt neben dem Brunnen“.",
+					"hr": "Njezin štand „steht immer an derselben Stelle, direkt neben dem Brunnen” (uvijek je na istom mjestu, uz fontanu)."
+				}
+			},
+			{
+				"id": "b1-medium-text-0016-2",
+				"stem": "Warum hat sie mit dem Marktstand angefangen?",
+				"choices": [
+					"Sie wollte eine eigene Aufgabe haben.",
+					"Ihr Mann konnte den Hof nicht mehr führen.",
+					"Sie brauchte Arbeit für zwei Studentinnen."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Her husband ran the farm, „und ich wollte etwas Eigenes machen“. The students only help today.",
+					"hr": "Njezin je muž vodio farmu, „und ich wollte etwas Eigenes machen” (htjela je nešto svoje). Studentice pomažu tek danas."
+				}
+			},
+			{
+				"id": "b1-medium-text-0016-3",
+				"stem": "Was macht sie, wenn Kunden ein Gemüse nicht kennen?",
+				"choices": [
+					"Sie verkauft es ihnen etwas billiger.",
+					"Sie lässt sie es kostenlos probieren.",
+					"Sie erklärt ihnen, wie man es kocht."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Customers who don't know a vegetable get a recipe from her, on a note or explained in person.",
+					"hr": "Kupci koji ne poznaju neko povrće dobiju od nje recept, na papiriću ili usmeno objašnjen."
+				}
+			},
+			{
+				"id": "b1-medium-text-0016-4",
+				"stem": "Was plant Edith Hollmann für die Zukunft?",
+				"choices": [
+					"Sie gibt den Marktstand bald ihrem Sohn.",
+					"Sie will noch lange selbst am Stand stehen.",
+					"Sie hört in ein paar Jahren ganz auf."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Her son will take over the farm, but she wants to keep the market stall herself as long as her health allows.",
+					"hr": "Sin će preuzeti farmu, ali štand na tržnici želi zadržati sama dok joj zdravlje dopušta."
+				}
+			}
+		]
+	}
+]

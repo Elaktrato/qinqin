@@ -1284,6 +1284,85 @@
       }
     ]
   },
+  "italian": {
+    "notes": [
+      "The Italian packs, built by `go run ./tools/tatoeba italian` in the romance-packs workflow from Tatoeba's per-language files, lemmatised through it-forms and filed under the it-words entries by their keys (server/tools/romancepacks).",
+      "One pack per translation language (the one-pair rule); the shared rules above apply. A word spelled like a headword is a form of it; an elided word keeps its apostrophe (dell'acqua: dell' and acqua), as it-words writes it, and so do the truncated words po', mo', be' (italian.go).",
+      "preferReadings name the reading of frequent words with entries of several parts of speech (la: the article; ci: the pronoun); any other such word goes by preferPos, and a part of speech with several entries by its first one (firstHomograph).",
+      "skip-it.tsv beside this file holds the sentences a teacher review leaves out; it is empty until the first review of a romance-packs run's review-it.tsv."
+    ],
+    "tatoeba": "ita",
+    "minRunes": 4,
+    "maxRunes": 200,
+    "minCoverage": 1,
+    "nameShare": 0.5,
+    "nameMinCount": 3,
+    "denyWords": [],
+    "skipWords": [],
+    "preferPos": [
+      "article",
+      "preposition",
+      "contraction",
+      "conjunction",
+      "pronoun",
+      "determiner",
+      "verb",
+      "adjective",
+      "adverb",
+      "noun",
+      "numeral",
+      "interjection"
+    ],
+    "preferReadings": {
+      "la": "article",
+      "lo": "article",
+      "il": "article",
+      "l'": "article",
+      "gli": "article",
+      "le": "article",
+      "i": "article",
+      "ci": "pronoun",
+      "c'": "pronoun",
+      "vi": "pronoun",
+      "ne": "pronoun",
+      "si": "pronoun",
+      "di": "preposition",
+      "da": "preposition",
+      "in": "preposition",
+      "a": "preposition",
+      "che": "conjunction",
+      "come": "adverb",
+      "se": "conjunction",
+      "non": "adverb",
+      "più": "adverb",
+      "bene": "adverb",
+      "poco": "adverb",
+      "po'": "noun",
+      "essere": "verb",
+      "avere": "verb",
+      "dare": "verb",
+      "parlare": "verb",
+      "perché": "conjunction",
+      "uomo": "noun",
+      "bello": "adjective",
+      "amico": "noun"
+    },
+    "firstHomograph": true,
+    "reviewWords": 1500,
+    "packs": [
+      {
+        "packId": "it-sentences-tatoeba-en",
+        "name": "Tatoeba Italian sentences with English translations",
+        "translation": "eng"
+      },
+      {
+        "packId": "it-sentences-tatoeba-de",
+        "name": "Tatoeba Italian sentences with German translations",
+        "translation": "deu",
+        "glossLanguage": "de"
+      }
+    ]
+  },
   "languages": {
     "ja": {
       "tatoeba": "jpn",
