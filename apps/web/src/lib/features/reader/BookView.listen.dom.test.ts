@@ -168,6 +168,7 @@ describe('BookView listen first', () => {
 		await fireEvent.click(screen.getByRole('button', { name: 'Show the text' }));
 		expect(cover()?.classList.contains('hidden-text')).toBe(false);
 		expect(cover()?.inert).toBe(false);
+		expect(document.activeElement).toBe(screen.getByRole('heading', { name: 'One', level: 2 }));
 	});
 
 	it('the bar’s switch hides and shows the text while it reads', async () => {

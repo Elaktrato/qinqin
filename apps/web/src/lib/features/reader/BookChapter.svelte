@@ -75,6 +75,13 @@
 			target?.focus({ preventScroll: true });
 		});
 	});
+	// Show the text: the button goes away with the note, so focus moves to the chapter's heading above the text.
+	let chapterHeading = $state<HTMLElement>();
+	async function showText(): Promise<void> {
+		reader.aloud.setHideText(false);
+		await tick();
+		chapterHeading?.focus();
+	}
 	const glosses = $derived(
 		graded === null
 			? []
@@ -127,7 +134,13 @@
 	role={reader.display.vertical ? 'region' : undefined}
 	aria-labelledby={reader.display.vertical ? chapterTitleId : undefined}
 >
-	<h2 id={chapterTitleId} class="chapter-title" lang={content.data.title.trim() ? reader.textLang : undefined}>
+	<h2
+		id={chapterTitleId}
+		class="chapter-title"
+		tabindex="-1"
+		bind:this={chapterHeading}
+		lang={content.data.title.trim() ? reader.textLang : undefined}
+	>
 		{chapterTitle(content.data.title, content.n)}
 	</h2>
 	{#if content.n === 0 && !reader.display.vertical}<BookPhoto bookId={id} />{/if}
@@ -140,7 +153,7 @@
 	{#if reader.aloud.hideText}
 		<div class="listen-note">
 			<p>{t('reader.listen.hidden')}</p>
-			<Button bind:element={showTextButton} onclick={() => reader.aloud.setHideText(false)}>
+			<Button bind:element={showTextButton} onclick={showText}>
 				{t('reader.listen.showText')}
 			</Button>
 		</div>
