@@ -566,6 +566,7 @@ arancia	A1	food
 cappuccino	A1	food
 cornetto	A1	food
 spaghetti	A1	food
+spesso	A1	function-words
 # A2
 vita	A2	nouns-basic
 problema	A2	nouns-basic
@@ -1348,6 +1349,23 @@ pensionato	A2	work
 pensione	A2	work
 disoccupato	A2	work
 operaio	A2	work
+oppure	A2	function-words
+purtroppo	A2	function-words
+infatti	A2	function-words
+appena	A2	function-words
+sentirsi	A2	health
+estero	A2	travel
+ospite	A2	travel
+tavola	A2	house
+mattino	A2	time
+dottoressa	A2	work
+lettura	A2	leisure
+cassa	A2	shopping
+scontrino	A2	shopping
+pentola	A2	restaurant
+padella	A2	restaurant
+cuocere	A2	restaurant
+tempo libero	A2	leisure
 
 # Kept out of every level: forms whose word is the card, in the order of it-frequency
 sono	-	verb form; the infinitive is the card (essere)
@@ -1458,7 +1476,6 @@ mancato	-	participle; the infinitive is the card (mancare)
 firmato	-	participle; the infinitive is the card (firmare)
 fregato	-	participle; the infinitive is the card (fregare)
 sospettato	-	participle; the infinitive is the card (sospettare)
-inviato	-	participle; the infinitive is the card (inviare)
 causato	-	participle; the infinitive is the card (causare)
 informato	-	participle; the infinitive is the card (informare)
 incastrato	-	participle; the infinitive is the card (incastrare)
@@ -1476,7 +1493,6 @@ segreta	-	feminine or plural form; the masculine singular is the card (segreto)
 spinto	-	participle; the infinitive is the card (spingere)
 pulita	-	feminine or plural form; the masculine singular is the card (pulito)
 sconfitto	-	participle; the infinitive is the card (sconfiggere)
-filmato	-	participle; the infinitive is the card (filmare)
 figa	-	feminine or plural form; the masculine singular is the card (figo)
 impazzito	-	participle; the infinitive is the card (impazzire)
 accada	-	verb form; the infinitive is the card (accadere)
@@ -1516,7 +1532,6 @@ accetta	-	verb form; the infinitive is the card (accettare/accetto)
 svegliata	-	feminine or plural form; the masculine singular is the card (svegliare/svegliato)
 realizzato	-	participle; the infinitive is the card (realizzare)
 dichiarato	-	participle; the infinitive is the card (dichiarare)
-sopravvissuto	-	participle; the infinitive is the card (sopravvivere)
 basato	-	participle; the infinitive is the card (basare)
 desidero	-	verb form; the infinitive is the card (desiderare)
 rapito	-	participle; the infinitive is the card (rapire)
@@ -1574,7 +1589,7 @@ curiosa	-	feminine form; curioso is the card
 ispirato	-	participle; the infinitive is the card (ispirare)
 manco	-	verb form; the infinitive is the card (mancare)
 divertito	-	participle; the infinitive is the card (divertire)
-sbronzo	-	verb form; the infinitive is the card (sbronzarsi)
+sbronzo	-	colloquial adjective (drunk); ubriaco is the card
 puntato	-	participle; the infinitive is the card (puntare)
 tagliata	-	feminine or plural form; the masculine singular is the card (tagliare/tagliato)
 soffiata	-	participle; the infinitive is the card (soffiare)
@@ -1600,14 +1615,12 @@ impari	-	verb form; the infinitive is the card (imparare)
 ritirato	-	participle; the infinitive is the card (ritirare)
 sciolto	-	participle; the infinitive is the card (sciogliere)
 sacrificato	-	participle; the infinitive is the card (sacrificare)
-rilevante	-	verb form; the infinitive is the card (rilevare)
 incrocio	A2	city
 piccolina	-	plural or feminine form; the singular is the card (piccolino)
 inserito	-	participle; the infinitive is the card (inserire)
 esclusiva	-	feminine or plural form; the masculine singular is the card (esclusivo)
 sigillato	-	participle; the infinitive is the card (sigillare)
 be	-	be', short for beh or bene (the interjection beh is the card)
-okay	-	English
 ad	-	a before a vowel (a is the card)
 ed	-	e before a vowel (e is the card)
 ce	-	ci before lo, la, ne (ci is the card)
@@ -1624,8 +1637,6 @@ tratta	-	si tratta: trattare is the card
 deciso	-	participle; decidere is the card
 dato	-	mostly the participle of dare
 sia	-	mostly the subjunctive of essere
-traduzione	-	inflated by subtitle credit lines
-revisione	-	inflated by subtitle credit lines
 starsene	-	stare is the card
 labbra	-	plural of labbro
 aggredito	-	participle; aggredire is the card
@@ -1638,3 +1649,13 @@ doc	-	junk
 baseball	-	English
 zombie	-	English
 suicidare	-	suicidarsi is the card
+stretta	-	mostly feminine of stretto
+botte	-	mostly plural of botta
+colare	-	counts are Coca-Cola
+incluso	-	participle; includere is the card
+autorizzato	-	participle; autorizzare is the card
+dell'	-	contraction; del is the card
+all'	-	contraction; al is the card
+nell'	-	contraction; nel is the card
+dall'	-	contraction; dal is the card
+sull'	-	contraction; sul is the card
