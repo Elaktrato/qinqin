@@ -97,7 +97,7 @@
 	"practice.exam.title": "Practice exams (JLPT-style mock exams under Practice): page title and the Practice list section heading.",
 	"practice.exam.type.blank": "TOPIK question type: one or two sentences with a gap; choose the word or grammar form that fits.",
 	"practice.exam.type.cloze": "HSK question type (HSK 5 and 6): a text with numbered gaps; each gap has its own four words to choose from.",
-	"practice.exam.type.clozeLong": "TOPIK II question type: a longer text with one gap; choose the phrase that fits.",
+	"practice.exam.type.clozeLong": "TOPIK II question type: a longer text with one or more numbered gaps; choose what fits each.",
 	"practice.exam.type.compareTexts": "Question type of the Japanese exam (JLPT 統合理解): read two texts and compare them.",
 	"practice.exam.type.grammarForm": "Question type of the Japanese exam (JLPT 文法形式の判断): pick the grammar form that fits the sentence.",
 	"practice.exam.type.headline": "TOPIK II question type: choose the sentence that best explains a newspaper headline.",
