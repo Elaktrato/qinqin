@@ -1,0 +1,2851 @@
+{
+ "version": 1,
+ "language": "pt",
+ "mark": "Guia de conversação",
+ "translations": [
+  "en",
+  "de"
+ ],
+ "situations": [
+  {
+   "id": "essentials",
+   "tip": {
+    "en": "Desculpe gets attention and says sorry. Greet when you walk into a shop or café: Bom dia until lunch, then Boa tarde, Boa noite after dark.",
+    "de": "Mit Desculpe spricht man jemanden an und entschuldigt sich. Beim Betreten von Laden oder Café grüßt man: Bom dia bis zum Mittag, dann Boa tarde, nach Einbruch der Dunkelheit Boa noite."
+   },
+   "phrases": [
+    {
+     "text": "Bom dia.",
+     "reading": "",
+     "translation": {
+      "en": "Good morning.",
+      "de": "Guten Morgen."
+     },
+     "note": {
+      "en": "Used until lunchtime; then Boa tarde.",
+      "de": "Bis zum Mittagessen; danach Boa tarde."
+     }
+    },
+    {
+     "text": "Boa tarde.",
+     "reading": "",
+     "translation": {
+      "en": "Good afternoon.",
+      "de": "Guten Tag."
+     }
+    },
+    {
+     "text": "Boa noite.",
+     "reading": "",
+     "translation": {
+      "en": "Good evening.",
+      "de": "Guten Abend."
+     },
+     "note": {
+      "en": "Also means 'good night'.",
+      "de": "Heißt auch „gute Nacht“."
+     }
+    },
+    {
+     "text": "Olá!",
+     "reading": "",
+     "translation": {
+      "en": "Hello!",
+      "de": "Hallo!"
+     }
+    },
+    {
+     "text": "Obrigado.",
+     "reading": "",
+     "translation": {
+      "en": "Thank you.",
+      "de": "Danke."
+     },
+     "note": {
+      "en": "A man says obrigado, a woman obrigada.",
+      "de": "Männer sagen obrigado, Frauen obrigada."
+     }
+    },
+    {
+     "text": "Por favor.",
+     "reading": "",
+     "translation": {
+      "en": "Please.",
+      "de": "Bitte."
+     },
+     "note": {
+      "en": "When asking for something, se faz favor is just as common.",
+      "de": "Wenn man um etwas bittet, ist se faz favor genauso üblich."
+     }
+    },
+    {
+     "text": "Desculpe.",
+     "reading": "",
+     "translation": {
+      "en": "Excuse me. / Sorry.",
+      "de": "Entschuldigung."
+     }
+    },
+    {
+     "text": "Com licença.",
+     "reading": "",
+     "translation": {
+      "en": "Excuse me, may I get past?",
+      "de": "Entschuldigung, darf ich vorbei?"
+     }
+    },
+    {
+     "text": "Sim.",
+     "reading": "",
+     "translation": {
+      "en": "Yes.",
+      "de": "Ja."
+     }
+    },
+    {
+     "text": "Não, obrigado.",
+     "reading": "",
+     "translation": {
+      "en": "No, thank you.",
+      "de": "Nein, danke."
+     }
+    },
+    {
+     "text": "Não percebo.",
+     "reading": "",
+     "translation": {
+      "en": "I don't understand.",
+      "de": "Ich verstehe nicht."
+     }
+    },
+    {
+     "text": "Pode falar mais devagar, se faz favor?",
+     "reading": "",
+     "translation": {
+      "en": "Could you speak more slowly, please?",
+      "de": "Können Sie bitte langsamer sprechen?"
+     }
+    },
+    {
+     "text": "Pode repetir, se faz favor?",
+     "reading": "",
+     "translation": {
+      "en": "Could you repeat that, please?",
+      "de": "Können Sie das bitte wiederholen?"
+     }
+    },
+    {
+     "text": "Fala inglês?",
+     "reading": "",
+     "translation": {
+      "en": "Do you speak English?",
+      "de": "Sprechen Sie Englisch?"
+     }
+    },
+    {
+     "text": "Falo só um pouco de português.",
+     "reading": "",
+     "translation": {
+      "en": "I only speak a little Portuguese.",
+      "de": "Ich spreche nur ein bisschen Portugiesisch."
+     }
+    },
+    {
+     "text": "Como se diz isto em português?",
+     "reading": "",
+     "translation": {
+      "en": "How do you say this in Portuguese?",
+      "de": "Wie sagt man das auf Portugiesisch?"
+     }
+    },
+    {
+     "text": "Pode escrever, se faz favor?",
+     "reading": "",
+     "translation": {
+      "en": "Could you write it down, please?",
+      "de": "Können Sie es bitte aufschreiben?"
+     }
+    },
+    {
+     "text": "Onde é a casa de banho?",
+     "reading": "",
+     "translation": {
+      "en": "Where is the toilet?",
+      "de": "Wo ist die Toilette?"
+     }
+    },
+    {
+     "text": "Adeus.",
+     "reading": "",
+     "translation": {
+      "en": "Goodbye.",
+      "de": "Auf Wiedersehen."
+     }
+    },
+    {
+     "text": "Até logo!",
+     "reading": "",
+     "translation": {
+      "en": "See you later!",
+      "de": "Bis später!"
+     }
+    },
+    {
+     "text": "De nada.",
+     "reading": "",
+     "translation": {
+      "en": "You're welcome.",
+      "de": "Gern geschehen."
+     },
+     "hear": true
+    },
+    {
+     "text": "Diga, faz favor.",
+     "reading": "",
+     "translation": {
+      "en": "Yes, how can I help?",
+      "de": "Ja, bitte? Was darf es sein?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Com certeza.",
+     "reading": "",
+     "translation": {
+      "en": "Certainly.",
+      "de": "Selbstverständlich."
+     },
+     "hear": true
+    },
+    {
+     "text": "Não faz mal.",
+     "reading": "",
+     "translation": {
+      "en": "Never mind. / No problem.",
+      "de": "Macht nichts."
+     },
+     "hear": true
+    },
+    {
+     "text": "Um momento, se faz favor.",
+     "reading": "",
+     "translation": {
+      "en": "One moment, please.",
+      "de": "Einen Moment, bitte."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "transport",
+   "tip": {
+    "en": "Comboio is the train, autocarro the bus, elétrico the tram. In Lisbon and Porto you load trips onto a reusable card and must validate it every time you get on, even if the gate is open.",
+    "de": "Comboio ist der Zug, autocarro der Bus, elétrico die Straßenbahn. In Lissabon und Porto lädt man Fahrten auf eine wiederverwendbare Karte und muss sie bei jedem Einsteigen entwerten, auch wenn die Sperre offen ist."
+   },
+   "phrases": [
+    {
+     "text": "Um bilhete para o Porto, se faz favor.",
+     "reading": "",
+     "translation": {
+      "en": "A ticket to Porto, please.",
+      "de": "Eine Fahrkarte nach Porto, bitte."
+     }
+    },
+    {
+     "text": "Um bilhete de ida e volta para Coimbra, por favor.",
+     "reading": "",
+     "translation": {
+      "en": "A return ticket to Coimbra, please.",
+      "de": "Eine Rückfahrkarte nach Coimbra, bitte."
+     }
+    },
+    {
+     "text": "A que horas parte o próximo comboio para o Porto?",
+     "reading": "",
+     "translation": {
+      "en": "What time does the next train to Porto leave?",
+      "de": "Wann fährt der nächste Zug nach Porto?"
+     }
+    },
+    {
+     "text": "De que linha parte o comboio?",
+     "reading": "",
+     "translation": {
+      "en": "Which platform does the train leave from?",
+      "de": "Von welchem Gleis fährt der Zug ab?"
+     }
+    },
+    {
+     "text": "Este comboio vai para Sintra?",
+     "reading": "",
+     "translation": {
+      "en": "Does this train go to Sintra?",
+      "de": "Fährt dieser Zug nach Sintra?"
+     }
+    },
+    {
+     "text": "É preciso mudar de comboio?",
+     "reading": "",
+     "translation": {
+      "en": "Do I have to change trains?",
+      "de": "Muss ich umsteigen?"
+     }
+    },
+    {
+     "text": "Onde é a paragem do autocarro?",
+     "reading": "",
+     "translation": {
+      "en": "Where is the bus stop?",
+      "de": "Wo ist die Bushaltestelle?"
+     }
+    },
+    {
+     "text": "Este autocarro para na estação?",
+     "reading": "",
+     "translation": {
+      "en": "Does this bus stop at the station?",
+      "de": "Hält dieser Bus am Bahnhof?"
+     }
+    },
+    {
+     "text": "Onde se compram os bilhetes?",
+     "reading": "",
+     "translation": {
+      "en": "Where can I buy tickets?",
+      "de": "Wo kann man Fahrkarten kaufen?"
+     }
+    },
+    {
+     "text": "Que linha de metro vai para o aeroporto?",
+     "reading": "",
+     "translation": {
+      "en": "Which metro line goes to the airport?",
+      "de": "Welche U-Bahn-Linie fährt zum Flughafen?"
+     }
+    },
+    {
+     "text": "Queria carregar o cartão com dez viagens.",
+     "reading": "",
+     "translation": {
+      "en": "I'd like to load the card with ten trips.",
+      "de": "Ich möchte die Karte mit zehn Fahrten aufladen."
+     }
+    },
+    {
+     "text": "Quanto custa um bilhete para o aeroporto?",
+     "reading": "",
+     "translation": {
+      "en": "How much is a ticket to the airport?",
+      "de": "Was kostet eine Fahrkarte zum Flughafen?"
+     }
+    },
+    {
+     "text": "Onde posso apanhar um táxi?",
+     "reading": "",
+     "translation": {
+      "en": "Where can I get a taxi?",
+      "de": "Wo bekomme ich ein Taxi?"
+     }
+    },
+    {
+     "text": "Para o aeroporto, se faz favor.",
+     "reading": "",
+     "translation": {
+      "en": "To the airport, please.",
+      "de": "Zum Flughafen, bitte."
+     }
+    },
+    {
+     "text": "Para a Rua Augusta, número vinte, por favor.",
+     "reading": "",
+     "translation": {
+      "en": "To Rua Augusta, number twenty, please.",
+      "de": "In die Rua Augusta, Nummer zwanzig, bitte."
+     }
+    },
+    {
+     "text": "Pare aqui, se faz favor.",
+     "reading": "",
+     "translation": {
+      "en": "Stop here, please.",
+      "de": "Halten Sie bitte hier."
+     }
+    },
+    {
+     "text": "Quanto lhe devo?",
+     "reading": "",
+     "translation": {
+      "en": "How much do I owe you?",
+      "de": "Was bin ich Ihnen schuldig?"
+     }
+    },
+    {
+     "text": "Pode avisar-me quando chegarmos?",
+     "reading": "",
+     "translation": {
+      "en": "Could you tell me when we get there?",
+      "de": "Können Sie mir Bescheid sagen, wenn wir da sind?"
+     }
+    },
+    {
+     "text": "Este lugar está livre?",
+     "reading": "",
+     "translation": {
+      "en": "Is this seat free?",
+      "de": "Ist dieser Platz frei?"
+     }
+    },
+    {
+     "text": "De que porta sai o voo para Frankfurt?",
+     "reading": "",
+     "translation": {
+      "en": "Which gate does the Frankfurt flight leave from?",
+      "de": "Von welchem Gate geht der Flug nach Frankfurt?"
+     }
+    },
+    {
+     "text": "Tem de validar o cartão sempre que entra.",
+     "reading": "",
+     "translation": {
+      "en": "You have to validate the card every time you get on.",
+      "de": "Sie müssen die Karte bei jedem Einsteigen entwerten."
+     },
+     "hear": true
+    },
+    {
+     "text": "Parte às dez e um quarto, da linha três.",
+     "reading": "",
+     "translation": {
+      "en": "It leaves at quarter past ten, from platform three.",
+      "de": "Er fährt um Viertel nach zehn von Gleis drei."
+     },
+     "hear": true
+    },
+    {
+     "text": "Tem o lugar doze na carruagem cinco.",
+     "reading": "",
+     "translation": {
+      "en": "You have seat twelve in carriage five.",
+      "de": "Sie haben Platz zwölf in Wagen fünf."
+     },
+     "hear": true
+    },
+    {
+     "text": "É na próxima paragem.",
+     "reading": "",
+     "translation": {
+      "en": "It's the next stop.",
+      "de": "Das ist die nächste Haltestelle."
+     },
+     "hear": true
+    },
+    {
+     "text": "Bilhetes, por favor.",
+     "reading": "",
+     "translation": {
+      "en": "Tickets, please.",
+      "de": "Die Fahrkarten, bitte."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "directions",
+   "tip": {
+    "en": "Lisbon and Porto are hilly, and the stone pavement (calçada) gets slippery in the rain: wear shoes with good grip.",
+    "de": "Lissabon und Porto sind hügelig, und das Steinpflaster (calçada) wird bei Regen rutschig: Schuhe mit gutem Profil tragen."
+   },
+   "phrases": [
+    {
+     "text": "Desculpe, onde fica a estação de comboios?",
+     "reading": "",
+     "translation": {
+      "en": "Excuse me, where is the train station?",
+      "de": "Entschuldigung, wo ist der Bahnhof?"
+     }
+    },
+    {
+     "text": "Onde fica a estação de metro mais próxima?",
+     "reading": "",
+     "translation": {
+      "en": "Where is the nearest metro station?",
+      "de": "Wo ist die nächste U-Bahn-Station?"
+     }
+    },
+    {
+     "text": "Como se vai para o castelo?",
+     "reading": "",
+     "translation": {
+      "en": "How do I get to the castle?",
+      "de": "Wie komme ich zur Burg?"
+     }
+    },
+    {
+     "text": "É longe?",
+     "reading": "",
+     "translation": {
+      "en": "Is it far?",
+      "de": "Ist es weit?"
+     }
+    },
+    {
+     "text": "Fica perto daqui?",
+     "reading": "",
+     "translation": {
+      "en": "Is it near here?",
+      "de": "Ist es hier in der Nähe?"
+     }
+    },
+    {
+     "text": "Dá para ir a pé?",
+     "reading": "",
+     "translation": {
+      "en": "Can I walk there?",
+      "de": "Kann man zu Fuß hingehen?"
+     }
+    },
+    {
+     "text": "Quanto tempo demora a pé?",
+     "reading": "",
+     "translation": {
+      "en": "How long does it take on foot?",
+      "de": "Wie lange braucht man zu Fuß?"
+     }
+    },
+    {
+     "text": "Pode mostrar-me no mapa?",
+     "reading": "",
+     "translation": {
+      "en": "Could you show me on the map?",
+      "de": "Können Sie es mir auf der Karte zeigen?"
+     }
+    },
+    {
+     "text": "Onde estamos neste mapa?",
+     "reading": "",
+     "translation": {
+      "en": "Where are we on this map?",
+      "de": "Wo sind wir auf dieser Karte?"
+     }
+    },
+    {
+     "text": "É por aqui?",
+     "reading": "",
+     "translation": {
+      "en": "Is it this way?",
+      "de": "Geht es hier entlang?"
+     }
+    },
+    {
+     "text": "À esquerda ou à direita?",
+     "reading": "",
+     "translation": {
+      "en": "Left or right?",
+      "de": "Links oder rechts?"
+     }
+    },
+    {
+     "text": "Estou perdido.",
+     "reading": "",
+     "translation": {
+      "en": "I'm lost.",
+      "de": "Ich habe mich verlaufen."
+     },
+     "note": {
+      "en": "A woman says perdida.",
+      "de": "Frauen sagen perdida."
+     }
+    },
+    {
+     "text": "Há um multibanco aqui perto?",
+     "reading": "",
+     "translation": {
+      "en": "Is there a cash machine near here?",
+      "de": "Gibt es hier in der Nähe einen Geldautomaten?"
+     }
+    },
+    {
+     "text": "Há uma farmácia aqui perto?",
+     "reading": "",
+     "translation": {
+      "en": "Is there a pharmacy near here?",
+      "de": "Gibt es hier in der Nähe eine Apotheke?"
+     }
+    },
+    {
+     "text": "Há um caminho sem subidas?",
+     "reading": "",
+     "translation": {
+      "en": "Is there a way without hills?",
+      "de": "Gibt es einen Weg ohne Steigungen?"
+     }
+    },
+    {
+     "text": "Qual é o melhor caminho para o centro?",
+     "reading": "",
+     "translation": {
+      "en": "What's the best way to the centre?",
+      "de": "Wie komme ich am besten ins Zentrum?"
+     }
+    },
+    {
+     "text": "Siga em frente e vire na segunda rua à direita.",
+     "reading": "",
+     "translation": {
+      "en": "Go straight on and take the second street on the right.",
+      "de": "Gehen Sie geradeaus und biegen Sie in die zweite Straße rechts ab."
+     },
+     "hear": true
+    },
+    {
+     "text": "No semáforo, vire à esquerda.",
+     "reading": "",
+     "translation": {
+      "en": "At the traffic lights, turn left.",
+      "de": "An der Ampel biegen Sie links ab."
+     },
+     "hear": true
+    },
+    {
+     "text": "Fica a dez minutos a pé.",
+     "reading": "",
+     "translation": {
+      "en": "It's ten minutes on foot.",
+      "de": "Es sind zehn Minuten zu Fuß."
+     },
+     "hear": true
+    },
+    {
+     "text": "É já ali, ao lado da igreja.",
+     "reading": "",
+     "translation": {
+      "en": "It's just over there, next to the church.",
+      "de": "Gleich da drüben, neben der Kirche."
+     },
+     "hear": true
+    },
+    {
+     "text": "É sempre em frente.",
+     "reading": "",
+     "translation": {
+      "en": "Keep going straight on.",
+      "de": "Immer geradeaus."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "hotel",
+   "tip": {
+    "en": "Lisbon, Porto and many other towns charge a tourist tax per person per night, usually paid at the hotel on top of the room price.",
+    "de": "Lissabon, Porto und viele andere Orte erheben eine Touristensteuer pro Person und Nacht, die meist im Hotel zusätzlich zum Zimmerpreis bezahlt wird."
+   },
+   "phrases": [
+    {
+     "text": "Boa tarde. Tenho uma reserva em nome de Weber.",
+     "reading": "",
+     "translation": {
+      "en": "Good afternoon. I have a booking in the name of Weber.",
+      "de": "Guten Tag. Ich habe eine Reservierung auf den Namen Weber."
+     }
+    },
+    {
+     "text": "Tem um quarto duplo para duas noites?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have a double room for two nights?",
+      "de": "Haben Sie ein Doppelzimmer für zwei Nächte?"
+     }
+    },
+    {
+     "text": "Tem quartos livres para hoje?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have any rooms free tonight?",
+      "de": "Haben Sie für heute Nacht Zimmer frei?"
+     }
+    },
+    {
+     "text": "O pequeno-almoço está incluído?",
+     "reading": "",
+     "translation": {
+      "en": "Is breakfast included?",
+      "de": "Ist das Frühstück inbegriffen?"
+     }
+    },
+    {
+     "text": "A que horas é o pequeno-almoço?",
+     "reading": "",
+     "translation": {
+      "en": "What time is breakfast?",
+      "de": "Wann gibt es Frühstück?"
+     }
+    },
+    {
+     "text": "Qual é a palavra-passe do wi-fi?",
+     "reading": "",
+     "translation": {
+      "en": "What's the Wi-Fi password?",
+      "de": "Wie ist das WLAN-Passwort?"
+     }
+    },
+    {
+     "text": "A chave do quarto doze, se faz favor.",
+     "reading": "",
+     "translation": {
+      "en": "The key to room twelve, please.",
+      "de": "Den Schlüssel für Zimmer zwölf, bitte."
+     }
+    },
+    {
+     "text": "O quarto tem ar condicionado?",
+     "reading": "",
+     "translation": {
+      "en": "Does the room have air conditioning?",
+      "de": "Hat das Zimmer eine Klimaanlage?"
+     }
+    },
+    {
+     "text": "O ar condicionado não funciona.",
+     "reading": "",
+     "translation": {
+      "en": "The air conditioning doesn't work.",
+      "de": "Die Klimaanlage funktioniert nicht."
+     }
+    },
+    {
+     "text": "O duche não tem água quente.",
+     "reading": "",
+     "translation": {
+      "en": "There's no hot water in the shower.",
+      "de": "Die Dusche hat kein warmes Wasser."
+     }
+    },
+    {
+     "text": "Não há papel higiénico na casa de banho.",
+     "reading": "",
+     "translation": {
+      "en": "There's no toilet paper in the bathroom.",
+      "de": "Im Bad ist kein Toilettenpapier."
+     }
+    },
+    {
+     "text": "Podia trazer mais uma toalha?",
+     "reading": "",
+     "translation": {
+      "en": "Could you bring one more towel?",
+      "de": "Könnten Sie noch ein Handtuch bringen?"
+     }
+    },
+    {
+     "text": "Perdi a chave do quarto.",
+     "reading": "",
+     "translation": {
+      "en": "I've lost my room key.",
+      "de": "Ich habe meinen Zimmerschlüssel verloren."
+     }
+    },
+    {
+     "text": "Há estacionamento?",
+     "reading": "",
+     "translation": {
+      "en": "Is there parking?",
+      "de": "Gibt es einen Parkplatz?"
+     }
+    },
+    {
+     "text": "A que horas é o check-out?",
+     "reading": "",
+     "translation": {
+      "en": "What time is check-out?",
+      "de": "Bis wann muss ich auschecken?"
+     }
+    },
+    {
+     "text": "Queria fazer o check-out, se faz favor.",
+     "reading": "",
+     "translation": {
+      "en": "I'd like to check out, please.",
+      "de": "Ich möchte bitte auschecken."
+     }
+    },
+    {
+     "text": "Posso deixar a bagagem aqui até às cinco?",
+     "reading": "",
+     "translation": {
+      "en": "Can I leave my luggage here until five?",
+      "de": "Kann ich mein Gepäck bis fünf Uhr hier lassen?"
+     }
+    },
+    {
+     "text": "O passaporte, se faz favor.",
+     "reading": "",
+     "translation": {
+      "en": "Your passport, please.",
+      "de": "Ihren Pass, bitte."
+     },
+     "hear": true
+    },
+    {
+     "text": "O quarto fica no segundo andar. O elevador é ali.",
+     "reading": "",
+     "translation": {
+      "en": "The room is on the second floor. The lift is over there.",
+      "de": "Das Zimmer ist im zweiten Stock. Der Aufzug ist dort drüben."
+     },
+     "hear": true
+    },
+    {
+     "text": "O pequeno-almoço é das sete às dez.",
+     "reading": "",
+     "translation": {
+      "en": "Breakfast is from seven to ten.",
+      "de": "Frühstück gibt es von sieben bis zehn."
+     },
+     "hear": true
+    },
+    {
+     "text": "O check-out é até ao meio-dia.",
+     "reading": "",
+     "translation": {
+      "en": "Check-out is by noon.",
+      "de": "Auschecken bis zwölf Uhr."
+     },
+     "hear": true
+    },
+    {
+     "text": "Assine aqui, se faz favor.",
+     "reading": "",
+     "translation": {
+      "en": "Sign here, please.",
+      "de": "Unterschreiben Sie bitte hier."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "eating",
+   "tip": {
+    "en": "Bread, olives or cheese brought to the table unasked (couvert) are charged if you eat them; say no and they are taken away. Tipping is not expected; rounding up or leaving 5–10% for good service is appreciated.",
+    "de": "Brot, Oliven oder Käse, die ungefragt auf den Tisch kommen (couvert), werden berechnet, wenn man davon isst; man kann sie zurückgehen lassen. Trinkgeld wird nicht erwartet; Aufrunden oder 5–10 % bei gutem Service freut aber."
+   },
+   "phrases": [
+    {
+     "text": "Uma mesa para dois, se faz favor.",
+     "reading": "",
+     "translation": {
+      "en": "A table for two, please.",
+      "de": "Einen Tisch für zwei, bitte."
+     }
+    },
+    {
+     "text": "Tem mesa na esplanada?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have a table outside?",
+      "de": "Haben Sie einen Tisch draußen?"
+     }
+    },
+    {
+     "text": "Podia trazer a ementa?",
+     "reading": "",
+     "translation": {
+      "en": "Could you bring the menu?",
+      "de": "Könnten Sie die Speisekarte bringen?"
+     }
+    },
+    {
+     "text": "Tem a ementa em inglês?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have the menu in English?",
+      "de": "Haben Sie die Speisekarte auf Englisch?"
+     }
+    },
+    {
+     "text": "O que recomenda?",
+     "reading": "",
+     "translation": {
+      "en": "What do you recommend?",
+      "de": "Was empfehlen Sie?"
+     }
+    },
+    {
+     "text": "Qual é o prato do dia?",
+     "reading": "",
+     "translation": {
+      "en": "What is the dish of the day?",
+      "de": "Was ist das Tagesgericht?"
+     }
+    },
+    {
+     "text": "Para mim, o peixe grelhado, se faz favor.",
+     "reading": "",
+     "translation": {
+      "en": "The grilled fish for me, please.",
+      "de": "Für mich den gegrillten Fisch, bitte."
+     }
+    },
+    {
+     "text": "Uma meia dose de bacalhau, se faz favor.",
+     "reading": "",
+     "translation": {
+      "en": "A half portion of salt cod, please.",
+      "de": "Eine halbe Portion Stockfisch, bitte."
+     },
+     "note": {
+      "en": "Portions are big; a meia dose is often enough for one.",
+      "de": "Die Portionen sind groß; eine meia dose reicht oft für eine Person."
+     }
+    },
+    {
+     "text": "Queria uma bica e um pastel de nata, se faz favor.",
+     "reading": "",
+     "translation": {
+      "en": "I'd like an espresso and a custard tart, please.",
+      "de": "Ich hätte gern einen Espresso und ein Puddingtörtchen, bitte."
+     },
+     "note": {
+      "en": "Bica is the Lisbon word; elsewhere just say um café.",
+      "de": "Bica sagt man in Lissabon; anderswo einfach um café."
+     }
+    },
+    {
+     "text": "Uma garrafa de água sem gás, se faz favor.",
+     "reading": "",
+     "translation": {
+      "en": "A bottle of still water, please.",
+      "de": "Eine Flasche stilles Wasser, bitte."
+     }
+    },
+    {
+     "text": "Um copo de vinho tinto, se faz favor.",
+     "reading": "",
+     "translation": {
+      "en": "A glass of red wine, please.",
+      "de": "Ein Glas Rotwein, bitte."
+     }
+    },
+    {
+     "text": "Uma imperial, se faz favor.",
+     "reading": "",
+     "translation": {
+      "en": "A small draught beer, please.",
+      "de": "Ein kleines Bier vom Fass, bitte."
+     },
+     "note": {
+      "en": "In Porto it's called um fino.",
+      "de": "In Porto heißt es um fino."
+     }
+    },
+    {
+     "text": "O pão e as azeitonas não, obrigado.",
+     "reading": "",
+     "translation": {
+      "en": "No bread or olives, thank you.",
+      "de": "Kein Brot und keine Oliven, danke."
+     }
+    },
+    {
+     "text": "Estava tudo muito bom.",
+     "reading": "",
+     "translation": {
+      "en": "Everything was very good.",
+      "de": "Es war alles sehr gut."
+     }
+    },
+    {
+     "text": "A conta, se faz favor.",
+     "reading": "",
+     "translation": {
+      "en": "The bill, please.",
+      "de": "Die Rechnung, bitte."
+     }
+    },
+    {
+     "text": "Posso pagar com cartão?",
+     "reading": "",
+     "translation": {
+      "en": "Can I pay by card?",
+      "de": "Kann ich mit Karte zahlen?"
+     }
+    },
+    {
+     "text": "Podemos pagar em separado?",
+     "reading": "",
+     "translation": {
+      "en": "Can we pay separately?",
+      "de": "Können wir getrennt zahlen?"
+     }
+    },
+    {
+     "text": "Quantas pessoas?",
+     "reading": "",
+     "translation": {
+      "en": "How many people?",
+      "de": "Wie viele Personen?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Já escolheram?",
+     "reading": "",
+     "translation": {
+      "en": "Are you ready to order?",
+      "de": "Haben Sie schon gewählt?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Para beber?",
+     "reading": "",
+     "translation": {
+      "en": "Anything to drink?",
+      "de": "Und zu trinken?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Mais alguma coisa?",
+     "reading": "",
+     "translation": {
+      "en": "Anything else?",
+      "de": "Sonst noch etwas?"
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "diet",
+   "tip": {
+    "en": "Ask about soups: many are made with meat stock, and caldo verde usually comes with a slice of chouriço. Restaurants must be able to tell you which of the 14 main allergens a dish contains.",
+    "de": "Bei Suppen nachfragen: Viele werden mit Fleischbrühe gekocht, und caldo verde kommt meist mit einer Scheibe Chouriço. Restaurants müssen sagen können, welche der 14 Hauptallergene ein Gericht enthält."
+   },
+   "phrases": [
+    {
+     "text": "Tenho alergia a frutos de casca rija: nozes, amêndoas, avelãs, cajus e outros.",
+     "reading": "",
+     "translation": {
+      "en": "I'm allergic to tree nuts: walnuts, almonds, hazelnuts, cashews and others.",
+      "de": "Ich bin allergisch gegen Schalenfrüchte (Nüsse): Walnüsse, Mandeln, Haselnüsse, Cashews und andere."
+     },
+     "note": {
+      "en": "Frutos de casca rija is the allergen-label term; frutos secos can also mean dried fruit.",
+      "de": "Frutos de casca rija steht so auf Allergenlisten; frutos secos kann auch Trockenobst heißen."
+     }
+    },
+    {
+     "text": "Tenho alergia a amendoim.",
+     "reading": "",
+     "translation": {
+      "en": "I'm allergic to peanuts.",
+      "de": "Ich bin allergisch gegen Erdnüsse."
+     }
+    },
+    {
+     "text": "Tenho alergia a marisco: camarão, amêijoas, mexilhão e outros.",
+     "reading": "",
+     "translation": {
+      "en": "I'm allergic to shellfish: prawns, clams, mussels and others.",
+      "de": "Ich bin allergisch gegen Meeresfrüchte: Garnelen, Venusmuscheln, Miesmuscheln und andere."
+     }
+    },
+    {
+     "text": "Tenho doença celíaca. Não posso comer nada com glúten.",
+     "reading": "",
+     "translation": {
+      "en": "I have coeliac disease. I can't eat anything with gluten.",
+      "de": "Ich habe Zöliakie. Ich darf nichts mit Gluten essen."
+     }
+    },
+    {
+     "text": "Tenho alergia ao leite e a produtos lácteos.",
+     "reading": "",
+     "translation": {
+      "en": "I'm allergic to milk and dairy products.",
+      "de": "Ich bin allergisch gegen Milch und Milchprodukte."
+     }
+    },
+    {
+     "text": "Tenho intolerância à lactose.",
+     "reading": "",
+     "translation": {
+      "en": "I'm lactose intolerant.",
+      "de": "Ich habe eine Laktoseintoleranz."
+     }
+    },
+    {
+     "text": "Tenho alergia ao ovo.",
+     "reading": "",
+     "translation": {
+      "en": "I'm allergic to eggs.",
+      "de": "Ich bin allergisch gegen Eier."
+     }
+    },
+    {
+     "text": "A minha alergia é grave. Mesmo uma pequena quantidade pode ser perigosa.",
+     "reading": "",
+     "translation": {
+      "en": "My allergy is serious. Even a small amount can be dangerous.",
+      "de": "Meine Allergie ist schwer. Schon eine kleine Menge kann gefährlich sein."
+     }
+    },
+    {
+     "text": "Sou vegetariano. Não como carne nem peixe.",
+     "reading": "",
+     "translation": {
+      "en": "I'm vegetarian. I don't eat meat or fish.",
+      "de": "Ich bin Vegetarier. Ich esse weder Fleisch noch Fisch."
+     },
+     "note": {
+      "en": "A woman says vegetariana.",
+      "de": "Frauen sagen vegetariana."
+     }
+    },
+    {
+     "text": "Sou vegano. Não como nada de origem animal.",
+     "reading": "",
+     "translation": {
+      "en": "I'm vegan. I don't eat anything from animals.",
+      "de": "Ich bin Veganer. Ich esse nichts Tierisches."
+     },
+     "note": {
+      "en": "A woman says vegana.",
+      "de": "Frauen sagen vegana."
+     }
+    },
+    {
+     "text": "Não como carne de porco.",
+     "reading": "",
+     "translation": {
+      "en": "I don't eat pork.",
+      "de": "Ich esse kein Schweinefleisch."
+     }
+    },
+    {
+     "text": "Não como carne.",
+     "reading": "",
+     "translation": {
+      "en": "I don't eat meat.",
+      "de": "Ich esse kein Fleisch."
+     }
+    },
+    {
+     "text": "Não como peixe nem marisco.",
+     "reading": "",
+     "translation": {
+      "en": "I don't eat fish or seafood.",
+      "de": "Ich esse weder Fisch noch Meeresfrüchte."
+     }
+    },
+    {
+     "text": "Tem pratos vegetarianos?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have vegetarian dishes?",
+      "de": "Haben Sie vegetarische Gerichte?"
+     }
+    },
+    {
+     "text": "Isto tem frutos de casca rija ou amendoim?",
+     "reading": "",
+     "translation": {
+      "en": "Does this contain nuts or peanuts?",
+      "de": "Sind da Nüsse oder Erdnüsse drin?"
+     }
+    },
+    {
+     "text": "Este prato leva leite ou ovo?",
+     "reading": "",
+     "translation": {
+      "en": "Is there milk or egg in this dish?",
+      "de": "Ist in diesem Gericht Milch oder Ei?"
+     }
+    },
+    {
+     "text": "A sopa é feita com caldo de carne?",
+     "reading": "",
+     "translation": {
+      "en": "Is the soup made with meat stock?",
+      "de": "Ist die Suppe mit Fleischbrühe gekocht?"
+     }
+    },
+    {
+     "text": "Pode fazer este prato sem marisco?",
+     "reading": "",
+     "translation": {
+      "en": "Could you make this dish without shellfish?",
+      "de": "Können Sie dieses Gericht ohne Meeresfrüchte zubereiten?"
+     }
+    },
+    {
+     "text": "Sem queijo, se faz favor.",
+     "reading": "",
+     "translation": {
+      "en": "Without cheese, please.",
+      "de": "Ohne Käse, bitte."
+     }
+    },
+    {
+     "text": "Tem a informação sobre alergénios?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have the allergen information?",
+      "de": "Haben Sie die Angaben zu den Allergenen?"
+     }
+    },
+    {
+     "text": "Vou perguntar à cozinha.",
+     "reading": "",
+     "translation": {
+      "en": "I'll ask the kitchen.",
+      "de": "Ich frage in der Küche nach."
+     },
+     "hear": true
+    },
+    {
+     "text": "Este não tem glúten.",
+     "reading": "",
+     "translation": {
+      "en": "This one has no gluten.",
+      "de": "Das hier ist glutenfrei."
+     },
+     "hear": true
+    },
+    {
+     "text": "Isto leva natas.",
+     "reading": "",
+     "translation": {
+      "en": "This has cream in it.",
+      "de": "Da ist Sahne drin."
+     },
+     "hear": true
+    },
+    {
+     "text": "Pode conter vestígios de frutos de casca rija.",
+     "reading": "",
+     "translation": {
+      "en": "It may contain traces of nuts.",
+      "de": "Kann Spuren von Nüssen enthalten."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "shopping",
+   "tip": {
+    "en": "At the till you are often asked Contribuinte? (your tax number for the receipt): just say Não, obrigado. Plastic bags cost a few cents.",
+    "de": "An der Kasse fragt man oft Contribuinte? (Ihre Steuernummer für die Rechnung): einfach Não, obrigado sagen. Plastiktüten kosten ein paar Cent."
+   },
+   "phrases": [
+    {
+     "text": "Quanto custa?",
+     "reading": "",
+     "translation": {
+      "en": "How much is it?",
+      "de": "Was kostet das?"
+     }
+    },
+    {
+     "text": "Quanto custa esta camisola?",
+     "reading": "",
+     "translation": {
+      "en": "How much is this jumper?",
+      "de": "Was kostet dieser Pullover?"
+     }
+    },
+    {
+     "text": "Estou só a ver, obrigado.",
+     "reading": "",
+     "translation": {
+      "en": "I'm just looking, thank you.",
+      "de": "Ich schaue nur, danke."
+     },
+     "note": {
+      "en": "A man says obrigado, a woman obrigada.",
+      "de": "Männer sagen obrigado, Frauen obrigada."
+     }
+    },
+    {
+     "text": "Tem isto num tamanho maior?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have this in a bigger size?",
+      "de": "Haben Sie das eine Nummer größer?"
+     }
+    },
+    {
+     "text": "Tem isto noutra cor?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have this in another colour?",
+      "de": "Haben Sie das in einer anderen Farbe?"
+     }
+    },
+    {
+     "text": "Posso experimentar?",
+     "reading": "",
+     "translation": {
+      "en": "May I try it on?",
+      "de": "Darf ich es anprobieren?"
+     }
+    },
+    {
+     "text": "Onde são os provadores?",
+     "reading": "",
+     "translation": {
+      "en": "Where are the fitting rooms?",
+      "de": "Wo sind die Umkleidekabinen?"
+     }
+    },
+    {
+     "text": "Tem um mais barato?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have a cheaper one?",
+      "de": "Haben Sie ein günstigeres?"
+     }
+    },
+    {
+     "text": "É um pouco caro para mim.",
+     "reading": "",
+     "translation": {
+      "en": "It's a bit expensive for me.",
+      "de": "Das ist mir ein bisschen zu teuer."
+     }
+    },
+    {
+     "text": "Fico com este.",
+     "reading": "",
+     "translation": {
+      "en": "I'll take this one.",
+      "de": "Ich nehme das hier."
+     },
+     "note": {
+      "en": "For a feminine noun (a camisola): Fico com esta.",
+      "de": "Bei weiblichen Wörtern (a camisola): Fico com esta."
+     }
+    },
+    {
+     "text": "Posso pagar com cartão?",
+     "reading": "",
+     "translation": {
+      "en": "Can I pay by card?",
+      "de": "Kann ich mit Karte zahlen?"
+     }
+    },
+    {
+     "text": "Não preciso de saco, obrigado.",
+     "reading": "",
+     "translation": {
+      "en": "I don't need a bag, thank you.",
+      "de": "Ich brauche keine Tüte, danke."
+     }
+    },
+    {
+     "text": "Pode dar-me um saco, se faz favor?",
+     "reading": "",
+     "translation": {
+      "en": "Could I have a bag, please?",
+      "de": "Kann ich bitte eine Tüte haben?"
+     }
+    },
+    {
+     "text": "Pode dar-me o talão, se faz favor?",
+     "reading": "",
+     "translation": {
+      "en": "Could I have the receipt, please?",
+      "de": "Kann ich bitte den Kassenbon haben?"
+     }
+    },
+    {
+     "text": "Fazem tax free? Não sou residente na União Europeia.",
+     "reading": "",
+     "translation": {
+      "en": "Do you do tax-free? I don't live in the European Union.",
+      "de": "Bieten Sie Tax-free an? Ich wohne nicht in der Europäischen Union."
+     }
+    },
+    {
+     "text": "Comprei isto ontem. Posso trocar?",
+     "reading": "",
+     "translation": {
+      "en": "I bought this yesterday. Can I exchange it?",
+      "de": "Ich habe das gestern gekauft. Kann ich es umtauschen?"
+     }
+    },
+    {
+     "text": "Queria meio quilo destas cerejas, se faz favor.",
+     "reading": "",
+     "translation": {
+      "en": "I'd like half a kilo of these cherries, please.",
+      "de": "Ich hätte gern ein halbes Kilo von diesen Kirschen, bitte."
+     }
+    },
+    {
+     "text": "A que horas fecha a loja?",
+     "reading": "",
+     "translation": {
+      "en": "What time does the shop close?",
+      "de": "Wann schließt der Laden?"
+     }
+    },
+    {
+     "text": "Precisa de ajuda?",
+     "reading": "",
+     "translation": {
+      "en": "Can I help you?",
+      "de": "Kann ich Ihnen helfen?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Que tamanho veste?",
+     "reading": "",
+     "translation": {
+      "en": "What size do you wear?",
+      "de": "Welche Größe tragen Sie?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Contribuinte?",
+     "reading": "",
+     "translation": {
+      "en": "Your tax number?",
+      "de": "Ihre Steuernummer?"
+     },
+     "hear": true,
+     "note": {
+      "en": "Asked for the invoice; tourists say Não, obrigado.",
+      "de": "Gefragt für die Rechnung; Touristen sagen Não, obrigado."
+     }
+    },
+    {
+     "text": "Quer saco?",
+     "reading": "",
+     "translation": {
+      "en": "Would you like a bag?",
+      "de": "Möchten Sie eine Tüte?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Pode pagar ali na caixa.",
+     "reading": "",
+     "translation": {
+      "en": "You can pay over there at the till.",
+      "de": "Sie können dort drüben an der Kasse zahlen."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "sightseeing",
+   "tip": {
+    "en": "Many museums and monuments are closed on Mondays. Bring your student card or ID for discounts.",
+    "de": "Viele Museen und Sehenswürdigkeiten sind montags geschlossen. Für Ermäßigungen den Studierendenausweis oder Ausweis mitnehmen."
+   },
+   "phrases": [
+    {
+     "text": "A que horas abre o museu?",
+     "reading": "",
+     "translation": {
+      "en": "What time does the museum open?",
+      "de": "Wann öffnet das Museum?"
+     }
+    },
+    {
+     "text": "A que horas fecha o museu?",
+     "reading": "",
+     "translation": {
+      "en": "What time does the museum close?",
+      "de": "Wann schließt das Museum?"
+     }
+    },
+    {
+     "text": "Está aberto à segunda-feira?",
+     "reading": "",
+     "translation": {
+      "en": "Is it open on Mondays?",
+      "de": "Hat es montags geöffnet?"
+     }
+    },
+    {
+     "text": "Onde é a bilheteira?",
+     "reading": "",
+     "translation": {
+      "en": "Where is the ticket office?",
+      "de": "Wo ist die Kasse?"
+     }
+    },
+    {
+     "text": "Quanto custa a entrada?",
+     "reading": "",
+     "translation": {
+      "en": "How much is admission?",
+      "de": "Was kostet der Eintritt?"
+     }
+    },
+    {
+     "text": "Duas entradas, se faz favor.",
+     "reading": "",
+     "translation": {
+      "en": "Two tickets, please.",
+      "de": "Zwei Eintrittskarten, bitte."
+     }
+    },
+    {
+     "text": "Há desconto para estudantes?",
+     "reading": "",
+     "translation": {
+      "en": "Is there a student discount?",
+      "de": "Gibt es eine Ermäßigung für Studenten?"
+     }
+    },
+    {
+     "text": "As crianças pagam?",
+     "reading": "",
+     "translation": {
+      "en": "Do children pay?",
+      "de": "Zahlen Kinder Eintritt?"
+     }
+    },
+    {
+     "text": "Há visitas guiadas em inglês?",
+     "reading": "",
+     "translation": {
+      "en": "Are there guided tours in English?",
+      "de": "Gibt es Führungen auf Englisch?"
+     }
+    },
+    {
+     "text": "A que horas começa a próxima visita guiada?",
+     "reading": "",
+     "translation": {
+      "en": "What time does the next guided tour start?",
+      "de": "Wann beginnt die nächste Führung?"
+     }
+    },
+    {
+     "text": "Há audioguia em inglês?",
+     "reading": "",
+     "translation": {
+      "en": "Is there an audio guide in English?",
+      "de": "Gibt es einen Audioguide auf Englisch?"
+     }
+    },
+    {
+     "text": "Pode-se tirar fotografias aqui dentro?",
+     "reading": "",
+     "translation": {
+      "en": "Can you take photos in here?",
+      "de": "Darf man hier drinnen fotografieren?"
+     }
+    },
+    {
+     "text": "Desculpe, pode tirar-nos uma fotografia?",
+     "reading": "",
+     "translation": {
+      "en": "Excuse me, could you take a photo of us?",
+      "de": "Entschuldigung, könnten Sie ein Foto von uns machen?"
+     }
+    },
+    {
+     "text": "Onde é a entrada?",
+     "reading": "",
+     "translation": {
+      "en": "Where is the entrance?",
+      "de": "Wo ist der Eingang?"
+     }
+    },
+    {
+     "text": "Tem um mapa da cidade, se faz favor?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have a city map, please?",
+      "de": "Haben Sie bitte einen Stadtplan?"
+     }
+    },
+    {
+     "text": "Vale a pena visitar?",
+     "reading": "",
+     "translation": {
+      "en": "Is it worth visiting?",
+      "de": "Lohnt sich ein Besuch?"
+     }
+    },
+    {
+     "text": "A entrada é gratuita.",
+     "reading": "",
+     "translation": {
+      "en": "Admission is free.",
+      "de": "Der Eintritt ist frei."
+     },
+     "hear": true
+    },
+    {
+     "text": "O museu está fechado à segunda-feira.",
+     "reading": "",
+     "translation": {
+      "en": "The museum is closed on Mondays.",
+      "de": "Das Museum ist montags geschlossen."
+     },
+     "hear": true
+    },
+    {
+     "text": "A visita guiada começa às onze, em inglês.",
+     "reading": "",
+     "translation": {
+      "en": "The guided tour starts at eleven, in English.",
+      "de": "Die Führung beginnt um elf, auf Englisch."
+     },
+     "hear": true
+    },
+    {
+     "text": "A última entrada é às cinco e meia.",
+     "reading": "",
+     "translation": {
+      "en": "Last admission is at half past five.",
+      "de": "Letzter Einlass ist um halb sechs."
+     },
+     "hear": true
+    },
+    {
+     "text": "Não é permitido fotografar com flash.",
+     "reading": "",
+     "translation": {
+      "en": "Flash photography is not allowed.",
+      "de": "Fotografieren mit Blitz ist nicht erlaubt."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "smalltalk",
+   "tip": {
+    "en": "With strangers, use o senhor / a senhora or just the verb (Fala inglês?). Você can sound blunt in Portugal, and tu is for friends and family.",
+    "de": "Fremde spricht man mit o senhor / a senhora an oder nur mit dem Verb (Fala inglês?). Você kann in Portugal schroff klingen, tu ist für Freunde und Familie."
+   },
+   "phrases": [
+    {
+     "text": "Muito prazer.",
+     "reading": "",
+     "translation": {
+      "en": "Nice to meet you.",
+      "de": "Freut mich sehr."
+     }
+    },
+    {
+     "text": "Igualmente.",
+     "reading": "",
+     "translation": {
+      "en": "Likewise.",
+      "de": "Gleichfalls."
+     },
+     "note": {
+      "en": "The usual reply to Muito prazer.",
+      "de": "Die übliche Antwort auf Muito prazer."
+     }
+    },
+    {
+     "text": "Chamo-me Anna.",
+     "reading": "",
+     "translation": {
+      "en": "My name is Anna.",
+      "de": "Ich heiße Anna."
+     }
+    },
+    {
+     "text": "Como se chama?",
+     "reading": "",
+     "translation": {
+      "en": "What's your name?",
+      "de": "Wie heißen Sie?"
+     }
+    },
+    {
+     "text": "Como está?",
+     "reading": "",
+     "translation": {
+      "en": "How are you?",
+      "de": "Wie geht es Ihnen?"
+     }
+    },
+    {
+     "text": "Bem, obrigado. E o senhor?",
+     "reading": "",
+     "translation": {
+      "en": "Fine, thank you. And you?",
+      "de": "Gut, danke. Und Ihnen?"
+     },
+     "note": {
+      "en": "To a woman: E a senhora?",
+      "de": "Zu einer Frau: E a senhora?"
+     }
+    },
+    {
+     "text": "De onde é?",
+     "reading": "",
+     "translation": {
+      "en": "Where are you from?",
+      "de": "Woher kommen Sie?"
+     }
+    },
+    {
+     "text": "Sou da Alemanha, de Colónia.",
+     "reading": "",
+     "translation": {
+      "en": "I'm from Germany, from Cologne.",
+      "de": "Ich komme aus Deutschland, aus Köln."
+     }
+    },
+    {
+     "text": "Estou a aprender português.",
+     "reading": "",
+     "translation": {
+      "en": "I'm learning Portuguese.",
+      "de": "Ich lerne Portugiesisch."
+     }
+    },
+    {
+     "text": "Estou cá de férias.",
+     "reading": "",
+     "translation": {
+      "en": "I'm here on holiday.",
+      "de": "Ich bin im Urlaub hier."
+     }
+    },
+    {
+     "text": "É a primeira vez que venho a Portugal.",
+     "reading": "",
+     "translation": {
+      "en": "It's my first time in Portugal.",
+      "de": "Ich bin zum ersten Mal in Portugal."
+     }
+    },
+    {
+     "text": "Gosto muito de Portugal.",
+     "reading": "",
+     "translation": {
+      "en": "I really like Portugal.",
+      "de": "Portugal gefällt mir sehr."
+     }
+    },
+    {
+     "text": "É tão bonito aqui!",
+     "reading": "",
+     "translation": {
+      "en": "It's so beautiful here!",
+      "de": "Es ist so schön hier!"
+     }
+    },
+    {
+     "text": "Gosto muito da comida portuguesa.",
+     "reading": "",
+     "translation": {
+      "en": "I really like Portuguese food.",
+      "de": "Das portugiesische Essen schmeckt mir sehr."
+     }
+    },
+    {
+     "text": "Hoje está muito calor, não está?",
+     "reading": "",
+     "translation": {
+      "en": "It's very hot today, isn't it?",
+      "de": "Heute ist es sehr heiß, nicht wahr?"
+     }
+    },
+    {
+     "text": "Hoje está bom tempo.",
+     "reading": "",
+     "translation": {
+      "en": "The weather is nice today.",
+      "de": "Heute ist schönes Wetter."
+     }
+    },
+    {
+     "text": "O que me recomenda visitar?",
+     "reading": "",
+     "translation": {
+      "en": "What do you recommend I visit?",
+      "de": "Was sollte ich mir Ihrer Meinung nach ansehen?"
+     }
+    },
+    {
+     "text": "Conhece um bom restaurante aqui perto?",
+     "reading": "",
+     "translation": {
+      "en": "Do you know a good restaurant near here?",
+      "de": "Kennen Sie ein gutes Restaurant hier in der Nähe?"
+     }
+    },
+    {
+     "text": "Está cá de férias?",
+     "reading": "",
+     "translation": {
+      "en": "Are you here on holiday?",
+      "de": "Sind Sie im Urlaub hier?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Fala muito bem português!",
+     "reading": "",
+     "translation": {
+      "en": "You speak Portuguese very well!",
+      "de": "Sie sprechen sehr gut Portugiesisch!"
+     },
+     "hear": true
+    },
+    {
+     "text": "Gosta de Portugal?",
+     "reading": "",
+     "translation": {
+      "en": "Do you like Portugal?",
+      "de": "Gefällt Ihnen Portugal?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Há quanto tempo está cá?",
+     "reading": "",
+     "translation": {
+      "en": "How long have you been here?",
+      "de": "Wie lange sind Sie schon hier?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Conhece o Porto?",
+     "reading": "",
+     "translation": {
+      "en": "Have you been to Porto?",
+      "de": "Kennen Sie Porto?"
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "pharmacy",
+   "tip": {
+    "en": "Pharmacies (green cross) give good advice for minor complaints. At night and on Sundays a farmácia de serviço (duty pharmacy) is open in each area; every pharmacy door shows which one.",
+    "de": "Apotheken (grünes Kreuz) beraten gut bei leichten Beschwerden. Nachts und sonntags hat in jedem Gebiet eine farmácia de serviço (Notdienstapotheke) geöffnet; an jeder Apothekentür steht, welche."
+   },
+   "phrases": [
+    {
+     "text": "Tem alguma coisa para as dores de cabeça?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have something for a headache?",
+      "de": "Haben Sie etwas gegen Kopfschmerzen?"
+     }
+    },
+    {
+     "text": "Tem alguma coisa para a garganta?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have something for a sore throat?",
+      "de": "Haben Sie etwas gegen Halsschmerzen?"
+     }
+    },
+    {
+     "text": "Tem alguma coisa para a tosse?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have something for a cough?",
+      "de": "Haben Sie etwas gegen Husten?"
+     }
+    },
+    {
+     "text": "Tem alguma coisa para a diarreia?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have something for diarrhoea?",
+      "de": "Haben Sie etwas gegen Durchfall?"
+     }
+    },
+    {
+     "text": "Tem alguma coisa para a constipação?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have something for a cold?",
+      "de": "Haben Sie etwas gegen Erkältung?"
+     },
+     "note": {
+      "en": "Constipação is a cold, not constipation (that is prisão de ventre).",
+      "de": "Constipação ist eine Erkältung, keine Verstopfung (das heißt prisão de ventre)."
+     }
+    },
+    {
+     "text": "Estou constipado.",
+     "reading": "",
+     "translation": {
+      "en": "I have a cold.",
+      "de": "Ich bin erkältet."
+     },
+     "note": {
+      "en": "A woman says constipada. It means a cold, not constipation!",
+      "de": "Frauen sagen constipada. Es heißt erkältet, nicht verstopft!"
+     }
+    },
+    {
+     "text": "Tenho tosse e dores de garganta.",
+     "reading": "",
+     "translation": {
+      "en": "I have a cough and a sore throat.",
+      "de": "Ich habe Husten und Halsschmerzen."
+     }
+    },
+    {
+     "text": "Tenho febre.",
+     "reading": "",
+     "translation": {
+      "en": "I have a temperature.",
+      "de": "Ich habe Fieber."
+     }
+    },
+    {
+     "text": "Tem alguma coisa para as picadas de mosquito?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have something for mosquito bites?",
+      "de": "Haben Sie etwas gegen Mückenstiche?"
+     }
+    },
+    {
+     "text": "Tem alguma coisa para o escaldão?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have something for sunburn?",
+      "de": "Haben Sie etwas gegen Sonnenbrand?"
+     },
+     "note": {
+      "en": "Escaldão is the everyday word for sunburn.",
+      "de": "Escaldão ist das Alltagswort für Sonnenbrand."
+     }
+    },
+    {
+     "text": "É para uma criança de cinco anos.",
+     "reading": "",
+     "translation": {
+      "en": "It's for a five-year-old child.",
+      "de": "Es ist für ein fünfjähriges Kind."
+     }
+    },
+    {
+     "text": "Preciso de receita?",
+     "reading": "",
+     "translation": {
+      "en": "Do I need a prescription?",
+      "de": "Brauche ich ein Rezept?"
+     }
+    },
+    {
+     "text": "Quantas vezes por dia tenho de tomar?",
+     "reading": "",
+     "translation": {
+      "en": "How many times a day do I take it?",
+      "de": "Wie oft am Tag muss ich das nehmen?"
+     }
+    },
+    {
+     "text": "Tomo antes ou depois das refeições?",
+     "reading": "",
+     "translation": {
+      "en": "Do I take it before or after meals?",
+      "de": "Nehme ich es vor oder nach dem Essen?"
+     }
+    },
+    {
+     "text": "Isto dá sono?",
+     "reading": "",
+     "translation": {
+      "en": "Does this make you drowsy?",
+      "de": "Macht das müde?"
+     }
+    },
+    {
+     "text": "Queria pensos rápidos, se faz favor.",
+     "reading": "",
+     "translation": {
+      "en": "I'd like some plasters, please.",
+      "de": "Ich hätte gern ein paar Pflaster, bitte."
+     }
+    },
+    {
+     "text": "Queria um protetor solar fator cinquenta.",
+     "reading": "",
+     "translation": {
+      "en": "I'd like a factor fifty sun cream.",
+      "de": "Ich hätte gern eine Sonnencreme mit Lichtschutzfaktor fünfzig."
+     }
+    },
+    {
+     "text": "Qual é a farmácia de serviço hoje?",
+     "reading": "",
+     "translation": {
+      "en": "Which pharmacy is on duty today?",
+      "de": "Welche Apotheke hat heute Notdienst?"
+     }
+    },
+    {
+     "text": "Tem de tomar um comprimido de oito em oito horas.",
+     "reading": "",
+     "translation": {
+      "en": "You have to take a tablet every eight hours.",
+      "de": "Sie müssen alle acht Stunden eine Tablette nehmen."
+     },
+     "hear": true
+    },
+    {
+     "text": "Tome duas vezes por dia, depois das refeições.",
+     "reading": "",
+     "translation": {
+      "en": "Take it twice a day, after meals.",
+      "de": "Nehmen Sie es zweimal täglich nach dem Essen."
+     },
+     "hear": true
+    },
+    {
+     "text": "Para isso precisa de receita médica.",
+     "reading": "",
+     "translation": {
+      "en": "You need a prescription for that.",
+      "de": "Dafür brauchen Sie ein ärztliches Rezept."
+     },
+     "hear": true
+    },
+    {
+     "text": "Tem alergia a algum medicamento?",
+     "reading": "",
+     "translation": {
+      "en": "Are you allergic to any medicine?",
+      "de": "Sind Sie gegen ein Medikament allergisch?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Há quanto tempo tem estes sintomas?",
+     "reading": "",
+     "translation": {
+      "en": "How long have you had these symptoms?",
+      "de": "Seit wann haben Sie diese Beschwerden?"
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "doctor",
+   "tip": {
+    "en": "The SNS 24 health line (808 24 24 24) gives medical advice by phone and tells you where to go. EU visitors are treated in the public health service (centro de saúde, hospital) with the European Health Insurance Card. Emergencies: 112.",
+    "de": "Die Gesundheitshotline SNS 24 (808 24 24 24) berät telefonisch und sagt, wohin man gehen soll. EU-Bürger werden mit der Europäischen Krankenversicherungskarte im öffentlichen Gesundheitsdienst (centro de saúde, Krankenhaus) behandelt. Notfälle: 112."
+   },
+   "phrases": [
+    {
+     "text": "Preciso de um médico.",
+     "reading": "",
+     "translation": {
+      "en": "I need a doctor.",
+      "de": "Ich brauche einen Arzt."
+     }
+    },
+    {
+     "text": "Onde fica o centro de saúde mais próximo?",
+     "reading": "",
+     "translation": {
+      "en": "Where is the nearest health centre?",
+      "de": "Wo ist das nächste Gesundheitszentrum?"
+     }
+    },
+    {
+     "text": "Onde são as urgências?",
+     "reading": "",
+     "translation": {
+      "en": "Where is the emergency department?",
+      "de": "Wo ist die Notaufnahme?"
+     }
+    },
+    {
+     "text": "Dói-me aqui.",
+     "reading": "",
+     "translation": {
+      "en": "It hurts here.",
+      "de": "Es tut hier weh."
+     }
+    },
+    {
+     "text": "Dói-me muito a cabeça.",
+     "reading": "",
+     "translation": {
+      "en": "I have a bad headache.",
+      "de": "Ich habe starke Kopfschmerzen."
+     }
+    },
+    {
+     "text": "Dói-me a barriga.",
+     "reading": "",
+     "translation": {
+      "en": "I have a stomach ache.",
+      "de": "Ich habe Bauchschmerzen."
+     }
+    },
+    {
+     "text": "Tenho febre desde ontem.",
+     "reading": "",
+     "translation": {
+      "en": "I've had a temperature since yesterday.",
+      "de": "Ich habe seit gestern Fieber."
+     }
+    },
+    {
+     "text": "Tenho vómitos e diarreia.",
+     "reading": "",
+     "translation": {
+      "en": "I've been vomiting and I have diarrhoea.",
+      "de": "Ich muss mich übergeben und habe Durchfall."
+     }
+    },
+    {
+     "text": "Tenho alergia à penicilina.",
+     "reading": "",
+     "translation": {
+      "en": "I'm allergic to penicillin.",
+      "de": "Ich bin allergisch gegen Penicillin."
+     }
+    },
+    {
+     "text": "Tenho diabetes.",
+     "reading": "",
+     "translation": {
+      "en": "I'm diabetic.",
+      "de": "Ich habe Diabetes."
+     }
+    },
+    {
+     "text": "Estou grávida.",
+     "reading": "",
+     "translation": {
+      "en": "I'm pregnant.",
+      "de": "Ich bin schwanger."
+     }
+    },
+    {
+     "text": "Tenho tensão alta.",
+     "reading": "",
+     "translation": {
+      "en": "I have high blood pressure.",
+      "de": "Ich habe hohen Blutdruck."
+     }
+    },
+    {
+     "text": "Torci o tornozelo.",
+     "reading": "",
+     "translation": {
+      "en": "I've twisted my ankle.",
+      "de": "Ich habe mir den Knöchel verstaucht."
+     }
+    },
+    {
+     "text": "Tomo este medicamento.",
+     "reading": "",
+     "translation": {
+      "en": "I take this medicine.",
+      "de": "Ich nehme dieses Medikament."
+     }
+    },
+    {
+     "text": "É grave?",
+     "reading": "",
+     "translation": {
+      "en": "Is it serious?",
+      "de": "Ist es schlimm?"
+     }
+    },
+    {
+     "text": "Tenho seguro de viagem.",
+     "reading": "",
+     "translation": {
+      "en": "I have travel insurance.",
+      "de": "Ich habe eine Reiseversicherung."
+     }
+    },
+    {
+     "text": "Tenho o cartão europeu de seguro de doença.",
+     "reading": "",
+     "translation": {
+      "en": "I have the European Health Insurance Card.",
+      "de": "Ich habe die Europäische Krankenversicherungskarte."
+     }
+    },
+    {
+     "text": "Pode passar-me uma receita?",
+     "reading": "",
+     "translation": {
+      "en": "Could you write me a prescription?",
+      "de": "Können Sie mir ein Rezept ausstellen?"
+     }
+    },
+    {
+     "text": "Pode dar-me um relatório médico para o seguro?",
+     "reading": "",
+     "translation": {
+      "en": "Could you give me a medical report for my insurance?",
+      "de": "Können Sie mir einen ärztlichen Bericht für die Versicherung geben?"
+     }
+    },
+    {
+     "text": "Onde é que dói?",
+     "reading": "",
+     "translation": {
+      "en": "Where does it hurt?",
+      "de": "Wo tut es weh?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Desde quando tem estas dores?",
+     "reading": "",
+     "translation": {
+      "en": "How long have you had this pain?",
+      "de": "Seit wann haben Sie diese Schmerzen?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Toma algum medicamento?",
+     "reading": "",
+     "translation": {
+      "en": "Are you taking any medication?",
+      "de": "Nehmen Sie Medikamente?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Tem alergias?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have any allergies?",
+      "de": "Haben Sie Allergien?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Vou passar-lhe uma receita.",
+     "reading": "",
+     "translation": {
+      "en": "I'll write you a prescription.",
+      "de": "Ich stelle Ihnen ein Rezept aus."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "emergency",
+   "tip": {
+    "en": "112 is the free emergency number for ambulance, police and fire brigade, from any phone. Report a theft at the nearest police station (esquadra) to get a report for your insurance.",
+    "de": "112 ist die kostenlose Notrufnummer für Rettungsdienst, Polizei und Feuerwehr, von jedem Telefon aus. Einen Diebstahl zeigt man bei der nächsten Polizeiwache (esquadra) an, um eine Bescheinigung für die Versicherung zu bekommen."
+   },
+   "phrases": [
+    {
+     "text": "Socorro!",
+     "reading": "",
+     "translation": {
+      "en": "Help!",
+      "de": "Hilfe!"
+     }
+    },
+    {
+     "text": "Chame uma ambulância!",
+     "reading": "",
+     "translation": {
+      "en": "Call an ambulance!",
+      "de": "Rufen Sie einen Krankenwagen!"
+     }
+    },
+    {
+     "text": "Chame a polícia!",
+     "reading": "",
+     "translation": {
+      "en": "Call the police!",
+      "de": "Rufen Sie die Polizei!"
+     }
+    },
+    {
+     "text": "Ligue para o 112!",
+     "reading": "",
+     "translation": {
+      "en": "Call 112!",
+      "de": "Rufen Sie die 112 an!"
+     }
+    },
+    {
+     "text": "Fogo!",
+     "reading": "",
+     "translation": {
+      "en": "Fire!",
+      "de": "Feuer!"
+     }
+    },
+    {
+     "text": "Chame os bombeiros!",
+     "reading": "",
+     "translation": {
+      "en": "Call the fire brigade!",
+      "de": "Rufen Sie die Feuerwehr!"
+     }
+    },
+    {
+     "text": "Preciso de ajuda.",
+     "reading": "",
+     "translation": {
+      "en": "I need help.",
+      "de": "Ich brauche Hilfe."
+     }
+    },
+    {
+     "text": "Houve um acidente.",
+     "reading": "",
+     "translation": {
+      "en": "There's been an accident.",
+      "de": "Es hat einen Unfall gegeben."
+     }
+    },
+    {
+     "text": "Há uma pessoa ferida.",
+     "reading": "",
+     "translation": {
+      "en": "Someone is injured.",
+      "de": "Hier ist jemand verletzt."
+     }
+    },
+    {
+     "text": "Um homem desmaiou!",
+     "reading": "",
+     "translation": {
+      "en": "A man has fainted!",
+      "de": "Ein Mann ist ohnmächtig geworden!"
+     }
+    },
+    {
+     "text": "Alguém fala inglês?",
+     "reading": "",
+     "translation": {
+      "en": "Does anyone speak English?",
+      "de": "Spricht hier jemand Englisch?"
+     }
+    },
+    {
+     "text": "Perdi o passaporte. O que devo fazer?",
+     "reading": "",
+     "translation": {
+      "en": "I've lost my passport. What should I do?",
+      "de": "Ich habe meinen Pass verloren. Was soll ich tun?"
+     }
+    },
+    {
+     "text": "Perdi o telemóvel.",
+     "reading": "",
+     "translation": {
+      "en": "I've lost my phone.",
+      "de": "Ich habe mein Handy verloren."
+     }
+    },
+    {
+     "text": "Roubaram-me a mala.",
+     "reading": "",
+     "translation": {
+      "en": "My bag was stolen.",
+      "de": "Man hat mir die Tasche gestohlen."
+     },
+     "note": {
+      "en": "Mala is a handbag or a suitcase; a backpack is a mochila.",
+      "de": "Mala ist Handtasche oder Koffer; ein Rucksack ist eine mochila."
+     }
+    },
+    {
+     "text": "Roubaram-me a carteira no elétrico.",
+     "reading": "",
+     "translation": {
+      "en": "Someone stole my wallet on the tram.",
+      "de": "Man hat mir in der Straßenbahn die Geldbörse gestohlen."
+     }
+    },
+    {
+     "text": "Ladrão!",
+     "reading": "",
+     "translation": {
+      "en": "Thief!",
+      "de": "Haltet den Dieb!"
+     }
+    },
+    {
+     "text": "Onde fica a esquadra mais próxima?",
+     "reading": "",
+     "translation": {
+      "en": "Where is the nearest police station?",
+      "de": "Wo ist die nächste Polizeiwache?"
+     }
+    },
+    {
+     "text": "Queria apresentar queixa.",
+     "reading": "",
+     "translation": {
+      "en": "I'd like to report a crime.",
+      "de": "Ich möchte Anzeige erstatten."
+     }
+    },
+    {
+     "text": "Preciso de contactar a minha embaixada.",
+     "reading": "",
+     "translation": {
+      "en": "I need to contact my embassy.",
+      "de": "Ich muss meine Botschaft kontaktieren."
+     }
+    },
+    {
+     "text": "Deixe-me em paz!",
+     "reading": "",
+     "translation": {
+      "en": "Leave me alone!",
+      "de": "Lassen Sie mich in Ruhe!"
+     }
+    },
+    {
+     "text": "O que aconteceu?",
+     "reading": "",
+     "translation": {
+      "en": "What happened?",
+      "de": "Was ist passiert?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Qual é a morada?",
+     "reading": "",
+     "translation": {
+      "en": "What's the address?",
+      "de": "Wie ist die Adresse?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Está ferido?",
+     "reading": "",
+     "translation": {
+      "en": "Are you injured?",
+      "de": "Sind Sie verletzt?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Mantenha a calma.",
+     "reading": "",
+     "translation": {
+      "en": "Stay calm.",
+      "de": "Bleiben Sie ruhig."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "phone",
+   "tip": {
+    "en": "A SIM card or eSIM from another EU country works in Portugal at home prices (roam like at home). Local prepaid SIM cards are sold at the airport and in phone shops.",
+    "de": "Eine SIM-Karte oder eSIM aus einem anderen EU-Land funktioniert in Portugal zu Inlandspreisen (Roam like at home). Portugiesische Prepaid-SIM-Karten gibt es am Flughafen und in Handyläden."
+   },
+   "phrases": [
+    {
+     "text": "Queria um cartão SIM com internet para duas semanas.",
+     "reading": "",
+     "translation": {
+      "en": "I'd like a SIM card with internet for two weeks.",
+      "de": "Ich hätte gern eine SIM-Karte mit Internet für zwei Wochen."
+     }
+    },
+    {
+     "text": "Vendem eSIM?",
+     "reading": "",
+     "translation": {
+      "en": "Do you sell eSIMs?",
+      "de": "Verkaufen Sie eSIMs?"
+     }
+    },
+    {
+     "text": "Quanto custa o tarifário?",
+     "reading": "",
+     "translation": {
+      "en": "How much is the plan?",
+      "de": "Was kostet der Tarif?"
+     }
+    },
+    {
+     "text": "Quantos gigas tem?",
+     "reading": "",
+     "translation": {
+      "en": "How many gigabytes does it include?",
+      "de": "Wie viel Datenvolumen ist dabei?"
+     }
+    },
+    {
+     "text": "Pode ajudar-me a configurar o telemóvel?",
+     "reading": "",
+     "translation": {
+      "en": "Could you help me set up my phone?",
+      "de": "Können Sie mir helfen, das Handy einzurichten?"
+     }
+    },
+    {
+     "text": "Os dados móveis não funcionam.",
+     "reading": "",
+     "translation": {
+      "en": "My mobile data isn't working.",
+      "de": "Die mobilen Daten funktionieren nicht."
+     }
+    },
+    {
+     "text": "Queria carregar o telemóvel com dez euros.",
+     "reading": "",
+     "translation": {
+      "en": "I'd like to top up my phone with ten euros.",
+      "de": "Ich möchte mein Handy mit zehn Euro aufladen."
+     }
+    },
+    {
+     "text": "Tem wi-fi?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have Wi-Fi?",
+      "de": "Haben Sie WLAN?"
+     }
+    },
+    {
+     "text": "Qual é a palavra-passe do wi-fi?",
+     "reading": "",
+     "translation": {
+      "en": "What's the Wi-Fi password?",
+      "de": "Wie ist das WLAN-Passwort?"
+     }
+    },
+    {
+     "text": "Não consigo ligar-me à rede.",
+     "reading": "",
+     "translation": {
+      "en": "I can't connect to the network.",
+      "de": "Ich komme nicht ins Netz."
+     }
+    },
+    {
+     "text": "Posso carregar o telemóvel aqui?",
+     "reading": "",
+     "translation": {
+      "en": "Can I charge my phone here?",
+      "de": "Kann ich hier mein Handy laden?"
+     }
+    },
+    {
+     "text": "O telemóvel está sem bateria.",
+     "reading": "",
+     "translation": {
+      "en": "My phone's battery is dead.",
+      "de": "Mein Handy-Akku ist leer."
+     }
+    },
+    {
+     "text": "Tem um carregador que me possa emprestar?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have a charger you could lend me?",
+      "de": "Haben Sie ein Ladegerät, das Sie mir leihen könnten?"
+     }
+    },
+    {
+     "text": "Pode chamar-me um táxi, se faz favor?",
+     "reading": "",
+     "translation": {
+      "en": "Could you call me a taxi, please?",
+      "de": "Können Sie mir bitte ein Taxi rufen?"
+     }
+    },
+    {
+     "text": "Pode ligar para este número?",
+     "reading": "",
+     "translation": {
+      "en": "Could you call this number for me?",
+      "de": "Können Sie diese Nummer für mich anrufen?"
+     }
+    },
+    {
+     "text": "Pode mandar uma mensagem com a morada?",
+     "reading": "",
+     "translation": {
+      "en": "Could you send a message with the address?",
+      "de": "Können Sie eine Nachricht mit der Adresse schicken?"
+     }
+    },
+    {
+     "text": "Estou? Quem fala?",
+     "reading": "",
+     "translation": {
+      "en": "Hello? Who's speaking?",
+      "de": "Hallo? Wer ist da?"
+     },
+     "note": {
+      "en": "Estou? is how people answer the phone in Portugal.",
+      "de": "Mit Estou? meldet man sich in Portugal am Telefon."
+     }
+    },
+    {
+     "text": "O táxi chega daqui a dez minutos.",
+     "reading": "",
+     "translation": {
+      "en": "The taxi will be here in ten minutes.",
+      "de": "Das Taxi kommt in zehn Minuten."
+     },
+     "hear": true
+    },
+    {
+     "text": "A palavra-passe está na receção.",
+     "reading": "",
+     "translation": {
+      "en": "The password is at reception.",
+      "de": "Das Passwort gibt es an der Rezeption."
+     },
+     "hear": true
+    },
+    {
+     "text": "O tarifário inclui chamadas e dados.",
+     "reading": "",
+     "translation": {
+      "en": "The plan includes calls and data.",
+      "de": "Der Tarif umfasst Anrufe und Daten."
+     },
+     "hear": true
+    },
+    {
+     "text": "Tem de reiniciar o telemóvel.",
+     "reading": "",
+     "translation": {
+      "en": "You need to restart your phone.",
+      "de": "Sie müssen das Handy neu starten."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "problems",
+   "tip": {
+    "en": "Every shop, restaurant and hotel must have a complaints book (livro de reclamações); just asking for it often solves the problem.",
+    "de": "Jedes Geschäft, Restaurant und Hotel muss ein Beschwerdebuch (livro de reclamações) haben; oft löst schon die Frage danach das Problem."
+   },
+   "phrases": [
+    {
+     "text": "Desculpe, mas houve um engano na conta.",
+     "reading": "",
+     "translation": {
+      "en": "Excuse me, but there's a mistake in the bill.",
+      "de": "Entschuldigung, aber in der Rechnung ist ein Fehler."
+     }
+    },
+    {
+     "text": "Isto não é o que eu pedi.",
+     "reading": "",
+     "translation": {
+      "en": "This isn't what I ordered.",
+      "de": "Das habe ich nicht bestellt."
+     }
+    },
+    {
+     "text": "Pedi um galão, não uma bica.",
+     "reading": "",
+     "translation": {
+      "en": "I ordered a milky coffee, not an espresso.",
+      "de": "Ich habe einen Milchkaffee bestellt, keinen Espresso."
+     }
+    },
+    {
+     "text": "A comida está fria.",
+     "reading": "",
+     "translation": {
+      "en": "The food is cold.",
+      "de": "Das Essen ist kalt."
+     }
+    },
+    {
+     "text": "Fiz uma reserva para quatro pessoas, não para duas.",
+     "reading": "",
+     "translation": {
+      "en": "I booked for four people, not for two.",
+      "de": "Ich habe für vier Personen reserviert, nicht für zwei."
+     }
+    },
+    {
+     "text": "O comboio está atrasado?",
+     "reading": "",
+     "translation": {
+      "en": "Is the train late?",
+      "de": "Hat der Zug Verspätung?"
+     }
+    },
+    {
+     "text": "O comboio foi cancelado. O que faço agora?",
+     "reading": "",
+     "translation": {
+      "en": "The train has been cancelled. What do I do now?",
+      "de": "Der Zug ist ausgefallen. Was mache ich jetzt?"
+     }
+    },
+    {
+     "text": "Há outro comboio hoje?",
+     "reading": "",
+     "translation": {
+      "en": "Is there another train today?",
+      "de": "Fährt heute noch ein anderer Zug?"
+     }
+    },
+    {
+     "text": "Posso alterar o bilhete para amanhã?",
+     "reading": "",
+     "translation": {
+      "en": "Can I change the ticket to tomorrow?",
+      "de": "Kann ich die Fahrkarte auf morgen umbuchen?"
+     }
+    },
+    {
+     "text": "Tive um atraso de duas horas. Tenho direito a reembolso?",
+     "reading": "",
+     "translation": {
+      "en": "I had a two-hour delay. Am I entitled to a refund?",
+      "de": "Ich hatte zwei Stunden Verspätung. Habe ich Anspruch auf eine Erstattung?"
+     }
+    },
+    {
+     "text": "O quarto é muito barulhento.",
+     "reading": "",
+     "translation": {
+      "en": "The room is very noisy.",
+      "de": "Das Zimmer ist sehr laut."
+     }
+    },
+    {
+     "text": "É possível mudar de quarto?",
+     "reading": "",
+     "translation": {
+      "en": "Is it possible to change rooms?",
+      "de": "Kann ich das Zimmer wechseln?"
+     }
+    },
+    {
+     "text": "O quarto estava sujo quando chegámos.",
+     "reading": "",
+     "translation": {
+      "en": "The room was dirty when we arrived.",
+      "de": "Das Zimmer war schmutzig, als wir ankamen."
+     }
+    },
+    {
+     "text": "Posso alterar a reserva?",
+     "reading": "",
+     "translation": {
+      "en": "Can I change my booking?",
+      "de": "Kann ich meine Reservierung ändern?"
+     }
+    },
+    {
+     "text": "Queria cancelar a reserva.",
+     "reading": "",
+     "translation": {
+      "en": "I'd like to cancel my booking.",
+      "de": "Ich möchte meine Reservierung stornieren."
+     }
+    },
+    {
+     "text": "Queria pedir o reembolso, se faz favor.",
+     "reading": "",
+     "translation": {
+      "en": "I'd like a refund, please.",
+      "de": "Ich hätte gern mein Geld zurück, bitte."
+     }
+    },
+    {
+     "text": "Posso falar com o responsável?",
+     "reading": "",
+     "translation": {
+      "en": "May I speak to the person in charge?",
+      "de": "Kann ich mit dem Verantwortlichen sprechen?"
+     }
+    },
+    {
+     "text": "Queria o livro de reclamações, se faz favor.",
+     "reading": "",
+     "translation": {
+      "en": "I'd like the complaints book, please.",
+      "de": "Ich hätte gern das Beschwerdebuch, bitte."
+     }
+    },
+    {
+     "text": "Peço desculpa pelo incómodo.",
+     "reading": "",
+     "translation": {
+      "en": "Sorry for the inconvenience.",
+      "de": "Entschuldigen Sie die Unannehmlichkeiten."
+     },
+     "hear": true
+    },
+    {
+     "text": "Vou ver o que posso fazer.",
+     "reading": "",
+     "translation": {
+      "en": "I'll see what I can do.",
+      "de": "Ich schaue, was ich tun kann."
+     },
+     "hear": true
+    },
+    {
+     "text": "Infelizmente não é possível.",
+     "reading": "",
+     "translation": {
+      "en": "Unfortunately that's not possible.",
+      "de": "Leider ist das nicht möglich."
+     },
+     "hear": true
+    },
+    {
+     "text": "O comboio das dez foi cancelado por causa da greve.",
+     "reading": "",
+     "translation": {
+      "en": "The ten o'clock train was cancelled because of the strike.",
+      "de": "Der Zug um zehn ist wegen des Streiks ausgefallen."
+     },
+     "hear": true,
+     "note": {
+      "en": "Boards and announcements often say suprimido (cancelled).",
+      "de": "Anzeigen und Durchsagen sagen oft suprimido (ausgefallen)."
+     }
+    },
+    {
+     "text": "Tem de preencher este formulário.",
+     "reading": "",
+     "translation": {
+      "en": "You have to fill in this form.",
+      "de": "Sie müssen dieses Formular ausfüllen."
+     },
+     "hear": true
+    }
+   ]
+  }
+ ]
+}

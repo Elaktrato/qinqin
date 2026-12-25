@@ -4119,6 +4119,244 @@
      }
     ]
    }
+  },
+  {
+   "name": "a topic item (TOPIK): a short text and what it is about",
+   "valid": true,
+   "level": "topik1",
+   "item": {
+    "id": "topik1-topic-0001",
+    "section": "reading",
+    "type": "topic",
+    "passage": {
+     "texts": [
+      {
+       "text": "사과가 있습니다. 배도 있습니다."
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "topik1-topic-0001-1",
+      "stem": "무엇에 대한 이야기입니까?",
+      "choices": [
+       "과일",
+       "날씨",
+       "가족",
+       "운동"
+      ],
+      "answer": 0,
+      "explanation": {
+       "en": "Why."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a blank question (TOPIK): one gap in the sentences",
+   "valid": true,
+   "level": "topik1",
+   "item": {
+    "id": "topik1-blank-0001",
+    "section": "reading",
+    "type": "blank",
+    "stem": "날씨가 덥습니다. 그래서 （　　）을 켭니다.",
+    "choices": [
+     "에어컨",
+     "우산",
+     "모자",
+     "시계"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    },
+    "tests": {
+     "word": {
+      "form": "에어컨"
+     }
+    }
+   }
+  },
+  {
+   "name": "a blank question without a gap",
+   "valid": false,
+   "level": "topik1",
+   "item": {
+    "id": "topik1-blank-0001",
+    "section": "reading",
+    "type": "blank",
+    "stem": "날씨가 덥습니다.",
+    "choices": [
+     "에어컨",
+     "우산",
+     "모자",
+     "시계"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    }
+   }
+  },
+  {
+   "name": "a blank question in the vocab section",
+   "valid": false,
+   "level": "topik1",
+   "item": {
+    "id": "topik1-blank-0001",
+    "section": "vocab",
+    "type": "blank",
+    "stem": "날씨가 덥습니다. 그래서 （　　）을 켭니다.",
+    "choices": [
+     "에어컨",
+     "우산",
+     "모자",
+     "시계"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    }
+   }
+  },
+  {
+   "name": "a similar-meaning question (TOPIK): one underlined part",
+   "valid": true,
+   "level": "topik2",
+   "item": {
+    "id": "topik2-similar-meaning-0001",
+    "section": "reading",
+    "type": "similar-meaning",
+    "stem": "비가 __오는 바람에__ 경기가 취소되었다.",
+    "choices": [
+     "오는 탓에",
+     "오더라도",
+     "오는 대신",
+     "오자마자"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    },
+    "tests": {
+     "grammar": "ko-grammar:l3-gi-ttaemune"
+    }
+   }
+  },
+  {
+   "name": "a similar-meaning question with two underlined parts",
+   "valid": false,
+   "level": "topik2",
+   "item": {
+    "id": "topik2-similar-meaning-0001",
+    "section": "reading",
+    "type": "similar-meaning",
+    "stem": "__비가__ __오는 바람에__ 경기가 취소되었다.",
+    "choices": [
+     "오는 탓에",
+     "오더라도",
+     "오는 대신",
+     "오자마자"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    }
+   }
+  },
+  {
+   "name": "a sentence-sequence item (TOPIK): four sentences and the orders to choose from",
+   "valid": true,
+   "level": "topik1",
+   "item": {
+    "id": "topik1-sentence-sequence-0001",
+    "section": "reading",
+    "type": "sentence-sequence",
+    "passage": {
+     "texts": [
+      {
+       "text": "(가) 그래서 우산을 샀습니다.\n(나) 아침에 비가 왔습니다.\n(다) 그런데 우산이 없었습니다.\n(라) 그 우산을 쓰고 학교에 갔습니다."
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "topik1-sentence-sequence-0001-1",
+      "stem": "순서대로 맞게 나열한 것을 고르십시오.",
+      "choices": [
+       "(나)-(다)-(가)-(라)",
+       "(나)-(가)-(다)-(라)",
+       "(다)-(나)-(가)-(라)",
+       "(다)-(가)-(나)-(라)"
+      ],
+      "answer": 0,
+      "explanation": {
+       "en": "Why."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a cloze-long item (TOPIK): a text with one numbered blank",
+   "valid": true,
+   "level": "topik2",
+   "item": {
+    "id": "topik2-cloze-long-0001",
+    "section": "reading",
+    "type": "cloze-long",
+    "passage": {
+     "texts": [
+      {
+       "text": "사람들은 보통 [1] 생각한다. 그러나 실제로는 그렇지 않다."
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "topik2-cloze-long-0001-1",
+      "stem": "",
+      "choices": [
+       "가",
+       "나",
+       "다",
+       "라"
+      ],
+      "answer": 2,
+      "explanation": {
+       "en": "Why."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a main-idea item without a passage",
+   "valid": false,
+   "level": "topik1",
+   "item": {
+    "id": "topik1-main-idea-0001",
+    "section": "reading",
+    "type": "main-idea",
+    "questions": [
+     {
+      "id": "topik1-main-idea-0001-1",
+      "stem": "중심 생각을 고르십시오.",
+      "choices": [
+       "가",
+       "나",
+       "다",
+       "라"
+      ],
+      "answer": 0,
+      "explanation": {
+       "en": "Why."
+      }
+     }
+    ]
+   }
   }
  ]
 }

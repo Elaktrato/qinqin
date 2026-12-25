@@ -77,7 +77,17 @@ export const DRILL_WORDS: Readonly<Record<string, { label: MessageKey; count: Me
 	'number-readings': {
 		label: 'activity.source.drill.numberReadings.label',
 		count: 'activity.source.drill.numberReadings.count'
-	}
+	},
+	cases: { label: 'activity.source.drill.cases.label', count: 'activity.source.drill.cases.count' },
+	'adjective-endings': {
+		label: 'activity.source.drill.adjectiveEndings.label',
+		count: 'activity.source.drill.adjectiveEndings.count'
+	},
+	'separable-verbs': {
+		label: 'activity.source.drill.separableVerbs.label',
+		count: 'activity.source.drill.separableVerbs.count'
+	},
+	'word-order': { label: 'activity.source.drill.wordOrder.label', count: 'activity.source.drill.wordOrder.count' }
 };
 
 const WORDS: Readonly<Record<string, { label: MessageKey; count: MessageKey }>> = {

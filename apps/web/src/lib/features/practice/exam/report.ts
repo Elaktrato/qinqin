@@ -1,7 +1,8 @@
 // What a report shows of a handed-in exam (#659, docs/contracts/exam-packs/README.md, "Scores"): the scored parts
 // (as on the JLPT: language knowledge = vocabulary and grammar, and reading, each scaled to 0–60, or at N4 and N5
 // both together as one section scaled to 0–120; as on the HSK: reading and writing, each scaled to 0–100; as on common
-// CEFR exams: vocabulary, grammar and reading, each scaled to 0–100), an estimate of passing, the results by question type, the missed
+// CEFR exams: vocabulary, grammar and reading, each scaled to 0–100; as on the TOPIK: reading on 0–100 and the level
+// it reaches), an estimate of passing, the results by question type, the missed
 // questions and what they tested.
 
 import { questionsOf, type ExamRecord } from './exam';
@@ -20,8 +21,12 @@ export interface HskPart extends Tally {
 
 export interface ExamScore {
 	scoring: ExamRecord['scoring'];
-	/** HSK and CEFR scoring: the sections taken, in exam order, each 0–100 (empty for the JLPT). */
+	/** HSK and CEFR scoring: the sections taken, in exam order, each 0–100; TOPIK scoring: reading, 0–100 (empty for the JLPT). */
 	hskParts: HskPart[];
+	/** TOPIK scoring: the level's marks on the 0–100 reading scale, lowest first (else empty). */
+	topikMarks: readonly TopikMark[];
+	/** TOPIK scoring: the highest level whose mark the score reaches, or null (also for other scorings). */
+	topikLevel: number | null;
 	knowledge: Tally & { scaled: number };
 	reading: Tally & { scaled: number };
 	sections: Record<Section, Tally>;
@@ -77,6 +82,40 @@ export const PASS_ONE = jlptPass('n1').one;
 export const HSK_PART_MAX = 100;
 export const HSK_PASS_SHARE = 0.6;
 
+/** A TOPIK level and the reading score (0–100) it takes. */
+export interface TopikMark {
+	level: number;
+	mark: number;
+}
+
+/**
+ * The TOPIK's level marks, by paper: TOPIK I (listening and reading, 200 points) gives level 1 from 80 and level 2
+ * from 140; TOPIK II (listening, writing and reading, 300 points) level 3 from 120, 4 from 150, 5 from 190, 6 from
+ * 230. Practice exams take reading alone (out of 100), so each mark is the real one scaled to it, rounded up. A level
+ * other than topik1 reads as TOPIK II.
+ */
+export function topikMarks(level: string): readonly TopikMark[] {
+	const [max, marks] =
+		level === 'topik1'
+			? [
+					200,
+					[
+						[1, 80],
+						[2, 140]
+					]
+				]
+			: [
+					300,
+					[
+						[3, 120],
+						[4, 150],
+						[5, 190],
+						[6, 230]
+					]
+				];
+	return marks.map(([l, m]) => ({ level: l, mark: Math.ceil((m * HSK_PART_MAX) / max) }));
+}
+
 const isRight = (r: ExamRecord, q: ExamQuestion) => isRightAnswer(q, r.answers[q.id]);
 
 function tally(r: ExamRecord, keep: (item: ExamItem) => boolean): Tally {
@@ -121,6 +160,8 @@ export function scoreExam(r: ExamRecord): ExamScore {
 		return {
 			scoring: r.scoring,
 			hskParts,
+			topikMarks: [],
+			topikLevel: null,
 			knowledge,
 			reading,
 			sections,
@@ -129,6 +170,40 @@ export function scoreExam(r: ExamRecord): ExamScore {
 			passMark,
 			passed: max > 0 && total >= passMark,
 			partOnly: r.mode === 'part',
+			combined: false,
+			right,
+			questions
+		};
+	}
+	if (r.scoring === 'topik') {
+		// Reading alone, 0–100: the level reached is the highest whose scaled mark the score meets.
+		const part = sections.reading;
+		const hskParts =
+			part.total > 0
+				? [
+						{
+							section: 'reading' as const,
+							...part,
+							scaled: Math.round((part.right / part.total) * HSK_PART_MAX)
+						}
+					]
+				: [];
+		const total = hskParts[0]?.scaled ?? 0;
+		const marks = topikMarks(r.level);
+		const reached = marks.filter((m) => hskParts.length > 0 && total >= m.mark);
+		return {
+			scoring: 'topik',
+			hskParts,
+			topikMarks: marks,
+			topikLevel: reached.length > 0 ? reached[reached.length - 1].level : null,
+			knowledge,
+			reading,
+			sections,
+			total,
+			max: HSK_PART_MAX,
+			passMark: marks[0].mark,
+			passed: reached.length > 0,
+			partOnly: false,
 			combined: false,
 			right,
 			questions
@@ -144,6 +219,8 @@ export function scoreExam(r: ExamRecord): ExamScore {
 		return {
 			scoring: 'jlpt',
 			hskParts: [],
+			topikMarks: [],
+			topikLevel: null,
 			knowledge,
 			reading,
 			sections,
@@ -161,6 +238,8 @@ export function scoreExam(r: ExamRecord): ExamScore {
 	return {
 		scoring: 'jlpt',
 		hskParts: [],
+		topikMarks: [],
+		topikLevel: null,
 		knowledge,
 		reading,
 		sections,
@@ -178,11 +257,27 @@ export function scoreExam(r: ExamRecord): ExamScore {
 }
 
 /**
- * wholeExam: the exam took every scored part (JLPT: both parts; HSK and CEFR: a full or short exam), so totals compare.
+ * wholeExam: the exam took every scored part (JLPT: both parts; HSK and CEFR: a full or short exam; TOPIK: always), so
+ * totals compare.
  */
 export function wholeExam(_r: ExamRecord, s: ExamScore): boolean {
 	return !s.partOnly;
 }
+
+/**
+ * The types whose missed questions make no sense without their text in the report: the text holds the blanks the
+ * questions fill, or the sentences and places (가)–(라), ㉠–㉣ the choices name.
+ */
+const PASSAGE_IN_REPORT: ReadonlySet<string> = new Set([
+	'text-grammar',
+	'cloze',
+	'cloze-long',
+	'passage-sentences',
+	'sentence-sequence',
+	'insert-sentence'
+]);
+
+export const passageInReport = (type: string): boolean => PASSAGE_IN_REPORT.has(type);
 
 /** The results per question type, in the order the exam had them. */
 export function byType(r: ExamRecord): { type: string; section: Section; right: number; total: number }[] {

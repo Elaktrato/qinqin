@@ -1,0 +1,2498 @@
+{
+ "version": 1,
+ "language": "ja",
+ "mark": "旅行会話",
+ "translations": [
+  "en"
+ ],
+ "situations": [
+  {
+   "id": "essentials",
+   "tip": {
+    "en": "すみません works for 'excuse me', 'sorry' and to call a waiter. A small nod goes with greetings and thanks."
+   },
+   "phrases": [
+    {
+     "text": "すみません。",
+     "reading": "sumimasen.",
+     "translation": {
+      "en": "Excuse me. / Sorry."
+     },
+     "note": {
+      "en": "Also used to get attention, for example to call a waiter."
+     }
+    },
+    {
+     "text": "ありがとうございます。",
+     "reading": "arigatō gozaimasu.",
+     "translation": {
+      "en": "Thank you."
+     }
+    },
+    {
+     "text": "こんにちは。",
+     "reading": "konnichiwa.",
+     "translation": {
+      "en": "Hello."
+     },
+     "note": {
+      "en": "Used from late morning until evening."
+     }
+    },
+    {
+     "text": "おはようございます。",
+     "reading": "ohayō gozaimasu.",
+     "translation": {
+      "en": "Good morning."
+     }
+    },
+    {
+     "text": "こんばんは。",
+     "reading": "konbanwa.",
+     "translation": {
+      "en": "Good evening."
+     }
+    },
+    {
+     "text": "はい。",
+     "reading": "hai.",
+     "translation": {
+      "en": "Yes."
+     }
+    },
+    {
+     "text": "いいえ。",
+     "reading": "iie.",
+     "translation": {
+      "en": "No."
+     },
+     "note": {
+      "en": "A bare いいえ can sound blunt; いいえ、大丈夫です is softer."
+     }
+    },
+    {
+     "text": "お願いします。",
+     "reading": "onegai shimasu.",
+     "translation": {
+      "en": "Please."
+     },
+     "note": {
+      "en": "Put it after what you want: コーヒー、お願いします."
+     }
+    },
+    {
+     "text": "大丈夫です。",
+     "reading": "daijōbu desu.",
+     "translation": {
+      "en": "I'm fine. / No, thank you."
+     },
+     "note": {
+      "en": "A polite way to decline an offer."
+     }
+    },
+    {
+     "text": "わかりました。",
+     "reading": "wakarimashita.",
+     "translation": {
+      "en": "I see. / Understood."
+     }
+    },
+    {
+     "text": "すみません、わかりません。",
+     "reading": "sumimasen, wakarimasen.",
+     "translation": {
+      "en": "Sorry, I don't understand."
+     }
+    },
+    {
+     "text": "もう少しゆっくり話してください。",
+     "reading": "mō sukoshi yukkuri hanashite kudasai.",
+     "translation": {
+      "en": "Please speak a little more slowly."
+     }
+    },
+    {
+     "text": "すみません、もう一度お願いします。",
+     "reading": "sumimasen, mō ichido onegai shimasu.",
+     "translation": {
+      "en": "Sorry, once more, please."
+     }
+    },
+    {
+     "text": "英語を話せますか。",
+     "reading": "eigo o hanasemasu ka.",
+     "translation": {
+      "en": "Do you speak English?"
+     }
+    },
+    {
+     "text": "日本語が少しだけわかります。",
+     "reading": "nihongo ga sukoshi dake wakarimasu.",
+     "translation": {
+      "en": "I understand a little Japanese."
+     }
+    },
+    {
+     "text": "これは日本語で何と言いますか。",
+     "reading": "kore wa nihongo de nan to iimasu ka.",
+     "translation": {
+      "en": "How do you say this in Japanese?"
+     }
+    },
+    {
+     "text": "ここに書いてもらえますか。",
+     "reading": "koko ni kaite moraemasu ka.",
+     "translation": {
+      "en": "Could you write it here?"
+     }
+    },
+    {
+     "text": "すみません、トイレはどこですか。",
+     "reading": "sumimasen, toire wa doko desu ka.",
+     "translation": {
+      "en": "Excuse me, where is the toilet?"
+     }
+    },
+    {
+     "text": "さようなら。",
+     "reading": "sayōnara.",
+     "translation": {
+      "en": "Goodbye."
+     },
+     "note": {
+      "en": "Sounds rather final; leaving a shop, ありがとうございました is more usual."
+     }
+    },
+    {
+     "text": "いらっしゃいませ。",
+     "reading": "irasshaimase.",
+     "translation": {
+      "en": "Welcome!"
+     },
+     "note": {
+      "en": "Said by shop and restaurant staff; no reply is needed."
+     },
+     "hear": true
+    },
+    {
+     "text": "少々お待ちください。",
+     "reading": "shōshō omachi kudasai.",
+     "translation": {
+      "en": "One moment, please."
+     },
+     "hear": true
+    },
+    {
+     "text": "かしこまりました。",
+     "reading": "kashikomarimashita.",
+     "translation": {
+      "en": "Certainly."
+     },
+     "hear": true
+    },
+    {
+     "text": "どうぞ。",
+     "reading": "dōzo.",
+     "translation": {
+      "en": "Here you are. / Go ahead."
+     },
+     "hear": true
+    },
+    {
+     "text": "少しなら話せます。",
+     "reading": "sukoshi nara hanasemasu.",
+     "translation": {
+      "en": "I can speak a little."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "transport",
+   "tip": {
+    "en": "Rechargeable IC cards work on trains, subways and most city buses: touch the reader at the gate when you go in and when you come out. Taxi doors open and close by themselves."
+   },
+   "phrases": [
+    {
+     "text": "京都まで片道一枚お願いします。",
+     "reading": "kyōto made katamichi ichimai onegai shimasu.",
+     "translation": {
+      "en": "One one-way ticket to Kyoto, please."
+     }
+    },
+    {
+     "text": "東京から大阪まで、指定席でお願いします。",
+     "reading": "tōkyō kara ōsaka made, shiteiseki de onegai shimasu.",
+     "translation": {
+      "en": "From Tokyo to Osaka, a reserved seat, please."
+     }
+    },
+    {
+     "text": "往復でいくらですか。",
+     "reading": "ōfuku de ikura desu ka.",
+     "translation": {
+      "en": "How much is a return?"
+     }
+    },
+    {
+     "text": "新宿行きは何番線ですか。",
+     "reading": "shinjuku yuki wa nanbansen desu ka.",
+     "translation": {
+      "en": "Which platform is the train for Shinjuku?"
+     }
+    },
+    {
+     "text": "この電車は京都に行きますか。",
+     "reading": "kono densha wa kyōto ni ikimasu ka.",
+     "translation": {
+      "en": "Does this train go to Kyoto?"
+     }
+    },
+    {
+     "text": "次の電車は何時に出ますか。",
+     "reading": "tsugi no densha wa nanji ni demasu ka.",
+     "translation": {
+      "en": "What time does the next train leave?"
+     }
+    },
+    {
+     "text": "どこで乗り換えますか。",
+     "reading": "doko de norikaemasu ka.",
+     "translation": {
+      "en": "Where do I change trains?"
+     }
+    },
+    {
+     "text": "切符はどこで買えますか。",
+     "reading": "kippu wa doko de kaemasu ka.",
+     "translation": {
+      "en": "Where can I buy a ticket?"
+     }
+    },
+    {
+     "text": "改札はどこですか。",
+     "reading": "kaisatsu wa doko desu ka.",
+     "translation": {
+      "en": "Where is the ticket gate?"
+     }
+    },
+    {
+     "text": "このバスは駅まで行きますか。",
+     "reading": "kono basu wa eki made ikimasu ka.",
+     "translation": {
+      "en": "Does this bus go to the station?"
+     }
+    },
+    {
+     "text": "空港行きのバス乗り場はどこですか。",
+     "reading": "kūkō yuki no basu noriba wa doko desu ka.",
+     "translation": {
+      "en": "Where is the stop for the airport bus?"
+     }
+    },
+    {
+     "text": "このホテルまでお願いします。",
+     "reading": "kono hoteru made onegai shimasu.",
+     "translation": {
+      "en": "To this hotel, please."
+     },
+     "note": {
+      "en": "Show the driver the address or a map."
+     }
+    },
+    {
+     "text": "空港までいくらぐらいかかりますか。",
+     "reading": "kūkō made ikura gurai kakarimasu ka.",
+     "translation": {
+      "en": "About how much is it to the airport?"
+     }
+    },
+    {
+     "text": "ここで止めてください。",
+     "reading": "koko de tomete kudasai.",
+     "translation": {
+      "en": "Please stop here."
+     }
+    },
+    {
+     "text": "浅草に着いたら教えてもらえますか。",
+     "reading": "asakusa ni tsuitara oshiete moraemasu ka.",
+     "translation": {
+      "en": "Could you tell me when we get to Asakusa?"
+     }
+    },
+    {
+     "text": "終電は何時ですか。",
+     "reading": "shūden wa nanji desu ka.",
+     "translation": {
+      "en": "What time is the last train?"
+     }
+    },
+    {
+     "text": "この席は空いていますか。",
+     "reading": "kono seki wa aite imasu ka.",
+     "translation": {
+      "en": "Is this seat free?"
+     }
+    },
+    {
+     "text": "窓側の席をお願いします。",
+     "reading": "madogawa no seki o onegai shimasu.",
+     "translation": {
+      "en": "A window seat, please."
+     }
+    },
+    {
+     "text": "三番線です。",
+     "reading": "sanbansen desu.",
+     "translation": {
+      "en": "Platform three."
+     },
+     "hear": true
+    },
+    {
+     "text": "どちらまでですか。",
+     "reading": "dochira made desu ka.",
+     "translation": {
+      "en": "Where to?"
+     },
+     "note": {
+      "en": "What a taxi driver asks."
+     },
+     "hear": true
+    },
+    {
+     "text": "次は京都です。",
+     "reading": "tsugi wa kyōto desu.",
+     "translation": {
+      "en": "The next stop is Kyoto."
+     },
+     "hear": true
+    },
+    {
+     "text": "運賃は降りるときにお支払いください。",
+     "reading": "unchin wa oriru toki ni oshiharai kudasai.",
+     "translation": {
+      "en": "Please pay the fare when you get off."
+     },
+     "hear": true
+    },
+    {
+     "text": "ドアが閉まります。ご注意ください。",
+     "reading": "doa ga shimarimasu. gochūi kudasai.",
+     "translation": {
+      "en": "The doors are closing. Please be careful."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "directions",
+   "tip": {
+    "en": "Most streets have no names; addresses go by district and block numbers. A police box (交番) is a good place to ask the way."
+   },
+   "phrases": [
+    {
+     "text": "すみません、駅はどこですか。",
+     "reading": "sumimasen, eki wa doko desu ka.",
+     "translation": {
+      "en": "Excuse me, where is the station?"
+     }
+    },
+    {
+     "text": "郵便局に行きたいんですが。",
+     "reading": "yūbinkyoku ni ikitai n desu ga.",
+     "translation": {
+      "en": "I'd like to go to the post office."
+     }
+    },
+    {
+     "text": "浅草寺へはどうやって行けばいいですか。",
+     "reading": "sensōji e wa dō yatte ikeba ii desu ka.",
+     "translation": {
+      "en": "How do I get to Sensō-ji Temple?"
+     }
+    },
+    {
+     "text": "ここから遠いですか。",
+     "reading": "koko kara tōi desu ka.",
+     "translation": {
+      "en": "Is it far from here?"
+     }
+    },
+    {
+     "text": "歩いて行けますか。",
+     "reading": "aruite ikemasu ka.",
+     "translation": {
+      "en": "Can I walk there?"
+     }
+    },
+    {
+     "text": "地図で教えてもらえますか。",
+     "reading": "chizu de oshiete moraemasu ka.",
+     "translation": {
+      "en": "Could you show me on the map?"
+     }
+    },
+    {
+     "text": "この地図のどこですか。",
+     "reading": "kono chizu no doko desu ka.",
+     "translation": {
+      "en": "Where on this map is it?"
+     }
+    },
+    {
+     "text": "この住所に行きたいんですが。",
+     "reading": "kono jūsho ni ikitai n desu ga.",
+     "translation": {
+      "en": "I'd like to go to this address."
+     },
+     "note": {
+      "en": "Show the address on your phone."
+     }
+    },
+    {
+     "text": "一番近い駅はどこですか。",
+     "reading": "ichiban chikai eki wa doko desu ka.",
+     "translation": {
+      "en": "Where is the nearest station?"
+     }
+    },
+    {
+     "text": "この近くにコンビニはありますか。",
+     "reading": "kono chikaku ni konbini wa arimasu ka.",
+     "translation": {
+      "en": "Is there a convenience store near here?"
+     }
+    },
+    {
+     "text": "右ですか、左ですか。",
+     "reading": "migi desu ka, hidari desu ka.",
+     "translation": {
+      "en": "Is it to the right or to the left?"
+     }
+    },
+    {
+     "text": "まっすぐですか。",
+     "reading": "massugu desu ka.",
+     "translation": {
+      "en": "Is it straight on?"
+     }
+    },
+    {
+     "text": "何番出口ですか。",
+     "reading": "nanban deguchi desu ka.",
+     "translation": {
+      "en": "Which exit number is it?"
+     }
+    },
+    {
+     "text": "何か目印はありますか。",
+     "reading": "nanika mejirushi wa arimasu ka.",
+     "translation": {
+      "en": "Is there a landmark I can look for?"
+     }
+    },
+    {
+     "text": "道に迷ってしまいました。",
+     "reading": "michi ni mayotte shimaimashita.",
+     "translation": {
+      "en": "I'm lost."
+     }
+    },
+    {
+     "text": "ここはどこですか。",
+     "reading": "koko wa doko desu ka.",
+     "translation": {
+      "en": "Where am I?"
+     }
+    },
+    {
+     "text": "まっすぐ行って、右に曲がってください。",
+     "reading": "massugu itte, migi ni magatte kudasai.",
+     "translation": {
+      "en": "Go straight on and turn right."
+     },
+     "hear": true
+    },
+    {
+     "text": "二つ目の信号を左に曲がります。",
+     "reading": "futatsume no shingō o hidari ni magarimasu.",
+     "translation": {
+      "en": "You turn left at the second traffic light."
+     },
+     "hear": true
+    },
+    {
+     "text": "突き当たりを右です。",
+     "reading": "tsukiatari o migi desu.",
+     "translation": {
+      "en": "At the end of the street, turn right."
+     },
+     "hear": true
+    },
+    {
+     "text": "歩いて五分ぐらいです。",
+     "reading": "aruite gofun gurai desu.",
+     "translation": {
+      "en": "About five minutes on foot."
+     },
+     "hear": true
+    },
+    {
+     "text": "コンビニの隣です。",
+     "reading": "konbini no tonari desu.",
+     "translation": {
+      "en": "It's next to the convenience store."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "hotel",
+   "tip": {
+    "en": "Hotels must see and copy the passport of foreign guests. In a ryokan, take your shoes off at the entrance."
+   },
+   "phrases": [
+    {
+     "text": "チェックインをお願いします。",
+     "reading": "chekkuin o onegai shimasu.",
+     "translation": {
+      "en": "I'd like to check in, please."
+     }
+    },
+    {
+     "text": "スミスの名前で予約しています。",
+     "reading": "sumisu no namae de yoyaku shite imasu.",
+     "translation": {
+      "en": "I have a booking in the name of Smith."
+     }
+    },
+    {
+     "text": "予約したスミスです。",
+     "reading": "yoyaku shita sumisu desu.",
+     "translation": {
+      "en": "I have a booking; my name is Smith."
+     }
+    },
+    {
+     "text": "今晩、空いている部屋はありますか。",
+     "reading": "konban, aite iru heya wa arimasu ka.",
+     "translation": {
+      "en": "Do you have a room for tonight?"
+     }
+    },
+    {
+     "text": "朝食は付いていますか。",
+     "reading": "chōshoku wa tsuite imasu ka.",
+     "translation": {
+      "en": "Is breakfast included?"
+     }
+    },
+    {
+     "text": "朝食は何時からですか。",
+     "reading": "chōshoku wa nanji kara desu ka.",
+     "translation": {
+      "en": "From what time is breakfast?"
+     }
+    },
+    {
+     "text": "Wi-Fiのパスワードを教えてください。",
+     "reading": "waifai no pasuwādo o oshiete kudasai.",
+     "translation": {
+      "en": "Could you tell me the Wi-Fi password?"
+     }
+    },
+    {
+     "text": "チェックアウトは何時ですか。",
+     "reading": "chekkuauto wa nanji desu ka.",
+     "translation": {
+      "en": "What time is check-out?"
+     }
+    },
+    {
+     "text": "チェックアウトをお願いします。",
+     "reading": "chekkuauto o onegai shimasu.",
+     "translation": {
+      "en": "I'd like to check out, please."
+     }
+    },
+    {
+     "text": "荷物を預けてもいいですか。",
+     "reading": "nimotsu o azukete mo ii desu ka.",
+     "translation": {
+      "en": "May I leave my luggage?"
+     },
+     "note": {
+      "en": "Works before check-in and after check-out."
+     }
+    },
+    {
+     "text": "荷物を取りに来ました。",
+     "reading": "nimotsu o tori ni kimashita.",
+     "translation": {
+      "en": "I've come to pick up my luggage."
+     }
+    },
+    {
+     "text": "エアコンがつきません。",
+     "reading": "eakon ga tsukimasen.",
+     "translation": {
+      "en": "The air conditioner won't turn on."
+     }
+    },
+    {
+     "text": "シャワーのお湯が出ません。",
+     "reading": "shawā no oyu ga demasen.",
+     "translation": {
+      "en": "There's no hot water in the shower."
+     }
+    },
+    {
+     "text": "鍵を部屋の中に忘れてしまいました。",
+     "reading": "kagi o heya no naka ni wasurete shimaimashita.",
+     "translation": {
+      "en": "I've left my key in the room."
+     }
+    },
+    {
+     "text": "タオルをもう一枚お願いします。",
+     "reading": "taoru o mō ichimai onegai shimasu.",
+     "translation": {
+      "en": "One more towel, please."
+     }
+    },
+    {
+     "text": "タトゥーがあっても大丈夫ですか。",
+     "reading": "tatū ga atte mo daijōbu desu ka.",
+     "translation": {
+      "en": "Is it all right if I have a tattoo?"
+     },
+     "note": {
+      "en": "Ask before using a public bath; many still refuse tattoos."
+     }
+    },
+    {
+     "text": "パスポートを拝見できますか。",
+     "reading": "pasupōto o haiken dekimasu ka.",
+     "translation": {
+      "en": "May I see your passport?"
+     },
+     "hear": true
+    },
+    {
+     "text": "こちらにお名前をお願いします。",
+     "reading": "kochira ni onamae o onegai shimasu.",
+     "translation": {
+      "en": "Your name here, please."
+     },
+     "hear": true
+    },
+    {
+     "text": "朝食は七時から十時までです。",
+     "reading": "chōshoku wa shichiji kara jūji made desu.",
+     "translation": {
+      "en": "Breakfast is from seven to ten."
+     },
+     "hear": true
+    },
+    {
+     "text": "お部屋は五階です。",
+     "reading": "oheya wa gokai desu.",
+     "translation": {
+      "en": "Your room is on the fifth floor."
+     },
+     "hear": true
+    },
+    {
+     "text": "申し訳ございません、全室禁煙です。",
+     "reading": "mōshiwake gozaimasen, zenshitsu kin'en desu.",
+     "translation": {
+      "en": "I'm very sorry, all the rooms are non-smoking."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "eating",
+   "tip": {
+    "en": "There is no tipping in Japan. Call staff with すみません or the call button on the table. In many places you pay at the register by the door; some noodle shops sell meal tickets from a machine."
+   },
+   "phrases": [
+    {
+     "text": "二人ですが、空いていますか。",
+     "reading": "futari desu ga, aite imasu ka.",
+     "translation": {
+      "en": "There are two of us. Do you have a table?"
+     }
+    },
+    {
+     "text": "二人です。",
+     "reading": "futari desu.",
+     "translation": {
+      "en": "Two."
+     },
+     "note": {
+      "en": "The answer to 何名様ですか; show two fingers too."
+     }
+    },
+    {
+     "text": "すみません、メニューをください。",
+     "reading": "sumimasen, menyū o kudasai.",
+     "translation": {
+      "en": "Excuse me, the menu, please."
+     }
+    },
+    {
+     "text": "英語のメニューはありますか。",
+     "reading": "eigo no menyū wa arimasu ka.",
+     "translation": {
+      "en": "Do you have an English menu?"
+     }
+    },
+    {
+     "text": "注文をお願いします。",
+     "reading": "chūmon o onegai shimasu.",
+     "translation": {
+      "en": "I'd like to order, please."
+     }
+    },
+    {
+     "text": "おすすめは何ですか。",
+     "reading": "osusume wa nan desu ka.",
+     "translation": {
+      "en": "What do you recommend?"
+     }
+    },
+    {
+     "text": "これは何ですか。",
+     "reading": "kore wa nan desu ka.",
+     "translation": {
+      "en": "What is this?"
+     }
+    },
+    {
+     "text": "これを一つください。",
+     "reading": "kore o hitotsu kudasai.",
+     "translation": {
+      "en": "One of these, please."
+     },
+     "note": {
+      "en": "Point at the menu or the plastic food display."
+     }
+    },
+    {
+     "text": "同じものをください。",
+     "reading": "onaji mono o kudasai.",
+     "translation": {
+      "en": "The same, please."
+     }
+    },
+    {
+     "text": "お水をください。",
+     "reading": "omizu o kudasai.",
+     "translation": {
+      "en": "Some water, please."
+     },
+     "note": {
+      "en": "Water and tea are often free."
+     }
+    },
+    {
+     "text": "生ビールを二つお願いします。",
+     "reading": "nama bīru o futatsu onegai shimasu.",
+     "translation": {
+      "en": "Two draught beers, please."
+     }
+    },
+    {
+     "text": "これは辛いですか。",
+     "reading": "kore wa karai desu ka.",
+     "translation": {
+      "en": "Is this spicy?"
+     }
+    },
+    {
+     "text": "テーブル席をお願いします。",
+     "reading": "tēburuseki o onegai shimasu.",
+     "translation": {
+      "en": "A table, please."
+     },
+     "note": {
+      "en": "As opposed to the counter or a tatami seat."
+     }
+    },
+    {
+     "text": "店内で食べます。",
+     "reading": "tennai de tabemasu.",
+     "translation": {
+      "en": "I'll eat here."
+     }
+    },
+    {
+     "text": "持ち帰りでお願いします。",
+     "reading": "mochikaeri de onegai shimasu.",
+     "translation": {
+      "en": "To take away, please."
+     }
+    },
+    {
+     "text": "お会計をお願いします。",
+     "reading": "okaikei o onegai shimasu.",
+     "translation": {
+      "en": "The bill, please."
+     }
+    },
+    {
+     "text": "別々でお願いします。",
+     "reading": "betsubetsu de onegai shimasu.",
+     "translation": {
+      "en": "Separate bills, please."
+     }
+    },
+    {
+     "text": "カードで払えますか。",
+     "reading": "kādo de haraemasu ka.",
+     "translation": {
+      "en": "Can I pay by card?"
+     }
+    },
+    {
+     "text": "ごちそうさまでした。",
+     "reading": "gochisōsama deshita.",
+     "translation": {
+      "en": "Thank you for the meal."
+     },
+     "note": {
+      "en": "Said to the staff when you leave."
+     }
+    },
+    {
+     "text": "何名様ですか。",
+     "reading": "nanmeisama desu ka.",
+     "translation": {
+      "en": "How many people?"
+     },
+     "hear": true
+    },
+    {
+     "text": "ご注文はお決まりですか。",
+     "reading": "gochūmon wa okimari desu ka.",
+     "translation": {
+      "en": "Are you ready to order?"
+     },
+     "hear": true
+    },
+    {
+     "text": "お飲み物はいかがですか。",
+     "reading": "onomimono wa ikaga desu ka.",
+     "translation": {
+      "en": "Would you like something to drink?"
+     },
+     "hear": true
+    },
+    {
+     "text": "店内でお召し上がりですか。",
+     "reading": "tennai de omeshiagari desu ka.",
+     "translation": {
+      "en": "Will you be eating in?"
+     },
+     "hear": true
+    },
+    {
+     "text": "お会計はレジでお願いします。",
+     "reading": "okaikei wa reji de onegai shimasu.",
+     "translation": {
+      "en": "Please pay at the register."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "diet",
+   "tip": {
+    "en": "Many dishes, even vegetable ones, use dashi stock made from fish. Packaged food lists the main allergens; in restaurants, show the phrase and ask."
+   },
+   "phrases": [
+    {
+     "text": "ナッツ類（くるみ・アーモンドなど）のアレルギーがあります。",
+     "reading": "nattsurui (kurumi, āmondo nado) no arerugī ga arimasu.",
+     "translation": {
+      "en": "I'm allergic to tree nuts (walnuts, almonds, etc.)."
+     }
+    },
+    {
+     "text": "ピーナッツ（落花生）のアレルギーがあります。",
+     "reading": "pīnattsu (rakkasei) no arerugī ga arimasu.",
+     "translation": {
+      "en": "I'm allergic to peanuts."
+     },
+     "note": {
+      "en": "In Japan peanuts are not counted as ナッツ; if you react to both, show both lines."
+     }
+    },
+    {
+     "text": "甲殻類（えび・かに）のアレルギーがあります。",
+     "reading": "kōkakurui (ebi, kani) no arerugī ga arimasu.",
+     "translation": {
+      "en": "I'm allergic to crustaceans (shrimp, prawns and crab)."
+     },
+     "note": {
+      "en": "Covers shrimp, prawns, crab and lobster only, not clams, oysters or scallops; for those, show the next line."
+     }
+    },
+    {
+     "text": "貝類（あさり・かき・ほたてなど）のアレルギーがあります。",
+     "reading": "kairui (asari, kaki, hotate nado) no arerugī ga arimasu.",
+     "translation": {
+      "en": "I'm allergic to shellfish such as clams, oysters and scallops."
+     },
+     "note": {
+      "en": "貝類 does not include squid or octopus (イカ・タコ); name those separately."
+     }
+    },
+    {
+     "text": "小麦アレルギーがあります。グルテンが食べられません。",
+     "reading": "komugi arerugī ga arimasu. guruten ga taberaremasen.",
+     "translation": {
+      "en": "I'm allergic to wheat. I can't eat gluten."
+     },
+     "note": {
+      "en": "Soy sauce usually contains wheat."
+     }
+    },
+    {
+     "text": "牛乳・乳製品のアレルギーがあります。",
+     "reading": "gyūnyū, nyūseihin no arerugī ga arimasu.",
+     "translation": {
+      "en": "I'm allergic to milk and dairy products."
+     }
+    },
+    {
+     "text": "卵アレルギーがあります。",
+     "reading": "tamago arerugī ga arimasu.",
+     "translation": {
+      "en": "I'm allergic to eggs."
+     }
+    },
+    {
+     "text": "そばアレルギーがあります。",
+     "reading": "soba arerugī ga arimasu.",
+     "translation": {
+      "en": "I'm allergic to buckwheat (soba)."
+     }
+    },
+    {
+     "text": "重いアレルギーなので、少しでも食べられません。",
+     "reading": "omoi arerugī na node, sukoshi demo taberaremasen.",
+     "translation": {
+      "en": "It's a serious allergy, so I can't eat even a little."
+     }
+    },
+    {
+     "text": "私はベジタリアンです。肉と魚は食べません。",
+     "reading": "watashi wa bejitarian desu. niku to sakana wa tabemasen.",
+     "translation": {
+      "en": "I'm vegetarian. I don't eat meat or fish."
+     }
+    },
+    {
+     "text": "私はヴィーガンです。肉、魚、卵、乳製品など、動物性のものは食べません。",
+     "reading": "watashi wa vīgan desu. niku, sakana, tamago, nyūseihin nado, dōbutsusei no mono wa tabemasen.",
+     "translation": {
+      "en": "I'm vegan. I don't eat any animal products, such as meat, fish, eggs or dairy."
+     },
+     "note": {
+      "en": "Also written ビーガン; both are understood. Fish stock (dashi) counts too."
+     }
+    },
+    {
+     "text": "豚肉は食べられません。",
+     "reading": "butaniku wa taberaremasen.",
+     "translation": {
+      "en": "I can't eat pork."
+     }
+    },
+    {
+     "text": "肉は食べません。",
+     "reading": "niku wa tabemasen.",
+     "translation": {
+      "en": "I don't eat meat."
+     }
+    },
+    {
+     "text": "魚は食べられません。",
+     "reading": "sakana wa taberaremasen.",
+     "translation": {
+      "en": "I can't eat fish."
+     }
+    },
+    {
+     "text": "これに肉が入っていますか。",
+     "reading": "kore ni niku ga haitte imasu ka.",
+     "translation": {
+      "en": "Is there meat in this?"
+     }
+    },
+    {
+     "text": "これにナッツは入っていますか。",
+     "reading": "kore ni nattsu wa haitte imasu ka.",
+     "translation": {
+      "en": "Are there nuts in this?"
+     }
+    },
+    {
+     "text": "だしに魚を使っていますか。",
+     "reading": "dashi ni sakana o tsukatte imasu ka.",
+     "translation": {
+      "en": "Is the stock made with fish?"
+     }
+    },
+    {
+     "text": "卵抜きでお願いします。",
+     "reading": "tamago nuki de onegai shimasu.",
+     "translation": {
+      "en": "Without egg, please."
+     }
+    },
+    {
+     "text": "ねぎ抜きにできますか。",
+     "reading": "negi nuki ni dekimasu ka.",
+     "translation": {
+      "en": "Can you make it without spring onions?"
+     }
+    },
+    {
+     "text": "アレルギー表示はありますか。",
+     "reading": "arerugī hyōji wa arimasu ka.",
+     "translation": {
+      "en": "Do you have allergen information?"
+     }
+    },
+    {
+     "text": "私が食べられるものはありますか。",
+     "reading": "watashi ga taberareru mono wa arimasu ka.",
+     "translation": {
+      "en": "Is there anything I can eat?"
+     }
+    },
+    {
+     "text": "確認してまいります。",
+     "reading": "kakunin shite mairimasu.",
+     "translation": {
+      "en": "I'll go and check."
+     },
+     "hear": true
+    },
+    {
+     "text": "こちらには入っていません。",
+     "reading": "kochira ni wa haitte imasen.",
+     "translation": {
+      "en": "There's none in this one."
+     },
+     "hear": true
+    },
+    {
+     "text": "少し入っています。",
+     "reading": "sukoshi haitte imasu.",
+     "translation": {
+      "en": "It contains a little."
+     },
+     "hear": true
+    },
+    {
+     "text": "同じキッチンで調理しています。",
+     "reading": "onaji kitchin de chōri shite imasu.",
+     "translation": {
+      "en": "It's prepared in the same kitchen."
+     },
+     "hear": true
+    },
+    {
+     "text": "申し訳ございません、対応できません。",
+     "reading": "mōshiwake gozaimasen, taiō dekimasen.",
+     "translation": {
+      "en": "I'm very sorry, we can't accommodate that."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "shopping",
+   "tip": {
+    "en": "Shops with a Tax-Free sign need your passport. Since November 2026 you pay the tax at the till and it is refunded after customs checks the goods when you leave Japan, so keep them unused. Prices are often shown both with and without tax."
+   },
+   "phrases": [
+    {
+     "text": "これはいくらですか。",
+     "reading": "kore wa ikura desu ka.",
+     "translation": {
+      "en": "How much is this?"
+     }
+    },
+    {
+     "text": "見ているだけです。",
+     "reading": "mite iru dake desu.",
+     "translation": {
+      "en": "I'm just looking."
+     }
+    },
+    {
+     "text": "もっと大きいサイズはありますか。",
+     "reading": "motto ōkii saizu wa arimasu ka.",
+     "translation": {
+      "en": "Do you have a bigger size?"
+     }
+    },
+    {
+     "text": "もっと小さいサイズはありますか。",
+     "reading": "motto chiisai saizu wa arimasu ka.",
+     "translation": {
+      "en": "Do you have a smaller size?"
+     }
+    },
+    {
+     "text": "ほかの色はありますか。",
+     "reading": "hoka no iro wa arimasu ka.",
+     "translation": {
+      "en": "Do you have it in other colours?"
+     }
+    },
+    {
+     "text": "試着してもいいですか。",
+     "reading": "shichaku shite mo ii desu ka.",
+     "translation": {
+      "en": "May I try it on?"
+     }
+    },
+    {
+     "text": "あれを見せてください。",
+     "reading": "are o misete kudasai.",
+     "translation": {
+      "en": "Could you show me that one?"
+     }
+    },
+    {
+     "text": "じゃあ、これにします。",
+     "reading": "jā, kore ni shimasu.",
+     "translation": {
+      "en": "Then I'll take this one."
+     }
+    },
+    {
+     "text": "ちょっと考えます。",
+     "reading": "chotto kangaemasu.",
+     "translation": {
+      "en": "I'll think about it."
+     },
+     "note": {
+      "en": "A polite way to leave without buying."
+     }
+    },
+    {
+     "text": "もう少し安いのはありますか。",
+     "reading": "mō sukoshi yasui no wa arimasu ka.",
+     "translation": {
+      "en": "Do you have a slightly cheaper one?"
+     }
+    },
+    {
+     "text": "この値段は税込ですか。",
+     "reading": "kono nedan wa zeikomi desu ka.",
+     "translation": {
+      "en": "Does this price include tax?"
+     }
+    },
+    {
+     "text": "カードは使えますか。",
+     "reading": "kādo wa tsukaemasu ka.",
+     "translation": {
+      "en": "Can I use a card?"
+     }
+    },
+    {
+     "text": "免税できますか。",
+     "reading": "menzei dekimasu ka.",
+     "translation": {
+      "en": "Can I buy this tax-free?"
+     }
+    },
+    {
+     "text": "レシートをください。",
+     "reading": "reshīto o kudasai.",
+     "translation": {
+      "en": "A receipt, please."
+     }
+    },
+    {
+     "text": "袋をください。",
+     "reading": "fukuro o kudasai.",
+     "translation": {
+      "en": "A bag, please."
+     },
+     "note": {
+      "en": "Bags usually cost a few yen."
+     }
+    },
+    {
+     "text": "袋は大丈夫です。",
+     "reading": "fukuro wa daijōbu desu.",
+     "translation": {
+      "en": "I don't need a bag."
+     }
+    },
+    {
+     "text": "プレゼント用に包んでもらえますか。",
+     "reading": "purezento yō ni tsutsunde moraemasu ka.",
+     "translation": {
+      "en": "Could you gift-wrap it?"
+     }
+    },
+    {
+     "text": "靴売り場は何階ですか。",
+     "reading": "kutsu uriba wa nankai desu ka.",
+     "translation": {
+      "en": "Which floor are shoes on?"
+     }
+    },
+    {
+     "text": "袋はいりますか。",
+     "reading": "fukuro wa irimasu ka.",
+     "translation": {
+      "en": "Do you need a bag?"
+     },
+     "hear": true
+    },
+    {
+     "text": "お支払いは現金ですか、カードですか。",
+     "reading": "oshiharai wa genkin desu ka, kādo desu ka.",
+     "translation": {
+      "en": "Will you pay in cash or by card?"
+     },
+     "hear": true
+    },
+    {
+     "text": "すみません、現金のみです。",
+     "reading": "sumimasen, genkin nomi desu.",
+     "translation": {
+      "en": "Sorry, cash only."
+     },
+     "hear": true
+    },
+    {
+     "text": "お弁当、温めますか。",
+     "reading": "obentō, atatamemasu ka.",
+     "translation": {
+      "en": "Shall I heat up your boxed meal?"
+     },
+     "note": {
+      "en": "Heard at convenience stores."
+     },
+     "hear": true
+    },
+    {
+     "text": "ポイントカードはお持ちですか。",
+     "reading": "pointo kādo wa omochi desu ka.",
+     "translation": {
+      "en": "Do you have a points card?"
+     },
+     "note": {
+      "en": "If not, just say いいえ."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "sightseeing",
+   "tip": {
+    "en": "Many museums close on Mondays (on Tuesday when Monday is a public holiday). Photos are often not allowed inside temple halls; look for signs."
+   },
+   "phrases": [
+    {
+     "text": "何時まで開いていますか。",
+     "reading": "nanji made aite imasu ka.",
+     "translation": {
+      "en": "Until what time are you open?"
+     }
+    },
+    {
+     "text": "今日は開いていますか。",
+     "reading": "kyō wa aite imasu ka.",
+     "translation": {
+      "en": "Are you open today?"
+     }
+    },
+    {
+     "text": "入場料はいくらですか。",
+     "reading": "nyūjōryō wa ikura desu ka.",
+     "translation": {
+      "en": "How much is admission?"
+     }
+    },
+    {
+     "text": "大人二枚お願いします。",
+     "reading": "otona nimai onegai shimasu.",
+     "translation": {
+      "en": "Two adult tickets, please."
+     }
+    },
+    {
+     "text": "学生割引はありますか。",
+     "reading": "gakusei waribiki wa arimasu ka.",
+     "translation": {
+      "en": "Is there a student discount?"
+     }
+    },
+    {
+     "text": "子供料金はいくらですか。",
+     "reading": "kodomo ryōkin wa ikura desu ka.",
+     "translation": {
+      "en": "How much is a child's ticket?"
+     }
+    },
+    {
+     "text": "ここで写真を撮ってもいいですか。",
+     "reading": "koko de shashin o totte mo ii desu ka.",
+     "translation": {
+      "en": "May I take photos here?"
+     }
+    },
+    {
+     "text": "すみません、写真を撮ってもらえませんか。",
+     "reading": "sumimasen, shashin o totte moraemasen ka.",
+     "translation": {
+      "en": "Excuse me, could you take our photo?"
+     }
+    },
+    {
+     "text": "英語のツアーはありますか。",
+     "reading": "eigo no tsuā wa arimasu ka.",
+     "translation": {
+      "en": "Is there a tour in English?"
+     }
+    },
+    {
+     "text": "ツアーは何時に始まりますか。",
+     "reading": "tsuā wa nanji ni hajimarimasu ka.",
+     "translation": {
+      "en": "What time does the tour start?"
+     }
+    },
+    {
+     "text": "予約が必要ですか。",
+     "reading": "yoyaku ga hitsuyō desu ka.",
+     "translation": {
+      "en": "Do I need a reservation?"
+     }
+    },
+    {
+     "text": "英語のパンフレットはありますか。",
+     "reading": "eigo no panfuretto wa arimasu ka.",
+     "translation": {
+      "en": "Is there a leaflet in English?"
+     }
+    },
+    {
+     "text": "音声ガイドはありますか。",
+     "reading": "onsei gaido wa arimasu ka.",
+     "translation": {
+      "en": "Is there an audio guide?"
+     }
+    },
+    {
+     "text": "入口はどこですか。",
+     "reading": "iriguchi wa doko desu ka.",
+     "translation": {
+      "en": "Where is the entrance?"
+     }
+    },
+    {
+     "text": "このお寺は何時に閉まりますか。",
+     "reading": "kono otera wa nanji ni shimarimasu ka.",
+     "translation": {
+      "en": "What time does this temple close?"
+     }
+    },
+    {
+     "text": "ここで靴を脱ぎますか。",
+     "reading": "koko de kutsu o nugimasu ka.",
+     "translation": {
+      "en": "Do I take my shoes off here?"
+     }
+    },
+    {
+     "text": "ロッカーはありますか。",
+     "reading": "rokkā wa arimasu ka.",
+     "translation": {
+      "en": "Are there lockers?"
+     }
+    },
+    {
+     "text": "月曜日は休館日です。",
+     "reading": "getsuyōbi wa kyūkanbi desu.",
+     "translation": {
+      "en": "We're closed on Mondays."
+     },
+     "hear": true
+    },
+    {
+     "text": "館内は撮影禁止です。",
+     "reading": "kannai wa satsuei kinshi desu.",
+     "translation": {
+      "en": "No photography inside the building."
+     },
+     "hear": true
+    },
+    {
+     "text": "フラッシュはご遠慮ください。",
+     "reading": "furasshu wa goenryo kudasai.",
+     "translation": {
+      "en": "Please don't use the flash."
+     },
+     "hear": true
+    },
+    {
+     "text": "学生証をお持ちですか。",
+     "reading": "gakuseishō o omochi desu ka.",
+     "translation": {
+      "en": "Do you have a student card?"
+     },
+     "hear": true
+    },
+    {
+     "text": "最終入場は四時半です。",
+     "reading": "saishū nyūjō wa yoji han desu.",
+     "translation": {
+      "en": "Last admission is at half past four."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "smalltalk",
+   "tip": {
+    "en": "People often praise even a few words of Japanese; a modest いいえ、まだまだです is the usual reply. A small bow goes with はじめまして."
+   },
+   "phrases": [
+    {
+     "text": "はじめまして。",
+     "reading": "hajimemashite.",
+     "translation": {
+      "en": "Nice to meet you."
+     },
+     "note": {
+      "en": "Said when you meet someone for the first time."
+     }
+    },
+    {
+     "text": "アレックスです。よろしくお願いします。",
+     "reading": "arekkusu desu. yoroshiku onegai shimasu.",
+     "translation": {
+      "en": "I'm Alex. Nice to meet you."
+     }
+    },
+    {
+     "text": "オーストラリアから来ました。",
+     "reading": "ōsutoraria kara kimashita.",
+     "translation": {
+      "en": "I'm from Australia."
+     }
+    },
+    {
+     "text": "どちらから来ましたか。",
+     "reading": "dochira kara kimashita ka.",
+     "translation": {
+      "en": "Where are you from?"
+     }
+    },
+    {
+     "text": "日本語を勉強しています。",
+     "reading": "nihongo o benkyō shite imasu.",
+     "translation": {
+      "en": "I'm learning Japanese."
+     }
+    },
+    {
+     "text": "日本は初めてです。",
+     "reading": "nihon wa hajimete desu.",
+     "translation": {
+      "en": "This is my first time in Japan."
+     }
+    },
+    {
+     "text": "一週間、日本を旅行しています。",
+     "reading": "isshūkan, nihon o ryokō shite imasu.",
+     "translation": {
+      "en": "I'm travelling around Japan for a week."
+     }
+    },
+    {
+     "text": "いいえ、まだまだです。",
+     "reading": "iie, madamada desu.",
+     "translation": {
+      "en": "No, I still have a long way to go."
+     },
+     "note": {
+      "en": "The modest answer to a compliment on your Japanese."
+     }
+    },
+    {
+     "text": "日本の食べ物が大好きです。",
+     "reading": "nihon no tabemono ga daisuki desu.",
+     "translation": {
+      "en": "I love Japanese food."
+     }
+    },
+    {
+     "text": "いい天気ですね。",
+     "reading": "ii tenki desu ne.",
+     "translation": {
+      "en": "Lovely weather, isn't it?"
+     }
+    },
+    {
+     "text": "今日は暑いですね。",
+     "reading": "kyō wa atsui desu ne.",
+     "translation": {
+      "en": "It's hot today, isn't it?"
+     }
+    },
+    {
+     "text": "今日は寒いですね。",
+     "reading": "kyō wa samui desu ne.",
+     "translation": {
+      "en": "It's cold today, isn't it?"
+     }
+    },
+    {
+     "text": "景色がきれいですね。",
+     "reading": "keshiki ga kirei desu ne.",
+     "translation": {
+      "en": "The view is beautiful, isn't it?"
+     }
+    },
+    {
+     "text": "すてきな町ですね。",
+     "reading": "suteki na machi desu ne.",
+     "translation": {
+      "en": "What a lovely town."
+     }
+    },
+    {
+     "text": "おすすめの場所はありますか。",
+     "reading": "osusume no basho wa arimasu ka.",
+     "translation": {
+      "en": "Is there a place you'd recommend?"
+     }
+    },
+    {
+     "text": "この辺でおいしいお店をご存じですか。",
+     "reading": "kono hen de oishii omise o gozonji desu ka.",
+     "translation": {
+      "en": "Do you know a good place to eat around here?"
+     }
+    },
+    {
+     "text": "そうですね。",
+     "reading": "sō desu ne.",
+     "translation": {
+      "en": "That's right. / It is, isn't it."
+     }
+    },
+    {
+     "text": "とても楽しかったです。",
+     "reading": "totemo tanoshikatta desu.",
+     "translation": {
+      "en": "I had a great time."
+     }
+    },
+    {
+     "text": "ご出身はどちらですか。",
+     "reading": "goshusshin wa dochira desu ka.",
+     "translation": {
+      "en": "Where are you from?"
+     },
+     "hear": true
+    },
+    {
+     "text": "日本は初めてですか。",
+     "reading": "nihon wa hajimete desu ka.",
+     "translation": {
+      "en": "Is this your first time in Japan?"
+     },
+     "hear": true
+    },
+    {
+     "text": "日本語が上手ですね。",
+     "reading": "nihongo ga jōzu desu ne.",
+     "translation": {
+      "en": "Your Japanese is good!"
+     },
+     "hear": true
+    },
+    {
+     "text": "どのくらい日本にいますか。",
+     "reading": "dono kurai nihon ni imasu ka.",
+     "translation": {
+      "en": "How long are you staying in Japan?"
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "pharmacy",
+   "tip": {
+    "en": "Drugstores (ドラッグストア) sell everyday medicine without a prescription. Prescriptions are filled at a pharmacy marked 調剤 or 処方箋受付. Some medicines are sold only while a pharmacist is on duty."
+   },
+   "phrases": [
+    {
+     "text": "頭痛薬はありますか。",
+     "reading": "zutsūyaku wa arimasu ka.",
+     "translation": {
+      "en": "Do you have something for a headache?"
+     }
+    },
+    {
+     "text": "風邪薬はありますか。",
+     "reading": "kazegusuri wa arimasu ka.",
+     "translation": {
+      "en": "Do you have cold medicine?"
+     }
+    },
+    {
+     "text": "せき止めはありますか。",
+     "reading": "sekidome wa arimasu ka.",
+     "translation": {
+      "en": "Do you have cough medicine?"
+     }
+    },
+    {
+     "text": "喉の痛みに効く薬はありますか。",
+     "reading": "nodo no itami ni kiku kusuri wa arimasu ka.",
+     "translation": {
+      "en": "Do you have something for a sore throat?"
+     }
+    },
+    {
+     "text": "下痢止めはありますか。",
+     "reading": "geridome wa arimasu ka.",
+     "translation": {
+      "en": "Do you have something for diarrhoea?"
+     }
+    },
+    {
+     "text": "熱を下げる薬はありますか。",
+     "reading": "netsu o sageru kusuri wa arimasu ka.",
+     "translation": {
+      "en": "Do you have something to bring down a fever?"
+     }
+    },
+    {
+     "text": "頭が痛いです。",
+     "reading": "atama ga itai desu.",
+     "translation": {
+      "en": "I have a headache."
+     }
+    },
+    {
+     "text": "喉が痛いです。",
+     "reading": "nodo ga itai desu.",
+     "translation": {
+      "en": "I have a sore throat."
+     }
+    },
+    {
+     "text": "せきが出ます。",
+     "reading": "seki ga demasu.",
+     "translation": {
+      "en": "I have a cough."
+     }
+    },
+    {
+     "text": "お腹が痛いです。",
+     "reading": "onaka ga itai desu.",
+     "translation": {
+      "en": "I have a stomach ache."
+     }
+    },
+    {
+     "text": "処方箋は必要ですか。",
+     "reading": "shohōsen wa hitsuyō desu ka.",
+     "translation": {
+      "en": "Do I need a prescription?"
+     }
+    },
+    {
+     "text": "一日何回飲みますか。",
+     "reading": "ichinichi nankai nomimasu ka.",
+     "translation": {
+      "en": "How many times a day do I take it?"
+     }
+    },
+    {
+     "text": "眠くなりますか。",
+     "reading": "nemuku narimasu ka.",
+     "translation": {
+      "en": "Will it make me sleepy?"
+     }
+    },
+    {
+     "text": "子供も飲めますか。",
+     "reading": "kodomo mo nomemasu ka.",
+     "translation": {
+      "en": "Can children take it too?"
+     }
+    },
+    {
+     "text": "酔い止めはありますか。",
+     "reading": "yoidome wa arimasu ka.",
+     "translation": {
+      "en": "Do you have something for travel sickness?"
+     }
+    },
+    {
+     "text": "虫刺されの薬はありますか。",
+     "reading": "mushisasare no kusuri wa arimasu ka.",
+     "translation": {
+      "en": "Do you have something for insect bites?"
+     }
+    },
+    {
+     "text": "絆創膏はありますか。",
+     "reading": "bansōkō wa arimasu ka.",
+     "translation": {
+      "en": "Do you have plasters?"
+     }
+    },
+    {
+     "text": "どんな症状ですか。",
+     "reading": "donna shōjō desu ka.",
+     "translation": {
+      "en": "What are your symptoms?"
+     },
+     "hear": true
+    },
+    {
+     "text": "アレルギーはありますか。",
+     "reading": "arerugī wa arimasu ka.",
+     "translation": {
+      "en": "Do you have any allergies?"
+     },
+     "hear": true
+    },
+    {
+     "text": "一日三回、食後に飲んでください。",
+     "reading": "ichinichi sankai, shokugo ni nonde kudasai.",
+     "translation": {
+      "en": "Take it three times a day after meals."
+     },
+     "hear": true
+    },
+    {
+     "text": "一回二錠です。",
+     "reading": "ikkai nijō desu.",
+     "translation": {
+      "en": "Two tablets each time."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "doctor",
+   "tip": {
+    "en": "For minor illness a local clinic (クリニック or 医院) is quicker than a big hospital. Bring your passport; visitors usually pay on the spot, so keep the receipt for your insurance."
+   },
+   "phrases": [
+    {
+     "text": "医者に診てもらいたいです。",
+     "reading": "isha ni mite moraitai desu.",
+     "translation": {
+      "en": "I need to see a doctor."
+     }
+    },
+    {
+     "text": "病院に行きたいです。",
+     "reading": "byōin ni ikitai desu.",
+     "translation": {
+      "en": "I'd like to go to a hospital."
+     }
+    },
+    {
+     "text": "英語ができる医者はいますか。",
+     "reading": "eigo ga dekiru isha wa imasu ka.",
+     "translation": {
+      "en": "Is there a doctor who speaks English?"
+     }
+    },
+    {
+     "text": "ここが痛いです。",
+     "reading": "koko ga itai desu.",
+     "translation": {
+      "en": "It hurts here."
+     },
+     "note": {
+      "en": "Point to the place."
+     }
+    },
+    {
+     "text": "熱があります。",
+     "reading": "netsu ga arimasu.",
+     "translation": {
+      "en": "I have a fever."
+     }
+    },
+    {
+     "text": "昨日から気分が悪いです。",
+     "reading": "kinō kara kibun ga warui desu.",
+     "translation": {
+      "en": "I've been feeling unwell since yesterday."
+     }
+    },
+    {
+     "text": "吐き気がします。",
+     "reading": "hakike ga shimasu.",
+     "translation": {
+      "en": "I feel nauseous."
+     }
+    },
+    {
+     "text": "下痢をしています。",
+     "reading": "geri o shite imasu.",
+     "translation": {
+      "en": "I have diarrhoea."
+     }
+    },
+    {
+     "text": "めまいがします。",
+     "reading": "memai ga shimasu.",
+     "translation": {
+      "en": "I feel dizzy."
+     }
+    },
+    {
+     "text": "足を怪我しました。",
+     "reading": "ashi o kega shimashita.",
+     "translation": {
+      "en": "I've hurt my leg / foot."
+     },
+     "note": {
+      "en": "足 means both leg and foot; point to the place."
+     }
+    },
+    {
+     "text": "ペニシリンのアレルギーがあります。",
+     "reading": "penishirin no arerugī ga arimasu.",
+     "translation": {
+      "en": "I'm allergic to penicillin."
+     }
+    },
+    {
+     "text": "私は糖尿病です。",
+     "reading": "watashi wa tōnyōbyō desu.",
+     "translation": {
+      "en": "I'm diabetic."
+     }
+    },
+    {
+     "text": "妊娠しています。",
+     "reading": "ninshin shite imasu.",
+     "translation": {
+      "en": "I'm pregnant."
+     }
+    },
+    {
+     "text": "喘息があります。",
+     "reading": "zensoku ga arimasu.",
+     "translation": {
+      "en": "I have asthma."
+     }
+    },
+    {
+     "text": "この薬を飲んでいます。",
+     "reading": "kono kusuri o nonde imasu.",
+     "translation": {
+      "en": "I take this medicine."
+     },
+     "note": {
+      "en": "Show the package or the prescription."
+     }
+    },
+    {
+     "text": "旅行保険に入っています。",
+     "reading": "ryokō hoken ni haitte imasu.",
+     "translation": {
+      "en": "I have travel insurance."
+     }
+    },
+    {
+     "text": "診断書をもらえますか。",
+     "reading": "shindansho o moraemasu ka.",
+     "translation": {
+      "en": "Could I have a medical certificate?"
+     },
+     "note": {
+      "en": "Insurers often ask for one."
+     }
+    },
+    {
+     "text": "領収書をください。",
+     "reading": "ryōshūsho o kudasai.",
+     "translation": {
+      "en": "A receipt, please."
+     }
+    },
+    {
+     "text": "どうしましたか。",
+     "reading": "dō shimashita ka.",
+     "translation": {
+      "en": "What seems to be the problem?"
+     },
+     "hear": true
+    },
+    {
+     "text": "いつからですか。",
+     "reading": "itsu kara desu ka.",
+     "translation": {
+      "en": "Since when?"
+     },
+     "hear": true
+    },
+    {
+     "text": "保険証はお持ちですか。",
+     "reading": "hokenshō wa omochi desu ka.",
+     "translation": {
+      "en": "Do you have a health insurance card?"
+     },
+     "note": {
+      "en": "Visitors answer: 旅行保険に入っています."
+     },
+     "hear": true
+    },
+    {
+     "text": "具合はどうですか。",
+     "reading": "guai wa dō desu ka.",
+     "translation": {
+      "en": "How are you feeling?"
+     },
+     "hear": true
+    },
+    {
+     "text": "お大事に。",
+     "reading": "odaiji ni.",
+     "translation": {
+      "en": "Take care of yourself."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "emergency",
+   "tip": {
+    "en": "Dial 110 for the police and 119 for an ambulance or the fire brigade; both calls are free. Lost things are often handed in, so ask at a police box (交番)."
+   },
+   "phrases": [
+    {
+     "text": "助けて！",
+     "reading": "tasukete!",
+     "translation": {
+      "en": "Help!"
+     }
+    },
+    {
+     "text": "救急車を呼んでください。",
+     "reading": "kyūkyūsha o yonde kudasai.",
+     "translation": {
+      "en": "Please call an ambulance."
+     }
+    },
+    {
+     "text": "警察を呼んでください。",
+     "reading": "keisatsu o yonde kudasai.",
+     "translation": {
+      "en": "Please call the police."
+     }
+    },
+    {
+     "text": "火事です！",
+     "reading": "kaji desu!",
+     "translation": {
+      "en": "Fire!"
+     }
+    },
+    {
+     "text": "救急です。",
+     "reading": "kyūkyū desu.",
+     "translation": {
+      "en": "It's a medical emergency."
+     },
+     "note": {
+      "en": "Your answer to the first question on 119."
+     }
+    },
+    {
+     "text": "けが人がいます。",
+     "reading": "keganin ga imasu.",
+     "translation": {
+      "en": "Someone is injured."
+     }
+    },
+    {
+     "text": "事故がありました。",
+     "reading": "jiko ga arimashita.",
+     "translation": {
+      "en": "There has been an accident."
+     }
+    },
+    {
+     "text": "パスポートをなくしてしまいました。",
+     "reading": "pasupōto o nakushite shimaimashita.",
+     "translation": {
+      "en": "I've lost my passport."
+     }
+    },
+    {
+     "text": "スマホをなくしてしまいました。",
+     "reading": "sumaho o nakushite shimaimashita.",
+     "translation": {
+      "en": "I've lost my phone."
+     }
+    },
+    {
+     "text": "財布をなくしてしまいました。",
+     "reading": "saifu o nakushite shimaimashita.",
+     "translation": {
+      "en": "I've lost my wallet."
+     }
+    },
+    {
+     "text": "かばんを盗まれました。",
+     "reading": "kaban o nusumaremashita.",
+     "translation": {
+      "en": "My bag has been stolen."
+     }
+    },
+    {
+     "text": "電車にかばんを忘れてしまいました。",
+     "reading": "densha ni kaban o wasurete shimaimashita.",
+     "translation": {
+      "en": "I left my bag on the train."
+     }
+    },
+    {
+     "text": "一番近い交番はどこですか。",
+     "reading": "ichiban chikai kōban wa doko desu ka.",
+     "translation": {
+      "en": "Where is the nearest police box?"
+     }
+    },
+    {
+     "text": "警察署はどこですか。",
+     "reading": "keisatsusho wa doko desu ka.",
+     "translation": {
+      "en": "Where is the police station?"
+     }
+    },
+    {
+     "text": "日本語がわかりません。英語を話せる人はいますか。",
+     "reading": "nihongo ga wakarimasen. eigo o hanaseru hito wa imasu ka.",
+     "translation": {
+      "en": "I don't understand Japanese. Is there anyone who speaks English?"
+     }
+    },
+    {
+     "text": "大使館に連絡したいです。",
+     "reading": "taishikan ni renraku shitai desu.",
+     "translation": {
+      "en": "I'd like to contact my embassy."
+     }
+    },
+    {
+     "text": "避難所はどこですか。",
+     "reading": "hinanjo wa doko desu ka.",
+     "translation": {
+      "en": "Where is the evacuation shelter?"
+     }
+    },
+    {
+     "text": "火事ですか、救急ですか。",
+     "reading": "kaji desu ka, kyūkyū desu ka.",
+     "translation": {
+      "en": "Is it a fire or a medical emergency?"
+     },
+     "note": {
+      "en": "The first question when you call 119."
+     },
+     "hear": true
+    },
+    {
+     "text": "事件ですか、事故ですか。",
+     "reading": "jiken desu ka, jiko desu ka.",
+     "translation": {
+      "en": "Is it a crime or an accident?"
+     },
+     "note": {
+      "en": "The first question when you call 110."
+     },
+     "hear": true
+    },
+    {
+     "text": "住所を教えてください。",
+     "reading": "jūsho o oshiete kudasai.",
+     "translation": {
+      "en": "Please tell me the address."
+     },
+     "hear": true
+    },
+    {
+     "text": "大丈夫ですか。",
+     "reading": "daijōbu desu ka.",
+     "translation": {
+      "en": "Are you all right?"
+     },
+     "hear": true
+    },
+    {
+     "text": "地震です！机の下に入ってください。",
+     "reading": "jishin desu! tsukue no shita ni haitte kudasai.",
+     "translation": {
+      "en": "It's an earthquake! Get under the table."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "phone",
+   "tip": {
+    "en": "Free Wi-Fi is common at stations, airports and convenience stores. Data-only SIMs and eSIMs are easy to buy at airports and electronics shops. Sockets are 100 V with two flat pins."
+   },
+   "phrases": [
+    {
+     "text": "SIMカードはどこで買えますか。",
+     "reading": "shimu kādo wa doko de kaemasu ka.",
+     "translation": {
+      "en": "Where can I buy a SIM card?"
+     }
+    },
+    {
+     "text": "旅行者用のeSIMはありますか。",
+     "reading": "ryokōshayō no īshimu wa arimasu ka.",
+     "translation": {
+      "en": "Do you have an eSIM for travellers?"
+     }
+    },
+    {
+     "text": "データ通信だけのプランはありますか。",
+     "reading": "dēta tsūshin dake no puran wa arimasu ka.",
+     "translation": {
+      "en": "Do you have a data-only plan?"
+     }
+    },
+    {
+     "text": "何日間使えますか。",
+     "reading": "nannichikan tsukaemasu ka.",
+     "translation": {
+      "en": "How many days can I use it?"
+     }
+    },
+    {
+     "text": "このSIMカードは私のスマホで使えますか。",
+     "reading": "kono shimu kādo wa watashi no sumaho de tsukaemasu ka.",
+     "translation": {
+      "en": "Will this SIM card work in my phone?"
+     }
+    },
+    {
+     "text": "Wi-Fiはありますか。",
+     "reading": "waifai wa arimasu ka.",
+     "translation": {
+      "en": "Is there Wi-Fi?"
+     }
+    },
+    {
+     "text": "Wi-Fiのパスワードは何ですか。",
+     "reading": "waifai no pasuwādo wa nan desu ka.",
+     "translation": {
+      "en": "What's the Wi-Fi password?"
+     }
+    },
+    {
+     "text": "インターネットにつながりません。",
+     "reading": "intānetto ni tsunagarimasen.",
+     "translation": {
+      "en": "I can't connect to the internet."
+     }
+    },
+    {
+     "text": "ここでスマホを充電してもいいですか。",
+     "reading": "koko de sumaho o jūden shite mo ii desu ka.",
+     "translation": {
+      "en": "May I charge my phone here?"
+     }
+    },
+    {
+     "text": "充電器を貸してもらえますか。",
+     "reading": "jūdenki o kashite moraemasu ka.",
+     "translation": {
+      "en": "Could you lend me a charger?"
+     }
+    },
+    {
+     "text": "コンセントはどこですか。",
+     "reading": "konsento wa doko desu ka.",
+     "translation": {
+      "en": "Where is a socket?"
+     }
+    },
+    {
+     "text": "モバイルバッテリーはどこで売っていますか。",
+     "reading": "mobairu batterī wa doko de utte imasu ka.",
+     "translation": {
+      "en": "Where can I buy a power bank?"
+     }
+    },
+    {
+     "text": "タクシーを呼んでもらえますか。",
+     "reading": "takushī o yonde moraemasu ka.",
+     "translation": {
+      "en": "Could you call a taxi for me?"
+     }
+    },
+    {
+     "text": "電話を借りてもいいですか。",
+     "reading": "denwa o karite mo ii desu ka.",
+     "translation": {
+      "en": "May I use your phone?"
+     }
+    },
+    {
+     "text": "ホテルの電話番号は何番ですか。",
+     "reading": "hoteru no denwa bangō wa nanban desu ka.",
+     "translation": {
+      "en": "What's the hotel's phone number?"
+     }
+    },
+    {
+     "text": "もしもし、さくらホテルですか。",
+     "reading": "moshimoshi, sakura hoteru desu ka.",
+     "translation": {
+      "en": "Hello, is that the Sakura Hotel?"
+     },
+     "note": {
+      "en": "もしもし is only for the phone."
+     }
+    },
+    {
+     "text": "データだけのプランです。",
+     "reading": "dēta dake no puran desu.",
+     "translation": {
+      "en": "It's a data-only plan."
+     },
+     "hear": true
+    },
+    {
+     "text": "パスポートが必要です。",
+     "reading": "pasupōto ga hitsuyō desu.",
+     "translation": {
+      "en": "I need your passport."
+     },
+     "hear": true
+    },
+    {
+     "text": "この辺は圏外です。",
+     "reading": "kono hen wa kengai desu.",
+     "translation": {
+      "en": "There's no signal around here."
+     },
+     "hear": true
+    },
+    {
+     "text": "タクシーは十分ほどで来ます。",
+     "reading": "takushī wa juppun hodo de kimasu.",
+     "translation": {
+      "en": "The taxi will be here in about ten minutes."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "problems",
+   "tip": {
+    "en": "Stay calm and polite; a sentence ending in ～んですが sounds softer than a direct complaint. When a train is late, stations hand out a delay certificate (遅延証明書)."
+   },
+   "phrases": [
+    {
+     "text": "予約を変更できますか。",
+     "reading": "yoyaku o henkō dekimasu ka.",
+     "translation": {
+      "en": "Can I change my booking?"
+     }
+    },
+    {
+     "text": "電車が遅れたので、予約を変更したいんですが。",
+     "reading": "densha ga okureta node, yoyaku o henkō shitai n desu ga.",
+     "translation": {
+      "en": "My train was late, so I'd like to change my booking."
+     }
+    },
+    {
+     "text": "明日の便に変更できますか。",
+     "reading": "ashita no bin ni henkō dekimasu ka.",
+     "translation": {
+      "en": "Can I change to tomorrow's flight?"
+     }
+    },
+    {
+     "text": "予約をキャンセルしたいんですが。",
+     "reading": "yoyaku o kyanseru shitai n desu ga.",
+     "translation": {
+      "en": "I'd like to cancel my booking."
+     }
+    },
+    {
+     "text": "切符の払い戻しはできますか。",
+     "reading": "kippu no haraimodoshi wa dekimasu ka.",
+     "translation": {
+      "en": "Can I get a refund for my ticket?"
+     }
+    },
+    {
+     "text": "電車に乗り遅れてしまいました。",
+     "reading": "densha ni noriokurete shimaimashita.",
+     "translation": {
+      "en": "I've missed my train."
+     }
+    },
+    {
+     "text": "次の電車に乗れますか。",
+     "reading": "tsugi no densha ni noremasu ka.",
+     "translation": {
+      "en": "Can I take the next train?"
+     }
+    },
+    {
+     "text": "電車は動いていますか。",
+     "reading": "densha wa ugoite imasu ka.",
+     "translation": {
+      "en": "Are the trains running?"
+     }
+    },
+    {
+     "text": "遅延証明書をください。",
+     "reading": "chien shōmeisho o kudasai.",
+     "translation": {
+      "en": "A delay certificate, please."
+     }
+    },
+    {
+     "text": "すみません、これ、注文したものと違うんですが。",
+     "reading": "sumimasen, kore, chūmon shita mono to chigau n desu ga.",
+     "translation": {
+      "en": "Excuse me, this isn't what I ordered."
+     }
+    },
+    {
+     "text": "まだ料理が来ていないんですが。",
+     "reading": "mada ryōri ga kite inai n desu ga.",
+     "translation": {
+      "en": "Our food hasn't come yet."
+     }
+    },
+    {
+     "text": "お釣りが間違っていると思います。",
+     "reading": "otsuri ga machigatte iru to omoimasu.",
+     "translation": {
+      "en": "I think the change is wrong."
+     }
+    },
+    {
+     "text": "部屋がうるさいので、ほかの部屋に替えてもらえませんか。",
+     "reading": "heya ga urusai node, hoka no heya ni kaete moraemasen ka.",
+     "translation": {
+      "en": "My room is noisy. Could you move me to another room?"
+     }
+    },
+    {
+     "text": "部屋がまだ掃除されていないんですが。",
+     "reading": "heya ga mada sōji sarete inai n desu ga.",
+     "translation": {
+      "en": "My room hasn't been cleaned yet."
+     }
+    },
+    {
+     "text": "サイズが合わないので、交換できますか。",
+     "reading": "saizu ga awanai node, kōkan dekimasu ka.",
+     "translation": {
+      "en": "It doesn't fit, so can I exchange it?"
+     }
+    },
+    {
+     "text": "返品できますか。",
+     "reading": "henpin dekimasu ka.",
+     "translation": {
+      "en": "Can I return this?"
+     }
+    },
+    {
+     "text": "返金してもらえますか。",
+     "reading": "henkin shite moraemasu ka.",
+     "translation": {
+      "en": "Could I have a refund?"
+     }
+    },
+    {
+     "text": "電車が三十分遅れています。",
+     "reading": "densha ga sanjuppun okurete imasu.",
+     "translation": {
+      "en": "The train is thirty minutes late."
+     },
+     "hear": true
+    },
+    {
+     "text": "台風で飛行機が欠航になりました。",
+     "reading": "taifū de hikōki ga kekkō ni narimashita.",
+     "translation": {
+      "en": "The flight was cancelled because of the typhoon."
+     },
+     "hear": true
+    },
+    {
+     "text": "今日は全線運休です。",
+     "reading": "kyō wa zensen unkyū desu.",
+     "translation": {
+      "en": "The whole line is suspended today."
+     },
+     "hear": true
+    },
+    {
+     "text": "申し訳ございません。すぐにお取り替えします。",
+     "reading": "mōshiwake gozaimasen. sugu ni otorikae shimasu.",
+     "translation": {
+      "en": "We're very sorry. We'll replace it right away."
+     },
+     "hear": true
+    },
+    {
+     "text": "レシートはありますか。",
+     "reading": "reshīto wa arimasu ka.",
+     "translation": {
+      "en": "Do you have the receipt?"
+     },
+     "hear": true
+    }
+   ]
+  }
+ ]
+}

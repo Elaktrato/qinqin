@@ -1,0 +1,11 @@
+{
+  "id": "es-phrasebook",
+  "name": "Spanish phrasebook",
+  "version": "1.0",
+  "type": "phrasebook",
+  "language": "es",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Spanish phrasebook: phrases by situation with translations and local tips, written for qinqin; qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin). Reviewed by agents acting as native-speaker teachers, not yet by a person.",
+  "format": "phrasebook-json",
+  "notice": "Spanish phrasebook, written for qinqin and released under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Credit: qinqin contributors, CC BY-SA 4.0, [the qinqin repository](https://github.com/Elaktrato/qinqin).\n\nIt holds 323 phrases in 14 situations (essentials, transport, the hotel, eating out, allergies and diet, the pharmacy, emergencies and more) with their translations into English and German and short local tips. Many come from the Spanish travel course. Tips about rules, prices and numbers may change; check locally.\n\nThe phrasebook was reviewed by agents acting as native-speaker teachers, not yet by a person; corrections are welcome."
+}
