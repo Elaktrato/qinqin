@@ -9,10 +9,11 @@ import (
 // subject or object pronouns after it (est-ce, avez-vous, laisse-moi, dis-lui, mange-t-il, va-t'en) or another run of
 // words joined by hyphens. Each piece counts for its own words, as the Reader reads them (lookup's hyphen pieces):
 // the verb for the verb, the pronoun for the pronoun. The evidence rule holds within a piece (excuse-moi counts for
-// excuser, not for the noun excuse beside it), not across pieces (listedForm.groups). The first piece before a pronoun
-// counts for its verbs when it has any, whatever spellings.tsv says of the piece alone (aide-moi is aider's, though a
-// lone aide is the noun's); the t that joins mange-t-il is no word (the t' of va-t'en is te, a word) and takes no count. A form with a piece that is no word
-// (jean-claude) counts for nothing.
+// excuser, not for the noun excuse beside it), not across pieces (listedForm.groups). When a pronoun follows the
+// first piece, that piece counts for its verbs when it has any, whatever spellings.tsv says of the piece alone
+// (aide-moi is aider's, though a lone aide is the noun's), and the pronouns after it for their pronouns (dis-le: le the
+// pronoun, not the article). The t that joins mange-t-il is no word and takes no count (the t' of va-t'en is te, a
+// word). A form with a piece that is no word (jean-claude) counts for nothing.
 
 // hyphenGroups returns the words of each piece of a hyphenated form, or nil when the language has no hyphen split,
 // the form has no hyphen or a piece is no word.
@@ -26,13 +27,19 @@ func (ix *index) hyphenGroups(form string, sp spellings) [][]int {
 			pieces = append(pieces, p)
 		}
 	}
+	// A verb and the pronouns after it: the pronoun comes right after the verb (garde-à-vous is no verb's).
+	verbPronoun := len(pieces) > 1 && hyphenPronouns[pieces[1]]
+	isPronoun := func(i int) bool { return ix.words[i].pos == "pronoun" }
 	var out [][]int
 	for n, p := range pieces {
 		ws, _ := ix.resolve(p, sp)
-		if n == 0 && slices.ContainsFunc(pieces[1:], func(p string) bool { return hyphenPronouns[p] }) {
+		switch {
+		case n == 0 && verbPronoun:
 			if all, _ := ix.resolve(p, spellings{}); slices.ContainsFunc(all, ix.isVerb) {
 				ws = slices.DeleteFunc(all, func(i int) bool { return !ix.isVerb(i) })
 			}
+		case n > 0 && verbPronoun && hyphenPronouns[p] && slices.ContainsFunc(ws, isPronoun):
+			ws = slices.DeleteFunc(ws, func(i int) bool { return !isPronoun(i) }) // dis-le: the pronoun, not the article
 		}
 		if len(ws) == 0 {
 			return nil

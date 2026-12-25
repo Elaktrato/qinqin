@@ -1,0 +1,11 @@
+{
+  "id": "fr-forms",
+  "name": "French word forms (test)",
+  "version": "kaikki-sample",
+  "type": "lemma-forms",
+  "language": "fr",
+  "license": "CC BY-SA 4.0",
+  "attribution": "English Wiktionary contributors (https://en.wiktionary.org), via kaikki.org's wiktextract extract (https://kaikki.org); German Wiktionary contributors (https://de.wiktionary.org), via kaikki.org's wiktextract extract (https://kaikki.org)",
+  "notice": "A hand-written sample for french_test.go.",
+  "format": "forms-tsv"
+}

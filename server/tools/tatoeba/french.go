@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"io"
+	"slices"
 	"strings"
 	"text/template"
 	"unicode"
@@ -76,18 +77,28 @@ func joinPieces(toks []wordToken, l *filedLang, words *wordIndex) []wordToken {
 			out = append(out, t)
 			continue
 		}
-		first := true
-		for _, p := range strings.FieldsFunc(t.text, func(r rune) bool { return r == '-' || r == '\u2011' }) {
-			if p == "t" || p == "T" {
-				continue
-			}
+		pieces := slices.DeleteFunc(strings.FieldsFunc(t.text, func(r rune) bool { return r == '-' || r == '\u2011' }),
+			func(p string) bool { return p == "t" || p == "T" })
+		// A verb and the pronouns after it (laisse-moi, dis-le, va-t'en): the
+		// pronoun comes right after the verb.
+		verbPronoun := len(pieces) > 1 && hyphenPronouns[strings.ToLower(pieces[1])]
+		for n, p := range pieces {
 			r, _ := utf8.DecodeRuneInString(p)
 			pt := wordToken{text: p, key: lemmaforms.Key(l.code, p), capital: unicode.IsUpper(r), letters: t.letters}
-			if first {
-				pt.initial, pt.start, pt.pause = t.initial, t.start, t.pause
-				first = false
+			if n == 0 {
+				pt.initial, pt.start, pt.pause, pt.verbFirst = t.initial, t.start, t.pause, verbPronoun
+			} else {
+				pt.pronounPiece = verbPronoun && hyphenPronouns[strings.ToLower(p)]
 			}
 			out = append(out, pt)
+		}
+		// va-t'en: the elided t' ends the token, en is the next one.
+		if verbPronoun && strings.HasSuffix(t.text, "'") && i+1 < len(toks) && !toks[i+1].pause &&
+			hyphenPronouns[strings.ToLower(toks[i+1].text)] {
+			next := toks[i+1]
+			next.pronounPiece = true
+			out = append(out, next)
+			i++
 		}
 	}
 	return out
@@ -121,6 +132,16 @@ var frAttributionEdits = []string{
 var frAttributionText = strings.NewReplacer(frAttributionEdits...).Replace(itAttributionText)
 
 var frAttributionTemplate = template.Must(template.New("attribution").Parse(frAttributionText))
+
+// hyphenPronouns are the pronouns a hyphen joins to a verb before them
+// (laisse-moi, avez-vous, va-t'en), as in tools/ptfrequency/hyphen.go: when
+// one follows the first piece, that piece is a verb when it can be
+// (verbFirst) and the pronouns after it pronouns (pronounPiece).
+var hyphenPronouns = map[string]bool{
+	"je": true, "tu": true, "il": true, "elle": true, "on": true, "nous": true, "vous": true, "ils": true, "elles": true,
+	"le": true, "la": true, "les": true, "lui": true, "leur": true, "moi": true, "toi": true, "y": true, "en": true,
+	"ce": true, "te": true, "t'": true, "m'": true,
+}
 
 // loadJoinedForms reads the keys of the forms written with a hyphen or an
 // apostrophe from the form index (grands-mères, quelqu'une), which joinPieces

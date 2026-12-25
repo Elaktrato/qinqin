@@ -219,6 +219,13 @@ type wordToken struct {
 	// rules lead it to (chama-se: chama; dar-lhe-ei: darei), set by the
 	// build of a language with clitic rules.
 	verbForms []string
+	// verbFirst: the first piece of a French word joined by hyphens to a
+	// pronoun after it (laisse-moi: laisse), a verb when it can be one
+	// (joinPieces).
+	verbFirst bool
+	// pronounPiece: a pronoun after that verb (laisse-moi: moi; dis-le: le,
+	// not the article), a pronoun when it can be one.
+	pronounPiece bool
 }
 
 // splitWords splits a sentence into its words: runs of letters and
@@ -436,6 +443,20 @@ func (l *wordLinker) link(toks []wordToken, i int) (entryWord, linkKind, []strin
 		return pairs
 	}
 	pairs := pairsOf(rows)
+	if len(l.rules.RareLemmas) > 0 && len(pairs) > 1 {
+		// A rare verb whose forms a common one shares (saurer: saura, saurais)
+		// never takes them from it.
+		pairs = slices.DeleteFunc(pairs, func(p pair) bool {
+			common, rare := l.rules.RareLemmas[p.lemma]
+			return rare && slices.ContainsFunc(pairs, func(q pair) bool { return q.lemma == common })
+		})
+	}
+	if toks[i].verbFirst && slices.ContainsFunc(pairs, func(p pair) bool { return p.pos == "verb" }) {
+		pairs = slices.DeleteFunc(pairs, func(p pair) bool { return p.pos != "verb" })
+	}
+	if toks[i].pronounPiece && slices.ContainsFunc(pairs, func(p pair) bool { return p.pos == "pronoun" }) {
+		pairs = slices.DeleteFunc(pairs, func(p pair) bool { return p.pos != "pronoun" })
+	}
 	if l.rules.StandardFirst && len(pairs) > 1 {
 		// A regional word or another spelling (French a, the regional elle;
 		// connaitre beside connaître) never takes a form a standard word has.
@@ -511,8 +532,16 @@ func (l *wordLinker) link(toks []wordToken, i int) (entryWord, linkKind, []strin
 	if len(pairs) > 1 && l.table != nil {
 		pairs = l.rankFirst(rows, pairs)
 	} else {
+		named := false
 		if len(pairs) > 1 {
-			pairs, _ = preferred(pairs)
+			pairs, named = preferred(pairs)
+		}
+		if l.rules.VerbHeadwordFirst && !named && len(pairs) > 1 {
+			// An infinitive is the verb's (dire, voir), not a noun or adverb
+			// written alike, unless preferReadings says otherwise.
+			if inf := slices.DeleteFunc(slices.Clone(pairs), func(p pair) bool { return p.pos != "verb" || strings.ToLower(p.lemma) != written }); len(inf) > 0 {
+				pairs = inf
+			}
 		}
 		if len(pairs) > 1 {
 			if same := slices.DeleteFunc(slices.Clone(pairs), func(p pair) bool { return strings.ToLower(p.lemma) != written }); len(same) > 0 {

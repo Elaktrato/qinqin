@@ -159,8 +159,8 @@ var french = language{
 	freqNotice: "How often French words occur in film and TV subtitles: Hermit Dave's [FrequencyWords](" + freqURL + ") list for " +
 		"French (OpenSubtitles 2018, [CC BY-SA 4.0](" + packkit.BySA4URI + "); subtitles from France, Quebec and elsewhere together). " +
 		"qinqin added the counts of every form of a word to its dictionary form, using the words, tables and form index of the fr-words " +
-		"and fr-forms packs (Wiktionary, CC BY-SA 4.0); an elided word (l', qu') counts as its own entry, and a form that may belong " +
-		"to several words counts for each. A short list of names, subtitle noise and vulgar words takes no count. Words marked as " +
+		"and fr-forms packs (Wiktionary, CC BY-SA 4.0); an elided word (l', qu') counts as its own entry, a word joined by hyphens " +
+		"(avez-vous) for the words of its pieces, and a form that may belong to several words counts for each. A short list of names, subtitle noise and vulgar words takes no count. Words marked as " +
 		"regional (Quebec, Belgium, Switzerland, Africa) keep their rank but never enter the Top decks: the French of France is taught. " +
 		"The word lists that steer the count were reviewed by agents acting as native-speaker teachers of French, not yet by a person.",
 	levelsNotice: "Estimated A1–B2 word levels for the French of France, not official CEFR levels (of the DELF or DALF " +
