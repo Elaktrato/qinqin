@@ -68,18 +68,19 @@ func TestEnglishMatchesGolden(t *testing.T) {
 // TestEnglishFiling: forms lead to their words through en-forms (went: go,
 // children: child), a word spelled like a headword is a form of it, a
 // negative contraction is its verb (don't: do) and another clitic no word
-// (he's: he), and each pack holds only the sentences with its translation.
+// (he's: he), a preferLemmas form its lemma (am: be, not the adverb a.m.),
+// and each pack holds only the sentences with its translation.
 func TestEnglishFiling(t *testing.T) {
 	c := buildEnFixture(t)
 	de := ruGroups(t, filepath.Join(c.OutDir, "en-sentences-tatoeba-de"))
-	for key, id := range map[string]int64{"book|noun": 9000001, "read|verb": 9000002, "go|verb": 9000008, "child|noun": 9000008, "big|adjective": 9000006, "do|verb": 9000009, "he|pronoun": 9000010} {
+	for key, id := range map[string]int64{"book|noun": 9000001, "read|verb": 9000002, "go|verb": 9000008, "child|noun": 9000008, "big|adjective": 9000006, "do|verb": 9000009, "he|pronoun": 9000010, "be|verb": 9000001} {
 		if !slices.Contains(de[key], id) {
 			t.Errorf("de %s: sentences %v, want %d among them", key, de[key], id)
 		}
 	}
-	for _, key := range []string{"don|verb", "s|noun"} {
+	for _, key := range []string{"don|verb", "s|noun", "am|adverb"} {
 		if len(de[key]) > 0 {
-			t.Errorf("%s filed (%v): don't is do, he's is he", key, de[key])
+			t.Errorf("%s filed (%v): don't is do, he's is he, am is be (preferLemmas)", key, de[key])
 		}
 	}
 	hr := ruGroups(t, filepath.Join(c.OutDir, "en-sentences-tatoeba-hr"))

@@ -29,6 +29,10 @@ const (
 // to take the list's count of that spelling.
 const minNameLines = 3
 
+// minHeadLines is how many German and Croatian translation lines a headword needs to keep half of an inflected
+// form of another word spelled like it.
+const minHeadLines = 3
+
 // freqStats counts the list's rows.
 type freqStats struct {
 	lines, bad, matched, shared, unmatched int
@@ -157,11 +161,21 @@ func freqTargets(lx *lexicon) map[string]*freqForm {
 			}
 		}
 	}
-	// An initialism does not take an inflected form of another word (MET: met is meet's; CATS).
+	// An initialism does not take an inflected form of another word (MET: met is meet's; CATS), and a headword keeps
+	// half of an inflected form spelled like it only with a few German and Croatian lines of its own (people, left;
+	// not were, the fandom noun, or came, the glazing strip): otherwise it shares the form like the words it is a
+	// form of.
 	for _, f := range out {
-		if len(f.of) > 0 {
-			f.heads = slices.DeleteFunc(f.heads, func(w string) bool { return caseRank(w) == 2 })
+		if len(f.of) == 0 {
+			continue
 		}
+		f.heads = slices.DeleteFunc(f.heads, func(w string) bool { return caseRank(w) == 2 })
+		for _, w := range f.heads {
+			if lines[w] < minHeadLines && !slices.Contains(f.of, w) {
+				f.of = append(f.of, w)
+			}
+		}
+		f.heads = slices.DeleteFunc(f.heads, func(w string) bool { return lines[w] < minHeadLines })
 	}
 	return out
 }
@@ -169,7 +183,7 @@ func freqTargets(lx *lexicon) map[string]*freqForm {
 // countFrequency reads a FrequencyWords list ("form count" per line) and gives each headword its count: the counts of
 // the forms that are only its own, and its share of a form several words have, in proportion to the counts of their
 // own forms. A form that is a headword keeps at least half of its count (people, the plural of person, is a word
-// of its own; left is more than the past of leave).
+// of its own; left is more than the past of leave), unless freqTargets moved it among the shared words.
 func countFrequency(path string, targets map[string]*freqForm, st *freqStats) (map[string]float64, error) {
 	r, err := packkit.Open(path)
 	if err != nil {

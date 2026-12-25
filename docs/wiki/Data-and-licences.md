@@ -928,7 +928,8 @@ German or Croatian line:
   *Death*), an initialism yields to any other spelling (*to*, not *TO*) and takes no inflected form of another word (*met* is
   *meet*'s, not *MET*'s), and single letters other than *a* and *I* count for nothing (the list's *l* is mostly a
   misread *I*). A first name's spelling (*john*, *harry*) counts for the lower-case word only when that word has at
-  least three German and Croatian translation lines (*tom*, *will*, *hope*). The forms of a word whose meanings are
+  least three German and Croatian translation lines (*tom*, *will*, *hope*), and a headword keeps half of an inflected
+  form of another word spelled like it only with three such lines (*people*, *left*; not *were* or *came*). The forms of a word whose meanings are
   all slang (*came* of *cum*) and the parts after a contraction's apostrophe (*t* of *don't*) count for nothing. The list splits negative contractions
   (*don't*: *don*, *t*); their first part counts for its verb (*do*; *won*, mostly from *won't*, for *will*). The Top 500/1000/2000
   decks leave out the words labelled `US`, as Portuguese leaves out Brazilian ones.
@@ -937,7 +938,8 @@ German or Croatian line:
   entries of several parts of speech (*house*, a noun and a verb): the `english` rules of
   `server/tools/tatoeba/rules.json` name the reading of the most frequent ones and file the rest under the verb when a
   word has one. A negative contraction is read as its verb (*don't*: *do*, *won't*: *will*), and the other clitics
-  after an apostrophe are no word (*I'm*: *I*, *Tom's*: *Tom*).
+  after an apostrophe are no word (*I'm*: *I*, *Tom's*: *Tom*); frequent past forms go to their verb, not to a rare
+  headword spelled the same (*am*: *be*, *came*: *come*; `preferLemmas`).
 
 **Building them** (maintainers): label a pull request `english-packs` (or run the `english-packs` workflow by hand
 once it is on the default branch). It downloads the extracts named on `https://kaikki.org/dictionary/English/` and

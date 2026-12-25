@@ -23,5 +23,6 @@
 {"written": "go", "key": "go|verb", "kind": "word", "pos": ["verb"]},
 {"written": "do", "key": "do|verb", "kind": "word", "pos": ["verb"]},
 {"written": "don", "key": "don|verb", "kind": "word", "pos": ["verb"]},
-{"written": "s", "key": "s|noun", "kind": "word", "pos": ["noun"]}
+{"written": "s", "key": "s|noun", "kind": "word", "pos": ["noun"]},
+{"written": "am", "key": "am|adverb", "kind": "word", "pos": ["adverb"]}
 ]}

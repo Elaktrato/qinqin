@@ -1,5 +1,5 @@
 Tatoeba English sentences (English plan), downloaded 2026-12-25, version tatoeba@2026-12-25+qinqin@fixture
-rules SHA-256 0abdcfab5d3dd71b533b217fd41d369005d0fe204a819fe0ec0e9e2b27929d1a, max 5 per word, 4 to 200 characters
+rules SHA-256 ed721d28ea0b25303423ea0a54131a0fa972d2bb1b127df9c4dbc575e48bfeb4, max 5 per word, 4 to 200 characters
 words: en-words fixture; form index: en-forms fixture (10 rows read)
 licence statement as read: These files are released under CC BY 2.0 FR. A part of our sentences are also available under CC0 1.0.
 
