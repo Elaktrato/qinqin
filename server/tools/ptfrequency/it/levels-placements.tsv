@@ -568,6 +568,7 @@ cornetto	A1	food
 spaghetti	A1	food
 spesso	A1	function-words
 stagione	A1	seasons
+TV	A1	house
 # A2
 vita	A2	nouns-basic
 problema	A2	nouns-basic
@@ -1374,6 +1375,19 @@ etto	A2	shopping
 meteo	A2	weather
 mestiere	A2	work
 ciliegia	A2	food
+smettere	A2	verbs
+sbagliare	A2	verbs
+ringraziare	A2	verbs
+fermare	A2	verbs
+cenare	A2	verbs
+pranzare	A2	verbs
+domandare	A2	verbs
+peccato	A2	greetings
+volentieri	A2	greetings
+attento	A2	adjectives
+fortunato	A2	adjectives
+aula	A2	school
+dopodomani	A2	time
 
 # Kept out of every level: forms whose word is the card, in the order of it-frequency
 sono	-	verb form; the infinitive is the card (essere)
@@ -1676,3 +1690,7 @@ scomparso	-	participle; scomparire is the card
 presa	-	participle; prendere is the card
 bastardo	-	vulgar
 contea	-	counts from dubbed American shows
+fidare	-	fidarsi is the card
+arrabbiare	-	arrabbiarsi is the card
+ammalare	-	ammalarsi is the card
+natale	-	its count is Christmas (Natale is placed)
