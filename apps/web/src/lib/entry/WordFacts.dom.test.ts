@@ -180,4 +180,13 @@ describe('WordFacts for Portuguese (#745)', () => {
 		open('en', { ipaUS: '/ˈwɔːtɚ/' });
 		expect(line()).toBe('American pronunciation: /ˈwɔːtɚ/');
 	});
+
+	it('labels a French regional word, and a regional form with its standard word linked', async () => {
+		open('fr', { variety: 'regional', spelling: 'il' }, { hits: { il: [{ id: 4, written: 'il' }] } });
+		await waitFor(() => expect(line()).toBe('regional form · standard: il'));
+		expect(screen.getByRole('link', { name: 'il' }).getAttribute('href')).toBe('/entry/4');
+		cleanup();
+		open('fr', { variety: 'regional' });
+		expect(line()).toBe('regional');
+	});
 });

@@ -10,6 +10,10 @@
 //
 // English (written by server/tools/englishpacks): British English is taught, so a word used only in North America or an
 // American spelling (`US`) is labelled, an American spelling linking its British headword (color: colour).
+//
+// French and Italian (written by server/tools/romancepacks): the standard language is taught, so a word used only in
+// some regions (`regional`: Quebec, Belgium, Switzerland, Africa; Italian dialect areas) is labelled, a regional form
+// linking its standard word (Quebec y: il).
 
 import { goLower } from '#lib/languages/diacritics.ts';
 
@@ -22,7 +26,9 @@ export type VarietyLabel =
 	| 'oldSpelling'
 	| 'otherSpelling'
 	| 'northAmerica'
-	| 'americanSpelling';
+	| 'americanSpelling'
+	| 'regional'
+	| 'regionalSpelling';
 
 export interface EntryVariety {
 	/** The label shown, or null for a word of the variety taught (Portugal, Spain) or common to all, with no other spelling. */
@@ -39,6 +45,7 @@ export function entryVariety(attrs: Readonly<Record<string, string>> | undefined
 	if (variety === 'pre1990') return { label: 'pre1990', spelling };
 	if (variety === 'LatAm') return { label: spelling === null ? 'latinAmerica' : 'latinAmericanSpelling', spelling };
 	if (variety === 'US') return { label: spelling === null ? 'northAmerica' : 'americanSpelling', spelling };
+	if (variety === 'regional') return { label: spelling === null ? 'regional' : 'regionalSpelling', spelling };
 	if (variety === 'old') return { label: spelling === null ? 'otherSpelling' : 'oldSpelling', spelling };
 	return { label: spelling === null ? null : 'otherSpelling', spelling };
 }
@@ -50,7 +57,7 @@ export interface SpellingHit {
 	attrs?: Readonly<Record<string, string>>;
 }
 
-const OTHER_SPELLINGS = new Set(['BR', 'pre1990', 'old', 'US']);
+const OTHER_SPELLINGS = new Set(['BR', 'pre1990', 'old', 'US', 'regional']);
 
 /**
  * spellingHref: the address of the headword `spelling` names (a search hit written so, not itself another spelling),

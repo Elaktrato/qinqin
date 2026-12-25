@@ -390,6 +390,7 @@
 	"entry.word.spelling.inBritain": "영국: <word>{word}</word>",
 	"entry.word.spelling.inPortugal": "포르투갈: <word>{word}</word>",
 	"entry.word.spelling.inSpain": "스페인: <word>{word}</word>",
+	"entry.word.spelling.standard": "표준: <word>{word}</word>",
 	"entry.word.spelling.today": "현재: <word>{word}</word>",
 	"entry.word.spelling.usual": "일반 철자: <word>{word}</word>",
 	"entry.word.uniform": "남녀 동형",
@@ -402,6 +403,8 @@
 	"entry.word.variety.oldSpelling": "옛 철자",
 	"entry.word.variety.otherSpelling": "다른 철자",
 	"entry.word.variety.pre1990": "1990년 정서법 협정 이전 철자",
+	"entry.word.variety.regional": "지역어",
+	"entry.word.variety.regionalSpelling": "지역 형태",
 	"entry.wordsWith.hanjaLabel": "한자로 {char} 글자를 쓰는 단어",
 	"entry.wordsWith.label": "{char} 글자로 시작하는 단어",
 	"entry.wordsWith.title": "단어"

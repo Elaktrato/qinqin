@@ -56,7 +56,9 @@
 		oldSpelling: () => t('entry.word.variety.oldSpelling'),
 		otherSpelling: () => t('entry.word.variety.otherSpelling'),
 		northAmerica: () => t('entry.word.variety.northAmerica'),
-		americanSpelling: () => t('entry.word.variety.americanSpelling')
+		americanSpelling: () => t('entry.word.variety.americanSpelling'),
+		regional: () => t('entry.word.variety.regional'),
+		regionalSpelling: () => t('entry.word.variety.regionalSpelling')
 	};
 	/** The American IPA of an English word, where it differs from the British reading. */
 	const ipaUS = $derived(attrs?.ipaUS?.trim() || null);
@@ -148,7 +150,9 @@
 						? 'entry.word.spelling.inSpain'
 						: variety.label === 'americanSpelling'
 							? 'entry.word.spelling.inBritain'
-							: 'entry.word.spelling.inPortugal'
+							: variety.label === 'regionalSpelling'
+								? 'entry.word.spelling.standard'
+								: 'entry.word.spelling.inPortugal'
 	);
 	let spellingLink = $state<string | null>(null);
 	$effect(() => {

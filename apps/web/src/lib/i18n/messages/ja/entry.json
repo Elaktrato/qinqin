@@ -390,6 +390,7 @@
 	"entry.word.spelling.inBritain": "イギリスでは：<word>{word}</word>",
 	"entry.word.spelling.inPortugal": "ポルトガルでは：<word>{word}</word>",
 	"entry.word.spelling.inSpain": "スペインでは：<word>{word}</word>",
+	"entry.word.spelling.standard": "標準：<word>{word}</word>",
 	"entry.word.spelling.today": "現在の綴り：<word>{word}</word>",
 	"entry.word.spelling.usual": "通常の綴り：<word>{word}</word>",
 	"entry.word.uniform": "男女同形",
@@ -402,6 +403,8 @@
 	"entry.word.variety.oldSpelling": "旧綴り",
 	"entry.word.variety.otherSpelling": "別の綴り",
 	"entry.word.variety.pre1990": "1990年正書法協定前の綴り",
+	"entry.word.variety.regional": "地域語",
+	"entry.word.variety.regionalSpelling": "地域の形",
 	"entry.wordsWith.hanjaLabel": "漢字表記に{char}を含む単語",
 	"entry.wordsWith.label": "{char}で始まる単語",
 	"entry.wordsWith.title": "単語"

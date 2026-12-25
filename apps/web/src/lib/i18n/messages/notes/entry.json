@@ -228,6 +228,7 @@
 	"entry.word.spelling.inBritain": "Word page, after the American spelling label: the British headword, linked to its entry. Keep the <word> tags and {word}.",
 	"entry.word.spelling.inPortugal": "After 'Brazilian spelling' under a headword (#745): the spelling used in Portugal; <word> is the Portuguese word, a link to its entry.",
 	"entry.word.spelling.inSpain": "Word page, after the Latin American spelling label: the headword Spain uses, linked to its entry. Keep the <word> tags and {word}.",
+	"entry.word.spelling.standard": "Word page, after the regional form label: the word of the standard language, linked to its entry. Keep the <word> tags and {word}.",
 	"entry.word.spelling.today": "After 'spelling before 1990' under a headword (#745): the current spelling; <word> is the Portuguese word, a link to its entry.",
 	"entry.word.spelling.usual": "After 'other spelling' under a headword (#745): the usual spelling; <word> is the Portuguese word, a link to its entry.",
 	"entry.word.uniform": "In the line under a Portuguese adjective whose masculine and feminine are alike (#745: feliz).",
@@ -240,6 +241,8 @@
 	"entry.word.variety.oldSpelling": "Word page, the line under a Spanish headword: a spelling the Real Academia Española no longer uses (zebra for cebra), followed by \"today: …\". A short label, no full stop.",
 	"entry.word.variety.otherSpelling": "Label of a Portuguese entry that is another accepted spelling of a word (#745), in the line under the headword; followed by entry.word.spelling.usual.",
 	"entry.word.variety.pre1990": "Label of a Portuguese entry that is a spelling from before the 1990 spelling agreement (#745: acção for ação), in the line under the headword (lower case, like the gender names there; \"agreement\", not the year: Portugal applied it from about 2009, the ja and de reviewers); followed by entry.word.spelling.today.",
+	"entry.word.variety.regional": "Word page, the line under a French or Italian headword: the word is used only in some regions (Quebec, Belgium, Switzerland, Africa; Italian dialect areas), not in the standard language the app teaches. A short label, lower case, no full stop.",
+	"entry.word.variety.regionalSpelling": "Word page, the line under a French or Italian headword: this entry is a regional form of a standard word (Quebec y for il), followed by entry.word.spelling.standard. A short label, lower case, no full stop.",
 	"entry.wordsWith.hanjaLabel": "Accessible name of the list of Korean words whose Hanja (Chinese characters) include the character {char}, on a Hanja character page.",
 	"entry.wordsWith.label": "Accessible name of the list of words beginning with the character {char}.",
 	"entry.wordsWith.title": "Section heading on a character entry: words that start with the character."
