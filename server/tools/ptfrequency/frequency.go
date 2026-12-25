@@ -426,11 +426,27 @@ type freqStats struct {
 	stoppedNames                      []string // listed forms of a stoplisted name (Jack: jack)
 	formEntries                       []string // entries that are a form of another word, with their headword's count
 	formsOf                           []string // entries a sense calls the plural or feminine of a word (markFormsOf)
+	names                             int      // names left out (language.namesUncounted)
+	pronominal                        int      // forms of a verb and its pronominal verb, counted for the verb (finalaccent.go)
+	finalAccent                       []string // forms counted for the word written with its last accent (finalaccent.go)
 	unaccented                        []string // forms counted for the word they are written without its accents (unaccented.go)
 	notEstablished                    int      // counts not given to a word that is not established for the form
 	words, rows                       int
 	brazilian, pre1990                []string // untaught words with a count, the most frequent first
 	brazilianUnmarked                 []string // brazilian.tsv words pt-words does not mark BR: no count
+}
+
+// capitalTwin: the word is written with a capital and a word in lower case of its part of speech is written alike
+// (Suo, the formal suo; Dottor beside dottor): the lower-case word takes the count (language.namesUncounted).
+func (ix *index) capitalTwin(i int) bool {
+	w := ix.words[i]
+	if w.isLower() {
+		return false
+	}
+	lower := strings.ToLower(w.written)
+	return slices.ContainsFunc(ix.forms[formKey(lower)], func(j int) bool {
+		return ix.words[j].isLower() && ix.words[j].pos == w.pos && ix.words[j].written == lower
+	})
 }
 
 // maxListLine bounds a line of the list (a word and a count).
@@ -551,6 +567,8 @@ func (ix *index) rank(r io.Reader, stop stoplist, sp spellings, br brazilian, st
 		}
 	}
 	mapped, st.unaccented = ix.unaccented(mapped)
+	mapped, st.finalAccent = ix.finalAccent(mapped)
+	mapped, st.pronominal = ix.pronominalBase(mapped)
 	mapped = slices.DeleteFunc(mapped, func(m listedForm) bool { return len(m.words) == 0 })
 	evidence := ix.evidence(mapped)
 	headCount := map[string]int64{}
@@ -592,6 +610,10 @@ func (ix *index) rank(r io.Reader, stop stoplist, sp spellings, br brazilian, st
 		w := ix.words[i]
 		if stop.stops(w) {
 			st.stopped = append(st.stopped, fmt.Sprintf("%s (%d)", w.key, counts[i]))
+			continue
+		}
+		if lg.namesUncounted && (w.pos == "name" || ix.capitalTwin(i)) {
+			st.names++
 			continue
 		}
 		if instead, ok := br[w.written]; ok && w.variety != lg.other {
@@ -751,6 +773,11 @@ func frequencyReport(c config, pin listPin, ix *index, stop stoplist, st freqSta
 	fmt.Fprintf(&b, "- entries that are a form of another word and take no count of their own (formentries.go; their form counts for that word): %s; the most frequent: %s\n", ix.formEntryCounts(), first(st.formEntries, 80))
 	fmt.Fprintf(&b, "- entries a sense calls the plural or feminine of a word with at least half their headword's count as evidence, no count of their own: %d: %s\n", len(st.formsOf), first(st.formsOf, 80))
 	fmt.Fprintf(&b, "- forms counted for the word they are written without its accents (unaccented.go: historia for história, not historiar): %d: %s\n", len(st.unaccented), strings.Join(st.unaccented, ", "))
+	if lg.finalAccent {
+		fmt.Fprintf(&b, "- names left out (it-words keeps them as words, part of speech name; the Top decks are no place for John or Londra), and words in capitals beside a lower-case word of their part of speech (Suo, suo): %d\n", st.names)
+		fmt.Fprintf(&b, "- forms of a verb and of a pronominal verb made from it, counted only for the verb (sono: essere, not esserci): %d\n", st.pronominal)
+		fmt.Fprintf(&b, "- forms counted for the word written with its last accent (finalaccent.go: piu for più, perchè for perché): %d: %s\n", len(st.finalAccent), first(st.finalAccent, 60))
+	}
 	fmt.Fprintf(&b, "- no word: %d (%s%%)\n", st.unmapped, pct(st.unmappedCount))
 	fmt.Fprintf(&b, "- counts not given to a word of the form that is not established (under half the best one's evidence): %d\n", st.notEstablished)
 	fmt.Fprintf(&b, "- spellings.tsv lines that matched no listed form or no word: %d %s\n", len(st.unusedSpellings), strings.Join(st.unusedSpellings, ", "))

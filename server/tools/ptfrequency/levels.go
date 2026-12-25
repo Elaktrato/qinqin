@@ -64,13 +64,13 @@ type levelsConfig struct {
 }
 
 const levelsUsage = `usage (from server/):
-  go run ./tools/ptfrequency levels [--language pt|es] --words <pt-words dir> --frequency <pt-frequency dir> --version <version> --out <dir> [--glosses <enwiktionary-pt-en dir>] [--placements <tsv>] [--brazilian <tsv>] [--keys <tsv>] [--b1 <words>] [--b2 <words>]`
+  go run ./tools/ptfrequency levels [--language pt|es|it] --words <pt-words dir> --frequency <pt-frequency dir> --version <version> --out <dir> [--glosses <enwiktionary-pt-en dir>] [--placements <tsv>] [--brazilian <tsv>] [--keys <tsv>] [--b1 <words>] [--b2 <words>]`
 
 func runLevels(args []string, out io.Writer) error {
 	fs := flag.NewFlagSet("levels", flag.ContinueOnError)
 	fs.SetOutput(out)
 	var c levelsConfig
-	fs.StringVar(&c.language, "language", "pt", "the language: pt (European Portuguese) or es (the Spanish of Spain, #207)")
+	fs.StringVar(&c.language, "language", "pt", "the language: pt (European Portuguese) es (the Spanish of Spain, #207) or it (standard Italian)")
 	fs.StringVar(&c.words, "words", "", "the words pack (pt-words, es-words: a directory with dictionary.json)")
 	fs.StringVar(&c.frequency, "frequency", "", "the frequency pack (pt-frequency, es-frequency: a directory with manifest.json and freq.csv), as this tool writes it")
 	fs.StringVar(&c.glosses, "glosses", "", "the English meanings pack (a directory with glosses.json): the fill passes over rude words; optional")

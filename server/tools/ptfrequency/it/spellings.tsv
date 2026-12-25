@@ -1,0 +1,20 @@
+# Listed forms that count for another word than as written (Italian plan I3; the Portuguese rules of REVIEW.md):
+# subtitles that drop a last accent where the unaccented spelling is a rarer word's headword, which finalaccent.go
+# leaves alone (pero, the pear tree, for però). One line each: the form as FrequencyWords writes it, a tab, the
+# it-words key or headword it counts for (or a form of one: farò reaches fare), a tab, the reason. Not meta (the
+# goal, a word of its own beside metà).
+pero	però	però without its accent (pero, the pear tree, is rare)
+faro	farò	farò without its accent (faro, the lighthouse, is rarer)
+papa	papà	papà without its accent (papa, the pope, is rarer in subtitles)
+citta	città	città without its accent (citta is a regional word)
+giu	giù	giù without its accent
+diro	dirò	dirò without its accent
+eta	età	età without its accent (eta, the Greek letter)
+liberta	libertà	libertà without its accent
+trovero	troverò	troverò without its accent
+verro	verrò	verrò without its accent (verro, the boar)
+pieta	pietà	pietà without its accent
+passera	passerà	passerà without its accent
+e'	è	è written with an apostrophe
+suo	suo	the possessive; the capitalised Suo (formal) is the same word
+dottor	dottore	the title before a name
