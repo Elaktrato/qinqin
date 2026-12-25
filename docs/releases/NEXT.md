@@ -26,6 +26,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   for word, what it means, examples and where it comes from, searchable and ready to add to a deck. Entry pages show
   the sayings that use the word. From English Wiktionary (CC BY-SA 4.0); run `qinqin seed` once after the update to
   install the saying packs.
+- **English word frequency and example sentences.** The pack `en-frequency` (from FrequencyWords, CC BY-SA 4.0) ranks
+  English words for the new-card order and the Top 500/1000/2000 starter decks, which leave out words of North
+  America only; Tatoeba's English sentences with German or Croatian translations (CC BY 2.0 FR) come as
+  `en-sentences-tatoeba-de` and `en-sentences-tatoeba-hr`. About 3,400 entries of frequent words (some 3,160 words) that
+  Wiktionary gives no Croatian translation for get Croatian meanings written by an AI and checked once by teacher agents (`en-hr-ai`, labelled
+  AI-written).
 - **Word families on the entry page.** German, Russian, Spanish and Portuguese words show the words made from the
   same root (*Fahrer*: *fahren*, *Fahrt*, *Abfahrt*, *Fahrzeug*...), the most frequent first, each with its meaning
   and a link, so one word helps you learn several. The links come from English Wiktionary (CC BY-SA 4.0). Run
