@@ -5,7 +5,9 @@
 // forms der, die, das, den, dem, des.
 //
 // The noun's form comes from its declension table where the dictionary has one (dem Jungen, des Hauses, den Häusern):
-// the table's first form, whose article must be the one the case and gender make. Without a table the singular is the
+// the cell of the bare written form where listed (dem Tagebuch, not the dated dem Tagebuche), else the first, whose
+// article must be the one the case and gender make; a table whose nominatives are not the line's (a homograph's) is
+// not used. Without a table the singular is the
 // written form, the dative plural the line's plural with -n added after -e, -el or -er (Hunden; not Frauen, Autos,
 // Praktika), and the genitive is never asked (its -s or -es is the table's). A masculine or neuter noun whose plural is the word plus -(e)n (Junge,
 // Student, Herz) may change in the singular too, so without a table it is asked only in the dative plural. A noun
@@ -51,9 +53,12 @@ export interface CasesItemData {
 	after: string;
 }
 
-/** The article and noun form of a table cell (`dem Jungen`), when its article is `article`. */
-function fromCell(cells: readonly string[] | undefined, article: string): string | null {
-	const cell = cells?.[0];
+/**
+ * The article and noun form of a table cell (`dem Jungen`), when its article is `article`: the cell that is the bare
+ * written form when the table lists one (dem Tagebuch before the dated dem Tagebuche), else the first.
+ */
+function fromCell(cells: readonly string[] | undefined, article: string, written = ''): string | null {
+	const cell = cells?.find((c) => c.trim() === `${article} ${written}`) ?? cells?.[0];
 	if (cell === undefined) return null;
 	const [art, ...noun] = cell.trim().split(/\s+/u);
 	return art === article && noun.length === 1 ? noun[0] : null;
@@ -73,7 +78,7 @@ function formIn(noun: GermanNoun, slot: CaseSlot, data: GermanDrillData): { answ
 	if (pluralOnly) return null;
 	const answer = SINGULAR[slot][noun.gender];
 	if (noun.table !== null) {
-		const form = fromCell(noun.table.singular[slot], answer);
+		const form = fromCell(noun.table.singular[slot], answer, noun.written);
 		return form === null ? null : { answer, form };
 	}
 	if (slot === 'genitive' || mayChangeInSingular(noun)) return null;

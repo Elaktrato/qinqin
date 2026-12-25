@@ -52,6 +52,18 @@ function tableOf(raw: string | undefined): NounTable | null {
 	return out;
 }
 
+/**
+ * fitsLine: whether a table is the line's own: its nominative singular names the line's singular and its nominative
+ * plural the line's plural, where the table and the line have them. A table of a homograph of another gender (die
+ * Band, die Bands beside das Band's table) is not used.
+ */
+function fitsLine(table: NounTable, singular: string, plural: string): boolean {
+	const sing = table.singular.nominative;
+	const plur = table.plural.nominative;
+	if (sing !== undefined && !sing.includes(singular)) return false;
+	return plural === '' || plur === undefined || plur.includes(`die ${plural}`);
+}
+
 /** germanNoun: the noun facts of a German entry, or null. */
 export function germanNoun(base: Pick<EntryBaseRow, 'written' | 'readings' | 'attrs'>): GermanNoun | null {
 	const lines = articleLines(base.readings);
@@ -73,13 +85,14 @@ export function germanNoun(base: Pick<EntryBaseRow, 'written' | 'readings' | 'at
 	// no rule gives their forms.
 	if (article === 'der' && base.written.endsWith('er') && plural === base.written.slice(0, -1)) return null;
 	if (article === 'die' && plural === base.written) return null;
+	const table = tableOf(base.attrs?.declension);
 	return {
 		written: base.written,
 		article,
 		gender: GENDER_OF[article],
 		line,
 		plural,
-		table: tableOf(base.attrs?.declension)
+		table: table !== null && fitsLine(table, `${article} ${base.written}`, plural) ? table : null
 	};
 }
 

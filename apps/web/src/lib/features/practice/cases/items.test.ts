@@ -38,9 +38,25 @@ const januar = deBase(9, 'Januar', 'der Januar, die Januare');
 const reis = deBase(10, 'Reis', 'der Reis, die Reise');
 const frau = deBase(11, 'Frau', 'die Frau, die Frauen');
 const glaube = deBase(12, 'Glaube', 'der Glaube');
+const tagebuch = deBase(13, 'Tagebuch', 'das Tagebuch, die Tagebücher', {
+	declension: table(
+		{ nominative: ['das Tagebuch'], dative: ['dem Tagebuche', 'dem Tagebuch'] },
+		{ nominative: ['die Tagebücher'], dative: ['den Tagebüchern'] }
+	)
+});
+// die Band (a group) with the table of das Band (a ribbon).
+const band = deBase(14, 'Band', 'die Band, die Bands', {
+	declension: table(
+		{ nominative: ['das Band'], dative: ['dem Band'] },
+		{ nominative: ['die Bänder'], dative: ['den Bändern'] }
+	)
+});
 
 const bases = new Map(
-	[hund, haus, junge, jungeTable, milch, leute, auto, see, januar, reis, frau, glaube].map((b) => [b.id, b])
+	[hund, haus, junge, jungeTable, milch, leute, auto, see, januar, reis, frau, glaube, tagebuch, band].map((b) => [
+		b.id,
+		b
+	])
 );
 const items = (ids: number[]) => casesItems(ids, bases, data, []);
 const byKey = (ids: number[]) => new Map(items(ids).map((i) => [i.key, i.data as CasesItemData]));
@@ -61,6 +77,12 @@ describe('casesItems', () => {
 		expect(got.get('2:genitive')).toMatchObject({ answer: 'des', form: 'Hauses' });
 		expect(got.get('2:dative')).toMatchObject({ answer: 'dem', form: 'Haus' });
 		expect(got.get('2:dative-plural')).toMatchObject({ answer: 'den', form: 'Häusern' });
+	});
+
+	it('prefers the bare form to the dated -e and never takes a homograph table', () => {
+		expect(byKey([13]).get('13:dative')).toMatchObject({ answer: 'dem', form: 'Tagebuch' });
+		expect(byKey([14]).get('14:dative-plural')).toMatchObject({ answer: 'den', form: 'Bands' });
+		expect(byKey([14]).get('14:dative')).toMatchObject({ answer: 'der', form: 'Band' });
 	});
 
 	it('asks a noun that may take -n in the singular only with its table', () => {
