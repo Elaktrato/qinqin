@@ -43865,7 +43865,7 @@
 		},
 		"/api/phrasebooks": {
 			"get": {
-				"description": "Serves GET /api/phrasebooks?language=: the installed phrasebook packs of the language, or of every language without one, by pack id, each with its credits, content hash, explanation languages and phrase count, from the registry rows alone. Public, like the other pack lists: the Sources page credits them.",
+				"description": "Serves GET /api/phrasebooks?language=: the installed phrasebook packs of the language, or of every language without one, by pack id, each with its credits, content hash, explanation languages and phrase count, from the registry rows alone. Public, like the other pack lists: a pack's credits are public.",
 				"operationId": "get_api_phrasebooks",
 				"parameters": [
 					{

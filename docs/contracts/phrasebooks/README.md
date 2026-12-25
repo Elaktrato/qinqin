@@ -52,10 +52,10 @@ refuse the file. The fixture [`pack.json`](pack.json) holds files the format acc
 
 ## Routes
 
-- `GET /api/phrasebooks?language=` (public, like the other pack lists: the Sources page credits them): the installed
+- `GET /api/phrasebooks?language=` (public, like the other pack lists: a pack's credits are public): the installed
   phrasebooks of the language, or of every language, by pack id: `packId`, `name`, `version`, `language`,
   `license`, `attribution`, `notice`, `hash` (the sha256 of `phrasebook.json`), `mark` (`""` for none), `translations` and `phrases` (the
-  count; `0` with no translations: a stored file this server cannot read).
+  count), all three recorded when the pack is imported, so the list reads no phrasebook.
 - `GET /api/phrasebooks/{id}` (signed in): the list's fields and `situations`, as in the file.
 
 The service worker keeps both answers (`lib/pwa/sw/classify.ts`), so a phrasebook opened once opens offline.
@@ -63,6 +63,6 @@ The service worker keeps both answers (`lib/pwa/sw/classify.ts`), so a phraseboo
 ## Audio offline
 
 A phrase plays with the learner's voice for running text (the AI voice, the server's natural voice, the device
-voice; `audio/`). "Keep audio offline" asks the natural voice for every phrase of the phrasebook once and keeps the
+voice; `audio/`). "Keep audio offline" asks the natural voice for every phrase of a situation once and keeps the
 clips on the device (IndexedDB `qinqin-phrasebook-audio`, per server origin, language and text); an offline play uses
 a kept clip first, else the device voice. Clearing the phrasebook's audio removes them.

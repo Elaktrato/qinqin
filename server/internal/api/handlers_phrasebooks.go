@@ -8,7 +8,7 @@ import (
 )
 
 // phrasebookPackBody is one installed phrasebook pack as GET /api/phrasebooks serves it: its credits, its content
-// hash (the app keeps the phrasebook offline and refreshes it when the hash changes), its explanation languages and
+// hash (the sha256 of its phrasebook.json, which changes with every new version of the phrases), its explanation languages and
 // how many phrases it holds. The counts are recorded at import, so the list reads no phrasebook.
 type phrasebookPackBody struct {
 	PackID       string   `json:"packId"`
@@ -32,7 +32,7 @@ func phrasebookPackBodyOf(p phrasebooks.Pack) phrasebookPackBody {
 
 // handleListPhrasebooks serves GET /api/phrasebooks?language=: the installed phrasebook packs of the language, or of
 // every language without one, by pack id, each with its credits, content hash, explanation languages and phrase
-// count, from the registry rows alone. Public, like the other pack lists: the Sources page credits them.
+// count, from the registry rows alone. Public, like the other pack lists: a pack's credits are public.
 func (s *dictAPI) handleListPhrasebooks(w http.ResponseWriter, r *http.Request) {
 	list, err := phrasebooks.List(r.Context(), s.db, r.URL.Query().Get("language"))
 	if err != nil {

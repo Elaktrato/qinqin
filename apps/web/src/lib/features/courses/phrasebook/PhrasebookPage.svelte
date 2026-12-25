@@ -4,7 +4,7 @@
 	// tip. Each phrase plays and shows full screen (ShowThis). The whole phrasebook is one request the service worker
 	// keeps, so a phrasebook opened once opens offline; "Keep audio offline" keeps the server voice's clips of a
 	// situation on the device (offlineAudio.ts), and offline a phrase without a kept clip speaks with the device voice.
-	import { onDestroy, onMount } from 'svelte';
+	import { onDestroy, onMount, untrack } from 'svelte';
 	import { clipBlobOf } from '#lib/audio/source.ts';
 	import { readAudioSettings } from '#lib/audio/settings.ts';
 	import { useSession } from '#lib/context/context.ts';
@@ -79,15 +79,20 @@
 		kept = next;
 	}
 
+	// loadKept reads the kept clips of the phrases on show: the open situation's, else the search results.
 	async function loadKept(): Promise<void> {
-		if (current === null) return;
+		const texts = current !== null ? current.phrases.map((p) => p.text) : results.map((r) => r.phrase.text);
 		const load = ++loads;
-		const clips = await store.getMany(
-			language,
-			current.phrases.map((p) => p.text)
-		);
+		const clips = texts.length === 0 ? new Map<string, Blob>() : await store.getMany(language, texts);
 		if (live() && load === loads) setKept(clips);
 	}
+
+	// The search results play their kept clips too.
+	$effect(() => {
+		if (book === null || current !== null) return;
+		void results;
+		untrack(() => void loadKept());
+	});
 
 	async function keepAudio(): Promise<void> {
 		if (current === null || keeping) return;
@@ -142,7 +147,8 @@
 				const full = await getPhrasebook(info.packId);
 				if (!live()) return;
 				book = full;
-				status = full === null ? 'none' : 'ready';
+				// Listed but not readable (a stored file this app cannot read): a load failure, not a missing phrasebook.
+				status = full === null ? 'error' : 'ready';
 				if (full !== null) {
 					await loadKept();
 					if (live()) keepCount = kept.size;
@@ -211,6 +217,7 @@
 							phrase={r.phrase}
 							{language}
 							{deviceVoice}
+							keptClip={kept.get(r.phrase.text) ?? null}
 							onshow={() =>
 								show(
 									results.map((x) => x.phrase),

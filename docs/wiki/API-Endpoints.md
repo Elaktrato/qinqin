@@ -8038,7 +8038,7 @@ Answer 200: [PersonAnswer](API-Types#personanswer)
 
 ### GET /api/phrasebooks
 
-Serves GET /api/phrasebooks?language=: the installed phrasebook packs of the language, or of every language without one, by pack id, each with its credits, content hash, explanation languages and phrase count, from the registry rows alone. Public, like the other pack lists: the Sources page credits them.
+Serves GET /api/phrasebooks?language=: the installed phrasebook packs of the language, or of every language without one, by pack id, each with its credits, content hash, explanation languages and phrase count, from the registry rows alone. Public, like the other pack lists: a pack's credits are public.
 
 Who: Public · Token: — · Owner: server
 

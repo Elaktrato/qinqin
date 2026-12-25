@@ -129,6 +129,12 @@ describe('the phrasebook', () => {
 		expect(screen.queryByRole('dialog')).toBeNull();
 	});
 
+	it('says the phrasebook could not load when the listed one is not readable', async () => {
+		vi.mocked(getPhrasebook).mockResolvedValue(null);
+		render(PhrasebookPage, { context: ctx.context, props: { situation: null } });
+		await screen.findByText('Could not load the phrasebook. Check your connection and try again.');
+	});
+
 	it('says so when the language has no phrasebook', async () => {
 		vi.mocked(listPhrasebooks).mockResolvedValue([]);
 		render(PhrasebookPage, { context: ctx.context, props: { situation: null } });
