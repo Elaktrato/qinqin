@@ -53,8 +53,8 @@ type GrammarPoint struct {
 
 // Answer is a checked explanation.
 type Answer struct {
-	Translation string  `json:"translation"`
-	Words       []Word  `json:"words"`
+	Translation string         `json:"translation"`
+	Words       []Word         `json:"words"`
 	Grammar     []GrammarPoint `json:"grammar"`
 }
 

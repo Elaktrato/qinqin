@@ -29,13 +29,13 @@ var (
 // explainAnswer is POST /api/reader/explain's answer: the saved explanation
 // and whether it was saved before this request (no provider call).
 type explainAnswer struct {
-	Translation string          `json:"translation"`
-	Words       []explain.Word  `json:"words"`
+	Translation string                 `json:"translation"`
+	Words       []explain.Word         `json:"words"`
 	Grammar     []explain.GrammarPoint `json:"grammar"`
-	Provider    string          `json:"provider"`
-	Model       string          `json:"model"`
-	CreatedAt   string          `json:"createdAt"`
-	Saved       bool            `json:"saved"`
+	Provider    string                 `json:"provider"`
+	Model       string                 `json:"model"`
+	CreatedAt   string                 `json:"createdAt"`
+	Saved       bool                   `json:"saved"`
 }
 
 func answerOf(s explain.Saved, saved bool) explainAnswer {
