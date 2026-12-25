@@ -1872,7 +1872,8 @@ licence read again from the source's own page when the packs are built. The five
 |---|---|---|---|
 | English Wiktionary via kaikki.org (`kaikki.org/dictionary/English/`) | `en-words`, `enwiktionary-en-en`, `en-forms`, the translation tables of `dewiktionary-en-de` and `enwiktionary-en-hr` | CC BY-SA 4.0 / GFDL (we use CC BY-SA) | 3.4 GB, 1,499,161 entries; IPA labelled by accent (Received Pronunciation, General American); translation tables grouped by sense; only the entries a learner needs are kept (the frequency list's 50,000 most frequent forms, German Wiktionary's words, words with a German or Croatian line) |
 | German Wiktionary via kaikki.org (`kaikki.org/dewiktionary/Englisch/`) | `dewiktionary-en-de` | CC BY-SA 4.0 / GFDL | 70,929 entries, ≈11,800 that are no form page |
-| FrequencyWords (`github.com/hermitdave/FrequencyWords`, `content/2018/en/en_full.txt`, pinned in `server/tools/englishpacks/pin.json`) | which entries `en-words` keeps | MIT (code), CC BY-SA 4.0 (content) | OpenSubtitles 2018 |
+| FrequencyWords (`github.com/hermitdave/FrequencyWords`, `content/2018/en/en_full.txt`, pinned in `server/tools/englishpacks/pin.json`) | which entries `en-words` keeps; `en-frequency` | MIT (code), CC BY-SA 4.0 (content) | OpenSubtitles 2018 |
+| Tatoeba (`downloads.tatoeba.org/exports/per_language/`: `eng`, `deu`, `hrv`, `eng-deu_links`, `eng-hrv_links`) | `en-sentences-tatoeba-de`, `en-sentences-tatoeba-hr` | CC BY 2.0 FR (some sentences CC0 1.0), read from `tatoeba.org/en/downloads` at build time | downloaded by the workflow (the sandbox cannot reach it) |
 | Oxford 3000/5000, English Vocabulary Profile, CEFR-J word list | not used | copyrighted or no open licence for redistribution | levels will be estimates, labelled as such |
 
 **Packs** (`ENGLISH_PACKS` in `scripts/check-sources.mjs`, rule s: one meaning language per pack, the source's licence
@@ -1885,6 +1886,10 @@ kept)
 | `enwiktionary-en-en` | English definitions | CC BY-SA 4.0 | `server/tools/englishpacks` |
 | `dewiktionary-en-de` | German meanings: English Wiktionary's German translation lines, else German Wiktionary's | CC BY-SA 4.0 | `server/tools/englishpacks` |
 | `enwiktionary-en-hr` | Croatian meanings from English Wiktionary's Croatian and Serbo-Croatian translation lines (Latin, not marked Serbian, Bosnian or ekavian, tone marks taken off) | CC BY-SA 4.0 | `server/tools/englishpacks` |
+| `en-frequency` | word frequency: FrequencyWords' counts added to each form's headword through `en-forms` (went: go), an American spelling's to its British headword (color: colour) | CC BY-SA 4.0 | `server/tools/englishpacks` |
+| `en-hr-ai` | **AI English–Croatian meanings**: Croatian meanings for frequent English words whose entries have no Croatian translation line, written by an AI model (Claude, Anthropic) from English Wiktionary's definitions and checked once by agents acting as teachers; not checked one by one | CC BY-SA 4.0 (made from Wiktionary's text, so under its licence) | the AI's answers, committed as `server/tools/englishpacks/ai-glosses.jsonl.gz`, for the entries of the build's `gaps.tsv` |
+| `en-sentences-tatoeba-de` | Tatoeba's English sentences with German translations, filed under `en-words` through `en-forms` | CC BY 2.0 FR (some CC0 1.0); the filing CC BY-SA 4.0 | `go run ./tools/tatoeba english` (the `english-packs` workflow) |
+| `en-sentences-tatoeba-hr` | Tatoeba's English sentences with Croatian translations, filed the same way | CC BY 2.0 FR (some CC0 1.0); the filing CC BY-SA 4.0 | `go run ./tools/tatoeba english` |
 
 ## Pitch accent (#182)
 

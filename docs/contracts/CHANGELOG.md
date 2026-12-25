@@ -5,13 +5,22 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Your year (contract 307)
+## Your year (contract 308)
 
 - **`stats/year.json`** (new): Progress → Your year counts one calendar year of a workspace from the local history,
   the reader's `read` events and the activity cells: the active days, the totals, reviews by grade and card kind,
   study moments by hour, the longest streak inside the year, the hardest words, the most read books, points by
   activity type, the records, and the chart series (a measure by day, week or month, its weekday average, the default
   grain). `stats/README.md` "Your year" has the rule. In-app only; no route changes.
+
+## Starter decks skip English words of North America (contract 307)
+
+- **`frequency/starter-variety.json`** (`frequency/README.md`, "Variety"): the attr `variety` value `US` (an English word
+  or spelling of North America only) joins `BR` and `pre1990` as a variety not taught: its row takes no place in a
+  Top 500/1000/2000 deck. New case: the pack `us`.
+- A row whose best entry is of a variety not taught now takes the first other word entry written so (and read so)
+  whose variety is taught, by priority, then id, before it is skipped (in the fixture, *money*: the noun, not a US slang
+  adjective that sorts first). New case: the pack `mixed`.
 
 ## English entries: the US variety and the American IPA (contract 306)
 

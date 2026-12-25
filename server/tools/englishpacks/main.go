@@ -3,6 +3,7 @@
 //
 //	go run ./tools/englishpacks build --enwikt <extract> --dewikt <extract> --freq <en_full.txt> --version <version> --out <dir>
 //	    [--enwikt-url <url>] [--dewikt-url <url>] [--freq-top 50000] [--sample 400] [--gloss-overrides <tsv>]
+//	    [--freq-pin <json>] [--ai-glosses <jsonl.gz>]
 //
 // build reads kaikki.org's extracts (wiktextract JSONL, plain or .gz) of English Wiktionary's and German Wiktionary's
 // English entries and a FrequencyWords list, and writes into <dir>:
@@ -21,6 +22,12 @@
 //
 //   - en-forms: the form index (format forms-tsv) of the head lines' forms and of the pages of inflected forms;
 //
+//   - en-frequency: FrequencyWords' list (format freq-csv), each form's count added to its headword (went: go) and an
+//     American spelling's to its British headword;
+//
+//   - en-hr-ai (with --freq and the answers of --ai-glosses): Croatian meanings an AI model wrote for frequent words
+//     without a Croatian line (aipack.go), and gaps.tsv, those words with their English definitions;
+//
 //   - REPORT.md: the counts; review-sample.tsv: the teacher review's sample.
 //
 // Only the entries a learner needs are kept (keeper in build.go): words among the list's most frequent forms, words
@@ -31,6 +38,7 @@
 package main
 
 import (
+	"encoding/json"
 	"errors"
 	"flag"
 	"fmt"
@@ -65,9 +73,11 @@ func run(args []string, out io.Writer) error {
 	fs.StringVar(&c.deURL, "dewikt-url", "https://kaikki.org/dewiktionary/Englisch/", "where the German extract was downloaded (for ATTRIBUTION.md)")
 	fs.StringVar(&c.freq, "freq", "", "a FrequencyWords list of English (word count per line): its most frequent forms keep their words")
 	fs.IntVar(&c.freqTop, "freq-top", 50000, "how many of the list's forms keep their words")
+	fs.StringVar(&c.freqPin, "freq-pin", "tools/englishpacks/pin.json", "the list's pin (its commit names en-frequency's source)")
 	fs.StringVar(&c.version, "version", "", "the packs' version")
 	fs.StringVar(&c.out, "out", "", "the directory to write")
 	fs.StringVar(&c.glossOverrides, "gloss-overrides", "tools/englishpacks/gloss-overrides.tsv", "the teacher review's meaning fixes")
+	fs.StringVar(&c.aiGlosses, "ai-glosses", "tools/englishpacks/ai-glosses.jsonl.gz", "the AI's Croatian meanings (en-hr-ai; with --freq)")
 	fs.IntVar(&c.sample, "sample", 400, "the lines of review-sample.tsv")
 	if err := fs.Parse(rest); err != nil {
 		return err
@@ -77,6 +87,19 @@ func run(args []string, out io.Writer) error {
 	}
 	if c.enwikt == "" || c.dewikt == "" || c.out == "" || c.version == "" {
 		return fmt.Errorf("build needs --enwikt, --dewikt, --version and --out\n%s", usage)
+	}
+	if c.freq != "" {
+		b, err := os.ReadFile(c.freqPin)
+		if err != nil {
+			return err
+		}
+		var pin struct {
+			Commit string `json:"commit"`
+		}
+		if err := json.Unmarshal(b, &pin); err != nil || pin.Commit == "" {
+			return fmt.Errorf("%s: no commit (%v)", c.freqPin, err)
+		}
+		c.freqCommit = pin.Commit
 	}
 	return build(c, out)
 }
