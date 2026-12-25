@@ -54,7 +54,7 @@
 			stale = true;
 		};
 	});
-	const questions = $derived(graded?.questions[content.n] ?? []);
+	const questions = $derived(graded?.questions?.[content.n] ?? []);
 	let questionsHeading = $state<HTMLElement>();
 	let showTextButton = $state<HTMLElement>();
 	// A listen-first reading reached the chapter's end: on to the questions (or to Show the text without any).
@@ -64,6 +64,9 @@
 		if (n === seenListened) return;
 		seenListened = n;
 		void tick().then(() => {
+			// Only when focus is lost (the bar went away with it): never out from under the rail or a panel.
+			const active = document.activeElement;
+			if (active !== null && active !== document.body && active.isConnected) return;
 			const target = questionsHeading ?? showTextButton;
 			if (typeof target?.scrollIntoView === 'function')
 				target.scrollIntoView({ block: 'center', behavior: reducedMotion() ? 'auto' : 'smooth' });
@@ -135,7 +138,7 @@
 	{#if reader.aloud.hideText}
 		<div class="listen-note">
 			<p>{t('reader.listen.hidden')}</p>
-			<Button bind:element={showTextButton} onclick={() => (reader.aloud.hideText = false)}>
+			<Button bind:element={showTextButton} onclick={() => reader.aloud.setHideText(false)}>
 				{t('reader.listen.showText')}
 			</Button>
 		</div>
@@ -191,8 +194,9 @@
 		isolation: isolate;
 	}
 
-	/* Listen first: the text stays in place (the sentence being read still shows where it is) but cannot be read. */
-	.hidden-text {
+	/* Listen first: the text stays in place (the sentence being read still shows where it is) but cannot be read;
+	   the blur grows with the reading text size (ChapterText's font size). */
+	.hidden-text :global(.chapter-text) {
 		filter: blur(0.45em);
 		user-select: none;
 	}

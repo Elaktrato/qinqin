@@ -213,6 +213,17 @@ describe('BookView listen first', () => {
 		expect(document.activeElement).toBe(screen.getByRole('heading', { name: 'Questions about this chapter' }));
 	});
 
+	it('another chapter shows its text again', async () => {
+		stubSpeech([{ lang: 'ja-JP' }]);
+		const view = render(BookView, { props: { id: 1, chapter: 0 }, context: ctx.context });
+		await fireEvent.click(await screen.findByRole('button', { name: 'Listen first (text hidden)' }));
+		await waitFor(() => expect(spoken).toHaveLength(1));
+		expect(cover()?.classList.contains('hidden-text')).toBe(true);
+		await view.rerender({ id: 1, chapter: 1 });
+		await waitFor(() => expect(cover()?.classList.contains('hidden-text')).toBe(false));
+		expect(screen.queryByText('The text is hidden while you listen.')).toBeNull();
+	});
+
 	it('a chapter without questions shows none', async () => {
 		render(BookView, { props: { id: 1, chapter: 1 }, context: ctx.context });
 		await screen.findByText('一です。二です。');

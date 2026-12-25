@@ -35,7 +35,7 @@ describe('graded catalogue (contract)', () => {
 			expect(Object.keys(KIND_KEYS)).toContain(t.kind);
 			for (const g of t.glosses) expect(Object.keys(g).sort()).toEqual(['meaning', 'reading', 'word']);
 			expect(t.questions).toHaveLength(t.chapters);
-			for (const q of t.questions.flat()) {
+			for (const q of (t.questions ?? []).flat()) {
 				expect(Object.keys(q).sort()).toEqual(['answer', 'meaning', 'options', 'question']);
 				expect(q.answer).toBeLessThan(q.options.length);
 				for (const o of q.options) expect(Object.keys(o).sort()).toEqual(['meaning', 'text']);

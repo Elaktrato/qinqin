@@ -615,8 +615,9 @@ export interface GradedText {
 	chapters: number;
 	names: string[];
 	glosses: GradedGloss[];
-	/** The questions of each chapter, a list per chapter in chapter order (empty where a chapter has none). */
-	questions: GradedQuestion[][];
+	/** The questions of each chapter, a list per chapter in chapter order (empty where a chapter has none); an older
+	 * server (before contract 307) leaves it out. */
+	questions?: GradedQuestion[][];
 	humanReviewed: boolean;
 }
 

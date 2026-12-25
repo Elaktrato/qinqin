@@ -163,9 +163,10 @@ export class ReaderAloud {
 			void r.variant;
 			untrack(() => aloud.close());
 		});
-		// Another book shows its text.
+		// Another book or chapter shows its text (listen first never turns a chapter).
 		$effect(() => {
 			void r.openBookId;
+			void r.chapter;
 			untrack(() => (this.hideText = false));
 		});
 		// A listen-first reading ends: counted when it reached the chapter's end (the questions come next).
@@ -208,7 +209,8 @@ export class ReaderAloud {
 						)
 							bar.querySelector<HTMLElement>('button')?.focus();
 					});
-				} else if (state === 'idle' && this.#wasOpen) {
+				} else if (state === 'idle' && this.#wasOpen && !(this.listening && aloud.ended === 'selection')) {
+					// (A listen-first reading that reached its end hands focus to the questions instead.)
 					void tick().then(() => {
 						const now = document.activeElement;
 						if (now === null || now === document.body) this.button?.focus();
@@ -309,10 +311,18 @@ export class ReaderAloud {
 	/** Listen first: the chapter read from its start to its end with the text hidden. */
 	listen = (): void => {
 		if (!this.canReadAloud) return;
-		this.hideText = true;
+		this.setHideText(true);
 		this.listening = true;
 		this.#listenDone = false;
 		this.#begin({ p: 0, offset: 0 }, null, false);
+	};
+
+	/** Hides or shows the chapter's text; hiding closes a lookup and the selection, which would show its words. */
+	setHideText = (on: boolean): void => {
+		this.hideText = on;
+		if (!on) return;
+		this.#r.lookup.close();
+		window.getSelection()?.removeAllRanges();
 	};
 
 	#begin = (from: Place, to: Place | null, openEnded: boolean): void => {

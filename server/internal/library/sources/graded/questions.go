@@ -1,6 +1,9 @@
 package graded
 
 import (
+	"bytes"
+	"encoding/json"
+	"errors"
 	"fmt"
 	"slices"
 )
@@ -13,6 +16,29 @@ type Question struct {
 	Meaning  string   `json:"meaning"`
 	Options  []Option `json:"options"`
 	Answer   int      `json:"answer"`
+}
+
+// errNoAnswer refuses a question whose answer key is missing (it would decode as 0, the first option).
+var errNoAnswer = errors.New("a question needs its answer")
+
+// UnmarshalJSON decodes a question as the file format has it: every key known, answer present.
+func (q *Question) UnmarshalJSON(raw []byte) error {
+	var in struct {
+		Question string   `json:"question"`
+		Meaning  string   `json:"meaning"`
+		Options  []Option `json:"options"`
+		Answer   *int     `json:"answer"`
+	}
+	dec := json.NewDecoder(bytes.NewReader(raw))
+	dec.DisallowUnknownFields()
+	if err := dec.Decode(&in); err != nil {
+		return err
+	}
+	if in.Answer == nil {
+		return errNoAnswer
+	}
+	*q = Question{Question: in.Question, Meaning: in.Meaning, Options: in.Options, Answer: *in.Answer}
+	return nil
 }
 
 // Option is one choice of a question: the text in the text's language and its short English meaning.
