@@ -9,7 +9,7 @@ feature as a whole is [`docs/contracts/speech/README.md`](../docs/contracts/spee
 - **`njd`**: [jpreprocess](https://github.com/jpreprocess/jpreprocess) 0.17.0 with the naist-jdic dictionary of the
   `kokoro-ja` pack, read from the pack's directory (memory-mapped). The answer is the NJD lines; the Go server turns
   them into phonemes.
-- **`synth`**: runs a Kokoro ONNX model on token ids and answers the float32 samples. ONNX Runtime is **not** linked
+- **`synth`**: runs the loaded ONNX model (Kokoro, or a Piper voice with `scales`) on token ids and answers the float32 samples. ONNX Runtime is **not** linked
   or downloaded at build time: the [`ort`](https://github.com/pykeio/ort) crate (`load-dynamic`, `api-30`, no
   default features, so no `download-binaries`) loads the system library at run time, by default Alpine's
   `/usr/lib/libonnxruntime.so.1` (package `onnxruntime` 1.30). The session uses graph optimisation level 3, never
