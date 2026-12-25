@@ -233,6 +233,15 @@ unverified facts marked unverified) must stay the same in both places.
   book or other published material, and the pack is not connected with the Goethe-Institut, telc, ÖSD or any other
   exam provider. Not an official exam: scores are estimates. Written by an AI model and checked by AI agents acting as
   native-speaker teachers and as test takers. It **has not been reviewed by a native speaker**.
+- **German practice exam (≈ A2)** (`de-exam-a2`, type `exam`; bundled): practice-exam questions for German at about
+  CEFR level A2 (#659; words and grammar in sentences and a short text, short messages, notices matched to situations
+  and a longer text), and the exam's layout (`paper.json`), **written for qinqin by the project and released under
+  CC BY-SA 4.0** (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/de-exam-a2`, with `LICENSE`, `ATTRIBUTION.md` and `AUTHORING.md`). It follows the kinds of tasks of
+  common A2 German exams; no question, text or instruction is taken from an exam paper, a model test, a preparation
+  book or other published material, and the pack is not connected with the Goethe-Institut, telc, ÖSD or any other
+  exam provider. Not an official exam: scores are estimates. Written by an AI model and checked by AI agents acting as
+  native-speaker teachers and as test takers. It **has not been reviewed by a native speaker**.
 - **Njemačka gramatika na hrvatskom (≈ A1–B2)** (`de-grammar-hr`, type `grammar`; bundled): German grammar
   lessons explained in Croatian, for Croatian speakers, in four levels (≈ A1 to B2), each grammar point taught with
   4–8 example sentences, Croatian translations and exercise answers, **written for qinqin by an AI model (Claude,
