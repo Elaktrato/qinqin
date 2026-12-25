@@ -27,6 +27,8 @@ const (
 	// MaxTranslations caps the explanation languages of a pack.
 	MaxTranslations = 12
 	maxTextBytes    = 300
+	// maxTextRunes is the natural voice's longest text by default (speech.MaxTextRunes): a longer phrase could never be spoken.
+	maxTextRunes    = 200
 	maxReadingBytes = 400
 	maxNoteBytes    = 300
 	maxTipBytes     = 600
@@ -163,6 +165,9 @@ func (f *File) checkSituation(s Situation) error {
 	}
 	seen := map[string]bool{}
 	for i, p := range s.Phrases {
+		if n := utf8.RuneCountInString(p.Text); n > maxTextRunes {
+			return fmt.Errorf("text %q: %d characters, at most %d", p.Text, n, maxTextRunes)
+		}
 		if err := checkLine("text", p.Text, maxTextBytes, true); err != nil {
 			return fmt.Errorf("phrase %d: %w", i+1, err)
 		}

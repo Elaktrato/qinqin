@@ -45,7 +45,7 @@ Type `phrasebook`, format `phrasebook-json`, one language. The data file is `phr
 
 ### Limits
 
-`text`, every translation and every note at most 300 bytes, `reading` at most 400, a tip at most 600 bytes per
+`text`, every translation and every note at most 300 bytes (`text` also at most 200 characters, the longest text the natural voice speaks), `reading` at most 400, a tip at most 600 bytes per
 language; no line breaks in any of them; required texts not blank; at most 1,000 phrases in a pack; unknown members
 refuse the file. The fixture [`pack.json`](pack.json) holds files the format accepts and refuses (Go:
 `server/internal/phrasebooks/contract_test.go`; web: `features/courses/phrasebook/phrasebook.contract.test.ts`).

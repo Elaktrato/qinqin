@@ -1675,6 +1675,64 @@
     ],
     "mark": "Frases"
    }
+  },
+  {
+   "name": "a text over 200 characters is refused",
+   "valid": false,
+   "file": {
+    "version": 1,
+    "language": "es",
+    "translations": [
+     "en",
+     "de"
+    ],
+    "situations": [
+     {
+      "id": "essentials",
+      "tip": {
+       "en": "Say hola to everyone.",
+       "de": "Man grüßt alle mit hola."
+      },
+      "phrases": [
+       {
+        "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reading": "",
+        "translation": {
+         "en": "Hello.",
+         "de": "Hallo."
+        }
+       },
+       {
+        "text": "¿Qué desea?",
+        "reading": "",
+        "translation": {
+         "en": "What would you like?",
+         "de": "Was darf es sein?"
+        },
+        "hear": true,
+        "note": {
+         "en": "Heard in shops.",
+         "de": "Hört man in Geschäften."
+        }
+       }
+      ]
+     },
+     {
+      "id": "diet",
+      "phrases": [
+       {
+        "text": "Soy vegetariano.",
+        "reading": "",
+        "translation": {
+         "en": "I'm vegetarian.",
+         "de": "Ich bin Vegetarier."
+        }
+       }
+      ]
+     }
+    ],
+    "mark": "Frases"
+   }
   }
  ]
 }
