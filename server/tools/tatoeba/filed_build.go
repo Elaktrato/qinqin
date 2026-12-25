@@ -124,7 +124,7 @@ func buildFiled(c filedConfig) error {
 		run.packs = append(run.packs, &filedPack{rules: p, read: read, drops: drops, filtered: len(list)})
 		for _, cand := range list {
 			if run.sentences[cand.s.ID] == nil {
-				run.sentences[cand.s.ID] = &filedSentence{tokens: splitWords(cand.s.Text, c.lang)}
+				run.sentences[cand.s.ID] = &filedSentence{tokens: joinPieces(splitWords(cand.s.Text, c.lang), c.lang, run.words)}
 				run.text[cand.s.ID] = cand.s.Text
 			}
 		}
@@ -138,7 +138,7 @@ func buildFiled(c filedConfig) error {
 		if s.Lang != rr.Tatoeba {
 			continue
 		}
-		toks := splitWords(s.Text, c.lang)
+		toks := joinPieces(splitWords(s.Text, c.lang), c.lang, run.words)
 		names.add(toks)
 		if fs := run.sentences[s.ID]; fs != nil {
 			for i, t := range fs.tokens {
