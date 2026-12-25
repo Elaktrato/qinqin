@@ -98,7 +98,7 @@
   {"i":3088,"key":"cosy|adjective","form":"cosy"},
   {"i":3089,"key":"follower|noun","form":"follower"},
   {"i":3090,"key":"globe|noun","form":"globe"},
-  {"i":3091,"key":"submarine|adjective","form":"submarine"},
+  {"i":3091,"key":"submarine|noun","form":"submarine"},
   {"i":3092,"key":"mainly|adverb","form":"mainly"},
   {"i":3093,"key":"Swiss|adjective","form":"Swiss"},
   {"i":3094,"key":"boxer|noun","form":"boxer"},
@@ -619,5 +619,8 @@
   {"i":3091,"t":["nature","position"],"n":"Underwater, beneath the sea."},
   {"i":3142,"t":["arts"],"n":"Characters in films and comics."},
   {"i":3147,"t":["feelings"],"n":"A feeling adjective; greetings teaches thank you."}
+ ],
+ "round2": [
+  {"i":3091,"t":["transport"],"by":["en-adjudicator"],"n":"rekeyed after the en-words main part-of-speech fix: the entry is now the noun (a ship that goes under water); the old one was the adjective"}
  ]
 }

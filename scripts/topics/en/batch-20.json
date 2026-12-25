@@ -55,7 +55,7 @@
   {"i":2895,"key":"jar|noun","form":"jar"},
   {"i":2896,"key":"risky|adjective","form":"risky"},
   {"i":2897,"key":"amateur|noun","form":"amateur"},
-  {"i":2898,"key":"fur|preposition","form":"fur"},
+  {"i":2898,"key":"fur|noun","form":"fur"},
   {"i":2899,"key":"teenage|adjective","form":"teenage"},
   {"i":2900,"key":"elect|verb","form":"elect"},
   {"i":2901,"key":"sunset|noun","form":"sunset"},
@@ -625,5 +625,8 @@
   {"i":2946,"t":["hobbies","media"],"n":"Collecting celebrities' autographs."},
   {"i":2967,"t":["position"],"n":"A space between things (mind the gap)."},
   {"i":2976,"t":["business"],"n":"Economic growth is the common sense."}
+ ],
+ "round2": [
+  {"i":2898,"t":["animals","clothing"],"by":["en-adjudicator"],"n":"rekeyed after the en-words main part-of-speech fix: the entry is now the noun (an animal's hair, a fur coat); the old one was the preposition entry with the meanings of for"}
  ]
 }
