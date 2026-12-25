@@ -487,6 +487,27 @@ func TestSenseOrder(t *testing.T) {
 			},
 			Translations: []kTranslation{{Code: "fr", Word: "rejeton", Sense: "offspring, scion"}, {Code: "de", Word: "Sohn", Sense: "a male person in relation to his parents"}},
 		}, []string{"Sohn", "rejeton", "Adoptivsohn"}},
+		{"a table without a German or Croatian line does not win the move", kEntry{
+			Senses: []kSense{
+				{Glosses: []string{"One's male offspring child."}},
+				{Glosses: []string{"A male adopted person in relation to his adoptive parents."}, Translations: []kTranslation{{Code: "de", Word: "Adoptivsohn"}}},
+			},
+			Translations: []kTranslation{{Code: "fr", Word: "fiston", Sense: "male offspring child kid boy lad sonny junior"}, {Code: "de", Word: "Sohn", Sense: "a male person in relation to his parents"}},
+		}, []string{"Sohn", "Adoptivsohn", "fiston"}},
+		{"a first sense with only a French table of its own takes the German one", kEntry{
+			Senses: []kSense{
+				{Glosses: []string{"One's male offspring."}, Translations: []kTranslation{{Code: "fr", Word: "fils"}}},
+				{Glosses: []string{"A male adopted person in relation to his adoptive parents."}, Translations: []kTranslation{{Code: "de", Word: "Adoptivsohn"}}},
+			},
+			Translations: []kTranslation{{Code: "de", Word: "Sohn", Sense: "a male person in relation to his parents"}},
+		}, []string{"fils", "Sohn", "Adoptivsohn"}},
+		{"a label matched to a sense with only a French table stays there", kEntry{
+			Senses: []kSense{
+				{Glosses: []string{"A seller of fresh fish."}},
+				{Glosses: []string{"A fresh fish market stall."}, Translations: []kTranslation{{Code: "fr", Word: "étal"}}},
+			},
+			Translations: []kTranslation{{Code: "de", Word: "Stand", Sense: "fish market stall"}},
+		}, []string{"étal", "Stand"}},
 		{"a label that named no sense needs more than one common word", kEntry{
 			Senses: []kSense{
 				{Glosses: []string{"A seller of fresh fish."}},
@@ -525,6 +546,9 @@ func TestSenseOrder(t *testing.T) {
 	}
 	if w := tableLabelWords("(see-through) transparent fabric"); !w["transparent"] || !w["through"] {
 		t.Errorf("see-through: %v", w)
+	}
+	if w := tableLabelWords("blue (dark; see also navy) colour"); !w["colour"] || w["navy"] {
+		t.Errorf("a see-also inside a bracket: %v", w)
 	}
 	if w := tableLabelWords("(see also navy) blue-coloured"); !w["blue"] || w["navy"] {
 		t.Errorf("a leading (see also ...): %v", w)

@@ -375,7 +375,8 @@ func (lx *lexicon) readGerman(e kEntry) {
 // genericWords; the first in page order on a tie) moves there, so a rare meaning does not come first. It may come from
 // a sense that has a table of its own (one shared word is enough: son's "a male person in relation to his parents", matched to the
 // adopted son's sense) or have named no sense (two shared words or a third of the label's are needed: star's
-// "celestial body ... night sky"); a table at a sense without one of its own is that sense's and stays.
+// "celestial body ... night sky"); a table at a sense without a German or Croatian table of its own is that
+// sense's and stays.
 func senseOrder(e kEntry) []kTranslation {
 	type placed struct{ i, score int }
 	at := make([][]kTranslation, len(e.Senses)+1)
@@ -404,8 +405,8 @@ func senseOrder(e kEntry) []kTranslation {
 				first = ""
 				break
 			}
-			// A label the match placed at a sense without a table of its own stays there: that table is the sense's.
-			if !wanted[l] || si == f || (si < len(e.Senses) && !hasWantedTable(e.Senses[si])) {
+			// A label the match placed at a sense without a German or Croatian table of its own stays there: that table is the sense's.
+			if !wanted[l] || (si < len(e.Senses) && !hasWantedTable(e.Senses[si])) {
 				continue
 			}
 			words := tableLabelWords(l)
@@ -495,7 +496,7 @@ func hasWantedTable(s kSense) bool {
 // seeAlso is the cross-reference in a table label ("blue-coloured — see also dark blue, light blue", "—see also",
 // "; see also", ", see also" to the end; "(see also ...)" to its bracket): its words name other entries, not the
 // sense. A hyphen counts only with a space after it, so "blue-coloured" stays whole.
-var seeAlso = regexp.MustCompile(`(?i)\s*(?:(?:[—–]\s*|-\s+|[;,]\s*)see\s+also\b.*$|\(\s*see\s+also\b[^)]*\)?)`)
+var seeAlso = regexp.MustCompile(`(?i)\s*(?:(?:[—–]\s*|-\s+|[;,]\s*)see\s+also\b[^)]*|\(\s*see\s+also\b[^)]*\)?)`)
 
 // labelWords are a text's lower-case words of three letters or more, without the commonest function words.
 func labelWords(s string) map[string]bool {
