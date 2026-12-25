@@ -46,7 +46,8 @@ export function courseState(course: Course, history: Pick<StudyHistory, 'courseE
 		history.courseEvents as readonly StudyEvent[],
 		knownKeys(course, history.known ?? [])
 	);
-	return course.kind === 'special' ? openUnits(course, state) : state;
+	// A specialised course's fill lists its own words (source `listed`, README "Source"); the fill names no kind.
+	return course.source.kind === 'listed' ? openUnits(course, state) : state;
 }
 
 /**

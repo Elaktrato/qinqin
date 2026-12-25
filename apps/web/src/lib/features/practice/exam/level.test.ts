@@ -33,9 +33,9 @@ describe('defaultExamPack', () => {
 	});
 
 	it('opens on the level of the exam handed in last before anything else', () => {
-		expect(
-			defaultExamPack(JLPT, { lastPack: 'ja-exam-n2', declared: ['JLPT words (approximate) · ≈ N4'] })
-		).toBe('ja-exam-n2');
+		expect(defaultExamPack(JLPT, { lastPack: 'ja-exam-n2', declared: ['JLPT words (approximate) · ≈ N4'] })).toBe(
+			'ja-exam-n2'
+		);
 		expect(defaultExamPack(JLPT, { lastPack: 'gone', declared: [] })).toBe('ja-exam-n5');
 	});
 

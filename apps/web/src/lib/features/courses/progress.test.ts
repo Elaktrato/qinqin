@@ -48,7 +48,7 @@ describe('course progress (#222)', () => {
 		const base = courseState(course, { courseEvents: [], known: [] });
 		const later = base.sections.flatMap((s) => s.units).filter((u) => u.status === 'locked');
 		expect(later.length).toBeGreaterThan(0);
-		const special = courseState({ ...course, kind: 'special' }, { courseEvents: [], known: [] });
+		const special = courseState({ ...course, source: { kind: 'listed', pack: null } }, { courseEvents: [], known: [] });
 		expect(special.current).toEqual(base.current);
 		const units = special.sections.flatMap((s) => s.units);
 		expect(units.some((u) => u.status === 'locked')).toBe(false);
