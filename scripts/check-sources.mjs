@@ -729,7 +729,9 @@ export const FRENCH_PACKS = {
 	'fr-frequency': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'fr-levels': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'fr-sentences-tatoeba-en': { kind: 'sentences', gloss: 'en', licence: 'CC BY 2.0 FR' },
-	'fr-sentences-tatoeba-de': { kind: 'sentences', gloss: 'de', licence: 'CC BY 2.0 FR' }
+	'fr-sentences-tatoeba-de': { kind: 'sentences', gloss: 'de', licence: 'CC BY 2.0 FR' },
+	'fr-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'fr-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY-SA 4.0' }
 };
 
 /** The Italian packs (rule u): built by server/tools/romancepacks --language it (docs/sources.md, "Italian"). */
@@ -743,9 +745,7 @@ export const ITALIAN_PACKS = {
 	'it-sentences-tatoeba-en': { kind: 'sentences', gloss: 'en', licence: 'CC BY 2.0 FR' },
 	'it-sentences-tatoeba-de': { kind: 'sentences', gloss: 'de', licence: 'CC BY 2.0 FR' },
 	'it-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
-	'it-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY-SA 4.0' },
-	'fr-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
-	'fr-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY-SA 4.0' }
+	'it-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY-SA 4.0' }
 };
 
 /** The languages whose packs follow the one-pair rule, each with its table (rules l, m, n, o, p, q, s, t and u). */
