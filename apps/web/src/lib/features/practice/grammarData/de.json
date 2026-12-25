@@ -1894,7 +1894,18 @@
 			],
 			"end": ".",
 			"en": "The woman I'm talking to is my teacher.",
-			"hr": "Žena s kojom razgovaram moja je profesorica."
+			"hr": "Žena s kojom razgovaram moja je profesorica.",
+			"accept": [
+				[
+					"die Frau",
+					"ist",
+					"meine Lehrerin",
+					",",
+					"mit der",
+					"ich",
+					"spreche"
+				]
+			]
 		},
 		{
 			"id": "freundin-der",
