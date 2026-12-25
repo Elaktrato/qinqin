@@ -10,6 +10,9 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **`frequency/starter-variety.json`** (`frequency/README.md`, "Variety"): the attr `variety` value `US` (an English word
   or spelling of North America only) joins `BR` and `pre1990` as a variety not taught: its row takes no place in a
   Top 500/1000/2000 deck. New case: the pack `us`.
+- A row whose best entry is of a variety not taught now takes the first other word entry written so (and read so)
+  whose variety is taught, by priority, then id, before it is skipped (*money*: the noun, not the US slang adjective
+  that sorts first). New case: the pack `mixed`.
 
 ## English entries: the US variety and the American IPA (contract 306)
 

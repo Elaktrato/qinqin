@@ -3,6 +3,7 @@ package freq
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"slices"
@@ -66,6 +67,32 @@ var untaughtVarieties = []string{"BR", "pre1990", "US"}
 
 const varietyQuery = `SELECT COALESCE(json_extract(attrs, '$.variety'), '') FROM entries WHERE id = ?`
 
+// taughtTwinQuery is the first word entry written as the row's term (and, for a row with a reading, read so) whose
+// variety is taught, by priority, then id.
+const taughtTwinQuery = `
+	SELECT e.id FROM forms f
+	CROSS JOIN entries e ON e.id = f.entry_id
+	WHERE f.text = ? AND f.deleted_at IS NULL
+	  AND e.language = ? AND e.kind = 'word' AND e.deleted_at IS NULL
+	  AND COALESCE(json_extract(e.attrs, '$.variety'), '') NOT IN (SELECT value FROM json_each(?))
+	  AND (? = '' OR EXISTS (SELECT 1 FROM readings r WHERE r.entry_id = e.id AND r.deleted_at IS NULL AND r.value = ?))
+	ORDER BY e.pri DESC, e.id
+	LIMIT 1`
+
+// taughtTwin is another word entry of the row that is of a taught variety, 0 when there is none.
+func (s Store) taughtTwin(ctx context.Context, language, term, reading string) (int64, error) {
+	untaught, err := json.Marshal(untaughtVarieties)
+	if err != nil {
+		return 0, err
+	}
+	var id int64
+	err = s.DB.QueryRowContext(ctx, taughtTwinQuery, term, language, string(untaught), reading, reading).Scan(&id)
+	if errors.Is(err, sql.ErrNoRows) {
+		return 0, nil
+	}
+	return id, err
+}
+
 // taught reports whether the entry is of a variety the language teaches
 // (untaughtVarieties).
 func (s Store) taught(ctx context.Context, id int64) (bool, error) {
@@ -81,9 +108,10 @@ func (s Store) taught(ctx context.Context, id int64) (bool, error) {
 }
 
 // Top resolves the pack's first size distinct word entries by rank, then
-// row position, stopping after 4*size rows; unresolved rows, entries
-// already taken by a better row and entries of a variety not taught
-// (untaughtVarieties) are skipped. A deck can hold fewer than size
+// row position, stopping after 4*size rows; unresolved rows and entries
+// already taken by a better row are skipped, and so is a row whose entry
+// is of a variety not taught (untaughtVarieties) unless another word
+// entry written so is taught: that one takes the place. A deck can hold fewer than size
 // entries. Contract: docs/contracts/frequency/starter-resolution.json and
 // starter-variety.json.
 func (s Store) Top(ctx context.Context, r Resolver, pack PackInfo, size int) ([]TopEntry, error) {
@@ -132,7 +160,15 @@ func (s Store) Top(ctx context.Context, r Resolver, pack PackInfo, size int) ([]
 		if ok, err := s.taught(ctx, id); err != nil {
 			return nil, fmt.Errorf("top of frequency pack %s: %w", pack.PackID, err)
 		} else if !ok {
-			continue
+			// The best entry is of a variety not taught, but another word entry written so may be taught (money:
+			// the US slang adjective sorts before the noun).
+			if id, err = s.taughtTwin(ctx, language, tr.term, tr.reading); err != nil {
+				return nil, fmt.Errorf("top of frequency pack %s: %w", pack.PackID, err)
+			}
+			if id == 0 || taken[id] {
+				continue
+			}
+			taken[id] = true
 		}
 		out = append(out, TopEntry{EntryID: id, Rank: tr.rank, Term: tr.term, row: i})
 		if len(out) == size {

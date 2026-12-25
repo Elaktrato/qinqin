@@ -60,7 +60,9 @@ and toy packs; `expected` lists entry keys with the rank of the row that took th
 
 **Variety** (`starter-variety.json`, #737): a row whose resolved entry carries the attr `variety` with the value `BR`
 (a Brazilian-only word or spelling), `pre1990` (a spelling from before the 1990 agreement) or `US` (an English word or
-spelling of North America only: English teaches British English) is skipped like an unresolved row, within the same `4 × size` rows; `PT`, any other value and no attr are taught. The attr is generic (any
+spelling of North America only: English teaches British English) takes instead the first other word entry written so
+(and read so, for a row with a reading) whose variety is taught, by priority, then id (*money*: the noun, not the US
+slang adjective); with none, it is skipped like an unresolved row, within the same `4 × size` rows; `PT`, any other value and no attr are taught. The attr is generic (any
 language's dictionary may mark a word so; today the Portuguese `pt-words`). The rank of such a word in
 `POST /api/entries/frequency-ranks` and the new-card order are unchanged. Fixture: a toy Portuguese lexicon with
 `variety`, a toy pack and `expected` entry keys with ranks (Go: `freq/variety_test.go`).

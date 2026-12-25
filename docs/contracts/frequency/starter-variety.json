@@ -1,7 +1,7 @@
 {
   "version": 1,
   "rule": "frequency/starter-variety",
-  "note": "Starter decks (Top 500/1000/2000) take only words of the variety the language teaches (#737; Portuguese plan, P5a and ruling 8.7). A row that resolves (starter-resolution.json) to a word entry whose attr variety is BR (a Brazilian-only word or spelling), pre1990 (a spelling from before the 1990 agreement) or US (an English word or spelling of North America only; English teaches British English) is skipped like an unresolved row: it takes no place in the deck and the walk goes on, within the same 4 x size rows. Any other variety (PT: Portugal only; none: common) is taught. The attr is generic: any language's dictionary may mark a word so. Frequency ranks of such words (POST /api/entries/frequency-ranks, the new-card order) are unchanged.",
+  "note": "Starter decks (Top 500/1000/2000) take only words of the variety the language teaches (#737; Portuguese plan, P5a and ruling 8.7). A row that resolves (starter-resolution.json) to a word entry whose attr variety is BR (a Brazilian-only word or spelling), pre1990 (a spelling from before the 1990 agreement) or US (an English word or spelling of North America only; English teaches British English) takes another word entry written so (and read so, when the row has a reading) whose variety is taught, by priority, then id (money: the noun, not the US slang adjective); when there is none it is skipped like an unresolved row: it takes no place in the deck and the walk goes on, within the same 4 x size rows. Any other variety (PT: Portugal only; none: common) is taught. The attr is generic: any language's dictionary may mark a word so. Frequency ranks of such words (POST /api/entries/frequency-ranks, the new-card order) are unchanged.",
   "language": "pt",
   "lexicon": [
     {"key": "trem", "forms": ["trem"], "variety": "BR"},
@@ -12,7 +12,9 @@
     {"key": "autocarro", "forms": ["autocarro"], "variety": "PT"},
     {"key": "casa", "forms": ["casa"]},
     {"key": "sidewalk", "forms": ["sidewalk"], "variety": "US"},
-    {"key": "pavement", "forms": ["pavement"]}
+    {"key": "pavement", "forms": ["pavement"]},
+    {"key": "money-adjective", "forms": ["money"], "variety": "US"},
+    {"key": "money", "forms": ["money"]}
   ],
   "packs": {
     "main": [
@@ -27,6 +29,10 @@
     "us": [
       {"term": "sidewalk", "rank": 1},
       {"term": "pavement", "rank": 2}
+    ],
+    "mixed": [
+      {"term": "money", "rank": 1},
+      {"term": "pavement", "rank": 2}
     ]
   },
   "cases": [
@@ -37,6 +43,8 @@
     {"name": "every taught word of the pack", "pack": "main", "size": 10,
      "expected": [{"key": "comboio", "rank": 2}, {"key": "otimo", "rank": 4}, {"key": "autocarro", "rank": 6}, {"key": "casa", "rank": 7}]},
     {"name": "an English word of North America only takes no place", "pack": "us", "size": 1,
-     "expected": [{"key": "pavement", "rank": 2}]}
+     "expected": [{"key": "pavement", "rank": 2}]},
+    {"name": "a row whose best entry is not taught takes a taught entry written so (the noun money, not the US slang adjective)", "pack": "mixed", "size": 2,
+     "expected": [{"key": "money", "rank": 1}, {"key": "pavement", "rank": 2}]}
   ]
 }

@@ -40,13 +40,17 @@ var contractionParts = map[string]string{
 	"won": "will",
 }
 
+// contractionTails are the parts after the apostrophe as the list splits contractions (don't: t; it's: s; I'll: ll):
+// they count for no word (not the letter t).
+var contractionTails = []string{"t", "s", "m", "d", "ll", "re", "ve"}
+
 // freqForm is what a lower-case form of the list stands for: the headwords spelled so, in the case that wins (to,
 // not the initialism TO), and the headwords it is a form of (went: go).
 type freqForm struct {
 	heads, of []string
 }
 
-// caseRank orders the spellings of one lower-case form that weigh the same (spellingWeight): lower case, then a
+// caseRank orders the spellings of one lower-case form that weigh the same (bestSpelling): lower case, then a
 // capital first letter (January), then anything else (TO, IT).
 func caseRank(w string) int {
 	switch {
@@ -56,6 +60,27 @@ func caseRank(w string) int {
 		return 1
 	}
 	return 2
+}
+
+// bestSpelling is the spelling of one lower-case form that takes the list's count, "" for none. A spelling weighs its
+// English senses and German and Croatian translation lines. An initialism (TO, BRO) yields to any other spelling
+// that weighs anything; another spelling takes the count from the lower-case one only when it weighs more than twice
+// as much (China, August, English; but death, not the personified Death; march, may); a capitalised spelling that
+// weighs nothing takes none.
+func bestSpelling(sp []string, weight map[string]int) string {
+	if slices.ContainsFunc(sp, func(w string) bool { return caseRank(w) < 2 && weight[w] > 0 }) {
+		sp = slices.DeleteFunc(slices.Clone(sp), func(w string) bool { return caseRank(w) == 2 })
+	}
+	best := slices.MinFunc(sp, func(a, b string) int {
+		return cmp.Or(cmp.Compare(weight[b], weight[a]), cmp.Compare(caseRank(a), caseRank(b)))
+	})
+	if i := slices.IndexFunc(sp, func(w string) bool { return caseRank(w) == 0 }); i >= 0 && weight[best] <= 2*weight[sp[i]] {
+		best = sp[i]
+	}
+	if caseRank(best) > 0 && weight[best] == 0 {
+		return ""
+	}
+	return best
 }
 
 // freqTargets maps a lower-case form to what it stands for. A US spelling counts for its British headword (color:
@@ -75,9 +100,7 @@ func freqTargets(lx *lexicon) map[string]*freqForm {
 		}
 		return l.word
 	}
-	// The list is in lower case: of the spellings of one form, the one with the most German and Croatian translation
-	// lines takes its count (English, not the billiards spin english; to, not the initialism TO; March and march
-	// by their tables), the case order breaking a tie.
+	// The list is in lower case: bestSpelling picks the spelling of a form that takes its count.
 	spellings := map[string][]string{}
 	weight := map[string]int{}
 	for _, l := range lx.lemmas {
@@ -85,7 +108,7 @@ func freqTargets(lx *lexicon) map[string]*freqForm {
 		if !slices.Contains(spellings[k], l.word) {
 			spellings[k] = append(spellings[k], l.word)
 		}
-		weight[l.word] += len(l.translations)
+		weight[l.word] += len(l.translations) + len(l.senses)
 	}
 	// The list splits a negative contraction at its apostrophe (don't: don, t): the first part counts for its verb,
 	// not for the headword spelled so (to don a coat).
@@ -99,9 +122,7 @@ func freqTargets(lx *lexicon) map[string]*freqForm {
 		if _, ok := contractionParts[k]; ok {
 			continue
 		}
-		best := slices.MinFunc(spellings[k], func(a, b string) int {
-			return cmp.Or(cmp.Compare(weight[b], weight[a]), cmp.Compare(caseRank(a), caseRank(b)))
-		})
+		best := bestSpelling(spellings[k], weight)
 		if k == "i" {
 			best = "I"
 		}
@@ -110,6 +131,9 @@ func freqTargets(lx *lexicon) map[string]*freqForm {
 			if w := headOf(l); !slices.Contains(f.heads, w) {
 				f.heads = append(f.heads, w)
 			}
+		}
+		if !formsLead(l) {
+			continue // cum's forms (came) are come's
 		}
 		for _, r := range l.forms {
 			if _, ok := contractionParts[strings.ToLower(r.form)]; ok {
@@ -151,7 +175,7 @@ func countFrequency(path string, targets map[string]*freqForm, st *freqStats) (m
 		}
 		st.all += n
 		var heads, ws []string
-		if f := targets[strings.ToLower(form)]; f != nil {
+		if f := targets[strings.ToLower(form)]; f != nil && !slices.Contains(contractionTails, form) {
 			heads = f.heads
 			ws = slices.Clone(f.heads)
 			for _, w := range f.of {
@@ -173,6 +197,9 @@ func countFrequency(path string, targets map[string]*freqForm, st *freqStats) (m
 			evidence[ws[0]] += float64(n)
 		} else {
 			st.shared++
+			for _, w := range heads {
+				evidence[w] += float64(n) / 2 / float64(len(heads)) // the half a headword keeps (yes, not ye)
+			}
 		}
 		rows = append(rows, row{heads, ws, float64(n)})
 	}

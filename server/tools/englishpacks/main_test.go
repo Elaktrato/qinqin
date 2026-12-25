@@ -477,3 +477,21 @@ func TestFrequency(t *testing.T) {
 		t.Errorf("terms %v: go missing", terms)
 	}
 }
+
+func TestBestSpelling(t *testing.T) {
+	for _, c := range []struct {
+		sp     []string
+		weight map[string]int
+		want   string
+	}{
+		{[]string{"death", "Death"}, map[string]int{"death": 18, "Death": 17}, "death"},
+		{[]string{"china", "China"}, map[string]int{"china": 7, "China": 22}, "China"},
+		{[]string{"to", "TO"}, map[string]int{"to": 1, "TO": 50}, "to"},
+		{[]string{"ok", "OK"}, map[string]int{"OK": 9}, "OK"},
+		{[]string{"MET"}, map[string]int{}, ""},
+	} {
+		if got := bestSpelling(c.sp, c.weight); got != c.want {
+			t.Errorf("bestSpelling(%v) = %q, want %q", c.sp, got, c.want)
+		}
+	}
+}

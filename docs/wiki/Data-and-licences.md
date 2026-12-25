@@ -921,8 +921,10 @@ German or Croatian line:
   form's count added to its headword through `en-forms` (*went* to *go*) and an American spelling's to its British
   headword (*color* to *colour*); a form of several words is shared among them by how often each word's own forms
   occur, and a form that is a headword of its own keeps at least half of its count (*people*, *left*). The list is in
-  lower case: of the spellings of one form, the one with the most German and Croatian translation lines takes it
-  (*English*, not the billiards spin *english*; *to*, not the initialism *TO*). The list splits negative contractions
+  lower case: the lower-case spelling takes a form's count unless another spelling has more than twice its English
+  senses and German and Croatian translation lines (*English*, *China*, *August*; but *death*, not the personified
+  *Death*), and an initialism yields to any other spelling (*to*, not *TO*). The forms of a word whose meanings are
+  all slang (*came* of *cum*) and the parts after a contraction's apostrophe (*t* of *don't*) count for nothing. The list splits negative contractions
   (*don't*: *don*, *t*); their first part counts for its verb (*do*; *won*, mostly from *won't*, for *will*). The Top 500/1000/2000
   decks leave out the words labelled `US`, as Portuguese leaves out Brazilian ones.
 - `en-sentences-tatoeba-de` and `en-sentences-tatoeba-hr` (`go run ./tools/tatoeba english`): Tatoeba's English
