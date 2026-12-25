@@ -1,0 +1,2018 @@
+[
+	{
+		"id": "a2-context-0001",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Unsere Waschmaschine ist kaputt. Der Handwerker kommt morgen und will sie （　　）.",
+		"choices": [
+			"bügeln",
+			"reparieren",
+			"wiegen"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A broken washing machine is fixed by a tradesman: \"reparieren\" (to repair). \"bügeln\" means to iron.",
+			"hr": "Pokvarenu perilicu majstor popravlja: „reparieren” (popraviti). „bügeln” znači glačati."
+		},
+		"tests": {
+			"word": {
+				"form": "reparieren"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0002",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Der Zug nach Leipzig hat zwanzig Minuten （　　）. Wir kommen später an.",
+		"choices": [
+			"Ankunft",
+			"Gepäck",
+			"Verspätung"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "If you arrive later, the train is late: \"Verspätung\" (delay). \"Ankunft\" is the arrival itself.",
+			"hr": "Ako stižemo kasnije, vlak kasni: „Verspätung” (kašnjenje). „Ankunft” je sam dolazak."
+		},
+		"tests": {
+			"word": {
+				"form": "Verspätung"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0003",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ana wohnt seit einem Jahr in Hamburg. Sie （　　） ihre Familie in Split sehr.",
+		"choices": [
+			"vermisst",
+			"verdient",
+			"bestellt"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Living far away, she misses her family: \"vermisst\". \"verdient\" means earns.",
+			"hr": "Daleko je od kuće pa joj obitelj jako nedostaje: „vermisst”. „verdient” znači zarađuje."
+		},
+		"tests": {
+			"word": {
+				"form": "vermissen"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0004",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Dein Apfelkuchen schmeckt super! Kannst du mir das （　　） geben?",
+		"choices": [
+			"Rezept",
+			"Zeugnis",
+			"Visum"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "To bake the cake yourself you need the recipe: \"Rezept\". \"Zeugnis\" is a school report.",
+			"hr": "Da sami ispečemo kolač, treba nam recept: „Rezept”. „Zeugnis” je školska svjedodžba."
+		},
+		"tests": {
+			"word": {
+				"form": "Rezept"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0005",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Herr Yılmaz hat heute zehn Stunden gearbeitet. Der Tag war sehr （　　）.",
+		"choices": [
+			"anstrengend",
+			"kostenlos",
+			"pünktlich"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Ten hours of work make a tiring day: \"anstrengend\" (exhausting). \"kostenlos\" means free of charge.",
+			"hr": "Deset sati rada čini dan napornim: „anstrengend” (naporan). „kostenlos” znači besplatan."
+		},
+		"tests": {
+			"word": {
+				"form": "anstrengend"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0006",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Am Schalter sagt der Mann: „Ihr Brief nach Polen ist zu schwer. Sie müssen noch eine zweite （　　） für 60 Cent kaufen.“",
+		"choices": [
+			"Postkarte",
+			"Unterschrift",
+			"Briefmarke"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A heavy letter costs more, so you need a second stamp: \"Briefmarke\". A \"Postkarte\" is a postcard and an \"Unterschrift\" is a signature; you don't buy either for a letter.",
+			"hr": "Teže pismo stoji više, pa treba još jedna marka: „Briefmarke”. „Postkarte” je razglednica, a „Unterschrift” potpis; ni jedno se ne kupuje za pismo."
+		},
+		"tests": {
+			"word": {
+				"form": "Briefmarke"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0007",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ich habe kein Bargeld mehr. Ich gehe zum Geldautomaten und will 100 Euro （　　）.",
+		"choices": [
+			"abheben",
+			"kochen",
+			"malen"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "At a cash machine you withdraw money: \"abheben\".",
+			"hr": "Na bankomatu se podiže novac: „abheben”."
+		},
+		"tests": {
+			"word": {
+				"form": "abheben"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0008",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Auf der Autobahn war ein langer （　　）. Wir haben zwei Stunden im Auto gesessen.",
+		"choices": [
+			"Spiegel",
+			"Stau",
+			"Keks"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Sitting in the car for two hours on the motorway means a traffic jam: \"Stau\".",
+			"hr": "Dva sata u autu na autocesti znači prometnu gužvu: „Stau”."
+		},
+		"tests": {
+			"word": {
+				"form": "Stau"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0009",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Unsere Wohnung ist zu klein. Im Mai wollen wir in eine größere Wohnung （　　）.",
+		"choices": [
+			"aufwachen",
+			"abnehmen",
+			"umziehen"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Going into a bigger flat means moving house: \"umziehen\". \"abnehmen\" means to lose weight.",
+			"hr": "Prelazak u veći stan znači preseljenje: „umziehen”. „abnehmen” znači smršavjeti."
+		},
+		"tests": {
+			"word": {
+				"form": "umziehen"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0010",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mein Sohn hat 39 Grad （　　）. Er bleibt heute im Bett.",
+		"choices": [
+			"Appetit",
+			"Gepäck",
+			"Fieber"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "39 degrees and staying in bed: the boy has a fever, \"Fieber\".",
+			"hr": "39 stupnjeva i ostaje u krevetu: dječak ima temperaturu, „Fieber”."
+		},
+		"tests": {
+			"word": {
+				"form": "Fieber"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0011",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Am Sonntag machen wir einen （　　） in die Berge. Wir nehmen Brot und Wasser mit.",
+		"choices": [
+			"Ausflug",
+			"Anruf",
+			"Fehler"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A day in the mountains with bread and water is an outing: \"Ausflug\". \"Anruf\" is a phone call.",
+			"hr": "Dan u planinama s kruhom i vodom je izlet: „Ausflug”. „Anruf” je telefonski poziv."
+		},
+		"tests": {
+			"word": {
+				"form": "Ausflug"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0012",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Ich habe meinen Kuli vergessen.\nB: Kein Problem, ich kann dir meinen （　　）.",
+		"choices": [
+			"leihen",
+			"wiegen",
+			"putzen"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "B offers to lend a pen: \"leihen\" (to lend).",
+			"hr": "B nudi da posudi kemijsku: „leihen” (posuditi)."
+		},
+		"tests": {
+			"word": {
+				"form": "leihen"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0013",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Neben unserem Haus bauen sie eine neue Schule. Der （　　） ist schrecklich, ich kann nicht arbeiten.",
+		"choices": [
+			"Keller",
+			"Honig",
+			"Lärm"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Building work makes noise that stops you working: \"Lärm\".",
+			"hr": "Gradilište stvara buku zbog koje ne možemo raditi: „Lärm”."
+		},
+		"tests": {
+			"word": {
+				"form": "Lärm"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0014",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Die （　　） ist rot. Wir müssen warten.",
+		"choices": [
+			"Erdbeere",
+			"Kirsche",
+			"Ampel"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You wait when the traffic light is red: \"Ampel\". A red strawberry or cherry doesn't make you wait.",
+			"hr": "Čekamo kad je semafor crven: „Ampel”. Crvena jagoda ili trešnja nisu razlog za čekanje."
+		},
+		"tests": {
+			"word": {
+				"form": "Ampel"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0015",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Wir möchten im Sommer nach Italien fliegen. Ich will heute die Flüge （　　）.",
+		"choices": [
+			"buchen",
+			"verlieren",
+			"tragen"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Before a trip you book the flights: \"buchen\".",
+			"hr": "Prije putovanja rezerviramo letove: „buchen”."
+		},
+		"tests": {
+			"word": {
+				"form": "buchen"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0016",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Die （　　） für unsere Wohnung ist 650 Euro im Monat.",
+		"choices": [
+			"Treppe",
+			"Küche",
+			"Miete"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The monthly sum for a flat is the rent: \"Miete\".",
+			"hr": "Mjesečni iznos za stan je stanarina: „Miete”."
+		},
+		"tests": {
+			"word": {
+				"form": "Miete"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0017",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Das Auto hat kein Benzin mehr. Wir müssen schnell （　　）.",
+		"choices": [
+			"tanken",
+			"surfen",
+			"klettern"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Without petrol you must fill up: \"tanken\".",
+			"hr": "Bez benzina moramo natočiti gorivo: „tanken”."
+		},
+		"tests": {
+			"word": {
+				"form": "tanken"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0018",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Achtung: Der Zug nach Köln fährt heute von （　　） 5 ab.",
+		"choices": [
+			"Etage",
+			"Zimmer",
+			"Gleis"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Trains leave from a platform track: \"Gleis\" 5. \"Etage\" is a floor of a building.",
+			"hr": "Vlakovi polaze s kolosijeka: „Gleis” 5. „Etage” je kat zgrade."
+		},
+		"tests": {
+			"word": {
+				"form": "Gleis"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0019",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Im Hotel bekommen Sie den Zimmerschlüssel an der （　　）.",
+		"choices": [
+			"Tankstelle",
+			"Rezeption",
+			"Ampel"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "In a hotel you get your key at reception: \"Rezeption\".",
+			"hr": "U hotelu ključ dobivamo na recepciji: „Rezeption”."
+		},
+		"tests": {
+			"word": {
+				"form": "Rezeption"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0020",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ich wollte Karten für das Konzert kaufen, aber es war schon alles （　　）.",
+		"choices": [
+			"ausverkauft",
+			"pünktlich",
+			"gesund"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You couldn't buy tickets because they were sold out: \"ausverkauft\".",
+			"hr": "Karte nismo mogli kupiti jer su bile rasprodane: „ausverkauft”."
+		},
+		"tests": {
+			"word": {
+				"form": "ausverkauft"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0021",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Gehen Sie geradeaus. An der zweiten Kreuzung müssen Sie rechts （　　）.",
+		"choices": [
+			"einschlafen",
+			"abbiegen",
+			"aufwachen"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Giving directions: at a crossroads you turn right, \"rechts abbiegen\".",
+			"hr": "Kod davanja upute: na raskrižju skrećemo desno, „rechts abbiegen”."
+		},
+		"tests": {
+			"word": {
+				"form": "abbiegen"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0022",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ich habe Schnupfen und Husten. Ich glaube, ich habe eine （　　）.",
+		"choices": [
+			"Wohnung",
+			"Erkältung",
+			"Prüfung"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A runny nose and a cough mean a cold: \"Erkältung\".",
+			"hr": "Curenje nosa i kašalj znače prehladu: „Erkältung”."
+		},
+		"tests": {
+			"word": {
+				"form": "Erkältung"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0023",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Marek sucht eine neue Arbeit. Heute schickt er seine （　　） an eine Firma in Graz.",
+		"choices": [
+			"Bewerbung",
+			"Verspätung",
+			"Unterkunft"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Someone looking for a job sends an application: \"Bewerbung\".",
+			"hr": "Tko traži posao, šalje prijavu: „Bewerbung”."
+		},
+		"tests": {
+			"word": {
+				"form": "Bewerbung"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0024",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Diese Schuhe sind sehr （　　）. Ich kann den ganzen Tag damit laufen.",
+		"choices": [
+			"laut",
+			"scharf",
+			"bequem"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Shoes you can walk in all day are comfortable: \"bequem\".",
+			"hr": "Cipele u kojima možemo hodati cijeli dan su udobne: „bequem”."
+		},
+		"tests": {
+			"word": {
+				"form": "bequem"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0025",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Hast du den （　　） gehört? Morgen soll es regnen.",
+		"choices": [
+			"Kühlschrank",
+			"Wetterbericht",
+			"Wecker"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You hear about tomorrow's rain in the weather forecast: \"Wetterbericht\".",
+			"hr": "O sutrašnjoj kiši čujemo u vremenskoj prognozi: „Wetterbericht”."
+		},
+		"tests": {
+			"word": {
+				"form": "Wetterbericht"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0026",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Der neue Kellner ist sehr （　　）. Er sagt immer „bitte“ und „danke“.",
+		"choices": [
+			"faul",
+			"höflich",
+			"hungrig"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Someone who always says please and thank you is polite: \"höflich\".",
+			"hr": "Tko uvijek kaže molim i hvala, pristojan je: „höflich”."
+		},
+		"tests": {
+			"word": {
+				"form": "höflich"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0027",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Danke für die （　　） zu deiner Geburtstagsparty! Ich komme gern.",
+		"choices": [
+			"Rechnung",
+			"Prüfung",
+			"Einladung"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You thank someone for an invitation to a party: \"Einladung\".",
+			"hr": "Zahvaljujemo na pozivu na zabavu: „Einladung”."
+		},
+		"tests": {
+			"word": {
+				"form": "Einladung"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0028",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Am Samstag muss ich nicht arbeiten. Da kann ich endlich （　　）.",
+		"choices": [
+			"einsteigen",
+			"umsteigen",
+			"ausschlafen"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "With no work on Saturday you can finally sleep in: \"ausschlafen\".",
+			"hr": "Bez posla u subotu možemo se napokon naspavati: „ausschlafen”."
+		},
+		"tests": {
+			"word": {
+				"form": "ausschlafen"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0029",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Nach dem Essen stelle ich die Teller in die （　　）.",
+		"choices": [
+			"Waschmaschine",
+			"Spülmaschine",
+			"Badewanne"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Dirty plates go into the dishwasher: \"Spülmaschine\". A \"Waschmaschine\" is for clothes.",
+			"hr": "Prljavi tanjuri idu u perilicu posuđa: „Spülmaschine”. „Waschmaschine” je za rublje."
+		},
+		"tests": {
+			"word": {
+				"form": "Spülmaschine"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0030",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Wir fahren zwei Wochen weg. Kannst du bitte unsere Blumen （　　）?",
+		"choices": [
+			"kochen",
+			"bügeln",
+			"gießen"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Plants need water while you're away: \"gießen\" (to water).",
+			"hr": "Cvijeće treba zalijevati dok nas nema: „gießen” (zalijevati)."
+		},
+		"tests": {
+			"word": {
+				"form": "gießen"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0031",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ich arbeite bis 17 Uhr. Danach habe ich （　　） und gehe nach Hause.",
+		"choices": [
+			"Fieber",
+			"Unterricht",
+			"Feierabend"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The end of the working day is \"Feierabend\"; then you go home.",
+			"hr": "Kraj radnog dana je „Feierabend”; tada idemo kući."
+		},
+		"tests": {
+			"word": {
+				"form": "Feierabend"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0032",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Der Eintritt ins Museum kostet nichts. Er ist （　　）.",
+		"choices": [
+			"geschlossen",
+			"kostenlos",
+			"gefährlich"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Something that costs nothing is free: \"kostenlos\".",
+			"hr": "Ono što ništa ne košta je besplatno: „kostenlos”."
+		},
+		"tests": {
+			"word": {
+				"form": "kostenlos"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0033",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Die Ärztin hat heute nur von 8 bis 12 Uhr （　　）.",
+		"choices": [
+			"Fieber",
+			"Geburtstag",
+			"Sprechstunde"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A doctor's consulting hours are her \"Sprechstunde\".",
+			"hr": "Vrijeme kad liječnica prima pacijente je „Sprechstunde” (radno vrijeme ordinacije)."
+		},
+		"tests": {
+			"word": {
+				"form": "Sprechstunde"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0034",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ich werfe die Postkarte in den gelben （　　） an der Ecke.",
+		"choices": [
+			"Kühlschrank",
+			"Kalender",
+			"Briefkasten"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A postcard goes into the (yellow) postbox: \"Briefkasten\".",
+			"hr": "Razglednica ide u (žuti) poštanski sandučić: „Briefkasten”."
+		},
+		"tests": {
+			"word": {
+				"form": "Briefkasten"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0035",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Haben Sie （　　）? Ich brauche zwei Euro für den Parkautomaten.",
+		"choices": [
+			"Gepäck",
+			"Kleingeld",
+			"Fieber"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "For a parking machine you need coins: \"Kleingeld\" (small change).",
+			"hr": "Za parkirni automat treba sitniš: „Kleingeld”."
+		},
+		"tests": {
+			"word": {
+				"form": "Kleingeld"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0036",
+		"section": "vocab",
+		"type": "context",
+		"stem": "In der Firma essen wir mittags in der （　　）. Das Essen dort ist gut und nicht teuer.",
+		"choices": [
+			"Rezeption",
+			"Kantine",
+			"Werkstatt"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "At work you eat lunch in the canteen: \"Kantine\". The \"Rezeption\" is where visitors are welcomed.",
+			"hr": "Na poslu ručamo u menzi: „Kantine”. „Rezeption” je mjesto gdje se dočekuju posjetitelji."
+		},
+		"tests": {
+			"word": {
+				"form": "Kantine"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0037",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Wir haben feste Schuhe und einen Rucksack. Am Samstag gehen wir in den Alpen （　　）.",
+		"choices": [
+			"bügeln",
+			"wandern",
+			"spülen"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "With boots and a rucksack in the Alps you go hiking: \"wandern\".",
+			"hr": "S čvrstim cipelama i ruksakom u Alpama idemo planinariti: „wandern”."
+		},
+		"tests": {
+			"word": {
+				"form": "wandern"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0038",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mein Visum ist nur bis März gültig. Ich muss es bald （　　）.",
+		"choices": [
+			"verlängern",
+			"verlieren",
+			"verkaufen"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A visa that is only valid until March must be extended: \"verlängern\". \"verlieren\" means to lose.",
+			"hr": "Vizu koja vrijedi samo do ožujka treba produžiti: „verlängern”. „verlieren” znači izgubiti."
+		},
+		"tests": {
+			"word": {
+				"form": "verlängern"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0039",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Kann ich bitte eine （　　） haben? Ich brauche sie für meine Firma.",
+		"choices": [
+			"Erkältung",
+			"Quittung",
+			"Gabel"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "For your company you need a receipt: \"Quittung\".",
+			"hr": "Za tvrtku treba račun (potvrda o plaćanju): „Quittung”."
+		},
+		"tests": {
+			"word": {
+				"form": "Quittung"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0040",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mein Sohn Luca darf keine Nüsse essen. Er ist （　　）.",
+		"choices": [
+			"fleißig",
+			"allergisch",
+			"sportlich"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Someone who mustn't eat nuts is allergic: \"allergisch\".",
+			"hr": "Tko ne smije jesti orašaste plodove, alergičan je: „allergisch”."
+		},
+		"tests": {
+			"word": {
+				"form": "allergisch"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0041",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ich kenne die Stadt noch nicht. Ich kaufe mir am Kiosk einen （　　）.",
+		"choices": [
+			"Stadtplan",
+			"Schlafanzug",
+			"Kuli"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "To find your way in a new town you need a city map: \"Stadtplan\".",
+			"hr": "Za snalaženje u novom gradu treba plan grada: „Stadtplan”."
+		},
+		"tests": {
+			"word": {
+				"form": "Stadtplan"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0042",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Unsere Lehrerin ist krank. Der Deutschkurs muss heute （　　）.",
+		"choices": [
+			"ausgehen",
+			"aufwachen",
+			"ausfallen"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "If the teacher is ill, the class is cancelled: \"ausfallen\". \"ausgehen\" means to go out.",
+			"hr": "Ako je učiteljica bolesna, nastava otpada: „ausfallen”. „ausgehen” znači izaći (van)."
+		},
+		"tests": {
+			"word": {
+				"form": "ausfallen"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0043",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ich wohne nicht allein in der Wohnung. Ich habe zwei （　　）.",
+		"choices": [
+			"Fahrer",
+			"Mitbewohner",
+			"Kunden"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "People who share your flat are flatmates: \"Mitbewohner\".",
+			"hr": "Ljudi s kojima dijelimo stan su cimeri: „Mitbewohner”."
+		},
+		"tests": {
+			"word": {
+				"form": "Mitbewohner"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0044",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mein （　　） hat heute nicht geklingelt. Deshalb bin ich zu spät gekommen.",
+		"choices": [
+			"Spiegel",
+			"Teppich",
+			"Wecker"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The thing that rings to wake you is the alarm clock: \"Wecker\".",
+			"hr": "Ono što zvoni da nas probudi je budilica: „Wecker”."
+		},
+		"tests": {
+			"word": {
+				"form": "Wecker"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0045",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Das Hemd ist nicht glatt. Ich muss es noch （　　）.",
+		"choices": [
+			"gießen",
+			"bügeln",
+			"braten"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A shirt that isn't smooth needs ironing: \"bügeln\".",
+			"hr": "Košulju koja nije glatka treba izglačati: „bügeln”."
+		},
+		"tests": {
+			"word": {
+				"form": "bügeln"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0046",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Familie Nowak wohnt ganz unten, im （　　）. Sie braucht keinen Aufzug.",
+		"choices": [
+			"Dach",
+			"Erdgeschoss",
+			"Bad"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Ganz unten\" in a building, with no lift needed, is the ground floor: \"Erdgeschoss\".",
+			"hr": "„Ganz unten” u zgradi, bez potrebe za dizalom, je prizemlje: „Erdgeschoss”."
+		},
+		"tests": {
+			"word": {
+				"form": "Erdgeschoss"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0047",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Das Essen war sehr gut. Ich gebe der Kellnerin fünf Euro （　　）.",
+		"choices": [
+			"Trinkgeld",
+			"Gehalt",
+			"Eintritt"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Extra money for a waitress is a tip: \"Trinkgeld\". \"Gehalt\" is a monthly salary.",
+			"hr": "Dodatni novac za konobaricu je napojnica: „Trinkgeld”. „Gehalt” je mjesečna plaća."
+		},
+		"tests": {
+			"word": {
+				"form": "Trinkgeld"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0048",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Die Straße ist nass und glatt. Fahr bitte （　　）!",
+		"choices": [
+			"schnell",
+			"vorsichtig",
+			"laut"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "On a wet, slippery road you should drive carefully: \"vorsichtig\".",
+			"hr": "Na mokroj i skliskoj cesti treba voziti oprezno: „vorsichtig”."
+		},
+		"tests": {
+			"word": {
+				"form": "vorsichtig"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0049",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ich gehe heute ins Schwimmbad. Hast du meinen （　　） gesehen?",
+		"choices": [
+			"Badeanzug",
+			"Handschuh",
+			"Schlafanzug"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "For the swimming pool you need a swimsuit: \"Badeanzug\". A \"Schlafanzug\" is for sleeping.",
+			"hr": "Za bazen treba kupaći kostim: „Badeanzug”. „Schlafanzug” je pidžama."
+		},
+		"tests": {
+			"word": {
+				"form": "Badeanzug"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0050",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Wir haben kein Hotel gefunden.\nB: Kein Problem, ihr könnt bei uns （　　）.",
+		"choices": [
+			"tanken",
+			"abbiegen",
+			"übernachten"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Without a hotel you can stay the night at friends' place: \"übernachten\".",
+			"hr": "Bez hotela možemo prenoćiti kod prijatelja: „übernachten”."
+		},
+		"tests": {
+			"word": {
+				"form": "übernachten"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0051",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mein Mann und ich teilen die Arbeit im （　　）: Er kocht, ich putze.",
+		"choices": [
+			"Verkehr",
+			"Haushalt",
+			"Ausland"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Cooking and cleaning are work in the household: \"Haushalt\".",
+			"hr": "Kuhanje i čišćenje su kućanski poslovi: „Haushalt” (kućanstvo)."
+		},
+		"tests": {
+			"word": {
+				"form": "Haushalt"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0052",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ich möchte ein neues Fahrrad kaufen. Deshalb （　　） ich jeden Monat 50 Euro.",
+		"choices": [
+			"verliere",
+			"spare",
+			"vergesse"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "To buy a bike later, you save money every month: \"spare\".",
+			"hr": "Da kasnije kupimo bicikl, svaki mjesec štedimo: „spare”."
+		},
+		"tests": {
+			"word": {
+				"form": "sparen"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0053",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Bei der Bank müssen Sie Ihren （　　） zeigen. Dann weiß man, wer Sie sind.",
+		"choices": [
+			"Ausweis",
+			"Brief",
+			"Zettel"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "At the bank you show your ID card, \"Ausweis\", so they know who you are. A letter (\"Brief\") or a note (\"Zettel\") does not show who you are.",
+			"hr": "U banci pokazujete osobnu iskaznicu, „Ausweis”, da znaju tko ste. Pismo („Brief”) ili ceduljica („Zettel”) ne pokazuju tko ste."
+		},
+		"tests": {
+			"word": {
+				"form": "Ausweis"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0054",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Dein Zimmer sieht schlimm aus, Emre! Du musst es heute noch （　　）.",
+		"choices": [
+			"aufräumen",
+			"anziehen",
+			"ausmachen"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A messy room needs to be tidied up: \"aufräumen\".",
+			"hr": "Neurednu sobu treba pospremiti: „aufräumen”."
+		},
+		"tests": {
+			"word": {
+				"form": "aufräumen"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0055",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mein Flugzeug landet um 18 Uhr. Kannst du mich nach der （　　） abholen?",
+		"choices": [
+			"Ankunft",
+			"Abfahrt",
+			"Unterschrift"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "When the plane lands, it is the arrival: \"Ankunft\". \"Abfahrt\" is the departure.",
+			"hr": "Kad avion sleti, to je dolazak: „Ankunft”. „Abfahrt” je polazak."
+		},
+		"tests": {
+			"word": {
+				"form": "Ankunft"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0056",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Hast du ein Taschentuch für mich? Ich habe （　　）.",
+		"choices": [
+			"Durst",
+			"Schnupfen",
+			"Glück"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You need a tissue when you have a runny nose: \"Schnupfen\".",
+			"hr": "Maramica treba kad curi nos: „Schnupfen” (hunjavica)."
+		},
+		"tests": {
+			"word": {
+				"form": "Schnupfen"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0057",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Der （　　） für unseren Ausflug ist vor dem Rathaus. Dort warten wir auf euch.",
+		"choices": [
+			"Treffpunkt",
+			"Feierabend",
+			"Notruf"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The place where the group waits is the meeting point: \"Treffpunkt\".",
+			"hr": "Mjesto gdje grupa čeka je mjesto okupljanja: „Treffpunkt”."
+		},
+		"tests": {
+			"word": {
+				"form": "Treffpunkt"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0058",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Hast du die Haustür （　　）? Wir fahren jetzt in den Urlaub.",
+		"choices": [
+			"abgeholt",
+			"ausgeschaltet",
+			"abgeschlossen"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Before a long trip you lock the front door: \"abgeschlossen\" (from abschließen).",
+			"hr": "Prije dugog puta zaključavamo ulazna vrata: „abgeschlossen” (od abschließen)."
+		},
+		"tests": {
+			"word": {
+				"form": "abschließen"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0059",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Unser Auto ist kaputt. Es steht seit Montag in der （　　）.",
+		"choices": [
+			"Werkstatt",
+			"Kantine",
+			"Apotheke"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A broken car is in the garage for repairs: \"Werkstatt\".",
+			"hr": "Pokvaren auto je u radionici: „Werkstatt”."
+		},
+		"tests": {
+			"word": {
+				"form": "Werkstatt"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0060",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Die Hose gefällt mir. Kann ich sie （　　）? Wo ist die Kabine?",
+		"choices": [
+			"aufessen",
+			"anprobieren",
+			"abwaschen"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "In a shop you try clothes on in a changing room: \"anprobieren\".",
+			"hr": "U trgovini odjeću isprobavamo u kabini: „anprobieren”."
+		},
+		"tests": {
+			"word": {
+				"form": "anprobieren"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0061",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Für die Bewerbung brauchen Sie ein Foto und einen （　　）.",
+		"choices": [
+			"Lebenslauf",
+			"Badeanzug",
+			"Regenschirm"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A job application needs a CV: \"Lebenslauf\".",
+			"hr": "Za prijavu na posao treba životopis: „Lebenslauf”."
+		},
+		"tests": {
+			"word": {
+				"form": "Lebenslauf"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0062",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Heute ist es kalt und （　　）. Nimm einen Regenschirm mit!",
+		"choices": [
+			"sonnig",
+			"regnerisch",
+			"trocken"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You need an umbrella when it is rainy: \"regnerisch\". \"sonnig\" and \"trocken\" mean no rain.",
+			"hr": "Kišobran treba kad je kišovito: „regnerisch”. „sonnig” i „trocken” znače da nema kiše."
+		},
+		"tests": {
+			"word": {
+				"form": "regnerisch"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0063",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Was können Sie mir heute （　　）?\nB: Der Fisch ist heute sehr frisch.",
+		"choices": [
+			"bestellen",
+			"empfehlen",
+			"bezahlen"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The guest asks the waiter for a recommendation: \"empfehlen\". The guest, not the waiter, orders (\"bestellen\").",
+			"hr": "Gost traži od konobara preporuku: „empfehlen”. Naručuje („bestellen”) gost, a ne konobar."
+		},
+		"tests": {
+			"word": {
+				"form": "empfehlen"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0064",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mein Opa arbeitet nicht mehr. Er ist seit zwei Jahren （　　）.",
+		"choices": [
+			"Rentner",
+			"Kellner",
+			"Lehrer"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Someone who no longer works because of age is a pensioner: \"Rentner\".",
+			"hr": "Tko zbog dobi više ne radi, umirovljenik je: „Rentner”."
+		},
+		"tests": {
+			"word": {
+				"form": "Rentner"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0065",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Wie viel （　　） haben Sie?\nB: Nur einen Koffer und eine kleine Tasche.",
+		"choices": [
+			"Gepäck",
+			"Zeit",
+			"Durst"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A suitcase and a bag are luggage: \"Gepäck\".",
+			"hr": "Kofer i torba su prtljaga: „Gepäck”."
+		},
+		"tests": {
+			"word": {
+				"form": "Gepäck"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0066",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ich habe die Jacke gestern gekauft, aber sie ist zu klein. Kann ich sie （　　）?",
+		"choices": [
+			"umtauschen",
+			"bügeln",
+			"leihen"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A jacket that is too small can be exchanged in the shop: \"umtauschen\".",
+			"hr": "Premalu jaknu možemo zamijeniti u trgovini: „umtauschen”."
+		},
+		"tests": {
+			"word": {
+				"form": "umtauschen"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0067",
+		"section": "vocab",
+		"type": "context",
+		"stem": "An der Kreuzung gab es heute Morgen einen （　　）. Zwei Autos sind kaputt, aber zum Glück ist niemandem etwas passiert.",
+		"choices": [
+			"Stau",
+			"Ausflug",
+			"Unfall"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Two damaged cars and \"nobody got hurt\" tell you it was an accident: \"Unfall\". A \"Stau\" (traffic jam) does not damage cars.",
+			"hr": "Dva oštećena auta i „nikome se ništa nije dogodilo” pokazuju da je bila nesreća: „Unfall”. „Stau” (gužva u prometu) ne oštećuje aute."
+		},
+		"tests": {
+			"word": {
+				"form": "Unfall"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0068",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ich kann nicht die ganze Pizza essen, Sofia. Möchtest du die （　　）?",
+		"choices": [
+			"Packung",
+			"Ampel",
+			"Hälfte"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "If you can't eat the whole pizza, you offer half: \"Hälfte\".",
+			"hr": "Ako ne možemo pojesti cijelu pizzu, nudimo polovicu: „Hälfte”."
+		},
+		"tests": {
+			"word": {
+				"form": "Hälfte"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0069",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Die Musik ist so laut hier. Ich bekomme schon （　　）.",
+		"choices": [
+			"Hunger",
+			"Kopfschmerzen",
+			"Besuch"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Loud music can give you a headache: \"Kopfschmerzen\".",
+			"hr": "Od glasne glazbe može zaboljeti glava: „Kopfschmerzen” (glavobolja)."
+		},
+		"tests": {
+			"word": {
+				"form": "Kopfschmerz"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0070",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Im Urlaub in Spanien habe ich zu viel Geld （　　）.",
+		"choices": [
+			"abgeholt",
+			"ausgegeben",
+			"aufgeräumt"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Spending money is \"Geld ausgeben\": \"ausgegeben\".",
+			"hr": "Trošiti novac je „Geld ausgeben”: „ausgegeben”."
+		},
+		"tests": {
+			"word": {
+				"form": "ausgeben"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0071",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Wir suchen eine günstige （　　） in Wien, vielleicht ein kleines Hotel oder eine Pension.",
+		"choices": [
+			"Unterkunft",
+			"Unterschrift",
+			"Verspätung"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A hotel or a guesthouse is accommodation: \"Unterkunft\". \"Unterschrift\" is a signature.",
+			"hr": "Hotel ili pansion su smještaj: „Unterkunft”. „Unterschrift” je potpis."
+		},
+		"tests": {
+			"word": {
+				"form": "Unterkunft"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0072",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Meine Muttersprache ist Kroatisch. Deutsch ist für mich eine （　　）.",
+		"choices": [
+			"Hauptstadt",
+			"Fahrkarte",
+			"Fremdsprache"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A language that isn't your mother tongue is a foreign language: \"Fremdsprache\".",
+			"hr": "Jezik koji nije materinski je strani jezik: „Fremdsprache”."
+		},
+		"tests": {
+			"word": {
+				"form": "Fremdsprache"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0073",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Kann ich hier mit Karte zahlen? Ich habe kein （　　） dabei.",
+		"choices": [
+			"Bargeld",
+			"Gemüse",
+			"Wetter"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "If you want to pay by card, you have no cash with you: \"Bargeld\".",
+			"hr": "Ako želimo platiti karticom, nemamo gotovine: „Bargeld”."
+		},
+		"tests": {
+			"word": {
+				"form": "Bargeld"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0074",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ich habe mich beim Kochen in den Finger geschnitten. Hast du ein （　　）?",
+		"choices": [
+			"Kissen",
+			"Messer",
+			"Pflaster"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "For a small cut you need a plaster: \"Pflaster\". You don't need a knife after cutting yourself.",
+			"hr": "Za malu posjekotinu treba flaster: „Pflaster”. Nož nam nakon posjekotine ne treba."
+		},
+		"tests": {
+			"word": {
+				"form": "Pflaster"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0075",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ich kann jetzt nicht telefonieren, ich bin gerade sehr （　　）. Ich rufe dich später an.",
+		"choices": [
+			"satt",
+			"sauber",
+			"beschäftigt"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You can't talk now because you are busy: \"beschäftigt\".",
+			"hr": "Ne možemo razgovarati jer smo zauzeti: „beschäftigt”."
+		},
+		"tests": {
+			"word": {
+				"form": "beschäftigt"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0076",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Im Wohnzimmer ist es so kalt. Mach doch bitte die （　　） an!",
+		"choices": [
+			"Lampe",
+			"Heizung",
+			"Waschmaschine"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "When it is cold you turn on the heating: \"Heizung\". A lamp gives light, not warmth.",
+			"hr": "Kad je hladno, uključujemo grijanje: „Heizung”. Lampa daje svjetlo, a ne toplinu."
+		},
+		"tests": {
+			"word": {
+				"form": "Heizung"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0077",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Das Baby schläft gerade. Bitte sprich （　　）!",
+		"choices": [
+			"laut",
+			"leise",
+			"schnell"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Near a sleeping baby you speak quietly: \"leise\". \"laut\" is the opposite.",
+			"hr": "Pokraj bebe koja spava govorimo tiho: „leise”. „laut” je suprotno."
+		},
+		"tests": {
+			"word": {
+				"form": "leise"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0078",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Nach dem Fußballspiel sind deine Schuhe ganz （　　）. Stell sie bitte vor die Tür.",
+		"choices": [
+			"schmutzig",
+			"sauber",
+			"bequem"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Shoes after football that must stay outside are dirty: \"schmutzig\". \"sauber\" means clean.",
+			"hr": "Cipele nakon nogometa koje moraju ostati vani su prljave: „schmutzig”. „sauber” znači čist."
+		},
+		"tests": {
+			"word": {
+				"form": "schmutzig"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0079",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Entschuldigung, das habe ich nicht verstanden. Können Sie das bitte （　　）?",
+		"choices": [
+			"vergessen",
+			"wiederholen",
+			"verkaufen"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "If you didn't understand, you ask someone to repeat it: \"wiederholen\".",
+			"hr": "Ako nismo razumjeli, molimo da se ponovi: „wiederholen”."
+		},
+		"tests": {
+			"word": {
+				"form": "wiederholen"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0080",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Es hat gerade an der Tür （　　）. Ist das vielleicht der Postbote?",
+		"choices": [
+			"geregnet",
+			"geklingelt",
+			"gekocht"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "When someone is at the door, the doorbell rings: \"geklingelt\".",
+			"hr": "Kad je netko na vratima, zazvoni zvono: „geklingelt”."
+		},
+		"tests": {
+			"word": {
+				"form": "klingeln"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0081",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ich bin morgen Nachmittag zu Hause, Jana. Du kannst gern zum Kaffee （　　）.",
+		"choices": [
+			"aufwachen",
+			"vorbeikommen",
+			"abheben"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Dropping in for a coffee is \"vorbeikommen\".",
+			"hr": "Svratiti na kavu je „vorbeikommen”."
+		},
+		"tests": {
+			"word": {
+				"form": "vorbeikommen"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0082",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Am 3. Oktober müssen wir nicht arbeiten. Das ist in Deutschland ein （　　）.",
+		"choices": [
+			"Feiertag",
+			"Fahrplan",
+			"Geburtsort"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A day with no work for everybody is a public holiday: \"Feiertag\".",
+			"hr": "Dan kad nitko ne radi je državni praznik: „Feiertag”."
+		},
+		"tests": {
+			"word": {
+				"form": "Feiertag"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0083",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Am Abend gab es ein starkes （　　） mit viel Regen und Wind.",
+		"choices": [
+			"Fieber",
+			"Rezept",
+			"Gewitter"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Strong weather with rain and wind is a thunderstorm: \"Gewitter\".",
+			"hr": "Jako nevrijeme s kišom i vjetrom je oluja s grmljavinom: „Gewitter”."
+		},
+		"tests": {
+			"word": {
+				"form": "Gewitter"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0084",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mein （　　） nach Istanbul ist um 6 Uhr morgens. Ich muss sehr früh zum Flughafen.",
+		"choices": [
+			"Abflug",
+			"Anzug",
+			"Ausweis"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The time a plane leaves is the departure: \"Abflug\".",
+			"hr": "Vrijeme kad avion polijeće je polijetanje: „Abflug”."
+		},
+		"tests": {
+			"word": {
+				"form": "Abflug"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0085",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Jeden Morgen gehe ich eine halbe Stunde im Park （　　）. Das hält fit.",
+		"choices": [
+			"bügeln",
+			"tanken",
+			"joggen"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Exercise in the park that keeps you fit is jogging: \"joggen\".",
+			"hr": "Vježba u parku koja održava kondiciju je trčanje: „joggen”."
+		},
+		"tests": {
+			"word": {
+				"form": "joggen"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0086",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ich will Nudeln kochen. Ich stelle den Topf mit Wasser auf den （　　）.",
+		"choices": [
+			"Teppich",
+			"Sessel",
+			"Herd"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "To cook, you put the pot on the stove: \"Herd\".",
+			"hr": "Za kuhanje lonac stavljamo na štednjak: „Herd”."
+		},
+		"tests": {
+			"word": {
+				"form": "Herd"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0087",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Unsere Tochter Amira ist vier Jahre alt. Sie geht jeden Morgen in den （　　）.",
+		"choices": [
+			"Bahnhof",
+			"Keller",
+			"Kindergarten"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A four-year-old goes to nursery school: \"Kindergarten\".",
+			"hr": "Četverogodišnje dijete ide u vrtić: „Kindergarten”."
+		},
+		"tests": {
+			"word": {
+				"form": "Kindergarten"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0088",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Im Juli bekommen die Schüler ein （　　） mit ihren Noten.",
+		"choices": [
+			"Wörterbuch",
+			"Formular",
+			"Zeugnis"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The paper with the pupils' marks at the end of the school year is the school report: \"Zeugnis\".",
+			"hr": "Papir s ocjenama učenika na kraju školske godine je svjedodžba: „Zeugnis”."
+		},
+		"tests": {
+			"word": {
+				"form": "Zeugnis"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0089",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ich muss （　　） mit dir sprechen. Hast du jetzt kurz Zeit?",
+		"choices": [
+			"selten",
+			"dringend",
+			"falsch"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Asking \"do you have time now?\" shows it's urgent: \"dringend\".",
+			"hr": "Pitanje „imaš li sada vremena?” pokazuje da je hitno: „dringend”."
+		},
+		"tests": {
+			"word": {
+				"form": "dringend"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0090",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Nach dem Mittagessen machen wir oft einen （　　） am Fluss.",
+		"choices": [
+			"Spaziergang",
+			"Stau",
+			"Fehler"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A walk by the river after lunch: \"Spaziergang\".",
+			"hr": "Šetnja uz rijeku nakon ručka: „Spaziergang”."
+		},
+		"tests": {
+			"word": {
+				"form": "Spaziergang"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0091",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ich bin leider krank. Ich muss den Termin beim Friseur （　　）.",
+		"choices": [
+			"vorbereiten",
+			"gewinnen",
+			"absagen"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "If you are ill, you cancel the appointment: \"absagen\".",
+			"hr": "Ako smo bolesni, otkazujemo termin: „absagen”."
+		},
+		"tests": {
+			"word": {
+				"form": "absagen"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0092",
+		"section": "vocab",
+		"type": "context",
+		"stem": "„Groß“ ist das （　　） von „klein“.",
+		"choices": [
+			"Gegenteil",
+			"Beispiel",
+			"Thema"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Groß\" (big) is the opposite of \"klein\" (small): \"Gegenteil\".",
+			"hr": "„Groß” (velik) je suprotnost od „klein” (malen): „Gegenteil”."
+		},
+		"tests": {
+			"word": {
+				"form": "Gegenteil"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0093",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Die Bäckerei am Markt ist （　　） geöffnet, auch am Sonntag.",
+		"choices": [
+			"täglich",
+			"selten",
+			"vorgestern"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Open \"also on Sunday\" means open every day: \"täglich\".",
+			"hr": "Otvoreno „i nedjeljom” znači otvoreno svaki dan: „täglich”."
+		},
+		"tests": {
+			"word": {
+				"form": "täglich"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0094",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Die Spülmaschine ist kaputt. Wer wäscht heute das （　　） ab?",
+		"choices": [
+			"Geschirr",
+			"Bett",
+			"Licht"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Without a dishwasher someone washes the dishes by hand: \"Geschirr\".",
+			"hr": "Bez perilice netko ručno pere posuđe: „Geschirr”."
+		},
+		"tests": {
+			"word": {
+				"form": "Geschirr"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0095",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ich finde meinen （　　） nicht. Jetzt kann ich die Wohnung nicht aufschließen.",
+		"choices": [
+			"Pullover",
+			"Kaffee",
+			"Schlüssel"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You open a flat with a key: \"Schlüssel\".",
+			"hr": "Stan otvaramo ključem: „Schlüssel”."
+		},
+		"tests": {
+			"word": {
+				"form": "Schlüssel"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0096",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mein Vater kann die kleinen Buchstaben ohne （　　） nicht mehr lesen.",
+		"choices": [
+			"Jacke",
+			"Tasche",
+			"Brille"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "To read small letters you may need glasses: \"Brille\".",
+			"hr": "Za čitanje sitnih slova mogu trebati naočale: „Brille”."
+		},
+		"tests": {
+			"word": {
+				"form": "Brille"
+			}
+		}
+	}
+]

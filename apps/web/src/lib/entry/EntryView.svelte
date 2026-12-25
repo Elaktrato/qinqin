@@ -69,11 +69,14 @@
 	import WordFacts from './WordFacts.svelte';
 	import EntryRelated from './EntryRelated.svelte';
 	import EntryFamilies from './EntryFamilies.svelte';
+	import EntrySimilar from './EntrySimilar.svelte';
+	import { sameLanguage } from '#lib/workspace/dictionaryPrefs.ts';
+	import EntrySayings from './EntrySayings.svelte';
 	import EntryCollocations from './EntryCollocations.svelte';
 	import KoreanFacts from './KoreanFacts.svelte';
 	import KoreanSections from './KoreanSections.svelte';
 	import EntryGrammar from './EntryGrammar.svelte';
-	import { GRAMMAR_ID, featureEnabled } from '#lib/features/index.ts';
+	import { GRAMMAR_ID, PRACTICE_ID, featureEnabled } from '#lib/features/index.ts';
 	import EntryStrokes from './EntryStrokes.svelte';
 	import WordCharacters from './WordCharacters.svelte';
 
@@ -207,6 +210,9 @@
 	// The Grammar section (the lessons naming the word) follows the Grammar feature switch.
 	const grammarOn = $derived(
 		session.features.status === 'ready' && featureEnabled(GRAMMAR_ID, session.features.list)
+	);
+	const practiceOn = $derived(
+		session.features.status === 'ready' && featureEnabled(PRACTICE_ID, session.features.list)
 	);
 	// Look-alike characters (#228): the bundled sets, in the workspace's script when it reads the entry's language.
 	let confusions = $state<Confusion[]>([]);
@@ -534,6 +540,13 @@
 						/>{/key}
 					{#if related.length > 0}<EntryRelated words={related} language={entry.language} />{/if}
 					{#key entry.id}<EntryFamilies entryId={entry.id} language={entry.language} />{/key}
+					<EntrySimilar
+						written={entry.written}
+						language={confusionLanguage(entry.language, session.workspaces.current?.language)}
+						practice={practiceOn &&
+							sameLanguage(entry.language, session.workspaces.current?.language ?? '')}
+					/>
+					{#key entry.id}<EntrySayings entryId={entry.id} language={entry.language} />{/key}
 					{#key entry.id}<EntryCollocations entryId={entry.id} language={entry.language} />{/key}
 					{#if grammarOn && entry.grammar && entry.grammar.length > 0}<EntryGrammar
 							lessons={entry.grammar}

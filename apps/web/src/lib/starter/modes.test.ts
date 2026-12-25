@@ -35,6 +35,7 @@ describe('study modes (Setup step 4)', () => {
 			'drill:translation',
 			'drill:sentence-dictation',
 			'drill:hear-tones',
+			'drill:similar-words',
 			'drill:collocations'
 		]);
 		const ja = keys(['ja']).filter((k) => k.startsWith('drill:'));
@@ -47,6 +48,7 @@ describe('study modes (Setup step 4)', () => {
 			'drill:sentence-dictation',
 			'drill:hear-pitch',
 			'drill:sound-pairs',
+			'drill:similar-words',
 			'drill:collocations'
 		]);
 		// Spanish has conjugation (its verbs' tables), translation (#207), sentence dictation and its grammar drills (#207,
@@ -56,6 +58,7 @@ describe('study modes (Setup step 4)', () => {
 			'drill:translation',
 			'drill:sentence-dictation',
 			'drill:sound-pairs',
+			'drill:similar-words',
 			'drill:genders',
 			'drill:plurals',
 			'drill:verb-forms'
@@ -64,6 +67,7 @@ describe('study modes (Setup step 4)', () => {
 		expect(keys(['ms']).filter((k) => k.startsWith('drill:'))).toEqual([
 			'drill:translation',
 			'drill:sentence-dictation',
+			'drill:similar-words',
 			'drill:affixes',
 			'drill:classifiers'
 		]);
@@ -116,6 +120,7 @@ describe('study modes (Setup step 4)', () => {
 			translation: true,
 			'sentence-dictation': false,
 			'hear-tones': false,
+			'similar-words': true,
 			collocations: true
 		});
 		expect(choice.drills('ja')).toEqual({
@@ -127,6 +132,7 @@ describe('study modes (Setup step 4)', () => {
 			'sentence-dictation': false,
 			'hear-pitch': false,
 			'sound-pairs': false,
+			'similar-words': true,
 			collocations: true
 		});
 	});

@@ -1,0 +1,1980 @@
+{
+	"version": 1,
+	"license": "CC-BY-SA-4.0",
+	"attribution": "German grammar drills: the case frames, the adjective phrases, the separable and inseparable verbs with their sentences and the word-order sentences with their English and Croatian translations, written for qinqin and reviewed by agents acting as native teachers, not yet by a person (REVIEW-de.md). Credit: qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin).",
+	"humanReviewed": false,
+	"language": "de",
+	"cases": {
+		"frames": [
+			{
+				"case": "accusative",
+				"text": "Es geht um ___."
+			},
+			{
+				"case": "accusative",
+				"text": "Was denkst du über ___?"
+			},
+			{
+				"case": "accusative",
+				"text": "Das ist für ___."
+			},
+			{
+				"case": "dative",
+				"text": "Was ist mit ___ los?"
+			},
+			{
+				"case": "dative",
+				"text": "Ich bin mit ___ zufrieden."
+			},
+			{
+				"case": "genitive",
+				"text": "Ich bin wegen ___ hier."
+			},
+			{
+				"case": "dative-plural",
+				"text": "Was ist mit ___ los?"
+			},
+			{
+				"case": "dative-plural",
+				"text": "Ich bin mit ___ zufrieden."
+			}
+		]
+	},
+	"noPlural": [
+		"April",
+		"August",
+		"Bargeld",
+		"Blut",
+		"Butter",
+		"Chinesisch",
+		"Deutsch",
+		"Dezember",
+		"Durst",
+		"Englisch",
+		"Februar",
+		"Fernsehen",
+		"Fieber",
+		"Fleisch",
+		"Französisch",
+		"Freizeit",
+		"Geld",
+		"Gemüse",
+		"Gepäck",
+		"Geschirr",
+		"Glück",
+		"Hitze",
+		"Honig",
+		"Humor",
+		"Hunger",
+		"Italienisch",
+		"Januar",
+		"Japanisch",
+		"Juli",
+		"Juni",
+		"Kakao",
+		"Kleidung",
+		"Kälte",
+		"Käse",
+		"Lob",
+		"Luft",
+		"Lärm",
+		"Mai",
+		"Mehl",
+		"Milch",
+		"Musik",
+		"März",
+		"November",
+		"Obst",
+		"Oktober",
+		"Ostern",
+		"Pech",
+		"Pfeffer",
+		"Polizei",
+		"Popcorn",
+		"Post",
+		"Regen",
+		"Reis",
+		"Sahne",
+		"Salz",
+		"Schach",
+		"Schmuck",
+		"Schnee",
+		"Schokolade",
+		"Schutz",
+		"Senf",
+		"September",
+		"Spanisch",
+		"Spaß",
+		"Sport",
+		"Stress",
+		"Strom",
+		"Umwelt",
+		"Unterricht",
+		"Verkehr",
+		"Wasser",
+		"Wechselgeld",
+		"Weihnachten",
+		"Wetter",
+		"Zucker",
+		"Zukunft",
+		"Öl"
+	],
+	"skip": {
+		"cases": [
+			"April",
+			"August",
+			"Chinesisch",
+			"Deutsch",
+			"Dezember",
+			"Durst",
+			"Englisch",
+			"Februar",
+			"Französisch",
+			"Glück",
+			"Herz",
+			"Hunger",
+			"Italienisch",
+			"Januar",
+			"Japanisch",
+			"Juli",
+			"Juni",
+			"Mai",
+			"März",
+			"November",
+			"Oktober",
+			"Ostern",
+			"September",
+			"Spanisch",
+			"Weihnachten"
+		],
+		"plurals": [
+			"Bogen",
+			"Couch",
+			"Ding",
+			"Ellbogen",
+			"Fleck",
+			"Geschmack",
+			"Kerl",
+			"Kinderwagen",
+			"Krankenwagen",
+			"Kumpel",
+			"Laden",
+			"Lastwagen",
+			"Magen",
+			"Motor",
+			"Onkel",
+			"Picknick",
+			"Poster",
+			"Pudding",
+			"Regenbogen",
+			"Saison",
+			"Schluck",
+			"Tunnel",
+			"Wagen",
+			"Wort"
+		]
+	},
+	"adjectiveEndings": {
+		"frames": {
+			"nominative": {
+				"singular": "Das ist ___.",
+				"plural": "Das sind ___."
+			},
+			"accusative": {
+				"singular": "Ich sehe ___.",
+				"plural": "Ich sehe ___.",
+				"mass": "Ich möchte ___."
+			},
+			"dative": {
+				"singular": "Was ist mit ___?",
+				"plural": "Was ist mit ___?"
+			}
+		},
+		"phrases": [
+			{
+				"adjective": "gut",
+				"noun": "Freund",
+				"gender": "m",
+				"plural": "Freunde"
+			},
+			{
+				"adjective": "neu",
+				"noun": "Tisch",
+				"gender": "m",
+				"plural": "Tische"
+			},
+			{
+				"adjective": "warm",
+				"noun": "Pullover",
+				"gender": "m",
+				"plural": "Pullover"
+			},
+			{
+				"adjective": "groß",
+				"noun": "Hund",
+				"gender": "m",
+				"plural": "Hunde"
+			},
+			{
+				"adjective": "schön",
+				"noun": "Garten",
+				"gender": "m",
+				"plural": "Gärten",
+				"possessive": false
+			},
+			{
+				"adjective": "teuer",
+				"stem": "teur",
+				"noun": "Computer",
+				"gender": "m",
+				"plural": "Computer"
+			},
+			{
+				"adjective": "stark",
+				"noun": "Kaffee",
+				"gender": "m",
+				"mass": true
+			},
+			{
+				"adjective": "heiß",
+				"noun": "Tee",
+				"gender": "m",
+				"mass": true
+			},
+			{
+				"adjective": "frisch",
+				"noun": "Saft",
+				"gender": "m",
+				"mass": true
+			},
+			{
+				"adjective": "klein",
+				"noun": "Wohnung",
+				"gender": "f",
+				"plural": "Wohnungen",
+				"possessive": false
+			},
+			{
+				"adjective": "neu",
+				"noun": "Lampe",
+				"gender": "f",
+				"plural": "Lampen"
+			},
+			{
+				"adjective": "schön",
+				"noun": "Blume",
+				"gender": "f",
+				"plural": "Blumen"
+			},
+			{
+				"adjective": "groß",
+				"noun": "Stadt",
+				"gender": "f",
+				"plural": "Städte",
+				"possessive": false
+			},
+			{
+				"adjective": "rot",
+				"noun": "Tasche",
+				"gender": "f",
+				"plural": "Taschen"
+			},
+			{
+				"adjective": "dunkel",
+				"stem": "dunkl",
+				"noun": "Jacke",
+				"gender": "f",
+				"plural": "Jacken"
+			},
+			{
+				"adjective": "frisch",
+				"noun": "Milch",
+				"gender": "f",
+				"mass": true
+			},
+			{
+				"adjective": "warm",
+				"noun": "Suppe",
+				"gender": "f",
+				"mass": true
+			},
+			{
+				"adjective": "klein",
+				"noun": "Kind",
+				"gender": "n",
+				"plural": "Kinder"
+			},
+			{
+				"adjective": "neu",
+				"noun": "Auto",
+				"gender": "n",
+				"plural": "Autos",
+				"possessive": false
+			},
+			{
+				"adjective": "gut",
+				"noun": "Buch",
+				"gender": "n",
+				"plural": "Bücher"
+			},
+			{
+				"adjective": "alt",
+				"noun": "Haus",
+				"gender": "n",
+				"plural": "Häuser",
+				"possessive": false
+			},
+			{
+				"adjective": "hell",
+				"noun": "Zimmer",
+				"gender": "n",
+				"plural": "Zimmer"
+			},
+			{
+				"adjective": "teuer",
+				"stem": "teur",
+				"noun": "Hotel",
+				"gender": "n",
+				"plural": "Hotels",
+				"possessive": false
+			},
+			{
+				"adjective": "kalt",
+				"noun": "Wasser",
+				"gender": "n",
+				"mass": true
+			},
+			{
+				"adjective": "frisch",
+				"noun": "Brot",
+				"gender": "n",
+				"mass": true
+			},
+			{
+				"adjective": "frisch",
+				"noun": "Obst",
+				"gender": "n",
+				"mass": true
+			}
+		]
+	},
+	"separableVerbs": {
+		"verbs": [
+			{
+				"verb": "anrufen",
+				"prefix": "an",
+				"separable": true,
+				"subject": "ich",
+				"finite": "rufe",
+				"middle": "dich morgen",
+				"aux": "habe",
+				"pastMiddle": "dich gestern",
+				"participle": "angerufen",
+				"en": "to call (on the phone)",
+				"hr": "nazvati (telefonom)",
+				"lead": "Ich glaube, dass"
+			},
+			{
+				"verb": "aufstehen",
+				"prefix": "auf",
+				"separable": true,
+				"subject": "ich",
+				"finite": "stehe",
+				"middle": "früh",
+				"aux": "bin",
+				"pastMiddle": "heute früh",
+				"participle": "aufgestanden",
+				"en": "to get up",
+				"hr": "ustati, ustajati",
+				"lead": "Ich hoffe, dass"
+			},
+			{
+				"verb": "einkaufen",
+				"prefix": "ein",
+				"separable": true,
+				"subject": "wir",
+				"finite": "kaufen",
+				"middle": "morgen",
+				"aux": "haben",
+				"pastMiddle": "gestern",
+				"participle": "eingekauft",
+				"en": "to do the shopping",
+				"hr": "ići u kupnju, kupovati (namirnice)",
+				"lead": "Ich glaube, dass"
+			},
+			{
+				"verb": "ankommen",
+				"prefix": "an",
+				"separable": true,
+				"subject": "der Zug",
+				"finite": "kommt",
+				"middle": "gleich",
+				"aux": "ist",
+				"pastMiddle": "pünktlich",
+				"participle": "angekommen",
+				"en": "to arrive",
+				"hr": "stići",
+				"lead": "Ich glaube, dass"
+			},
+			{
+				"verb": "abfahren",
+				"prefix": "ab",
+				"separable": true,
+				"subject": "der Bus",
+				"finite": "fährt",
+				"middle": "gleich",
+				"aux": "ist",
+				"pastMiddle": "schon",
+				"participle": "abgefahren",
+				"en": "to leave, to depart",
+				"hr": "polaziti, krenuti (o vozilu)",
+				"lead": "Ich glaube, dass"
+			},
+			{
+				"verb": "einladen",
+				"prefix": "ein",
+				"separable": true,
+				"subject": "ich",
+				"finite": "lade",
+				"middle": "dich zum Essen",
+				"aux": "habe",
+				"pastMiddle": "dich zum Essen",
+				"participle": "eingeladen",
+				"en": "to invite",
+				"hr": "pozvati",
+				"lead": "Es ist klar, dass"
+			},
+			{
+				"verb": "mitkommen",
+				"prefix": "mit",
+				"separable": true,
+				"subject": "mein Bruder",
+				"finite": "kommt",
+				"middle": "heute",
+				"aux": "ist",
+				"pastMiddle": "gestern",
+				"participle": "mitgekommen",
+				"en": "to come along",
+				"hr": "poći (s nekim)",
+				"lead": "Ich glaube, dass"
+			},
+			{
+				"verb": "aufmachen",
+				"prefix": "auf",
+				"separable": true,
+				"subject": "er",
+				"finite": "macht",
+				"middle": "das Fenster",
+				"aux": "hat",
+				"pastMiddle": "das Fenster",
+				"participle": "aufgemacht",
+				"en": "to open",
+				"hr": "otvoriti",
+				"lead": "Ich glaube, dass"
+			},
+			{
+				"verb": "zumachen",
+				"prefix": "zu",
+				"separable": true,
+				"subject": "sie",
+				"finite": "macht",
+				"middle": "die Tür",
+				"aux": "hat",
+				"pastMiddle": "die Tür",
+				"participle": "zugemacht",
+				"en": "to close",
+				"hr": "zatvoriti",
+				"lead": "Ich glaube, dass"
+			},
+			{
+				"verb": "fernsehen",
+				"prefix": "fern",
+				"separable": true,
+				"subject": "wir",
+				"finite": "sehen",
+				"middle": "abends",
+				"aux": "haben",
+				"pastMiddle": "gestern",
+				"participle": "ferngesehen",
+				"en": "to watch TV",
+				"hr": "gledati televiziju",
+				"lead": "Es ist schön, dass"
+			},
+			{
+				"verb": "anfangen",
+				"prefix": "an",
+				"separable": true,
+				"subject": "der Film",
+				"finite": "fängt",
+				"middle": "gleich",
+				"aux": "hat",
+				"pastMiddle": "schon",
+				"participle": "angefangen",
+				"en": "to begin, to start",
+				"hr": "početi",
+				"lead": "Ich glaube, dass"
+			},
+			{
+				"verb": "aufhören",
+				"prefix": "auf",
+				"separable": true,
+				"subject": "der Regen",
+				"finite": "hört",
+				"middle": "bald",
+				"aux": "hat",
+				"pastMiddle": "endlich",
+				"participle": "aufgehört",
+				"en": "to stop",
+				"hr": "prestati",
+				"lead": "Ich glaube, dass"
+			},
+			{
+				"verb": "zurückkommen",
+				"prefix": "zurück",
+				"separable": true,
+				"subject": "ich",
+				"finite": "komme",
+				"middle": "morgen",
+				"aux": "bin",
+				"pastMiddle": "gestern",
+				"participle": "zurückgekommen",
+				"en": "to come back",
+				"hr": "vratiti se",
+				"lead": "Ich hoffe, dass"
+			},
+			{
+				"verb": "ausgehen",
+				"prefix": "aus",
+				"separable": true,
+				"subject": "wir",
+				"finite": "gehen",
+				"middle": "oft",
+				"aux": "sind",
+				"pastMiddle": "gestern",
+				"participle": "ausgegangen",
+				"en": "to go out",
+				"hr": "izaći (u grad, navečer)",
+				"lead": "Es ist schön, dass"
+			},
+			{
+				"verb": "mitbringen",
+				"prefix": "mit",
+				"separable": true,
+				"subject": "ich",
+				"finite": "bringe",
+				"middle": "einen Kuchen",
+				"aux": "habe",
+				"pastMiddle": "einen Kuchen",
+				"participle": "mitgebracht",
+				"en": "to bring along",
+				"hr": "donijeti (sa sobom)",
+				"lead": "Ich glaube, dass"
+			},
+			{
+				"verb": "vorstellen",
+				"prefix": "vor",
+				"separable": true,
+				"subject": "du",
+				"finite": "stellst",
+				"middle": "mir deine Freundin",
+				"aux": "hast",
+				"pastMiddle": "mir deine Freundin",
+				"participle": "vorgestellt",
+				"en": "to introduce",
+				"hr": "predstaviti",
+				"lead": "Es ist schön, dass"
+			},
+			{
+				"verb": "aussteigen",
+				"prefix": "aus",
+				"separable": true,
+				"subject": "wir",
+				"finite": "steigen",
+				"middle": "hier",
+				"aux": "sind",
+				"pastMiddle": "hier",
+				"participle": "ausgestiegen",
+				"en": "to get off (a bus, train)",
+				"hr": "izaći (iz vozila)",
+				"lead": "Ich glaube, dass"
+			},
+			{
+				"verb": "einsteigen",
+				"prefix": "ein",
+				"separable": true,
+				"subject": "die Kinder",
+				"finite": "steigen",
+				"middle": "schnell",
+				"aux": "sind",
+				"pastMiddle": "schnell",
+				"participle": "eingestiegen",
+				"en": "to get on (a bus, train)",
+				"hr": "ući (u vozilo)",
+				"lead": "Ich glaube, dass"
+			},
+			{
+				"verb": "umsteigen",
+				"prefix": "um",
+				"separable": true,
+				"subject": "ich",
+				"finite": "steige",
+				"middle": "zweimal",
+				"aux": "bin",
+				"pastMiddle": "zweimal",
+				"participle": "umgestiegen",
+				"en": "to change (trains, buses)",
+				"hr": "presjesti",
+				"lead": "Ich glaube, dass"
+			},
+			{
+				"verb": "abholen",
+				"prefix": "ab",
+				"separable": true,
+				"subject": "ich",
+				"finite": "hole",
+				"middle": "dich vom Bahnhof",
+				"aux": "habe",
+				"pastMiddle": "dich vom Bahnhof",
+				"participle": "abgeholt",
+				"en": "to pick up",
+				"hr": "doći po (nekoga), preuzeti (nešto)",
+				"lead": "Ich glaube, dass"
+			},
+			{
+				"verb": "ausfüllen",
+				"prefix": "aus",
+				"separable": true,
+				"subject": "Sie",
+				"finite": "füllen",
+				"middle": "das Formular",
+				"aux": "haben",
+				"pastMiddle": "das Formular",
+				"participle": "ausgefüllt",
+				"en": "to fill in (a form)",
+				"hr": "ispuniti (obrazac)",
+				"lead": "Es ist wichtig, dass"
+			},
+			{
+				"verb": "anziehen",
+				"prefix": "an",
+				"separable": true,
+				"subject": "ich",
+				"finite": "ziehe",
+				"middle": "meine Jacke",
+				"aux": "habe",
+				"pastMiddle": "meine Jacke",
+				"participle": "angezogen",
+				"en": "to put on (clothes)",
+				"hr": "obući",
+				"lead": "Ich glaube, dass"
+			},
+			{
+				"verb": "aufräumen",
+				"prefix": "auf",
+				"separable": true,
+				"subject": "er",
+				"finite": "räumt",
+				"middle": "sein Zimmer",
+				"aux": "hat",
+				"pastMiddle": "sein Zimmer",
+				"participle": "aufgeräumt",
+				"en": "to tidy up",
+				"hr": "pospremiti",
+				"lead": "Ich glaube, dass"
+			},
+			{
+				"verb": "zuhören",
+				"prefix": "zu",
+				"separable": true,
+				"subject": "die Kinder",
+				"finite": "hören",
+				"middle": "dem Lehrer",
+				"aux": "haben",
+				"pastMiddle": "dem Lehrer",
+				"participle": "zugehört",
+				"en": "to listen (to someone)",
+				"hr": "slušati (nekoga)",
+				"lead": "Ich glaube, dass"
+			},
+			{
+				"verb": "stattfinden",
+				"prefix": "statt",
+				"separable": true,
+				"subject": "das Konzert",
+				"finite": "findet",
+				"middle": "morgen",
+				"aux": "hat",
+				"pastMiddle": "gestern",
+				"participle": "stattgefunden",
+				"en": "to take place",
+				"hr": "održati se",
+				"lead": "Ich glaube, dass"
+			},
+			{
+				"verb": "kennenlernen",
+				"prefix": "kennen",
+				"separable": true,
+				"subject": "ich",
+				"finite": "lerne",
+				"middle": "hier neue Leute",
+				"aux": "habe",
+				"pastMiddle": "viele neue Leute",
+				"participle": "kennengelernt",
+				"en": "to get to know, to meet",
+				"hr": "upoznati",
+				"lead": "Ich hoffe, dass"
+			},
+			{
+				"verb": "teilnehmen",
+				"prefix": "teil",
+				"separable": true,
+				"subject": "sie",
+				"finite": "nimmt",
+				"middle": "morgen am Kurs",
+				"aux": "hat",
+				"pastMiddle": "gestern am Kurs",
+				"participle": "teilgenommen",
+				"en": "to take part",
+				"hr": "sudjelovati",
+				"lead": "Ich glaube, dass"
+			},
+			{
+				"verb": "ausschlafen",
+				"prefix": "aus",
+				"separable": true,
+				"subject": "ich",
+				"finite": "schlafe",
+				"middle": "morgen",
+				"aux": "habe",
+				"pastMiddle": "heute",
+				"participle": "ausgeschlafen",
+				"en": "to sleep in",
+				"hr": "naspavati se",
+				"lead": "Ich hoffe, dass"
+			},
+			{
+				"verb": "einschlafen",
+				"prefix": "ein",
+				"separable": true,
+				"subject": "ich",
+				"finite": "schlafe",
+				"middle": "abends schnell",
+				"aux": "bin",
+				"pastMiddle": "gestern schnell",
+				"participle": "eingeschlafen",
+				"en": "to fall asleep",
+				"hr": "zaspati",
+				"lead": "Ich glaube, dass"
+			},
+			{
+				"verb": "aufwachen",
+				"prefix": "auf",
+				"separable": true,
+				"subject": "ich",
+				"finite": "wache",
+				"middle": "früh",
+				"aux": "bin",
+				"pastMiddle": "heute früh",
+				"participle": "aufgewacht",
+				"en": "to wake up",
+				"hr": "probuditi se",
+				"lead": "Ich hoffe, dass"
+			},
+			{
+				"verb": "umziehen",
+				"prefix": "um",
+				"separable": true,
+				"subject": "wir",
+				"finite": "ziehen",
+				"middle": "nächsten Monat",
+				"aux": "sind",
+				"pastMiddle": "letzten Monat",
+				"participle": "umgezogen",
+				"lead": "Ich glaube, dass",
+				"en": "to move (house)",
+				"hr": "preseliti se"
+			},
+			{
+				"verb": "verstehen",
+				"prefix": "ver",
+				"separable": false,
+				"subject": "ich",
+				"finite": "verstehe",
+				"middle": "dich gut",
+				"aux": "habe",
+				"pastMiddle": "dich gut",
+				"participle": "verstanden",
+				"en": "to understand",
+				"hr": "razumjeti",
+				"lead": "Es ist schön, dass"
+			},
+			{
+				"verb": "besuchen",
+				"prefix": "be",
+				"separable": false,
+				"subject": "wir",
+				"finite": "besuchen",
+				"middle": "am Sonntag unsere Oma",
+				"aux": "haben",
+				"pastMiddle": "am Sonntag unsere Oma",
+				"participle": "besucht",
+				"en": "to visit",
+				"hr": "posjetiti",
+				"lead": "Es ist schön, dass"
+			},
+			{
+				"verb": "bezahlen",
+				"prefix": "be",
+				"separable": false,
+				"subject": "ich",
+				"finite": "bezahle",
+				"middle": "die Rechnung",
+				"aux": "habe",
+				"pastMiddle": "die Rechnung",
+				"participle": "bezahlt",
+				"en": "to pay",
+				"hr": "platiti",
+				"lead": "Es ist klar, dass"
+			},
+			{
+				"verb": "erzählen",
+				"prefix": "er",
+				"separable": false,
+				"subject": "die Oma",
+				"finite": "erzählt",
+				"middle": "eine Geschichte",
+				"aux": "hat",
+				"pastMiddle": "eine Geschichte",
+				"participle": "erzählt",
+				"en": "to tell",
+				"hr": "pričati, ispričati",
+				"lead": "Ich glaube, dass"
+			},
+			{
+				"verb": "vergessen",
+				"prefix": "ver",
+				"separable": false,
+				"subject": "ich",
+				"finite": "vergesse",
+				"middle": "oft meinen Schlüssel",
+				"aux": "habe",
+				"pastMiddle": "meinen Schlüssel",
+				"participle": "vergessen",
+				"en": "to forget",
+				"hr": "zaboraviti",
+				"lead": "Es ist dumm, dass"
+			},
+			{
+				"verb": "bekommen",
+				"prefix": "be",
+				"separable": false,
+				"subject": "er",
+				"finite": "bekommt",
+				"middle": "heute einen Brief",
+				"aux": "hat",
+				"pastMiddle": "einen Brief",
+				"participle": "bekommen",
+				"en": "to get, to receive",
+				"hr": "dobiti",
+				"lead": "Ich glaube, dass"
+			},
+			{
+				"verb": "verkaufen",
+				"prefix": "ver",
+				"separable": false,
+				"subject": "wir",
+				"finite": "verkaufen",
+				"middle": "unser Auto",
+				"aux": "haben",
+				"pastMiddle": "unser Auto",
+				"participle": "verkauft",
+				"en": "to sell",
+				"hr": "prodati",
+				"lead": "Es ist schön, dass"
+			},
+			{
+				"verb": "erklären",
+				"prefix": "er",
+				"separable": false,
+				"subject": "der Lehrer",
+				"finite": "erklärt",
+				"middle": "die Regel",
+				"aux": "hat",
+				"pastMiddle": "die Regel",
+				"participle": "erklärt",
+				"en": "to explain",
+				"hr": "objasniti",
+				"lead": "Ich hoffe, dass"
+			},
+			{
+				"verb": "verlieren",
+				"prefix": "ver",
+				"separable": false,
+				"subject": "er",
+				"finite": "verliert",
+				"middle": "oft seinen Schlüssel",
+				"aux": "hat",
+				"pastMiddle": "seinen Schlüssel",
+				"participle": "verloren",
+				"en": "to lose",
+				"hr": "izgubiti",
+				"lead": "Ich weiß, dass"
+			},
+			{
+				"verb": "erreichen",
+				"prefix": "er",
+				"separable": false,
+				"subject": "wir",
+				"finite": "erreichen",
+				"middle": "den Zug noch",
+				"aux": "haben",
+				"pastMiddle": "den Zug noch",
+				"participle": "erreicht",
+				"en": "to reach, to catch (a train)",
+				"hr": "stići (na), uhvatiti (vlak)",
+				"lead": "Es ist schön, dass"
+			},
+			{
+				"verb": "empfehlen",
+				"prefix": "emp",
+				"separable": false,
+				"subject": "ich",
+				"finite": "empfehle",
+				"middle": "dir das Buch",
+				"aux": "habe",
+				"pastMiddle": "dir das Buch",
+				"participle": "empfohlen",
+				"en": "to recommend",
+				"hr": "preporučiti",
+				"lead": "Es ist klar, dass"
+			},
+			{
+				"verb": "versuchen",
+				"prefix": "ver",
+				"separable": false,
+				"subject": "ich",
+				"finite": "versuche",
+				"middle": "es noch einmal",
+				"aux": "habe",
+				"pastMiddle": "es noch einmal",
+				"participle": "versucht",
+				"lead": "Es ist klar, dass",
+				"en": "to try",
+				"hr": "pokušati"
+			}
+		]
+	},
+	"wordOrder": [
+		{
+			"id": "heute-kino",
+			"level": "A1",
+			"rule": "verb-second",
+			"parts": [
+				"heute",
+				"gehe",
+				"ich",
+				"ins Kino"
+			],
+			"end": ".",
+			"en": "Today I'm going to the cinema.",
+			"hr": "Danas idem u kino."
+		},
+		{
+			"id": "wochenende-grosseltern",
+			"level": "A1",
+			"rule": "verb-second",
+			"parts": [
+				"am Wochenende",
+				"besuchen",
+				"wir",
+				"unsere Großeltern"
+			],
+			"end": ".",
+			"en": "At the weekend we visit our grandparents.",
+			"hr": "Vikendom posjećujemo baku i djeda."
+		},
+		{
+			"id": "morgen-berlin",
+			"level": "A1",
+			"rule": "verb-second",
+			"parts": [
+				"morgen",
+				"fährt",
+				"meine Schwester",
+				"nach Berlin"
+			],
+			"end": ".",
+			"en": "Tomorrow my sister is going to Berlin.",
+			"hr": "Sutra moja sestra putuje u Berlin."
+		},
+		{
+			"id": "morgen-kaffee",
+			"level": "A1",
+			"rule": "verb-second",
+			"parts": [
+				"jeden Morgen",
+				"trinke",
+				"ich",
+				"einen Kaffee"
+			],
+			"end": ".",
+			"en": "Every morning I drink a coffee.",
+			"hr": "Svako jutro popijem kavu."
+		},
+		{
+			"id": "wien-tante",
+			"level": "A1",
+			"rule": "verb-second",
+			"parts": [
+				"in Wien",
+				"wohnt",
+				"meine Tante"
+			],
+			"end": ".",
+			"en": "My aunt lives in Vienna.",
+			"hr": "U Beču živi moja teta."
+		},
+		{
+			"id": "sieben-unterricht",
+			"level": "A1",
+			"rule": "verb-second",
+			"parts": [
+				"um sieben Uhr",
+				"beginnt",
+				"der Unterricht"
+			],
+			"end": ".",
+			"en": "Class starts at seven o'clock.",
+			"hr": "Nastava počinje u sedam sati."
+		},
+		{
+			"id": "wo-wohnst",
+			"level": "A1",
+			"rule": "question",
+			"fixed": 0,
+			"parts": [
+				"wo",
+				"wohnst",
+				"du"
+			],
+			"end": "?",
+			"en": "Where do you live?",
+			"hr": "Gdje živiš?"
+		},
+		{
+			"id": "was-wochenende",
+			"level": "A1",
+			"rule": "question",
+			"fixed": 0,
+			"parts": [
+				"was",
+				"machst",
+				"du",
+				"am Wochenende"
+			],
+			"end": "?",
+			"en": "What are you doing at the weekend?",
+			"hr": "Što radiš za vikend?"
+		},
+		{
+			"id": "wann-zug",
+			"level": "A1",
+			"rule": "question",
+			"fixed": 0,
+			"parts": [
+				"wann",
+				"kommt",
+				"der Zug"
+			],
+			"end": "?",
+			"en": "When does the train arrive?",
+			"hr": "Kada dolazi vlak?"
+		},
+		{
+			"id": "wie-viel-brot",
+			"level": "A1",
+			"rule": "question",
+			"fixed": 0,
+			"parts": [
+				"wie viel",
+				"kostet",
+				"das Brot"
+			],
+			"end": "?",
+			"en": "How much is the bread?",
+			"hr": "Koliko košta kruh?"
+		},
+		{
+			"id": "warum-deutsch",
+			"level": "A1",
+			"rule": "question",
+			"fixed": 0,
+			"parts": [
+				"warum",
+				"lernst",
+				"du",
+				"Deutsch"
+			],
+			"end": "?",
+			"en": "Why are you learning German?",
+			"hr": "Zašto učiš njemački?"
+		},
+		{
+			"id": "hast-zeit",
+			"level": "A1",
+			"rule": "yes-no",
+			"fixed": 0,
+			"parts": [
+				"hast",
+				"du",
+				"morgen",
+				"Zeit"
+			],
+			"end": "?",
+			"en": "Are you free tomorrow?",
+			"hr": "Imaš li sutra vremena?"
+		},
+		{
+			"id": "sprechen-englisch",
+			"level": "A1",
+			"rule": "yes-no",
+			"fixed": 0,
+			"parts": [
+				"sprechen",
+				"Sie",
+				"Englisch"
+			],
+			"end": "?",
+			"en": "Do you speak English?",
+			"hr": "Govorite li engleski?"
+		},
+		{
+			"id": "kommst-spanien",
+			"level": "A1",
+			"rule": "yes-no",
+			"fixed": 0,
+			"parts": [
+				"kommst",
+				"du",
+				"aus Spanien"
+			],
+			"end": "?",
+			"en": "Are you from Spain?",
+			"hr": "Jesi li iz Španjolske?"
+		},
+		{
+			"id": "moechte-tee",
+			"level": "A1",
+			"rule": "modal",
+			"parts": [
+				"ich",
+				"möchte",
+				"einen Tee",
+				"trinken"
+			],
+			"end": ".",
+			"en": "I'd like to drink a cup of tea.",
+			"hr": "Htio bih popiti čaj."
+		},
+		{
+			"id": "muessen-arbeiten",
+			"level": "A1",
+			"rule": "modal",
+			"parts": [
+				"wir",
+				"müssen",
+				"heute",
+				"arbeiten"
+			],
+			"end": ".",
+			"en": "We have to work today.",
+			"hr": "Danas moramo raditi."
+		},
+		{
+			"id": "kannst-helfen",
+			"level": "A1",
+			"rule": "modal",
+			"fixed": 0,
+			"parts": [
+				"kannst",
+				"du",
+				"mir",
+				"helfen"
+			],
+			"end": "?",
+			"en": "Can you help me?",
+			"hr": "Možeš li mi pomoći?"
+		},
+		{
+			"id": "sonntag-schlafen",
+			"level": "A1",
+			"rule": "modal",
+			"parts": [
+				"am Sonntag",
+				"will",
+				"ich",
+				"lange",
+				"schlafen"
+			],
+			"end": ".",
+			"en": "On Sunday I want to sleep in.",
+			"hr": "U nedjelju želim dugo spavati."
+		},
+		{
+			"id": "darfst-rauchen",
+			"level": "A1",
+			"rule": "modal",
+			"parts": [
+				"du",
+				"darfst",
+				"hier",
+				"nicht",
+				"rauchen"
+			],
+			"accept": [
+				[
+					"du",
+					"darfst",
+					"nicht",
+					"hier",
+					"rauchen"
+				]
+			],
+			"end": ".",
+			"en": "You're not allowed to smoke here.",
+			"hr": "Ovdje ne smiješ pušiti."
+		},
+		{
+			"id": "stehe-auf",
+			"level": "A1",
+			"rule": "separable",
+			"parts": [
+				"ich",
+				"stehe",
+				"um sechs Uhr",
+				"auf"
+			],
+			"end": ".",
+			"en": "I get up at six o'clock.",
+			"hr": "Ustajem u šest sati."
+		},
+		{
+			"id": "film-faengt-an",
+			"level": "A1",
+			"rule": "separable",
+			"parts": [
+				"der Film",
+				"fängt",
+				"um acht",
+				"an"
+			],
+			"end": ".",
+			"en": "The film starts at eight.",
+			"hr": "Film počinje u osam."
+		},
+		{
+			"id": "samstag-einkaufen",
+			"level": "A1",
+			"rule": "separable",
+			"parts": [
+				"am Samstag",
+				"kaufen",
+				"wir",
+				"im Supermarkt",
+				"ein"
+			],
+			"end": ".",
+			"en": "On Saturday we do our shopping at the supermarket.",
+			"hr": "U subotu kupujemo u supermarketu."
+		},
+		{
+			"id": "ruf-an",
+			"level": "A1",
+			"rule": "separable",
+			"fixed": 0,
+			"parts": [
+				"ruf",
+				"mich",
+				"morgen",
+				"an"
+			],
+			"end": "!",
+			"en": "Call me tomorrow!",
+			"hr": "Nazovi me sutra!"
+		},
+		{
+			"id": "muss-aufstehen",
+			"level": "A1",
+			"rule": "separable",
+			"parts": [
+				"ich",
+				"muss",
+				"morgen",
+				"früh",
+				"aufstehen"
+			],
+			"end": ".",
+			"en": "I have to get up early tomorrow.",
+			"hr": "Sutra moram rano ustati."
+		},
+		{
+			"id": "film-gesehen",
+			"level": "A2",
+			"rule": "perfect",
+			"parts": [
+				"wir",
+				"haben",
+				"gestern",
+				"einen Film",
+				"gesehen"
+			],
+			"end": ".",
+			"en": "We watched a film yesterday.",
+			"hr": "Jučer smo gledali film."
+		},
+		{
+			"id": "italien-gefahren",
+			"level": "A2",
+			"rule": "perfect",
+			"parts": [
+				"letztes Jahr",
+				"sind",
+				"wir",
+				"nach Italien",
+				"gefahren"
+			],
+			"end": ".",
+			"en": "Last year we went to Italy.",
+			"hr": "Prošle godine putovali smo u Italiju."
+		},
+		{
+			"id": "schon-gegessen",
+			"level": "A2",
+			"rule": "perfect",
+			"fixed": 0,
+			"parts": [
+				"habt",
+				"ihr",
+				"schon",
+				"gegessen"
+			],
+			"end": "?",
+			"en": "Have you eaten yet?",
+			"hr": "Jeste li već jeli?"
+		},
+		{
+			"id": "zug-angekommen",
+			"level": "A2",
+			"rule": "perfect",
+			"parts": [
+				"der Zug",
+				"ist",
+				"pünktlich",
+				"angekommen"
+			],
+			"end": ".",
+			"en": "The train arrived on time.",
+			"hr": "Vlak je stigao na vrijeme."
+		},
+		{
+			"id": "regnet-deshalb",
+			"level": "A2",
+			"rule": "connectors",
+			"parts": [
+				"es",
+				"regnet",
+				",",
+				"deshalb",
+				"bleiben",
+				"wir",
+				"zu Hause"
+			],
+			"end": ".",
+			"en": "It's raining, so we're staying at home.",
+			"hr": "Pada kiša, zato ostajemo kod kuće.",
+			"accept": [
+				[
+					"es",
+					"regnet",
+					",",
+					"wir",
+					"bleiben",
+					"deshalb",
+					"zu Hause"
+				]
+			]
+		},
+		{
+			"id": "zuerst-dann",
+			"level": "A2",
+			"rule": "connectors",
+			"parts": [
+				"zuerst",
+				"frühstücke",
+				"ich",
+				",",
+				"dann",
+				"gehe",
+				"ich",
+				"zur Arbeit"
+			],
+			"end": ".",
+			"en": "First I have breakfast, then I go to work.",
+			"hr": "Prvo doručkujem, zatim idem na posao.",
+			"accept": [
+				[
+					"zuerst",
+					"frühstücke",
+					"ich",
+					",",
+					"ich",
+					"gehe",
+					"dann",
+					"zur Arbeit"
+				]
+			]
+		},
+		{
+			"id": "kaffee-aber-tee",
+			"level": "A2",
+			"rule": "connectors",
+			"parts": [
+				"ich",
+				"trinke",
+				"keinen Kaffee",
+				",",
+				"aber",
+				"ich",
+				"trinke",
+				"Tee"
+			],
+			"end": ".",
+			"en": "I don't drink coffee, but I drink tea.",
+			"hr": "Ne pijem kavu, ali pijem čaj.",
+			"accept": [
+				[
+					"ich",
+					"trinke",
+					"keinen Kaffee",
+					",",
+					"aber",
+					"Tee",
+					"trinke",
+					"ich"
+				]
+			]
+		},
+		{
+			"id": "bett-denn",
+			"level": "A2",
+			"rule": "connectors",
+			"parts": [
+				"wir",
+				"gehen",
+				"ins Bett",
+				",",
+				"denn",
+				"wir",
+				"sind",
+				"müde"
+			],
+			"end": ".",
+			"en": "We're going to bed because we're tired.",
+			"hr": "Idemo spavati jer smo umorni."
+		},
+		{
+			"id": "muede-trotzdem",
+			"level": "A2",
+			"rule": "connectors",
+			"parts": [
+				"wir",
+				"sind",
+				"müde",
+				",",
+				"trotzdem",
+				"gehen",
+				"wir",
+				"zur Arbeit"
+			],
+			"accept": [
+				[
+					"wir",
+					"sind",
+					"müde",
+					",",
+					"wir",
+					"gehen",
+					"trotzdem",
+					"zur Arbeit"
+				]
+			],
+			"end": ".",
+			"en": "We're tired, but we're still going to work.",
+			"hr": "Umorni smo, ali ipak idemo na posao."
+		},
+		{
+			"id": "zu-hause-weil",
+			"level": "A2",
+			"rule": "subordinate",
+			"parts": [
+				"ich",
+				"bleibe",
+				"zu Hause",
+				",",
+				"weil",
+				"es",
+				"regnet"
+			],
+			"end": ".",
+			"en": "I'm staying at home because it's raining.",
+			"hr": "Ostajem kod kuće jer pada kiša.",
+			"accept": [
+				[
+					"ich",
+					"bleibe",
+					",",
+					"weil",
+					"es",
+					"regnet",
+					",",
+					"zu Hause"
+				]
+			]
+		},
+		{
+			"id": "glaube-dass",
+			"level": "A2",
+			"rule": "subordinate",
+			"parts": [
+				"ich",
+				"glaube",
+				",",
+				"dass",
+				"er",
+				"heute",
+				"nicht",
+				"kommt"
+			],
+			"end": ".",
+			"en": "I don't think he's coming today.",
+			"hr": "Mislim da danas ne dolazi.",
+			"accept": [
+				[
+					"ich",
+					"glaube",
+					"nicht",
+					",",
+					"dass",
+					"er",
+					"heute",
+					"kommt"
+				]
+			]
+		},
+		{
+			"id": "weisst-wann",
+			"level": "A2",
+			"rule": "subordinate",
+			"fixed": 0,
+			"parts": [
+				"weißt",
+				"du",
+				",",
+				"wann",
+				"der Bus",
+				"fährt"
+			],
+			"end": "?",
+			"en": "Do you know when the bus leaves?",
+			"hr": "Znaš li kada polazi autobus?"
+		},
+		{
+			"id": "sagt-keine-zeit",
+			"level": "A2",
+			"rule": "subordinate",
+			"parts": [
+				"sie",
+				"sagt",
+				",",
+				"dass",
+				"sie",
+				"keine Zeit",
+				"hat"
+			],
+			"end": ".",
+			"en": "She says she has no time.",
+			"hr": "Kaže da nema vremena."
+		},
+		{
+			"id": "weiss-ob",
+			"level": "A2",
+			"rule": "subordinate",
+			"parts": [
+				"ich",
+				"weiß",
+				"nicht",
+				",",
+				"ob",
+				"er",
+				"zu Hause",
+				"ist"
+			],
+			"end": ".",
+			"en": "I don't know whether he's at home.",
+			"hr": "Ne znam je li kod kuće."
+		},
+		{
+			"id": "sagen-wo",
+			"level": "A2",
+			"rule": "subordinate",
+			"fixed": 0,
+			"parts": [
+				"kannst",
+				"du",
+				"mir",
+				"sagen",
+				",",
+				"wo",
+				"der Bahnhof",
+				"ist"
+			],
+			"end": "?",
+			"en": "Can you tell me where the station is?",
+			"hr": "Možeš li mi reći gdje je kolodvor?"
+		},
+		{
+			"id": "wenn-sonne",
+			"level": "A2",
+			"rule": "subordinate",
+			"parts": [
+				"wir",
+				"gehen",
+				"spazieren",
+				",",
+				"wenn",
+				"die Sonne",
+				"scheint"
+			],
+			"end": ".",
+			"en": "We go for a walk when the sun is shining.",
+			"hr": "Idemo u šetnju kad sunce sja.",
+			"accept": [
+				[
+					"wir",
+					"gehen",
+					",",
+					"wenn",
+					"die Sonne",
+					"scheint",
+					",",
+					"spazieren"
+				]
+			]
+		},
+		{
+			"id": "berlin-arbeiten-moechte",
+			"level": "B1",
+			"rule": "subordinate",
+			"parts": [
+				"er",
+				"lernt",
+				"Deutsch",
+				",",
+				"weil",
+				"er",
+				"in Berlin",
+				"arbeiten",
+				"möchte"
+			],
+			"end": ".",
+			"en": "He's learning German because he'd like to work in Berlin.",
+			"hr": "Uči njemački jer želi raditi u Berlinu."
+		},
+		{
+			"id": "muede-geschlafen",
+			"level": "B1",
+			"rule": "subordinate",
+			"parts": [
+				"wir",
+				"sind",
+				"müde",
+				",",
+				"weil",
+				"wir",
+				"schlecht",
+				"geschlafen",
+				"haben"
+			],
+			"end": ".",
+			"en": "We're tired because we slept badly.",
+			"hr": "Umorni smo jer smo loše spavali."
+		},
+		{
+			"id": "damit-verstehst",
+			"level": "B1",
+			"rule": "subordinate",
+			"parts": [
+				"ich",
+				"spreche",
+				"langsam",
+				",",
+				"damit",
+				"du",
+				"mich",
+				"verstehst"
+			],
+			"end": ".",
+			"en": "I'm speaking slowly so that you understand me.",
+			"hr": "Govorim polako da me razumiješ."
+		},
+		{
+			"id": "wenn-zeit",
+			"level": "B1",
+			"rule": "clause-first",
+			"parts": [
+				"wenn",
+				"ich",
+				"Zeit",
+				"habe",
+				",",
+				"komme",
+				"ich",
+				"vorbei"
+			],
+			"end": ".",
+			"en": "If I have time, I'll drop by.",
+			"hr": "Ako imam vremena, svratit ću."
+		},
+		{
+			"id": "weil-regnet",
+			"level": "B1",
+			"rule": "clause-first",
+			"parts": [
+				"weil",
+				"es",
+				"regnet",
+				",",
+				"bleiben",
+				"wir",
+				"zu Hause"
+			],
+			"end": ".",
+			"en": "Because it's raining, we're staying at home.",
+			"hr": "Budući da pada kiša, ostajemo kod kuće."
+		},
+		{
+			"id": "als-kinder",
+			"level": "B1",
+			"rule": "clause-first",
+			"parts": [
+				"als",
+				"wir",
+				"Kinder",
+				"waren",
+				",",
+				"wohnten",
+				"wir",
+				"in Graz"
+			],
+			"end": ".",
+			"en": "When we were children, we lived in Graz.",
+			"hr": "Kad smo bili djeca, živjeli smo u Grazu."
+		},
+		{
+			"id": "nachdem-gegessen",
+			"level": "B1",
+			"rule": "clause-first",
+			"parts": [
+				"nachdem",
+				"wir",
+				"gegessen",
+				"hatten",
+				",",
+				"gingen",
+				"wir",
+				"spazieren"
+			],
+			"end": ".",
+			"en": "After we had eaten, we went for a walk.",
+			"hr": "Nakon što smo jeli, otišli smo u šetnju."
+		},
+		{
+			"id": "obwohl-regnet",
+			"level": "B1",
+			"rule": "clause-first",
+			"parts": [
+				"obwohl",
+				"es",
+				"regnet",
+				",",
+				"gehen",
+				"wir",
+				"spazieren"
+			],
+			"end": ".",
+			"en": "Although it's raining, we're going for a walk.",
+			"hr": "Iako pada kiša, idemo u šetnju."
+		},
+		{
+			"id": "um-zu-arbeiten",
+			"level": "B1",
+			"rule": "zu-infinitive",
+			"parts": [
+				"wir",
+				"lernen",
+				"Deutsch",
+				",",
+				"um",
+				"in Österreich",
+				"zu",
+				"arbeiten"
+			],
+			"end": ".",
+			"en": "We're learning German in order to work in Austria.",
+			"hr": "Učimo njemački da bismo radili u Austriji."
+		},
+		{
+			"id": "schwer-aufzustehen",
+			"level": "B1",
+			"rule": "zu-infinitive",
+			"parts": [
+				"es",
+				"ist",
+				"schwer",
+				",",
+				"früh",
+				"aufzustehen"
+			],
+			"end": ".",
+			"en": "It's hard to get up early.",
+			"hr": "Teško je rano ustati."
+		},
+		{
+			"id": "keine-lust-kochen",
+			"level": "B1",
+			"rule": "zu-infinitive",
+			"parts": [
+				"ich",
+				"habe",
+				"keine Lust",
+				",",
+				"heute",
+				"zu",
+				"kochen"
+			],
+			"end": ".",
+			"en": "I don't feel like cooking today.",
+			"hr": "Nemam volje danas kuhati.",
+			"accept": [
+				[
+					"ich",
+					"habe",
+					"heute",
+					"keine Lust",
+					",",
+					"zu",
+					"kochen"
+				]
+			]
+		},
+		{
+			"id": "mann-neben-uns",
+			"level": "B1",
+			"rule": "relative",
+			"parts": [
+				"das",
+				"ist",
+				"der Mann",
+				",",
+				"der",
+				"neben uns",
+				"wohnt"
+			],
+			"end": ".",
+			"en": "That's the man who lives next door to us.",
+			"hr": "To je čovjek koji živi pokraj nas."
+		},
+		{
+			"id": "buch-spannend",
+			"level": "B1",
+			"rule": "relative",
+			"parts": [
+				"das Buch",
+				",",
+				"das",
+				"ich",
+				"lese",
+				",",
+				"ist",
+				"spannend"
+			],
+			"end": ".",
+			"en": "The book I'm reading is exciting.",
+			"hr": "Knjiga koju čitam napeta je.",
+			"accept": [
+				[
+					"das Buch",
+					"ist",
+					"spannend",
+					",",
+					"das",
+					"ich",
+					"lese"
+				]
+			]
+		},
+		{
+			"id": "frau-lehrerin",
+			"level": "B1",
+			"rule": "relative",
+			"parts": [
+				"die Frau",
+				",",
+				"mit der",
+				"ich",
+				"spreche",
+				",",
+				"ist",
+				"meine Lehrerin"
+			],
+			"end": ".",
+			"en": "The woman I'm talking to is my teacher.",
+			"hr": "Žena s kojom razgovaram moja je profesorica.",
+			"accept": [
+				[
+					"die Frau",
+					"ist",
+					"meine Lehrerin",
+					",",
+					"mit der",
+					"ich",
+					"spreche"
+				]
+			]
+		},
+		{
+			"id": "freundin-der",
+			"level": "B1",
+			"rule": "relative",
+			"parts": [
+				"das",
+				"ist",
+				"die Freundin",
+				",",
+				"der",
+				"ich",
+				"das Buch",
+				"gebe"
+			],
+			"end": ".",
+			"en": "That's the friend I'm giving the book to.",
+			"hr": "To je prijateljica kojoj dajem knjigu."
+		}
+	],
+	"pluralOnly": [
+		"Eltern",
+		"Ferien",
+		"Geschwister",
+		"Leute"
+	]
+}

@@ -864,6 +864,7 @@ export interface ApiAnswers {
 	'POST /api/entries/{id}/mnemonic': MnemonicAnswer;
 	'GET /api/entries/{id}/origin': OriginAnswer;
 	'GET /api/entries/{id}/pitch': PitchAnswer;
+	'GET /api/entries/{id}/sayings': EntrySayingsAnswer;
 	'POST /api/entries/{id}/sentences': Sentence;
 	'DELETE /api/entries/{id}/sentences/{sentenceId}': void;
 	'PUT /api/entries/{id}/sentences/{sentenceId}/translation': Sentence;
@@ -1218,6 +1219,10 @@ export interface ApiAnswers {
 	'GET /api/origin-packs': OriginPackBody[];
 	'GET /api/packages': DatapkgCatalogue;
 	'GET /api/people/{id}': PersonAnswer;
+	'GET /api/phrasebooks': {
+		packs: PhrasebookPackBody[];
+	};
+	'GET /api/phrasebooks/{id}': PhrasebookBody;
 	'GET /api/pitch-packs': PitchPackBody[];
 	'GET /api/problem-reports': {
 		reports: OwnReport[];
@@ -1277,6 +1282,8 @@ export interface ApiAnswers {
 		warnings: Warning[];
 	};
 	'POST /api/safety/warnings/{id}/seen': void;
+	'GET /api/saying-packs': SayingPackBody[];
+	'GET /api/sayings': SayingsPage;
 	'GET /api/schemes': Scheme[];
 	'GET /api/schemes/{id}/entries': EntryBase[];
 	'GET /api/search': SearchHit[];
@@ -3707,6 +3714,10 @@ export interface EntryResponse {
 	grammar: WordLesson[];
 }
 
+export interface EntrySayingsAnswer {
+	sayings: SayingBody[];
+}
+
 export interface EventBatch {
 	events: StudyEvent[];
 }
@@ -4176,7 +4187,15 @@ export interface GradedEntry {
 	chapters: number;
 	names: string[];
 	glosses: Gloss[];
+	questions: GradedQuestion[][];
 	humanReviewed: boolean;
+}
+
+export interface GradedQuestion {
+	question: string;
+	meaning: string;
+	options: Option[];
+	answer: number;
 }
 
 export interface GradedRef {
@@ -5065,6 +5084,11 @@ export interface OffsiteView {
 	runs: RunRecord[];
 }
 
+export interface Option {
+	text: string;
+	meaning: string;
+}
+
 export interface OriginAnswer {
 	origin: OriginBody | null;
 }
@@ -5285,6 +5309,43 @@ export interface PersonSpent {
 	name: string;
 	spent: Spent;
 	limits: Effective;
+}
+
+export interface Phrase {
+	text: string;
+	reading: string;
+	translation: Record<string, string>;
+	note?: Record<string, string>;
+	hear?: boolean;
+}
+
+export interface PhrasebookBody {
+	packId: string;
+	name: string;
+	version: string;
+	language: string;
+	license: string;
+	attribution: string;
+	notice: string;
+	hash: string;
+	mark: string;
+	translations: string[];
+	phrases: number;
+	situations: Situation[];
+}
+
+export interface PhrasebookPackBody {
+	packId: string;
+	name: string;
+	version: string;
+	language: string;
+	license: string;
+	attribution: string;
+	notice: string;
+	hash: string;
+	mark: string;
+	translations: string[];
+	phrases: number;
 }
 
 export interface PictureJSON {
@@ -5793,6 +5854,60 @@ export interface SafetyTarget {
 	id: number;
 }
 
+export interface SayingBody {
+	id: string;
+	text: string;
+	variants: string[];
+	reading: string;
+	kind: string;
+	literal: string;
+	meanings: string[];
+	examples: SayingsExample[];
+	origin: string;
+	rude: boolean;
+	entryId: number | null;
+	characters: SayingChar[];
+	source: SayingSource;
+}
+
+export interface SayingChar {
+	char: string;
+	entryId: number | null;
+	gloss: string;
+}
+
+export interface SayingKind {
+	kind: string;
+	count: number;
+}
+
+export interface SayingPackBody {
+	packId: string;
+	name: string;
+	version: string;
+	language: string;
+	license: string;
+	attribution: string;
+	notice: string;
+}
+
+export interface SayingSource {
+	packId: string;
+	name: string;
+	license: string;
+}
+
+export interface SayingsExample {
+	text: string;
+	translation?: string;
+}
+
+export interface SayingsPage {
+	total: number;
+	kinds: SayingKind[];
+	sayings: SayingBody[];
+}
+
 export interface Scheme {
 	id: number;
 	packId: string;
@@ -6181,6 +6296,12 @@ export interface SharednotesGroupRef {
 export interface SharednotesPerson {
 	userId: number;
 	username: string;
+}
+
+export interface Situation {
+	id: string;
+	tip?: Record<string, string>;
+	phrases: Phrase[];
 }
 
 export interface SkippedRow {

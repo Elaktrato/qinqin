@@ -182,6 +182,25 @@ out. The families come from English Wiktionary's etymologies and "Derived terms"
 surprise (*Zeitung* sits in the family of *Zeit*, which is right, if not obvious). The section needs a connection and a
 signed-in account, and shows nothing when the server has no word family pack for the language.
 
+
+### Sayings
+
+The entry page lists the **sayings and idioms** that use the word: *蛇* shows *画蛇添足* and *打草惊蛇*, *Kind* shows
+*das Kind mit dem Bade ausschütten*. Three show at first and up to twelve behind **Show n more**, each with its
+reading, kind, literal meaning (or, for a chengyu or yojijukugo, its characters' meanings) and meanings, with a link to
+**All sayings and idioms**. In Chinese and Japanese a saying counts when it holds the characters (a Japanese word
+written only in kana lists none); in Korean when a word of it starts with the word (*말* finds *말이 씨가 된다*);
+elsewhere when it has the word as a whole word.
+
+The **Sayings and idioms** page (linked under the dictionary search, `/sayings`) lists the workspace language's
+sayings, the most notable first: Chinese chengyu, Japanese yojijukugo, proverbs and idioms. A search finds a saying by
+its words, reading or meaning, also typed without tone marks or accents (*hua she* finds *huàshétiānzú*); a tab per kind narrows the list. Each saying shows its reading, what it says word for
+word, what it means, examples with their translation and, folded, where it comes from; one with a dictionary entry
+links it and can be added to a deck. Rude sayings are labelled and come last. The sayings come from English
+Wiktionary (the saying packs, [Data and licences](Data-and-licences#sayings-and-idioms-wiktionary)). Both need a
+connection: the entry section shows nothing offline or when the server has no saying pack for the language, and the
+page says there are no sayings for the language yet and that an administrator can install a pack.
+
 ### Words that go together
 
 For Chinese, Japanese and German words the entry page shows **Words that go together**: the word's typical phrases,

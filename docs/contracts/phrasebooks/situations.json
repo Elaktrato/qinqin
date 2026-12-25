@@ -1,0 +1,21 @@
+{
+ "version": 1,
+ "rule": "phrasebooks/situations",
+ "note": "The situations a phrasebook may hold, in the order the app shows them (README, The pack). The app names each in the interface language (catalogue keys courses.phrasebook.situation.<id>).",
+ "situations": [
+  "essentials",
+  "transport",
+  "directions",
+  "hotel",
+  "eating",
+  "diet",
+  "shopping",
+  "sightseeing",
+  "smalltalk",
+  "pharmacy",
+  "doctor",
+  "emergency",
+  "phone",
+  "problems"
+ ]
+}

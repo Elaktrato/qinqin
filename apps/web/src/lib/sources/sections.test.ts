@@ -43,6 +43,7 @@ import {
 	glyphFormsSection,
 	pitchSection,
 	familiesSection,
+	sayingsSection,
 	collocationsSection,
 	packTable,
 	featureCredits,
@@ -280,7 +281,7 @@ describe('featureCredits', () => {
 		expect(result[1].credits.map((credit) => credit.name)).toEqual(['qinqin script charts']);
 		// The counters table and the measure-word corrections of the Practice drills (#179), the look-alike sets (#228),
 		// the Russian grammar drills' data (#722), the Portuguese ones' (#746), the Spanish ones' (#207), the Malay ones'
-		// and the Korean ones' (#209).
+		// the Korean ones' (#209) and the German ones'.
 		expect(result[2].credits.map((credit) => credit.name)).toEqual([
 			'qinqin counters and measure words',
 			'qinqin look-alike sets',
@@ -289,7 +290,9 @@ describe('featureCredits', () => {
 			'qinqin Spanish grammar drills',
 			'qinqin Malay grammar drills',
 			'qinqin Korean grammar drills',
-			'qinqin sound pairs'
+			'qinqin German grammar drills',
+			'qinqin sound pairs',
+			'qinqin similar words'
 		]);
 	});
 });
@@ -778,6 +781,29 @@ describe('collocationsSection', () => {
 			['Japanese words that go together (JMdict)', 'ja', '2026-12-25', 'CC BY-SA 4.0', 'EDRDG']
 		]);
 		expect(s.table.notes[0].id).toBe('note-collocations-0');
+	});
+});
+
+describe('sayingsSection', () => {
+	const pack = {
+		packId: 'zh-sayings',
+		name: 'Chinese sayings and idioms (Wiktionary)',
+		version: '2026-12-25',
+		language: 'zh',
+		license: 'CC BY-SA 4.0',
+		attribution: 'English Wiktionary contributors',
+		notice: 'Chengyu and proverbs from [English Wiktionary](https://en.wiktionary.org).'
+	};
+	it('is hidden without packs and without an error, and shown on an error', () => {
+		expect(sayingsSection([], '').show).toBe(false);
+		expect(sayingsSection([], 'Could not load.').show).toBe(true);
+	});
+	it("shows each pack's credits and its notice", () => {
+		const s = sayingsSection([pack], '');
+		expect(s.table.rows.map((r) => [r.name, r.language, r.license])).toEqual([
+			['Chinese sayings and idioms (Wiktionary)', 'zh', 'CC BY-SA 4.0']
+		]);
+		expect(s.table.notes[0].id).toBe('note-sayings-0');
 	});
 });
 

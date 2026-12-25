@@ -49,6 +49,8 @@ export const PACK_TYPE_LABELS: Readonly<Record<PackType, string>> = labelRecord(
 	decks: 'packs.type.decks',
 	exam: 'packs.type.exam',
 	families: 'packs.type.families',
+	phrasebook: 'packs.type.phrasebook',
+	sayings: 'packs.type.sayings',
 	collocations: 'packs.type.collocations'
 });
 
@@ -75,6 +77,8 @@ const TYPE_ORDER: PackType[] = [
 	'decks',
 	'exam',
 	'families',
+	'phrasebook',
+	'sayings',
 	'collocations'
 ];
 
@@ -195,6 +199,8 @@ const UNINSTALL: Record<PackType, MessageKey> = {
 	decks: 'packs.uninstall.decks',
 	exam: 'packs.uninstall.exam',
 	families: 'packs.uninstall.families',
+	phrasebook: 'packs.uninstall.phrasebook',
+	sayings: 'packs.uninstall.sayings',
 	collocations: 'packs.uninstall.collocations'
 };
 

@@ -76,6 +76,16 @@ const (
 	// package: the server walks the links when an entry's families are asked
 	// for.
 	TypeFamilies = "families"
+	// TypePhrasebook is a phrasebook pack: useful sentences of one study
+	// language by situation, with readings and translations
+	// (phrasebook.json, docs/contracts/phrasebooks/). It builds no data
+	// package: the app reads the whole phrasebook and keeps it offline.
+	TypePhrasebook = "phrasebook"
+
+	// TypeSayings is a saying pack: a language's sayings and idioms with
+	// their meanings (sayings.jsonl, docs/contracts/sayings/). It builds no
+	// data package: the server lists them when they are asked for.
+	TypeSayings = "sayings"
 	// TypeCollocations is a collocation pack: a word's typical partners in
 	// short phrases (collocations.tsv, docs/contracts/collocations/). It
 	// builds no data package: the server reads it when an entry's
@@ -179,6 +189,8 @@ var All = []Descriptor{
 	{Type: TypeDecks, Registry: "deck_packs", Languages: One, Uploadable: true, Format: FormatDecksJSON},
 	{Type: TypeExam, Registry: "exam_packs", Languages: One, Uploadable: true, Format: FormatExamJSON},
 	{Type: TypeFamilies, Registry: "family_packs", Languages: One, Uploadable: true, Format: FormatFamiliesTSV},
+	{Type: TypePhrasebook, Registry: "phrasebook_packs", Languages: One, Uploadable: true, Format: FormatPhrasebookJSON},
+	{Type: TypeSayings, Registry: "saying_packs", Languages: One, Uploadable: true, Format: FormatSayingsJSONL},
 	{Type: TypeCollocations, Registry: "collocation_packs", Languages: One, Uploadable: true, Format: FormatCollocationsTSV},
 }
 

@@ -45,6 +45,10 @@ func (s *dictAPI) routes() []route {
 		{"GET /api/entries/{id}/glyph-forms", s.handleEntryGlyphForms, accUser, nil, noTok, ownServer},
 		// The word families: signed in, like the word map's compounds; no tokens.
 		{"GET /api/entries/{id}/families", s.handleEntryFamilies, accUser, nil, noTok, ownServer},
+		// The sayings that use the entry's word: signed in, like the word families; no tokens.
+		{"GET /api/entries/{id}/sayings", s.handleEntrySayings, accUser, nil, noTok, ownServer},
+		// The sayings and idioms page: a language's sayings; signed in, no tokens.
+		{"GET /api/sayings", s.handleListSayings, accUser, nil, noTok, ownServer},
 		// The words that go together: signed in, like the word families; no tokens.
 		{"GET /api/entries/{id}/collocations", s.handleEntryCollocations, accUser, nil, noTok, ownServer},
 		// The pitch accent of an entry's readings (#182): signed in, like the origin. A read token
@@ -99,6 +103,7 @@ func (s *dictAPI) routes() []route {
 		{"GET /api/pitch-packs", s.handleListPitchPacks, accPublic, nil, noTok, ownServer},
 		// The word family packs' credits (the Sources page): public, like the pitch packs'.
 		{"GET /api/family-packs", s.handleListFamilyPacks, accPublic, nil, noTok, ownServer},
+		{"GET /api/saying-packs", s.handleListSayingPacks, accPublic, nil, noTok, ownServer},
 		{"GET /api/collocation-packs", s.handleListCollocationPacks, accPublic, nil, noTok, ownServer},
 		{"GET /api/frequency-packs/{id}/top", s.handleFrequencyTop, accUser, nil, noTok, ownServer},
 		// Deck packs (#726): the ready-made theme decks; the list is public (credits), the words signed in.
@@ -108,6 +113,9 @@ func (s *dictAPI) routes() []route {
 		{"GET /api/exam-packs", s.handleListExamPacks, accPublic, nil, noTok, ownServer},
 		{"GET /api/exam-packs/{id}", s.handleExamPack, accUser, nil, noTok, ownServer},
 		{"POST /api/exam-packs/words", s.handleExamWords, accUser, nil, noTok, ownServer},
+		// Phrasebooks: phrases by situation; the list is public (credits), the phrases signed in.
+		{"GET /api/phrasebooks", s.handleListPhrasebooks, accPublic, nil, noTok, ownServer},
+		{"GET /api/phrasebooks/{id}", s.handlePhrasebook, accUser, nil, noTok, ownServer},
 		{"GET /api/grammar", s.handleListGrammar, accPublic, nil, tokReadGlobal, ownServer},
 		{"GET /api/grammar/{pack}/{lesson}", s.handleGrammarLesson, accUser, nil, tokReadGlobal, ownServer},
 		{"GET /api/audio/entries/{id}", s.handleAudioEntry, accUser, nil, tokReadAny, ownServer},

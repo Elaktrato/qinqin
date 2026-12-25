@@ -1,8 +1,10 @@
 // Package exampacks stores exam packs (#659): a collection of practice-exam questions for one level of one
-// language (ja-exam-n1 to ja-exam-n5: JLPT N1 to N5, zh-exam-hsk1 to zh-exam-hsk6: HSK 1 to 6), each tagged with its section, question type and the word or grammar lesson it
-// tests, and the paper the level's exam follows (minutes, items per question type). The pack's exam.json is stored
-// as imported, like a deck pack; an exam is drawn from it when one is started. A reading text and its questions are
-// one item, so they are always drawn together. Format: docs/contracts/exam-packs/README.md.
+// language (ja-exam-n1 to ja-exam-n5: JLPT N1 to N5, zh-exam-hsk1 to zh-exam-hsk6: HSK 1 to 6, de-exam-a1 and
+// de-exam-a2: CEFR A1 and A2, ko-exam-topik1: the reading part of TOPIK I), each tagged with its section, question
+// type and the word or grammar lesson it tests, and the paper the level's exam follows (minutes, items per question
+// type). The pack's exam.json is stored as imported, like a deck pack; an exam is drawn from it when one is started. A
+// reading text and its questions are one item, so they are always drawn together. Format:
+// docs/contracts/exam-packs/README.md.
 package exampacks
 
 import (
@@ -53,6 +55,9 @@ const (
 const (
 	ScoringJLPT = "jlpt"
 	ScoringHSK  = "hsk"
+	ScoringCEFR = "cefr"
+	// ScoringTOPIK: a reading paper scored 0–100 that estimates the TOPIK level reached (TOPIK I: 1–2, TOPIK II: 3–6).
+	ScoringTOPIK = "topik"
 )
 
 // Shape is how a question type's items are written.
@@ -118,7 +123,17 @@ var Types = []QuestionType{
 	{ID: "passage-sentences", Section: SectionReading, Shape: ShapeBankBlanks, MinTexts: 1},
 	{ID: "cloze", Section: SectionReading, Shape: ShapeBlanks, MinTexts: 1},
 	{ID: "paragraph-order", Section: SectionReading, Shape: ShapeBankOrder},
+	{ID: "match-texts", Section: SectionReading, Shape: ShapeBank},
 	{ID: "write-character", Section: SectionWriting, Shape: ShapePinyin},
+	// The TOPIK types (reading only; the paper sets their order).
+	{ID: "topic", Section: SectionReading, Shape: ShapeText, MinTexts: 1},
+	{ID: "blank", Section: SectionReading, Shape: ShapeGap},
+	{ID: "similar-meaning", Section: SectionReading, Shape: ShapeUnderline},
+	{ID: "main-idea", Section: SectionReading, Shape: ShapeText, MinTexts: 1},
+	{ID: "sentence-sequence", Section: SectionReading, Shape: ShapeText, MinTexts: 1},
+	{ID: "insert-sentence", Section: SectionReading, Shape: ShapeText, MinTexts: 1},
+	{ID: "headline", Section: SectionReading, Shape: ShapeText, MinTexts: 1},
+	{ID: "cloze-long", Section: SectionReading, Shape: ShapeBlanks, MinTexts: 1},
 }
 
 // TypeOf returns the question type id.
@@ -229,7 +244,7 @@ type PaperType struct {
 }
 
 // Paper is the exam a level follows: the full exam's and the short exam's minutes, its question types in order, how
-// it is scored ("jlpt", the default when absent, or "hsk") and how many choices its questions offer (4, the default
+// it is scored ("jlpt", the default when absent, "hsk", "cefr" or "topik") and how many choices its questions offer (4, the default
 // when absent, or 3; a sentence-order question always has 4). Absent and empty differ: an empty value is refused.
 type Paper struct {
 	Scoring      *string     `json:"scoring,omitempty"`
@@ -345,8 +360,8 @@ func (p Paper) check(language string) error {
 	if p.Minutes < 1 || p.Minutes > 300 || p.ShortMinutes < 1 || p.ShortMinutes > p.Minutes {
 		return fmt.Errorf("minutes %d and short %d: want 1 to 300, the short exam no longer", p.Minutes, p.ShortMinutes)
 	}
-	if s := p.ScoringOf(); s != ScoringJLPT && s != ScoringHSK {
-		return fmt.Errorf("scoring %q, want jlpt or hsk", s)
+	if s := p.ScoringOf(); s != ScoringJLPT && s != ScoringHSK && s != ScoringCEFR && s != ScoringTOPIK {
+		return fmt.Errorf("scoring %q, want jlpt, hsk, cefr or topik", s)
 	}
 	if c := p.ChoicesOf(); c != 3 && c != 4 {
 		return fmt.Errorf("choices %d, want 3 or 4", c)
@@ -364,9 +379,12 @@ func (p Paper) check(language string) error {
 		if !ok {
 			return fmt.Errorf("unknown question type %q", pt.Type)
 		}
-		// The HSK scores reading and writing, the JLPT language knowledge and reading: no other section is scored.
+		// The HSK scores reading and writing, the JLPT language knowledge and reading, a CEFR paper vocabulary,
+		// grammar and reading, the TOPIK practice exam reading only (its writing is free writing): no other section is
+		// scored.
 		hskSection := t.Section == SectionReading || t.Section == SectionWriting
-		if p.ScoringOf() == ScoringHSK && !hskSection || p.ScoringOf() == ScoringJLPT && t.Section == SectionWriting {
+		if p.ScoringOf() == ScoringHSK && !hskSection || p.ScoringOf() != ScoringHSK && t.Section == SectionWriting ||
+			p.ScoringOf() == ScoringTOPIK && t.Section != SectionReading {
 			return fmt.Errorf("%s: a %s paper has no %s section", pt.Type, p.ScoringOf(), t.Section)
 		}
 		if sectionOrder[t.Section] < last {

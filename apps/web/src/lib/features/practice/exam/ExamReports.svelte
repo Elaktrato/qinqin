@@ -6,7 +6,7 @@
 	import { practiceHref } from '../route';
 	import { minutesOf, reportDate } from './dates';
 	import type { ExamHistory } from './exam';
-	import { examTitle, levelLabel } from './labels';
+	import { examTitle, levelLabel, scoreValue } from './labels';
 	import { scoreExam, wholeExam } from './report';
 
 	let { history }: { history: ExamHistory } = $props();
@@ -86,7 +86,16 @@
 						average={latestWhole.passMark}
 					/>
 					<p class="note">
-						{t('practice.exam.reports.trendNote', { mark: latestWhole.passMark, max: latestWhole.max })}
+						{latestWhole.scoring === 'topik'
+							? t('practice.exam.reports.trendNoteTopik', {
+									level: latestWhole.topikMarks[0].level,
+									mark: latestWhole.passMark,
+									max: latestWhole.max
+								})
+							: t('practice.exam.reports.trendNote', {
+									mark: latestWhole.passMark,
+									max: latestWhole.max
+								})}
 					</p>
 				</Section>
 			{/if}
@@ -107,9 +116,7 @@
 								questions: s.questions,
 								minutes: minutesOf(r.seconds)
 							})}
-							value={s.passed
-								? t('practice.exam.score.valuePass', { score: s.total, max: s.max })
-								: t('practice.exam.score.value', { score: s.total, max: s.max })}
+							value={scoreValue(s)}
 							tone={s.passed ? 'good' : 'muted'}
 						/>
 					</li>

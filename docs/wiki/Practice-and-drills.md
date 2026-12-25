@@ -5,11 +5,13 @@ flashcards. The drills of v0.9.0 are the conjugation trainer (Japanese verbs and
 and counters, tone pairs (Mandarin) and look-alike characters. Practice shows in the navigation once a drill applies
 to your workspace's language (today: Chinese, with tone pairs, hear the tones, measure words and look-alike characters,
 Japanese, with conjugation, counters, counter readings, hear the pitch and look-alike characters, German, with
-[der, die or das](#der-die-or-das-german), [conjugation](#conjugation-in-german-spanish-portuguese-russian-and-lithuanian) and translation, Russian, with
+[der, die or das](#der-die-or-das-german), [cases, plurals, adjective endings, separable verbs and word order](#german-grammar-drills), [conjugation](#conjugation-in-german-spanish-portuguese-russian-and-lithuanian) and translation, Russian, with
 [noun gender, aspect pairs and case endings](#russian-grammar-drills), conjugation and translation, Portuguese, with [noun gender, plurals and verb forms](#portuguese-grammar-drills), conjugation and translation, Spanish, with
 [noun gender, plurals and verb forms](#spanish-grammar-drills), conjugation and translation, Lithuanian with conjugation and translation, Malay, with [verb prefixes and counting words](#malay-grammar-drills) and translation, Korean, with [particles, polite forms and numbers](#korean-drills), [conjugation](#conjugation-in-korean) and translation, and Chinese, Japanese, German, Spanish, Korean, Russian, Portuguese, Lithuanian and Malay
 with [sentence dictation](#sentence-dictation), and Korean, German, Russian, Spanish, Portuguese and Japanese with
-[sound pairs](#sound-pairs), and Chinese, Japanese and German with [words that go together](#words-that-go-together)); until then `/practice` says "No drills for this language yet".
+[sound pairs](#sound-pairs), and Chinese, Japanese, German, Spanish, Portuguese, Russian, Korean, English,
+Lithuanian and Malay with [similar words](#similar-words), and Chinese, Japanese and German with
+[words that go together](#words-that-go-together)); until then `/practice` says "No drills for this language yet".
 
 ## How it works
 
@@ -87,6 +89,23 @@ hear a contrast depends on that voice: a device voice that reads by spelling rul
 is asked only of Spain's Spanish (a Latin American workspace, es-419, leaves it out), and it
 needs a voice from Spain and the Portuguese sets a European one: a Latin American or Brazilian voice blurs them.
 Lithuanian and Malay have no sound pairs yet.
+
+## Similar words
+
+**Similar words** is for words with a similar meaning that are easy to mix up: Chinese 知道 · 认识, Japanese
+知る · 分かる, German *wissen · kennen*, Spanish *ser · estar*, Russian *знать · уметь · мочь*, English *say · tell* and
+about a hundred more groups in Chinese, Japanese, German, Spanish, Portuguese, Russian, Korean, English, Lithuanian and
+Malay. A sentence shows with a gap and its translation, and you pick the word that fits among the group's two to four
+words. Then the sentence is filled in (with a play button) and the group is shown side by side: each word's meaning, a
+short note on when to use which and one example sentence per word. Each group has its own schedule, so a pair you get
+wrong comes back sooner, and every answer asks the group's next sentence.
+
+The groups are the project's own lists, not your decks, so the drill is there from your first day. The notes and
+translations are in English; German is also explained in Croatian, and the English sentences are translated into
+German and Croatian. A traditional Chinese workspace reads the words and sentences in traditional characters.
+
+A word's page shows the same comparison under **Similar words** when the word is in a group, with its other words
+linked and a button to the drill.
 
 ## The conjugation drill
 
@@ -289,6 +308,39 @@ names an article (the German dictionary's "das Haus, die Häuser" line). Each no
   Again, and the noun goes into the [mistake notebook](Mistake-notebook).
 - With [gender colours](Settings-tour#reading-aids) on, the answer shows the noun in its gender's colour.
 
+## German grammar drills
+
+Five drills for a German workspace. **Cases** and **Plurals** use the nouns of your cards; **Adjective endings**,
+**Separable verbs** and **Word order** use sentences written for the app, so they work from your first day. Each
+question is an item with its own schedule; a right answer is Good, a wrong one Again, and missed items go into the
+[mistake notebook](Mistake-notebook).
+
+- **Cases** puts a noun you study in a short sentence with a gap for its article (Es geht um ___ Hund., Was ist mit
+  ___ Hund los?, Ich bin wegen ___ Hundes hier.) and offers **der, die, das, den, dem** and **des**. The noun and its
+  article (der Hund) are shown above. Each noun has up to four items: the accusative, the dative and the genitive in
+  the singular and the dative plural (den Hunden). The genitive, and the singular of nouns like *der Junge* (den
+  Jungen) whose singular may change, are asked only where the dictionary has the noun's whole table (the German
+  dictionary with Croatian meanings). Months and a few other nouns that make odd sentences are left out, and mass
+  nouns (Reis, Milch) are never asked in the plural. After the answer the case is named.
+- **Plurals** asks the plural of a German noun you study (der Hund → die ___) among three or four forms. The wrong ones are what
+  the other German plural patterns would make (Hünde, Hunden, Hünder): -e, -er, -en, -s, an umlaut or no change.
+- **Adjective endings** asks an adjective's form before a noun (Was ist mit einem ___ Freund?, gut) among -e, -en,
+  -er, -es and -em. It covers der, ein (meine in the plural) and no article, the nominative, accusative and dative,
+  every gender and the plural: 36 items, each with a few phrases in turn.
+- **Separable verbs** shows a verb with its meaning (anrufen, to call) and three sentences: one right, two with the
+  usual mistakes (Ich anrufe dich morgen., Ich rufe an dich morgen.). Each verb is asked in the present, after
+  *dass* and in the perfect (angerufen, not geanrufen). A few inseparable verbs (verstehen, besuchen, vergessen …)
+  are asked the same way, so you learn which never split. The verbs you study come first.
+- **Word order** shows a sentence's translation and its blocks shuffled; you tap them into order. It covers the verb
+  in second place, questions, modal verbs, separable verbs, the perfect, *deshalb* and *trotzdem*, *weil*, *dass*
+  and *ob*, a clause before the main clause, *zu* and relative clauses, from A1 to B1. Commas are added for you.
+  Where German allows a second order (Ich glaube nicht, dass er heute kommt.) it counts too. After the answer the
+  rule is shown.
+
+Meanings and translations are in Croatian when the app is in Croatian, else in English. The sentences are in
+`apps/web/src/lib/features/practice/grammarData/de.json` (CC BY-SA 4.0), reviewed by agents acting as native
+teachers (`REVIEW-de.md` beside it), not yet by a person.
+
 ## Russian grammar drills
 
 Three drills for a Russian workspace, built from the words of your cards, with the stress drawn on every word. Each
@@ -407,10 +459,12 @@ Good, a wrong one Again, and missed items go into the [mistake notebook](Mistake
 The sentences, verbs with their classes and forms, and counters are in
 `apps/web/src/lib/features/practice/grammarData/ko.json` (CC BY-SA 4.0), reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW-ko.md`).
 
-## Practice exams (Japanese and Chinese)
+## Practice exams (Japanese, Chinese, German and Korean)
 
-**Practice → Practice exams** offers an exam in the style of the JLPT or the HSK when the server has an exam pack for
-the workspace's language (bundled: JLPT N1 to N5, `ja-exam-n1` to `ja-exam-n5`; HSK 1 to 6, `zh-exam-hsk1` to `zh-exam-hsk6`). For Japanese: Pick a **full exam** (vocabulary, grammar and reading; 110 minutes at N1, 105 at N2, 100 at N3, 80 at N4, 60 at N5),
+**Practice → Practice exams** offers an exam in the style of the JLPT, the HSK, a common German CEFR exam or the TOPIK
+when the server has an exam pack for the workspace's language (bundled: JLPT N1 to N5, `ja-exam-n1` to `ja-exam-n5`;
+HSK 1 to 6, `zh-exam-hsk1` to `zh-exam-hsk6`; German A1 and A2, `de-exam-a1` and `de-exam-a2`; the reading part of
+TOPIK I, `ko-exam-topik1`). For Japanese: Pick a **full exam** (vocabulary, grammar and reading; 110 minutes at N1, 105 at N2, 100 at N3, 80 at N4, 60 at N5),
 a **short exam** (the same parts, fewer questions, 30 minutes) or **one part only**. There is no listening part.
 
 - Every exam is drawn at random from the pack's questions, type by type; questions you have not had come first. A
@@ -442,6 +496,19 @@ once at most. There is no listening and no free writing. The pack is
 written in simplified characters; a workspace that reads traditional sees each exam converted, and a typed character
 counts in either script. The **report** scores each section taken out of 100 and estimates a pass at 60% of their
 total.
+
+For German, the exams follow the kinds of tasks of common CEFR exams (A1 and A2 so far, 40 and 50 minutes; the levels open on the one
+after the level you said you know): **vocabulary** (the word for the gap), **grammar** (the form for the gap, and a
+short text with numbered gaps) and **reading** (short messages and signs, notices to match to people's situations, and
+a longer text), three choices each, marked a, b, c. Gaps are drawn as a blank line. There is no listening, writing or
+speaking. The **report** scores each part taken out of 100 and estimates a pass at 60% of their total; the grammar to
+repeat links the lessons of the German grammar pack you have installed (English or Croatian).
+
+For Korean, the exam follows the reading part of TOPIK I (levels 1 and 2), 60 minutes for 40 questions with four
+choices marked ①–④: what a text is about, a word or form for the gap, a notice to check, a text to match, the
+writer's main idea, sentences to put in order, a sentence to place in a text, and texts with two questions. There is
+no listening. TOPIK has no pass mark but levels set by the score, so the **report** scores reading out of 100 and
+shows the level it reaches: level 1 from 40 and level 2 from 70, the real marks scaled to the reading points.
 
 A handed-in exam is a study event (`exam`) that keeps a copy of its questions, so its report stays the same when the
 pack changes; it counts one point on the heatmap. For developers: `docs/contracts/exam-packs/README.md`.

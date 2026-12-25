@@ -3,6 +3,7 @@ import { defaultExamPack, levelRank } from './level';
 
 const JLPT = ['N1', 'N2', 'N3', 'N4', 'N5'].map((l) => ({ packId: `ja-exam-${l.toLowerCase()}`, level: l }));
 const HSK = [1, 2, 3, 4, 5, 6].map((n) => ({ packId: `zh-exam-hsk${n}`, level: `HSK ${n}` }));
+const CEFR = ['b2', 'a1', 'b1', 'a2'].map((l) => ({ packId: `de-exam-${l}`, level: l }));
 const none = { lastPack: null, declared: [] };
 
 describe('levelRank', () => {
@@ -12,12 +13,25 @@ describe('levelRank', () => {
 		expect(levelRank('HSK 3')).toEqual({ scale: 'plain', rank: 3 });
 		expect(levelRank('Beginner')).toBeNull();
 	});
+
+	it('orders CEFR levels A1 to C2', () => {
+		expect(['a1', 'A2', 'b1', '≈ B2', 'c1', 'C2'].map((l) => levelRank(l))).toEqual(
+			[1, 2, 3, 4, 5, 6].map((rank) => ({ scale: 'cefr', rank }))
+		);
+	});
 });
 
 describe('defaultExamPack', () => {
 	it('opens a new learner on the easiest level, not the first pack', () => {
 		expect(defaultExamPack(JLPT, none)).toBe('ja-exam-n5');
 		expect(defaultExamPack(HSK, none)).toBe('zh-exam-hsk1');
+		expect(defaultExamPack(CEFR, none)).toBe('de-exam-a1');
+	});
+
+	it('opens a German learner who declared A2 known on B1', () => {
+		expect(defaultExamPack(CEFR, { lastPack: null, declared: ['German levels, estimated · ≈ A2'] })).toBe(
+			'de-exam-b1'
+		);
 	});
 
 	it('opens on the level after the one declared known', () => {

@@ -60,7 +60,9 @@
 	import PlayerResult from './PlayerResult.svelte';
 	import WordCard from './WordCard.svelte';
 
-	let { route }: { route: Exclude<CourseRoute, { view: 'roadmap' } | { view: 'overview' }> } = $props();
+	let {
+		route
+	}: { route: Exclude<CourseRoute, { view: 'roadmap' } | { view: 'overview' } | { view: 'phrasebook' }> } = $props();
 
 	const session = useSession();
 	const workspace = session.workspaces.current;

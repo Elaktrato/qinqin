@@ -31,6 +31,65 @@
      "reading": "",
      "meaning": "happy"
     }
+   ],
+   "questions": [
+    {
+     "question": "Wie ist Annas Wohnung?",
+     "meaning": "What is Anna's flat like?",
+     "options": [
+      {
+       "text": "Klein, aber schön.",
+       "meaning": "Small but nice."
+      },
+      {
+       "text": "Groß und neu.",
+       "meaning": "Big and new."
+      },
+      {
+       "text": "Alt und laut.",
+       "meaning": "Old and noisy."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Wie fährt Anna zur Arbeit?",
+     "meaning": "How does Anna get to work?",
+     "options": [
+      {
+       "text": "Mit dem Fahrrad.",
+       "meaning": "By bike."
+      },
+      {
+       "text": "Mit dem Bus.",
+       "meaning": "By bus."
+      },
+      {
+       "text": "Mit dem Auto.",
+       "meaning": "By car."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Wer kommt manchmal am Abend?",
+     "meaning": "Who sometimes comes in the evening?",
+     "options": [
+      {
+       "text": "Ihre Mutter.",
+       "meaning": "Her mother."
+      },
+      {
+       "text": "Ihr Bruder.",
+       "meaning": "Her brother."
+      },
+      {
+       "text": "Ihre Freundin Lena.",
+       "meaning": "Her friend Lena."
+      }
+     ],
+     "answer": 2
+    }
    ]
   },
   {
@@ -56,6 +115,65 @@
      "reading": "der Apfelkuchen",
      "meaning": "apple cake"
     }
+   ],
+   "questions": [
+    {
+     "question": "Wie viele Brötchen möchte der Kunde?",
+     "meaning": "How many rolls does the customer want?",
+     "options": [
+      {
+       "text": "Vier.",
+       "meaning": "Four."
+      },
+      {
+       "text": "Acht.",
+       "meaning": "Eight."
+      },
+      {
+       "text": "Zwei.",
+       "meaning": "Two."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Wie viel bezahlt der Kunde zusammen?",
+     "meaning": "How much does the customer pay in total?",
+     "options": [
+      {
+       "text": "Vier Euro.",
+       "meaning": "Four euros."
+      },
+      {
+       "text": "Vier Euro achtzig.",
+       "meaning": "Four euros eighty."
+      },
+      {
+       "text": "Zwei Euro.",
+       "meaning": "Two euros."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Was kauft der Kunde noch?",
+     "meaning": "What else does the customer buy?",
+     "options": [
+      {
+       "text": "Einen Kaffee.",
+       "meaning": "A coffee."
+      },
+      {
+       "text": "Ein Brot.",
+       "meaning": "A loaf of bread."
+      },
+      {
+       "text": "Ein Stück Kuchen.",
+       "meaning": "A piece of cake."
+      }
+     ],
+     "answer": 2
+    }
    ]
   },
   {
@@ -74,7 +192,66 @@
     "Hamburg",
     "Bruno"
    ],
-   "glosses": []
+   "glosses": [],
+   "questions": [
+    {
+     "question": "Was ist die Mutter von Beruf?",
+     "meaning": "What is the mother's job?",
+     "options": [
+      {
+       "text": "Ärztin.",
+       "meaning": "Doctor."
+      },
+      {
+       "text": "Studentin.",
+       "meaning": "Student."
+      },
+      {
+       "text": "Lehrerin.",
+       "meaning": "Teacher."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Was macht der Bruder gern?",
+     "meaning": "What does the brother like doing?",
+     "options": [
+      {
+       "text": "Er kocht.",
+       "meaning": "He cooks."
+      },
+      {
+       "text": "Er spielt Fußball.",
+       "meaning": "He plays football."
+      },
+      {
+       "text": "Er liest Bücher.",
+       "meaning": "He reads books."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Wer ist Bruno?",
+     "meaning": "Who is Bruno?",
+     "options": [
+      {
+       "text": "Der Vater.",
+       "meaning": "The father."
+      },
+      {
+       "text": "Der Bruder.",
+       "meaning": "The brother."
+      },
+      {
+       "text": "Der Hund.",
+       "meaning": "The dog."
+      }
+     ],
+     "answer": 2
+    }
+   ]
   },
   {
    "id": "de-a1-weekend",
@@ -107,6 +284,65 @@
      "reading": "die Idee",
      "meaning": "idea"
     }
+   ],
+   "questions": [
+    {
+     "question": "Bis wann arbeitet Tom am Samstag?",
+     "meaning": "Until when does Tom work on Saturday?",
+     "options": [
+      {
+       "text": "Bis drei Uhr.",
+       "meaning": "Until three."
+      },
+      {
+       "text": "Bis sieben Uhr.",
+       "meaning": "Until seven."
+      },
+      {
+       "text": "Bis acht Uhr.",
+       "meaning": "Until eight."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Was für ein Film ist das?",
+     "meaning": "What kind of film is it?",
+     "options": [
+      {
+       "text": "Ein Film für Kinder.",
+       "meaning": "A children's film."
+      },
+      {
+       "text": "Eine Komödie.",
+       "meaning": "A comedy."
+      },
+      {
+       "text": "Ein Krimi.",
+       "meaning": "A crime film."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Wo treffen sie sich?",
+     "meaning": "Where do they meet?",
+     "options": [
+      {
+       "text": "Vor dem Kino.",
+       "meaning": "Outside the cinema."
+      },
+      {
+       "text": "Bei Sara.",
+       "meaning": "At Sara's."
+      },
+      {
+       "text": "Am Markt.",
+       "meaning": "At the market square."
+      }
+     ],
+     "answer": 2
+    }
    ]
   },
   {
@@ -125,6 +361,65 @@
      "word": "offen",
      "reading": "",
      "meaning": "open"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Was ist am Sonntag meistens geschlossen?",
+     "meaning": "What is usually closed on Sunday?",
+     "options": [
+      {
+       "text": "Die Supermärkte.",
+       "meaning": "The supermarkets."
+      },
+      {
+       "text": "Die Parks.",
+       "meaning": "The parks."
+      },
+      {
+       "text": "Die Bäckereien.",
+       "meaning": "The bakeries."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Was kaufen viele Menschen am Sonntagmorgen?",
+     "meaning": "What do many people buy on Sunday morning?",
+     "options": [
+      {
+       "text": "Kuchen.",
+       "meaning": "Cake."
+      },
+      {
+       "text": "Brötchen.",
+       "meaning": "Rolls."
+      },
+      {
+       "text": "Kaffee.",
+       "meaning": "Coffee."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Was machen viele Leute am Nachmittag?",
+     "meaning": "What do many people do in the afternoon?",
+     "options": [
+      {
+       "text": "Sie gehen zur Arbeit.",
+       "meaning": "They go to work."
+      },
+      {
+       "text": "Sie kaufen im Supermarkt ein.",
+       "meaning": "They shop at the supermarket."
+      },
+      {
+       "text": "Sie gehen in den Park.",
+       "meaning": "They go to the park."
+      }
+     ],
+     "answer": 2
     }
    ]
   },
@@ -154,6 +449,65 @@
      "word": "nämlich",
      "reading": "",
      "meaning": "you see (gives a reason)"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Warum konnte Jonas nicht in seine Wohnung?",
+     "meaning": "Why couldn't Jonas get into his flat?",
+     "options": [
+      {
+       "text": "Sein Schlüssel war nicht in der Tasche.",
+       "meaning": "His key wasn't in his bag."
+      },
+      {
+       "text": "Die Tür war kaputt.",
+       "meaning": "The door was broken."
+      },
+      {
+       "text": "Er wohnte nicht mehr dort.",
+       "meaning": "He didn't live there any more."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Wie lange wartete Jonas vor dem Haus?",
+     "meaning": "How long did Jonas wait outside the house?",
+     "options": [
+      {
+       "text": "Zehn Minuten.",
+       "meaning": "Ten minutes."
+      },
+      {
+       "text": "Eine Stunde.",
+       "meaning": "An hour."
+      },
+      {
+       "text": "Den ganzen Abend.",
+       "meaning": "All evening."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Wo fand Jonas am nächsten Morgen seinen Schlüssel?",
+     "meaning": "Where did Jonas find his key the next morning?",
+     "options": [
+      {
+       "text": "In seiner Jacke.",
+       "meaning": "In his jacket."
+      },
+      {
+       "text": "In seinem Rucksack.",
+       "meaning": "In his rucksack."
+      },
+      {
+       "text": "Im Büro.",
+       "meaning": "At the office."
+      }
+     ],
+     "answer": 2
     }
    ]
   },
@@ -187,6 +541,65 @@
      "word": "Gute Besserung",
      "reading": "",
      "meaning": "get well soon"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Seit wann hat Frau Schmidt Kopfschmerzen?",
+     "meaning": "How long has Mrs Schmidt had a headache?",
+     "options": [
+      {
+       "text": "Seit drei Tagen.",
+       "meaning": "For three days."
+      },
+      {
+       "text": "Seit einer Woche.",
+       "meaning": "For a week."
+      },
+      {
+       "text": "Seit gestern.",
+       "meaning": "Since yesterday."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Was hat sie?",
+     "meaning": "What does she have?",
+     "options": [
+      {
+       "text": "Eine Grippe.",
+       "meaning": "The flu."
+      },
+      {
+       "text": "Eine Erkältung.",
+       "meaning": "A cold."
+      },
+      {
+       "text": "Eine Allergie.",
+       "meaning": "An allergy."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Wann soll sie das Medikament nehmen?",
+     "meaning": "When should she take the medicine?",
+     "options": [
+      {
+       "text": "Einmal am Tag vor dem Essen.",
+       "meaning": "Once a day before meals."
+      },
+      {
+       "text": "Zweimal am Tag nach dem Essen.",
+       "meaning": "Twice a day after meals."
+      },
+      {
+       "text": "Dreimal am Tag nach dem Essen.",
+       "meaning": "Three times a day after meals."
+      }
+     ],
+     "answer": 2
     }
    ]
   },
@@ -229,6 +642,65 @@
      "reading": "das Pfand",
      "meaning": "deposit on a bottle"
     }
+   ],
+   "questions": [
+    {
+     "question": "Wohin kommt altes Papier?",
+     "meaning": "Where does old paper go?",
+     "options": [
+      {
+       "text": "In die blaue Mülltonne.",
+       "meaning": "In the blue bin."
+      },
+      {
+       "text": "In die gelbe Mülltonne.",
+       "meaning": "In the yellow bin."
+      },
+      {
+       "text": "In die braune Mülltonne.",
+       "meaning": "In the brown bin."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Wohin bringt man Glas?",
+     "meaning": "Where do you take glass?",
+     "options": [
+      {
+       "text": "In die graue Mülltonne.",
+       "meaning": "In the grey bin."
+      },
+      {
+       "text": "In einen Glascontainer.",
+       "meaning": "In a bottle bank."
+      },
+      {
+       "text": "In die gelbe Mülltonne.",
+       "meaning": "In the yellow bin."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Was ist das Pfand?",
+     "meaning": "What is the deposit (Pfand)?",
+     "options": [
+      {
+       "text": "Eine Tonne, in die man Flaschen wirft.",
+       "meaning": "A bin you throw bottles into."
+      },
+      {
+       "text": "Ein Geschäft, das altes Glas kauft.",
+       "meaning": "A shop that buys old glass."
+      },
+      {
+       "text": "Geld, das man zurückbekommt.",
+       "meaning": "Money you get back."
+      }
+     ],
+     "answer": 2
+    }
    ]
   },
   {
@@ -264,6 +736,65 @@
      "reading": "",
      "meaning": "about, approximately"
     }
+   ],
+   "questions": [
+    {
+     "question": "Wohin wollte Lisa fahren?",
+     "meaning": "Where did Lisa want to go?",
+     "options": [
+      {
+       "text": "Nach München.",
+       "meaning": "To Munich."
+      },
+      {
+       "text": "Nach Hamburg.",
+       "meaning": "To Hamburg."
+      },
+      {
+       "text": "Nach Köln.",
+       "meaning": "To Cologne."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Wie viel Verspätung hatte der Zug?",
+     "meaning": "How late was the train?",
+     "options": [
+      {
+       "text": "Zehn Minuten.",
+       "meaning": "Ten minutes."
+      },
+      {
+       "text": "Ungefähr vierzig Minuten.",
+       "meaning": "About forty minutes."
+      },
+      {
+       "text": "Zwei Stunden.",
+       "meaning": "Two hours."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Mit wem sprach Lisa am Bahnhof?",
+     "meaning": "Who did Lisa talk to at the station?",
+     "options": [
+      {
+       "text": "Mit ihrer Mutter.",
+       "meaning": "With her mother."
+      },
+      {
+       "text": "Mit einem jungen Mann.",
+       "meaning": "With a young man."
+      },
+      {
+       "text": "Mit einer alten Frau.",
+       "meaning": "With an old woman."
+      }
+     ],
+     "answer": 2
+    }
    ]
   },
   {
@@ -296,6 +827,65 @@
      "reading": "der Mitbewohner",
      "meaning": "flatmate"
     }
+   ],
+   "questions": [
+    {
+     "question": "Wo soll die Party sein?",
+     "meaning": "Where is the party going to be?",
+     "options": [
+      {
+       "text": "In einer großen Wohnung.",
+       "meaning": "In a big flat."
+      },
+      {
+       "text": "Bei Mia zu Hause.",
+       "meaning": "At Mia's home."
+      },
+      {
+       "text": "In einem kleinen Restaurant.",
+       "meaning": "In a small restaurant."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Was macht Ben für die Party?",
+     "meaning": "What is Ben doing for the party?",
+     "options": [
+      {
+       "text": "Er lädt die Freunde ein.",
+       "meaning": "He's inviting the friends."
+      },
+      {
+       "text": "Er backt einen Kuchen.",
+       "meaning": "He's baking a cake."
+      },
+      {
+       "text": "Er kauft die Getränke.",
+       "meaning": "He's buying the drinks."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Warum kommt Mia am Samstag um acht?",
+     "meaning": "Why is Mia coming on Saturday at eight?",
+     "options": [
+      {
+       "text": "Sie will Kuchen essen.",
+       "meaning": "She wants to eat cake."
+      },
+      {
+       "text": "Sie weiß von der Party.",
+       "meaning": "She knows about the party."
+      },
+      {
+       "text": "Sie denkt, sie sieht einen Film.",
+       "meaning": "She thinks she's going to watch a film."
+      }
+     ],
+     "answer": 2
+    }
    ]
   },
   {
@@ -323,6 +913,65 @@
        "reading": "das Abteil",
        "meaning": "compartment"
       }
+     ],
+     "questions": [
+      {
+       "question": "Wie fahren Jonas und Mia nach Wien?",
+       "meaning": "How do Jonas and Mia travel to Vienna?",
+       "options": [
+        {
+         "text": "Mit dem Nachtzug.",
+         "meaning": "By night train."
+        },
+        {
+         "text": "Mit dem Auto.",
+         "meaning": "By car."
+        },
+        {
+         "text": "Mit dem Flugzeug.",
+         "meaning": "By plane."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Was gibt es im Abteil?",
+       "meaning": "What is in the compartment?",
+       "options": [
+        {
+         "text": "Zwei Stühle, einen Tisch und eine Tür.",
+         "meaning": "Two chairs, a table and a door."
+        },
+        {
+         "text": "Zwei Betten, einen Tisch und ein Fenster.",
+         "meaning": "Two beds, a table and a window."
+        },
+        {
+         "text": "Vier Betten, einen Tisch und ein Bad.",
+         "meaning": "Four beds, a table and a bathroom."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Wer schläft sofort ein?",
+       "meaning": "Who falls asleep at once?",
+       "options": [
+        {
+         "text": "Beide.",
+         "meaning": "Both."
+        },
+        {
+         "text": "Jonas.",
+         "meaning": "Jonas."
+        },
+        {
+         "text": "Mia.",
+         "meaning": "Mia."
+        }
+       ],
+       "answer": 2
+      }
      ]
     },
     {
@@ -348,6 +997,65 @@
        "word": "Melange",
        "reading": "die Melange",
        "meaning": "Viennese coffee with milk"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Was bringt ein Mann am Morgen?",
+       "meaning": "What does a man bring in the morning?",
+       "options": [
+        {
+         "text": "Kaffee und Brötchen.",
+         "meaning": "Coffee and rolls."
+        },
+        {
+         "text": "Eine Zeitung.",
+         "meaning": "A newspaper."
+        },
+        {
+         "text": "Tee und Kuchen.",
+         "meaning": "Tea and cake."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Wann kommt der Zug in Wien an?",
+       "meaning": "When does the train arrive in Vienna?",
+       "options": [
+        {
+         "text": "Am Abend.",
+         "meaning": "In the evening."
+        },
+        {
+         "text": "Um zehn Uhr.",
+         "meaning": "At ten."
+        },
+        {
+         "text": "Um acht Uhr.",
+         "meaning": "At eight."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Was bestellt Mia im Kaffeehaus?",
+       "meaning": "What does Mia order at the coffee house?",
+       "options": [
+        {
+         "text": "Einen Tee und ein Stück Kuchen.",
+         "meaning": "A tea and a piece of cake."
+        },
+        {
+         "text": "Nur ein Wasser.",
+         "meaning": "Just a water."
+        },
+        {
+         "text": "Eine Melange und einen Apfelstrudel.",
+         "meaning": "A melange and an apple strudel."
+        }
+       ],
+       "answer": 2
       }
      ]
     },
@@ -375,6 +1083,65 @@
        "reading": "das Riesenrad",
        "meaning": "Ferris wheel"
       }
+     ],
+     "questions": [
+      {
+       "question": "Wer hat früher im Schloss Schönbrunn gewohnt?",
+       "meaning": "Who used to live in Schönbrunn Palace?",
+       "options": [
+        {
+         "text": "Die Familie des Kaisers.",
+         "meaning": "The emperor's family."
+        },
+        {
+         "text": "Ein reicher Kellner.",
+         "meaning": "A rich waiter."
+        },
+        {
+         "text": "Niemand.",
+         "meaning": "Nobody."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Was machen sie im Park?",
+       "meaning": "What do they do in the park?",
+       "options": [
+        {
+         "text": "Sie essen zu Mittag.",
+         "meaning": "They have lunch."
+        },
+        {
+         "text": "Sie gehen spazieren und machen Fotos.",
+         "meaning": "They go for a walk and take photos."
+        },
+        {
+         "text": "Sie fahren Fahrrad.",
+         "meaning": "They ride bikes."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Warum sieht Jonas im Riesenrad nicht hin?",
+       "meaning": "Why doesn't Jonas look on the Ferris wheel?",
+       "options": [
+        {
+         "text": "Er ist müde.",
+         "meaning": "He's tired."
+        },
+        {
+         "text": "Er liest ein Buch.",
+         "meaning": "He's reading a book."
+        },
+        {
+         "text": "Er hat Angst.",
+         "meaning": "He's scared."
+        }
+       ],
+       "answer": 2
+      }
      ]
     },
     {
@@ -396,6 +1163,65 @@
        "word": "Theke",
        "reading": "die Theke",
        "meaning": "counter, bar"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Was hat Mia verloren?",
+       "meaning": "What has Mia lost?",
+       "options": [
+        {
+         "text": "Ihr Handy.",
+         "meaning": "Her mobile phone."
+        },
+        {
+         "text": "Ihre Jacke.",
+         "meaning": "Her jacket."
+        },
+        {
+         "text": "Ihre Tasche.",
+         "meaning": "Her bag."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Wo hatte Mia es zum letzten Mal?",
+       "meaning": "Where did Mia last have it?",
+       "options": [
+        {
+         "text": "Im Riesenrad.",
+         "meaning": "On the Ferris wheel."
+        },
+        {
+         "text": "Im Kaffeehaus.",
+         "meaning": "At the coffee house."
+        },
+        {
+         "text": "Im Zug.",
+         "meaning": "On the train."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Was gibt Mia dem Kellner?",
+       "meaning": "What does Mia give the waiter?",
+       "options": [
+        {
+         "text": "Ein Foto.",
+         "meaning": "A photo."
+        },
+        {
+         "text": "Einen Kuchen.",
+         "meaning": "A cake."
+        },
+        {
+         "text": "Ein gutes Trinkgeld.",
+         "meaning": "A good tip."
+        }
+       ],
+       "answer": 2
       }
      ]
     },
@@ -421,6 +1247,65 @@
        "word": "Riesenrad",
        "reading": "das Riesenrad",
        "meaning": "Ferris wheel"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Was isst man beim Heurigen?",
+       "meaning": "What do people eat at the Heuriger?",
+       "options": [
+        {
+         "text": "Brot, Käse und Wurst.",
+         "meaning": "Bread, cheese and sausage."
+        },
+        {
+         "text": "Apfelstrudel.",
+         "meaning": "Apple strudel."
+        },
+        {
+         "text": "Fisch.",
+         "meaning": "Fish."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Warum verstehen Jonas und Mia nicht alle Wörter?",
+       "meaning": "Why don't Jonas and Mia understand every word?",
+       "options": [
+        {
+         "text": "Die Musik ist zu laut.",
+         "meaning": "The music is too loud."
+        },
+        {
+         "text": "Die Wiener sprechen ein bisschen anders.",
+         "meaning": "The Viennese speak a bit differently."
+        },
+        {
+         "text": "Sie singen auf Englisch.",
+         "meaning": "They sing in English."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Was will Jonas nächstes Jahr nicht noch einmal machen?",
+       "meaning": "What doesn't Jonas want to do again next year?",
+       "options": [
+        {
+         "text": "Mit dem Zug fahren.",
+         "meaning": "Travel by train."
+        },
+        {
+         "text": "Ins Kaffeehaus gehen.",
+         "meaning": "Go to the coffee house."
+        },
+        {
+         "text": "Riesenrad fahren.",
+         "meaning": "Ride the Ferris wheel."
+        }
+       ],
+       "answer": 2
       }
      ]
     }
@@ -477,6 +1362,65 @@
      "reading": "der Zimt",
      "meaning": "cinnamon"
     }
+   ],
+   "questions": [
+    {
+     "question": "Wann öffnen die meisten Weihnachtsmärkte?",
+     "meaning": "When do most Christmas markets open?",
+     "options": [
+      {
+       "text": "Ende November.",
+       "meaning": "At the end of November."
+      },
+      {
+       "text": "Kurz vor Weihnachten.",
+       "meaning": "Just before Christmas."
+      },
+      {
+       "text": "Anfang Dezember.",
+       "meaning": "At the beginning of December."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Was ist Glühwein?",
+     "meaning": "What is mulled wine?",
+     "options": [
+      {
+       "text": "Ein Bier aus Nürnberg.",
+       "meaning": "A beer from Nuremberg."
+      },
+      {
+       "text": "Ein heißer roter Wein mit Zimt.",
+       "meaning": "A hot red wine with cinnamon."
+      },
+      {
+       "text": "Ein kalter Saft für Kinder.",
+       "meaning": "A cold juice for children."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Was bekommt man, wenn man die Tasse zurückbringt?",
+     "meaning": "What do you get when you return the mug?",
+     "options": [
+      {
+       "text": "Einen Lebkuchen.",
+       "meaning": "A gingerbread biscuit."
+      },
+      {
+       "text": "Eine neue Tasse.",
+       "meaning": "A new mug."
+      },
+      {
+       "text": "Das Geld zurück.",
+       "meaning": "Your money back."
+      }
+     ],
+     "answer": 2
+    }
    ]
   },
   {
@@ -516,6 +1460,65 @@
      "word": "anstrengend",
      "reading": "",
      "meaning": "tiring"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Warum stand Ahmet sehr früh auf?",
+     "meaning": "Why did Ahmet get up very early?",
+     "options": [
+      {
+       "text": "Er wollte auf keinen Fall zu spät kommen.",
+       "meaning": "He didn't want to be late under any circumstances."
+      },
+      {
+       "text": "Er musste noch einkaufen.",
+       "meaning": "He still had to go shopping."
+      },
+      {
+       "text": "Sein Zug fuhr sehr früh.",
+       "meaning": "His train left very early."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Was war Ahmet peinlich?",
+     "meaning": "What embarrassed Ahmet?",
+     "options": [
+      {
+       "text": "Er kam zu spät.",
+       "meaning": "He arrived late."
+      },
+      {
+       "text": "Er konnte sich die vielen Namen nicht merken.",
+       "meaning": "He couldn't remember all the names."
+      },
+      {
+       "text": "Er hatte sein Frühstück vergessen.",
+       "meaning": "He had forgotten his breakfast."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Was erzählte ein älterer Kollege in der Kantine?",
+     "meaning": "What did an older colleague say in the canteen?",
+     "options": [
+      {
+       "text": "Er hatte an seinem ersten Tag sein Büro nicht gefunden.",
+       "meaning": "On his first day he hadn't been able to find his office."
+      },
+      {
+       "text": "Er hatte an seinem ersten Tag den Bus verpasst.",
+       "meaning": "On his first day he had missed the bus."
+      },
+      {
+       "text": "Er hatte an seinem ersten Tag den Chef für einen Praktikanten gehalten.",
+       "meaning": "On his first day he had taken the boss for an intern."
+      }
+     ],
+     "answer": 2
     }
    ]
   },
@@ -569,6 +1572,65 @@
      "reading": "der Flur",
      "meaning": "hallway"
     }
+   ],
+   "questions": [
+    {
+     "question": "Was ist das Problem in der Küche?",
+     "meaning": "What is the problem in the kitchen?",
+     "options": [
+      {
+       "text": "Seit Tagen steht schmutziges Geschirr in der Spüle.",
+       "meaning": "Dirty dishes have been in the sink for days."
+      },
+      {
+       "text": "Der Kühlschrank ist kaputt.",
+       "meaning": "The fridge is broken."
+      },
+      {
+       "text": "Es gibt nichts zu essen.",
+       "meaning": "There's nothing to eat."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Wie oft wechseln sie die Aufgaben?",
+     "meaning": "How often do they swap jobs?",
+     "options": [
+      {
+       "text": "Jeden Tag.",
+       "meaning": "Every day."
+      },
+      {
+       "text": "Jede Woche.",
+       "meaning": "Every week."
+      },
+      {
+       "text": "Jeden Monat.",
+       "meaning": "Every month."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Was passiert, wenn jemand seine Aufgabe vergisst?",
+     "meaning": "What happens if someone forgets their job?",
+     "options": [
+      {
+       "text": "Er muss das Bad zweimal putzen.",
+       "meaning": "He has to clean the bathroom twice."
+      },
+      {
+       "text": "Er muss Geld bezahlen.",
+       "meaning": "He has to pay money."
+      },
+      {
+       "text": "Er muss in der nächsten Woche für alle kochen.",
+       "meaning": "He has to cook for everyone the next week."
+      }
+     ],
+     "answer": 2
+    }
    ]
   },
   {
@@ -613,6 +1675,65 @@
      "reading": "das E-Bike",
      "meaning": "electric bicycle"
     }
+   ],
+   "questions": [
+    {
+     "question": "Wovon gibt es in Münster mehr als Einwohner?",
+     "meaning": "What does Münster have more of than inhabitants?",
+     "options": [
+      {
+       "text": "Fahrräder.",
+       "meaning": "Bicycles."
+      },
+      {
+       "text": "Studenten.",
+       "meaning": "Students."
+      },
+      {
+       "text": "Autos.",
+       "meaning": "Cars."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Was braucht ein Fahrrad im Dunkeln?",
+     "meaning": "What does a bike need in the dark?",
+     "options": [
+      {
+       "text": "Einen Korb.",
+       "meaning": "A basket."
+      },
+      {
+       "text": "Licht.",
+       "meaning": "A light."
+      },
+      {
+       "text": "Einen Helm.",
+       "meaning": "A helmet."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Muss man in Deutschland einen Helm tragen?",
+     "meaning": "Do you have to wear a helmet in Germany?",
+     "options": [
+      {
+       "text": "Ja, alle müssen einen Helm tragen.",
+       "meaning": "Yes, everyone has to."
+      },
+      {
+       "text": "Ja, aber nur auf der Straße.",
+       "meaning": "Yes, but only on the road."
+      },
+      {
+       "text": "Nein, aber viele Experten empfehlen ihn.",
+       "meaning": "No, but many experts recommend one."
+      }
+     ],
+     "answer": 2
+    }
    ]
   },
   {
@@ -633,6 +1754,65 @@
      "word": "lachendes Gesicht",
      "reading": "",
      "meaning": "smiley face"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Warum hat die Familie der Oma ein Handy geschenkt?",
+     "meaning": "Why did the family give Grandma a mobile phone?",
+     "options": [
+      {
+       "text": "Damit sie die Familie öfter sehen kann.",
+       "meaning": "So she can see the family more often."
+      },
+      {
+       "text": "Weil ihr Telefon kaputt war.",
+       "meaning": "Because her phone was broken."
+      },
+      {
+       "text": "Weil sie es sich gewünscht hat.",
+       "meaning": "Because she asked for one."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Wie war die erste Nachricht von der Oma?",
+     "meaning": "What was Grandma's first message like?",
+     "options": [
+      {
+       "text": "Kurz und ohne Fehler.",
+       "meaning": "Short and without mistakes."
+      },
+      {
+       "text": "Kurz und mit vielen Fehlern.",
+       "meaning": "Short and with lots of mistakes."
+      },
+      {
+       "text": "Lang und ohne Fehler.",
+       "meaning": "Long and without mistakes."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Was schickt die Oma jetzt manchmal?",
+     "meaning": "What does Grandma sometimes send now?",
+     "options": [
+      {
+       "text": "Lange Briefe.",
+       "meaning": "Long letters."
+      },
+      {
+       "text": "Rezepte.",
+       "meaning": "Recipes."
+      },
+      {
+       "text": "Fotos von ihrem Garten.",
+       "meaning": "Photos of her garden."
+      }
+     ],
+     "answer": 2
     }
    ]
   },
@@ -661,6 +1841,65 @@
        "reading": "der Pirat",
        "meaning": "pirate"
       }
+     ],
+     "questions": [
+      {
+       "question": "Woher kommt Ana?",
+       "meaning": "Where does Ana come from?",
+       "options": [
+        {
+         "text": "Aus Lissabon.",
+         "meaning": "From Lisbon."
+        },
+        {
+         "text": "Aus Köln.",
+         "meaning": "From Cologne."
+        },
+        {
+         "text": "Aus Madrid.",
+         "meaning": "From Madrid."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Wen sieht Ana am Morgen in der Bahn?",
+       "meaning": "Who does Ana see on the train in the morning?",
+       "options": [
+        {
+         "text": "Ihre Kollegen aus dem Büro.",
+         "meaning": "Her colleagues from the office."
+        },
+        {
+         "text": "Drei Clowns, einen Piraten und eine Biene.",
+         "meaning": "Three clowns, a pirate and a bee."
+        },
+        {
+         "text": "Tim und seine Freunde.",
+         "meaning": "Tim and his friends."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Wann kommen die wichtigsten Tage des Karnevals?",
+       "meaning": "When do the most important carnival days come?",
+       "options": [
+        {
+         "text": "Im Dezember.",
+         "meaning": "In December."
+        },
+        {
+         "text": "Am elften November.",
+         "meaning": "On the eleventh of November."
+        },
+        {
+         "text": "Im Februar.",
+         "meaning": "In February."
+        }
+       ],
+       "answer": 2
+      }
      ]
     },
     {
@@ -686,6 +1925,65 @@
        "word": "abschneiden",
        "reading": "",
        "meaning": "to cut off"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Was sagt Tim über das Kostüm?",
+       "meaning": "What does Tim say about the costume?",
+       "options": [
+        {
+         "text": "Ohne Kostüm geht man nicht auf die Straße.",
+         "meaning": "You don't go out on the street without a costume."
+        },
+        {
+         "text": "Ein Kostüm ist zu teuer.",
+         "meaning": "A costume is too expensive."
+        },
+        {
+         "text": "Man kann auch ohne Kostüm feiern.",
+         "meaning": "You can celebrate without one too."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Welches Kostüm nimmt Ana?",
+       "meaning": "Which costume does Ana choose?",
+       "options": [
+        {
+         "text": "Eine Biene.",
+         "meaning": "A bee."
+        },
+        {
+         "text": "Einen Marienkäfer.",
+         "meaning": "A ladybird."
+        },
+        {
+         "text": "Einen König.",
+         "meaning": "A king."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Was dürfen die Frauen an Weiberfastnacht machen?",
+       "meaning": "What may women do at Weiberfastnacht?",
+       "options": [
+        {
+         "text": "Im Büro bleiben.",
+         "meaning": "Stay at the office."
+        },
+        {
+         "text": "Die Männer zum Essen einladen.",
+         "meaning": "Invite the men for a meal."
+        },
+        {
+         "text": "Den Männern die Krawatte abschneiden.",
+         "meaning": "Cut off the men's ties."
+        }
+       ],
+       "answer": 2
       }
      ]
     },
@@ -723,6 +2021,65 @@
        "reading": "die Wange",
        "meaning": "cheek"
       }
+     ],
+     "questions": [
+      {
+       "question": "Wie ist Frau Becker verkleidet?",
+       "meaning": "What is Mrs Becker dressed as?",
+       "options": [
+        {
+         "text": "Als Hexe.",
+         "meaning": "As a witch."
+        },
+        {
+         "text": "Als Marienkäfer.",
+         "meaning": "As a ladybird."
+        },
+        {
+         "text": "Als Clown.",
+         "meaning": "As a clown."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Bis wann arbeiten sie an diesem Tag?",
+       "meaning": "Until when do they work that day?",
+       "options": [
+        {
+         "text": "Bis elf Uhr elf.",
+         "meaning": "Until eleven past eleven."
+        },
+        {
+         "text": "Bis Mittag.",
+         "meaning": "Until noon."
+        },
+        {
+         "text": "Bis zum Abend.",
+         "meaning": "Until the evening."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Was gibt Ana dem Kollegen für die Krawatte?",
+       "meaning": "What does Ana give the colleague in return for the tie?",
+       "options": [
+        {
+         "text": "Eine neue Krawatte.",
+         "meaning": "A new tie."
+        },
+        {
+         "text": "Ein Glas Sekt.",
+         "meaning": "A glass of sparkling wine."
+        },
+        {
+         "text": "Ein Küsschen auf die Wange.",
+         "meaning": "A peck on the cheek."
+        }
+       ],
+       "answer": 2
+      }
      ]
     },
     {
@@ -749,6 +2106,65 @@
        "reading": "der Blumenstrauß",
        "meaning": "bunch of flowers"
       }
+     ],
+     "questions": [
+      {
+       "question": "Ab wann stehen Tim und Ana an der Straße?",
+       "meaning": "From what time are Tim and Ana at the roadside?",
+       "options": [
+        {
+         "text": "Ab zehn Uhr.",
+         "meaning": "From ten o'clock."
+        },
+        {
+         "text": "Ab acht Uhr.",
+         "meaning": "From eight o'clock."
+        },
+        {
+         "text": "Ab Mittag.",
+         "meaning": "From noon."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Was ist „Kamelle“?",
+       "meaning": "What are \"Kamelle\"?",
+       "options": [
+        {
+         "text": "Ein großer Wagen.",
+         "meaning": "A big float."
+        },
+        {
+         "text": "Süßigkeiten, die man von den Wagen wirft.",
+         "meaning": "Sweets thrown from the floats."
+        },
+        {
+         "text": "Ein Lied aus Köln.",
+         "meaning": "A song from Cologne."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Warum hat Ana am Ende keine Stimme mehr?",
+       "meaning": "Why has Ana lost her voice by the end?",
+       "options": [
+        {
+         "text": "Sie ist krank.",
+         "meaning": "She's ill."
+        },
+        {
+         "text": "Sie hat den ganzen Tag telefoniert.",
+         "meaning": "She was on the phone all day."
+        },
+        {
+         "text": "Sie hat so viel gerufen.",
+         "meaning": "She shouted so much."
+        }
+       ],
+       "answer": 2
+      }
      ]
     },
     {
@@ -774,6 +2190,65 @@
        "word": "Blumenstrauß",
        "reading": "der Blumenstrauß",
        "meaning": "bunch of flowers"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Was essen Tim und Ana am Aschermittwoch?",
+       "meaning": "What do Tim and Ana eat on Ash Wednesday?",
+       "options": [
+        {
+         "text": "Fisch.",
+         "meaning": "Fish."
+        },
+        {
+         "text": "Bratwurst.",
+         "meaning": "Fried sausage."
+        },
+        {
+         "text": "Kuchen.",
+         "meaning": "Cake."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Was versteht Ana jetzt am Karneval?",
+       "meaning": "What does Ana now understand about carnival?",
+       "options": [
+        {
+         "text": "Man muss viel Geld haben.",
+         "meaning": "You need a lot of money."
+        },
+        {
+         "text": "Für ein paar Tage sind alle Menschen gleich.",
+         "meaning": "For a few days everyone is equal."
+        },
+        {
+         "text": "Er ist nur für Kinder.",
+         "meaning": "It's only for children."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Was will Ana nächstes Jahr machen?",
+       "meaning": "What does Ana want to do next year?",
+       "options": [
+        {
+         "text": "Nach Lissabon fahren.",
+         "meaning": "Go to Lisbon."
+        },
+        {
+         "text": "Ein neues Kostüm kaufen.",
+         "meaning": "Buy a new costume."
+        },
+        {
+         "text": "Ihr Kostüm selbst machen.",
+         "meaning": "Make her costume herself."
+        }
+       ],
+       "answer": 2
       }
      ]
     }
@@ -833,6 +2308,65 @@
        "reading": "die Enttäuschung",
        "meaning": "disappointment"
       }
+     ],
+     "questions": [
+      {
+       "question": "Was ist Paula von Beruf?",
+       "meaning": "What is Paula's job?",
+       "options": [
+        {
+         "text": "Grafikerin.",
+         "meaning": "Graphic designer."
+        },
+        {
+         "text": "Lehrerin.",
+         "meaning": "Teacher."
+        },
+        {
+         "text": "Maklerin.",
+         "meaning": "Estate agent."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Was war bei der zweiten Wohnung das Problem?",
+       "meaning": "What was the problem with the second flat?",
+       "options": [
+        {
+         "text": "Sie war dunkel und teuer.",
+         "meaning": "It was dark and expensive."
+        },
+        {
+         "text": "Die Küche war zu klein für einen Tisch.",
+         "meaning": "The kitchen was too small for a table."
+        },
+        {
+         "text": "Dreißig Leute warteten vor dem Haus.",
+         "meaning": "Thirty people were waiting outside."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Wo wohnt die Vermieterin?",
+       "meaning": "Where does the landlady live?",
+       "options": [
+        {
+         "text": "Im dritten Stock.",
+         "meaning": "On the third floor."
+        },
+        {
+         "text": "In Freiburg.",
+         "meaning": "In Freiburg."
+        },
+        {
+         "text": "Im Erdgeschoss.",
+         "meaning": "On the ground floor."
+        }
+       ],
+       "answer": 2
+      }
      ]
     },
     {
@@ -848,6 +2382,65 @@
        "word": "aufgerufen",
        "reading": "",
        "meaning": "called (out), from aufrufen"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Wann muss man sich nach dem Umzug bei der Stadt anmelden?",
+       "meaning": "When do you have to register with the city after moving?",
+       "options": [
+        {
+         "text": "Innerhalb von zwei Wochen.",
+         "meaning": "Within two weeks."
+        },
+        {
+         "text": "Innerhalb von einem Monat.",
+         "meaning": "Within a month."
+        },
+        {
+         "text": "Innerhalb von drei Tagen.",
+         "meaning": "Within three days."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Was rät die Vermieterin?",
+       "meaning": "What does the landlady advise?",
+       "options": [
+        {
+         "text": "Online ein Formular schicken.",
+         "meaning": "Send a form online."
+        },
+        {
+         "text": "Früh morgens ohne Termin hingehen.",
+         "meaning": "Go early in the morning without an appointment."
+        },
+        {
+         "text": "Einen Monat auf den Termin warten.",
+         "meaning": "Wait a month for the appointment."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Wie lange wartet Paula auf dem Amt?",
+       "meaning": "How long does Paula wait at the registration office?",
+       "options": [
+        {
+         "text": "Fünf Minuten.",
+         "meaning": "Five minutes."
+        },
+        {
+         "text": "Eine Stunde.",
+         "meaning": "An hour."
+        },
+        {
+         "text": "Fast drei Stunden.",
+         "meaning": "Almost three hours."
+        }
+       ],
+       "answer": 2
       }
      ]
     },
@@ -885,6 +2478,65 @@
        "reading": "",
        "meaning": "to nod"
       }
+     ],
+     "questions": [
+      {
+       "question": "Wie sprechen sich die Leute im Verlag an?",
+       "meaning": "How do people at the publisher address each other?",
+       "options": [
+        {
+         "text": "Alle duzen sich, auch der Chef.",
+         "meaning": "Everyone uses \"du\", even the boss."
+        },
+        {
+         "text": "Alle sagen „Sie“.",
+         "meaning": "Everyone uses \"Sie\"."
+        },
+        {
+         "text": "Nur der Chef sagt „du“.",
+         "meaning": "Only the boss says \"du\"."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Was ist Paulas erste Aufgabe?",
+       "meaning": "What is Paula's first task?",
+       "options": [
+        {
+         "text": "Fotos für ein Buch über Leipzig machen.",
+         "meaning": "Take photos for a book about Leipzig."
+        },
+        {
+         "text": "Ein Bild für ein Buch über einen Fuchs machen.",
+         "meaning": "Make a picture for a book about a fox."
+        },
+        {
+         "text": "Einen Text über einen Fuchs schreiben.",
+         "meaning": "Write a text about a fox."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Was sagt Frank zu ihren Skizzen?",
+       "meaning": "What does Frank say about her sketches?",
+       "options": [
+        {
+         "text": "Sie gefallen ihm nicht.",
+         "meaning": "He doesn't like them."
+        },
+        {
+         "text": "Sie soll sie noch einmal machen.",
+         "meaning": "She should redo them."
+        },
+        {
+         "text": "Sie gefallen ihm.",
+         "meaning": "He likes them."
+        }
+       ],
+       "answer": 2
+      }
      ]
     },
     {
@@ -911,6 +2563,65 @@
        "reading": "der Ton, die Töne",
        "meaning": "notes (in music)"
       }
+     ],
+     "questions": [
+      {
+       "question": "Warum sind die Wochenenden für Paula schwierig?",
+       "meaning": "Why are the weekends hard for Paula?",
+       "options": [
+        {
+         "text": "Sie kennt in Leipzig außer ihren Kollegen niemanden.",
+         "meaning": "She knows nobody in Leipzig apart from her colleagues."
+        },
+        {
+         "text": "Sie muss am Wochenende arbeiten.",
+         "meaning": "She has to work at weekends."
+        },
+        {
+         "text": "Ihr Balkon ist zu klein.",
+         "meaning": "Her balcony is too small."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Wo sieht Paula das Plakat vom Chor?",
+       "meaning": "Where does Paula see the choir's poster?",
+       "options": [
+        {
+         "text": "Im Büro.",
+         "meaning": "At the office."
+        },
+        {
+         "text": "In der Bäckerei.",
+         "meaning": "At the bakery."
+        },
+        {
+         "text": "In der Kirche.",
+         "meaning": "At the church."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Was sagt Jana zu Paula?",
+       "meaning": "What does Jana say to Paula?",
+       "options": [
+        {
+         "text": "„Du singst sehr schön.“",
+         "meaning": "\"You sing beautifully.\""
+        },
+        {
+         "text": "„Du musst lauter singen.“",
+         "meaning": "\"You have to sing louder.\""
+        },
+        {
+         "text": "„Ich treffe auch nie die richtigen Töne.“",
+         "meaning": "\"I never hit the right notes either.\""
+        }
+       ],
+       "answer": 2
+      }
      ]
     },
     {
@@ -931,6 +2642,65 @@
        "word": "Flohmarkt",
        "reading": "der Flohmarkt",
        "meaning": "flea market"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Was machen die Sänger nach dem Chor?",
+       "meaning": "What do the singers do after choir?",
+       "options": [
+        {
+         "text": "Sie trinken ein Bier in der Kneipe gegenüber.",
+         "meaning": "They have a beer in the pub opposite."
+        },
+        {
+         "text": "Sie fahren an die Seen.",
+         "meaning": "They go to the lakes."
+        },
+        {
+         "text": "Sie gehen sofort nach Hause.",
+         "meaning": "They go straight home."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Wer sitzt beim Konzert in der ersten Reihe?",
+       "meaning": "Who sits in the front row at the concert?",
+       "options": [
+        {
+         "text": "Paulas Mutter und Jana.",
+         "meaning": "Paula's mother and Jana."
+        },
+        {
+         "text": "Frank und die Vermieterin.",
+         "meaning": "Frank and the landlady."
+        },
+        {
+         "text": "Die Kollegen aus dem Verlag.",
+         "meaning": "Her colleagues from the publisher."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Was sagt Paula am Ende zu ihrer Mutter?",
+       "meaning": "What does Paula say to her mother at the end?",
+       "options": [
+        {
+         "text": "Sie kommt bald nach Hause.",
+         "meaning": "She's coming home soon."
+        },
+        {
+         "text": "Sie will wieder nach Freiburg.",
+         "meaning": "She wants to go back to Freiburg."
+        },
+        {
+         "text": "Sie ist jetzt in Leipzig zu Hause.",
+         "meaning": "She's at home in Leipzig now."
+        }
+       ],
+       "answer": 2
       }
      ]
     }

@@ -42,6 +42,7 @@ export {
 	type LocalNotification,
 	type NotificationPermission
 } from './notifications';
+export { canPrint, printPage } from './print';
 export { canShare, shareText, type ShareResult } from './share';
 export { clearHomeWidget, homeWidgetAvailable, setHomeWidget, showKeyboard, type WidgetCounts } from './widget';
 export { nativeSpeech, openVoiceSettings, probeVoice, voiceState } from './speech';

@@ -38,6 +38,7 @@ export const DRILL_GROUPS: Readonly<Record<string, NotebookGroup>> = Object.free
 	'hear-tones': 'tones',
 	'hear-pitch': 'words',
 	'sound-pairs': 'words',
+	'similar-words': 'words',
 	articles: 'grammar',
 	genders: 'grammar',
 	'aspect-pairs': 'grammar',
@@ -49,6 +50,10 @@ export const DRILL_GROUPS: Readonly<Record<string, NotebookGroup>> = Object.free
 	particles: 'grammar',
 	'polite-forms': 'grammar',
 	'number-readings': 'words',
+	cases: 'grammar',
+	'adjective-endings': 'grammar',
+	'separable-verbs': 'grammar',
+	'word-order': 'grammar',
 	collocations: 'words'
 });
 export const DEFAULT_DRILL_GROUP: NotebookGroup = 'words';

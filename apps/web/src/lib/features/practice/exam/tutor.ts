@@ -24,9 +24,14 @@ export function tutorFacts(
 	const s = scoreExam(r);
 	const facts: string[] = [];
 	const parts: string[] = [];
-	if (s.scoring === 'hsk') {
+	if (s.scoring === 'hsk' || s.scoring === 'cefr') {
 		for (const p of s.hskParts) {
-			const what = p.section === 'writing' ? 'writing (characters from pinyin)' : p.section;
+			const what =
+				p.section === 'writing'
+					? 'writing (characters from pinyin)'
+					: p.section === 'vocab'
+						? 'vocabulary'
+						: p.section;
 			parts.push(`${what} ${p.right} of ${p.total} right`);
 		}
 	} else {

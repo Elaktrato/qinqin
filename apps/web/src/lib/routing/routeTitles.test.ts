@@ -61,7 +61,8 @@ describe('document titles on every route', () => {
 			'stats/forecast/+page.svelte',
 			'stats/goals/+page.svelte',
 			'stats/milestones/+page.svelte',
-			'stats/week/+page.svelte'
+			'stats/week/+page.svelte',
+			'stats/year/+page.svelte'
 		]);
 	});
 

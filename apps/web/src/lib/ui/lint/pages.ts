@@ -275,6 +275,19 @@ export const PAGES: PageEntry[] = [
 	},
 	{ route: '/stats/week', files: ['routes/stats/week/+page.svelte'], owner: '#105', views: ['week'] },
 	{
+		route: '/stats/year',
+		files: [
+			'routes/stats/year/+page.svelte',
+			'lib/stats/year/YearOverTime.svelte',
+			'lib/stats/year/YearHabits.svelte',
+			'lib/stats/year/YearWords.svelte',
+			'lib/stats/year/YearRecords.svelte',
+			'lib/stats/year/YearCalendar.svelte'
+		],
+		owner: 'none',
+		views: ['year', 'empty year']
+	},
+	{
 		route: '/plan',
 		files: ['routes/plan/+page.svelte', 'lib/studyplan/PlanPage.svelte'],
 		owner: 'none',
@@ -494,6 +507,12 @@ export const PAGES: PageEntry[] = [
 		views: ['notebook', 'empty notebook', 'practise round']
 	},
 	{ route: '/lookups', files: ['routes/lookups/+page.svelte'], owner: '#106', views: ['history', 'add to deck'] },
+	{
+		route: '/sayings',
+		files: ['routes/sayings/+page.svelte', 'lib/sayings/SayingsPage.svelte', 'lib/sayings/SayingCard.svelte'],
+		owner: 'none',
+		views: ['sayings', 'no sayings', 'no match']
+	},
 	{
 		route: '/sources',
 		files: ['routes/sources/+page.svelte', 'lib/sources/sections.ts'],

@@ -712,6 +712,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/entries/{id}/sayings",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/entries/{id}/shared-notes",
 		"access": "user"
 	},
@@ -1052,6 +1056,14 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/phrasebooks",
+		"access": "public"
+	},
+	{
+		"pattern": "GET /api/phrasebooks/{id}",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/pitch-packs",
 		"access": "public"
 	},
@@ -1105,6 +1117,14 @@
 	},
 	{
 		"pattern": "GET /api/safety/warnings",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/saying-packs",
+		"access": "public"
+	},
+	{
+		"pattern": "GET /api/sayings",
 		"access": "user"
 	},
 	{

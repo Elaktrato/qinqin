@@ -1,7 +1,7 @@
 # Words that go together
 
 A word's typical partners in short phrases (*eine Entscheidung treffen*, *bissiger Hund*, 打电话, 電話を切る), so an
-entry page can show how the word is used, and the collocation drill can ask which partner goes with it. Contract 319
+entry page can show how the word is used, and the collocation drill can ask which partner goes with it. Contract 318
 (the number is develop's at merge plus one; see `CHANGELOG.md`).
 
 | Fixture | Rule | Go | Web |
