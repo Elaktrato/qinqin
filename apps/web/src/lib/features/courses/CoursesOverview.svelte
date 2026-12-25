@@ -14,7 +14,9 @@
 	import CourseCard from './CourseCard.svelte';
 	import { heldCourse, heldCourseList, refreshCourse, refreshCourseList } from './courseData';
 	import { courseHome, type CourseHomeModel } from './home';
-	import { courseOverview } from './overview';
+	import { courseOverview, languageName, type CourseCardModel } from './overview';
+	import { listPhrasebooks } from './phrasebook/data';
+	import { courseHref } from './route';
 	import { courseState } from './progress';
 	import { courseVoice, shownCourse } from './shown';
 
@@ -25,6 +27,8 @@
 	let list = $state.raw<CourseInfo[]>([]);
 	let progress = $state.raw<ReadonlyMap<string, CourseHomeModel>>(new Map());
 	const overview = $derived(courseOverview(list, progress, language));
+	// The phrasebook's card (phrasebook/PhrasebookPage.svelte) when the language has one installed.
+	let phrasebook = $state.raw<CourseCardModel | null>(null);
 	// The held list and then the fresh one each start a progress load; only the latest may answer.
 	let loads = 0;
 
@@ -50,6 +54,25 @@
 	onMount(() => {
 		if (workspace === null) return;
 		const ws = { id: workspace.id, language: workspace.language, settings: workspace.settings };
+		listPhrasebooks(ws.language).then(
+			(books) => {
+				const book = books.find((b) => b.packId === `${ws.language}-phrasebook`) ?? books[0];
+				if (book === undefined || !session.alive) return;
+				phrasebook = {
+					id: book.packId,
+					kind: 'special',
+					title: t('courses.phrasebook.title'),
+					about: t('courses.phrasebook.about'),
+					picture: null,
+					mark: book.mark || languageName(ws.language),
+					markLang: ws.language,
+					href: courseHref({ view: 'phrasebook', situation: null }),
+					status: null,
+					units: null
+				};
+			},
+			() => undefined
+		);
 		const held = heldCourseList(session, ws.language);
 		if (held !== null) {
 			list = held;
@@ -103,6 +126,14 @@
 					{#each overview.special as card (card.id)}
 						<li><CourseCard {card} /></li>
 					{/each}
+				</ul>
+			</section>
+		{/if}
+		{#if phrasebook !== null}
+			<section aria-labelledby="courses-phrasebook">
+				<SectionHeading id="courses-phrasebook" text={t('courses.phrasebook.section')} />
+				<ul class="cards">
+					<li><CourseCard card={phrasebook} /></li>
 				</ul>
 			</section>
 		{/if}

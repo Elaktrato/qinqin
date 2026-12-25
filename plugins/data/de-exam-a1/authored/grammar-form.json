@@ -1,0 +1,1826 @@
+[
+	{
+		"id": "a1-grammar-form-0001",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Wir （　　） aus Polen, und Agnieszka ist meine Schwester.",
+		"choices": [
+			"seid",
+			"ist",
+			"sind"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "With wir, sein is \"sind\" (wir sind); \"seid\" goes with ihr.",
+			"hr": "Uz wir glagol sein glasi „sind” (wir sind); „seid” ide uz ihr."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-sein"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0002",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ihr （　　） heute sehr müde. Geht doch früh ins Bett!",
+		"choices": [
+			"sind",
+			"seid",
+			"seit"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "With ihr, sein is \"seid\" (ihr seid). \"seit\" is a preposition (since), not a verb.",
+			"hr": "Uz ihr glagol sein glasi „seid” (ihr seid). „seit” je prijedlog (od, otkad), a ne glagol."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-sein"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0003",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Du （　　） sehr nett, Emre. Danke für die Blumen!",
+		"choices": [
+			"bist",
+			"ist",
+			"bin"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "With du, sein is \"bist\" (du bist); \"ist\" is for er/sie/es and \"bin\" for ich.",
+			"hr": "Uz du glagol sein glasi „bist” (du bist); „ist” ide uz er/sie/es, a „bin” uz ich."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-sein"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0004",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Marta （　　） in Hamburg und arbeitet bei einer Bank.",
+		"choices": [
+			"wohnst",
+			"wohnt",
+			"wohne"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Marta is she (er/sie/es), so the verb ends in -t: \"wohnt\".",
+			"hr": "Marta je ona (er/sie/es), pa glagol završava na -t: „wohnt”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-present-regular"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0005",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Du （　　） sehr viel, Luca. Mach doch mal eine Pause!",
+		"choices": [
+			"arbeitest",
+			"arbeitst",
+			"arbeiten"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Verbs whose stem ends in -t add an e: du \"arbeitest\". \"arbeitst\" is not a German form.",
+			"hr": "Glagoli kojima osnova završava na -t dobivaju e: du „arbeitest”. Oblik „arbeitst” ne postoji."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-present-regular"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0006",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Wir （　　） jeden Samstag Fußball im Park.",
+		"choices": [
+			"spielt",
+			"spielst",
+			"spielen"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "With wir, the verb ends in -en: \"spielen\". \"spielt\" goes with er/sie/es or ihr.",
+			"hr": "Uz wir glagol završava na -en: „spielen”. „spielt” ide uz er/sie/es ili ihr."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-present-regular"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0007",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） du heute Abend Zeit? Wir gehen ins Kino.",
+		"choices": [
+			"Hast",
+			"Hat",
+			"Habt"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "With du, haben is \"hast\" (du hast); \"hat\" is for er/sie/es, \"habt\" for ihr.",
+			"hr": "Uz du glagol haben glasi „hast” (du hast); „hat” ide uz er/sie/es, „habt” uz ihr."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-haben"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0008",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Herr und Frau Yılmaz （　　） zwei Kinder und einen Hund.",
+		"choices": [
+			"hat",
+			"habt",
+			"haben"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Herr und Frau Yılmaz are they (sie, plural), so haben stays \"haben\".",
+			"hr": "Gospodin i gospođa Yılmaz su oni (sie, množina), pa glagol glasi „haben”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-haben"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0009",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ich （　　） heute Geburtstag und mache am Abend eine Party.",
+		"choices": [
+			"hast",
+			"hat",
+			"habe"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "With ich, haben is \"habe\" (ich habe).",
+			"hr": "Uz ich glagol haben glasi „habe” (ich habe)."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-haben"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0010",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Am Wochenende （　　） ich meine Oma in Köln.",
+		"choices": [
+			"besuche",
+			"besuchst",
+			"besucht"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The subject is still ich, even after \"Am Wochenende\", so the verb is \"besuche\".",
+			"hr": "Subjekt je i dalje ich, iako rečenica počinje s „Am Wochenende”, pa glagol glasi „besuche”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-v2-statement"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0011",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Heute （　　） Ana und Ivan nicht in die Schule.",
+		"choices": [
+			"geht",
+			"gehen",
+			"gehst"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The subject after the verb is \"Ana und Ivan\" (they, plural), so the verb is \"gehen\".",
+			"hr": "Subjekt iza glagola je „Ana und Ivan” (oni, množina), pa glagol glasi „gehen”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-v2-statement"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0012",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Im Sommer （　　） es in Spanien sehr warm.",
+		"choices": [
+			"sind",
+			"ist",
+			"bist"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The subject is es, so sein is \"ist\", also when the sentence starts with \"Im Sommer\".",
+			"hr": "Subjekt je es, pa glagol sein glasi „ist”, i kad rečenica počinje s „Im Sommer”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-v2-statement"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0013",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） kommen Sie? – Aus der Türkei.",
+		"choices": [
+			"Wohin",
+			"Wo",
+			"Woher"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The answer \"Aus der Türkei\" says where from, so the question word is \"Woher\".",
+			"hr": "Odgovor „Aus der Türkei” kaže odakle netko dolazi, pa je upitna riječ „Woher”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-w-questions"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0014",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） fährst du am Freitag? – Nach Wien, zu meinem Bruder.",
+		"choices": [
+			"Woher",
+			"Wohin",
+			"Wo"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The answer \"Nach Wien\" says where to, so the question word is \"Wohin\"; \"Wo\" asks where something is.",
+			"hr": "Odgovor „Nach Wien” kaže kamo, pa je upitna riječ „Wohin”; „Wo” pita gdje se nešto nalazi."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-w-questions"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0015",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） heißt deine Lehrerin? – Frau Schneider.",
+		"choices": [
+			"Wer",
+			"Wie",
+			"Was"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "To ask for a name with heißen, German uses \"Wie\": Wie heißt sie?",
+			"hr": "Kad pitamo za ime s glagolom heißen, Nijemci kažu „Wie”: Wie heißt sie?"
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-w-questions"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0016",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Trinkst du keinen Kaffee? – （　　）, ich trinke gern Kaffee.",
+		"choices": [
+			"Ja",
+			"Nein",
+			"Doch"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The question has kein, and the answer says the opposite (I do drink coffee), so the answer starts with \"Doch\".",
+			"hr": "Pitanje sadrži kein, a odgovor tvrdi suprotno (pijem kavu), pa odgovor počinje s „Doch”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-yes-no-questions"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0017",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Wohnst du in Berlin? – （　　）, ich wohne in Leipzig.",
+		"choices": [
+			"Doch",
+			"Ja",
+			"Nein"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The person does not live in Berlin, so the answer is \"Nein\". \"Doch\" only answers a negative question.",
+			"hr": "Osoba ne živi u Berlinu, pa je odgovor „Nein”. „Doch” se koristi samo kao odgovor na niječno pitanje."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-yes-no-questions"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0018",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） Sie Deutsch? – Ja, ein bisschen.",
+		"choices": [
+			"Sprechen",
+			"Spricht",
+			"Sprichst"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The question starts with the verb, and with Sie it is \"Sprechen\".",
+			"hr": "Pitanje počinje glagolom, a uz Sie on glasi „Sprechen”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-yes-no-questions"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0019",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） Lampe ist neu und sehr schön.",
+		"choices": [
+			"Der",
+			"Das",
+			"Die"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Lampe is feminine: \"die Lampe\".",
+			"hr": "Lampe je ženskog roda: „die Lampe”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-gender-definite"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0020",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Wo ist （　　） Buch? Ich finde es nicht.",
+		"choices": [
+			"der",
+			"die",
+			"das"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Buch is neuter: \"das Buch\" (and so it is \"es\" later).",
+			"hr": "Buch je srednjeg roda: „das Buch” (zato poslije stoji „es”)."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-gender-definite"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0021",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） Tisch in der Küche ist sehr groß.",
+		"choices": [
+			"Die",
+			"Das",
+			"Der"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Tisch is masculine: \"der Tisch\".",
+			"hr": "Tisch je muškog roda: „der Tisch”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-gender-definite"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0022",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Das ist （　　） Stuhl. Er ist schon sehr alt.",
+		"choices": [
+			"ein",
+			"eine",
+			"einen"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Stuhl is masculine, and after \"Das ist\" it stays nominative: \"ein Stuhl\". \"einen\" is accusative.",
+			"hr": "Stuhl je muškog roda, a iza „Das ist” stoji nominativ: „ein Stuhl”. „einen” je akuzativ."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-indefinite"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0023",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Hier ist （　　） Apotheke. Sie ist bis 20 Uhr offen.",
+		"choices": [
+			"ein",
+			"eine",
+			"einen"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Apotheke is feminine (die Apotheke), so the article is \"eine\".",
+			"hr": "Apotheke je ženskog roda (die Apotheke), pa je član „eine”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-indefinite"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0024",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Da ist （　　） Kind, es spielt im Garten.",
+		"choices": [
+			"eine",
+			"einen",
+			"ein"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Kind is neuter (das Kind), so the article is \"ein\".",
+			"hr": "Kind je srednjeg roda (das Kind), pa je član „ein”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-indefinite"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0025",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ich gehe jetzt schlafen, aber ich bin noch （　　） müde.",
+		"choices": [
+			"nicht",
+			"kein",
+			"keine"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "An adjective like müde is negated with \"nicht\"; kein only goes with nouns.",
+			"hr": "Pridjev kao müde niječe se s „nicht”; kein ide samo uz imenice."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-nicht"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0026",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Tomasz kommt heute （　　）, er ist krank.",
+		"choices": [
+			"nicht",
+			"kein",
+			"keinen"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A verb (kommt) is negated with \"nicht\"; kein needs a noun.",
+			"hr": "Glagol (kommt) niječe se s „nicht”; kein treba imenicu."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-nicht"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0027",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Das Wetter ist heute （　　） gut, es regnet den ganzen Tag.",
+		"choices": [
+			"kein",
+			"nicht",
+			"keine"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "gut is an adjective, so the negation is \"nicht gut\".",
+			"hr": "gut je pridjev, pa je negacija „nicht gut”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-nicht"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0028",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Wir haben heute （　　） Zeit, wir müssen arbeiten.",
+		"choices": [
+			"keine",
+			"kein",
+			"keinen"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Zeit is feminine (die Zeit), so it is \"keine Zeit\".",
+			"hr": "Zeit je ženskog roda (die Zeit), pa kažemo „keine Zeit”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-kein"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0029",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ich habe （　　） Bruder, aber ich habe zwei Schwestern.",
+		"choices": [
+			"kein",
+			"keine",
+			"keinen"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Bruder is masculine and the object of haben (accusative), so it is \"keinen Bruder\".",
+			"hr": "Bruder je muškog roda i objekt glagola haben (akuzativ), pa kažemo „keinen Bruder”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-kein"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0030",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Das ist （　　） Hotel, das ist ein Krankenhaus.",
+		"choices": [
+			"keine",
+			"kein",
+			"keinen"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Hotel is neuter (das Hotel), so the negative article is \"kein\".",
+			"hr": "Hotel je srednjeg roda (das Hotel), pa je niječni član „kein”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-kein"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0031",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Im Park spielen viele （　　）.",
+		"choices": [
+			"Kinds",
+			"Kinder",
+			"Kinden"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The plural of das Kind is \"die Kinder\".",
+			"hr": "Množina od das Kind je „die Kinder”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-plural"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0032",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ich kaufe drei （　　） für den Kuchen.",
+		"choices": [
+			"Apfels",
+			"Äpfel",
+			"Apfeln"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The plural of der Apfel has an umlaut: \"die Äpfel\".",
+			"hr": "Množina od der Apfel ima preglas: „die Äpfel”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-plural"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0033",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Meine zwei （　　） wohnen in Split.",
+		"choices": [
+			"Bruders",
+			"Bruderen",
+			"Brüder"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The plural of der Bruder is \"die Brüder\", with an umlaut and no ending.",
+			"hr": "Množina od der Bruder je „die Brüder”, s preglasom i bez nastavka."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-plural"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0034",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ich sehe （　　） Bus schon, er kommt gleich.",
+		"choices": [
+			"den",
+			"der",
+			"dem"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Bus is masculine and the object of sehen (accusative): der becomes \"den\".",
+			"hr": "Bus je muškog roda i objekt glagola sehen (akuzativ): der postaje „den”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-accusative-articles"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0035",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Kaufst du heute （　　） Kuchen für Omas Geburtstag?",
+		"choices": [
+			"ein",
+			"einem",
+			"einen"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Kuchen is masculine and the object of kaufen, so ein becomes \"einen\".",
+			"hr": "Kuchen je muškog roda i objekt glagola kaufen, pa ein postaje „einen”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-accusative-articles"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0036",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Hast du （　　） Schlüssel? Ich finde ihn nicht.",
+		"choices": [
+			"der",
+			"den",
+			"dem"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Schlüssel is masculine (ihn) and the object of haben, so the article is \"den\".",
+			"hr": "Schlüssel je muškog roda (ihn) i objekt glagola haben, pa je član „den”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-accusative-articles"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0037",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Kennst du Herrn Becker? – Ja, ich kenne （　　） gut.",
+		"choices": [
+			"ihn",
+			"er",
+			"ihm"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Herr Becker is the object of kennen, so er becomes \"ihn\" (accusative).",
+			"hr": "Herr Becker je objekt glagola kennen, pa er postaje „ihn” (akuzativ)."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-accusative-pronouns"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0038",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Lena, ich rufe （　　） heute Abend an, okay?",
+		"choices": [
+			"du",
+			"dir",
+			"dich"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "anrufen takes the accusative: du becomes \"dich\".",
+			"hr": "anrufen traži akuzativ: du postaje „dich”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-accusative-pronouns"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0039",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Unsere Großeltern besuchen （　　） am Sonntag.",
+		"choices": [
+			"wir",
+			"unser",
+			"uns"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "We are the object of besuchen, so wir becomes \"uns\". \"unser\" means our.",
+			"hr": "Mi smo objekt glagola besuchen, pa wir postaje „uns”. „unser” znači naš."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-accusative-pronouns"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0040",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Das ist Frau Kaya und das ist （　　） Sohn Deniz.",
+		"choices": [
+			"ihr",
+			"sein",
+			"ihre"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Her son: for a woman the possessive is ihr, and Sohn is masculine, so \"ihr Sohn\".",
+			"hr": "Njezin sin: za ženu se koristi ihr, a Sohn je muškog roda, pa „ihr Sohn”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-possessives"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0041",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Paolo, wo ist （　　） Handy? Hier ist es nicht.",
+		"choices": [
+			"dein",
+			"deine",
+			"deinen"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Handy is neuter (das Handy) and the subject here, so it is \"dein Handy\".",
+			"hr": "Handy je srednjeg roda (das Handy) i ovdje je subjekt, pa kažemo „dein Handy”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-possessives"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0042",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ich besuche heute （　　） Vater im Büro.",
+		"choices": [
+			"mein",
+			"meinen",
+			"meine"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Vater is masculine and the object of besuchen (accusative), so it is \"meinen Vater\".",
+			"hr": "Vater je muškog roda i objekt glagola besuchen (akuzativ), pa kažemo „meinen Vater”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-possessives"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0043",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Mein Bruder （　　） jeden Tag mit dem Fahrrad zur Arbeit.",
+		"choices": [
+			"fährt",
+			"fahrt",
+			"fahren"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "fahren changes a to ä with er/sie/es: er \"fährt\". \"fahrt\" is the ihr form.",
+			"hr": "fahren mijenja a u ä uz er/sie/es: er „fährt”. „fahrt” je oblik za ihr."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-stem-change"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0044",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） du gern Fisch, Mira?",
+		"choices": [
+			"Isst",
+			"Esst",
+			"Essen"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "essen changes e to i with du: du \"isst\". \"esst\" is the ihr form.",
+			"hr": "essen mijenja e u i uz du: du „isst”. „esst” je oblik za ihr."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-stem-change"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0045",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Oma Halina （　　） jeden Morgen die Zeitung.",
+		"choices": [
+			"liest",
+			"lest",
+			"lesen"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "lesen changes e to ie with er/sie/es: sie \"liest\".",
+			"hr": "lesen mijenja e u ie uz er/sie/es: sie „liest”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-stem-change"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0046",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） du schwimmen? – Ja, sehr gut.",
+		"choices": [
+			"Kann",
+			"Könnt",
+			"Kannst"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "können with du is \"kannst\"; \"kann\" is for ich and er/sie/es, \"könnt\" for ihr.",
+			"hr": "können uz du glasi „kannst”; „kann” ide uz ich i er/sie/es, „könnt” uz ihr."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-modal-koennen-muessen"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0047",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ich （　　） morgen um sechs Uhr aufstehen.",
+		"choices": [
+			"musst",
+			"muss",
+			"müssen"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "müssen with ich is \"muss\" (no ending); \"musst\" is for du, \"müssen\" for wir/sie/Sie.",
+			"hr": "müssen uz ich glasi „muss” (bez nastavka); „musst” ide uz du, „müssen” uz wir/sie/Sie."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-modal-koennen-muessen"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0048",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Meine Kinder （　　） im Sommer nach Italien fahren.",
+		"choices": [
+			"will",
+			"wollen",
+			"willst"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Meine Kinder\" is plural (sie), so wollen stays \"wollen\".",
+			"hr": "„Meine Kinder” je množina (sie), pa glagol glasi „wollen”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-modal-koennen-muessen"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0049",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Guten Tag, ich （　　） ein Brötchen und einen Tee, bitte.",
+		"choices": [
+			"möchte",
+			"möchtest",
+			"möchten"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "möchten with ich is \"möchte\".",
+			"hr": "möchten uz ich glasi „möchte”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-moechten"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0050",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Was （　　） Sie trinken, Frau Weber?",
+		"choices": [
+			"möchte",
+			"möchten",
+			"möchtet"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "With polite Sie the form is \"möchten\".",
+			"hr": "Uz Sie (iz poštovanja) oblik glasi „möchten”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-moechten"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0051",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） du noch ein Stück Kuchen, Samira?",
+		"choices": [
+			"Möchte",
+			"Möchtest",
+			"Möchtet"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "möchten with du is \"möchtest\".",
+			"hr": "möchten uz du glasi „möchtest”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-moechten"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0052",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Der Zug （　　） um 14.30 Uhr in Berlin an.",
+		"choices": [
+			"ankommt",
+			"kommt",
+			"ankommen"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "ankommen is separable: the verb part \"kommt\" is in second position and \"an\" goes to the end.",
+			"hr": "ankommen je odvojivi glagol: dio „kommt” stoji na drugom mjestu, a „an” ide na kraj."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-separable"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0053",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Wann （　　） du morgens auf?",
+		"choices": [
+			"aufstehst",
+			"steht",
+			"stehst"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "aufstehen is separable: \"stehst\" comes after the question word and \"auf\" goes to the end.",
+			"hr": "aufstehen je odvojivi glagol: „stehst” dolazi iza upitne riječi, a „auf” ide na kraj."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-separable"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0054",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ich muss heute Abend meine Mutter （　　）.",
+		"choices": [
+			"rufen an",
+			"anrufen",
+			"anrufe"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "After a modal verb the separable verb stays together as one infinitive at the end: \"anrufen\".",
+			"hr": "Uz modalni glagol odvojivi glagol ostaje zajedno kao infinitiv na kraju: „anrufen”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-separable"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0055",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Herr Schulz, （　　） Sie bitte Platz!",
+		"choices": [
+			"nehmen",
+			"nimm",
+			"nehmt"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The polite imperative is the infinitive with Sie: \"nehmen Sie\". \"nimm\" is for du, \"nehmt\" for ihr.",
+			"hr": "Imperativ iz poštovanja je infinitiv uz Sie: „nehmen Sie”. „nimm” je za du, „nehmt” za ihr."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-imperative"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0056",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Jonas, （　　） bitte die Tür zu! Es ist kalt.",
+		"choices": [
+			"machst",
+			"machen",
+			"mach"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The du imperative has no du and no -st: \"mach\".",
+			"hr": "Imperativ za du nema du ni nastavak -st: „mach”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-imperative"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0057",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Kinder, （　　） bitte leise! Das Baby schläft.",
+		"choices": [
+			"sind",
+			"sei",
+			"seid"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Speaking to several children (ihr), the imperative of sein is \"seid\"; \"sei\" is for one person.",
+			"hr": "Kad se obraćamo većem broju djece (ihr), imperativ od sein glasi „seid”; „sei” je za jednu osobu."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-imperative"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0058",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Der Deutschkurs beginnt （　　） Montag.",
+		"choices": [
+			"um",
+			"am",
+			"im"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Days of the week take \"am\": am Montag.",
+			"hr": "Uz dane u tjednu ide „am”: am Montag."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-time-prepositions"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0059",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Wir essen immer （　　） 12 Uhr zu Mittag.",
+		"choices": [
+			"am",
+			"um",
+			"im"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Clock times take \"um\": um 12 Uhr.",
+			"hr": "Uz točno vrijeme na satu ide „um”: um 12 Uhr."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-time-prepositions"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0060",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Mein Geburtstag ist （　　） Juli.",
+		"choices": [
+			"im",
+			"am",
+			"um"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Months take \"im\": im Juli.",
+			"hr": "Uz mjesece ide „im”: im Juli."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-time-prepositions"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0061",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Im August fliegen wir （　　） Kroatien, nach Dubrovnik.",
+		"choices": [
+			"nach",
+			"zu",
+			"bei"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Countries without an article take \"nach\" for where to: nach Kroatien.",
+			"hr": "Uz države bez člana za smjer kamo ide „nach”: nach Kroatien."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-place-in-nach-zu"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0062",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ich bin krank und gehe heute （　　） Arzt.",
+		"choices": [
+			"nach",
+			"zum",
+			"im"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Going to a person takes zu: zu + dem = \"zum Arzt\".",
+			"hr": "Kad idemo k osobi, koristi se zu: zu + dem = „zum Arzt”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-place-in-nach-zu"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0063",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Kommst du aus Italien? – Nein, ich komme （　　） Spanien.",
+		"choices": [
+			"aus",
+			"in",
+			"nach"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Where someone comes from takes \"aus\": aus Spanien.",
+			"hr": "Za podrijetlo (odakle netko dolazi) koristi se „aus”: aus Spanien."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-place-in-nach-zu"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0064",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "In unserer Straße gibt es （　　） Supermarkt.",
+		"choices": [
+			"einen",
+			"ein",
+			"der"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "es gibt takes the accusative: Supermarkt is masculine, so \"einen Supermarkt\".",
+			"hr": "es gibt traži akuzativ: Supermarkt je muškog roda, pa „einen Supermarkt”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-es-gibt"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0065",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Gibt es hier （　　） Café? Ich möchte einen Kaffee trinken.",
+		"choices": [
+			"ein",
+			"einen",
+			"eine"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Café is neuter (das Café), so after gibt es it stays \"ein\".",
+			"hr": "Café je srednjeg roda (das Café), pa iza gibt es ostaje „ein”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-es-gibt"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0066",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Hier gibt es leider （　　） Bahnhof, nur eine Bushaltestelle.",
+		"choices": [
+			"keinen",
+			"kein",
+			"keine"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "es gibt takes the accusative, and Bahnhof is masculine: \"keinen Bahnhof\".",
+			"hr": "es gibt traži akuzativ, a Bahnhof je muškog roda: „keinen Bahnhof”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-es-gibt"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0067",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ich fahre （　　） mit dem Fahrrad als mit dem Bus.",
+		"choices": [
+			"gern",
+			"lieber",
+			"am liebsten"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A comparison with \"als\" needs \"lieber\": lieber mit dem Fahrrad als mit dem Bus.",
+			"hr": "Usporedba s „als” traži „lieber”: lieber mit dem Fahrrad als mit dem Bus."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-gern"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0068",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Was machst du in deiner Freizeit am （　　）?",
+		"choices": [
+			"lieber",
+			"gern",
+			"liebsten"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "After \"am\" the form is \"am liebsten\" (most of all).",
+			"hr": "Iza „am” dolazi oblik „am liebsten” (najradije)."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-gern"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0069",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Svenja spielt sehr （　　） Tennis, jeden Dienstag und Freitag.",
+		"choices": [
+			"gern",
+			"lieber",
+			"liebsten"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"sehr gern\" means very much likes to; \"lieber\" needs a comparison and \"liebsten\" needs am.",
+			"hr": "„sehr gern” znači vrlo rado; „lieber” traži usporedbu, a „liebsten” ide uz am."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-gern"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0070",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Wir spielen heute nicht im Park, （　　） es regnet.",
+		"choices": [
+			"aber",
+			"oder",
+			"denn"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The second part gives the reason, so the conjunction is \"denn\" (because).",
+			"hr": "Drugi dio rečenice navodi razlog, pa je veznik „denn” (jer)."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-und-aber-oder"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0071",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Möchtest du Tee （　　） Kaffee?",
+		"choices": [
+			"aber",
+			"denn",
+			"oder"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A choice between two things uses \"oder\" (or).",
+			"hr": "Izbor između dvije stvari izražava se veznikom „oder” (ili)."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-und-aber-oder"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0072",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Das ist kein Hund, （　　） eine Katze.",
+		"choices": [
+			"aber",
+			"sondern",
+			"oder"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "After a negation (kein Hund) the correction comes with \"sondern\" (but rather).",
+			"hr": "Iza negacije (kein Hund) ispravak se uvodi s „sondern” (nego)."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-und-aber-oder"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0073",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Gestern （　　） wir Pizza gegessen.",
+		"choices": [
+			"sind",
+			"haben",
+			"hat"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "essen forms the Perfekt with haben, and with wir it is \"haben\".",
+			"hr": "essen gradi perfekt s haben, a uz wir glasi „haben”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-perfekt-haben"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0074",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） du schon deine Hausaufgabe gemacht?",
+		"choices": [
+			"Bist",
+			"Hast",
+			"Hat"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "machen forms the Perfekt with haben; with du it is \"hast\".",
+			"hr": "machen gradi perfekt s haben; uz du glasi „hast”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-perfekt-haben"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0075",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Am Wochenende （　　） Herr Petrović im Garten gearbeitet.",
+		"choices": [
+			"ist",
+			"haben",
+			"hat"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "arbeiten forms the Perfekt with haben; Herr Petrović is er, so \"hat\".",
+			"hr": "arbeiten gradi perfekt s haben; Herr Petrović je er, pa „hat”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-perfekt-haben"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0076",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Letztes Jahr （　　） wir nach Portugal gefahren.",
+		"choices": [
+			"haben",
+			"sind",
+			"seid"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "fahren (moving from one place to another) forms the Perfekt with sein: wir \"sind\" gefahren.",
+			"hr": "fahren (kretanje s mjesta na mjesto) gradi perfekt sa sein: wir „sind” gefahren."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-perfekt-sein"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0077",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Wann （　　） du heute aufgestanden?",
+		"choices": [
+			"bist",
+			"hast",
+			"ist"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "aufstehen forms the Perfekt with sein; with du it is \"bist\".",
+			"hr": "aufstehen gradi perfekt sa sein; uz du glasi „bist”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-perfekt-sein"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0078",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Fatima （　　） gestern sehr spät nach Hause gekommen.",
+		"choices": [
+			"hat",
+			"ist",
+			"sind"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "kommen forms the Perfekt with sein; Fatima is sie (singular), so \"ist\".",
+			"hr": "kommen gradi perfekt sa sein; Fatima je sie (jednina), pa „ist”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-perfekt-sein"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0079",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ich habe am Samstag meine Freundin in Graz （　　）.",
+		"choices": [
+			"gebesucht",
+			"besuchen",
+			"besucht"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Verbs starting with be- take no ge- in the Partizip II: \"besucht\".",
+			"hr": "Glagoli koji počinju s be- nemaju ge- u participu II: „besucht”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-partizip"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0080",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Hast du die E-Mail an Herrn Lang schon （　　）?",
+		"choices": [
+			"geschreibt",
+			"schreibt",
+			"geschrieben"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "schreiben is irregular: the Partizip II is \"geschrieben\".",
+			"hr": "schreiben je nepravilan glagol: particip II glasi „geschrieben”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-partizip"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0081",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Mein Sohn hat zwei Jahre in Wien （　　）.",
+		"choices": [
+			"studiert",
+			"gestudiert",
+			"studieren"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Verbs ending in -ieren take no ge-: \"studiert\".",
+			"hr": "Glagoli na -ieren nemaju ge-: „studiert”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-partizip"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0082",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Gestern （　　） ich krank und bin zu Hause geblieben.",
+		"choices": [
+			"hatte",
+			"bin",
+			"war"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "krank goes with sein, and the past of ich bin is \"ich war\".",
+			"hr": "krank ide uz sein, a prošlo vrijeme od ich bin je „ich war”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-war-hatte"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0083",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Wir （　　） letzte Woche leider keine Zeit.",
+		"choices": [
+			"hatten",
+			"waren",
+			"hattet"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Zeit goes with haben (Zeit haben); the past with wir is \"hatten\". \"hattet\" is for ihr.",
+			"hr": "Zeit ide uz haben (Zeit haben); prošlo vrijeme uz wir je „hatten”. „hattet” je za ihr."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-war-hatte"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0084",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） du am Wochenende in Berlin?",
+		"choices": [
+			"War",
+			"Wart",
+			"Warst"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The past of sein with du is \"warst\"; \"wart\" is for ihr.",
+			"hr": "Prošlo vrijeme od sein uz du glasi „warst”; „wart” je za ihr."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-war-hatte"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0085",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Guten Morgen, Frau Müller! Wie geht es （　　）?",
+		"choices": [
+			"Ihnen",
+			"Sie",
+			"Ihr"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Wie geht es ...?\" takes the dative; polite Sie becomes \"Ihnen\".",
+			"hr": "„Wie geht es ...?” traži dativ; Sie iz poštovanja postaje „Ihnen”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-dative-pronouns"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0086",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Die Suppe ist sehr gut. Schmeckt sie （　　） auch, Tim?",
+		"choices": [
+			"dich",
+			"du",
+			"dir"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "schmecken takes the dative: du becomes \"dir\".",
+			"hr": "schmecken traži dativ: du postaje „dir”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-dative-pronouns"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0087",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ich habe einen neuen Pullover. Er gefällt （　　） sehr.",
+		"choices": [
+			"mich",
+			"ich",
+			"mir"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "gefallen takes the dative: ich becomes \"mir\".",
+			"hr": "gefallen traži dativ: ich postaje „mir”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-dative-pronouns"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0088",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） Haustür ist offen. Mach sie bitte zu!",
+		"choices": [
+			"Die",
+			"Der",
+			"Das"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The last part decides the gender: die Tür, so \"die Haustür\".",
+			"hr": "Rod određuje zadnji dio riječi: die Tür, pa „die Haustür”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-compounds"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0089",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Entschuldigung, wo ist hier （　　） Bahnhof?",
+		"choices": [
+			"die",
+			"der",
+			"das"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The last part decides the gender: der Hof, so \"der Bahnhof\".",
+			"hr": "Rod određuje zadnji dio riječi: der Hof, pa „der Bahnhof”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-compounds"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0090",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） Kinderzimmer ist oben, neben dem Bad.",
+		"choices": [
+			"Die",
+			"Das",
+			"Der"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The last part decides the gender: das Zimmer, so \"das Kinderzimmer\".",
+			"hr": "Rod određuje zadnji dio riječi: das Zimmer, pa „das Kinderzimmer”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-compounds"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0091",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "In Österreich （　　） man Deutsch.",
+		"choices": [
+			"spricht",
+			"sprechen",
+			"sprichst"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "man takes the er/sie/es form of the verb: man \"spricht\".",
+			"hr": "man ide s glagolskim oblikom za er/sie/es: man „spricht”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-man"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0092",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Hier （　　） man sehr gut essen. Das Restaurant ist toll!",
+		"choices": [
+			"kann",
+			"können",
+			"kannst"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "man takes the er/sie/es form: man \"kann\".",
+			"hr": "man ide s oblikom za er/sie/es: man „kann”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-man"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0093",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Wie （　　） man das auf Deutsch?",
+		"choices": [
+			"sagen",
+			"sagt",
+			"sagst"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "man takes the verb in the er/sie/es form: \"sagt\".",
+			"hr": "man ide s glagolom u obliku za er/sie/es: „sagt”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-man"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0094",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Das sind Ali und Yasmin. Sie （　　） in Bremen.",
+		"choices": [
+			"wohnt",
+			"wohnen",
+			"wohnst"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Here sie means they (Ali and Yasmin), so the verb ends in -en: \"wohnen\".",
+			"hr": "Ovdje sie znači oni (Ali i Yasmin), pa glagol završava na -en: „wohnen”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-sie-sie-sie"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0095",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Das ist Elena. Sie （　　） Ärztin in einem Krankenhaus.",
+		"choices": [
+			"sind",
+			"bist",
+			"ist"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Here sie means she (Elena), so sein is \"ist\".",
+			"hr": "Ovdje sie znači ona (Elena), pa sein glasi „ist”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-sie-sie-sie"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0096",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Entschuldigung, （　　） Sie einen Stift für mich?",
+		"choices": [
+			"hat",
+			"habt",
+			"haben"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Polite Sie takes the -en form: \"haben Sie\".",
+			"hr": "Sie iz poštovanja ide s oblikom na -en: „haben Sie”."
+		},
+		"tests": {
+			"grammar": "de-grammar-en:a1-sie-sie-sie"
+		}
+	}
+]

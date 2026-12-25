@@ -69,7 +69,10 @@ type Profile struct {
 	// and "classifiers" (a noun's counting word); Korean's are "particles"
 	// (이/가, 은/는 or 을/를 in a short frame), "polite-forms" (a verb's
 	// polite present or past from its class) and "number-readings" (a
-	// number with a counter, native or Sino-Korean), #209. Empty elsewhere.
+	// number with a counter, native or Sino-Korean), #209; German's are
+	// "cases" (der, die, das, den, dem or des in a frame),
+	// "adjective-endings", "plurals" (by German plural patterns),
+	// "separable-verbs" and "word-order". Empty elsewhere.
 	GrammarDrills []string `json:"grammarDrills"`
 	// Clitics are the object pronouns a clitic rule can take off a verb
 	// joined to it by a hyphen (Portuguese, #741: chama-se, fazê-lo,
@@ -205,7 +208,7 @@ var Profiles = []Profile{
 	{Code: "ja", Script: ScriptHan, Readings: []string{"kana"}, Romanisations: []string{"romaji"}, Segmentation: "dictionary", Kana: true,
 		CardKinds: []string{"vocab", "sentence", "writing", "reverse", "cloze", "read", "listening", "dictation", "speaking"}, PracticeModes: allPractice, WritingSystems: []string{"hiragana", "katakana"}, Folding: noFolding, WordCounts: true, Translation: true, Compounds: true, GrammarDrills: noDrills, Clitics: noClitics, SeparableParticles: noParticles},
 	{Code: "es", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: []string{FoldDiacritics}, GenderAid: GenderGrammar, WordCounts: true, Translation: true, GrammarDrills: []string{"genders", "plurals", "verb-forms"}, Clitics: esClitics, IPA: true, SeparableParticles: noParticles},
-	{Code: "de", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: []string{FoldUmlauts}, GenderAid: GenderArticle, WordCounts: true, Translation: true, Compounds: true, GrammarDrills: noDrills, Clitics: noClitics, SeparableParticles: deParticles},
+	{Code: "de", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: []string{FoldUmlauts}, GenderAid: GenderArticle, WordCounts: true, Translation: true, Compounds: true, GrammarDrills: []string{"cases", "adjective-endings", "plurals", "separable-verbs", "word-order"}, Clitics: noClitics, SeparableParticles: deParticles},
 	{Code: "ko", Script: ScriptOther, Readings: []string{ReadingPron}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{"hangul"}, Folding: []string{FoldHangul}, WordCounts: true, Translation: true, Hanja: true, GrammarDrills: []string{"particles", "polite-forms", "number-readings"}, Clitics: noClitics, SeparableParticles: noParticles},
 	{Code: "ru", Script: ScriptOther, Readings: []string{ReadingStress}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{"cyrillic"}, Folding: []string{FoldStress, FoldYo, FoldPre1918}, GenderAid: GenderGrammar, WordCounts: true, Translation: true, Compounds: true, GrammarDrills: []string{"genders", "aspect-pairs", "case-endings"}, Clitics: noClitics, SeparableParticles: noParticles},
 	{Code: "pt", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: []string{FoldDiacritics, FoldAO1990}, GenderAid: GenderGrammar, WordCounts: true, Translation: true, GrammarDrills: []string{"genders", "plurals", "verb-forms"}, Clitics: ptClitics, IPA: true, SeparableParticles: noParticles},

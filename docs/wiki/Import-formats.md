@@ -64,7 +64,7 @@ character origins, colour themes and hanzi/kanji fonts. Audio packs are too larg
 | Cards from Anki | an Anki package (`.apkg`, `.colpkg`) or an Anki text export (`.txt`, `.csv`) | 128 MiB (export without media, or a deck at a time, if it is larger); one import at a time per person; only notes whose word is in this server's dictionaries become cards; the file is not stored | Flashcards → Decks → **Bring cards from Anki** (`/flashcards/anki`); `POST /api/import/anki` (`POST /api/import/anki/preview` shows what it would do) | [Moving a deck in and out](Flashcards-decks-limits-vacation#moving-a-deck-in-and-out) |
 | FSRS parameters | the weights as text: 17, 19 or 21 numbers, as Anki shows them | — | Scheduling → **Import / export** (`/study/scheduling`) | [Scheduling page](Scheduling-and-FSRS#scheduling-page) |
 
-Cards also go out to Anki and spreadsheets: **Export…** in the card browser, as `.apkg` or CSV.
+Cards also go out to Anki and spreadsheets: **Export…** in the card browser, as `.apkg` or CSV, or as a [printable sheet](Flashcards-decks-limits-vacation#printable-sheets) (on paper or as a PDF).
 
 ## Your data and backups
 

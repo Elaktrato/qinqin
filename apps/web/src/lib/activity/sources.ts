@@ -51,6 +51,10 @@ export const DRILL_WORDS: Readonly<Record<string, { label: MessageKey; count: Me
 	'hear-tones': { label: 'activity.source.drill.hearTones.label', count: 'activity.source.drill.hearTones.count' },
 	'hear-pitch': { label: 'activity.source.drill.hearPitch.label', count: 'activity.source.drill.hearPitch.count' },
 	'sound-pairs': { label: 'activity.source.drill.soundPairs.label', count: 'activity.source.drill.soundPairs.count' },
+	'similar-words': {
+		label: 'activity.source.drill.similarWords.label',
+		count: 'activity.source.drill.similarWords.count'
+	},
 	articles: { label: 'activity.source.drill.articles.label', count: 'activity.source.drill.articles.count' },
 	genders: { label: 'activity.source.drill.genders.label', count: 'activity.source.drill.genders.count' },
 	'aspect-pairs': {
@@ -73,7 +77,17 @@ export const DRILL_WORDS: Readonly<Record<string, { label: MessageKey; count: Me
 	'number-readings': {
 		label: 'activity.source.drill.numberReadings.label',
 		count: 'activity.source.drill.numberReadings.count'
-	}
+	},
+	cases: { label: 'activity.source.drill.cases.label', count: 'activity.source.drill.cases.count' },
+	'adjective-endings': {
+		label: 'activity.source.drill.adjectiveEndings.label',
+		count: 'activity.source.drill.adjectiveEndings.count'
+	},
+	'separable-verbs': {
+		label: 'activity.source.drill.separableVerbs.label',
+		count: 'activity.source.drill.separableVerbs.count'
+	},
+	'word-order': { label: 'activity.source.drill.wordOrder.label', count: 'activity.source.drill.wordOrder.count' }
 };
 
 const WORDS: Readonly<Record<string, { label: MessageKey; count: MessageKey }>> = {

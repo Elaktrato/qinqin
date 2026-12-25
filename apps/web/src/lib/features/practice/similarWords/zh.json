@@ -1,0 +1,827 @@
+{
+	"version": 1,
+	"license": "CC-BY-SA-4.0",
+	"attribution": "Groups of words with a similar meaning: the groups, glosses, notes and example sentences, written for this project and reviewed by agents acting as native teachers, not yet by a person (REVIEW.md). Credit: qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin).",
+	"humanReviewed": false,
+	"language": "zh",
+	"groups": [
+		{
+			"id": "zhidao-renshi",
+			"words": [
+				{
+					"text": "知道",
+					"reading": "zhīdào",
+					"gloss": {
+						"en": "to know (a fact, a piece of information)"
+					}
+				},
+				{
+					"text": "认识",
+					"hant": "認識",
+					"reading": "rènshi",
+					"gloss": {
+						"en": "to know (a person, a place); to recognise (a character)"
+					}
+				}
+			],
+			"note": {
+				"en": "知道 is for facts and information: what, where, when. 认识 is for being acquainted with someone or something: people, places, characters you can read. 很高兴认识你 is \"nice to meet you\"."
+			},
+			"examples": [
+				{
+					"text": "我不___他住在哪儿。",
+					"hant": "我不___他住在哪兒。",
+					"word": "知道",
+					"meaning": {
+						"en": "I don't know where he lives."
+					}
+				},
+				{
+					"text": "我___他，他是我的同学。",
+					"hant": "我___他，他是我的同學。",
+					"word": "认识",
+					"meaning": {
+						"en": "I know him, he's my classmate."
+					}
+				},
+				{
+					"text": "你___这个字吗？",
+					"hant": "你___這個字嗎？",
+					"word": "认识",
+					"meaning": {
+						"en": "Can you read this character?"
+					}
+				},
+				{
+					"text": "你___明天几点开会吗？",
+					"hant": "你___明天幾點開會嗎？",
+					"word": "知道",
+					"meaning": {
+						"en": "Do you know what time tomorrow's meeting is?"
+					}
+				},
+				{
+					"text": "很高兴___你。",
+					"hant": "很高興___你。",
+					"word": "认识",
+					"meaning": {
+						"en": "Nice to meet you."
+					}
+				}
+			]
+		},
+		{
+			"id": "er-liang",
+			"words": [
+				{
+					"text": "二",
+					"reading": "èr",
+					"gloss": {
+						"en": "two (counting, in numbers and dates)"
+					}
+				},
+				{
+					"text": "两",
+					"hant": "兩",
+					"reading": "liǎng",
+					"gloss": {
+						"en": "two (of something, before a measure word)"
+					}
+				}
+			],
+			"note": {
+				"en": "Use 两 before a measure word: 两个人, 两本书. Use 二 when counting (一、二、三), inside bigger numbers (十二), in dates and in order words (第二)."
+			},
+			"examples": [
+				{
+					"text": "我有___个哥哥。",
+					"hant": "我有___個哥哥。",
+					"word": "两",
+					"meaning": {
+						"en": "I have two older brothers."
+					}
+				},
+				{
+					"text": "今天是十___月一号。",
+					"hant": "今天是十___月一號。",
+					"word": "二",
+					"meaning": {
+						"en": "Today is the first of December."
+					}
+				},
+				{
+					"text": "他是第___个到的。",
+					"hant": "他是第___個到的。",
+					"word": "二",
+					"meaning": {
+						"en": "He was the second to arrive."
+					}
+				},
+				{
+					"text": "我买了___本书。",
+					"hant": "我買了___本書。",
+					"word": "两",
+					"meaning": {
+						"en": "I bought two books."
+					}
+				}
+			]
+		},
+		{
+			"id": "hui-neng-keyi",
+			"words": [
+				{
+					"text": "会",
+					"hant": "會",
+					"reading": "huì",
+					"gloss": {
+						"en": "can (a skill you have learned); will (be likely to)"
+					}
+				},
+				{
+					"text": "能",
+					"reading": "néng",
+					"gloss": {
+						"en": "can (be able to, in the circumstances)"
+					}
+				},
+				{
+					"text": "可以",
+					"reading": "kěyǐ",
+					"gloss": {
+						"en": "may, can (be allowed to)"
+					}
+				}
+			],
+			"note": {
+				"en": "会 is a learned skill (swimming, a language), and also \"will\" for something likely to happen: 他不会来的 \"he won't come\". 能 is being able to right now or by nature: being well, having time, being strong enough. 可以 is permission. 能 and 可以 often overlap; for \"cannot\" use 不能, since 不可以 means \"must not\". 可以 on its own is the usual way to say \"yes, you may\"."
+			},
+			"examples": [
+				{
+					"text": "我不___游泳，你能教我吗？",
+					"hant": "我不___游泳，你能教我嗎？",
+					"word": "会",
+					"meaning": {
+						"en": "I can't swim, can you teach me?"
+					}
+				},
+				{
+					"text": "电梯坏了，不___用。",
+					"hant": "電梯壞了，不___用。",
+					"word": "能",
+					"meaning": {
+						"en": "The lift is broken, it can't be used."
+					}
+				},
+				{
+					"text": "我用一下你的笔，行吗？——___，你用吧。",
+					"hant": "我用一下你的筆，行嗎？——___，你用吧。",
+					"word": "可以",
+					"meaning": {
+						"en": "Can I use your pen? – Sure, go ahead."
+					}
+				},
+				{
+					"text": "明天___下雨吗？",
+					"hant": "明天___下雨嗎？",
+					"word": "会",
+					"meaning": {
+						"en": "Will it rain tomorrow?"
+					}
+				},
+				{
+					"text": "我的腿受伤了，现在还不___走路。",
+					"hant": "我的腿受傷了，現在還不___走路。",
+					"word": "能",
+					"meaning": {
+						"en": "I've hurt my leg, I can't walk yet."
+					}
+				}
+			]
+		},
+		{
+			"id": "kan-kanjian",
+			"words": [
+				{
+					"text": "看",
+					"reading": "kàn",
+					"gloss": {
+						"en": "to look at, to watch, to read"
+					}
+				},
+				{
+					"text": "看见",
+					"hant": "看見",
+					"reading": "kànjiàn",
+					"gloss": {
+						"en": "to see, to catch sight of"
+					}
+				}
+			],
+			"note": {
+				"en": "看 is the act of looking, on purpose. 看见 is the result: something came into view. 我看了，可是没看见 – I looked, but didn't see it."
+			},
+			"examples": [
+				{
+					"text": "我喜欢___电影。",
+					"hant": "我喜歡___電影。",
+					"word": "看",
+					"meaning": {
+						"en": "I like watching films."
+					}
+				},
+				{
+					"text": "你___我的手机了吗？",
+					"hant": "你___我的手機了嗎？",
+					"word": "看见",
+					"meaning": {
+						"en": "Have you seen my phone?"
+					}
+				},
+				{
+					"text": "我找了半天，也没___他。",
+					"hant": "我找了半天，也沒___他。",
+					"word": "看见",
+					"meaning": {
+						"en": "I looked for ages but didn't see him."
+					}
+				},
+				{
+					"text": "晚上我常常___书。",
+					"hant": "晚上我常常___書。",
+					"word": "看",
+					"meaning": {
+						"en": "In the evening I often read."
+					}
+				}
+			]
+		},
+		{
+			"id": "zai-you",
+			"words": [
+				{
+					"text": "再",
+					"reading": "zài",
+					"gloss": {
+						"en": "again (in the future, not yet done)"
+					}
+				},
+				{
+					"text": "又",
+					"reading": "yòu",
+					"gloss": {
+						"en": "again (it has already happened once more)"
+					}
+				}
+			],
+			"note": {
+				"en": "再 is for a repeat that has not happened yet: a request, a plan. 又 is for a repeat that has already happened, often with surprise or annoyance."
+			},
+			"examples": [
+				{
+					"text": "请你___说一遍。",
+					"hant": "請你___說一遍。",
+					"word": "再",
+					"meaning": {
+						"en": "Please say it again."
+					}
+				},
+				{
+					"text": "他昨天来了，今天___来了。",
+					"hant": "他昨天來了，今天___來了。",
+					"word": "又",
+					"meaning": {
+						"en": "He came yesterday, and today he came again."
+					}
+				},
+				{
+					"text": "明天___见！",
+					"hant": "明天___見！",
+					"word": "再",
+					"meaning": {
+						"en": "See you tomorrow!"
+					}
+				},
+				{
+					"text": "你怎么___迟到了？",
+					"hant": "你怎麼___遲到了？",
+					"word": "又",
+					"meaning": {
+						"en": "How come you're late again?"
+					}
+				}
+			]
+		},
+		{
+			"id": "bangzhu-bangmang",
+			"words": [
+				{
+					"text": "帮助",
+					"hant": "幫助",
+					"reading": "bāngzhù",
+					"gloss": {
+						"en": "to help (someone); help"
+					}
+				},
+				{
+					"text": "帮忙",
+					"hant": "幫忙",
+					"reading": "bāngmáng",
+					"gloss": {
+						"en": "to help out, to lend a hand"
+					}
+				}
+			],
+			"note": {
+				"en": "帮助 takes the person after it: 帮助别人. 帮忙 already holds its object (忙), so nothing goes after it: say 帮我的忙 or 帮个忙, never 帮忙我. In everyday speech 帮 on its own is the most common."
+			},
+			"examples": [
+				{
+					"text": "你能来___吗？",
+					"hant": "你能來___嗎？",
+					"word": "帮忙",
+					"meaning": {
+						"en": "Can you come and help out?"
+					}
+				},
+				{
+					"text": "他经常___别人。",
+					"hant": "他經常___別人。",
+					"word": "帮助",
+					"meaning": {
+						"en": "He often helps other people."
+					}
+				},
+				{
+					"text": "老师___我们学习中文。",
+					"hant": "老師___我們學習中文。",
+					"word": "帮助",
+					"meaning": {
+						"en": "The teacher helps us learn Chinese."
+					}
+				},
+				{
+					"text": "搬家的时候，朋友们都来___了。",
+					"hant": "搬家的時候，朋友們都來___了。",
+					"word": "帮忙",
+					"meaning": {
+						"en": "When I moved house, all my friends came to help."
+					}
+				}
+			]
+		},
+		{
+			"id": "youdianr-yidianr",
+			"words": [
+				{
+					"text": "有点儿",
+					"hant": "有點兒",
+					"reading": "yǒudiǎnr",
+					"gloss": {
+						"en": "a bit (before an adjective, often something unwelcome)"
+					}
+				},
+				{
+					"text": "一点儿",
+					"hant": "一點兒",
+					"reading": "yìdiǎnr",
+					"gloss": {
+						"en": "a bit, a little (after an adjective, or before a noun)"
+					}
+				}
+			],
+			"note": {
+				"en": "有点儿 goes before an adjective and usually sounds like a mild complaint: 有点儿冷. 一点儿 goes after an adjective to compare (慢一点儿, \"a bit slower\") or before a noun (一点儿水)."
+			},
+			"examples": [
+				{
+					"text": "今天___冷。",
+					"word": "有点儿",
+					"meaning": {
+						"en": "It's a bit cold today."
+					}
+				},
+				{
+					"text": "请说得慢___。",
+					"hant": "請說得慢___。",
+					"word": "一点儿",
+					"meaning": {
+						"en": "Please speak a bit more slowly."
+					}
+				},
+				{
+					"text": "我想喝___水。",
+					"word": "一点儿",
+					"meaning": {
+						"en": "I'd like a little water."
+					}
+				},
+				{
+					"text": "这件衣服___贵。",
+					"hant": "這件衣服___貴。",
+					"word": "有点儿",
+					"meaning": {
+						"en": "This piece of clothing is a bit expensive."
+					}
+				}
+			]
+		},
+		{
+			"id": "gaosu-shuo",
+			"words": [
+				{
+					"text": "告诉",
+					"hant": "告訴",
+					"reading": "gàosu",
+					"gloss": {
+						"en": "to tell (someone something)"
+					}
+				},
+				{
+					"text": "说",
+					"hant": "說",
+					"reading": "shuō",
+					"gloss": {
+						"en": "to say, to speak"
+					}
+				}
+			],
+			"note": {
+				"en": "告诉 takes the person straight after it: 告诉我. 说 needs 对 or 跟 for the person (跟我说) and is also the verb for speaking a language."
+			},
+			"examples": [
+				{
+					"text": "请你___我你的电话号码。",
+					"hant": "請你___我你的電話號碼。",
+					"word": "告诉",
+					"meaning": {
+						"en": "Please tell me your phone number."
+					}
+				},
+				{
+					"text": "他___明天不来了。",
+					"hant": "他___明天不來了。",
+					"word": "说",
+					"meaning": {
+						"en": "He said he isn't coming tomorrow."
+					}
+				},
+				{
+					"text": "我___你一个秘密。",
+					"hant": "我___你一個秘密。",
+					"word": "告诉",
+					"meaning": {
+						"en": "I'll tell you a secret."
+					}
+				},
+				{
+					"text": "你会___汉语吗？",
+					"hant": "你會___漢語嗎？",
+					"word": "说",
+					"meaning": {
+						"en": "Can you speak Chinese?"
+					}
+				}
+			]
+		},
+		{
+			"id": "shijian-shihou",
+			"words": [
+				{
+					"text": "时间",
+					"hant": "時間",
+					"reading": "shíjiān",
+					"gloss": {
+						"en": "time (an amount of time, time to do something)"
+					}
+				},
+				{
+					"text": "时候",
+					"hant": "時候",
+					"reading": "shíhou",
+					"gloss": {
+						"en": "(the) time when, moment"
+					}
+				}
+			],
+			"note": {
+				"en": "时间 is time you have, spend or need. 时候 is a point in time: 什么时候 \"when?\", ……的时候 \"when …\", 小时候 \"as a child\"."
+			},
+			"examples": [
+				{
+					"text": "我今天没有___。",
+					"hant": "我今天沒有___。",
+					"word": "时间",
+					"meaning": {
+						"en": "I don't have time today."
+					}
+				},
+				{
+					"text": "你什么___回家？",
+					"hant": "你什麼___回家？",
+					"word": "时候",
+					"meaning": {
+						"en": "When are you going home?"
+					}
+				},
+				{
+					"text": "我小___住在北京。",
+					"word": "时候",
+					"meaning": {
+						"en": "When I was little I lived in Beijing."
+					}
+				},
+				{
+					"text": "学中文要花很多___。",
+					"hant": "學中文要花很多___。",
+					"word": "时间",
+					"meaning": {
+						"en": "Learning Chinese takes a lot of time."
+					}
+				}
+			]
+		},
+		{
+			"id": "haishi-huozhe",
+			"words": [
+				{
+					"text": "还是",
+					"hant": "還是",
+					"reading": "háishi",
+					"gloss": {
+						"en": "or (in a question)"
+					}
+				},
+				{
+					"text": "或者",
+					"reading": "huòzhě",
+					"gloss": {
+						"en": "or (in a statement)"
+					}
+				}
+			],
+			"note": {
+				"en": "还是 asks someone to choose: 你喝茶还是咖啡？ 或者 offers options in a statement: 坐地铁或者打车都行."
+			},
+			"examples": [
+				{
+					"text": "你喝茶___咖啡？",
+					"word": "还是",
+					"meaning": {
+						"en": "Would you like tea or coffee?"
+					}
+				},
+				{
+					"text": "我们周六___周日去都可以。",
+					"hant": "我們週六___週日去都可以。",
+					"word": "或者",
+					"meaning": {
+						"en": "We can go on Saturday or Sunday, either is fine."
+					}
+				},
+				{
+					"text": "你是中国人___日本人？",
+					"hant": "你是中國人___日本人？",
+					"word": "还是",
+					"meaning": {
+						"en": "Are you Chinese or Japanese?"
+					}
+				},
+				{
+					"text": "你可以坐地铁___打车。",
+					"hant": "你可以坐地鐵___打車。",
+					"word": "或者",
+					"meaning": {
+						"en": "You can take the underground or a taxi."
+					}
+				}
+			]
+		},
+		{
+			"id": "canguan-fangwen",
+			"words": [
+				{
+					"text": "参观",
+					"hant": "參觀",
+					"reading": "cānguān",
+					"gloss": {
+						"en": "to visit (a place: a museum, a factory, a school)"
+					}
+				},
+				{
+					"text": "访问",
+					"hant": "訪問",
+					"reading": "fǎngwèn",
+					"gloss": {
+						"en": "to visit (formally: a country, a person; a website)"
+					}
+				}
+			],
+			"note": {
+				"en": "参观 is going to see a place and look around. 访问 is a formal or official visit to a country or person, and also visiting a website."
+			},
+			"examples": [
+				{
+					"text": "我们明天去___博物馆。",
+					"hant": "我們明天去___博物館。",
+					"word": "参观",
+					"meaning": {
+						"en": "We're going to visit the museum tomorrow."
+					}
+				},
+				{
+					"text": "总统下个月要___中国。",
+					"hant": "總統下個月要___中國。",
+					"word": "访问",
+					"meaning": {
+						"en": "The president is going to visit China next month."
+					}
+				},
+				{
+					"text": "周末我们去___了一家汽车工厂。",
+					"hant": "週末我們去___了一家汽車工廠。",
+					"word": "参观",
+					"meaning": {
+						"en": "At the weekend we went to look round a car factory."
+					}
+				},
+				{
+					"text": "这个网站每天有很多人___。",
+					"hant": "這個網站每天有很多人___。",
+					"word": "访问",
+					"meaning": {
+						"en": "Lots of people visit this website every day."
+					}
+				}
+			]
+		},
+		{
+			"id": "gang-gangcai",
+			"words": [
+				{
+					"text": "刚",
+					"hant": "剛",
+					"reading": "gāng",
+					"gloss": {
+						"en": "just (right before the verb)"
+					}
+				},
+				{
+					"text": "刚才",
+					"hant": "剛才",
+					"reading": "gāngcái",
+					"gloss": {
+						"en": "just now, a moment ago"
+					}
+				}
+			],
+			"note": {
+				"en": "刚才 is a time word for a moment ago: it can open the sentence or go before 的. 刚 is an adverb right before the verb, and its \"just\" can be weeks long: 我刚来北京一个月."
+			},
+			"examples": [
+				{
+					"text": "___你去哪儿了？",
+					"hant": "___你去哪兒了？",
+					"word": "刚才",
+					"meaning": {
+						"en": "Where did you go just now?"
+					}
+				},
+				{
+					"text": "我___来北京两个月。",
+					"hant": "我___來北京兩個月。",
+					"word": "刚",
+					"meaning": {
+						"en": "I only came to Beijing two months ago."
+					}
+				},
+				{
+					"text": "___的事，请你别生气。",
+					"hant": "___的事，請你別生氣。",
+					"word": "刚才",
+					"meaning": {
+						"en": "Please don't be angry about what happened just now."
+					}
+				},
+				{
+					"text": "他___走，你就来了。",
+					"hant": "他___走，你就來了。",
+					"word": "刚",
+					"meaning": {
+						"en": "He had only just left when you arrived."
+					}
+				}
+			]
+		},
+		{
+			"id": "chuan-dai",
+			"words": [
+				{
+					"text": "穿",
+					"reading": "chuān",
+					"gloss": {
+						"en": "to wear, to put on (clothes, shoes, socks)"
+					}
+				},
+				{
+					"text": "戴",
+					"reading": "dài",
+					"gloss": {
+						"en": "to wear, to put on (hats, glasses, watches, jewellery)"
+					}
+				}
+			],
+			"note": {
+				"en": "穿 is for things you get into: clothes, trousers, shoes, socks. 戴 is for things you put on or attach: a hat, glasses, a watch, gloves, a mask, jewellery."
+			},
+			"examples": [
+				{
+					"text": "今天冷，多___点衣服。",
+					"hant": "今天冷，多___點衣服。",
+					"word": "穿",
+					"meaning": {
+						"en": "It's cold today, put on more clothes."
+					}
+				},
+				{
+					"text": "他___着一副眼镜。",
+					"hant": "他___著一副眼鏡。",
+					"word": "戴",
+					"meaning": {
+						"en": "He's wearing glasses."
+					}
+				},
+				{
+					"text": "你今天___什么鞋？",
+					"hant": "你今天___什麼鞋？",
+					"word": "穿",
+					"meaning": {
+						"en": "Which shoes are you wearing today?"
+					}
+				},
+				{
+					"text": "出门记得___帽子。",
+					"hant": "出門記得___帽子。",
+					"word": "戴",
+					"meaning": {
+						"en": "Remember to put on a hat when you go out."
+					}
+				}
+			]
+		},
+		{
+			"id": "xiao-shao",
+			"words": [
+				{
+					"text": "小",
+					"reading": "xiǎo",
+					"gloss": {
+						"en": "small, little (in size); young"
+					}
+				},
+				{
+					"text": "少",
+					"reading": "shǎo",
+					"gloss": {
+						"en": "few, little (in amount)"
+					}
+				}
+			],
+			"note": {
+				"en": "小 is about size or age: 小房间, 他比我小. 少 is about how many or how much: 人很少, 少吃肉."
+			},
+			"examples": [
+				{
+					"text": "我的房间很___。",
+					"hant": "我的房間很___。",
+					"word": "小",
+					"meaning": {
+						"en": "My room is small."
+					}
+				},
+				{
+					"text": "今天街上人很___。",
+					"word": "少",
+					"meaning": {
+						"en": "There are few people on the street today."
+					}
+				},
+				{
+					"text": "他比我___两岁。",
+					"hant": "他比我___兩歲。",
+					"word": "小",
+					"meaning": {
+						"en": "He's two years younger than me."
+					}
+				},
+				{
+					"text": "多吃菜，___吃肉。",
+					"word": "少",
+					"meaning": {
+						"en": "Eat more vegetables and less meat."
+					}
+				}
+			]
+		}
+	]
+}

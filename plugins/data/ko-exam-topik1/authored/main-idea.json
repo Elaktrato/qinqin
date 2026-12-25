@@ -1,0 +1,1346 @@
+[
+ {
+  "id": "topik1-main-idea-0001",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "저는 아직 운전을 못 합니다. 부모님은 나이가 많으셔서 먼 곳에 가는 것을 힘들어하십니다. 내년에는 운전을 배워서 부모님과 같이 여행을 가고 싶습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0001-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "부모님은 여행을 싫어하십니다.",
+     "운전은 아주 어렵습니다.",
+     "부모님이 운전을 배우시면 좋겠습니다.",
+     "부모님과 같이 여행을 가고 싶습니다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The writer wants to learn to drive so as to travel together with the parents. The parents find long trips tiring, which does not mean they dislike travel."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0002",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "저는 작년에 일본어를 배웠습니다. 그때는 시험 전에만 공부를 많이 해서 배운 것을 금방 잊어버렸습니다. 그래서 올해는 한국어를 매일 30분씩 공부합니다. 외국어는 매일 조금씩 공부해야 합니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0002-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "일본어는 한국어보다 어렵습니다.",
+     "외국어는 매일 조금씩 하는 것이 좋습니다.",
+     "시험 전에 공부를 많이 해야 합니다.",
+     "한국어를 하루에 두 시간 공부하고 싶습니다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "The writer concludes that a foreign language should be studied a little every day. Cramming before exams is what failed, so it is not the advice."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0003",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "우리 집 근처에 큰 공원이 있습니다. 저녁마다 많은 사람들이 공원에서 산책을 합니다. 그런데 공원에 앉을 의자가 별로 없습니다. 의자가 더 많으면 할아버지, 할머니들도 쉬면서 산책할 수 있을 것입니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0003-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "공원에서 산책하는 사람이 많지 않습니다.",
+     "공원이 집에서 더 가까우면 좋겠습니다.",
+     "공원에 의자가 더 있으면 좋겠습니다.",
+     "저녁에 공원에서 운동해야 합니다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "The writer wishes the park had more benches so older people could rest. Many people walk there, and the park is already near the house."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0004",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "저는 도시에서 태어나서 지금까지 도시에서 살았습니다. 도시는 편하지만 차가 많고 시끄럽습니다. 지난여름에 시골에 사는 삼촌 집에 갔는데 아주 조용하고 하늘이 맑았습니다. 나중에 시골에서 살고 싶습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0004-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "조용한 시골에서 살고 싶습니다.",
+     "도시는 편해서 좋습니다.",
+     "삼촌 집에 자주 가고 싶습니다.",
+     "도시는 차가 많아서 위험합니다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "The writer's central wish is to live in the countryside later. The city being convenient is only a detail set against its noise."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0005",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "길에서 휴대폰을 보면서 걷는 사람이 많습니다. 이런 사람들은 앞을 잘 보지 않습니다. 그래서 길에서 넘어지거나 오는 차를 보지 못할 때가 있습니다. 길을 걸을 때는 휴대폰을 보지 말아야 합니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0005-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "휴대폰을 너무 자주 쓰면 안 됩니다.",
+     "차를 운전할 때 조심해야 합니다.",
+     "걸을 때는 휴대폰을 보면 안 됩니다.",
+     "길에 차가 너무 많습니다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "The writer's point is not to look at a phone while walking. Using a phone too often in general goes beyond what the text says, and drivers are not the subject."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0006",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "저는 시험공부를 할 때 도서관에 갑니다. 집에서는 텔레비전도 보고 싶고 잠도 자고 싶어서 공부를 잘 못 합니다. 도서관은 조용하고 다른 사람들도 열심히 공부해서 저도 공부가 잘됩니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0006-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "집에서 텔레비전을 보고 싶습니다.",
+     "도서관에 사람이 너무 많습니다.",
+     "시험공부는 아주 어렵습니다.",
+     "도서관이 집보다 공부하기 좋습니다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The writer thinks the library is a better place to study than home. Wanting to watch TV at home is a reason, not the main thought."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0007",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "저는 석 달 전에 한국에 왔습니다. 학교에서 한국어를 배우지만 한국 친구가 없어서 한국어로 이야기할 기회가 적습니다. 그래서 한국 친구를 많이 사귀고 싶습니다. 다음 주부터 학교 축구 모임에 들어가려고 합니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0007-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "한국어 공부는 재미가 없습니다.",
+     "한국 친구가 많이 생기면 좋겠습니다.",
+     "축구를 잘하고 싶습니다.",
+     "학교에서 한국어를 더 배우고 싶습니다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "The writer wants Korean friends; joining the football group is a way to meet them, not the goal itself."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0008",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "지난 생일에 친구가 직접 만든 컵을 선물했습니다. 비싼 선물은 아니었지만 저는 정말 기뻤습니다. 친구가 저를 생각하면서 만들었기 때문입니다. 선물은 값보다 마음이 더 중요합니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0008-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "선물은 비싼 것보다 마음이 중요합니다.",
+     "생일에는 컵을 선물해야 합니다.",
+     "비싼 선물을 받고 싶습니다.",
+     "저도 친구에게 컵을 만들어 주고 싶습니다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "The writer concludes that the thought behind a gift matters more than its price."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0009",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "우리 가족은 방에서 나갈 때 불을 끄지 않을 때가 많습니다. 그래서 지난달에 전기 요금이 많이 나왔습니다. 쓰지 않는 불은 꼭 꺼야 합니다. 작은 일이지만 모두 같이 하면 요금을 많이 줄일 수 있습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0009-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "필요 없는 불은 끄는 것이 좋습니다.",
+     "지난달에 돈을 많이 썼습니다.",
+     "우리 가족은 방에 자주 있습니다.",
+     "전기 요금이 싸지면 좋겠습니다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "The writer's point is that lights not in use must be switched off. The big bill last month is the reason, not the main thought."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0010",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "제 동생은 컴퓨터 게임을 아주 좋아합니다. 학교에서 돌아오면 밤늦게까지 게임만 합니다. 그래서 숙제도 잘 안 하고 아침에 늦게 일어납니다. 동생이 게임을 조금만 하면 좋겠습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0010-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "동생과 같이 게임을 하고 싶습니다.",
+     "동생은 아침마다 일찍 일어납니다.",
+     "동생이 게임하는 시간을 줄이면 좋겠습니다.",
+     "컴퓨터 게임은 아주 재미있습니다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "The writer wishes the younger sibling would play games less. The sibling gets up late, not early."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0011",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "다음 달에 긴 연휴가 있습니다. 저는 일 때문에 2년 동안 고향에 가지 못했습니다. 고향에는 부모님께서 계십니다. 이번 연휴에는 꼭 고향에 가서 부모님을 뵙고 싶습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0011-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "일이 너무 많아서 힘듭니다.",
+     "고향에서 부모님을 뵙고 싶습니다.",
+     "부모님께서 제 집에 오시면 좋겠습니다.",
+     "연휴에도 회사에서 일해야 합니다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "The writer wants to go home during the holidays to see the parents. The writer wants to go to them, not to have them come."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0012",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "저는 작년까지 혼자 운동을 했습니다. 그런데 혼자 하니까 재미가 없어서 자주 쉬었습니다. 올해부터는 친구들과 같이 테니스를 칩니다. 같이 운동하면 더 재미있고 오래 할 수 있습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0012-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "테니스를 더 잘 치고 싶습니다.",
+     "운동은 매일 조금씩 꼭 해야 합니다.",
+     "혼자 운동하면 건강에 나쁩니다.",
+     "운동은 친구들과 같이 하면 좋습니다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The writer thinks exercising with friends is better: more fun and easier to keep up. Nothing is said about health or daily exercise."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0013",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "여름에는 땀을 많이 흘립니다. 그런데 물을 자주 마시지 않으면 머리가 아프고 쉽게 피곤해집니다. 저는 작년 여름에 물을 잘 안 마셔서 아팠습니다. 더운 날에는 목이 마르지 않아도 물을 자주 마셔야 합니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0013-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "여름에는 운동을 하면 안 됩니다.",
+     "작년 여름은 아주 더웠습니다.",
+     "여름에는 물을 자주 마셔야 합니다.",
+     "물을 많이 마시면 머리가 아픕니다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "The writer says to drink water often in summer, on hot days. Headaches come from drinking too little, not too much."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0014",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "저는 어릴 때부터 아이들을 좋아했습니다. 주말에는 동네 아이들에게 영어를 가르칩니다. 아이들이 웃는 얼굴을 보면 저도 행복합니다. 나중에 초등학교 선생님이 되고 싶습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0014-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "아이들을 가르치는 일을 하고 싶습니다.",
+     "주말에 영어를 배우고 싶습니다.",
+     "아이들의 웃는 얼굴은 예쁩니다.",
+     "우리 동네에 아이들이 많으면 좋겠습니다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "The writer wants to work teaching children, as a primary-school teacher. The writer teaches English at weekends rather than learning it."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0015",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "우리 집 앞에는 버스 정류장이 있습니다. 그런데 이 버스는 30분에 한 번만 옵니다. 아침에 버스를 못 타면 30분을 기다려야 합니다. 그래서 학교에 자주 늦습니다. 버스가 더 자주 오면 좋겠습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0015-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "학교 근처로 이사하고 싶습니다.",
+     "아침에 일찍 일어나야 합니다.",
+     "버스 정류장이 집에서 멀어서 불편합니다.",
+     "버스가 지금보다 자주 오면 좋겠습니다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The writer wishes the bus came more often than every 30 minutes. The stop is right in front of the house, so it is not far."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0016",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "저는 시장에 갈 때 제 가방을 가지고 갑니다. 가게 봉투는 한 번 쓰고 버리니까 쓰레기가 많아집니다. 모든 사람이 가방을 가지고 다니면 쓰레기가 많이 줄 것입니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0016-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "시장 물건은 값이 아주 쌉니다.",
+     "가게 봉투를 지금보다 싸게 팔면 좋겠습니다.",
+     "쓰레기는 매일 버려야 합니다.",
+     "장을 볼 때 집에 있는 가방을 쓰면 좋겠습니다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The writer wants everyone to carry their own bag when shopping to cut rubbish; the other choices are not what the text argues."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0017",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "우리 아파트 위층에는 어린아이들이 삽니다. 밤늦게 아이들이 뛰어서 제가 잠을 못 잘 때가 있습니다. 아파트에서는 밤에 이웃을 생각해서 조용히 해야 합니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0017-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "위층 아이들이 아주 귀엽습니다.",
+     "밤에는 이웃을 위해 소리를 줄여야 합니다.",
+     "조용한 동네의 아파트로 이사하고 싶습니다.",
+     "아이들은 밖에서 놀아야 합니다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "The central thought is that people in flats should keep quiet at night for their neighbours."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0018",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "저는 혼자 살아서 밖에서 사 먹을 때가 많습니다. 그런데 사 먹는 음식은 짜고 값도 비쌉니다. 그래서 쉬운 요리를 배워서 집에서 만들어 먹고 싶습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0018-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "밖에서 사 먹는 음식이 더 맛있습니다.",
+     "집에서 요리를 해서 먹고 싶습니다.",
+     "혼자 사는 것은 외롭습니다.",
+     "식당 음식 값이 싸지면 좋겠습니다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "The writer wants to learn simple cooking and eat at home; cheaper restaurants are not the wish."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0019",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "수업 시간에 모르는 것이 있어도 질문하지 않는 학생이 많습니다. 부끄러워서 그냥 있습니다. 하지만 모르는 것은 그때 바로 물어봐야 합니다. 그러면 다음 수업도 잘 알 수 있습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0019-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "모르는 것은 바로 질문하는 것이 좋습니다.",
+     "질문을 많이 하면 부끄럽습니다.",
+     "선생님이 천천히 말씀하시면 좋겠습니다.",
+     "수업 전에 배울 내용을 미리 공부해야 합니다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "The writer argues that students should ask right away when they do not understand."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0020",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "저는 지난주 시험 기간에 매일 밤늦게까지 시험공부를 했습니다. 그래서 아침에 일어나기 힘들고 수업 시간에 잠이 왔습니다. 시험도 생각보다 잘 보지 못했습니다. 잠을 잘 자야 공부도 잘할 수 있습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0020-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "시험공부는 밤에 하는 것이 좋습니다.",
+     "수업 시간이 너무 깁니다.",
+     "아침에 일찍 일어나는 것은 쉽습니다.",
+     "공부를 잘하려면 잘 자야 합니다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The point is that good sleep is needed to study well; studying late at night went badly, and getting up was hard, not easy."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0021",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "우리 동네 버스 기사님은 손님이 탈 때마다 웃으면서 인사를 하십니다. 그 인사를 들으면 아침부터 기분이 좋아집니다. 저도 다른 사람에게 먼저 웃으면서 인사하고 싶습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0021-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "버스 기사님은 운전을 잘하십니다.",
+     "아침에는 버스에 사람이 많습니다.",
+     "기사님이 모든 손님에게 친절하시면 좋겠습니다.",
+     "저도 먼저 인사하는 사람이 되고 싶습니다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "Moved by the driver's greetings, the writer wants to greet others first; the driver is already friendly."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0022",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "회사 일이 많아서 요즘 많이 피곤했습니다. 그래서 지난달부터 주말에 그림을 그리기 시작했습니다. 그림을 그리면 걱정을 잊을 수 있습니다. 바빠도 좋아하는 취미가 하나 있어야 합니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0022-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "회사 일을 줄이고 싶습니다.",
+     "바쁠 때도 취미가 있는 것이 좋습니다.",
+     "그림을 잘 그리고 싶습니다.",
+     "주말에는 밖에 나가지 않고 집에서 쉬어야 합니다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "The writer's conclusion is that even busy people need a hobby; painting is only the example."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0023",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "저는 지난달에 옷을 너무 많이 사서 돈이 모자랐습니다. 그래서 이번 달부터는 필요한 물건만 사고, 산 물건과 값을 공책에 적으려고 합니다. 돈은 계획을 세워서 써야 합니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0023-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "옷을 더 많이 사고 싶습니다.",
+     "옷값이 너무 비쌉니다.",
+     "돈을 지금보다 더 많이 벌고 싶습니다.",
+     "돈을 생각 없이 쓰면 안 됩니다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The writer concludes that money must be spent with a plan, i.e. not thoughtlessly."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0024",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "저는 큰 마트보다 동네 시장을 좋아합니다. 시장에서는 가게 주인과 이야기하면서 물건을 살 수 있습니다. 그런데 요즘 시장에 오는 사람이 줄었습니다. 동네 시장이 오래 있으면 좋겠습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0024-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "마트는 물건 값이 비쌉니다.",
+     "시장 주인들은 손님과 이야기를 너무 많이 합니다.",
+     "마트에 가는 사람이 많아졌습니다.",
+     "동네 시장이 없어지지 않으면 좋겠습니다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The writer hopes the local market will survive; the text does not say more people go to big shops."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0025",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "할머니께서는 혼자 시골에 사십니다. 제가 전화를 드리면 할머니께서는 아주 기뻐하십니다. 그런데 저는 바빠서 전화를 자주 못 드립니다. 앞으로는 일주일에 한 번은 꼭 전화를 드리겠습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0025-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "할머니께서 도시에 사시면 좋겠습니다.",
+     "할머니께 자주 연락을 드리고 싶습니다.",
+     "시골은 너무 멀어서 불편합니다.",
+     "할머니께서 저에게 먼저 전화를 자주 하십니다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "The writer resolves to phone grandmother every week; it is the writer, not grandmother, who should call."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0026",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "지하철을 타면 사람들이 모두 휴대폰을 봅니다. 옛날에는 책이나 신문을 읽는 사람이 많았습니다. 저는 지하철에서 책을 읽으면 시간이 빨리 갑니다. 사람들이 지하철에서 책을 더 많이 읽으면 좋겠습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0026-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "지하철에서는 휴대폰을 쓰지 말아야 합니다.",
+     "지하철에서 책 읽는 사람이 늘면 좋겠습니다.",
+     "지하철에 사람이 너무 많습니다.",
+     "옛날에는 신문이 쌌습니다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "The wish is for more people to read on the subway; banning phones is an overstatement."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0027",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "우리 회사 근처 길에는 나무가 거의 없습니다. 그래서 여름에는 햇빛이 너무 뜨거워서 걷기 힘듭니다. 길에 나무를 많이 심으면 여름에도 시원하게 걸을 수 있을 것입니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0027-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "길에 나무가 더 많으면 좋겠습니다.",
+     "여름에는 밖에 나가지 않아야 합니다.",
+     "회사가 집에서 가까우면 좋겠습니다.",
+     "나무를 키우는 것은 어렵습니다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "The writer wants more trees planted along the street for shade."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0028",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "요즘 강아지를 키우는 사람이 많습니다. 그런데 강아지가 커서 키우기 힘들면 버리는 사람도 있습니다. 동물을 키우기 전에는 끝까지 잘 키울 수 있을까 먼저 생각해야 합니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0028-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "작은 강아지가 더 귀엽습니다.",
+     "강아지를 한 마리 키우고 싶습니다.",
+     "강아지를 키우는 사람이 지금보다 줄면 좋겠습니다.",
+     "동물은 오래 키울 생각을 하고 키워야 합니다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The writer's point is that before getting a pet you must be ready to care for it for a long time."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0029",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "저는 한국어를 틀리면 부끄러워서 말을 많이 하지 않았습니다. 그런데 한국 친구가 저에게 \"틀려도 괜찮아요.\"라고 말했습니다. 그 후에 자주 말하니까 한국어가 많이 늘었습니다. 외국어는 틀려도 자꾸 말해 봐야 합니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0029-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "한국어 문법은 너무 어렵습니다.",
+     "친구가 저에게 한국어를 가르쳐 주면 좋겠습니다.",
+     "틀려도 외국어로 많이 말하는 것이 좋습니다.",
+     "틀리면 혼자 다시 공부해야 합니다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "The central thought is to keep speaking a foreign language even when making mistakes."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0030",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "제 친구는 약속에 자주 늦습니다. 지난주에도 30분이나 늦게 와서 우리는 영화를 처음부터 못 봤습니다. 다른 사람과 한 약속 시간은 꼭 지켜야 합니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0030-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "영화는 처음부터 봐야 합니다.",
+     "친구와 영화를 자주 보고 싶습니다.",
+     "친구가 영화를 싫어합니다.",
+     "약속한 시간에 늦으면 안 됩니다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The writer's opinion is that appointment times must be kept."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0031",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "저는 자전거를 타고 학교에 갑니다. 그런데 우리 동네에는 자전거 길이 없어서 차가 다니는 길로 가야 합니다. 그래서 가끔 무섭습니다. 우리 동네에도 자전거 길이 생기면 좋겠습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0031-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "자전거는 위험해서 타기 싫습니다.",
+     "학교까지 자전거 대신 걸어서 가고 싶습니다.",
+     "자전거가 다닐 길이 따로 있으면 좋겠습니다.",
+     "자동차를 한 대 사고 싶습니다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "The writer wishes for a bicycle path in the neighbourhood; they still ride to school."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0032",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "우리 가족은 주말에도 모두 방에서 따로 쉽니다. 저는 작년 가을에 가족이 다 같이 산에 간 날이 제일 즐거웠습니다. 한 달에 한 번이라도 가족이 같이 밖에 나가면 좋겠습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0032-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "가끔 가족과 같이 밖에 나가고 싶습니다.",
+     "주말에는 방에서 혼자 쉬는 것이 좋습니다.",
+     "산에 가는 것은 너무 힘듭니다.",
+     "가족이 주말마다 같이 산에 가야 합니다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "The wish is for the family to go out together at least once a month; 'every weekend to the mountains' overstates it."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0033",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "저는 지난여름에 처음으로 혼자 여행을 했습니다. 처음에는 무서웠지만 길을 묻고 혼자 밥을 먹으면서 마음이 편해졌습니다. 젊을 때 혼자 여행을 한번 해 보면 좋습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0033-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "혼자 여행을 해 보는 것도 좋습니다.",
+     "혼자 여행하는 것은 무섭습니다.",
+     "여름에 여행을 가야 합니다.",
+     "여행할 때는 길을 미리 잘 알아야 합니다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "The writer recommends trying a solo trip once; the fear was only at the beginning."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0034",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "지난 주말에 산에 갔는데 길에 쓰레기가 많았습니다. 사람들이 먹고 남은 것을 그냥 두고 갔습니다. 산에 가면 자기 쓰레기는 꼭 가지고 내려와야 합니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0034-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "산에 쓰레기통이 더 있으면 좋겠습니다.",
+     "산에서 음식을 먹으면 안 됩니다.",
+     "주말에는 산에 사람이 많습니다.",
+     "산에 쓰레기를 두고 오면 안 됩니다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The writer's point is that hikers must take their rubbish back down, not leave it."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0035",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "제 친구는 돈을 많이 주는 회사에 들어갔지만 일이 재미없어서 매일 힘들어합니다. 저는 그 친구를 보면서 많이 생각했습니다. 저는 돈보다 제가 좋아하는 일을 하고 싶습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0035-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "돈을 많이 벌어야 합니다.",
+     "친구가 그 회사를 그만두고 다른 일을 하면 좋겠습니다.",
+     "좋아하는 일을 하는 것이 돈보다 중요합니다.",
+     "친구는 회사 일을 잘합니다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "The writer would rather do work they like than earn more money."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0036",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "저는 5층에 삽니다. 전에는 엘리베이터만 탔지만 요즘은 계단으로 다닙니다. 운동할 시간이 없어도 계단을 오르면 운동이 됩니다. 바쁜 사람은 계단으로 다니면 좋겠습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0036-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "엘리베이터가 자주 고장 납니다.",
+     "바쁘면 계단으로 운동하는 것이 좋습니다.",
+     "5층은 너무 높아서 힘듭니다.",
+     "운동은 시간을 내서 체육관에서 해야 합니다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "The central thought is that busy people can exercise by taking the stairs."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0037",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "인터넷으로 옷을 사면 싸고 편합니다. 하지만 받아 보면 사진과 색깔이 다르거나 크기가 안 맞을 때가 많습니다. 그래서 옷은 가게에 가서 직접 입어 보고 사는 것이 좋습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0037-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "인터넷 쇼핑은 아주 편합니다.",
+     "가게 옷은 너무 비쌉니다.",
+     "옷은 입어 보고 사야 합니다.",
+     "옷 사진을 더 잘 찍으면 좋겠습니다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "The writer concludes that clothes should be tried on before buying; convenience online is only a detail."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0038",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "우리 반에는 여러 나라 학생들이 있습니다. 처음에는 문화가 달라서 서로 이해하기 어려웠습니다. 하지만 이야기를 많이 하면서 친해졌습니다. 다른 나라 문화를 알면 많은 것을 배울 수 있습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0038-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "우리 반 학생들은 사이가 나쁩니다.",
+     "외국에서 살아 보고 싶습니다.",
+     "다른 나라 문화를 아는 것은 좋은 일입니다.",
+     "같은 나라에서 온 친구와 지내는 것이 더 편합니다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "The writer believes knowing other cultures teaches you a lot; the classmates became close."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0039",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "어제 친구와 작은 일로 싸웠습니다. 저는 화가 나서 친구에게 나쁜 말을 했습니다. 집에 와서 생각해 보니까 제가 잘못했습니다. 내일 친구를 만나서 먼저 사과하고 전처럼 지내고 싶습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0039-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "친구와 다시 친하게 지내고 싶습니다.",
+     "친구가 먼저 저에게 전화를 하면 좋겠습니다.",
+     "그 친구를 다시 만나고 싶지 않습니다.",
+     "화가 나면 말을 많이 해야 합니다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "The writer wants to apologise first and be on good terms with the friend again; waiting for the friend to call or not meeting again is the opposite."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0040",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "저는 3년 동안 병원에 검사를 받으러 가지 않았습니다. 아픈 곳이 없었기 때문입니다. 그런데 지난달 검사에서 작은 병이 있는 것을 알았습니다. 아프지 않아도 1년에 한 번은 병원에서 검사를 받아야 합니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0040-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "병원 검사는 너무 비쌉니다.",
+     "아플 때만 병원에 가서 검사를 받으면 됩니다.",
+     "병원에 자주 가면 힘듭니다.",
+     "아픈 곳이 없어도 병원 검사가 필요합니다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "The writer's point is to get a yearly check-up even when nothing hurts."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0041",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "우리 집에서 회사까지 1시간 30분이 걸립니다. 출근할 때 지하철에 사람이 많아서 회사에 도착하면 벌써 피곤합니다. 내년에는 회사 가까운 곳으로 이사하고 싶습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0041-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "지하철이 지금보다 더 자주 오면 좋겠습니다.",
+     "회사 일이 너무 많아서 힘듭니다.",
+     "회사에서 가까운 곳에서 살고 싶습니다.",
+     "출근 시간이 짧아서 좋습니다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "The writer wants to move near the office because the commute is long."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0042",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "저는 시험 기간에 라면을 자주 먹었습니다. 라면은 빠르고 맛있지만 몸에 좋지 않습니다. 시험이 끝난 후에 몸이 무겁고 자주 피곤했습니다. 바빠도 밥과 채소를 잘 먹어야 합니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0042-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "바쁠 때도 몸에 좋은 음식을 먹어야 합니다.",
+     "라면은 아주 맛있는 음식입니다.",
+     "시험 기간이 길면 좋겠습니다.",
+     "라면은 빨리 만들 수 있어서 바쁠 때 좋습니다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "The writer concludes one must eat healthy food even when busy."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0043",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "제 한국어 글씨는 처음에 너무 안 예뻐서 친구들이 잘 읽지 못했습니다. 그래서 석 달 동안 매일 밤 30분씩 공책에 글씨를 연습했습니다. 지금은 친구들이 제 글씨를 쉽게 읽습니다. 열심히 하면 꼭 좋은 결과가 있습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0043-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "열심히 노력하면 좋은 결과가 나옵니다.",
+     "글씨는 혼자 연습하는 것이 더 좋습니다.",
+     "매일 연습하는 것은 너무 힘듭니다.",
+     "친구들에게 글씨를 가르쳐 주고 싶습니다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "The writer's belief is that hard work brings good results (messy handwriting became neat after three months of daily practice); the other choices are not stated."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0044",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "요즘 식당에서는 기계로 음식을 주문합니다. 그런데 나이가 많으신 분들은 기계를 쓰기 어려워하십니다. 어제도 할아버지 한 분이 기계 앞에 오래 서 계셨습니다. 기계 옆에 도와주는 사람이 있으면 좋겠습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0044-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "식당 음식 값이 너무 비쌉니다.",
+     "기계로 음식을 주문하면 빠르고 편합니다.",
+     "기계 옆에서 도와주는 직원이 필요합니다.",
+     "할아버지께서 식당에 자주 오십니다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "The writer wishes for staff beside the ordering machines to help older customers."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0045",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "제 옷장에는 입지 않는 옷이 많습니다. 작아서 못 입는 옷도 있고 마음에 안 드는 옷도 있습니다. 이 옷들을 버리지 않고 필요한 사람들에게 주고 싶습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0045-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "입지 않는 옷을 나눠 주고 싶습니다.",
+     "마음에 드는 새 옷을 많이 사고 싶습니다.",
+     "옷장이 더 크면 좋겠습니다.",
+     "작은 옷은 버려야 합니다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "The wish is to give unworn clothes to people who need them rather than throw them away."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0046",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "사람들은 휴가 때 멀리 여행을 많이 갑니다. 하지만 저는 휴가 때 집에서 쉬는 것이 더 좋습니다. 여행을 가면 길도 막히고 돈도 많이 듭니다. 집에서 책을 읽고 잠을 자면 몸과 마음이 편해집니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0046-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "휴가 때는 멀리 외국으로 여행을 가고 싶습니다.",
+     "휴가는 집에서 쉬면서 보내는 것이 좋습니다.",
+     "휴가가 더 길면 좋겠습니다.",
+     "여행은 돈이 들어서 하면 안 됩니다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "The writer prefers spending holidays resting at home; forbidding travel is an overstatement."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0047",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "저는 주말에 늘 늦게 일어났습니다. 그런데 지난달부터 주말에도 7시에 일어납니다. 아침에 일찍 일어나니까 하루가 길어져서 할 수 있는 일이 많습니다. 주말에도 일찍 일어나는 것이 좋습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0047-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "주말에는 늦게까지 푹 자는 것이 좋습니다.",
+     "주말이 더 길면 좋겠습니다.",
+     "쉬는 날에도 일찍 일어나면 좋습니다.",
+     "아침에 할 일이 너무 많습니다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "The writer's opinion is that getting up early is good even on days off."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik1-main-idea-0048",
+  "section": "reading",
+  "type": "main-idea",
+  "passage": {
+   "texts": [
+    {
+     "text": "요즘 아이들은 밖에서 놀지 않고 집에서 휴대폰만 봅니다. 제가 어릴 때는 친구들과 놀이터에서 저녁까지 놀았습니다. 아이들이 밖에서 친구들과 많이 놀면 좋겠습니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik1-main-idea-0048-1",
+    "stem": "중심 생각은 무엇입니까?",
+    "choices": [
+     "놀이터를 새로 만들어야 합니다.",
+     "아이들이 밖에서 더 많이 놀아야 합니다.",
+     "어릴 때로 돌아가고 싶습니다.",
+     "어린아이들에게 휴대폰을 사 주면 안 됩니다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "The writer wishes children played outside more instead of looking at phones; banning phones overstates it."
+    }
+   }
+  ]
+ }
+]

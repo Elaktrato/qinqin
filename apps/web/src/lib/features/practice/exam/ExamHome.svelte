@@ -7,7 +7,7 @@
 	import type { IconName } from '#lib/ui/icons/lucide.ts';
 	import { practiceHref } from '../route';
 	import { planMinutes, planQuestions, type ExamHistory } from './exam';
-	import { examTitle, levelLabel, sectionLabel, typeLabel } from './labels';
+	import { examTitle, levelLabel, scoreValue, sectionLabel, typeLabel } from './labels';
 	import { sectionsOf, type ExamPack, type ExamPackInfo, type Section as ExamSection } from './pack';
 	import { scoreExam } from './report';
 	import type { RunningExam } from './running';
@@ -169,9 +169,7 @@
 									right: s.right,
 									questions: s.questions
 								})}
-								value={s.passed
-									? t('practice.exam.score.valuePass', { score: s.total, max: s.max })
-									: t('practice.exam.score.value', { score: s.total, max: s.max })}
+								value={scoreValue(s)}
 								tone={s.passed ? 'good' : 'muted'}
 							/>
 						</li>

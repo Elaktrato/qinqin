@@ -1,0 +1,457 @@
+{
+	"version": 1,
+	"license": "CC-BY-SA-4.0",
+	"attribution": "Groups of words with a similar meaning: the groups, glosses, notes and example sentences, written for this project and reviewed by agents acting as native teachers, not yet by a person (REVIEW.md). Credit: qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin).",
+	"humanReviewed": false,
+	"language": "ko",
+	"groups": [
+		{
+			"id": "ipda-sinda-sseuda-kkida",
+			"words": [
+				{
+					"text": "입다",
+					"gloss": {
+						"en": "to wear, to put on (clothes)"
+					}
+				},
+				{
+					"text": "신다",
+					"gloss": {
+						"en": "to wear, to put on (shoes, socks)"
+					}
+				},
+				{
+					"text": "쓰다",
+					"gloss": {
+						"en": "to wear, to put on (a hat, glasses)"
+					}
+				},
+				{
+					"text": "끼다",
+					"gloss": {
+						"en": "to wear, to put on (gloves, a ring)"
+					}
+				}
+			],
+			"note": {
+				"en": "Korean chooses the verb by what you put on. 입다: shirts, trousers, coats. 신다: shoes and socks. 쓰다: hats, glasses, masks, umbrellas. 끼다: gloves, rings and things you slip a finger into (안경 also takes 끼다 in speech)."
+			},
+			"examples": [
+				{
+					"text": "오늘은 추워서 코트를 ___.",
+					"word": "입다",
+					"fill": "입었어요",
+					"meaning": {
+						"en": "It's cold today, so I'm wearing a coat."
+					}
+				},
+				{
+					"text": "현관에서 신발을 ___.",
+					"word": "신다",
+					"fill": "신어요",
+					"meaning": {
+						"en": "I put on my shoes at the front door."
+					}
+				},
+				{
+					"text": "햇빛이 강하니까 모자를 ___.",
+					"word": "쓰다",
+					"fill": "쓰세요",
+					"meaning": {
+						"en": "The sun is strong, so wear a hat."
+					}
+				},
+				{
+					"text": "날씨가 추워서 장갑을 ___.",
+					"word": "끼다",
+					"fill": "꼈어요",
+					"meaning": {
+						"en": "It's cold, so I put on gloves."
+					}
+				},
+				{
+					"text": "비가 와서 우산을 ___.",
+					"word": "쓰다",
+					"fill": "썼어요",
+					"meaning": {
+						"en": "It's raining, so I put up my umbrella."
+					}
+				}
+			]
+		},
+		{
+			"id": "gareuchida-baeuda",
+			"words": [
+				{
+					"text": "가르치다",
+					"gloss": {
+						"en": "to teach; to tell (the way)"
+					}
+				},
+				{
+					"text": "배우다",
+					"gloss": {
+						"en": "to learn (from someone)"
+					}
+				}
+			],
+			"note": {
+				"en": "가르치다 is giving knowledge: teaching, and also telling someone the way. 배우다 is learning; the teacher takes 한테서 or 에게서."
+			},
+			"examples": [
+				{
+					"text": "저는 언니한테서 수영을 ___.",
+					"word": "배우다",
+					"fill": "배워요",
+					"meaning": {
+						"en": "I'm learning to swim from my older sister."
+					}
+				},
+				{
+					"text": "우리 엄마는 초등학교에서 아이들을 ___.",
+					"word": "가르치다",
+					"fill": "가르쳐요",
+					"meaning": {
+						"en": "My mum teaches children at a primary school."
+					}
+				},
+				{
+					"text": "역까지 가는 길 좀 ___ 주세요.",
+					"word": "가르치다",
+					"fill": "가르쳐",
+					"meaning": {
+						"en": "Please tell me the way to the station."
+					}
+				},
+				{
+					"text": "어렸을 때 태권도를 ___.",
+					"word": "배우다",
+					"fill": "배웠어요",
+					"meaning": {
+						"en": "I learned taekwondo as a child."
+					}
+				}
+			]
+		},
+		{
+			"id": "deopda-tteugeopda",
+			"words": [
+				{
+					"text": "덥다",
+					"gloss": {
+						"en": "hot (the weather, the air around you)"
+					}
+				},
+				{
+					"text": "뜨겁다",
+					"gloss": {
+						"en": "hot (to the touch: coffee, water, a stove)"
+					}
+				}
+			],
+			"note": {
+				"en": "덥다 is hot weather or a hot room. 뜨겁다 is something hot to touch or drink."
+			},
+			"examples": [
+				{
+					"text": "한국의 여름은 너무 ___.",
+					"word": "덥다",
+					"fill": "더워요",
+					"meaning": {
+						"en": "Summers in Korea are very hot."
+					}
+				},
+				{
+					"text": "커피가 ___ 조심하세요.",
+					"word": "뜨겁다",
+					"fill": "뜨거우니까",
+					"meaning": {
+						"en": "The coffee is hot, so be careful."
+					}
+				},
+				{
+					"text": "오늘 날씨가 정말 ___.",
+					"word": "덥다",
+					"fill": "덥네요",
+					"meaning": {
+						"en": "The weather is really hot today."
+					}
+				},
+				{
+					"text": "냄비가 ___ 손으로 만지지 마세요.",
+					"word": "뜨겁다",
+					"fill": "뜨거우니까",
+					"meaning": {
+						"en": "The pot is hot, so don't touch it with your hands."
+					}
+				}
+			]
+		},
+		{
+			"id": "chupda-chagapda",
+			"words": [
+				{
+					"text": "춥다",
+					"gloss": {
+						"en": "cold (the weather, the air around you)"
+					}
+				},
+				{
+					"text": "차갑다",
+					"gloss": {
+						"en": "cold (to the touch: water, a drink, hands)"
+					}
+				}
+			],
+			"note": {
+				"en": "춥다 is the cold you feel all over: weather, a room. 차갑다 is the cold of something you touch or drink."
+			},
+			"examples": [
+				{
+					"text": "겨울에는 정말 ___.",
+					"word": "춥다",
+					"fill": "추워요",
+					"meaning": {
+						"en": "It's really cold in winter."
+					}
+				},
+				{
+					"text": "___ 물 한 잔 주세요.",
+					"word": "차갑다",
+					"fill": "차가운",
+					"meaning": {
+						"en": "A glass of cold water, please."
+					}
+				},
+				{
+					"text": "밖에 오래 있어서 손이 너무 ___.",
+					"word": "차갑다",
+					"fill": "차가워요",
+					"meaning": {
+						"en": "I was outside for a long time, so my hands are very cold."
+					}
+				},
+				{
+					"text": "바람이 불어서 ___.",
+					"word": "춥다",
+					"fill": "추워요",
+					"meaning": {
+						"en": "It's cold because the wind is blowing."
+					}
+				}
+			]
+		},
+		{
+			"id": "deutda-deullida",
+			"words": [
+				{
+					"text": "듣다",
+					"gloss": {
+						"en": "to listen (to)"
+					}
+				},
+				{
+					"text": "들리다",
+					"gloss": {
+						"en": "to be heard, can hear"
+					}
+				}
+			],
+			"note": {
+				"en": "듣다 is listening on purpose. 들리다 is a sound reaching your ears; the sound takes 이/가."
+			},
+			"examples": [
+				{
+					"text": "저는 음악을 ___ 있어요.",
+					"word": "듣다",
+					"fill": "듣고",
+					"meaning": {
+						"en": "I'm listening to music."
+					}
+				},
+				{
+					"text": "밖에서 이상한 소리가 ___.",
+					"word": "들리다",
+					"fill": "들려요",
+					"meaning": {
+						"en": "I can hear a strange noise outside."
+					}
+				},
+				{
+					"text": "잘 안 ___. 더 크게 말해 주세요.",
+					"word": "들리다",
+					"fill": "들려요",
+					"meaning": {
+						"en": "I can't hear you well. Please speak louder."
+					}
+				},
+				{
+					"text": "선생님 말씀을 잘 ___.",
+					"word": "듣다",
+					"fill": "들으세요",
+					"meaning": {
+						"en": "Listen carefully to what the teacher says."
+					}
+				}
+			]
+		},
+		{
+			"id": "sigan-ttae",
+			"words": [
+				{
+					"text": "시간",
+					"gloss": {
+						"en": "time (an amount of time); hour"
+					}
+				},
+				{
+					"text": "때",
+					"gloss": {
+						"en": "(the) time when, moment"
+					}
+				}
+			],
+			"note": {
+				"en": "시간 is time you have, spend or need. 때 is a point in time: -(으)ㄹ 때 \"when …\", 어릴 때 \"as a child\"."
+			},
+			"examples": [
+				{
+					"text": "오늘은 ___이 없어요.",
+					"word": "시간",
+					"meaning": {
+						"en": "I don't have time today."
+					}
+				},
+				{
+					"text": "어릴 ___ 부산에 살았어요.",
+					"word": "때",
+					"meaning": {
+						"en": "I lived in Busan when I was little."
+					}
+				},
+				{
+					"text": "밥 먹을 ___ 휴대폰 보지 마세요.",
+					"word": "때",
+					"meaning": {
+						"en": "Don't look at your phone while you eat."
+					}
+				},
+				{
+					"text": "한국어를 배우는 데 ___이 많이 걸려요.",
+					"word": "시간",
+					"meaning": {
+						"en": "Learning Korean takes a lot of time."
+					}
+				}
+			]
+		},
+		{
+			"id": "jakda-jeokda",
+			"words": [
+				{
+					"text": "작다",
+					"gloss": {
+						"en": "small (in size)"
+					}
+				},
+				{
+					"text": "적다",
+					"gloss": {
+						"en": "few, little (in amount)"
+					}
+				}
+			],
+			"note": {
+				"en": "작다 is about size: a small room, small shoes. 적다 is about how many or how much: few people, a low salary."
+			},
+			"examples": [
+				{
+					"text": "이 신발은 저한테 너무 ___.",
+					"word": "작다",
+					"fill": "작아요",
+					"meaning": {
+						"en": "These shoes are too small for me."
+					}
+				},
+				{
+					"text": "오늘은 손님이 ___.",
+					"word": "적다",
+					"fill": "적어요",
+					"meaning": {
+						"en": "There are few customers today."
+					}
+				},
+				{
+					"text": "방이 ___ 불편해요.",
+					"word": "작다",
+					"fill": "작아서",
+					"meaning": {
+						"en": "The room is small, so it's uncomfortable."
+					}
+				},
+				{
+					"text": "월급이 너무 ___.",
+					"word": "적다",
+					"fill": "적어요",
+					"meaning": {
+						"en": "The salary is too low."
+					}
+				}
+			]
+		},
+		{
+			"id": "boida-boda",
+			"words": [
+				{
+					"text": "보다",
+					"gloss": {
+						"en": "to look at, to watch, to see"
+					}
+				},
+				{
+					"text": "보이다",
+					"gloss": {
+						"en": "to be seen, can see"
+					}
+				}
+			],
+			"note": {
+				"en": "보다 is looking or watching on purpose. 보이다 is something coming into view; the thing seen takes 이/가."
+			},
+			"examples": [
+				{
+					"text": "창문으로 바다가 ___.",
+					"word": "보이다",
+					"fill": "보여요",
+					"meaning": {
+						"en": "You can see the sea from the window."
+					}
+				},
+				{
+					"text": "저는 매일 아침 뉴스를 ___.",
+					"word": "보다",
+					"fill": "봐요",
+					"meaning": {
+						"en": "I watch the news every morning."
+					}
+				},
+				{
+					"text": "글씨가 작아서 잘 안 ___.",
+					"word": "보이다",
+					"fill": "보여요",
+					"meaning": {
+						"en": "The writing is small, so I can't see it well."
+					}
+				},
+				{
+					"text": "이 사진 좀 ___.",
+					"word": "보다",
+					"fill": "보세요",
+					"meaning": {
+						"en": "Have a look at this photo."
+					}
+				}
+			]
+		}
+	]
+}
