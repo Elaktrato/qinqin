@@ -190,7 +190,7 @@
 					"Être ist das unregelmäßigste Verb des Französischen, und du brauchst es von Anfang an vollständig: je suis, tu es, il est, nous sommes, vous êtes, ils sont. Tu es und il est klingen gleich, /ɛ/. Vous êtes spricht man mit Bindung (liaison), /vuz‿ɛt/. Achte auf den Unterschied zwischen ils sont /il sɔ̃/ (sie sind) und ils ont /ilz‿ɔ̃/ (sie haben, von avoir): Nur der s- oder z-Laut unterscheidet sie. C'est ist ce + est, /sɛ/.",
 					"Être nennt Nationalität und Herkunft (Je suis anglaise. Il est de Lyon.), den Beruf (Elle est avocate.), wo sich jemand oder etwas befindet (Nous sommes à la gare. Où est la poste?) und wie jemand oder etwas ist (Le café est chaud. Ils sont fatigués.). Das Adjektiv richtet sich nach dem Subjekt: il est content, elle est contente. Nach être stehen Beruf, Nationalität und Religion ohne Artikel: Mon frère est médecin, nicht est un médecin. Das ist wie im Deutschen (Er ist Arzt), hier kannst du dich also auf dein Sprachgefühl verlassen.",
 					"Um jemanden vorzustellen oder auf etwas zu zeigen, verwendest du c'est mit einem Namen oder einem Nomen mit Artikel: C'est Paul. C'est un bon médecin. C'est ma voiture. Il est und elle est stehen mit einem bloßen Adjektiv oder einem bloßen Beruf: Il est médecin, il est sympa. Er ist Arzt heißt also il est médecin, aber er ist ein guter Arzt heißt c'est un bon médecin. C'est + maskulines Adjektiv kommentiert auch eine Situation: C'est beau! C'est cher. Im Plural sagt man in gepflegtem Französisch ce sont (ce sont mes parents); gesprochen bleibt es oft bei c'est.",
-					"Manches, was das Deutsche mit sein ausdrückt, verlangt im Französischen ein anderes Verb. Alter, Hunger, Durst, Wärme und Kälte stehen mit avoir: j'ai vingt ans (ich bin zwanzig), j'ai faim, j'ai froid. Das Wetter steht mit faire: il fait beau, il fait froid (es ist kalt). Ich habe Hunger kennst du schon aus dem Deutschen; j'ai froid für mir ist kalt und j'ai vingt ans für ich bin zwanzig musst du dir dagegen eigens merken."
+					"Manches, wofür du être erwarten könntest, verlangt im Französischen ein anderes Verb. Alter, Hunger, Durst, Wärme und Kälte stehen mit avoir: j'ai vingt ans (ich bin zwanzig), j'ai faim, j'ai froid. Das Wetter steht mit faire: il fait beau, il fait froid (es ist kalt). Ich habe Hunger kennst du schon aus dem Deutschen; j'ai froid für mir ist kalt und j'ai vingt ans für ich bin zwanzig musst du dir dagegen eigens merken."
 				],
 				"examples": [
 					{
@@ -1299,7 +1299,7 @@
 				"id": "a1-avoir",
 				"level": "a1",
 				"title": "Avoir: haben, Alter, Hunger, Durst, Wärme und Kälte",
-				"summary": "Avoir (haben) ist unregelmäßig: j'ai, tu as, il a, nous avons, vous avez, ils ont. Außer für Besitz steht es für das Alter (j'ai vingt ans) und für viele Zustände, die das Deutsche oft mit sein ausdrückt: avoir faim, soif, chaud, froid, peur, raison, sommeil.",
+				"summary": "Avoir (haben) ist unregelmäßig: j'ai, tu as, il a, nous avons, vous avez, ils ont. Außer für Besitz steht es für das Alter (j'ai vingt ans) und für viele Zustände, die das Deutsche teils mit haben, teils mit sein ausdrückt: avoir faim, soif, chaud, froid, peur, raison, sommeil.",
 				"pattern": [
 					"j'ai, tu as, il / elle / on a, nous avons, vous avez, ils / elles ont",
 					"J'ai vingt ans. (nicht je suis vingt)",
