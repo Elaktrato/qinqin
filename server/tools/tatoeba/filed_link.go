@@ -226,6 +226,9 @@ type wordToken struct {
 	// pronounPiece: a pronoun after that verb (laisse-moi: moi; dis-le: le,
 	// not the article), a pronoun when it can be one.
 	pronounPiece bool
+	// imperative: that verb before an object pronoun (suis-moi, vis-la), an
+	// imperative: rows tagged impr when it has any (suivre's suis, not être's).
+	imperative bool
 }
 
 // splitWords splits a sentence into its words: runs of letters and
@@ -429,6 +432,11 @@ type pair struct{ lemma, pos string }
 func (l *wordLinker) link(toks []wordToken, i int) (entryWord, linkKind, []string) {
 	t := toks[i]
 	rows, how := l.linkRows(t)
+	if t.imperative {
+		if impr := slices.DeleteFunc(slices.Clone(rows), func(r formRow) bool { return !slices.Contains(strings.Split(r.tags, ","), "impr") }); len(impr) > 0 {
+			rows = impr
+		}
+	}
 	if how != linkFiled {
 		return entryWord{}, how, nil
 	}
