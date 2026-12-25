@@ -2,9 +2,10 @@
 	// One saying or idiom (docs/contracts/sayings/): the saying in the studied language with its reading, its kind
 	// (and a Rude tag), what it says word for word (the literal meaning, else a chengyu's or yojijukugo's characters
 	// with their meanings), its meanings, its examples with their translations and, folded, where it comes from.
-	// With a dictionary entry it links the entry and offers Add to deck (the entry page's AddToStudy).
+	// The reading follows the romanisation setting (useRomanisation). With a dictionary entry it links the entry and offers Add to deck (the entry page's AddToStudy).
 	import { t } from '#lib/i18n/index.ts';
 	import { studyLang } from '#lib/i18n/lang.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import AddToStudy from '#lib/entry/AddToStudy.svelte';
 	import { Tag } from '#lib/ui/index.ts';
 	import { KIND_LABELS, type Saying } from './sayings';
@@ -21,7 +22,10 @@
 		compact?: boolean;
 	} = $props();
 
+	const roman = useRomanisation();
 	const lang = $derived(studyLang(language));
+	// The reading as the workspace's romanisation setting allows (#284): pinyin can be hidden, kana shows.
+	const reading = $derived(roman.text(saying.reading, language));
 	const charsShown = $derived(saying.literal === '' && saying.characters.some((c) => c.gloss !== ''));
 </script>
 
@@ -33,7 +37,7 @@
 				>
 					{saying.text}
 				</span>{/if}
-			{#if saying.reading !== ''}<span class="reading" {lang}>{saying.reading}</span>{/if}
+			{#if reading !== ''}<span class="reading" {lang}>{reading}</span>{/if}
 		</p>
 		<span class="tags">
 			<Tag>{t(KIND_LABELS[saying.kind])}</Tag>
