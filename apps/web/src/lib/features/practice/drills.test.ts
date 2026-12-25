@@ -68,7 +68,7 @@ describe('the drill registry', () => {
 		for (const language of ['ja', 'ko', 'de', 'es', 'pt', 'ru', 'lt', 'ru-RU', 'ko-KR']) {
 			expect(DRILL_LANGUAGES.conjugation(language)).toBe(true);
 		}
-		for (const language of ['zh', 'ms', 'fr']) expect(DRILL_LANGUAGES.conjugation(language)).toBe(false);
+		for (const language of ['zh', 'ms', 'nl']) expect(DRILL_LANGUAGES.conjugation(language)).toBe(false);
 	});
 
 	it('offers German its sentence dictation and translation exercises (its own profile)', () => {
@@ -87,7 +87,7 @@ describe('the drill registry', () => {
 			'collocations'
 		]);
 		expect(availableDrillIds('de-AT', null)).toContain('sentence-dictation');
-		expect(availableDrillIds('fr', null)).toEqual([]);
+		expect(availableDrillIds('nl', null)).toEqual([]);
 	});
 
 	it('offers Russian its gender, aspect-pair and case-ending drills by its profile (#722), translation (#728), and German none of them', () => {

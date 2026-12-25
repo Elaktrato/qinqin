@@ -15,9 +15,9 @@ export interface LanguageInfo {
 /**
  * A hand-drawn flag, a letter badge (`ya`: Russian, plan ruling 8.8) or the globe of every other language. Portuguese
  * gets Portugal's flag (`pt`, #735, Portuguese plan ruling 8.8): the variety taught is the country's. Lithuanian gets
- * Lithuania's (`lt`, #206), Malay Malaysia's (`my`, #210), Korean South Korea's (`kr`, #209), Italian Italy's (`it`).
+ * Lithuania's (`lt`, #206), Malay Malaysia's (`my`, #210), Korean South Korea's (`kr`, #209), Italian Italy's (`it`), French France's (`fr`).
  */
-export type FlagKind = 'cn' | 'jp' | 'es' | 'de' | 'ya' | 'pt' | 'lt' | 'my' | 'kr' | 'en' | 'it' | 'globe';
+export type FlagKind = 'cn' | 'jp' | 'es' | 'de' | 'ya' | 'pt' | 'lt' | 'my' | 'kr' | 'en' | 'it' | 'fr' | 'globe';
 
 /**
  * languageLabel names a language code for people (`ja` → "Japanese"),
@@ -58,6 +58,8 @@ export function flagFor(code: string): FlagKind {
 			return 'en';
 		case 'it':
 			return 'it';
+		case 'fr':
+			return 'fr';
 		default:
 			return 'globe';
 	}

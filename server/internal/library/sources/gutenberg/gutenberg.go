@@ -129,7 +129,9 @@ func languageOf(field string) string {
 
 // browseLanguages are the catalog languages the Gutenberg source serves. The sources list
 // (internal/api sourceInfo) shows those a workspace's Reader takes; Spanish is not one yet (#207).
-var browseLanguages = map[string]bool{"zh": true, "ja": true, "de": true, "ru": true, "pt": true, "es": true, "lt": true}
+// French texts use the spellings the 1990 reform changed, which the French dictionary keeps as
+// spellings of their headword.
+var browseLanguages = map[string]bool{"zh": true, "ja": true, "de": true, "ru": true, "pt": true, "es": true, "lt": true, "fr": true}
 
 // Serves reports whether the source serves works in language.
 func Serves(language string) bool { return browseLanguages[language] }
@@ -286,8 +288,8 @@ func (w *work) result() sources.Result {
 	return sources.Result{SourceID: w.id, Title: w.title, Author: w.author, Language: w.language}
 }
 
-// Browse returns an assortment of the Chinese, Japanese, German, Russian, Portuguese, Spanish or
-// Lithuanian works (see sources.Browser), seeded by the source id and seed; "" means
+// Browse returns an assortment of the Chinese, Japanese, German, Russian, Portuguese, Spanish,
+// Lithuanian or French works (see sources.Browser), seeded by the source id and seed; "" means
 // all of them. Any other language is an empty list.
 func (a *adapter) Browse(ctx context.Context, language, seed string, limit int) ([]sources.Result, error) {
 	if language != "" && !browseLanguages[language] {

@@ -438,7 +438,7 @@ func (f *Filler) candidates() {
 				f.list(reasonGender, l, l.Word, l.Key, ln.head+" ("+lg+")")
 				continue
 			case lg != "" && eg == "":
-				article = "(" + lg + " " + l.Word + ") "
+				article = "(" + f.lg.articled(lg, l.Word) + ") "
 			}
 		}
 		// Obsolete German senses are left out; dated and regional ones go after the others (D20).
