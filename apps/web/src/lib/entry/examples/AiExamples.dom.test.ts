@@ -198,24 +198,47 @@ describe('AiExamples', () => {
 		expect(await screen.findByText('学习。', {}, { timeout: 8000 })).toBeTruthy();
 	}, 15000);
 
-	it('offers no Generate while the AI status is on its way', async () => {
+	it('offers nothing while the AI status is on its way and no drafts wait', async () => {
 		vi.mocked(getExamples).mockResolvedValue({ drafts: [], defaultLevel: 'beginner', lastRequest: null });
 		vi.mocked(getAiStatus).mockImplementation(() => new Promise(() => {}));
 		mount([]);
-		await screen.findByRole('heading', { name: 'AI examples' });
+		await waitFor(() => expect(getExamples).toHaveBeenCalled());
+		await Promise.resolve();
+		expect(screen.queryByRole('heading', { name: 'AI examples' })).toBeNull();
 		expect(screen.queryByRole('button', { name: 'Generate examples' })).toBeNull();
 		expect(generateExamples).not.toHaveBeenCalled();
 	});
 
-	it('leaves Generate out without a key, with no hint or link to the settings', async () => {
+	it('shows no panel without a key when no drafts wait, with no hint or link to the settings', async () => {
 		vi.mocked(getExamples).mockResolvedValue({ drafts: [], defaultLevel: 'beginner', lastRequest: null });
 		vi.mocked(getAiStatus).mockResolvedValue({ available: false } as never);
 		mount([]);
-		await screen.findByRole('heading', { name: 'AI examples' });
 		await waitFor(() => expect(getAiStatus).toHaveBeenCalled());
+		await waitFor(() => expect(getExamples).toHaveBeenCalled());
 		await Promise.resolve();
+		expect(screen.queryByRole('heading', { name: 'AI examples' })).toBeNull();
 		expect(screen.queryByRole('button', { name: 'Generate examples' })).toBeNull();
 		expect(screen.queryByRole('link')).toBeNull();
+	});
+
+	it('still shows the drafts waiting without a key, to keep or delete, with no Generate', async () => {
+		vi.mocked(getExamples).mockResolvedValue({
+			drafts: [draft(1, '我喜欢学习。')],
+			defaultLevel: 'beginner',
+			lastRequest: null
+		});
+		vi.mocked(getAiStatus).mockResolvedValue({ available: false } as never);
+		vi.mocked(discardExample).mockResolvedValue(undefined as never);
+		mount([sentence(1, '一。'), sentence(2, '二。'), sentence(3, '三。')]);
+		expect(await screen.findByText('我喜欢学习。')).toBeTruthy();
+		await waitFor(() => expect(getAiStatus).toHaveBeenCalled());
+		await Promise.resolve();
+		expect(screen.getByRole('heading', { name: 'AI examples' })).toBeTruthy();
+		expect(screen.getByRole('button', { name: 'Keep' })).toBeTruthy();
+		expect(screen.queryByRole('button', { name: /Generate/ })).toBeNull();
+		expect(screen.queryByRole('combobox', { name: 'Your level' })).toBeNull();
+		await fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
+		await waitFor(() => expect(discardExample).toHaveBeenCalledWith(7, 1, undefined));
 	});
 
 	it('stays hidden for a word with enough examples and no drafts', async () => {

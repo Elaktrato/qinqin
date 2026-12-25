@@ -193,3 +193,31 @@ describe('settings page titles', () => {
 		await waitFor(() => expect(document.title).toBe('Email · Server admin · Settings · qinqin'));
 	});
 });
+
+describe('the AI voice on the Sound screen', () => {
+	afterEach(() => ctx.app.auth.set({ token: null, user: null }));
+
+	async function openSound(aiVoice: Record<string, unknown> | undefined): Promise<void> {
+		ctx.app.auth.set({ token: 't', user: { id: 1, username: 'mei', admin: false } as never });
+		const ws = { id: 1, language: 'zh', name: '', settings: aiVoice ? { aiVoice } : {}, updatedAt: '' } as never;
+		ctx.session.workspaces.set({ list: [ws], current: ws });
+		setUrl('/settings?tab=sound');
+		await renderPage();
+		await waitFor(() => expect(ctx.session.ai.knownNoKey).toBe(true));
+	}
+
+	it('is left out without an AI key while it is off', async () => {
+		await openSound(undefined);
+		await Promise.resolve();
+		expect(screen.queryByRole('heading', { name: 'AI voice' })).toBeNull();
+	});
+
+	it('stays shown without an AI key while it is on, so it can be switched off', async () => {
+		await openSound({ enabled: true, provider: 'openai' });
+		expect(await screen.findByRole('heading', { name: 'AI voice' })).toBeTruthy();
+		expect(
+			(screen.getByRole('checkbox', { name: 'Use an AI voice where there is no recording' }) as HTMLInputElement)
+				.checked
+		).toBe(true);
+	});
+});

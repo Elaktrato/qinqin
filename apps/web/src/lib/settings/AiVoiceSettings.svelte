@@ -2,7 +2,8 @@
 	// The AI voice of a workspace (#301, docs/contracts/audio/): off by default; the provider (one the learner holds
 	// a working key for that has voices), the voice, the model, the speed, a sample, what is sent and kept, and the
 	// learner's AI audio on the server with a button to clear it. Shown only with AI (the settings page checks aiReady)
-	// and a provider that can speak; one switched on earlier stays shown so it can be switched off.
+	// and a provider that can speak; one switched on earlier stays shown so it can be switched off (the settings page
+	// shows it then even without AI).
 	import { onMount } from 'svelte';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { clearSpeech, getAiProviders, getSpeechUsage, type ProviderInfo, type SpeechUsage } from '#lib/api/ai.ts';

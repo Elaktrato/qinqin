@@ -154,7 +154,7 @@
 					workspaceId={workspace.id}
 					id={route.id}
 					studyLang={studyLang(workspace.language) ?? workspace.language}
-					{aiAvailable}
+					aiAvailable={aiAvailable && ai}
 				/>
 			{/key}
 		</FeatureGate>

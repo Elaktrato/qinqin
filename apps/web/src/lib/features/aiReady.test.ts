@@ -6,9 +6,9 @@ vi.mock('#lib/api/ai.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('#lib/api/ai.ts')>()),
 	getAiStatus: vi.fn(() => Promise.reject(new TypeError('offline')))
 }));
-import type { EventSource } from '#lib/context/deps.ts';
+import type { EventSource, VisibilitySource } from '#lib/context/deps.ts';
 import { setAi, testContext, updateWorkspaces } from '#lib/testing/context.ts';
-import { AiAvailability, aiReady } from './aiReady.svelte';
+import { AI_RETRY_MS, AI_VISIBLE_REFRESH_MS, AiAvailability, aiReady } from './aiReady.svelte';
 
 const status = (available: boolean): AiStatus => ({ available, reason: available ? '' : 'no_key' }) as AiStatus;
 
@@ -22,10 +22,31 @@ function onlineWindow(): EventSource & { online(): void } {
 	};
 }
 
+/** A document whose visibility the test sets, firing visibilitychange. */
+function fakeDocument(): VisibilitySource & { show(): void; hide(): void } {
+	const target = new EventTarget();
+	let state = 'visible';
+	return {
+		get visibilityState() {
+			return state;
+		},
+		addEventListener: (type, fn) => target.addEventListener(type, fn),
+		removeEventListener: (type, fn) => target.removeEventListener(type, fn),
+		show: () => {
+			state = 'visible';
+			target.dispatchEvent(new Event('visibilitychange'));
+		},
+		hide: () => {
+			state = 'hidden';
+			target.dispatchEvent(new Event('visibilitychange'));
+		}
+	};
+}
+
 describe('AiAvailability', () => {
 	it('fetches the status once, on the first read, and is not available until it is in', async () => {
 		const fetch = vi.fn(async () => status(true));
-		const ai = new AiAvailability({ status: fetch, alive: () => true });
+		const ai = new AiAvailability({ status: fetch, alive: () => true, now: () => 0 });
 		expect(fetch).not.toHaveBeenCalled();
 		expect(ai.available).toBe(false);
 		expect(ai.settled).toBe(false);
@@ -40,7 +61,7 @@ describe('AiAvailability', () => {
 	it('counts a failed load as no AI, and asks again when the browser is back online', async () => {
 		const fetch = vi.fn<() => Promise<AiStatus>>().mockRejectedValueOnce(new TypeError('offline'));
 		fetch.mockResolvedValue(status(true));
-		const ai = new AiAvailability({ status: fetch, alive: () => true });
+		const ai = new AiAvailability({ status: fetch, alive: () => true, now: () => 0 });
 		const win = onlineWindow();
 		const stop = ai.watch(win);
 		expect(await ai.whenSettled()).toBe(false);
@@ -57,11 +78,75 @@ describe('AiAvailability', () => {
 		expect(fetch).toHaveBeenCalledTimes(2);
 	});
 
+	it('asks again when the page comes back into view, at most once a minute', async () => {
+		let clock = 1_000;
+		const fetch = vi.fn<() => Promise<AiStatus>>().mockResolvedValueOnce(status(true));
+		fetch.mockResolvedValue(status(false));
+		const ai = new AiAvailability({ status: fetch, alive: () => true, now: () => clock });
+		const doc = fakeDocument();
+		const stop = ai.watch(null, doc);
+		expect(await ai.whenSettled()).toBe(true);
+		// Back too soon: nothing is asked.
+		clock += AI_VISIBLE_REFRESH_MS - 1;
+		doc.hide();
+		doc.show();
+		expect(fetch).toHaveBeenCalledTimes(1);
+		// A minute after the last ask: the key taken away elsewhere shows.
+		clock += 1;
+		doc.hide();
+		expect(fetch).toHaveBeenCalledTimes(1);
+		doc.show();
+		await vi.waitFor(() => expect(ai.knownNoKey).toBe(true));
+		expect(fetch).toHaveBeenCalledTimes(2);
+		// A fresh status from Settings → AI counts as an ask too.
+		clock += AI_VISIBLE_REFRESH_MS - 1;
+		ai.set(status(true));
+		clock += AI_VISIBLE_REFRESH_MS - 1;
+		doc.show();
+		expect(fetch).toHaveBeenCalledTimes(2);
+		stop();
+		clock += AI_VISIBLE_REFRESH_MS;
+		doc.show();
+		expect(fetch).toHaveBeenCalledTimes(2);
+	});
+
+	it('does not fetch on a return to the page before anything read the status', () => {
+		const fetch = vi.fn(async () => status(true));
+		const ai = new AiAvailability({ status: fetch, alive: () => true, now: () => 0 });
+		const doc = fakeDocument();
+		ai.watch(null, doc);
+		doc.show();
+		expect(fetch).not.toHaveBeenCalled();
+	});
+
+	it('after a failed load (an error while online), asks again on a read once the short wait is over', async () => {
+		let clock = 0;
+		const fetch = vi.fn<() => Promise<AiStatus>>().mockRejectedValueOnce(new Error('500'));
+		fetch.mockResolvedValue(status(true));
+		const ai = new AiAvailability({ status: fetch, alive: () => true, now: () => clock });
+		expect(await ai.whenSettled()).toBe(false);
+		// Within the wait: reads ask nothing.
+		clock = AI_RETRY_MS - 1;
+		void ai.available;
+		void ai.settled;
+		expect(fetch).toHaveBeenCalledTimes(1);
+		clock = AI_RETRY_MS;
+		void ai.available;
+		void ai.available;
+		await vi.waitFor(() => expect(ai.available).toBe(true));
+		expect(fetch).toHaveBeenCalledTimes(2);
+		// A good answer: later reads ask nothing more.
+		clock += AI_RETRY_MS * 10;
+		void ai.available;
+		expect(fetch).toHaveBeenCalledTimes(2);
+	});
+
 	it('takes a fresh status from Settings → AI over an answer still on its way', async () => {
 		let answer: (s: AiStatus) => void = () => undefined;
 		const ai = new AiAvailability({
 			status: () => new Promise<AiStatus>((resolve) => (answer = resolve)),
-			alive: () => true
+			alive: () => true,
+			now: () => 0
 		});
 		void ai.available;
 		ai.set(status(false));
@@ -77,7 +162,8 @@ describe('AiAvailability', () => {
 		let answer: (s: AiStatus) => void = () => undefined;
 		const ai = new AiAvailability({
 			status: () => new Promise<AiStatus>((resolve) => (answer = resolve)),
-			alive: () => alive
+			alive: () => alive,
+			now: () => 0
 		});
 		void ai.available;
 		alive = false;

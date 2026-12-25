@@ -1,8 +1,10 @@
 <script lang="ts">
 	// AI example sentences on the entry page (#186): offered while the word has
-	// few examples (or drafts wait). The learner picks a level and generates
-	// with their own AI key; the drafts show with Keep, Delete and Report. A kept
-	// one joins the entry's examples (onkept). Logic: examples.ts; routes:
+	// few examples and the person has AI (an AI key, session.ai), and shown
+	// whenever drafts wait, key or not (what the AI made earlier stays visible).
+	// The learner picks a level and generates with their AI key (Generate shows
+	// only with one); the drafts show with Keep, Delete and Report. A kept one
+	// joins the entry's examples (onkept). Logic: examples.ts; routes:
 	// $lib/api/examples.ts; contract: docs/contracts/examples/.
 	import { tick } from 'svelte';
 	import { t } from '#lib/i18n/index.ts';
@@ -39,7 +41,7 @@
 	const session = useSession();
 
 	let view = $state<ExamplesView | null>(null);
-	// The panel shows only with AI (EntryExamples gates it on aiReady); a key removed meanwhile disables Generate.
+	// Generate shows only with an AI key that works now (EntryExamples gates the panel on the AI switch alone).
 	const available = $derived(session.ai.available);
 	let names = $state<ReadonlyMap<string, string>>(new Map());
 	let level = $state<ExampleLevel>('beginner');
@@ -56,7 +58,10 @@
 
 	const levelOptions = EXAMPLE_LEVELS.map((value) => ({ value, label: levelLabel(value) }));
 	const drafts = $derived(view?.drafts ?? []);
-	const shown = $derived(view !== null && needsExamples(entry.sentences, drafts));
+	// Drafts waiting always show; an offer to generate needs AI.
+	const shown = $derived(
+		view !== null && (drafts.length > 0 || (available && needsExamples(entry.sentences, drafts)))
+	);
 
 	// The drafts load once per entry: a new entry object of the same word (the
 	// page adding a kept sentence) must not reset them or the status.

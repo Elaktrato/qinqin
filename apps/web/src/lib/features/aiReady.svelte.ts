@@ -1,9 +1,11 @@
 // Whether this person has AI (owner rule): the AI features show only when the person has an AI key, their own or
 // the one the administrator provides for them (#342), which is what GET /api/ai/status answers with `available`.
 // One per session (record 0009): the first read fetches the status, Settings → AI hands over every fresh status it
-// gets, and a load that failed (offline, an error) counts as no AI until the browser is online again.
+// gets, and the page coming back into view asks again (at most once a minute), so a key changed by the
+// administrator or on another device, or a budget run out, shows without a reload. A load that failed (offline, an
+// error) counts as no AI; it is asked again when the browser is online again, and on a read after a short wait.
 import type { AiStatus } from '#lib/api/ai.ts';
-import type { EventSource } from '#lib/context/deps.ts';
+import type { EventSource, VisibilitySource } from '#lib/context/deps.ts';
 import { aiOn } from './index.ts';
 import type { FeatureSwitch } from './switches.svelte.ts';
 
@@ -12,7 +14,14 @@ export interface AiAvailabilityDeps {
 	status(): Promise<AiStatus>;
 	/** False once the session ended: a late answer then sets nothing. */
 	alive(): boolean;
+	/** The clock (ms): spaces out the refresh on a return to the page and the retry after a failure. */
+	now(): number;
 }
+
+/** The page coming back into view asks again at most this often (ms). */
+export const AI_VISIBLE_REFRESH_MS = 60_000;
+/** A read asks again this long (ms) after a failed load. */
+export const AI_RETRY_MS = 15_000;
 
 /** The session's AI status: fetched on first read; null until it is in, or when it could not be had. */
 export class AiAvailability {
@@ -21,6 +30,9 @@ export class AiAvailability {
 	// Not state: whether a load was started, so a read in a template never writes state.
 	#requested = false;
 	#failed = false;
+	#loading = false;
+	// When the last load started or a fresh status was handed over (the clock's ms); -Infinity: never.
+	#asked = -Infinity;
 	#seq = 0;
 	#pending: Promise<void> | null = null;
 
@@ -69,6 +81,8 @@ export class AiAvailability {
 	set(status: AiStatus): void {
 		this.#requested = true;
 		this.#failed = false;
+		this.#loading = false;
+		this.#asked = this.#deps.now();
 		this.#seq++;
 		this.#value = { status, settled: true };
 	}
@@ -76,6 +90,8 @@ export class AiAvailability {
 	/** refresh fetches the status again; never throws. A failure counts as no AI. */
 	refresh(): Promise<void> {
 		this.#requested = true;
+		this.#asked = this.#deps.now();
+		this.#loading = true;
 		const run = this.#load(++this.#seq);
 		this.#pending = run;
 		return run;
@@ -85,29 +101,46 @@ export class AiAvailability {
 		try {
 			const status = await this.#deps.status();
 			if (!this.#deps.alive() || seq !== this.#seq) return;
+			this.#loading = false;
 			this.#failed = false;
 			this.#value = { status, settled: true };
 		} catch {
 			if (!this.#deps.alive() || seq !== this.#seq) return;
+			this.#loading = false;
 			this.#failed = true;
 			this.#value = { status: null, settled: true };
 		}
 	}
 
-	/** watch refreshes after a failed load when the browser comes back online; returns the stop. */
-	watch(target: EventSource | null): () => void {
-		if (target === null) return () => undefined;
+	/**
+	 * watch asks again after a failed load when the browser comes back online (the window's `online`), and when the
+	 * page comes back into view (the document's `visibilitychange`) at most once a minute; returns the stop.
+	 */
+	watch(target: EventSource | null, document: VisibilitySource | null = null): () => void {
 		const online = (): void => {
-			if (this.#failed) void this.refresh();
+			if (this.#failed && !this.#loading) void this.refresh();
 		};
-		target.addEventListener('online', online);
-		return () => target.removeEventListener('online', online);
+		const visible = (): void => {
+			if (document?.visibilityState !== 'visible' || !this.#requested || this.#loading) return;
+			if (this.#deps.now() - this.#asked >= AI_VISIBLE_REFRESH_MS) void this.refresh();
+		};
+		target?.addEventListener('online', online);
+		document?.addEventListener('visibilitychange', visible);
+		return () => {
+			target?.removeEventListener('online', online);
+			document?.removeEventListener('visibilitychange', visible);
+		};
 	}
 
+	// The first read starts the load; a read a short while after a failed load asks again. Neither writes state
+	// before the answer, so a read in a template stays a read.
 	#start(): void {
-		if (this.#requested) return;
-		this.#requested = true;
-		void this.refresh();
+		if (!this.#requested) {
+			this.#requested = true;
+			void this.refresh();
+			return;
+		}
+		if (this.#failed && !this.#loading && this.#deps.now() - this.#asked >= AI_RETRY_MS) void this.refresh();
 	}
 }
 

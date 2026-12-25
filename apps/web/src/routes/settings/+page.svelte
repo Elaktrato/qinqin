@@ -8,6 +8,7 @@
 	import { t } from '#lib/i18n/index.ts';
 	import { useApp, useSession } from '#lib/context/context.ts';
 	import { aiReady } from '#lib/features/aiReady.svelte.ts';
+	import { readAiVoice } from '#lib/audio/aiVoice.ts';
 	import { PageHead, Row, Section, StateNote } from '#lib/ui/index.ts';
 	import SettingsList from '#lib/settings/SettingsList.svelte';
 	import {
@@ -172,8 +173,9 @@
 								onChange={async (patch) =>
 									void (await session.workspaces.setSettings(active.id, patch))}
 							/>
-							<!-- The AI voice is offered only with AI: the switch on and an AI key (aiReady). -->
-							{#if aiReady(session)}
+							<!-- The AI voice is offered only with AI (the switch on and an AI key, aiReady); one switched on
+							     earlier stays shown without AI so it can be switched off. -->
+							{#if aiReady(session) || readAiVoice(active.settings).enabled}
 								<AiVoiceSettings
 									settings={active.settings}
 									language={active.language}

@@ -4,7 +4,7 @@ The **Journal** (`/journal`, the journal icon in the top bar or the phone menu) 
 
 The AI features (a review with corrections in the margin, topic ideas, a [conversation partner](#conversation-partner), turning a photo of a page into an entry, the **Was it understood?** check of a speaking take, [AI example sentences](Searching-and-entries#ai-examples) on a dictionary entry, and the translation of a sentence you saved, **Translate with AI**, #184) are optional. They use **your own API key** for a provider you choose, or the key your administrator provides ([AI from your server](#ai-from-your-server)); qinqin ships no key and sends nothing to any provider on its own. Reading a photo **offline** needs no AI at all.
 
-If you would rather not use AI at all, switch off **AI features** in [Settings → Features](Settings-tour#features) (Setup asks too, as **Use AI features**). Every AI button and page is then hidden and photos and scanned PDFs are read offline; corrections and sentences the AI made before stay. The same happens while you have no AI key (your own, or one your server provides): the AI features show once a key is added in [Settings → AI](#setting-up-a-provider), with no hint pointing there before.
+If you would rather not use AI at all, switch off **AI features** in [Settings → Features](Settings-tour#features) (Setup asks too, as **Use AI features**). Every AI button and page is then hidden and photos and scanned PDFs are read offline; corrections and sentences the AI made before stay. The same happens while you have no AI key (your own, or one your server provides): the AI features show once a key is added in [Settings → AI](#setting-up-a-provider), with no hint pointing there before. A key added or removed elsewhere (by your administrator, on another device) or a used-up server budget shows when you come back to the page (checked at most once a minute).
 
 > **Status.** The AI provider integrations are covered by tests against fake providers. They have **not yet been tested with real keys** by the project owner. Some provider details are marked unverified in the code (see "Provider notes" below). Expect rough edges until a real key has been tried.
 
@@ -115,7 +115,7 @@ Only when you press an AI button, and only to the active provider: the entry tex
 ## AI voices
 
 An optional voice for words and sentences that have no recording, made by your own provider with your own key, or with your server's key ([AI from your server](#ai-from-your-server)) (**off
-by default**). Switch it on per workspace in Settings → Sound and speaking → **AI voice** (shown when you have an AI key and one of your providers has voices), choose the provider (OpenAI
+by default**). Switch it on per workspace in Settings → Sound and speaking → **AI voice** (shown when you have an AI key and one of your providers has voices, and while it is switched on, so it can be switched off), choose the provider (OpenAI
 or Google Gemini, when you hold a working key for one; the active provider of the journal can be another), the voice,
 the model and the speed, and **Listen** to a sample. It then speaks every play button without a recording, listening
 and dictation cards, course lessons and read aloud in the reader; a recording from an audio pack always plays first,
