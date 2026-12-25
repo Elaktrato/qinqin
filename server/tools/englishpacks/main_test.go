@@ -492,9 +492,25 @@ func TestSenseOrder(t *testing.T) {
 			Translations: []kTranslation{{Code: "de", Word: "Spieler", Sense: "(card games) person who plays poorly"}},
 		}, []string{"Hund", "Spieler"}},
 		{"a Croatian line makes a sense's own table", kEntry{
-			Senses:       []kSense{{Glosses: []string{"A female child."}, Translations: []kTranslation{{Code: "sh", Word: "djevojčica"}}}, {Glosses: []string{"A woman."}}},
-			Translations: []kTranslation{{Code: "de", Word: "Mädchen", Sense: "young female person"}},
-		}, []string{"djevojčica", "Mädchen"}},
+			Senses:       []kSense{{Glosses: []string{"A female child."}, Translations: []kTranslation{{Code: "sh", Word: "djevojčica"}}}, {Glosses: []string{"A young woman."}}},
+			Translations: []kTranslation{{Code: "de", Word: "Kind", Sense: "(informal) a colloquial child"}, {Code: "de", Word: "Mädchen", Sense: "young woman"}},
+		}, []string{"djevojčica", "Mädchen", "Kind"}},
+		{"another label sharing a word does not displace the one at the first sense", kEntry{
+			Senses:       []kSense{{Glosses: []string{"A female child."}}, {Glosses: []string{"A young female adult."}, Translations: []kTranslation{{Code: "de", Word: "junge Frau"}}}},
+			Translations: []kTranslation{{Code: "de", Word: "Mädchen", Sense: "female child"}, {Code: "de", Word: "Frau", Sense: "young female adult"}},
+		}, []string{"Mädchen", "junge Frau", "Frau"}},
+		{"a generic head noun is no shared word", kEntry{
+			Senses:       []kSense{{Glosses: []string{"A person who fishes."}}, {Glosses: []string{"(slang) A gullible person."}, Translations: []kTranslation{{Code: "de", Word: "Trottel"}}}},
+			Translations: []kTranslation{{Code: "de", Word: "Gimpel", Sense: "gullible person"}},
+		}, []string{"Trottel", "Gimpel"}},
+		{"the first sense is the first the words keep", kEntry{
+			Senses: []kSense{
+				{Glosses: []string{"plural of son"}, Tags: []string{"form-of"}},
+				{Glosses: []string{"One's male offspring."}},
+				{Glosses: []string{"A male adopted person in relation to his adoptive parents."}, Translations: []kTranslation{{Code: "de", Word: "Adoptivsohn"}}},
+			},
+			Translations: []kTranslation{{Code: "de", Word: "Sohn", Sense: "a male person in relation to his parents"}},
+		}, []string{"Sohn", "Adoptivsohn"}},
 	} {
 		if got := order(c.e); !slices.Equal(got, c.want) {
 			t.Errorf("%s: senseOrder = %v, want %v", c.name, got, c.want)
@@ -507,7 +523,10 @@ func TestSenseOrder(t *testing.T) {
 	if w := tableLabelWords("(see-through) transparent fabric"); !w["transparent"] || !w["through"] {
 		t.Errorf("see-through: %v", w)
 	}
-	for _, label := range []string{"blue-coloured — See also navy blue", "blue-coloured – see also navy", "blue-coloured - see also navy", "blue-coloured (see also navy)", "blue-coloured; see also navy"} {
+	if w := tableLabelWords("(see also navy) blue-coloured"); !w["blue"] || w["navy"] {
+		t.Errorf("a leading (see also ...): %v", w)
+	}
+	for _, label := range []string{"blue-coloured—see also navy", "blue-coloured, see also navy", "blue-coloured — See also navy blue", "blue-coloured – see also navy", "blue-coloured - see also navy", "blue-coloured (see also navy)", "blue-coloured; see also navy"} {
 		if w := tableLabelWords(label); w["see"] || w["navy"] || !w["blue"] || !w["coloured"] {
 			t.Errorf("%q: label words %v", label, w)
 		}
