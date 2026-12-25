@@ -472,14 +472,6 @@ func TestSenseOrder(t *testing.T) {
 			// both labels name too few of the first sense's words to be matched there, and each shares one of three
 			Translations: []kTranslation{{Code: "de", Word: "Licht", Sense: "light source lamp"}, {Code: "de", Word: "Glanz", Sense: "bright shine glow"}},
 		}, []string{"Licht", "Laterne", "Glanz"}},
-		{"a label matched to a sense without a table of its own stays there", kEntry{
-			Senses: []kSense{
-				{Glosses: []string{"(archaic) A small wooden box."}},
-				{Glosses: []string{"A container for letters."}},
-				{Glosses: []string{"A small shop selling sweets."}},
-			},
-			Translations: []kTranslation{{Code: "de", Word: "Briefkasten", Sense: "container for letters"}, {Code: "de", Word: "Laden", Sense: "small shop selling sweets"}},
-		}, []string{"Briefkasten", "Laden"}},
 		{"a table without a German or Croatian line neither wins nor blocks the move", kEntry{
 			Senses: []kSense{
 				{Glosses: []string{"One's male offspring."}},
@@ -501,20 +493,6 @@ func TestSenseOrder(t *testing.T) {
 			},
 			Translations: []kTranslation{{Code: "de", Word: "Sohn", Sense: "a male person in relation to his parents"}},
 		}, []string{"fils", "Sohn", "Adoptivsohn"}},
-		{"a label matched to a sense with only a French table stays there", kEntry{
-			Senses: []kSense{
-				{Glosses: []string{"A seller of fresh fish."}},
-				{Glosses: []string{"A fresh fish market stall."}, Translations: []kTranslation{{Code: "fr", Word: "étal"}}},
-			},
-			Translations: []kTranslation{{Code: "de", Word: "Stand", Sense: "fish market stall"}},
-		}, []string{"étal", "Stand"}},
-		{"a label that named no sense needs more than one common word", kEntry{
-			Senses: []kSense{
-				{Glosses: []string{"A seller of fresh fish."}},
-				{Glosses: []string{"A dog."}, Translations: []kTranslation{{Code: "de", Word: "Hund"}}},
-			},
-			Translations: []kTranslation{{Code: "de", Word: "Spieler", Sense: "(card games) fish who plays poorly"}},
-		}, []string{"Hund", "Spieler"}},
 		{"a Croatian line makes a sense's own table", kEntry{
 			Senses:       []kSense{{Glosses: []string{"A female child."}, Translations: []kTranslation{{Code: "sh", Word: "djevojčica"}}}, {Glosses: []string{"A young woman."}}},
 			Translations: []kTranslation{{Code: "de", Word: "Kind", Sense: "(informal) a colloquial child"}, {Code: "de", Word: "Mädchen", Sense: "young woman"}},
@@ -523,6 +501,14 @@ func TestSenseOrder(t *testing.T) {
 			Senses:       []kSense{{Glosses: []string{"A female child."}}, {Glosses: []string{"A young female adult."}, Translations: []kTranslation{{Code: "de", Word: "junge Frau"}}}},
 			Translations: []kTranslation{{Code: "de", Word: "Frau", Sense: "young female adult"}, {Code: "de", Word: "Mädchen", Sense: "female child"}},
 		}, []string{"Mädchen", "junge Frau", "Frau"}},
+		{"a label the match put at a later sense moves to the first", kEntry{
+			Senses: []kSense{
+				{Glosses: []string{"Of a green hue."}},
+				{Glosses: []string{"Having green as part of its colour; greenish."}},
+				{Glosses: []string{"(of fruit) Unripe."}, Translations: []kTranslation{{Code: "de", Word: "unreif"}}},
+			},
+			Translations: []kTranslation{{Code: "de", Word: "grün", Sense: "having green as its colour"}},
+		}, []string{"grün", "unreif"}},
 		{"a generic head noun is no shared word", kEntry{
 			Senses:       []kSense{{Glosses: []string{"A person who fishes."}}, {Glosses: []string{"(slang) A gullible person."}, Translations: []kTranslation{{Code: "de", Word: "Trottel"}}}},
 			Translations: []kTranslation{{Code: "de", Word: "Gimpel", Sense: "gullible person"}},

@@ -372,11 +372,10 @@ func (lx *lexicon) readGerman(e kEntry) {
 // The first sense (the first the words keep: firstPlainSense) is the everyday one and nearly always has a table. When
 // it has no German or Croatian table, neither its own nor a page-level one placed there, the page-level German or
 // Croatian table whose label shares the most words with its gloss (generic words such as "person" left out:
-// genericWords; the first in page order on a tie) moves there, so a rare meaning does not come first. It may come from
-// a sense that has a table of its own (one shared word is enough: son's "a male person in relation to his parents", matched to the
-// adopted son's sense) or have named no sense (two shared words or a third of the label's are needed: star's
-// "celestial body ... night sky"); a table at a sense without a German or Croatian table of its own is that
-// sense's and stays.
+// genericWords; the first in page order on a tie) moves there, wherever the label's match had put it, so a rare
+// meaning does not come first: son's "a male person in relation to his parents" (matched to the adopted son's sense),
+// star's "celestial body", green's "having green as its colour". Measured on the 3,000 most frequent words, this
+// gives the everyday meaning more often than leaving a label at the sense its match chose.
 func senseOrder(e kEntry) []kTranslation {
 	type placed struct{ i, score int }
 	at := make([][]kTranslation, len(e.Senses)+1)
@@ -405,17 +404,10 @@ func senseOrder(e kEntry) []kTranslation {
 				first = ""
 				break
 			}
-			// A label the match placed at a sense without a German or Croatian table of its own stays there: that table is the sense's.
-			if !wanted[l] || (si < len(e.Senses) && !hasWantedTable(e.Senses[si])) {
+			if !wanted[l] {
 				continue
 			}
-			words := tableLabelWords(l)
-			n := sharedWords(gloss, words)
-			// A label that named no sense needs two shared words or a third of its own.
-			if si == len(e.Senses) && n < 2 && 3*n < len(words) {
-				continue
-			}
-			if n > top {
+			if n := sharedWords(gloss, tableLabelWords(l)); n > top {
 				first, top = l, n
 			}
 		}
