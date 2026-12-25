@@ -83,7 +83,6 @@
 	"journal.followup.waiting": "仍在等待回答…",
 	"journal.followup.you": "你",
 	"journal.gate.empty": "请先写点内容",
-	"journal.gate.noKey": "请在“设置 → AI”中添加 API 密钥",
 	"journal.gate.tooLong": "请将日记缩短到 5,000 个字符以内再批改",
 	"journal.ideas.from": "生成于 {date}",
 	"journal.ideas.get": "获取灵感",

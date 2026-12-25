@@ -7,7 +7,7 @@ import { t } from '#lib/i18n/index.ts';
 import { formatNumber } from '#lib/i18n/format.ts';
 import { annotationKind } from '../review';
 import type { AiGate } from '../editorLogic';
-import { plainText } from '../editorLogic';
+import { AI_OFF, plainText } from '../editorLogic';
 import { textHash } from '../textHash';
 import type { Annotation } from '../types';
 import type { FollowupMessage, Followups, FollowupSource, Thread } from './types';
@@ -108,18 +108,17 @@ export function askableText(text: string): string {
 
 /**
  * askGate: whether Ask may be pressed, and why not. `available` is null while
- * the capabilities load.
+ * the capabilities load; false (no AI key) leaves Ask out (AI_OFF).
  */
 export function askGate(input: {
 	available: boolean | null;
-	banner: string | null;
 	text: string;
 	threadQuestions: number;
 	documentQuestions: number;
 	busy: boolean;
 }): AiGate {
 	if (input.available === null) return { enabled: false, hint: null, settingsLink: false };
-	if (!input.available) return { enabled: false, hint: input.banner ?? t('journal.gate.noKey'), settingsLink: true };
+	if (!input.available) return AI_OFF;
 	if (input.threadQuestions >= FOLLOWUP_LIMITS.questionsPerThread) {
 		return {
 			enabled: false,

@@ -44,10 +44,8 @@
 	let {
 		workspaceId,
 		studyLang,
-		aiAvailable,
-		aiBanner
-	}: { workspaceId: number; studyLang: string | undefined; aiAvailable: boolean | null; aiBanner: string | null } =
-		$props();
+		aiAvailable
+	}: { workspaceId: number; studyLang: string | undefined; aiAvailable: boolean | null } = $props();
 
 	const session = useSession();
 	const romanisation = useRomanisation();
@@ -196,63 +194,57 @@
 </script>
 
 <PageHead title={t('practice.translation.pageTitle')} back={practiceHref({ view: 'list' })} />
-{#if aiAvailable === false}
-	<p class="hint" role="note">
-		{aiBanner ?? t('journal.gate.noKey')}
-		<a href="/settings?tab=ai">{t('journal.openAiSettings')}</a>
-	</p>
-{/if}
-
-<section aria-labelledby="tr-source">
-	<h2 id="tr-source" class="visually-hidden">{t('practice.translation.chooseSource')}</h2>
-	<InlineChoice
-		label={t('practice.translation.from')}
-		bind:value={() => source, (v) => (source = v as PromptSource)}
-		options={sourceOptions}
-	/>
-	{#if source === 'ai'}
-		<InlineChoice label={t('practice.translation.level')} bind:value={level} options={levelOptions} />
-		<div class="generate">
-			<Button variant="plain" onclick={generate} disabled={generating || aiAvailable !== true}>
-				{generating ? t('practice.translation.generating') : t('practice.translation.generate')}
-			</Button>
-		</div>
-		<p class="muted">{t('practice.translation.aiNote')}</p>
-		{#if generateError}
-			<p role="alert">
-				{generateError.text}
-				{#if generateError.settingsLink}<a href="/settings?tab=ai">{t('journal.openAiSettings')}</a>{/if}
-			</p>
+<!-- Without AI (no key, or the switch off) nothing new can be checked: only the exercises made before show. -->
+{#if aiAvailable !== false}<section aria-labelledby="tr-source">
+		<h2 id="tr-source" class="visually-hidden">{t('practice.translation.chooseSource')}</h2>
+		<InlineChoice
+			label={t('practice.translation.from')}
+			bind:value={() => source, (v) => (source = v as PromptSource)}
+			options={sourceOptions}
+		/>
+		{#if source === 'ai'}
+			<InlineChoice label={t('practice.translation.level')} bind:value={level} options={levelOptions} />
+			<div class="generate">
+				<Button variant="plain" onclick={generate} disabled={generating || aiAvailable !== true}>
+					{generating ? t('practice.translation.generating') : t('practice.translation.generate')}
+				</Button>
+			</div>
+			<p class="muted">{t('practice.translation.aiNote')}</p>
+			{#if generateError}
+				<p role="alert">
+					{generateError.text}
+					{#if generateError.settingsLink}<a href="/settings?tab=ai">{t('journal.openAiSettings')}</a>{/if}
+				</p>
+			{/if}
 		{/if}
-	{/if}
-	{#if choices === null}
-		<Skeleton count={3} />
-	{:else if listError}
-		<p role="alert">{listError}</p>
-	{:else if choices.length === 0}
-		<p class="muted">
-			{source === 'tatoeba'
-				? t('practice.translation.noneTatoeba')
-				: source === 'course'
-					? t('practice.translation.noneCourse')
-					: t('practice.translation.noneAi')}
-		</p>
-	{:else}
-		<div class="choices" lang={choices[0]?.prompt.language || undefined}>
-			<RadioList
-				label={t('practice.translation.chooseSource')}
-				value={picked?.key ?? ''}
-				options={choices.map((c) => ({ value: c.key, label: c.prompt.text }))}
-				onchange={(key) => {
-					const c = choices?.find((x) => x.key === key);
-					if (c) pick(c);
-				}}
-			/>
-		</div>
-	{/if}
-</section>
+		{#if choices === null}
+			<Skeleton count={3} />
+		{:else if listError}
+			<p role="alert">{listError}</p>
+		{:else if choices.length === 0}
+			<p class="muted">
+				{source === 'tatoeba'
+					? t('practice.translation.noneTatoeba')
+					: source === 'course'
+						? t('practice.translation.noneCourse')
+						: t('practice.translation.noneAi')}
+			</p>
+		{:else}
+			<div class="choices" lang={choices[0]?.prompt.language || undefined}>
+				<RadioList
+					label={t('practice.translation.chooseSource')}
+					value={picked?.key ?? ''}
+					options={choices.map((c) => ({ value: c.key, label: c.prompt.text }))}
+					onchange={(key) => {
+						const c = choices?.find((x) => x.key === key);
+						if (c) pick(c);
+					}}
+				/>
+			</div>
+		{/if}
+	</section>{/if}
 
-{#if picked}
+{#if picked && aiAvailable !== false}
 	<form class="answer" onsubmit={send} aria-labelledby="tr-picked">
 		<SectionHeading id="tr-picked" text={t('practice.translation.translateThis')} />
 		<p class="prompt" lang={picked.prompt.language || undefined}>{picked.prompt.text}</p>
@@ -288,7 +280,7 @@
 
 <section aria-labelledby="tr-history">
 	<SectionHeading id="tr-history" text={t('practice.translation.history')} />
-	{#if again > 0}
+	{#if again > 0 && aiAvailable !== false}
 		<Row
 			href={practiceHref({ view: 'drill', drill: 'translation' })}
 			label={t('practice.translation.again')}
@@ -320,8 +312,7 @@
 	p {
 		overflow-wrap: anywhere;
 	}
-	.muted,
-	.hint {
+	.muted {
 		color: var(--readable-muted);
 		font-size: var(--font-size-label);
 	}

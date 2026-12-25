@@ -42,7 +42,7 @@
 	import { hidesRomanisation } from './followups/followups';
 	import { FollowupsState, type AskContext } from './followups/followupsState.svelte';
 	import EntrySharePanel from '#lib/journalshare/EntrySharePanel.svelte';
-	import { aiOn } from '#lib/features/index.ts';
+	import { aiReady } from '#lib/features/aiReady.svelte.ts';
 
 	const session = useSession();
 	const romanisation = useRomanisation();
@@ -52,14 +52,12 @@
 		entryId,
 		initialTitle,
 		aiAvailable,
-		aiBanner,
 		language
 	}: {
 		workspaceId: number;
 		entryId: string | null;
 		initialTitle: string;
 		aiAvailable: boolean | null;
-		aiBanner: string | null;
 		language: string;
 	} = $props();
 
@@ -119,15 +117,11 @@
 	let margin = $state<HTMLElement | null>(null);
 
 	const chars = $derived(codePoints(draft.text));
-	// The learner's AI switch (Settings → Features): off, no review or idea control shows; a review made before, and
+	// Without AI (the switch off or no AI key, aiReady) no review or idea control shows; a review made before, and
 	// the follow-up answers it got, stay readable (FollowupThread hides only its Ask).
-	const ai = $derived(aiOn(session.features.list));
-	const reviewGate = $derived(
-		aiButtonGate({ available: aiAvailable, banner: aiBanner, chars, forReview: true, off: !ai })
-	);
-	const ideasGate = $derived(
-		aiButtonGate({ available: aiAvailable, banner: aiBanner, chars, forReview: false, off: !ai })
-	);
+	const ai = $derived(aiReady(session));
+	const reviewGate = $derived(aiButtonGate({ available: aiAvailable, chars, forReview: true, off: !ai }));
+	const ideasGate = $derived(aiButtonGate({ available: aiAvailable, chars, forReview: false, off: !ai }));
 	const anchoring = $derived(review ? anchorAnnotations(draft.text, review.annotations, originals) : null);
 	const outdated = $derived(review ? isOutdated(draft.text, review) : false);
 	const correctionsList = $derived(review && anchoring ? corrections(review, anchoring) : []);
@@ -163,9 +157,7 @@
 		return () => state.dispose();
 	});
 	const askContext = $derived<AskContext | undefined>(
-		followups
-			? { state: followups, textOf: () => draft.text, available: aiAvailable, banner: aiBanner, providerNames }
-			: undefined
+		followups ? { state: followups, textOf: () => draft.text, available: aiAvailable, providerNames } : undefined
 	);
 
 	async function recordEvent(id: string): Promise<void> {
@@ -429,7 +421,6 @@
 					openId={openCorrectionId}
 					{followups}
 					available={aiAvailable}
-					banner={aiBanner}
 					{providerNames}
 					onopen={openCorrection}
 					onopensheet={() => {

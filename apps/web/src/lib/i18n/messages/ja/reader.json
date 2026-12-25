@@ -574,7 +574,6 @@
 	"reader.story.level": "難易度",
 	"reader.story.loadFailed": "カードを読み込めませんでした。",
 	"reader.story.loading": "カードを読み込んでいます…",
-	"reader.story.noAi": "ストーリーはAIプロバイダーが書きます。自分のキーを追加するか、管理者にサーバーのキーについて尋ねてください。",
 	"reader.story.pickMore": "{min}語以上選んでください。",
 	"reader.story.title": "復習する単語でストーリー",
 	"reader.story.tooFew": "ストーリーには復習したことのある単語が{min}語以上必要です。まずカードをいくつか学習してください。",

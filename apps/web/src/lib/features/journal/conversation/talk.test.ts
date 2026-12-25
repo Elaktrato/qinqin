@@ -103,7 +103,7 @@ describe('lastAnswer', () => {
 });
 
 describe('turnGate', () => {
-	const ready = { available: true, banner: null, opened: true, full: false, busy: false };
+	const ready = { available: true, opened: true, full: false, busy: false };
 	it('names the limit in the too-long hint', () => {
 		expect(turnGate({ ...ready, text: '字'.repeat(1001) }).hint).toBe('A message has at most 1,000 characters.');
 	});
@@ -122,11 +122,12 @@ describe('turnGate', () => {
 		});
 	});
 
-	it('says why the AI cannot answer and links the settings', () => {
-		expect(turnGate({ ...ready, text: 'x', available: false, banner: 'No key.' })).toEqual({
+	it('leaves the form out without an AI key: no hint, no settings link', () => {
+		expect(turnGate({ ...ready, text: 'x', available: false })).toEqual({
 			enabled: false,
-			hint: 'No key.',
-			settingsLink: true
+			hint: null,
+			settingsLink: false,
+			off: true
 		});
 		expect(turnGate({ ...ready, text: 'x', available: null }).enabled).toBe(false);
 	});

@@ -198,22 +198,24 @@ describe('AiExamples', () => {
 		expect(await screen.findByText('学习。', {}, { timeout: 8000 })).toBeTruthy();
 	}, 15000);
 
-	it('waits for the AI status before generating', async () => {
+	it('offers no Generate while the AI status is on its way', async () => {
 		vi.mocked(getExamples).mockResolvedValue({ drafts: [], defaultLevel: 'beginner', lastRequest: null });
 		vi.mocked(getAiStatus).mockImplementation(() => new Promise(() => {}));
 		mount([]);
-		const button = await screen.findByRole('button', { name: 'Generate examples' });
-		await fireEvent.click(button);
+		await screen.findByRole('heading', { name: 'AI examples' });
+		expect(screen.queryByRole('button', { name: 'Generate examples' })).toBeNull();
 		expect(generateExamples).not.toHaveBeenCalled();
 	});
 
-	it('points to Settings → AI without a key', async () => {
+	it('leaves Generate out without a key, with no hint or link to the settings', async () => {
 		vi.mocked(getExamples).mockResolvedValue({ drafts: [], defaultLevel: 'beginner', lastRequest: null });
 		vi.mocked(getAiStatus).mockResolvedValue({ available: false } as never);
 		mount([]);
-		const link = await screen.findByRole('link', { name: 'Open Settings → AI' });
-		expect(link.getAttribute('href')).toBe('/settings?tab=ai');
+		await screen.findByRole('heading', { name: 'AI examples' });
+		await waitFor(() => expect(getAiStatus).toHaveBeenCalled());
+		await Promise.resolve();
 		expect(screen.queryByRole('button', { name: 'Generate examples' })).toBeNull();
+		expect(screen.queryByRole('link')).toBeNull();
 	});
 
 	it('stays hidden for a word with enough examples and no drafts', async () => {

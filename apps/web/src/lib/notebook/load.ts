@@ -82,9 +82,12 @@ export async function loadNotebook(
 	workspace: Workspace,
 	now: Date = new Date()
 ): Promise<NotebookData> {
-	const history = await loadStudyHistory(session.study, workspace.id);
-	// With the learner's AI switch off the AI drills' mistakes are not asked again (their round needs the AI).
-	const ai = aiOn(session.features.list);
+	const [history, aiKey] = await Promise.all([
+		loadStudyHistory(session.study, workspace.id),
+		session.ai.whenSettled()
+	]);
+	// Without AI (the switch off or no AI key) the AI drills' mistakes are not asked again (their round needs the AI).
+	const ai = aiOn(session.features.list) && aiKey;
 	const items = withoutAiDrills(notebookItems(history), ai);
 	const named = new Set(drillsNamed(items));
 	const defs = availableDrills(workspace.language, deviceStorage()).filter((d) => named.has(d.id));

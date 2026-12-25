@@ -1,7 +1,7 @@
 // Settings → Features, Practice drills: each drill of the workspace's language as a switch over `practiceDrills`.
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { testContext, updateWorkspaces, type TestContext } from '#lib/testing/context.ts';
+import { setAi, testContext, updateWorkspaces, type TestContext } from '#lib/testing/context.ts';
 import type { Workspace } from '#lib/api/types.ts';
 import DrillSettings from './DrillSettings.svelte';
 
@@ -47,10 +47,18 @@ describe('Settings → Features, Practice drills', () => {
 	});
 
 	it("leaves out the AI drills while the learner's AI switch is off", () => {
+		setAi(ctx.session);
 		render(DrillSettings, { context: ctx.context });
 		expect(screen.getByRole('switch', { name: TRANSLATION })).toBeTruthy();
 		cleanup();
 		ctx.session.features.set({ list: [{ id: 'ai', enabled: false }], status: 'ready' });
+		render(DrillSettings, { context: ctx.context });
+		expect(screen.queryByRole('switch', { name: TRANSLATION })).toBeNull();
+		expect(screen.getByRole('switch', { name: 'Measure words' })).toBeTruthy();
+	});
+
+	it('leaves out the AI drills without an AI key', () => {
+		setAi(ctx.session, false);
 		render(DrillSettings, { context: ctx.context });
 		expect(screen.queryByRole('switch', { name: TRANSLATION })).toBeNull();
 		expect(screen.getByRole('switch', { name: 'Measure words' })).toBeTruthy();

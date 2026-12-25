@@ -54,10 +54,8 @@
 		workspaceId,
 		id,
 		studyLang,
-		aiAvailable,
-		aiBanner
-	}: { workspaceId: number; id: string; studyLang: string; aiAvailable: boolean | null; aiBanner: string | null } =
-		$props();
+		aiAvailable
+	}: { workspaceId: number; id: string; studyLang: string; aiAvailable: boolean | null } = $props();
 
 	const ws = untrack(() => workspaceId);
 	const aborter = new AbortController();
@@ -128,13 +126,10 @@
 		state: followups,
 		textOf: messageTextOf,
 		available: aiAvailable,
-		banner: aiBanner,
 		providerNames: names
 	});
 	const full = $derived(isFull(messages));
-	const gate = $derived(
-		turnGate({ available: aiAvailable, banner: aiBanner, opened: messages.length > 0, full, busy, text })
-	);
+	const gate = $derived(turnGate({ available: aiAvailable, opened: messages.length > 0, full, busy, text }));
 	const answer = $derived(lastAnswer(messages));
 	const answerLine = $derived(
 		answer
@@ -388,7 +383,9 @@
 				</Button>
 			{/if}
 
-			{#if messages.length === 0}
+			{#if gate.off}
+				<!-- Without an AI key the conversation stays readable and can be saved; nothing more is sent. -->
+			{:else if messages.length === 0}
 				<Button
 					variant="primary"
 					wide
@@ -433,10 +430,7 @@
 				/>
 			{/if}
 			{#if gate.hint}
-				<p class="hint" id="turn-hint">
-					{gate.hint}
-					{#if gate.settingsLink}<a href="/settings?tab=ai">{t('journal.openAiSettings')}</a>{/if}
-				</p>
+				<p class="hint" id="turn-hint">{gate.hint}</p>
 			{/if}
 			<div class="live" aria-live="polite">{live}</div>
 			{#if failure}

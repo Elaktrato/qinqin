@@ -556,7 +556,6 @@
 	"reader.story.level": "Razina",
 	"reader.story.loadFailed": "Nije moguće učitati tvoje kartice.",
 	"reader.story.loading": "Učitavanje tvojih kartica…",
-	"reader.story.noAi": "Priče piše pružatelj AI usluge. Dodaj vlastiti ključ ili zatraži ključ poslužitelja od administracije.",
 	"reader.story.pickMore": "Odaberi barem ovoliko riječi: {min}.",
 	"reader.story.title": "Priča od tvojih riječi",
 	"reader.story.tooFew": "Za priču je potrebno barem ovoliko već ponovljenih riječi: {min}. Najprije nauči nekoliko kartica.",

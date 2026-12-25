@@ -83,7 +83,6 @@
 	"journal.followup.waiting": "Masih menunggu jawapan…",
 	"journal.followup.you": "Anda",
 	"journal.gate.empty": "Tulis sesuatu dahulu",
-	"journal.gate.noKey": "Tambah kunci API dalam Tetapan → AI",
 	"journal.gate.tooLong": "Pendekkan entri kepada 5,000 aksara untuk mengulasnya",
 	"journal.ideas.from": "Daripada {date}",
 	"journal.ideas.get": "Dapatkan idea",

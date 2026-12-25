@@ -2,17 +2,15 @@
 	// The exam report (#659): the estimated result first, then where points went (part scores, question types), what
 	// to do about it (an AI tutor's note when AI is set up, words to add, grammar to repeat), every missed question
 	// with the right answer and why, and the way to print it or save it as a PDF. Reopened from the reports list.
-	import { getAiStatus } from '#lib/api/ai.ts';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { useSession } from '#lib/context/context.ts';
-	import { aiOn } from '#lib/features/index.ts';
+	import { aiReady } from '#lib/features/aiReady.svelte.ts';
 	import { addCard } from '#lib/features/flashcards/commands/cards.ts';
 	import { getStudyData } from '#lib/studycore/data.ts';
 	import { listGrammar } from '#lib/features/grammar/api.ts';
 	import { grammarHref } from '#lib/features/grammar/route.ts';
 	import { getLanguage, t } from '#lib/i18n/index.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
-	import { settingsHref } from '#lib/settings/tabs.ts';
 	import {
 		BarRow,
 		Button,
@@ -22,7 +20,6 @@
 		ResultHead,
 		Row,
 		Section,
-		StateNote,
 		Tag,
 		WordRow
 	} from '#lib/ui/index.ts';
@@ -182,16 +179,9 @@
 		shownWords.flatMap(({ entry }) => (entry === null || carded.has(entry.id) ? [] : [entry.id]))
 	);
 
-	// The tutor: with AI set up and switched on, one call writes the note; it is kept as an `exam.note` event.
-	let aiAvailable = $state(false);
-	$effect(() => {
-		if (paper) return;
-		getAiStatus().then(
-			(st) => (aiAvailable = st.available),
-			() => (aiAvailable = false)
-		);
-	});
-	const aiSwitch = $derived(aiOn(session.features.list));
+	// The tutor: with AI (the switch on and a key, aiReady), one call writes the note; it is kept as an `exam.note`
+	// event. A note written earlier stays without AI; without one the section is left out.
+	const ai = $derived(!paper && aiReady(session));
 	let writing = $state(false);
 	let tutorError = $state('');
 	async function askTutor() {
@@ -327,7 +317,7 @@
 		{/each}
 	</Section>
 
-	{#if note !== null || !paper}
+	{#if note !== null || ai}
 		<Section title={t('practice.exam.report.tutor')}>
 			{#snippet actions()}<span class="ai-mark">
 					<Icon name="ai" size="s" />
@@ -339,24 +329,13 @@
 						{#each note.text.split('\n\n') as para, i (i)}<p>{para}</p>{/each}
 						<p class="small">{t('practice.exam.report.tutorBy', { model: note.model })}</p>
 					</div>
-				{:else if aiAvailable && aiSwitch}
+				{:else}
 					<p class="small">{t('practice.exam.report.tutorIntro')}</p>
 					<div class="ask">
 						<Button busy={writing} onclick={() => void askTutor()}>
 							{writing ? t('practice.exam.report.tutorWriting') : t('practice.exam.report.tutorAsk')}
 						</Button>
 					</div>
-				{:else if aiSwitch}
-					<StateNote
-						kind="off"
-						layout="inline"
-						icon="ai"
-						title={t('practice.exam.report.tutorOffTitle')}
-						text={t('practice.exam.report.tutorOff')}
-						action={{ label: t('practice.exam.report.tutorSetUp'), href: settingsHref('ai') }}
-					/>
-				{:else}
-					<p class="small">{t('practice.exam.report.tutorSwitchedOff')}</p>
 				{/if}
 			</div>
 			{#if tutorError}<p class="error" role="alert">{tutorError}</p>{/if}

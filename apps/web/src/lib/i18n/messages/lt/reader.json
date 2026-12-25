@@ -574,7 +574,6 @@
 	"reader.story.level": "Lygis",
 	"reader.story.loadFailed": "Nepavyko nuskaityti jūsų kortelių.",
 	"reader.story.loading": "Skaitomos jūsų kortelės…",
-	"reader.story.noAi": "Pasakojimus rašo DI paslaugų teikėjas. Pridėkite savo raktą arba paprašykite administratoriaus serverio rakto.",
 	"reader.story.pickMore": "Pasirinkite daugiau žodžių (bent {min}).",
 	"reader.story.title": "Pasakojimas iš jūsų žodžių",
 	"reader.story.tooFew": "Pasakojimui reikia kartotų žodžių (bent {min}). Pirmiausia pasimokykite kelių kortelių.",

@@ -10,7 +10,7 @@
 	import { deviceStorage } from './applies';
 	import { availableDrills } from './drills';
 	import { AI_DRILLS, shownDrills } from './drillSwitches';
-	import { aiOn } from '#lib/features/index.ts';
+	import { aiReady } from '#lib/features/aiReady.svelte.ts';
 	import { loadPractice, type PracticeData } from './load';
 	import { drillSummary, roundOf, weakestRound } from './overview';
 	import PracticeList from './PracticeList.svelte';
@@ -28,8 +28,8 @@
 	const workspace = $derived(session.workspaces.current);
 	// The drills of the language, and the ones the workspace does not hide (`practiceDrills`, drillSwitches.ts): a
 	// hidden one is neither listed nor asked in the weakest round, but its own address (the mistake notebook's link)
-	// still opens its round. With the AI switch off the AI drills are not there at all, address included.
-	const ai = $derived(aiOn(session.features.list));
+	// still opens its round. Without AI (the switch off or no AI key) the AI drills are not there at all, address included.
+	const ai = $derived(aiReady(session));
 	const every = $derived(
 		workspace === null
 			? []

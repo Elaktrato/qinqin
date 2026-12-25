@@ -35,15 +35,13 @@
 		exercise,
 		studyLang,
 		explanationLang,
-		aiAvailable,
-		aiBanner
+		aiAvailable
 	}: {
 		workspaceId: number;
 		exercise: Exercise;
 		studyLang: string | undefined;
 		explanationLang: string;
 		aiAvailable: boolean | null;
-		aiBanner: string | null;
 	} = $props();
 
 	const session = useSession();
@@ -142,7 +140,6 @@
 						kind={a.kind}
 						currentText={exercise.answer}
 						available={aiAvailable}
-						banner={aiBanner}
 						providerNames={names}
 						studyLang={studyLang ?? ''}
 						{explanationLang}
@@ -159,7 +156,6 @@
 		kind={null}
 		currentText={exercise.answer}
 		available={aiAvailable}
-		banner={aiBanner}
 		providerNames={names}
 		studyLang={studyLang ?? ''}
 		{explanationLang}
@@ -188,9 +184,11 @@
 </section>
 
 <div class="actions">
-	<Button variant="primary" wide href={practiceHref({ view: 'translate' })}>
-		{t('practice.translation.another')}
-	</Button>
+	{#if aiAvailable !== false}
+		<Button variant="primary" wide href={practiceHref({ view: 'translate' })}>
+			{t('practice.translation.another')}
+		</Button>
+	{/if}
 	<Button variant="plain" tone="danger" onclick={remove} disabled={deleting}>
 		{t('practice.translation.delete')}
 	</Button>

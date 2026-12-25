@@ -5,7 +5,7 @@
 	// pages' text goes to the panel's usual check step (onready). The PDF stays on the device (pdfImportFlow).
 	import { onDestroy, onMount } from 'svelte';
 	import { useApp } from '#lib/context/context.ts';
-	import { aiOn } from '#lib/features/index.ts';
+	import { aiReady } from '#lib/features/aiReady.svelte.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { languageLabel } from '#lib/languages/index.ts';
 	import {
@@ -49,8 +49,8 @@
 	});
 
 	let engine = $state<Engine>('offline');
-	// With the learner's AI switch off (Settings → Features) the pages are read offline only.
-	const ai = $derived(aiOn(app.session?.features.list ?? []));
+	// Without AI (the switch off or no AI key, aiReady) the pages are read offline only.
+	const ai = $derived(aiReady(app.session));
 	$effect(() => {
 		if (!ai) engine = 'offline';
 	});

@@ -10,6 +10,8 @@ import { EventLog } from '#lib/events/index.ts';
 import { LookupsState } from '../lookups/state';
 import { FeatureSwitches } from '../features/switches.svelte';
 import { aiOn } from '../features/index.ts';
+import { AiAvailability } from '../features/aiReady.svelte.ts';
+import { getAiStatus } from '../api/ai.ts';
 import { Permissions } from '../groups/permissions.svelte';
 import { loadWorkspaceOrder, saveWorkspaceOrder } from '../workspace/order';
 import { StudyDays } from '../time/studyDays';
@@ -90,6 +92,8 @@ export class Session {
 	readonly features: FeatureSwitches;
 	/** What the caller's groups allow (#319): pages hide the rest; the server enforces it. */
 	readonly permissions: Permissions;
+	/** Whether the person has an AI key (their own or the server's): AI-powered controls show only then (aiReady). */
+	readonly ai: AiAvailability;
 	/** Event posting and the short-lived log cache of the widgets. */
 	readonly events: EventLog;
 	/** The learner's zone history and the StudyDay of now. */
@@ -153,6 +157,8 @@ export class Session {
 		this.onDispose(() => this.inbox.dispose());
 		this.warnings = new Warnings({ api, alive: () => this.alive });
 		this.permissions = new Permissions({ api, alive: () => this.alive });
+		this.ai = new AiAvailability({ status: () => getAiStatus(), alive: () => this.alive });
+		this.onDispose(this.ai.watch(deps.window));
 		// The interface language is the page catalogue's (a change of language reloads the page, record 0009).
 		this.dictionaries = new InstalledDictionaries({ api, alive: () => this.alive, language: getLanguage });
 		this.zone = new StudyDays({ local });
@@ -261,7 +267,8 @@ export class Session {
 		this.speakingStrictness = new SpeakingStrictness({ local, user: () => this.#user });
 		this.aiVoice = new AiVoice({
 			settings: () => this.workspaces.current?.settings,
-			allowed: () => aiOn(this.features.list),
+			// A key known to be missing keeps the AI voice silent; before the status is in, it may try.
+			allowed: () => aiOn(this.features.list) && !this.ai.unavailable,
 			clips: this.caches.clips,
 			notify: (device) =>
 				this.notices.show(

@@ -96,7 +96,7 @@
 
 <!-- #362 part 2 (JournalEditor board "Ideas"): the section heading with Get ideas as its quiet action, each idea its
      title, prompt and the words to try as one line, and Start an entry as quiet text. Not shown at all while the
-     learner's AI switch is off (gate.off). -->
+     learner has no AI: the switch off or no AI key (gate.off). -->
 {#if !gate.off}<section class="ideas" aria-labelledby="ideas-heading">
 		<SectionHeading id="ideas-heading" text={title}>
 			{#snippet actions()}
@@ -111,10 +111,7 @@
 			{/snippet}
 		</SectionHeading>
 		{#if gate.hint}
-			<p id={hintId} class="hint">
-				{gate.hint}{#if gate.settingsLink}
-					{' '}<a href="/settings?tab=ai">{t('journal.openAiSettings')}</a>{/if}
-			</p>
+			<p id={hintId} class="hint">{gate.hint}</p>
 		{/if}
 		<div class="live" aria-live="polite">{status}</div>
 		{#if failure}

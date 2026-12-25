@@ -7,9 +7,8 @@
 	//
 	// API: <ComprehensionCheck language text textLang workspaceId />
 	import { tick } from 'svelte';
-	import { getAiStatus } from '#lib/api/ai.ts';
 	import { useSession } from '#lib/context/context.ts';
-	import { aiOn } from '#lib/features/index.ts';
+	import { aiReady } from '#lib/features/aiReady.svelte.ts';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import {
 		askQuestions,
@@ -31,11 +30,9 @@
 		workspaceId
 	}: { language: string; text: string; textLang: string; workspaceId: number | null } = $props();
 
-	/** Whether the learner can use their AI key here: the section shows only then (nothing happens without a key). */
+	/** The AI switch is on and the learner has an AI key: the section shows only then (aiReady). */
 	const session = useSession();
-	let available = $state(false);
-	// The learner's AI switch (Settings → Features): off, the check is not offered at all.
-	const ai = $derived(aiOn(session.features.list));
+	const ai = $derived(aiReady(session));
 	let level = $state<ExampleLevel>('beginner');
 	/** The explanation language the questions were asked in: their translations and the verdicts are written in it. */
 	let explanationLang = $state('en');
@@ -66,13 +63,6 @@
 			: []
 	);
 	const score = $derived(scoreOf(results));
-
-	$effect(() => {
-		getAiStatus().then(
-			(s) => (available = s.available),
-			() => (available = false) // signed out, offline or an old server: hidden
-		);
-	});
 
 	/** The workspace's journal explanation language, read when the learner asks (English without one or on failure). */
 	async function explanationLanguageNow(): Promise<string> {
@@ -128,7 +118,7 @@
 	}
 </script>
 
-{#if available && ai}<section class="comprehension" aria-labelledby="comprehension-title" bind:this={section}>
+{#if ai}<section class="comprehension" aria-labelledby="comprehension-title" bind:this={section}>
 		<h3 id="comprehension-title">{t('reader.comprehension.title')}</h3>
 		{#if set === null}
 			<p class="hint">{t('reader.comprehension.intro')}</p>

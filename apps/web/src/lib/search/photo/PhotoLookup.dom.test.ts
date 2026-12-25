@@ -4,7 +4,7 @@
 import { fireEvent, render, screen } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { t } from '#lib/i18n/index.ts';
-import { testContext } from '#lib/testing/context.ts';
+import { setAi, testContext } from '#lib/testing/context.ts';
 import PhotoLookup from './PhotoLookup.svelte';
 
 const caps = {
@@ -66,6 +66,7 @@ describe('PhotoLookup', () => {
 			vi.fn(async () => new Response(body, { status: 200 }))
 		);
 		const ctx = testContext();
+		setAi(ctx.session, false);
 		render(PhotoLookup, { props: { workspaceId: 3, language: 'ja' }, context: ctx.context });
 		await vi.waitFor(() => expect(fetch).toHaveBeenCalledTimes(1));
 		await Promise.resolve();

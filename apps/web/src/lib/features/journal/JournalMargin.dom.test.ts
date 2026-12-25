@@ -121,8 +121,8 @@ describe('JournalMargin (#103)', () => {
 		expect(screen.getByRole('heading', { name: 'Ideas for today' })).toBeTruthy();
 	});
 
-	it('with AI off on the server, Get ideas is disabled and described by the banner and the settings link', () => {
-		const off: AiGate = { enabled: false, hint: 'AI features are off on this server.', settingsLink: true };
+	it('a disabled Get ideas is described by the gate hint, with no link to the settings', () => {
+		const off: AiGate = { enabled: false, hint: 'Write something first', settingsLink: false };
 		render(JournalMargin, {
 			props: { mode: 'ideas', corrections: [], openId: null, onopen: vi.fn(), ...ideas, gate: off },
 			context: ctx.context
@@ -130,8 +130,8 @@ describe('JournalMargin (#103)', () => {
 		const get = screen.getByRole('button', { name: 'Get ideas' }) as HTMLButtonElement;
 		expect(get.disabled).toBe(true);
 		const hint = document.getElementById(get.getAttribute('aria-describedby') ?? '');
-		expect(hint?.textContent).toContain('AI features are off on this server.');
-		expect(screen.getByRole('link', { name: 'Open Settings → AI' }).getAttribute('href')).toBe('/settings?tab=ai');
+		expect(hint?.textContent).toContain('Write something first');
+		expect(screen.queryByRole('link', { name: 'Open Settings → AI' })).toBeNull();
 	});
 
 	it('with follow-ups (#298): the open correction shows its thread; a marked mistake leaves the count and reads Not a mistake', async () => {
@@ -147,7 +147,7 @@ describe('JournalMargin (#103)', () => {
 			'e1'
 		);
 		state.set({ source: 'entry', sourceId: 'e1', reviewAt: 'r', threads: [], notMistakes: ['a'], updatedAt: 'u' });
-		const ask = { state, textOf: () => 'text', available: true, banner: null, providerNames: null };
+		const ask = { state, textOf: () => 'text', available: true, providerNames: null };
 		render(JournalMargin, {
 			props: { mode: 'corrections', corrections: list, openId: 'a', onopen: vi.fn(), ...ideas, ask },
 			context: ctx.context

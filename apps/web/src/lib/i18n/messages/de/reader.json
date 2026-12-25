@@ -574,7 +574,6 @@
 	"reader.story.level": "Niveau",
 	"reader.story.loadFailed": "Deine Karten konnten nicht gelesen werden.",
 	"reader.story.loading": "Deine Karten werden gelesen…",
-	"reader.story.noAi": "Geschichten schreibt ein KI-Anbieter. Hinterlege deinen eigenen Schlüssel oder frage deine Administration nach dem des Servers.",
 	"reader.story.pickMore": "Wähle mindestens {min} Wörter.",
 	"reader.story.title": "Eine Geschichte aus deinen Wörtern",
 	"reader.story.tooFew": "Eine Geschichte braucht mindestens {min} Wörter, die du schon wiederholt hast. Lerne zuerst ein paar Karten.",

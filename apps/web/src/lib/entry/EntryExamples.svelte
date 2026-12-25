@@ -6,7 +6,7 @@
 	import { Button } from '#lib/ui/index.ts';
 	import AiExamples from './examples/AiExamples.svelte';
 	import { useSession } from '#lib/context/context.ts';
-	import { aiOn } from '#lib/features/index.ts';
+	import { aiReady } from '#lib/features/aiReady.svelte.ts';
 	import ExampleActions from './examples/ExampleActions.svelte';
 	import { aiLabel } from './examples/examples';
 	import type { EntrySentences } from './entrySentences.svelte';
@@ -52,7 +52,7 @@
 		{sentenceActions.exampleError}
 	</p>{/if}
 <!-- The AI examples are not offered while the learner's AI switch is off (Settings → Features). -->
-{#if aiOn(session.features.list)}{#key entry.id}<AiExamples {entry} onkept={sentenceActions.add} />{/key}{/if}
+{#if aiReady(session)}{#key entry.id}<AiExamples {entry} onkept={sentenceActions.add} />{/key}{/if}
 
 <style>
 	.example-error {

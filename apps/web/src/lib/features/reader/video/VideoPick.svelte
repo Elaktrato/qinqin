@@ -14,6 +14,8 @@
 	import { Button, RadioList } from '#lib/ui/index.ts';
 	import { apiErrorMessage } from '../errors';
 	import AutoSubtitles from './AutoSubtitles.svelte';
+	import { existingApp } from '#lib/context/context.ts';
+	import { aiReady } from '#lib/features/aiReady.svelte.ts';
 	import { SUBTITLE_ACCEPT, durationOf, formatClock, videoProblem } from './video';
 	import { probeDuration, sha256Hex } from './videoFile';
 
@@ -35,6 +37,9 @@
 	let subtitles = $state.raw<File | null>(null);
 	/** Where the subtitles come from: a file the learner has, or written automatically. */
 	let from = $state<'file' | 'auto'>('file');
+	// Writing the subtitles is the AI's (the learner's speech recogniser): offered only with AI (aiReady).
+	const app = existingApp();
+	const auto = $derived(aiReady(app?.session));
 	let busy = $state(false);
 	let error = $state('');
 	let probeSeq = 0;
@@ -143,19 +148,21 @@
 		</p>
 	</div>
 
-	<div class="files">
-		<h2 class="label">{t('reader.video.subtitles')}</h2>
-		<RadioList
-			label={t('reader.video.subtitles')}
-			bind:value={from}
-			options={[
-				{ value: 'file', label: t('reader.video.auto.fromFile') },
-				{ value: 'auto', label: t('reader.video.auto.write') }
-			]}
-		/>
-	</div>
+	{#if auto}
+		<div class="files">
+			<h2 class="label">{t('reader.video.subtitles')}</h2>
+			<RadioList
+				label={t('reader.video.subtitles')}
+				bind:value={from}
+				options={[
+					{ value: 'file', label: t('reader.video.auto.fromFile') },
+					{ value: 'auto', label: t('reader.video.auto.write') }
+				]}
+			/>
+		</div>
+	{/if}
 
-	{#if from === 'auto'}
+	{#if from === 'auto' && auto}
 		<AutoSubtitles {workspaceId} {language} {video} {length} {probing} open={openAuto} />
 	{:else}
 		<div class="files">

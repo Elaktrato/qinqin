@@ -1,4 +1,4 @@
-import { testContext, type TestContext } from '#lib/testing/context.ts';
+import { setAi, testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { JournalEntry, Review } from './types';
@@ -58,6 +58,7 @@ function renderColumn(over: Record<string, unknown> = {}) {
 describe('EntriesColumn in the JournalList look (#362)', () => {
 	it("opens with Ideas for today and the one primary, Write today's entry; then Talk it through and From a photo", async () => {
 		const onideas = vi.fn();
+		setAi(ctx.session);
 		renderColumn({ onideas });
 		// One ideas place: no extra section heading over the link (it said "Today's idea" beside "Ideas for today").
 		expect(screen.queryByRole('heading')).toBeNull();
@@ -77,6 +78,13 @@ describe('EntriesColumn in the JournalList look (#362)', () => {
 		renderColumn();
 		expect(screen.queryByRole('link', { name: /Talk it through/ })).toBeNull();
 		expect(screen.getByRole('link', { name: /From a photo of a page/ })).toBeTruthy();
+	});
+
+	it('has no Talk it through without an AI key, and no hint pointing to the settings', () => {
+		setAi(ctx.session, false);
+		renderColumn();
+		expect(screen.queryByRole('link', { name: /Talk it through/ })).toBeNull();
+		expect(document.querySelector('a[href="/settings?tab=ai"]')).toBeNull();
 	});
 
 	it('the ideas link is phone-only (the margin holds the ideas from 45rem) and absent without onideas', () => {

@@ -574,7 +574,6 @@
 	"reader.story.level": "수준",
 	"reader.story.loadFailed": "카드를 읽을 수 없어요.",
 	"reader.story.loading": "카드를 읽는 중…",
-	"reader.story.noAi": "이야기는 AI 제공업체가 써요. 내 키를 추가하거나 관리자에게 서버 키를 요청하세요.",
 	"reader.story.pickMore": "단어를 {min}개 이상 고르세요.",
 	"reader.story.title": "내 단어로 만든 이야기",
 	"reader.story.tooFew": "이야기를 쓰려면 복습한 단어가 {min}개 이상 필요해요. 먼저 카드를 몇 장 학습하세요.",

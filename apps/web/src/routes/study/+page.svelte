@@ -11,7 +11,7 @@
 	import { useApp, useSession } from '#lib/context/context.ts';
 	import { createSetupPlanner } from '#lib/features/flashcards/setup/setupPlanner.svelte.ts';
 	import { availableDrillIds, deviceStorage } from '#lib/features/practice/applies.ts';
-	import { aiOn } from '#lib/features/index.ts';
+	import { aiReady } from '#lib/features/aiReady.svelte.ts';
 	import { hiddenDrills } from '#lib/features/practice/drillSwitches.ts';
 	import { frameSections, membersOf, STUDY_ID } from '#lib/frame/sections.ts';
 	import { drillsDue, studyAllSub, studyTiles } from '#lib/home/studyHub.ts';
@@ -45,8 +45,8 @@
 	$effect(() => {
 		const ws = session.workspaces.current;
 		void changes;
-		// Read here, not in the answer below, so the effect runs again when the switches load or the AI switch changes.
-		const ai = aiOn(session.features.list);
+		// Read here, not in the answer below, so the effect runs again when the switches or the AI status change.
+		const ai = aiReady(session);
 		const mine = ++seq;
 		if (ws === null) {
 			drills = null;
@@ -58,8 +58,8 @@
 				if (mine !== seq) return;
 				const now = Date.now();
 				const ctx = contextForData(session.zone, history, ws.id, now);
-				// The drills the workspace hides (Setup's goals, Settings → Features) and the AI drills while the AI switch
-				// is off are not counted: Practice never asks them.
+				// The drills the workspace hides (Setup's goals, Settings → Features) and the AI drills without AI (the
+				// switch off or no AI key) are not counted: Practice never asks them.
 				const hidden = hiddenDrills(ws.settings, ai);
 				const ids = availableDrillIds(ws.language, deviceStorage()).filter((id) => !hidden.has(id));
 				drills = drillsDue(drillStates(history.drillAnswers ?? [], ctx.clock), now, ids);

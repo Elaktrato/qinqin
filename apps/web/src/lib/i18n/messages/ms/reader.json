@@ -574,7 +574,6 @@
 	"reader.story.level": "Tahap",
 	"reader.story.loadFailed": "Kad anda tidak dapat dibaca.",
 	"reader.story.loading": "Membaca kad anda…",
-	"reader.story.noAi": "Cerita ditulis oleh penyedia AI. Tambah kunci anda sendiri, atau minta kunci pelayan daripada pentadbir anda.",
 	"reader.story.pickMore": "Pilih sekurang-kurangnya {min} perkataan.",
 	"reader.story.title": "Cerita daripada perkataan anda",
 	"reader.story.tooFew": "Cerita memerlukan sekurang-kurangnya {min} perkataan yang telah anda ulang kaji. Belajar beberapa kad dahulu.",

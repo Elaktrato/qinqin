@@ -4,8 +4,6 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { onMount } from 'svelte';
-	import { getAiStatus } from '#lib/api/ai.ts';
-	import { aiBanner as bannerOf } from '#lib/settings/aiSettingsView.ts';
 	import { aiButtonGate, entryTitle } from './editorLogic';
 	import EntryEditor from './EntryEditor.svelte';
 	import EntriesColumn from './EntriesColumn.svelte';
@@ -24,6 +22,7 @@
 	import type { Capabilities } from './types';
 	import { useSession } from '#lib/context/context.ts';
 	import { AI_ID, aiOn } from '#lib/features/index.ts';
+	import { aiReady } from '#lib/features/aiReady.svelte.ts';
 	import FeatureGate from '#lib/features/FeatureGate.svelte';
 	const session = useSession();
 
@@ -37,12 +36,15 @@
 	let capError = $state(false);
 
 	const aiAvailable = $derived(capabilities ? capabilities.ai.available : capError ? false : null);
-	const aiBanner = $derived(capabilities ? bannerOf(capabilities.ai) : null);
-	// The learner's AI switch (Settings → Features): off, no ideas, no Talk and no AI photo reading.
-	const ai = $derived(aiOn(session.features.list));
-	const ideasGate = $derived(
-		aiButtonGate({ available: aiAvailable, banner: aiBanner, chars: 1, forReview: false, off: !ai })
-	);
+	// Without AI (the switch off or no AI key, aiReady): no ideas, no Talk and no AI photo reading.
+	const ai = $derived(aiReady(session));
+	const ideasGate = $derived(aiButtonGate({ available: aiAvailable, chars: 1, forReview: false, off: !ai }));
+
+	// Talk needs AI: with the switch on but no AI key (FeatureGate covers the switch) the address goes to the list.
+	$effect(() => {
+		if (route.view === 'talk' && aiOn(session.features.list) && session.ai.unavailable)
+			void goto(journalHref({ view: 'list' }), { replaceState: true });
+	});
 
 	let seq = 0;
 	$effect(() => {
@@ -55,17 +57,14 @@
 			.then((c) => {
 				if (mine === seq) capabilities = c;
 			})
-			.catch(() =>
-				getAiStatus().then(
-					(ai) => {
-						if (mine === seq)
-							capabilities = { ai, ocr: { available: false, languageReady: false, language: '' } };
-					},
-					() => {
-						if (mine === seq) capError = true;
-					}
-				)
-			);
+			.catch(async () => {
+				// The session's AI status stands in (no offline reader then); without one the AI counts as unavailable.
+				await session.ai.whenSettled();
+				const ai = session.ai.status;
+				if (mine !== seq) return;
+				if (ai === null) capError = true;
+				else capabilities = { ai, ocr: { available: false, languageReady: false, language: '' } };
+			});
 	});
 
 	// The language the ideas' prompts are written in (the journal settings; with none stored, the interface language).
@@ -156,7 +155,6 @@
 					id={route.id}
 					studyLang={studyLang(workspace.language) ?? workspace.language}
 					{aiAvailable}
-					{aiBanner}
 				/>
 			{/key}
 		</FeatureGate>
@@ -185,7 +183,6 @@
 					entryId={route.view === 'entry' ? route.id : null}
 					initialTitle={route.view === 'new' ? newTitle : ''}
 					{aiAvailable}
-					{aiBanner}
 					language={workspace.language}
 				/>
 			{/key}

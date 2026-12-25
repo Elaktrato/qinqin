@@ -13,7 +13,7 @@
 	import { answeredBy } from '../answeredBy';
 	import { askGate, isOlder } from './followups';
 	import { existingApp } from '#lib/context/context.ts';
-	import { aiOn } from '#lib/features/index.ts';
+	import { aiReady } from '#lib/features/aiReady.svelte.ts';
 	import type { FollowupsState } from './followupsState.svelte';
 
 	let {
@@ -22,7 +22,6 @@
 		kind,
 		currentText,
 		available,
-		banner,
 		providerNames,
 		explanationLang,
 		heading
@@ -35,7 +34,6 @@
 		/** The text the answers are compared with (the entry's text now, or the learner message). */
 		currentText: string;
 		available: boolean | null;
-		banner: string | null;
 		providerNames?: Map<string, string> | null;
 		studyLang: string;
 		explanationLang: string;
@@ -53,17 +51,16 @@
 	const gate = $derived(
 		askGate({
 			available,
-			banner,
 			text: fu.drafts[annotationId] ?? '',
 			threadQuestions: fu.threadQuestions(annotationId),
 			documentQuestions: fu.documentQuestions(),
 			busy
 		})
 	);
-	// The learner's AI switch (Settings → Features): off, the answers already given stay readable but nothing more
-	// can be asked, and a thread with nothing in it is not shown at all.
+	// Without AI (the switch off or no AI key, aiReady) the answers already given stay readable but nothing more can
+	// be asked, and a thread with nothing in it is not shown at all.
 	const app = existingApp();
-	const ai = $derived(aiOn(app?.session?.features.list ?? []));
+	const ai = $derived(aiReady(app?.session));
 	const shown = $derived(ai || thread.messages.length > 0 || marked);
 	let field = $state<HTMLInputElement | HTMLTextAreaElement>();
 
@@ -190,10 +187,7 @@
 			</div>
 		{/if}
 		{#if ai && gate.hint && (open || !gate.enabled)}
-			<p class="hint" id={`${base}-hint`}>
-				{gate.hint}
-				{#if gate.settingsLink}<a href="/settings?tab=ai">{t('journal.openAiSettings')}</a>{/if}
-			</p>
+			<p class="hint" id={`${base}-hint`}>{gate.hint}</p>
 		{/if}
 		<div class="visually-hidden" aria-live="polite">{fu.lastAsked === annotationId ? fu.live : ''}</div>
 		{#if error}

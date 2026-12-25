@@ -16,7 +16,7 @@
 	import { journalHref } from './route';
 	import type { JournalEntry } from './types';
 	import { useSession } from '#lib/context/context.ts';
-	import { aiOn } from '#lib/features/index.ts';
+	import { aiReady } from '#lib/features/aiReady.svelte.ts';
 	const session = useSession();
 
 	let {
@@ -77,8 +77,8 @@
 	</div>
 
 	<ul class="ways">
-		<!-- Talking it through is the AI partner's: not offered while the learner's AI switch is off. -->
-		{#if aiOn(session.features.list)}
+		<!-- Talking it through is the AI partner's: offered only with AI (the switch on and a key). -->
+		{#if aiReady(session)}
 			<li>
 				<Row label={t('journal.list.talk')} href={journalHref({ view: 'talk' })}>
 					{#snippet lead()}<Icon name="community" />{/snippet}
