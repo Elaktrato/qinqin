@@ -1,6 +1,8 @@
 <script lang="ts">
+	import { tick } from 'svelte';
 	import { t } from '#lib/i18n/index.ts';
 	import { ActionBar, type IconName } from '#lib/ui/index.ts';
+	import { copyText } from './copySelection';
 	import type { HighlightActions } from './highlightUi';
 	import type { LookupController } from './useLookup.svelte';
 
@@ -11,7 +13,10 @@
 	// gets its height of room under its end (--lookup-sheet-space), so a selection on the last line stays above it.
 	let { lookup, highlighter = null }: { lookup: LookupController; highlighter?: HighlightActions | null } = $props();
 
+	/** The copy result, read out (the status region). */
 	let status = $state('');
+	/** A highlight's notice (still loading, too long): shown only, the reader's own live region reads it. */
+	let notice = $state('');
 	let bar = $state<HTMLElement | null>(null);
 
 	// A new selection starts without the last one's status.
@@ -21,6 +26,7 @@
 	$effect(() => {
 		void spanKey;
 		status = '';
+		notice = '';
 	});
 
 	$effect(() => {
@@ -41,7 +47,18 @@
 	});
 
 	async function copy(): Promise<void> {
-		status = (await lookup.copyPicked()) ? t('reader.picked.copied') : t('reader.picked.copyFailed');
+		const ok = await copyText(lookup.picked?.copy ?? '');
+		// Emptied first, so a second Copy is read out again.
+		status = '';
+		await tick();
+		status = ok ? t('reader.picked.copied') : t('reader.picked.copyFailed');
+	}
+
+	// A highlight made: the bar has done its job. One that could not be made (still loading, too long) says why.
+	function highlight(marks: HighlightActions): void {
+		marks.pick(marks.color);
+		if (marks.notice) notice = marks.notice;
+		else lookup.dismissPicked(false);
 	}
 
 	type Action = { id: string; label: string; icon: IconName; onclick: () => void };
@@ -61,7 +78,7 @@
 				id: 'highlight',
 				label: t('reader.picked.highlight'),
 				icon: 'highlight',
-				onclick: () => marks.pick(marks.color)
+				onclick: () => highlight(marks)
 			});
 			const readAloud = marks.readAloud;
 			if (readAloud)
@@ -69,13 +86,14 @@
 		}
 		return list;
 	});
-	// The highlighter's notice (still loading, too long) or the copy result, read out once.
-	const said = $derived(highlighter?.notice || status);
 </script>
 
 <div class="picked" data-lookup-popup data-picked-bar>
 	<ActionBar label={t('reader.picked.label')} {actions} floating bind:element={bar} />
-	{#if said}<p class="said" role="status">{said}</p>{/if}
+	<!-- Always there, so a status written into it is read out. -->
+	<p class="said" class:empty={!status && !notice} role="status">
+		{status}{#if !status && notice}<span aria-hidden="true">{notice}</span>{/if}
+	</p>
 </div>
 
 <style>
@@ -93,5 +111,10 @@
 		box-shadow: var(--shadow-float);
 		font-size: var(--font-size-s);
 		text-align: center;
+	}
+	.said.empty {
+		padding: 0;
+		box-shadow: none;
+		clip-path: inset(50%);
 	}
 </style>

@@ -13,9 +13,11 @@ vi.mock('./selectionLookup', async (orig) => ({
 		note: ''
 	})
 }));
+const layout = vi.hoisted(() => ({ gone: false }));
 vi.mock('./dom', async (orig) => ({
 	...(await orig<typeof import('./dom')>()),
-	rangeForSpan: () => ({ getBoundingClientRect: () => new DOMRect(0, 0, 10, 10) }) as unknown as Range,
+	rangeForSpan: () =>
+		layout.gone ? null : ({ getBoundingClientRect: () => new DOMRect(0, 0, 10, 10) } as unknown as Range),
 	selectionSpan: () => ({ p: 0, start: 2, end: 3 }),
 	highlightSpan: () => ({ p: 0, start: 2, end: 3, clamped: false })
 }));
@@ -23,6 +25,7 @@ vi.mock('./dom', async (orig) => ({
 import { LookupController } from './useLookup.svelte';
 
 let ctl: LookupController;
+let clock = 0;
 let detach: () => void;
 let container: HTMLElement;
 
@@ -47,13 +50,16 @@ async function select(): Promise<void> {
 
 beforeEach(() => {
 	vi.useFakeTimers();
+	clock = 1000;
+	layout.gone = false;
 	document.body.innerHTML = `<div id="text"><p data-p="0"><span data-r="0">私は水<rt>みず</rt></span></p></div>`;
 	container = document.getElementById('text')!;
 	ctl = new LookupController({
 		container: () => container,
 		lang: () => 'ja',
 		textLang: () => 'ja',
-		runsOf: () => [{ text: '私は水を飲みます。' }]
+		runsOf: () => [{ text: '私は水を飲みます。' }],
+		now: () => clock
 	});
 	detach = ctl.attach();
 });
@@ -87,16 +93,6 @@ describe('a touch selection', () => {
 		expect(ctl.selectedSpan).toEqual({ p: 0, start: 2, end: 3, clamped: false });
 	});
 
-	it('Copy puts the selection on the clipboard', async () => {
-		const writeText = vi.fn(async (_: string) => {});
-		vi.stubGlobal('navigator', { ...navigator, clipboard: { writeText } });
-		press('touch');
-		await select();
-		expect(await ctl.copyPicked()).toBe(true);
-		expect(writeText).toHaveBeenCalledExactlyOnceWith('水');
-		vi.unstubAllGlobals();
-	});
-
 	it('closes when the selection goes, but not when a press on the bar took it', async () => {
 		const bar = document.createElement('div');
 		bar.dataset.pickedBar = '';
@@ -108,10 +104,37 @@ describe('a touch selection', () => {
 		document.dispatchEvent(new Event('selectionchange'));
 		await vi.advanceTimersByTimeAsync(300);
 		expect(ctl.picked).not.toBeNull();
-		press('touch');
+		// Later (the phone's own Copy menu ended it), the selection going closes the bar.
+		clock += 2000;
+		await select();
+		window.getSelection()!.removeAllRanges();
 		document.dispatchEvent(new Event('selectionchange'));
 		await vi.advanceTimersByTimeAsync(300);
 		expect(ctl.picked).toBeNull();
+	});
+
+	it('a press outside the bar with nothing selected closes it', async () => {
+		const bar = document.createElement('div');
+		bar.dataset.pickedBar = '';
+		document.body.append(bar);
+		press('touch');
+		await select();
+		press('touch', bar);
+		window.getSelection()!.removeAllRanges();
+		document.dispatchEvent(new Event('selectionchange'));
+		await vi.advanceTimersByTimeAsync(300);
+		expect(ctl.picked).not.toBeNull();
+		press('touch', document.body);
+		expect(ctl.picked).toBeNull();
+	});
+
+	it('Look up with the text changed under it closes the bar', async () => {
+		press('touch');
+		await select();
+		layout.gone = true;
+		await ctl.lookUpPicked();
+		expect(ctl.picked).toBeNull();
+		expect(ctl.info).toBeNull();
 	});
 
 	it('Escape closes the bar and the selection', async () => {
@@ -126,6 +149,14 @@ describe('a touch selection', () => {
 describe('a mouse selection', () => {
 	it('opens its lookup at once', async () => {
 		press('mouse');
+		await select();
+		expect(ctl.picked).toBeNull();
+		expect(ctl.info?.mode).toBe('selection');
+	});
+
+	it('a keyboard selection after a touch opens its lookup', async () => {
+		press('touch');
+		window.dispatchEvent(new KeyboardEvent('keydown', { key: 'a', ctrlKey: true }));
 		await select();
 		expect(ctl.picked).toBeNull();
 		expect(ctl.info?.mode).toBe('selection');

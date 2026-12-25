@@ -42,8 +42,13 @@ function legacyCopy(text: string): boolean {
 	field.style.position = 'fixed';
 	field.style.opacity = '0';
 	field.style.pointerEvents = 'none';
+	field.style.top = '0';
+	const focused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
 	document.body.append(field);
+	field.focus({ preventScroll: true });
 	field.select();
+	// iOS selects a read-only field only this way.
+	field.setSelectionRange(0, text.length);
 	let ok: boolean;
 	try {
 		ok = document.execCommand('copy');
@@ -51,6 +56,7 @@ function legacyCopy(text: string): boolean {
 		ok = false;
 	}
 	field.remove();
+	focused?.focus({ preventScroll: true });
 	if (kept && selection) {
 		selection.removeAllRanges();
 		selection.addRange(kept);

@@ -32,14 +32,16 @@ import { offsetFromRun, paragraphString, sliceCodePoints } from './paragraphText
 import { anchorOf, inPopup, onLookupBackdrop, PopupPointer } from './popupPointer.svelte';
 import type { PopupHost } from './popupHost';
 import { PopupStack } from './popupStack.svelte';
-import { copyText, copyTextOf } from './copySelection';
-import { lookupSelection, selectionSpanTarget, type SpanTarget } from './selectionLookup';
+import { copyTextOf } from './copySelection';
+import { lookupSelection, selectionSpanTarget, type PickedSelection, type SelectionAt } from './selectionLookup';
 import { TAP_IGNORE, TAP_SETTLE_MS, TapTracker, tapProbes, touchClick, type PointerSample } from './tapGesture';
 
 // The registry's `reader.close` (#306, a fixed key: Escape); a handled event is not ours.
 const isCloseKey = defaultMatcher('reader.close');
 
 const SELECTION_DEBOUNCE_MS = 250;
+/** How long after a press on the selection bar a selection that went away keeps the bar (the press took it). */
+const PICKED_PRESS_MS = 1000;
 const HIGHLIGHT = 'reader-lookup';
 
 /** What the whole open stack shares: how it was opened and its language. */
@@ -112,19 +114,6 @@ export interface LookupOptions {
 	offline?: OfflineLookup;
 }
 
-/** A finger or pen selection the selection bar (PickedBar) acts on; the page keeps it selected meanwhile. */
-export interface PickedSelection extends SelectionAt {
-	/** What Copy puts on the clipboard (copyTextOf). */
-	copy: string;
-}
-
-/** A selection to look up: its span and target, in the paragraph (text) it starts in. */
-interface SelectionAt {
-	span: Span;
-	target: SpanTarget;
-	paragraph: string;
-}
-
 /** A word under a point: paragraph p, its text, and the code point there. */
 interface WordPoint {
 	p: number;
@@ -176,8 +165,8 @@ export class LookupController implements PopupHost {
 	tapped = false;
 	/** The last primary press was a finger or a pen: the selection it makes goes to the selection bar, not a lookup. */
 	#touchSelecting = false;
-	/** The last press was on the selection bar: a selection that press cleared keeps the bar. */
-	#onPicked = false;
+	/** When the last press on the selection bar went down: a selection it cleared keeps the bar a moment. */
+	#pickedPressAt = -Infinity;
 	/** A touch selection the selection bar acts on; null otherwise. */
 	picked = $state.raw<PickedSelection | null>(null);
 	/**
@@ -229,7 +218,7 @@ export class LookupController implements PopupHost {
 				e.preventDefault();
 				this.dismissPicked();
 			}
-			if (e.shiftKey) this.#touchSelecting = false; // Shift and an arrow key: a keyboard selection opens a lookup.
+			if (e.key !== 'Escape') this.#touchSelecting = false; // A keyboard selection (Shift+arrow, Ctrl+A) opens a lookup.
 			this.popups.key(e);
 		};
 		const onDown = (e: PointerEvent) => {
@@ -239,9 +228,10 @@ export class LookupController implements PopupHost {
 			clearTimeout(this.#tapTimer);
 			const sample = this.#sample(e);
 			this.#tap.down(sample);
-			this.#onPicked = e.target instanceof Element && e.target.closest('[data-picked-bar]') !== null;
-			if (sample.primary && !this.#onPicked)
-				this.#touchSelecting = sample.type === 'touch' || sample.type === 'pen';
+			const onBar = e.target instanceof Element && e.target.closest('[data-picked-bar]') !== null;
+			if (onBar) this.#pickedPressAt = sample.at;
+			else if (this.picked && (window.getSelection()?.isCollapsed ?? true)) this.dismissPicked(false);
+			if (sample.primary && !onBar) this.#touchSelecting = sample.type === 'touch' || sample.type === 'pen';
 			// The phone sheet is modal: a press beside it lands on its backdrop.
 			// The sheet stays (modal) until the finger lifts, so the release
 			// reaches us; the browser's click after it is swallowed, since by
@@ -651,7 +641,7 @@ export class LookupController implements PopupHost {
 		const selection = typeof window === 'undefined' ? null : window.getSelection();
 		if (!container || !selection || selection.rangeCount === 0 || selection.isCollapsed) {
 			// The selection is gone (a tap elsewhere, the phone's own Copy): so is the bar.
-			if (this.picked && !this.#onPicked) this.dismissPicked(false);
+			if (this.picked && this.#now() - this.#pickedPressAt > PICKED_PRESS_MS) this.dismissPicked(false);
 			return;
 		}
 		const found = selectionSpan(container, selection.getRangeAt(0), this.#opts.runsOf);
@@ -690,11 +680,9 @@ export class LookupController implements PopupHost {
 		const picked = this.picked;
 		const container = this.#opts.container();
 		if (!picked || !container) return;
+		if (!this.#rangeOf(picked.span)) return this.dismissPicked(false); // the text changed under it
 		await this.#openSelection(container, picked, this.selectedSpan);
 	};
-
-	/** The selection bar's Copy: the picked selection on the clipboard; false when that failed. */
-	copyPicked = (): Promise<boolean> => copyText(this.picked?.copy ?? '');
 
 	/** Closes the selection bar; with `deselect` (Escape) the page's selection goes too. */
 	dismissPicked(deselect = true): void {

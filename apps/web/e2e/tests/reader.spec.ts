@@ -73,9 +73,7 @@ test.describe('on a phone', () => {
 		await expect(paragraph).toBeVisible();
 		// A long press is a finger press that selects the word under it: a touch on the text, then the selection,
 		// grown over 水を飲みます。 as the handles would.
-		const box = await paragraph.boundingBox();
-		expect(box, 'the paragraph is rendered').not.toBeNull();
-		await page.touchscreen.tap(box!.x + 2, box!.y - 30);
+		await page.getByRole('heading', { name: 'Chapter 1' }).tap();
 		await paragraph.evaluate((el) => {
 			const node = document.createTreeWalker(el, NodeFilter.SHOW_TEXT).nextNode() as Text;
 			const range = document.createRange();
