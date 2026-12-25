@@ -6,6 +6,7 @@
 // adds forms of frequent words, and these stay for a device offline or a server without a frequency pack.
 // Spellings from before 1990 (pára, pêlo) are left out: today they are the same word. The project's own selection,
 // CC BY-SA 4.0.
+import { primaryLanguage } from './primary';
 
 const PT: readonly (readonly string[])[] = [
 	['a', 'à'],
@@ -77,7 +78,7 @@ const PAIRS: Readonly<Record<string, readonly (readonly string[])[]>> = { pt: PT
  * empty for a word in no pair or a language without a list.
  */
 export function pairPartners(language: string, word: string): string[] {
-	const list = PAIRS[language.toLowerCase().split(/[-_]/)[0]] ?? [];
+	const list = PAIRS[primaryLanguage(language)] ?? [];
 	return list.filter((group) => group.includes(word)).flatMap((group) => group.filter((w) => w !== word));
 }
 
@@ -101,7 +102,7 @@ const OPTIONAL: Readonly<Record<string, readonly (readonly [string, string])[]>>
  * accent the answer leaves out (fôrma for forma), null otherwise.
  */
 export function optionalAccent(language: string, typed: string, answer: string): 'dropped' | 'added' | null {
-	const list = OPTIONAL[language.toLowerCase().split(/[-_]/)[0]] ?? [];
+	const list = OPTIONAL[primaryLanguage(language)] ?? [];
 	for (const [marked, plain] of list) {
 		if (answer === marked && typed === plain) return 'dropped';
 		if (answer === plain && typed === marked) return 'added';

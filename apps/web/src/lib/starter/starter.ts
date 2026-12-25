@@ -15,6 +15,7 @@ import { readingLang, studyLang } from '#lib/i18n/lang.ts';
 import { wordGrammarOf } from '#lib/entry/wordGrammar.ts';
 import { startsWithStressedA } from '#lib/features/practice/grammarData/romance.ts';
 import { soundsAsWritten } from '#lib/languages/profiles.ts';
+import { primaryLanguage } from '#lib/languages/primary.ts';
 import { articlesOf } from '#lib/aids/genders.ts';
 import type { HintKind, HintMode } from '#lib/features/flashcards/face/hints.ts';
 import type { ReviewEvent, ReviewGrade } from '#lib/studycore/types.ts';
@@ -51,18 +52,8 @@ export const STARTER_THRESHOLDS: Readonly<Record<StarterProfile, readonly number
 
 /** The language profile that has stages, or null (other languages get Starter mode when #199 defines theirs). */
 export function starterProfile(language: string | undefined): StarterProfile | null {
-	const base = (language ?? '').trim().toLowerCase().split('-')[0];
-	return base === 'ja' ||
-		base === 'zh' ||
-		base === 'ru' ||
-		base === 'pt' ||
-		base === 'ms' ||
-		base === 'ko' ||
-		base === 'es' ||
-		base === 'lt' ||
-		base === 'de'
-		? base
-		: null;
+	const base = primaryLanguage(language ?? '');
+	return Object.hasOwn(STARTER_THRESHOLDS, base) ? (base as StarterProfile) : null;
 }
 
 /** What the rule needs to know about the word itself: Japanese words usually written in kana stop at stage 4. */
@@ -342,7 +333,7 @@ export function withArticle(entry: StarterEntryLike): string {
 	if (grammar === null || grammar.pos !== 'noun' || (grammar.gender !== 'm' && grammar.gender !== 'f')) {
 		return entry.written;
 	}
-	const es = entry.language.trim().toLowerCase().split('-')[0] === 'es';
+	const es = primaryLanguage(entry.language) === 'es';
 	const forms = es ? ARTICLES.es : ARTICLES.pt;
 	const plural = grammar.number === 'plural-only';
 	let article: string = forms[plural ? (grammar.gender === 'm' ? 'mp' : 'fp') : grammar.gender];
@@ -449,16 +440,8 @@ export function stageNote(
 		if (!shows('romaji') && (note === 'kana' || note === 'katakana' || note === 'noRomaji')) return null;
 		return note;
 	}
-	if (
-		profile === 'ru' ||
-		profile === 'pt' ||
-		profile === 'ms' ||
-		profile === 'ko' ||
-		profile === 'es' ||
-		profile === 'lt' ||
-		profile === 'de'
-	)
-		return (['pictureHint', 'normal'] as const)[s - 2] ?? null;
+	// Every language but Japanese and Chinese has only the picture to let go of.
+	if (profile !== 'zh') return (['pictureHint', 'normal'] as const)[s - 2] ?? null;
 	note = (['hanzi', 'pictureHint', 'noPinyin', 'normal'] as const)[s - 2] ?? null;
 	// Hidden pinyin (#284): no pinyin was shown to take away; with no reading standing in the characters came first.
 	if (note === 'noPinyin' && !shows('pinyin')) return null;

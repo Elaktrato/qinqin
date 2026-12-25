@@ -4,6 +4,7 @@
 // verbs (German) a lookup sends the clause around that word (separable.go, lemma/README.md "Separable verbs"). In
 // Korean, written with spaces between words but read by the server's prefix rules, a window from the start of the word
 // (hangulWordStart).
+import { primaryLanguage } from '#lib/languages/primary.ts';
 import { profileOf } from '#lib/languages/profiles.ts';
 
 /**
@@ -29,7 +30,7 @@ const HANGUL = /^\p{Script=Hangul}$/u;
 
 /** wordMode: a lookup at an alphabetic letter outside Chinese and Japanese reads the whole word (words.go WordMode). */
 export function wordMode(lang: string, point: string | undefined): boolean {
-	const primary = lang.split(/[-_]/)[0].toLowerCase();
+	const primary = primaryLanguage(lang);
 	return point !== undefined && primary !== 'zh' && primary !== 'ja' && ALPHABETIC.test(point) && LETTER.test(point);
 }
 

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { primaryLanguage } from '#lib/languages/primary.ts';
 	// "Shared mnemonics" on the entry page (#332, docs/contracts/shared-notes/), under the learner's own note: the notes
 	// others shared with the server or the learner's groups, in the interface language first, then by votes. Upvote,
 	// copy into my note (keeping copiedFrom), report and block; share one's own (named or anonymous, to everyone or a
@@ -71,9 +72,7 @@
 			return tag;
 		}
 	}
-	const languageChoices = $derived([
-		...new Set([locale.split('-')[0].toLowerCase(), entryLanguage, 'en', 'de', 'ja', 'zh'])
-	]);
+	const languageChoices = $derived([...new Set([primaryLanguage(locale), entryLanguage, 'en', 'de', 'ja', 'zh'])]);
 
 	async function load(): Promise<void> {
 		view = 'loading';

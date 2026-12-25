@@ -10,6 +10,7 @@
 		type DashboardDays,
 		type DashboardHealth
 	} from '#lib/api/dashboard.ts';
+	import UsageChart from './UsageChart.svelte';
 	import { t } from '#lib/i18n/index.ts';
 	import { formatDateTime, formatNumber, formatBytes } from '#lib/i18n/format.ts';
 	import { ADMIN_SECTION_LABELS, adminSectionHref, type AdminSection } from './sections';
@@ -165,20 +166,7 @@
 					/>
 				</div>
 				<p data-testid="dashboard-total">{usageTotal(answer.usage, metric as UsageMetric)}</p>
-				<ol
-					class="chart"
-					style:--days={bars.length}
-					data-testid="dashboard-chart"
-					aria-label={METRIC_LABELS[metric as UsageMetric]}
-				>
-					{#each bars as b (b.day)}
-						<li title={b.label}>
-							<span class="bar" class:some={b.value > 0} style:height="{Math.max(b.height * 100, 1)}%"
-							></span>
-							<span class="visually-hidden">{b.label}</span>
-						</li>
-					{/each}
-				</ol>
+				<UsageChart {bars} label={METRIC_LABELS[metric as UsageMetric]} testid="dashboard-chart" />
 				<p class="hint">{t('admin.dashboard.utcNote')}</p>
 			</section>
 
@@ -333,31 +321,6 @@
 		grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
 		gap: var(--space-3);
 	}
-	.chart {
-		list-style: none;
-		margin: var(--space-2) 0 0;
-		padding: 0;
-		display: grid;
-		grid-template-columns: repeat(var(--days), minmax(0, 1fr));
-		gap: 1px;
-		align-items: end;
-		height: 6rem;
-		border-bottom: 1px solid var(--line);
-	}
-	.chart li {
-		height: 100%;
-		display: flex;
-		align-items: end;
-	}
-	.bar {
-		display: block;
-		width: 100%;
-		background: var(--line);
-		border-radius: 2px 2px 0 0;
-	}
-	.bar.some {
-		background: var(--accent);
-	}
 	.pairs {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) auto;
@@ -389,10 +352,5 @@
 	.hint {
 		color: var(--readable-muted);
 		font-size: var(--font-size-label);
-	}
-	@media (forced-colors: active) {
-		.bar.some {
-			background: CanvasText;
-		}
 	}
 </style>

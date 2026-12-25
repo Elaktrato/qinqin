@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { primaryLanguage } from '#lib/languages/primary.ts';
 	// Home: "How would you like to start?" for a fresh workspace (v0.11.0 StartOffer board, #358; startOffer.ts
 	// startWays). One choice, one Start: follow the course (#225), the Starter words with Starter mode (#214), find my
 	// place in the course (#224) or declare the levels I know (#74). It took the place of the separate course-start,
@@ -147,7 +148,7 @@
 			});
 		}
 		void (async () => {
-			const code = ws.language.toLowerCase().split('-')[0];
+			const code = primaryLanguage(ws.language);
 			const [history, found, sets, schemes] = await Promise.all([
 				quiet(loadStudyHistory(session.study, ws.id), null),
 				on
