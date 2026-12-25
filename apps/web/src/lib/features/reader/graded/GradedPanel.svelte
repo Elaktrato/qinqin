@@ -4,14 +4,14 @@
 	// romanisation rule), and Read (add to the library and open) or Open. Logic: ./catalogue.ts; the add itself is
 	// the Sources page's (onread).
 	import { t } from '#lib/i18n/index.ts';
-	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import { gradedCatalogue } from '#lib/api/library.ts';
 	import type { Book, GradedText } from '#lib/api/types.ts';
 	import { Button, InlineChoice, StateNote, Tag } from '#lib/ui/index.ts';
 	import { apiErrorMessage } from '../errors';
 	import { bookHref } from '../route';
 	import { savedChapter } from '../position';
-	import { KIND_KEYS, lengthKey, levelChoices, textsAt, withWordOf } from './catalogue';
+	import { KIND_KEYS, lengthKey, levelChoices, textsAt } from './catalogue';
+	import GlossList from './GlossList.svelte';
 
 	let {
 		language,
@@ -27,8 +27,6 @@
 		busy: string | null;
 		onread: (text: GradedText) => void;
 	} = $props();
-
-	const roman = useRomanisation();
 
 	let texts = $state<GradedText[]>([]);
 	let loading = $state(true);
@@ -116,22 +114,7 @@
 						{#if text.glosses.length > 0}
 							<details>
 								<summary>{t('reader.graded.newWords', { count: text.glosses.length })}</summary>
-								<ul class="glosses">
-									{#each text.glosses as gloss (gloss.word)}
-										{@const reading = roman.text(gloss.reading, text.language)}
-										{@const withArticle = withWordOf(reading, gloss.word)}
-										<li>
-											<span lang={text.language}>
-												{withArticle ? reading : gloss.word}
-											</span>{#if reading && !withArticle && reading !== gloss.word}{' '}<span
-													class="reading"
-													lang={text.language}
-												>
-													{reading}
-												</span>{/if}{' — '}<span class="meaning">{gloss.meaning}</span>
-										</li>
-									{/each}
-								</ul>
+								<GlossList glosses={text.glosses} language={text.language} />
 							</details>
 						{/if}
 					</div>
@@ -155,8 +138,6 @@
 
 <style>
 	.hint,
-	.reading,
-	.meaning,
 	.meta {
 		color: var(--readable-muted);
 	}
@@ -214,13 +195,6 @@
 		font-size: var(--font-size-xs);
 		color: var(--reading-accent);
 		cursor: pointer;
-	}
-
-	.glosses {
-		margin: 0;
-		padding-inline-start: var(--space-4);
-		font-size: var(--font-size-label);
-		overflow-wrap: anywhere;
 	}
 
 	.in-library {

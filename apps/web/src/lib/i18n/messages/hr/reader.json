@@ -88,7 +88,7 @@
 	"reader.book.highlightsLoading": "Isticanja se još učitavaju.",
 	"reader.book.loading": "Učitavanje knjige…",
 	"reader.book.loadingChapter": "Učitavanje poglavlja…",
-	"reader.book.nextChapter": "Sljedeće poglavlje",
+	"reader.book.nextChapterOf": "Sljedeće poglavlje ({n} od {count})",
 	"reader.book.original": "Izvornik",
 	"reader.book.photo.alt": "Fotografija s koje je tekst pročitan",
 	"reader.book.photo.hide": "Sakrij fotografiju",

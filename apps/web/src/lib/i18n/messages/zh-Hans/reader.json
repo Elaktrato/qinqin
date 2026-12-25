@@ -88,7 +88,7 @@
 	"reader.book.highlightsLoading": "高亮仍在加载。",
 	"reader.book.loading": "正在加载书籍…",
 	"reader.book.loadingChapter": "正在加载章节…",
-	"reader.book.nextChapter": "下一章",
+	"reader.book.nextChapterOf": "下一章（第 {n} 章，共 {count} 章）",
 	"reader.book.original": "原文",
 	"reader.book.photo.alt": "识别出这段文字的照片",
 	"reader.book.photo.hide": "隐藏照片",

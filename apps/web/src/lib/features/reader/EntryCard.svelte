@@ -186,10 +186,12 @@
 	<header>
 		<span class="word">
 			<span class="term" lang={textLang}>
-				{#if leadArticle}<span class="lead-article">{leadArticle}</span>{' '}{/if}{#if ruby}<ruby>{result.term}<rt>{ruby}</rt></ruby>{:else if stress}<StressedText
+				{#if leadArticle}<span class="lead-article">{leadArticle}</span>{' '}{/if}{#if ruby}<ruby>
+						{result.term}<rt>{ruby}</rt>
+					</ruby>{:else if stress}<StressedText text={result.term} stressed={stress.head} />{:else}<GenderWord
 						text={result.term}
-						stressed={stress.head}
-					/>{:else}<GenderWord text={result.term} gender={genderOf(lang, result.readings)} />{/if}
+						gender={genderOf(lang, result.readings)}
+					/>{/if}
 			</span>
 			{#if reading}<span class="reading accent" lang={textLang}>{reading}</span>{/if}
 			{#if ipa}<span class="reading accent" lang={readingLang('ipa', lang)}>{ipa}</span>{/if}

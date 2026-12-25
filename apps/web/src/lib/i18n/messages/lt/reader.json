@@ -95,7 +95,7 @@
 	"reader.book.highlightsLoading": "Paryškinimai dar įkeliami.",
 	"reader.book.loading": "Įkeliama knyga…",
 	"reader.book.loadingChapter": "Įkeliamas skyrius…",
-	"reader.book.nextChapter": "Kitas skyrius",
+	"reader.book.nextChapterOf": "Kitas skyrius ({n} iš {count})",
 	"reader.book.original": "Originalas",
 	"reader.book.photo.alt": "Nuotrauka, iš kurios nuskaitytas šis tekstas",
 	"reader.book.photo.hide": "Slėpti nuotrauką",
