@@ -163,6 +163,26 @@ func TestEnglishProfile(t *testing.T) {
 	}
 }
 
+// The Italian profile: Latin script read word by word, accents folded
+// (perche finds perché), gender from the grammar attr, IPA, no compounds,
+// and elision (l'uomo is read as l' and uomo). Elision is Italian's alone.
+func TestItalianProfile(t *testing.T) {
+	for _, code := range []string{"it", "it-CH", "IT_it"} {
+		it := ProfileOf(code)
+		if it.Code != "it" || it.Script != ScriptLatin || !it.WordCounts || !it.Translation || it.Compounds || it.GenderAid != GenderGrammar || !it.IPA || !it.Elision {
+			t.Errorf("%s: %+v", code, it)
+		}
+		if !slices.Equal(it.Folding, []string{FoldDiacritics}) {
+			t.Errorf("%s folding = %v", code, it.Folding)
+		}
+	}
+	for _, code := range []string{"zh", "ja", "es", "de", "ko", "ru", "pt", "lt", "ms", "en", "xx"} {
+		if ProfileOf(code).Elision {
+			t.Errorf("%s: Elision = true", code)
+		}
+	}
+}
+
 // Korean alone keeps the Hanja of its words in their origin attr (#209, K9).
 func TestHanjaProfile(t *testing.T) {
 	for _, code := range []string{"zh", "ja", "es", "de", "ru", "pt", "ms", "xx"} {

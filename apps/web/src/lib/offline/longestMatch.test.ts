@@ -103,6 +103,23 @@ describe('offlineLookup', () => {
 		expect(await look('saram')).toEqual([]);
 	});
 
+	it("reads a typographic apostrophe as the dictionaries write it in a language with elision (l’uomo: l')", async () => {
+		const db = await offlineDbWith([
+			{
+				id: 9,
+				language: 'it',
+				lines: ['["e",1,"word",0,false,{},[["l\'",[],0]],[]]', '["s",1,0,[],[],["the"],[],""]']
+			}
+		]);
+		const look = async (lang: string) =>
+			(await offlineLookup(db, { lang, text: 'l’uomo', offset: 0, rules: null, userId: null })).map((r) => [
+				r.entryId,
+				r.matched
+			]);
+		expect(await look('it')).toEqual([[1, 'l’']]);
+		expect(await look('de')).toEqual([]);
+	});
+
 	it("shows the signed-in person's corrections on the result, never another person's", async () => {
 		const db = await offlineDbWith(fixture.dictionaries);
 		const items: OverlayItem[] = [

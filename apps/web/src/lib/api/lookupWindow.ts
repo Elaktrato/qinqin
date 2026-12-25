@@ -56,23 +56,28 @@ export function lookupStart(lang: string, text: string, offset: number): number 
 	return hangulWordStart(lang, Array.from(text), offset) ?? offset;
 }
 
-function inWord(points: readonly string[], i: number): boolean {
+/** An apostrophe a language with elision writes (words.go apostrophe): ' or ’ (U+2019); ʼ (U+02BC) is a letter. */
+const APOSTROPHE = /^['\u2019]$/u;
+
+function inWord(points: readonly string[], i: number, elision: boolean): boolean {
 	const c = points[i];
 	if (c === undefined) return false;
 	if (WORD_RUNE.test(c)) return true;
+	if (elision && APOSTROPHE.test(c) && WORD_RUNE.test(points[i - 1] ?? '')) return true;
 	return (c === '-' || c === '\u2011') && WORD_RUNE.test(points[i - 1] ?? '') && WORD_RUNE.test(points[i + 1] ?? '');
 }
 
 /**
  * wordSpan: the word around code point `offset` of `points`, [start, end), at most LOOKUP_WORD long (words.go
- * WordSpan): word runes (letters, combining marks) joined by a hyphen between two of them.
+ * WordSpan): word runes (letters, combining marks) joined by a hyphen between two of them; with `elision` (the
+ * profile's, Italian) also an apostrophe after a letter (l'uomo, po').
  */
-export function wordSpan(points: readonly string[], offset: number): { start: number; end: number } {
-	if (!inWord(points, offset)) return { start: offset, end: offset };
+export function wordSpan(points: readonly string[], offset: number, elision = false): { start: number; end: number } {
+	if (!inWord(points, offset, elision)) return { start: offset, end: offset };
 	let start = offset;
 	let end = offset + 1;
-	while (start > 0 && inWord(points, start - 1) && end - start < LOOKUP_WORD) start--;
-	while (inWord(points, end) && end - start < LOOKUP_WORD) end++;
+	while (start > 0 && inWord(points, start - 1, elision) && end - start < LOOKUP_WORD) start--;
+	while (inWord(points, end, elision) && end - start < LOOKUP_WORD) end++;
 	return { start, end };
 }
 
@@ -100,8 +105,11 @@ export function lookupWindow(
 	let base = offset;
 	while (base > 0 && MARK.test(points[base])) base--;
 	if (base < offset && LETTER.test(points[base])) offset = base;
+	// With elision (Italian) an apostrophe after a letter is that word's (l' of l'uomo): the lookup starts at the letter.
+	if (offset > 0 && APOSTROPHE.test(points[offset]) && LETTER.test(points[offset - 1]) && profileOf(lang).elision)
+		offset--;
 	if (wordMode(lang, points[offset])) {
-		const { start, end } = wordSpan(points, offset);
+		const { start, end } = wordSpan(points, offset, profileOf(lang).elision);
 		if (clause && profileOf(lang).separableParticles.length > 0) {
 			let from = start;
 			while (from > 0 && !CLAUSE_BREAK.test(points[from - 1])) from--;
