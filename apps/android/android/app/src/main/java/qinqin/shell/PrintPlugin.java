@@ -1,7 +1,6 @@
 package qinqin.shell;
 
 import android.content.Context;
-import android.print.PrintAttributes;
 import android.print.PrintDocumentAdapter;
 import android.print.PrintManager;
 import android.webkit.WebView;
@@ -35,10 +34,8 @@ public class PrintPlugin extends Plugin {
                     return;
                 }
                 PrintDocumentAdapter adapter = view.createPrintDocumentAdapter(job);
-                PrintAttributes attributes = new PrintAttributes.Builder()
-                    .setMediaSize(PrintAttributes.MediaSize.ISO_A4)
-                    .build();
-                manager.print(job, adapter, attributes);
+                // No attributes: the printer's or the locale's paper size, as in a browser.
+                manager.print(job, adapter, null);
                 call.resolve();
             } catch (RuntimeException e) {
                 call.reject("printing is not available");

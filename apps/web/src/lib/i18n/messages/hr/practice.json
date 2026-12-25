@@ -151,7 +151,7 @@
 	"practice.exam.packUnreadable": "Pitanja ovog ispita nisu se mogla pročitati. Možda administrator treba ažurirati paket.",
 	"practice.exam.print.close": "Natrag na izvješće",
 	"practice.exam.print.foot": "Procijenjeni bodovi s probnog ispita, a ne službeni rezultat.",
-	"practice.exam.print.hint": "Ispis otvara dijaloški okvir za ispis u pregledniku, gdje „Spremi kao PDF” stvara datoteku.",
+	"practice.exam.print.hint": "Ispis otvara zaslon za ispis, gdje „Spremi kao PDF” stvara datoteku.",
 	"practice.exam.print.meta": "Izvješće probnog ispita · {date}",
 	"practice.exam.print.noPrint": "Ova verzija aplikacije ne može ispisivati. Ažuriraj aplikaciju ili ispiši iz preglednika.",
 	"practice.exam.print.print": "Ispiši",

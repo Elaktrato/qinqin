@@ -19,10 +19,10 @@ qinqin and **reviewed by agents acting as native-speaker teachers, not yet by a 
    pinned by `sets.test.ts`.
 2. **Four teachers, independently** (`claude -p --effort high`, no tools), with every set, reading, meaning, example,
    gap, note and stroke number:
-    - `zh-teacher-1`: Beijing, a university's international students' college, 15 years, HSK 1–6, simplified, 现代汉语词典.
-    - `zh-teacher-2`: Taipei, a university's Mandarin Training Center, 12 years, TOCFL and HSK, traditional and simplified.
-    - `ja-teacher-1`: Tokyo, a university's Japanese language centre, 15 years, JLPT N5–N1.
-    - `ja-teacher-2`: Osaka, a 日本語学校, 12 years, beginners to N3, Genki / Minna no Nihongo, handwriting classes.
+   - `zh-teacher-1`: Beijing, a university's international students' college, 15 years, HSK 1–6, simplified, 现代汉语词典.
+   - `zh-teacher-2`: Taipei, a university's Mandarin Training Center, 12 years, TOCFL and HSK, traditional and simplified.
+   - `ja-teacher-1`: Tokyo, a university's Japanese language centre, 15 years, JLPT N5–N1.
+   - `ja-teacher-2`: Osaka, a 日本語学校, 12 years, beginners to N3, Genki / Minna no Nihongo, handwriting classes.
 3. **Adjudicator** (`adjudicator`, the curriculum lead of a school teaching both languages), on the points the teachers
    disputed or left open: rare members, Taiwan readings, the kana/kanji pairs, and which new sets to add (with their
    data).

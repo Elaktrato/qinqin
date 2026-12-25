@@ -30,6 +30,7 @@ describe('loadSheetStrokes', () => {
 			['一', '二', '三'],
 			'ja',
 			(m) => updates.push(m.size),
+			undefined,
 			fetchFn
 		);
 		expect(fetchFn.mock.calls.map(([url]) => String(url))).toEqual(
@@ -41,9 +42,30 @@ describe('loadSheetStrokes', () => {
 		expect(updates.toSorted()).toEqual([1, 2, 3]);
 	});
 
+	it('stops asking once cancelled, and hands nothing more over', async () => {
+		let stop = false;
+		const fetchFn = vi.fn(async () => {
+			stop = true;
+			return new Response('', { status: 404 });
+		});
+		const updates: number[] = [];
+		const chars = Array.from({ length: 20 }, (_, i) => String.fromCodePoint(0x4e00 + i));
+		await loadSheetStrokes(
+			new StrokeCache(),
+			chars,
+			'zh',
+			(m) => updates.push(m.size),
+			() => stop,
+			fetchFn
+		);
+		// The first requests were already on their way (six at once); none after them.
+		expect(fetchFn.mock.calls.length).toBeLessThanOrEqual(6);
+		expect(updates).toEqual([]);
+	});
+
 	it('resolves at once for no characters', async () => {
 		const fetchFn = vi.fn();
-		expect((await loadSheetStrokes(new StrokeCache(), [], 'zh', () => undefined, fetchFn)).size).toBe(0);
+		expect((await loadSheetStrokes(new StrokeCache(), [], 'zh', () => undefined, undefined, fetchFn)).size).toBe(0);
 		expect(fetchFn).not.toHaveBeenCalled();
 	});
 });

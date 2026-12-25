@@ -6,7 +6,9 @@
 	"language": "ja",
 	"characters": {
 		"未": {
-			"readings": ["ミ"],
+			"readings": [
+				"ミ"
+			],
 			"meaning": "not yet",
 			"strokes": 5,
 			"example": {
@@ -16,7 +18,11 @@
 			}
 		},
 		"末": {
-			"readings": ["マツ", "バツ", "すえ"],
+			"readings": [
+				"マツ",
+				"バツ",
+				"すえ"
+			],
 			"meaning": "end",
 			"strokes": 5,
 			"example": {
@@ -26,7 +32,11 @@
 			}
 		},
 		"人": {
-			"readings": ["ジン", "ニン", "ひと"],
+			"readings": [
+				"ジン",
+				"ニン",
+				"ひと"
+			],
 			"meaning": "person",
 			"strokes": 2,
 			"example": {
@@ -36,7 +46,12 @@
 			}
 		},
 		"入": {
-			"readings": ["ニュウ", "い(る)", "い(れる)", "はい(る)"],
+			"readings": [
+				"ニュウ",
+				"い(る)",
+				"い(れる)",
+				"はい(る)"
+			],
 			"meaning": "to enter",
 			"strokes": 2,
 			"example": {
@@ -46,7 +61,10 @@
 			}
 		},
 		"八": {
-			"readings": ["ハチ", "や(っつ)"],
+			"readings": [
+				"ハチ",
+				"や(っつ)"
+			],
 			"meaning": "eight",
 			"strokes": 2,
 			"example": {
@@ -56,7 +74,11 @@
 			}
 		},
 		"土": {
-			"readings": ["ド", "ト", "つち"],
+			"readings": [
+				"ド",
+				"ト",
+				"つち"
+			],
 			"meaning": "earth; soil",
 			"strokes": 3,
 			"example": {
@@ -66,7 +88,9 @@
 			}
 		},
 		"士": {
-			"readings": ["シ"],
+			"readings": [
+				"シ"
+			],
 			"meaning": "samurai; professional (as in 弁護士)",
 			"strokes": 3,
 			"example": {
@@ -76,7 +100,11 @@
 			}
 		},
 		"天": {
-			"readings": ["テン", "あめ", "あま"],
+			"readings": [
+				"テン",
+				"あめ",
+				"あま"
+			],
 			"meaning": "sky; heaven",
 			"strokes": 4,
 			"example": {
@@ -86,7 +114,11 @@
 			}
 		},
 		"夫": {
-			"readings": ["フ", "フウ", "おっと"],
+			"readings": [
+				"フ",
+				"フウ",
+				"おっと"
+			],
 			"meaning": "husband",
 			"strokes": 4,
 			"example": {
@@ -96,7 +128,11 @@
 			}
 		},
 		"大": {
-			"readings": ["ダイ", "タイ", "おお(きい)"],
+			"readings": [
+				"ダイ",
+				"タイ",
+				"おお(きい)"
+			],
 			"meaning": "big",
 			"strokes": 3,
 			"example": {
@@ -106,7 +142,11 @@
 			}
 		},
 		"太": {
-			"readings": ["タイ", "タ", "ふと(い)"],
+			"readings": [
+				"タイ",
+				"タ",
+				"ふと(い)"
+			],
 			"meaning": "fat; thick",
 			"strokes": 4,
 			"example": {
@@ -116,7 +156,10 @@
 			}
 		},
 		"犬": {
-			"readings": ["ケン", "いぬ"],
+			"readings": [
+				"ケン",
+				"いぬ"
+			],
 			"meaning": "dog",
 			"strokes": 4,
 			"example": {
@@ -126,7 +169,9 @@
 			}
 		},
 		"王": {
-			"readings": ["オウ"],
+			"readings": [
+				"オウ"
+			],
 			"meaning": "king",
 			"strokes": 4,
 			"example": {
@@ -136,7 +181,10 @@
 			}
 		},
 		"玉": {
-			"readings": ["ギョク", "たま"],
+			"readings": [
+				"ギョク",
+				"たま"
+			],
 			"meaning": "ball; jewel",
 			"strokes": 5,
 			"example": {
@@ -146,7 +194,11 @@
 			}
 		},
 		"主": {
-			"readings": ["シュ", "ぬし", "おも"],
+			"readings": [
+				"シュ",
+				"ぬし",
+				"おも"
+			],
 			"meaning": "master; main",
 			"strokes": 5,
 			"example": {
@@ -156,7 +208,10 @@
 			}
 		},
 		"刀": {
-			"readings": ["トウ", "かたな"],
+			"readings": [
+				"トウ",
+				"かたな"
+			],
 			"meaning": "sword",
 			"strokes": 2,
 			"example": {
@@ -166,7 +221,11 @@
 			}
 		},
 		"力": {
-			"readings": ["リョク", "リキ", "ちから"],
+			"readings": [
+				"リョク",
+				"リキ",
+				"ちから"
+			],
 			"meaning": "power",
 			"strokes": 2,
 			"example": {
@@ -176,7 +235,10 @@
 			}
 		},
 		"刃": {
-			"readings": ["ジン", "は"],
+			"readings": [
+				"ジン",
+				"は"
+			],
 			"meaning": "blade",
 			"strokes": 3,
 			"example": {
@@ -186,7 +248,9 @@
 			}
 		},
 		"午": {
-			"readings": ["ゴ"],
+			"readings": [
+				"ゴ"
+			],
 			"meaning": "noon",
 			"strokes": 4,
 			"example": {
@@ -196,7 +260,10 @@
 			}
 		},
 		"牛": {
-			"readings": ["ギュウ", "うし"],
+			"readings": [
+				"ギュウ",
+				"うし"
+			],
 			"meaning": "cow",
 			"strokes": 4,
 			"example": {
@@ -206,7 +273,10 @@
 			}
 		},
 		"千": {
-			"readings": ["セン", "ち"],
+			"readings": [
+				"セン",
+				"ち"
+			],
 			"meaning": "thousand",
 			"strokes": 3,
 			"example": {
@@ -216,7 +286,11 @@
 			}
 		},
 		"干": {
-			"readings": ["カン", "ほ(す)", "ひ(る)"],
+			"readings": [
+				"カン",
+				"ほ(す)",
+				"ひ(る)"
+			],
 			"meaning": "to dry",
 			"strokes": 3,
 			"example": {
@@ -226,7 +300,10 @@
 			}
 		},
 		"目": {
-			"readings": ["モク", "め"],
+			"readings": [
+				"モク",
+				"め"
+			],
 			"meaning": "eye",
 			"strokes": 5,
 			"example": {
@@ -236,7 +313,11 @@
 			}
 		},
 		"自": {
-			"readings": ["ジ", "シ", "みずか(ら)"],
+			"readings": [
+				"ジ",
+				"シ",
+				"みずか(ら)"
+			],
 			"meaning": "self",
 			"strokes": 6,
 			"example": {
@@ -246,7 +327,10 @@
 			}
 		},
 		"白": {
-			"readings": ["ハク", "しろ"],
+			"readings": [
+				"ハク",
+				"しろ"
+			],
 			"meaning": "white",
 			"strokes": 5,
 			"example": {
@@ -256,7 +340,9 @@
 			}
 		},
 		"百": {
-			"readings": ["ヒャク"],
+			"readings": [
+				"ヒャク"
+			],
 			"meaning": "hundred",
 			"strokes": 6,
 			"example": {
@@ -266,7 +352,9 @@
 			}
 		},
 		"貝": {
-			"readings": ["かい"],
+			"readings": [
+				"かい"
+			],
 			"meaning": "shellfish",
 			"strokes": 7,
 			"example": {
@@ -276,7 +364,10 @@
 			}
 		},
 		"見": {
-			"readings": ["ケン", "み(る)"],
+			"readings": [
+				"ケン",
+				"み(る)"
+			],
 			"meaning": "to see",
 			"strokes": 7,
 			"example": {
@@ -286,7 +377,10 @@
 			}
 		},
 		"問": {
-			"readings": ["モン", "と(う)"],
+			"readings": [
+				"モン",
+				"と(う)"
+			],
 			"meaning": "to ask; question",
 			"strokes": 11,
 			"example": {
@@ -296,7 +390,12 @@
 			}
 		},
 		"間": {
-			"readings": ["カン", "ケン", "あいだ", "ま"],
+			"readings": [
+				"カン",
+				"ケン",
+				"あいだ",
+				"ま"
+			],
 			"meaning": "interval; between",
 			"strokes": 12,
 			"example": {
@@ -306,7 +405,10 @@
 			}
 		},
 		"休": {
-			"readings": ["キュウ", "やす(む)"],
+			"readings": [
+				"キュウ",
+				"やす(む)"
+			],
 			"meaning": "to rest",
 			"strokes": 6,
 			"example": {
@@ -316,7 +418,10 @@
 			}
 		},
 		"体": {
-			"readings": ["タイ", "からだ"],
+			"readings": [
+				"タイ",
+				"からだ"
+			],
 			"meaning": "body",
 			"strokes": 7,
 			"example": {
@@ -326,7 +431,10 @@
 			}
 		},
 		"今": {
-			"readings": ["コン", "いま"],
+			"readings": [
+				"コン",
+				"いま"
+			],
 			"meaning": "now",
 			"strokes": 4,
 			"example": {
@@ -336,7 +444,9 @@
 			}
 		},
 		"令": {
-			"readings": ["レイ"],
+			"readings": [
+				"レイ"
+			],
 			"meaning": "order; command",
 			"strokes": 5,
 			"example": {
@@ -346,7 +456,10 @@
 			}
 		},
 		"読": {
-			"readings": ["ドク", "よ(む)"],
+			"readings": [
+				"ドク",
+				"よ(む)"
+			],
 			"meaning": "to read",
 			"strokes": 14,
 			"example": {
@@ -356,7 +469,10 @@
 			}
 		},
 		"続": {
-			"readings": ["ゾク", "つづ(く)"],
+			"readings": [
+				"ゾク",
+				"つづ(く)"
+			],
 			"meaning": "to continue",
 			"strokes": 13,
 			"example": {
@@ -366,7 +482,10 @@
 			}
 		},
 		"待": {
-			"readings": ["タイ", "ま(つ)"],
+			"readings": [
+				"タイ",
+				"ま(つ)"
+			],
 			"meaning": "to wait",
 			"strokes": 9,
 			"example": {
@@ -376,7 +495,10 @@
 			}
 		},
 		"持": {
-			"readings": ["ジ", "も(つ)"],
+			"readings": [
+				"ジ",
+				"も(つ)"
+			],
 			"meaning": "to hold",
 			"strokes": 9,
 			"example": {
@@ -386,7 +508,9 @@
 			}
 		},
 		"特": {
-			"readings": ["トク"],
+			"readings": [
+				"トク"
+			],
 			"meaning": "special",
 			"strokes": 10,
 			"example": {
@@ -396,7 +520,10 @@
 			}
 		},
 		"晴": {
-			"readings": ["セイ", "は(れる)"],
+			"readings": [
+				"セイ",
+				"は(れる)"
+			],
 			"meaning": "to clear up (weather)",
 			"strokes": 12,
 			"example": {
@@ -406,7 +533,10 @@
 			}
 		},
 		"清": {
-			"readings": ["セイ", "きよ(い)"],
+			"readings": [
+				"セイ",
+				"きよ(い)"
+			],
 			"meaning": "pure; clean",
 			"strokes": 11,
 			"example": {
@@ -416,7 +546,10 @@
 			}
 		},
 		"情": {
-			"readings": ["ジョウ", "なさ(け)"],
+			"readings": [
+				"ジョウ",
+				"なさ(け)"
+			],
 			"meaning": "feeling",
 			"strokes": 11,
 			"example": {
@@ -426,7 +559,9 @@
 			}
 		},
 		"精": {
-			"readings": ["セイ"],
+			"readings": [
+				"セイ"
+			],
 			"meaning": "spirit; refined",
 			"strokes": 14,
 			"example": {
@@ -436,7 +571,10 @@
 			}
 		},
 		"住": {
-			"readings": ["ジュウ", "す(む)"],
+			"readings": [
+				"ジュウ",
+				"す(む)"
+			],
 			"meaning": "to live (somewhere)",
 			"strokes": 7,
 			"example": {
@@ -446,7 +584,9 @@
 			}
 		},
 		"往": {
-			"readings": ["オウ"],
+			"readings": [
+				"オウ"
+			],
 			"meaning": "to go",
 			"strokes": 8,
 			"example": {
@@ -456,7 +596,10 @@
 			}
 		},
 		"注": {
-			"readings": ["チュウ", "そそ(ぐ)"],
+			"readings": [
+				"チュウ",
+				"そそ(ぐ)"
+			],
 			"meaning": "to pour; to note",
 			"strokes": 8,
 			"example": {
@@ -466,7 +609,11 @@
 			}
 		},
 		"木": {
-			"readings": ["モク", "ボク", "き"],
+			"readings": [
+				"モク",
+				"ボク",
+				"き"
+			],
 			"meaning": "tree; wood",
 			"strokes": 4,
 			"example": {
@@ -476,7 +623,10 @@
 			}
 		},
 		"本": {
-			"readings": ["ホン", "もと"],
+			"readings": [
+				"ホン",
+				"もと"
+			],
 			"meaning": "book; origin",
 			"strokes": 5,
 			"example": {
@@ -486,7 +636,9 @@
 			}
 		},
 		"第": {
-			"readings": ["ダイ"],
+			"readings": [
+				"ダイ"
+			],
 			"meaning": "ordinal prefix (first, second …)",
 			"strokes": 11,
 			"example": {
@@ -496,7 +648,11 @@
 			}
 		},
 		"弟": {
-			"readings": ["テイ", "ダイ", "おとうと"],
+			"readings": [
+				"テイ",
+				"ダイ",
+				"おとうと"
+			],
 			"meaning": "younger brother",
 			"strokes": 7,
 			"example": {
@@ -506,7 +662,10 @@
 			}
 		},
 		"象": {
-			"readings": ["ショウ", "ゾウ"],
+			"readings": [
+				"ショウ",
+				"ゾウ"
+			],
 			"meaning": "elephant; phenomenon",
 			"strokes": 12,
 			"example": {
@@ -516,7 +675,9 @@
 			}
 		},
 		"像": {
-			"readings": ["ゾウ"],
+			"readings": [
+				"ゾウ"
+			],
 			"meaning": "statue; image",
 			"strokes": 14,
 			"example": {
@@ -526,7 +687,11 @@
 			}
 		},
 		"小": {
-			"readings": ["ショウ", "ちい(さい)", "こ"],
+			"readings": [
+				"ショウ",
+				"ちい(さい)",
+				"こ"
+			],
 			"meaning": "small",
 			"strokes": 3,
 			"example": {
@@ -536,7 +701,11 @@
 			}
 		},
 		"少": {
-			"readings": ["ショウ", "すく(ない)", "すこ(し)"],
+			"readings": [
+				"ショウ",
+				"すく(ない)",
+				"すこ(し)"
+			],
 			"meaning": "few; a little",
 			"strokes": 4,
 			"example": {
@@ -546,7 +715,10 @@
 			}
 		},
 		"考": {
-			"readings": ["コウ", "かんが(える)"],
+			"readings": [
+				"コウ",
+				"かんが(える)"
+			],
 			"meaning": "to think",
 			"strokes": 6,
 			"example": {
@@ -556,7 +728,10 @@
 			}
 		},
 		"老": {
-			"readings": ["ロウ", "お(いる)"],
+			"readings": [
+				"ロウ",
+				"お(いる)"
+			],
 			"meaning": "old",
 			"strokes": 6,
 			"example": {
@@ -566,7 +741,10 @@
 			}
 		},
 		"田": {
-			"readings": ["デン", "た"],
+			"readings": [
+				"デン",
+				"た"
+			],
 			"meaning": "rice field",
 			"strokes": 5,
 			"example": {
@@ -576,7 +754,11 @@
 			}
 		},
 		"由": {
-			"readings": ["ユ", "ユウ", "よし"],
+			"readings": [
+				"ユ",
+				"ユウ",
+				"よし"
+			],
 			"meaning": "reason; from",
 			"strokes": 5,
 			"example": {
@@ -586,7 +768,10 @@
 			}
 		},
 		"甲": {
-			"readings": ["コウ", "カン"],
+			"readings": [
+				"コウ",
+				"カン"
+			],
 			"meaning": "shell; the first",
 			"strokes": 5,
 			"example": {
@@ -596,7 +781,10 @@
 			}
 		},
 		"申": {
-			"readings": ["シン", "もう(す)"],
+			"readings": [
+				"シン",
+				"もう(す)"
+			],
 			"meaning": "to say (humble)",
 			"strokes": 5,
 			"example": {
@@ -606,7 +794,10 @@
 			}
 		},
 		"失": {
-			"readings": ["シツ", "うしな(う)"],
+			"readings": [
+				"シツ",
+				"うしな(う)"
+			],
 			"meaning": "to lose",
 			"strokes": 5,
 			"example": {
@@ -616,7 +807,10 @@
 			}
 		},
 		"矢": {
-			"readings": ["シ", "や"],
+			"readings": [
+				"シ",
+				"や"
+			],
 			"meaning": "arrow",
 			"strokes": 5,
 			"example": {
@@ -626,7 +820,10 @@
 			}
 		},
 		"鳥": {
-			"readings": ["チョウ", "とり"],
+			"readings": [
+				"チョウ",
+				"とり"
+			],
 			"meaning": "bird",
 			"strokes": 11,
 			"example": {
@@ -636,7 +833,10 @@
 			}
 		},
 		"島": {
-			"readings": ["トウ", "しま"],
+			"readings": [
+				"トウ",
+				"しま"
+			],
 			"meaning": "island",
 			"strokes": 10,
 			"example": {
@@ -646,7 +846,10 @@
 			}
 		},
 		"険": {
-			"readings": ["ケン", "けわ(しい)"],
+			"readings": [
+				"ケン",
+				"けわ(しい)"
+			],
 			"meaning": "steep; dangerous",
 			"strokes": 11,
 			"example": {
@@ -656,7 +859,9 @@
 			}
 		},
 		"検": {
-			"readings": ["ケン"],
+			"readings": [
+				"ケン"
+			],
 			"meaning": "to examine",
 			"strokes": 12,
 			"example": {
@@ -666,7 +871,9 @@
 			}
 		},
 		"験": {
-			"readings": ["ケン"],
+			"readings": [
+				"ケン"
+			],
 			"meaning": "to test",
 			"strokes": 18,
 			"example": {
@@ -676,7 +883,10 @@
 			}
 		},
 		"責": {
-			"readings": ["セキ", "せ(める)"],
+			"readings": [
+				"セキ",
+				"せ(める)"
+			],
 			"meaning": "to blame; duty",
 			"strokes": 11,
 			"example": {
@@ -686,7 +896,10 @@
 			}
 		},
 		"積": {
-			"readings": ["セキ", "つ(む)"],
+			"readings": [
+				"セキ",
+				"つ(む)"
+			],
 			"meaning": "to pile up",
 			"strokes": 16,
 			"example": {
@@ -696,7 +909,9 @@
 			}
 		},
 		"績": {
-			"readings": ["セキ"],
+			"readings": [
+				"セキ"
+			],
 			"meaning": "achievement",
 			"strokes": 17,
 			"example": {
@@ -706,7 +921,9 @@
 			}
 		},
 		"輸": {
-			"readings": ["ユ"],
+			"readings": [
+				"ユ"
+			],
 			"meaning": "to transport",
 			"strokes": 16,
 			"example": {
@@ -716,7 +933,10 @@
 			}
 		},
 		"輪": {
-			"readings": ["リン", "わ"],
+			"readings": [
+				"リン",
+				"わ"
+			],
 			"meaning": "ring; wheel",
 			"strokes": 15,
 			"example": {
@@ -726,7 +946,10 @@
 			}
 		},
 		"緑": {
-			"readings": ["リョク", "みどり"],
+			"readings": [
+				"リョク",
+				"みどり"
+			],
 			"meaning": "green",
 			"strokes": 14,
 			"example": {
@@ -736,7 +959,10 @@
 			}
 		},
 		"縁": {
-			"readings": ["エン", "ふち"],
+			"readings": [
+				"エン",
+				"ふち"
+			],
 			"meaning": "edge; bond",
 			"strokes": 15,
 			"example": {
@@ -746,7 +972,9 @@
 			}
 		},
 		"復": {
-			"readings": ["フク"],
+			"readings": [
+				"フク"
+			],
 			"meaning": "to return; again",
 			"strokes": 12,
 			"example": {
@@ -756,7 +984,9 @@
 			}
 		},
 		"複": {
-			"readings": ["フク"],
+			"readings": [
+				"フク"
+			],
 			"meaning": "double; multiple",
 			"strokes": 14,
 			"example": {
@@ -766,7 +996,10 @@
 			}
 		},
 		"組": {
-			"readings": ["ソ", "く(む)"],
+			"readings": [
+				"ソ",
+				"く(む)"
+			],
 			"meaning": "to put together; group",
 			"strokes": 11,
 			"example": {
@@ -776,7 +1009,9 @@
 			}
 		},
 		"祖": {
-			"readings": ["ソ"],
+			"readings": [
+				"ソ"
+			],
 			"meaning": "ancestor",
 			"strokes": 9,
 			"example": {
@@ -786,7 +1021,10 @@
 			}
 		},
 		"粗": {
-			"readings": ["ソ", "あら(い)"],
+			"readings": [
+				"ソ",
+				"あら(い)"
+			],
 			"meaning": "coarse",
 			"strokes": 11,
 			"example": {
@@ -796,7 +1034,9 @@
 			}
 		},
 		"析": {
-			"readings": ["セキ"],
+			"readings": [
+				"セキ"
+			],
 			"meaning": "to analyse",
 			"strokes": 8,
 			"example": {
@@ -806,7 +1046,10 @@
 			}
 		},
 		"折": {
-			"readings": ["セツ", "お(る)"],
+			"readings": [
+				"セツ",
+				"お(る)"
+			],
 			"meaning": "to fold; to break",
 			"strokes": 7,
 			"example": {
@@ -816,7 +1059,10 @@
 			}
 		},
 		"手": {
-			"readings": ["シュ", "て"],
+			"readings": [
+				"シュ",
+				"て"
+			],
 			"meaning": "hand",
 			"strokes": 4,
 			"example": {
@@ -826,7 +1072,10 @@
 			}
 		},
 		"毛": {
-			"readings": ["モウ", "け"],
+			"readings": [
+				"モウ",
+				"け"
+			],
 			"meaning": "hair; fur",
 			"strokes": 4,
 			"example": {
@@ -836,7 +1085,9 @@
 			}
 		},
 		"才": {
-			"readings": ["サイ"],
+			"readings": [
+				"サイ"
+			],
 			"meaning": "talent; years of age",
 			"strokes": 3,
 			"example": {
@@ -846,7 +1097,11 @@
 			}
 		},
 		"聞": {
-			"readings": ["ブン", "モン", "き(く)"],
+			"readings": [
+				"ブン",
+				"モン",
+				"き(く)"
+			],
 			"meaning": "to hear; to listen",
 			"strokes": 14,
 			"example": {
@@ -856,7 +1111,10 @@
 			}
 		},
 		"時": {
-			"readings": ["ジ", "とき"],
+			"readings": [
+				"ジ",
+				"とき"
+			],
 			"meaning": "time",
 			"strokes": 10,
 			"example": {
@@ -866,7 +1124,10 @@
 			}
 		},
 		"東": {
-			"readings": ["トウ", "ひがし"],
+			"readings": [
+				"トウ",
+				"ひがし"
+			],
 			"meaning": "east",
 			"strokes": 8,
 			"example": {
@@ -876,7 +1137,10 @@
 			}
 		},
 		"束": {
-			"readings": ["ソク", "たば"],
+			"readings": [
+				"ソク",
+				"たば"
+			],
 			"meaning": "bundle",
 			"strokes": 7,
 			"example": {
@@ -886,7 +1150,9 @@
 			}
 		},
 		"族": {
-			"readings": ["ゾク"],
+			"readings": [
+				"ゾク"
+			],
 			"meaning": "family; tribe",
 			"strokes": 11,
 			"example": {
@@ -896,7 +1162,10 @@
 			}
 		},
 		"旅": {
-			"readings": ["リョ", "たび"],
+			"readings": [
+				"リョ",
+				"たび"
+			],
 			"meaning": "journey",
 			"strokes": 10,
 			"example": {
@@ -906,7 +1175,10 @@
 			}
 		},
 		"新": {
-			"readings": ["シン", "あたら(しい)"],
+			"readings": [
+				"シン",
+				"あたら(しい)"
+			],
 			"meaning": "new",
 			"strokes": 13,
 			"example": {
@@ -916,7 +1188,10 @@
 			}
 		},
 		"親": {
-			"readings": ["シン", "おや"],
+			"readings": [
+				"シン",
+				"おや"
+			],
 			"meaning": "parent",
 			"strokes": 16,
 			"example": {
@@ -1328,7 +1603,12 @@
 	},
 	"sets": [
 		{
-			"members": ["シ", "ツ", "ソ", "ン"],
+			"members": [
+				"シ",
+				"ツ",
+				"ソ",
+				"ン"
+			],
 			"notes": {
 				"シ": "Two dots stacked on the left; the long stroke rises from the bottom left.",
 				"ツ": "Two dots side by side on top; the long stroke falls from the top right.",
@@ -1338,7 +1618,11 @@
 			"marks": {}
 		},
 		{
-			"members": ["ク", "ケ", "タ"],
+			"members": [
+				"ク",
+				"ケ",
+				"タ"
+			],
 			"notes": {
 				"ク": "Two strokes; nothing inside.",
 				"ケ": "The second stroke is a straight horizontal; the third falls from its middle.",
@@ -1347,7 +1631,11 @@
 			"marks": {}
 		},
 		{
-			"members": ["ワ", "ウ", "フ"],
+			"members": [
+				"ワ",
+				"ウ",
+				"フ"
+			],
 			"notes": {
 				"ワ": "A short vertical on the left; nothing on top.",
 				"ウ": "A short stroke on top.",
@@ -1356,7 +1644,10 @@
 			"marks": {}
 		},
 		{
-			"members": ["コ", "ユ"],
+			"members": [
+				"コ",
+				"ユ"
+			],
 			"notes": {
 				"コ": "Top and bottom lines the same length, joined on the right.",
 				"ユ": "Short top line; the long bottom line sticks out past the vertical."
@@ -1364,7 +1655,10 @@
 			"marks": {}
 		},
 		{
-			"members": ["チ", "テ"],
+			"members": [
+				"チ",
+				"テ"
+			],
 			"notes": {
 				"チ": "Starts with a short slanting stroke; the long stroke crosses the horizontal and curves left.",
 				"テ": "Two horizontals; the last stroke falls from the lower one."
@@ -1372,7 +1666,10 @@
 			"marks": {}
 		},
 		{
-			"members": ["ナ", "メ"],
+			"members": [
+				"ナ",
+				"メ"
+			],
 			"notes": {
 				"ナ": "A horizontal crossed by a falling stroke.",
 				"メ": "Two slanting strokes cross; no horizontal."
@@ -1380,7 +1677,10 @@
 			"marks": {}
 		},
 		{
-			"members": ["ア", "マ"],
+			"members": [
+				"ア",
+				"マ"
+			],
 			"notes": {
 				"ア": "The second stroke falls from inside the fold to the lower left.",
 				"マ": "The second stroke is a short stroke to the lower right."
@@ -1388,7 +1688,10 @@
 			"marks": {}
 		},
 		{
-			"members": ["ヌ", "ス"],
+			"members": [
+				"ヌ",
+				"ス"
+			],
 			"notes": {
 				"ヌ": "The short stroke crosses the fold.",
 				"ス": "The short stroke touches the long sweep and points down to the right; it does not cross it."
@@ -1396,7 +1699,10 @@
 			"marks": {}
 		},
 		{
-			"members": ["ル", "レ"],
+			"members": [
+				"ル",
+				"レ"
+			],
 			"notes": {
 				"ル": "Two strokes.",
 				"レ": "One stroke."
@@ -1404,7 +1710,10 @@
 			"marks": {}
 		},
 		{
-			"members": ["ぬ", "め"],
+			"members": [
+				"ぬ",
+				"め"
+			],
 			"notes": {
 				"ぬ": "Ends in a small loop.",
 				"め": "No loop: the end swings open."
@@ -1412,7 +1721,11 @@
 			"marks": {}
 		},
 		{
-			"members": ["ね", "れ", "わ"],
+			"members": [
+				"ね",
+				"れ",
+				"わ"
+			],
 			"notes": {
 				"ね": "Ends in a small loop.",
 				"れ": "Ends in a stroke out to the right.",
@@ -1421,7 +1734,11 @@
 			"marks": {}
 		},
 		{
-			"members": ["は", "ほ", "ま"],
+			"members": [
+				"は",
+				"ほ",
+				"ま"
+			],
 			"notes": {
 				"は": "One horizontal, crossed.",
 				"ほ": "A flat horizontal on top that the vertical does not cross.",
@@ -1430,7 +1747,10 @@
 			"marks": {}
 		},
 		{
-			"members": ["る", "ろ"],
+			"members": [
+				"る",
+				"ろ"
+			],
 			"notes": {
 				"る": "Ends in a small loop.",
 				"ろ": "Open at the end: no loop."
@@ -1438,7 +1758,10 @@
 			"marks": {}
 		},
 		{
-			"members": ["さ", "ち"],
+			"members": [
+				"さ",
+				"ち"
+			],
 			"notes": {
 				"さ": "The bottom curve opens to the right.",
 				"ち": "The bottom curve opens to the left."
@@ -1446,7 +1769,10 @@
 			"marks": {}
 		},
 		{
-			"members": ["き", "さ"],
+			"members": [
+				"き",
+				"さ"
+			],
 			"notes": {
 				"き": "Two horizontals.",
 				"さ": "One horizontal."
@@ -1454,7 +1780,10 @@
 			"marks": {}
 		},
 		{
-			"members": ["い", "り"],
+			"members": [
+				"い",
+				"り"
+			],
 			"notes": {
 				"い": "The left stroke is the longer one.",
 				"り": "The right stroke is the longer one and sweeps down."
@@ -1462,7 +1791,10 @@
 			"marks": {}
 		},
 		{
-			"members": ["あ", "お"],
+			"members": [
+				"あ",
+				"お"
+			],
 			"notes": {
 				"あ": "No dot; a separate round stroke crosses the vertical.",
 				"お": "The vertical itself loops; a dot at the top right."
@@ -1470,62 +1802,106 @@
 			"marks": {}
 		},
 		{
-			"members": ["オ", "才"],
+			"members": [
+				"オ",
+				"才"
+			],
 			"notes": {
 				"オ": "Katakana: the third stroke starts at the crossing and falls left.",
 				"才": "Kanji: the third stroke starts right of the vertical and cuts through it."
 			},
 			"marks": {
-				"才": [2]
+				"才": [
+					2
+				]
 			}
 		},
 		{
-			"members": ["チ", "千"],
+			"members": [
+				"チ",
+				"千"
+			],
 			"notes": {
 				"チ": "Katakana: the last stroke curves to the left.",
 				"千": "Kanji: the vertical is straight."
 			},
 			"marks": {
-				"千": [2]
+				"千": [
+					2
+				]
 			}
 		},
 		{
-			"members": ["未", "末"],
+			"members": [
+				"未",
+				"末"
+			],
 			"notes": {
 				"未": "The upper horizontal is the shorter one.",
 				"末": "The upper horizontal is the longer one."
 			},
 			"marks": {
-				"未": [0, 1],
-				"末": [0, 1]
+				"未": [
+					0,
+					1
+				],
+				"末": [
+					0,
+					1
+				]
 			}
 		},
 		{
-			"members": ["人", "入", "八"],
+			"members": [
+				"人",
+				"入",
+				"八"
+			],
 			"notes": {
 				"人": "The left stroke is the long one; the right stroke leans on it.",
 				"入": "The right stroke is the long one and starts at the top; the left stroke leans on it.",
 				"八": "The two strokes do not touch."
 			},
 			"marks": {
-				"人": [0],
-				"入": [1],
-				"八": [0, 1]
+				"人": [
+					0
+				],
+				"入": [
+					1
+				],
+				"八": [
+					0,
+					1
+				]
 			}
 		},
 		{
-			"members": ["土", "士"],
+			"members": [
+				"土",
+				"士"
+			],
 			"notes": {
 				"土": "The lower horizontal is the longer one.",
 				"士": "The upper horizontal is the longer one."
 			},
 			"marks": {
-				"土": [0, 2],
-				"士": [0, 2]
+				"土": [
+					0,
+					2
+				],
+				"士": [
+					0,
+					2
+				]
 			}
 		},
 		{
-			"members": ["天", "夫", "失", "矢"],
+			"members": [
+				"天",
+				"夫",
+				"失",
+				"矢"
+			],
 			"notes": {
 				"天": "No top-left stroke; the long left-falling stroke starts under the top line.",
 				"夫": "No top-left stroke; the long left-falling stroke pokes above the top line.",
@@ -1533,14 +1909,28 @@
 				"矢": "A short top-left stroke; the long left-falling stroke starts under the top."
 			},
 			"marks": {
-				"天": [2],
-				"夫": [2],
-				"失": [0, 3],
-				"矢": [0, 3]
+				"天": [
+					2
+				],
+				"夫": [
+					2
+				],
+				"失": [
+					0,
+					3
+				],
+				"矢": [
+					0,
+					3
+				]
 			}
 		},
 		{
-			"members": ["大", "太", "犬"],
+			"members": [
+				"大",
+				"太",
+				"犬"
+			],
 			"notes": {
 				"大": "No dot.",
 				"太": "A dot between the legs.",
@@ -1548,12 +1938,20 @@
 			},
 			"marks": {
 				"大": [],
-				"太": [3],
-				"犬": [3]
+				"太": [
+					3
+				],
+				"犬": [
+					3
+				]
 			}
 		},
 		{
-			"members": ["王", "玉", "主"],
+			"members": [
+				"王",
+				"玉",
+				"主"
+			],
 			"notes": {
 				"王": "No dot.",
 				"玉": "A dot at the lower right.",
@@ -1561,126 +1959,224 @@
 			},
 			"marks": {
 				"王": [],
-				"玉": [4],
-				"主": [0]
+				"玉": [
+					4
+				],
+				"主": [
+					0
+				]
 			}
 		},
 		{
-			"members": ["刀", "力", "刃"],
+			"members": [
+				"刀",
+				"力",
+				"刃"
+			],
 			"notes": {
 				"刀": "The left-falling stroke stays under the top.",
 				"力": "The left-falling stroke pokes out above the top.",
 				"刃": "A dot on the blade."
 			},
 			"marks": {
-				"刀": [1],
-				"力": [1],
-				"刃": [2]
+				"刀": [
+					1
+				],
+				"力": [
+					1
+				],
+				"刃": [
+					2
+				]
 			}
 		},
 		{
-			"members": ["午", "牛"],
+			"members": [
+				"午",
+				"牛"
+			],
 			"notes": {
 				"午": "The vertical stops at the upper horizontal.",
 				"牛": "The vertical pokes out above the top."
 			},
 			"marks": {
-				"午": [3],
-				"牛": [3]
+				"午": [
+					3
+				],
+				"牛": [
+					3
+				]
 			}
 		},
 		{
-			"members": ["千", "干"],
+			"members": [
+				"千",
+				"干"
+			],
 			"notes": {
 				"千": "Starts with a left-falling stroke.",
 				"干": "Starts with a flat horizontal."
 			},
 			"marks": {
-				"千": [0],
-				"干": [0]
+				"千": [
+					0
+				],
+				"干": [
+					0
+				]
 			}
 		},
 		{
-			"members": ["目", "自"],
+			"members": [
+				"目",
+				"自"
+			],
 			"notes": {
 				"目": "Nothing on top.",
 				"自": "A short left-falling stroke on top."
 			},
 			"marks": {
 				"目": [],
-				"自": [0]
+				"自": [
+					0
+				]
 			}
 		},
 		{
-			"members": ["白", "百"],
+			"members": [
+				"白",
+				"百"
+			],
 			"notes": {
 				"白": "Nothing above the short left-falling stroke.",
 				"百": "A horizontal on top of 白."
 			},
 			"marks": {
 				"白": [],
-				"百": [0]
+				"百": [
+					0
+				]
 			}
 		},
 		{
-			"members": ["貝", "見"],
+			"members": [
+				"貝",
+				"見"
+			],
 			"notes": {
 				"貝": "Ends in a short dot.",
 				"見": "Ends in a long stroke that bends right and hooks up."
 			},
 			"marks": {
-				"貝": [6],
-				"見": [6]
+				"貝": [
+					6
+				],
+				"見": [
+					6
+				]
 			}
 		},
 		{
-			"members": ["問", "間", "聞"],
+			"members": [
+				"問",
+				"間",
+				"聞"
+			],
 			"notes": {
 				"問": "A mouth (口) in the gate: you ask with your mouth.",
 				"間": "The sun (日) in the gate.",
 				"聞": "An ear (耳) in the gate: you hear with your ears."
 			},
 			"marks": {
-				"問": [8, 9, 10],
-				"間": [8, 9, 10, 11],
-				"聞": [8, 9, 10, 11, 12, 13]
+				"問": [
+					8,
+					9,
+					10
+				],
+				"間": [
+					8,
+					9,
+					10,
+					11
+				],
+				"聞": [
+					8,
+					9,
+					10,
+					11,
+					12,
+					13
+				]
 			}
 		},
 		{
-			"members": ["休", "体"],
+			"members": [
+				"休",
+				"体"
+			],
 			"notes": {
 				"休": "No horizontal at the bottom (木): a person resting by a tree.",
 				"体": "A short horizontal near the bottom (本)."
 			},
 			"marks": {
 				"休": [],
-				"体": [6]
+				"体": [
+					6
+				]
 			}
 		},
 		{
-			"members": ["今", "令"],
+			"members": [
+				"今",
+				"令"
+			],
 			"notes": {
 				"今": "Nothing under the fold.",
 				"令": "Ends in a fold and a short stroke under it (like マ)."
 			},
 			"marks": {
 				"今": [],
-				"令": [4]
+				"令": [
+					4
+				]
 			}
 		},
 		{
-			"members": ["読", "続"],
+			"members": [
+				"読",
+				"続"
+			],
 			"notes": {
 				"読": "Speech (言): reading.",
 				"続": "Thread (糸): a thread goes on."
 			},
 			"marks": {
-				"読": [0, 1, 2, 3, 4, 5, 6],
-				"続": [0, 1, 2, 3, 4, 5]
+				"読": [
+					0,
+					1,
+					2,
+					3,
+					4,
+					5,
+					6
+				],
+				"続": [
+					0,
+					1,
+					2,
+					3,
+					4,
+					5
+				]
 			}
 		},
 		{
-			"members": ["待", "持", "特", "時"],
+			"members": [
+				"待",
+				"持",
+				"特",
+				"時"
+			],
 			"notes": {
 				"待": "Step (彳): waiting for someone to come.",
 				"持": "Hand (扌): holding.",
@@ -1688,14 +2184,37 @@
 				"時": "Sun (日): time."
 			},
 			"marks": {
-				"待": [0, 1, 2],
-				"持": [0, 1, 2],
-				"特": [0, 1, 2, 3],
-				"時": [0, 1, 2, 3]
+				"待": [
+					0,
+					1,
+					2
+				],
+				"持": [
+					0,
+					1,
+					2
+				],
+				"特": [
+					0,
+					1,
+					2,
+					3
+				],
+				"時": [
+					0,
+					1,
+					2,
+					3
+				]
 			}
 		},
 		{
-			"members": ["晴", "清", "情", "精"],
+			"members": [
+				"晴",
+				"清",
+				"情",
+				"精"
+			],
 			"notes": {
 				"晴": "Sun (日): the weather.",
 				"清": "Water (氵): clear water.",
@@ -1703,82 +2222,160 @@
 				"精": "Rice (米): refined."
 			},
 			"marks": {
-				"晴": [0, 1, 2, 3],
-				"清": [0, 1, 2],
-				"情": [0, 1, 2],
-				"精": [0, 1, 2, 3, 4, 5]
+				"晴": [
+					0,
+					1,
+					2,
+					3
+				],
+				"清": [
+					0,
+					1,
+					2
+				],
+				"情": [
+					0,
+					1,
+					2
+				],
+				"精": [
+					0,
+					1,
+					2,
+					3,
+					4,
+					5
+				]
 			}
 		},
 		{
-			"members": ["住", "往", "注"],
+			"members": [
+				"住",
+				"往",
+				"注"
+			],
 			"notes": {
 				"住": "Person (亻): where a person lives.",
 				"往": "Step (彳): going somewhere.",
 				"注": "Water (氵): pouring."
 			},
 			"marks": {
-				"住": [0, 1],
-				"往": [0, 1, 2],
-				"注": [0, 1, 2]
+				"住": [
+					0,
+					1
+				],
+				"往": [
+					0,
+					1,
+					2
+				],
+				"注": [
+					0,
+					1,
+					2
+				]
 			}
 		},
 		{
-			"members": ["木", "本"],
+			"members": [
+				"木",
+				"本"
+			],
 			"notes": {
 				"木": "Nothing added.",
 				"本": "A short horizontal near the bottom: the root."
 			},
 			"marks": {
 				"木": [],
-				"本": [4]
+				"本": [
+					4
+				]
 			}
 		},
 		{
-			"members": ["第", "弟"],
+			"members": [
+				"第",
+				"弟"
+			],
 			"notes": {
 				"第": "Bamboo (⺮) on top.",
 				"弟": "Two dots on top."
 			},
 			"marks": {
-				"第": [0, 1, 2, 3, 4, 5],
-				"弟": [0, 1]
+				"第": [
+					0,
+					1,
+					2,
+					3,
+					4,
+					5
+				],
+				"弟": [
+					0,
+					1
+				]
 			}
 		},
 		{
-			"members": ["象", "像"],
+			"members": [
+				"象",
+				"像"
+			],
 			"notes": {
 				"象": "No person.",
 				"像": "A person (亻) on the left."
 			},
 			"marks": {
 				"象": [],
-				"像": [0, 1]
+				"像": [
+					0,
+					1
+				]
 			}
 		},
 		{
-			"members": ["小", "少"],
+			"members": [
+				"小",
+				"少"
+			],
 			"notes": {
 				"小": "Three strokes.",
 				"少": "A fourth stroke falls to the lower left."
 			},
 			"marks": {
 				"小": [],
-				"少": [3]
+				"少": [
+					3
+				]
 			}
 		},
 		{
-			"members": ["考", "老"],
+			"members": [
+				"考",
+				"老"
+			],
 			"notes": {
 				"考": "The bottom is a horizontal and a fold with a hook.",
 				"老": "The bottom is 匕: a stroke and a curve to the right."
 			},
 			"marks": {
-				"考": [4, 5],
-				"老": [4, 5]
+				"考": [
+					4,
+					5
+				],
+				"老": [
+					4,
+					5
+				]
 			}
 		},
 		{
-			"members": ["田", "由", "甲", "申"],
+			"members": [
+				"田",
+				"由",
+				"甲",
+				"申"
+			],
 			"notes": {
 				"田": "The vertical stays inside.",
 				"由": "The vertical comes out at the top.",
@@ -1788,36 +2385,80 @@
 			"marks": {
 				"田": [],
 				"由": [],
-				"甲": [4],
-				"申": [4]
+				"甲": [
+					4
+				],
+				"申": [
+					4
+				]
 			}
 		},
 		{
-			"members": ["鳥", "島"],
+			"members": [
+				"鳥",
+				"島"
+			],
 			"notes": {
 				"鳥": "Four dots at the bottom.",
 				"島": "A mountain (山) instead of the four dots."
 			},
 			"marks": {
-				"鳥": [7, 8, 9, 10],
-				"島": [7, 8, 9]
+				"鳥": [
+					7,
+					8,
+					9,
+					10
+				],
+				"島": [
+					7,
+					8,
+					9
+				]
 			}
 		},
 		{
-			"members": ["険", "検", "験"],
+			"members": [
+				"険",
+				"検",
+				"験"
+			],
 			"notes": {
 				"険": "Hill (阝): steep.",
 				"検": "Wood (木): examining.",
 				"験": "Horse (馬): testing."
 			},
 			"marks": {
-				"険": [0, 1, 2],
-				"検": [0, 1, 2, 3],
-				"験": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+				"険": [
+					0,
+					1,
+					2
+				],
+				"検": [
+					0,
+					1,
+					2,
+					3
+				],
+				"験": [
+					0,
+					1,
+					2,
+					3,
+					4,
+					5,
+					6,
+					7,
+					8,
+					9
+				]
 			}
 		},
 		{
-			"members": ["責", "積", "績"],
+			"members": [
+				"責",
+				"積",
+				"績"
+			],
 			"notes": {
 				"責": "Nothing on the left.",
 				"積": "Grain (禾): piling up.",
@@ -1825,80 +2466,183 @@
 			},
 			"marks": {
 				"責": [],
-				"積": [0, 1, 2, 3, 4],
-				"績": [0, 1, 2, 3, 4, 5]
+				"積": [
+					0,
+					1,
+					2,
+					3,
+					4
+				],
+				"績": [
+					0,
+					1,
+					2,
+					3,
+					4,
+					5
+				]
 			}
 		},
 		{
-			"members": ["輸", "輪"],
+			"members": [
+				"輸",
+				"輪"
+			],
 			"notes": {
 				"輸": "On the right, 月 and a knife (刂).",
 				"輪": "On the right, 冊 under the roof."
 			},
 			"marks": {
-				"輸": [10, 11, 12, 13, 14, 15],
-				"輪": [10, 11, 12, 13, 14]
+				"輸": [
+					10,
+					11,
+					12,
+					13,
+					14,
+					15
+				],
+				"輪": [
+					10,
+					11,
+					12,
+					13,
+					14
+				]
 			}
 		},
 		{
-			"members": ["緑", "縁"],
+			"members": [
+				"緑",
+				"縁"
+			],
 			"notes": {
 				"緑": "On the right, 录: water drops at the bottom.",
 				"縁": "On the right, 彖: a pig at the bottom."
 			},
 			"marks": {
-				"緑": [9, 10, 11, 12, 13],
-				"縁": [9, 10, 11, 12, 13, 14]
+				"緑": [
+					9,
+					10,
+					11,
+					12,
+					13
+				],
+				"縁": [
+					9,
+					10,
+					11,
+					12,
+					13,
+					14
+				]
 			}
 		},
 		{
-			"members": ["復", "複"],
+			"members": [
+				"復",
+				"複"
+			],
 			"notes": {
 				"復": "Step (彳): going back.",
 				"複": "Clothing (衤): layered."
 			},
 			"marks": {
-				"復": [0, 1, 2],
-				"複": [0, 1, 2, 3, 4]
+				"復": [
+					0,
+					1,
+					2
+				],
+				"複": [
+					0,
+					1,
+					2,
+					3,
+					4
+				]
 			}
 		},
 		{
-			"members": ["組", "祖", "粗"],
+			"members": [
+				"組",
+				"祖",
+				"粗"
+			],
 			"notes": {
 				"組": "Thread (糸): putting together.",
 				"祖": "Altar (礻): ancestors.",
 				"粗": "Rice (米): coarse."
 			},
 			"marks": {
-				"組": [0, 1, 2, 3, 4, 5],
-				"祖": [0, 1, 2, 3],
-				"粗": [0, 1, 2, 3, 4, 5]
+				"組": [
+					0,
+					1,
+					2,
+					3,
+					4,
+					5
+				],
+				"祖": [
+					0,
+					1,
+					2,
+					3
+				],
+				"粗": [
+					0,
+					1,
+					2,
+					3,
+					4,
+					5
+				]
 			}
 		},
 		{
-			"members": ["析", "折"],
+			"members": [
+				"析",
+				"折"
+			],
 			"notes": {
 				"析": "Wood (木): splitting wood.",
 				"折": "Hand (扌): folding."
 			},
 			"marks": {
-				"析": [0, 1, 2, 3],
-				"折": [0, 1, 2]
+				"析": [
+					0,
+					1,
+					2,
+					3
+				],
+				"折": [
+					0,
+					1,
+					2
+				]
 			}
 		},
 		{
-			"members": ["手", "毛"],
+			"members": [
+				"手",
+				"毛"
+			],
 			"notes": {
 				"手": "The vertical hooks to the left.",
 				"毛": "The last stroke bends to the right."
 			},
 			"marks": {
-				"手": [3],
-				"毛": [3]
+				"手": [
+					3
+				],
+				"毛": [
+					3
+				]
 			}
 		},
 		{
-			"members": ["東", "束"],
+			"members": [
+				"東",
+				"束"
+			],
 			"notes": {
 				"東": "The sun (日) in the middle.",
 				"束": "A mouth (口) in the middle."
@@ -1906,7 +2650,10 @@
 			"marks": {}
 		},
 		{
-			"members": ["族", "旅"],
+			"members": [
+				"族",
+				"旅"
+			],
 			"notes": {
 				"族": "An arrow (矢) at the bottom right.",
 				"旅": "No arrow: the bottom right ends in a sweep."
@@ -1914,14 +2661,30 @@
 			"marks": {}
 		},
 		{
-			"members": ["新", "親"],
+			"members": [
+				"新",
+				"親"
+			],
 			"notes": {
 				"新": "An axe (斤) on the right.",
 				"親": "See (見) on the right."
 			},
 			"marks": {
-				"新": [9, 10, 11, 12],
-				"親": [9, 10, 11, 12, 13, 14, 15]
+				"新": [
+					9,
+					10,
+					11,
+					12
+				],
+				"親": [
+					9,
+					10,
+					11,
+					12,
+					13,
+					14,
+					15
+				]
 			}
 		}
 	]

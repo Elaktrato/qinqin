@@ -160,7 +160,7 @@
 	"practice.exam.packUnreadable": "Nepavyko perskaityti šio egzamino klausimų. Gali reikėti, kad administratorius atnaujintų paketą.",
 	"practice.exam.print.close": "Atgal į ataskaitą",
 	"practice.exam.print.foot": "Apytiksliai bandomojo egzamino balai, ne oficialus rezultatas.",
-	"practice.exam.print.hint": "Mygtukas „Spausdinti“ atveria naršyklės spausdinimo langą, kuriame parinktimi „Išsaugoti kaip PDF“ sukursite failą.",
+	"practice.exam.print.hint": "Mygtukas „Spausdinti“ atveria spausdinimo langą, kuriame parinktimi „Išsaugoti kaip PDF“ sukursite failą.",
 	"practice.exam.print.meta": "Bandomojo egzamino ataskaita · {date}",
 	"practice.exam.print.noPrint": "Ši programėlės versija negali spausdinti. Atnaujinkite programėlę arba spausdinkite iš naršyklės.",
 	"practice.exam.print.print": "Spausdinti",

@@ -1,6 +1,7 @@
 // The stroke data of a writing sheet's characters (the installed strokes packs through /hanzi/, lib/writing), a few
 // requests at a time; each answer goes into the map as it comes, so the sheet fills in while it loads. A character
-// with no data, or whose request failed, is null: the sheet draws the font's glyph for it.
+// with no data, or whose request failed, is null: the sheet draws the font's glyph for it. Once `cancelled` says so
+// (the view closed), it asks for nothing more and hands nothing over.
 
 import type { StrokeCache } from '#lib/context/caches.ts';
 import { fetchStrokeData } from '#lib/writing/strokeData.ts';
@@ -18,14 +19,16 @@ export async function loadSheetStrokes(
 	chars: readonly string[],
 	lang: string,
 	onupdate: (map: ReadonlyMap<string, CharStrokes | null>) => void,
+	cancelled: () => boolean = () => false,
 	fetchFn: typeof fetch = fetch
 ): Promise<ReadonlyMap<string, CharStrokes | null>> {
 	const map = new Map<string, CharStrokes | null>();
 	let next = 0;
 	async function worker(): Promise<void> {
-		while (next < chars.length) {
+		while (next < chars.length && !cancelled()) {
 			const ch = chars[next++];
 			const result = await fetchStrokeData(cache, ch, fetchFn, lang);
+			if (cancelled()) return;
 			map.set(ch, result.kind === 'ok' ? parseStrokeData(ch, result.data) : null);
 			onupdate(new Map(map));
 		}

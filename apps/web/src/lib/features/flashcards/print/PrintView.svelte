@@ -14,7 +14,7 @@
 	import { canPrint, printPage } from '#lib/native/print.ts';
 	import { Button, Select, Tabs } from '#lib/ui/index.ts';
 	import { registerDismissable } from '#lib/ui/dismissStack.ts';
-	import { inertAround } from '#lib/ui/modal.ts';
+	import { inertAround, wrapTab } from '#lib/ui/modal.ts';
 	import type { BrowseRow } from '../browse/browseRows';
 	import { loadSheetStrokes } from './sheetStrokes';
 	import type { CharStrokes } from '#lib/writing/strokes.ts';
@@ -53,6 +53,10 @@
 	let strokes = $state<ReadonlyMap<string, CharStrokes | null>>(new Map());
 	let loading = $state(false);
 	let started = false;
+	// Set when the view goes: the stroke loader stops asking for the rest.
+	let closed = false;
+	// Only the writing sheet waits for the stroke data.
+	const strokesBusy = $derived(loading && kind === 'writing');
 
 	const kinds = $derived([
 		{ id: 'words', label: t('flashcards.print.words') },
@@ -75,7 +79,8 @@
 			session.caches.strokes,
 			chars,
 			primaryLanguage(language),
-			(map) => (strokes = map)
+			(map) => (strokes = map),
+			() => closed
 		).finally(() => (loading = false));
 	});
 
@@ -89,6 +94,7 @@
 	}
 
 	function onkeydown(event: KeyboardEvent): void {
+		if (root !== undefined) wrapTab(event, root);
 		if (event.key !== 'Escape' || event.defaultPrevented) return;
 		event.preventDefault();
 		onclose();
@@ -100,6 +106,7 @@
 		const unregister = registerDismissable(onclose);
 		root.querySelector<HTMLElement>('button')?.focus();
 		return () => {
+			closed = true;
 			unregister();
 			undoInert();
 		};
@@ -157,12 +164,17 @@
 			{/if}
 		</div>
 		<div class="act">
-			<Button variant="primary" icon="download" disabled={count === 0 || loading} onclick={() => void print()}>
+			<Button
+				variant="primary"
+				icon="download"
+				disabled={count === 0 || strokesBusy}
+				onclick={() => void print()}
+			>
 				{t('flashcards.print.print')}
 			</Button>
 			<p class="hint">{t('flashcards.print.hint')}</p>
 		</div>
-		{#if loading}
+		{#if strokesBusy}
 			<p class="hint" role="status">
 				{t('flashcards.print.loading', { done: strokes.size, total: writing.chars.length })}
 			</p>
