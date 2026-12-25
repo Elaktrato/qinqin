@@ -18,7 +18,9 @@ the saved answer), the per-user AI limits of every AI call (`rate_limited`, `in_
 | `POST /api/reader/explain` | `{language, sentence, explanationLanguage?, again?}` | `{translation, words, grammar, provider, model, createdAt, saved}` |
 
 - `language` is the sentence's language code (400 otherwise). `sentence` is the sentence, its white space folded to
-  single spaces and trimmed: empty is 422 `empty`, more than 400 code points 413 `too_long`.
+  single spaces and trimmed: empty is 422 `empty`, more than 400 code points 413 `too_long`. The web sends the
+  sentence around the word or the selection as a saved example sentence is cut (`lib/features/reader/sentence.ts`:
+  at most 200 code points, a window around the word in a longer one).
 - `explanationLanguage` is the language of the translation, the meanings, roles and notes: one of the journal's
   `explanationLanguages` (`../journal/entries.json`); missing or `""` is `en`, an unlisted one 400. The web sends the
   workspace's journal explanation language.
@@ -32,6 +34,6 @@ the saved answer), the per-user AI limits of every AI call (`rate_limited`, `in_
   holds first, at most 200.
 - **Checks.** An answer needs a translation and at least one word, else it is `bad_reply` (422) and nothing is kept. A
   word whose `text` is not the sentence's own is dropped (at most 80 words). At most six grammar points, each with a
-  `point` name and a `note`; `pack`, `lesson` and `title` name the listed lesson the model linked, or are `""` when it
+  `point` name (required) and a `note`; `pack`, `lesson` and `title` name the listed lesson the model linked, or are `""` when it
   linked none or one that was not listed. When a saved answer is read, a link to a lesson no longer installed reads
   `""` too. The web opens a link at `/grammar/{pack}/{lesson}`.

@@ -10,6 +10,8 @@ import { t } from '#lib/i18n/index.ts';
 export interface ExplainerOptions {
 	/** The sentence's language (the book's). */
 	language: () => string;
+	/** The lang attribute of the book's text (zh-Hans/zh-Hant select glyphs). */
+	textLang?: () => string;
 	/** The workspace whose journal explanation language the answer is written in; null is English. */
 	workspaceId: () => number | null;
 	/** The calls it makes (injected for tests). */
@@ -31,6 +33,8 @@ export class SentenceExplainer {
 	#opts: ExplainerOptions;
 	/** Bumped on every open and close: an answer for an older request is dropped. */
 	#asked = 0;
+	/** Whether the last request asked anew: Try again repeats it as it was (a failed open never spends a call). */
+	#lastAgain = false;
 
 	constructor(opts: ExplainerOptions) {
 		this.#opts = opts;
@@ -45,17 +49,22 @@ export class SentenceExplainer {
 		}
 	}
 
-	open(sentence: string, textLang = ''): void {
+	open(sentence: string): void {
 		const text = sentence.replace(/\s+/gu, ' ').trim();
 		if (!text) return;
 		this.sentence = text;
-		this.textLang = textLang;
+		this.textLang = this.#opts.textLang?.() ?? '';
 		void this.#run(false);
 	}
 
 	/** Asks the provider anew (the saved answer is replaced). */
 	again(): void {
 		if (this.sentence !== null) void this.#run(true);
+	}
+
+	/** Repeats the last request after a failure: the saved answer is used when it was an open. */
+	retry(): void {
+		if (this.sentence !== null) void this.#run(this.#lastAgain);
 	}
 
 	close(): void {
@@ -77,6 +86,7 @@ export class SentenceExplainer {
 
 	async #run(again: boolean): Promise<void> {
 		const mine = ++this.#asked;
+		this.#lastAgain = again;
 		const sentence = this.sentence;
 		if (sentence === null) return;
 		this.busy = true;

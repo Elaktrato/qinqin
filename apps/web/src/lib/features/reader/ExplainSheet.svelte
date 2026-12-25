@@ -29,7 +29,7 @@
 				<p class="hint">{t('reader.explain.working')}</p>
 			{:else if explainer.error}
 				<p class="error">{explainer.error}</p>
-				<Button onclick={() => explainer.again()}>{t('reader.explain.retry')}</Button>
+				<Button onclick={() => explainer.retry()}>{t('reader.explain.retry')}</Button>
 			{/if}
 		</div>
 		{#if answer && !explainer.busy}
@@ -84,9 +84,6 @@
 	.translation {
 		margin: 0;
 		color: var(--readable-muted);
-	}
-	.state:empty {
-		display: none;
 	}
 	.hint,
 	.note {

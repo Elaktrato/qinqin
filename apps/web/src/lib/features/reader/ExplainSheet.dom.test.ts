@@ -32,8 +32,8 @@ const answer = (saved: boolean): SentenceExplanation => ({
 
 async function open(saved = false) {
 	const ask = vi.fn(async (_l: string, _s: string, _e?: string, again?: boolean) => answer(again ? false : saved));
-	const ex = new SentenceExplainer({ language: () => 'zh', workspaceId: () => null, ask });
-	ex.open('我在学习中文。', 'zh-Hans');
+	const ex = new SentenceExplainer({ language: () => 'zh', textLang: () => 'zh-Hans', workspaceId: () => null, ask });
+	ex.open('我在学习中文。');
 	render(ExplainSheet, { props: { explainer: ex } });
 	await screen.findByText('I am learning Chinese.');
 	return { ex, ask };

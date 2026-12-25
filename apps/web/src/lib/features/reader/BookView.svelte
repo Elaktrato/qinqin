@@ -36,6 +36,7 @@
 	// Explain this sentence: the book's language, explained in its workspace's journal explanation language.
 	const explainer = new SentenceExplainer({
 		language: () => reader.book?.language ?? '',
+		textLang: () => reader.textLang,
 		workspaceId: () => reader.studyWorkspaceId
 	});
 </script>

@@ -67,12 +67,26 @@ func TestExplainSentenceIsSavedAndLinksLessons(t *testing.T) {
 	if !again.Saved || again.Translation != got.Translation || again.CreatedAt != got.CreatedAt || e.explainCalls(t) != 1 {
 		t.Fatalf("the saved answer was not sent: %+v, calls %d", again, e.explainCalls(t))
 	}
+	// Another user asking the same never gets this one's answer.
+	other := registerUser(t, e.url, "other", e.token)
+	if r := doJSON(t, http.MethodPut, e.url, "/api/ai/keys/anthropic", other, map[string]string{"key": aiGoodKey}); r.StatusCode != 200 {
+		t.Fatalf("other's key: %d", r.StatusCode)
+	}
+	r := doJSON(t, http.MethodPost, e.url, "/api/reader/explain", other, map[string]any{"language": "zh", "sentence": explainSentence, "explanationLanguage": "de"})
+	var theirs explainBody
+	if r.StatusCode != 200 {
+		t.Fatalf("other: %d %s", r.StatusCode, aiBodyOf(t, r))
+	}
+	decodeJSON(t, r, &theirs)
+	if theirs.Saved || e.explainCalls(t) != 2 {
+		t.Fatalf("another user got the saved answer: %+v, calls %d", theirs, e.explainCalls(t))
+	}
 	// Another explanation language is another answer.
 	if en := e.explain(t, map[string]any{"language": "zh", "sentence": explainSentence}); en.Saved || en.Translation != "Fake translation (en)" {
 		t.Fatalf("english answer = %+v", en)
 	}
 	ask["again"] = true
-	if anew := e.explain(t, ask); anew.Saved || e.explainCalls(t) != 3 {
+	if anew := e.explain(t, ask); anew.Saved || e.explainCalls(t) != 4 {
 		t.Fatalf("again = %+v, calls %d", anew, e.explainCalls(t))
 	}
 	// A lesson uninstalled since is no longer linked.

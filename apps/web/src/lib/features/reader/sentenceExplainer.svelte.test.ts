@@ -17,14 +17,20 @@ const answer = (over: Partial<SentenceExplanation> = {}): SentenceExplanation =>
 
 function make(ask = vi.fn(async () => answer()), ws: number | null = 4) {
 	const settings = vi.fn(async () => ({ guidance: '', explanationLanguage: 'de' }));
-	const ex = new SentenceExplainer({ language: () => 'ja', workspaceId: () => ws, ask, settings });
+	const ex = new SentenceExplainer({
+		language: () => 'ja',
+		textLang: () => 'ja',
+		workspaceId: () => ws,
+		ask,
+		settings
+	});
 	return { ex, ask, settings };
 }
 
 describe('SentenceExplainer', () => {
 	it('asks in the journal explanation language, then again on request', async () => {
 		const { ex, ask, settings } = make();
-		ex.open('  私は\n水を飲みます。 ', 'ja');
+		ex.open('  私は\n水を飲みます。 ');
 		expect(ex.sentence).toBe('私は 水を飲みます。');
 		expect(ex.textLang).toBe('ja');
 		expect(ex.busy).toBe(true);
@@ -63,6 +69,10 @@ describe('SentenceExplainer', () => {
 		failing.ex.open('水。');
 		await vi.waitFor(() => expect(failing.ex.error).toBe('Could not explain this sentence.'));
 		expect(failing.ex.busy).toBe(false);
+		// Try again repeats the open: the saved answer is still asked for first, nothing is spent anew.
+		failing.ex.retry();
+		await vi.waitFor(() => expect(failing.ask).toHaveBeenCalledTimes(2));
+		expect(failing.ask).toHaveBeenLastCalledWith('ja', '水。', 'de', false);
 	});
 
 	it('is available only when the AI status says so', async () => {

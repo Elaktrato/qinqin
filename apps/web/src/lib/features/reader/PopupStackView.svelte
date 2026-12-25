@@ -34,16 +34,23 @@
 	} = $props();
 
 	const session = useSession();
+	// The AI status, read when the reader opens and again when the device comes back online.
 	$effect(() => {
-		if (explainer) untrack(() => void explainer.check());
+		const ex = explainer;
+		if (!ex) return;
+		const check = (): void => void ex.check();
+		untrack(check);
+		window.addEventListener('online', check);
+		return () => window.removeEventListener('online', check);
 	});
 	const explain = $derived.by(() => {
 		const ex = explainer;
 		if (!ex || !ex.available || !aiOn(session.features.list)) return null;
 		return (sentence: string): void => {
-			const textLang = lookup.info?.textLang ?? '';
 			lookup.close();
-			ex.open(sentence, textLang);
+			// The page's selection goes too: the phone's own handles and Copy menu do not stay over the sheet.
+			window.getSelection()?.removeAllRanges();
+			ex.open(sentence);
 		};
 	});
 

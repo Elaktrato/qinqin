@@ -172,7 +172,8 @@ Nothing is saved. Not in vertical text yet.
 
 With your own AI key ([Journal and AI](Journal-and-AI#setting-up-a-provider)) or the server's, the lookup of a word
 in a book ends with **Explain this sentence**, and the selection bar on a touch screen has **Explain**. Your AI
-provider explains the sentence the word or the selection is in: a translation, the sentence word by word (each word
+provider explains the sentence the word or the selection is in (up to 200 characters around it, as for a saved
+example sentence): a translation, the sentence word by word (each word
 with its reading where the script does not show it, its meaning here and its job in the sentence) and up to six
 grammar points. A grammar point that an installed lesson teaches links to that lesson (in the explanation language
 when a translated pack is installed). Everything is written in the explanation language of the
