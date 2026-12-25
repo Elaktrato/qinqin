@@ -1,0 +1,12 @@
+{
+  "id": "en-sentences-tatoeba-hr",
+  "name": "Tatoeba English sentences with Croatian translations",
+  "version": "tatoeba@2026-12-25+qinqin@fixture",
+  "type": "sentences",
+  "language": "en",
+  "glossLanguage": "hr",
+  "format": "json",
+  "license": "CC BY 2.0 FR (some sentences CC0 1.0); filing under words from en-forms and en-words, CC BY-SA 4.0",
+  "attribution": "Tatoeba (https://tatoeba.org) and its contributors; each sentence shows its owner and links to its Tatoeba page (full list: the pack's credits.tsv); filed under the words of en-words with the en-forms index (English Wiktionary contributors via kaikki.org, CC BY-SA 4.0)",
+  "notice": "English example sentences with Croatian translations from [Tatoeba](https://tatoeba.org), downloaded on 2026-12-25, written by Tatoeba's contributors and shared under [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/); some are [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Each sentence shows its owner (as listed by Tatoeba) and links to its page on Tatoeba, where it is shown in the app; all of them are also listed in the pack's credits.tsv.\n\nqinqin chose these sentences with a program: it kept sentences with a Croatian translation, dropped flagged, negatively reviewed, duplicate and unsuitable ones and those with words its form index does not know, and filed each under the dictionary words its words are forms of (en-words, through the en-forms index: Wiktionary, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)), at most 5 a word, shortest first; a word that could be a form of several words is not filed. Tatoeba's English is British or American as each contributor wrote it. The sentences of qinqin's skip list (skip-en.tsv: wrong English, a wrong word or translation) are left out; no person has reviewed the sentences. The selection and the filing were made automatically and may contain errors."
+}

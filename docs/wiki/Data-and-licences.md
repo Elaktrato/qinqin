@@ -917,12 +917,23 @@ German or Croatian line:
   build as Portuguese's are.
 - `en-forms` (language-only, type `lemma-forms`): the form index that leads a plural, a verb form or a comparison to
   its word (*went*: *go*, *better*: *good*); forms with an apostrophe or a space (*don't*) are not in it.
+- `en-frequency` (language-only, type `frequency`): FrequencyWords' list (OpenSubtitles 2018, CC BY-SA 4.0), each
+  form's count added to its headword through `en-forms` (*went* to *go*) and an American spelling's to its British
+  headword (*color* to *colour*); a form of several words is shared among them by how often each word's own forms
+  occur, and a form that is a headword of its own keeps at least half of its count (*people*, *left*). The list splits
+  negative contractions (*don't*: *don*, *t*); their first part counts for its verb (*do*). The Top 500/1000/2000
+  decks leave out the words labelled `US`, as Portuguese leaves out Brazilian ones.
+- `en-sentences-tatoeba-de` and `en-sentences-tatoeba-hr` (`go run ./tools/tatoeba english`): Tatoeba's English
+  sentences with German or Croatian translations, filed under `en-words` through `en-forms`. Most English words have
+  entries of several parts of speech (*house*, a noun and a verb): the `english` rules of
+  `server/tools/tatoeba/rules.json` name the reading of the most frequent ones and file the rest under the verb when a
+  word has one.
 
 **Building them** (maintainers): label a pull request `english-packs` (or run the `english-packs` workflow by hand
 once it is on the default branch). It downloads the extracts named on `https://kaikki.org/dictionary/English/` and
 `https://kaikki.org/dewiktionary/Englisch/`, reads each Wiktionary's licence page (and stops when it names no CC BY-SA
 licence), records each file's URL, size and SHA-256 in its summary, downloads the pinned FrequencyWords list, builds
-the five packs, writes the build report and the `remote-packs.tsv` lines (language `en`; gloss `-` except `de` and
+the packs (the five above, `en-frequency` and the two Tatoeba packs), writes the build report and the `remote-packs.tsv` lines (language `en`; gloss `-` except `de` and
 `hr`) and uploads the pack folders as `english-packs`, the report with `review-sample.tsv` as `english-packs-report`
 and the zips as `english-packs-release`. Locally, from `server/`:
 

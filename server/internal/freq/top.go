@@ -58,9 +58,11 @@ func rowCap(size int) int { return 4 * size }
 // untaughtVarieties are the values of the entry attr variety that mark a
 // word or spelling of a variety the language does not teach: BR (Brazilian
 // only) and pre1990 (a spelling from before the 1990 agreement), the
-// Portuguese dictionary's (Portuguese plan §4 and ruling 8.7; #737). The
-// attr is generic: any language's dictionary may mark a word so.
-var untaughtVarieties = []string{"BR", "pre1990"}
+// Portuguese dictionary's (Portuguese plan §4 and ruling 8.7; #737), and US
+// (an English word or spelling of North America only: English teaches
+// British English). The attr is generic: any language's dictionary may
+// mark a word so.
+var untaughtVarieties = []string{"BR", "pre1990", "US"}
 
 const varietyQuery = `SELECT COALESCE(json_extract(attrs, '$.variety'), '') FROM entries WHERE id = ?`
 

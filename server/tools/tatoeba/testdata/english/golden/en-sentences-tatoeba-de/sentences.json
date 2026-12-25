@@ -1,0 +1,15 @@
+{"entries":[
+{"word":"I","reading":"","key":"I|pronoun","sentences":[{"id":9000001,"hanzi":"I am reading a book.","translation":"Ich lese ein Buch.","by":"anya","tid":9100001,"tby":"max"}]},
+{"word":"an","reading":"","key":"an|article","sentences":[{"id":9000002,"hanzi":"He reads an old book.","translation":"Er liest ein altes Buch.","by":"boris","tid":9100002,"tby":"max"}]},
+{"word":"a","reading":"","key":"a|article","sentences":[{"id":9000001,"hanzi":"I am reading a book.","translation":"Ich lese ein Buch.","by":"anya","tid":9100001,"tby":"max"}]},
+{"word":"be","reading":"","key":"be|verb","sentences":[{"id":9000006,"hanzi":"He is big.","translation":"Er ist groß.","by":"anya","tid":9100006,"tby":"max"},{"id":9000001,"hanzi":"I am reading a book.","translation":"Ich lese ein Buch.","by":"anya","tid":9100001,"tby":"max"}]},
+{"word":"big","reading":"","key":"big|adjective","sentences":[{"id":9000006,"hanzi":"He is big.","translation":"Er ist groß.","by":"anya","tid":9100006,"tby":"max"}]},
+{"word":"book","reading":"","key":"book|noun","sentences":[{"id":9000001,"hanzi":"I am reading a book.","translation":"Ich lese ein Buch.","by":"anya","tid":9100001,"tby":"max"},{"id":9000002,"hanzi":"He reads an old book.","translation":"Er liest ein altes Buch.","by":"boris","tid":9100002,"tby":"max"}]},
+{"word":"child","reading":"","key":"child|noun","sentences":[{"id":9000008,"hanzi":"The children went home.","translation":"Die Kinder gingen nach Hause.","by":"anya","tid":9100008,"tby":"max"}]},
+{"word":"go","reading":"","key":"go|verb","sentences":[{"id":9000008,"hanzi":"The children went home.","translation":"Die Kinder gingen nach Hause.","by":"anya","tid":9100008,"tby":"max"}]},
+{"word":"he","reading":"","key":"he|pronoun","sentences":[{"id":9000006,"hanzi":"He is big.","translation":"Er ist groß.","by":"anya","tid":9100006,"tby":"max"},{"id":9000002,"hanzi":"He reads an old book.","translation":"Er liest ein altes Buch.","by":"boris","tid":9100002,"tby":"max"}]},
+{"word":"home","reading":"","key":"home|adverb","sentences":[{"id":9000008,"hanzi":"The children went home.","translation":"Die Kinder gingen nach Hause.","by":"anya","tid":9100008,"tby":"max"}]},
+{"word":"old","reading":"","key":"old|adjective","sentences":[{"id":9000002,"hanzi":"He reads an old book.","translation":"Er liest ein altes Buch.","by":"boris","tid":9100002,"tby":"max"}]},
+{"word":"read","reading":"","key":"read|verb","sentences":[{"id":9000001,"hanzi":"I am reading a book.","translation":"Ich lese ein Buch.","by":"anya","tid":9100001,"tby":"max"},{"id":9000002,"hanzi":"He reads an old book.","translation":"Er liest ein altes Buch.","by":"boris","tid":9100002,"tby":"max"}]},
+{"word":"the","reading":"","key":"the|article","sentences":[{"id":9000008,"hanzi":"The children went home.","translation":"Die Kinder gingen nach Hause.","by":"anya","tid":9100008,"tby":"max"}]}
+]}

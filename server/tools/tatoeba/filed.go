@@ -43,7 +43,7 @@ type filedLang struct {
 }
 
 // languageName names a pack's translation language in its texts.
-var languageName = map[string]string{"en": "English", "de": "German"}
+var languageName = map[string]string{"en": "English", "de": "German", "hr": "Croatian"}
 
 // withArticle is a language name with its indefinite article: "an English", "a German".
 func withArticle(name string) string {

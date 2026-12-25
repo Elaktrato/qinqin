@@ -16,7 +16,7 @@ func buildFixture(t *testing.T) string {
 	t.Helper()
 	out := filepath.Join(t.TempDir(), "packs")
 	err := run([]string{"build", "--enwikt", "testdata/enwiktionary-en.jsonl", "--dewikt", "testdata/dewiktionary-en.jsonl",
-		"--freq", "testdata/en_full.txt", "--version", "test", "--out", out, "--gloss-overrides", ""}, io.Discard)
+		"--freq", "testdata/en_full.txt", "--freq-pin", "pin.json", "--version", "test", "--out", out, "--gloss-overrides", ""}, io.Discard)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -453,5 +453,27 @@ func TestMarginalKeepsBritishAndAmericanMeanings(t *testing.T) {
 		if marginal(s) {
 			t.Errorf("marginal(%q, %v) = true, want false", s.gloss, s.tags)
 		}
+	}
+}
+
+func TestFrequency(t *testing.T) {
+	out := buildFixture(t)
+	b, err := os.ReadFile(filepath.Join(out, "en-frequency", "freq.csv"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	rows := strings.Split(strings.TrimSpace(string(b)), "\n")
+	if rows[0] != "term,reading,rank" {
+		t.Fatalf("header %q", rows[0])
+	}
+	var terms []string
+	for _, r := range rows[1:] {
+		terms = append(terms, strings.Split(r, ",")[0])
+	}
+	if slices.Contains(terms, "color") || !slices.Contains(terms, "colour") {
+		t.Errorf("terms %v: color's count goes to colour", terms)
+	}
+	if !slices.Contains(terms, "go") {
+		t.Errorf("terms %v: go missing", terms)
 	}
 }

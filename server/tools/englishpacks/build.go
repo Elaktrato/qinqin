@@ -15,7 +15,8 @@ import (
 
 type buildConfig struct {
 	enwikt, dewikt, enURL, deURL, freq, version, out string
-	glossOverrides                                   string
+	glossOverrides, freqPin                          string
+	freqCommit                                       string // the list's commit, from freqPin
 	freqTop                                          int
 	sample                                           int
 }
@@ -209,6 +210,13 @@ func build(c buildConfig, out io.Writer) error {
 		return err
 	}
 	report += formsReport
+	if c.freq != "" {
+		freqReport, err := writeFrequency(c, lx, []string{freqInput(c), inputs[0]})
+		if err != nil {
+			return err
+		}
+		report += freqReport
+	}
 	for _, p := range []struct {
 		id, gloss string
 		lines     []glossLine
