@@ -65,30 +65,43 @@ async function expectRanked(popup: Locator, glosses: string[]): Promise<void> {
 test.describe('on a phone', () => {
 	test.use({ viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true });
 
-	test('selecting a word (a long press) opens its entry in the bottom sheet', async ({ page, learner }) => {
-		const bookId = await addBook(learner, 'ja', '水の本', ['私は水を飲みます。']);
+	test('a long press keeps the text selected: the bar copies it or looks it up', async ({ page, learner }) => {
+		const bookId = await addBook(learner, 'ja', '水の本', ['私は水を飲みます。学校に行きます。']);
+		await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
 		await page.goto(`/reader/book/${bookId}/0`);
-		const paragraph = page.getByText('私は水を飲みます。');
+		const paragraph = page.getByText('私は水を飲みます。学校に行きます。');
 		await expect(paragraph).toBeVisible();
-		// A long press selects the word under the finger; select it the same way.
+		// A long press is a finger press that selects the word under it: a touch on the text, then the selection,
+		// grown over 水を飲みます。 as the handles would.
+		const box = await paragraph.boundingBox();
+		expect(box, 'the paragraph is rendered').not.toBeNull();
+		await page.touchscreen.tap(box!.x + 2, box!.y - 30);
 		await paragraph.evaluate((el) => {
-			const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-			for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-				const at = (node as Text).data.indexOf('水');
-				if (at < 0) continue;
-				const range = document.createRange();
-				range.setStart(node, at);
-				range.setEnd(node, at + 1);
-				const selection = window.getSelection()!;
-				selection.removeAllRanges();
-				selection.addRange(range);
-				return;
-			}
+			const node = document.createTreeWalker(el, NodeFilter.SHOW_TEXT).nextNode() as Text;
+			const range = document.createRange();
+			range.setStart(node, node.data.indexOf('水'));
+			range.setEnd(node, node.data.indexOf('学'));
+			const selection = window.getSelection()!;
+			selection.removeAllRanges();
+			selection.addRange(range);
 		});
+		const bar = page.getByRole('toolbar', { name: 'Selected text' });
+		await expect(bar).toBeVisible();
+		// No lookup took the selection away.
+		await expect(page.getByRole('dialog')).toHaveCount(0);
+		expect(await page.evaluate(() => window.getSelection()?.toString())).toBe('水を飲みます。');
+
+		await bar.getByRole('button', { name: 'Copy' }).tap();
+		await expect(page.getByRole('status').filter({ hasText: 'Copied.' })).toBeVisible();
+		expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('水を飲みます。');
+		expect(await page.evaluate(() => window.getSelection()?.toString())).toBe('水を飲みます。');
+
+		await bar.getByRole('button', { name: 'Look up' }).tap();
 		const sheet = page.getByRole('dialog', { name: /水/ });
 		await expect(sheet).toBeVisible();
 		await expect(sheet).toContainText('みず');
 		await expect(sheet).toContainText('water');
+		await expect(bar).toBeHidden();
 	});
 
 	test('tapping a word opens its entry in the bottom sheet, with the word above the sheet and nothing selected', async ({

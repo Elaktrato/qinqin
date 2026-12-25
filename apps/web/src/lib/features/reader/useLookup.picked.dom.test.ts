@@ -1,0 +1,145 @@
+// The selection bar (#touch selection): a selection made with a finger or a pen keeps the page selected and waits on
+// the bar (LookupController.picked) instead of opening a lookup, which on a phone is a modal sheet that would take
+// the selection away; a mouse or keyboard selection opens its lookup as before. The DOM mapping and the lookup are
+// mocked; the selection is jsdom's own.
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { LookupResult } from '#lib/api/types.ts';
+
+vi.mock('./selectionLookup', async (orig) => ({
+	...(await orig<typeof import('./selectionLookup')>()),
+	selectionSpanTarget: () => ({ start: 2, end: 3, text: '水', kind: 'character' }),
+	lookupSelection: async () => ({
+		results: [{ entryId: 5, term: '水', matched: '水', start: 2, end: 3 } as unknown as LookupResult],
+		note: ''
+	})
+}));
+vi.mock('./dom', async (orig) => ({
+	...(await orig<typeof import('./dom')>()),
+	rangeForSpan: () => ({ getBoundingClientRect: () => new DOMRect(0, 0, 10, 10) }) as unknown as Range,
+	selectionSpan: () => ({ p: 0, start: 2, end: 3 }),
+	highlightSpan: () => ({ p: 0, start: 2, end: 3, clamped: false })
+}));
+
+import { LookupController } from './useLookup.svelte';
+
+let ctl: LookupController;
+let detach: () => void;
+let container: HTMLElement;
+
+function press(pointerType: string, target: EventTarget = container): void {
+	for (const type of ['pointerdown', 'pointerup'])
+		target.dispatchEvent(
+			new PointerEvent(type, { bubbles: true, pointerId: 1, pointerType, isPrimary: true, button: 0 })
+		);
+}
+
+/** Selects 水 of the paragraph's text node (with its furigana run after it), as a long press does. */
+async function select(): Promise<void> {
+	const text = container.querySelector('[data-r]')!.firstChild!;
+	const range = document.createRange();
+	range.setStart(text, 2);
+	range.setEnd(container.querySelector('rt')!, 1);
+	window.getSelection()!.removeAllRanges();
+	window.getSelection()!.addRange(range);
+	document.dispatchEvent(new Event('selectionchange'));
+	await vi.advanceTimersByTimeAsync(300);
+}
+
+beforeEach(() => {
+	vi.useFakeTimers();
+	document.body.innerHTML = `<div id="text"><p data-p="0"><span data-r="0">私は水<rt>みず</rt></span></p></div>`;
+	container = document.getElementById('text')!;
+	ctl = new LookupController({
+		container: () => container,
+		lang: () => 'ja',
+		textLang: () => 'ja',
+		runsOf: () => [{ text: '私は水を飲みます。' }]
+	});
+	detach = ctl.attach();
+});
+afterEach(() => {
+	detach();
+	window.getSelection()?.removeAllRanges();
+	document.body.innerHTML = '';
+	vi.useRealTimers();
+});
+
+describe('a touch selection', () => {
+	it('waits on the selection bar: no lookup, the page stays selected', async () => {
+		press('touch');
+		await select();
+		expect(ctl.info).toBeNull();
+		expect(ctl.picked).toMatchObject({ span: { p: 0, start: 2, end: 3 }, paragraph: '私は水を飲みます。' });
+		// Copy takes the text as it reads: no furigana.
+		expect(ctl.picked?.copy).toBe('水');
+		expect(ctl.selectedSpan).toEqual({ p: 0, start: 2, end: 3, clamped: false });
+		expect(window.getSelection()?.isCollapsed).toBe(false);
+	});
+
+	it('Look up opens the lookup a mouse selection would', async () => {
+		press('pen');
+		await select();
+		await ctl.lookUpPicked();
+		expect(ctl.picked).toBeNull();
+		expect(ctl.info?.mode).toBe('selection');
+		expect(ctl.stack.frames[0]).toMatchObject({ text: '水', results: [{ entryId: 5 }] });
+		// The highlighter still acts on the selection.
+		expect(ctl.selectedSpan).toEqual({ p: 0, start: 2, end: 3, clamped: false });
+	});
+
+	it('Copy puts the selection on the clipboard', async () => {
+		const writeText = vi.fn(async (_: string) => {});
+		vi.stubGlobal('navigator', { ...navigator, clipboard: { writeText } });
+		press('touch');
+		await select();
+		expect(await ctl.copyPicked()).toBe(true);
+		expect(writeText).toHaveBeenCalledExactlyOnceWith('水');
+		vi.unstubAllGlobals();
+	});
+
+	it('closes when the selection goes, but not when a press on the bar took it', async () => {
+		const bar = document.createElement('div');
+		bar.dataset.pickedBar = '';
+		document.body.append(bar);
+		press('touch');
+		await select();
+		press('touch', bar);
+		window.getSelection()!.removeAllRanges();
+		document.dispatchEvent(new Event('selectionchange'));
+		await vi.advanceTimersByTimeAsync(300);
+		expect(ctl.picked).not.toBeNull();
+		press('touch');
+		document.dispatchEvent(new Event('selectionchange'));
+		await vi.advanceTimersByTimeAsync(300);
+		expect(ctl.picked).toBeNull();
+	});
+
+	it('Escape closes the bar and the selection', async () => {
+		press('touch');
+		await select();
+		window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+		expect(ctl.picked).toBeNull();
+		expect(window.getSelection()?.isCollapsed).toBe(true);
+	});
+});
+
+describe('a mouse selection', () => {
+	it('opens its lookup at once', async () => {
+		press('mouse');
+		await select();
+		expect(ctl.picked).toBeNull();
+		expect(ctl.info?.mode).toBe('selection');
+	});
+
+	it('a press on the bar with a mouse keeps a touch selection on the bar', async () => {
+		const bar = document.createElement('div');
+		bar.dataset.pickedBar = '';
+		document.body.append(bar);
+		press('touch');
+		await select();
+		press('mouse', bar);
+		await select();
+		expect(ctl.info).toBeNull();
+		expect(ctl.picked).not.toBeNull();
+	});
+});
