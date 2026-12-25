@@ -17,6 +17,8 @@ import (
 	"strings"
 	"unicode"
 	"unicode/utf8"
+
+	"golang.org/x/text/unicode/norm"
 )
 
 // Type and Format are the pack system's names of a saying pack.
@@ -96,6 +98,26 @@ func Key(s string) string {
 }
 
 var keyFolds = strings.NewReplacer("ё", "е", "’", "'", "‘", "'", "–", "-", "—", "-")
+
+// Fold is Key without the accents and tone marks of letters in the Latin,
+// Greek and Cyrillic alphabets (huàlóng is hualong, ausschütten ausschutten,
+// глаго́л глагол), the form a search also matches by. Kana keep their
+// voicing marks and hangul its syllables.
+func Fold(s string) string {
+	d := norm.NFD.String(Key(s))
+	var b strings.Builder
+	var base rune
+	for _, r := range d {
+		if unicode.Is(unicode.Mn, r) && base < 0x0530 {
+			continue
+		}
+		if !unicode.Is(unicode.Mn, r) {
+			base = r
+		}
+		b.WriteRune(r)
+	}
+	return norm.NFC.String(b.String())
+}
 
 // Parse reads a sayings-jsonl file: one JSON object per line; blank lines
 // are skipped. A saying listed twice (the same text) is kept once, the

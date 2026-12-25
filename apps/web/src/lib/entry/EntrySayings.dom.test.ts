@@ -29,8 +29,13 @@ const saying = (text: string, over: Partial<Saying> = {}): Saying => ({
 	...over
 });
 
-function open(options: { user?: null } = {}) {
+function open(options: { user?: null } = {}, workspace = 'zh-Hans') {
 	const ctx = testContext(options);
+	if (options.user !== null)
+		ctx.session.workspaces.set({
+			list: [],
+			current: { id: 1, language: workspace, name: workspace, settings: {} } as never
+		});
 	return render(EntrySayings, { props: { entryId: 7, language: 'zh' }, context: ctx.context });
 }
 
@@ -73,6 +78,13 @@ describe('EntrySayings', () => {
 		expect(section.textContent).toContain('Rude');
 		await fireEvent.click(view.getByRole('button', { name: 'Show fewer' }));
 		expect(view.getAllByTestId('saying')).toHaveLength(3);
+	});
+
+	it('links the Sayings page only for an entry of the workspace language', async () => {
+		getEntrySayings.mockResolvedValue([saying('画蛇添足')]);
+		const view = open({}, 'ja');
+		await view.findByTestId('entry-sayings');
+		expect(view.queryByRole('link', { name: 'All sayings and idioms' })).toBeNull();
 	});
 
 	it('draws nothing without a saying, on a failed request or signed out', async () => {

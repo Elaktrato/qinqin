@@ -194,7 +194,7 @@ elsewhere when it has the word as a whole word.
 
 The **Sayings and idioms** page (linked under the dictionary search, `/sayings`) lists the workspace language's
 sayings, the most notable first: Chinese chengyu, Japanese yojijukugo, proverbs and idioms. A search finds a saying by
-its words, reading or meaning; a tab per kind narrows the list. Each saying shows its reading, what it says word for
+its words, reading or meaning, also typed without tone marks or accents (*hua she* finds *huàshétiānzú*); a tab per kind narrows the list. Each saying shows its reading, what it says word for
 word, what it means, examples with their translation and, folded, where it comes from; one with a dictionary entry
 links it and can be added to a deck. Rude sayings are labelled and come last. The sayings come from English
 Wiktionary (the saying packs, [Data and licences](Data-and-licences#sayings-and-idioms-wiktionary)); both need a

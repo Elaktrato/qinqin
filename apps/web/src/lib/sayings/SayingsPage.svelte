@@ -25,6 +25,8 @@
 	let page = $state<SayingsPage | null>(null);
 	let loadError = $state('');
 	let loadingMore = $state(false);
+	// A failed next page: said under the list, whose Show more then tries again; the list stays.
+	let moreError = $state('');
 	// How many of each kind match the search (of any kind): the tabs. They stay while the next page loads.
 	let kindsOf = $state<SayingsPage['kinds']>([]);
 	// Which load a "Show more" answer belongs to: an answer from before the search, kind or language changed is dropped.
@@ -54,6 +56,7 @@
 		page = null;
 		loadError = '';
 		loadingMore = false;
+		moreError = '';
 		if (lang === null) return;
 		let live = true;
 		getSayings({ language: lang, q, kind: k === 'all' ? null : k }).then(
@@ -75,6 +78,7 @@
 		if (page === null || language === null) return;
 		const asked = generation;
 		loadingMore = true;
+		moreError = '';
 		try {
 			const next = await getSayings({
 				language,
@@ -86,7 +90,7 @@
 			const seen = new Set(page.sayings.map((s) => s.id));
 			page = { ...next, sayings: [...page.sayings, ...next.sayings.filter((s: Saying) => !seen.has(s.id))] };
 		} catch (err) {
-			if (asked === generation) loadError = errorText(err, t('search.sayings.loadFailed'));
+			if (asked === generation) moreError = errorText(err, t('search.sayings.loadFailed'));
 		} finally {
 			if (asked === generation) loadingMore = false;
 		}
@@ -164,6 +168,9 @@
 		</div>
 		{#if page.sayings.length < page.total}
 			<div class="more">
+				{#if moreError !== ''}
+					<p class="more-error" role="alert">{moreError}</p>
+				{/if}
 				<Button variant="secondary" onclick={more} disabled={loadingMore}>
 					{t('search.sayings.more')}
 				</Button>
@@ -195,6 +202,11 @@
 
 	.more {
 		margin-top: var(--space-3);
+	}
+
+	.more-error {
+		margin: 0 0 var(--space-2);
+		color: var(--readable-bad);
 	}
 
 	.credit {

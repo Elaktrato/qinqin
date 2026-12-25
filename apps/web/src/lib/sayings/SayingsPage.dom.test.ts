@@ -140,4 +140,23 @@ describe('SayingsPage', () => {
 		expect(view.queryByText('auf der Hand liegen')).toBeNull();
 		expect(view.getAllByTestId('saying')).toHaveLength(1);
 	});
+
+	it('keeps the list when Show more fails, says so and tries again', async () => {
+		let fail = true;
+		getSayings.mockImplementation(async (arg?: { offset?: number }) => {
+			if (arg?.offset) {
+				if (fail) throw new Error('offline');
+				return { total: 2, kinds, sayings: [saying('auf der Hand liegen')] };
+			}
+			return { total: 2, kinds, sayings: [saying('nicht die Bohne')] };
+		});
+		const view = open();
+		await fireEvent.click(await view.findByRole('button', { name: 'Show more' }));
+		expect(await view.findByRole('alert')).toBeTruthy();
+		expect(view.getByText('nicht die Bohne')).toBeTruthy();
+		fail = false;
+		await fireEvent.click(view.getByRole('button', { name: 'Show more' }));
+		expect(await view.findByText('auf der Hand liegen')).toBeTruthy();
+		expect(view.queryByRole('alert')).toBeNull();
+	});
 });

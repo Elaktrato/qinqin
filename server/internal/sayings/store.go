@@ -178,12 +178,15 @@ func wordsOf(s Saying) string {
 	return b.String()
 }
 
-// searchOf is everything a search matches, by Key, one field per line.
+// searchOf is everything a search matches, one field per line: by Key, by
+// Fold, and the reading folded without spaces (huashetianzu), so a search
+// typed without tone marks or accents finds it too.
 func searchOf(s Saying) string {
 	parts := append([]string{s.Text}, s.Variants...)
 	parts = append(parts, s.Reading, s.Literal)
 	parts = append(parts, s.Meanings...)
-	return Key(strings.Join(parts, "\n"))
+	all := strings.Join(parts, "\n")
+	return Key(all) + "\n" + Fold(all) + "\n" + strings.ReplaceAll(Fold(s.Reading), " ", "")
 }
 
 // Uninstall soft-deletes the pack with manifest id packID and removes its
@@ -253,9 +256,10 @@ func Search(ctx context.Context, sqlDB *sql.DB, q Query) (Page, error) {
 	language := lang.Primary(q.Language)
 	where := `p.language = ? AND p.deleted_at IS NULL`
 	args := []any{language}
-	if key := Key(strings.TrimSpace(q.Q)); key != "" {
-		where += ` AND instr(s.search, ?) > 0`
-		args = append(args, key)
+	if key := Fold(strings.TrimSpace(q.Q)); key != "" {
+		// Folded, as typed and without its spaces (hua she finds huàshétiānzú).
+		where += ` AND (instr(s.search, ?) > 0 OR instr(s.search, ?) > 0)`
+		args = append(args, key, strings.ReplaceAll(key, " ", ""))
 	}
 	out := Page{Kinds: map[string]int{}, Items: []Item{}}
 	rows, err := sqlDB.QueryContext(ctx, `SELECT s.kind, count(*) FROM sayings s JOIN saying_packs p ON p.pack_id = s.pack_id

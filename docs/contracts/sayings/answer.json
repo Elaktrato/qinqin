@@ -138,6 +138,7 @@
 		{ "name": "unknown kind", "path": "/api/sayings?language=zh&kind=riddle", "status": 400 },
 		{ "name": "limit 0", "path": "/api/sayings?language=zh&limit=0", "status": 400 },
 		{ "name": "limit above 100", "path": "/api/sayings?language=zh&limit=101", "status": 400 },
-		{ "name": "negative offset", "path": "/api/sayings?language=zh&offset=-1", "status": 400 }
+		{ "name": "negative offset", "path": "/api/sayings?language=zh&offset=-1", "status": 400 },
+		{ "name": "a search over 100 characters", "path": "/api/sayings?language=zh&q=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "status": 400 }
 	]
 }

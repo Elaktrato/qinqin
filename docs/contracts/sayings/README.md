@@ -9,7 +9,7 @@ the sayings that use its word. Contract 308 (the number is develop's at merge pl
 |---|---|---|---|
 | [`pack.json`](pack.json) | `sayings/pack`: reading a `sayings-jsonl` file: fields, repeats, refused lines | `internal/sayings/sayings_test.go` | — (server only) |
 | [`search.json`](search.json) | `sayings/search`: which sayings a list (kind, search, page) and an entry page get, in which order | `internal/sayings/store_test.go` | — (server only) |
-| [`answer.json`](answer.json) | `sayings/answer`: `GET /api/sayings` and `GET /api/entries/{id}/sayings` (entries, characters, credits, errors) and a client's lenient decode | `internal/api/handlers_sayings_test.go` | `lib/sayings/sayings.test.ts` |
+| [`answer.json`](answer.json) | `sayings/answer`: `GET /api/sayings` and `GET /api/entries/{id}/sayings` (entries, characters, credits, errors); the web decoder reads its answers | `internal/api/handlers_sayings_test.go` | `lib/sayings/sayings.test.ts` |
 
 ## The pack
 
@@ -43,7 +43,9 @@ examples, a literal meaning, a longer entry; the rude last.
 
 `Search(language, kind, q, offset, limit)`: the sayings of the installed packs of the language (its primary subtag),
 of one `kind` when given, whose spelling, variants, reading, literal meaning or meanings contain `q` (both lower-cased,
-`ё` read as `е`, typographic apostrophes and dashes as ASCII). Order: the not rude first, then by pack id, then the
+`ё` read as `е`, typographic apostrophes and dashes as ASCII, and the accents and tone marks of Latin, Greek and
+Cyrillic letters dropped: *hualong* finds *huàlóngdiǎnjīng*, *ausschutten* finds *ausschütten*; kana keep their
+voicing marks). A reading also matches `q` with its spaces left out (*hua she* finds *huàshétiānzú*). Order: the not rude first, then by pack id, then the
 pack's order. `total` counts every match of the kind; the per-kind counts are of every kind (matching `q`), so a client
 can show its kind filters with numbers.
 

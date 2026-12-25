@@ -5,16 +5,20 @@
 	// the Sayings page and the packs' credit. It draws nothing when there is no saying, no pack, no session, or the
 	// request fails (offline included).
 	import { getEntrySayings } from '#lib/api/sayings.ts';
-	import { existingApp } from '#lib/context/context.ts';
+	import { existingApp, useOptionalSession } from '#lib/context/context.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import SayingCard from '#lib/sayings/SayingCard.svelte';
-	import { ENTRY_SAYINGS_FIRST, type Saying } from '#lib/sayings/sayings.ts';
+	import { ENTRY_SAYINGS_FIRST, sayingsHref, type Saying } from '#lib/sayings/sayings.ts';
 	import { Button } from '#lib/ui/index.ts';
 	import SectionHeading from '#lib/ui/SectionHeading.svelte';
 
 	let { entryId, language }: { entryId: number; language: string } = $props();
 
 	const app = existingApp();
+	const session = useOptionalSession();
+	// The Sayings page lists the workspace language: the link shows only for an entry of that language.
+	const primary = (l: string | null | undefined) => (l ?? '').split('-')[0].toLowerCase();
+	const sameLanguage = $derived(primary(session?.workspaces.current?.language) === primary(language));
 	const uid = $props.id();
 	let sayings = $state<Saying[]>([]);
 	let open = $state(false);
@@ -56,7 +60,9 @@
 						: t('entry.sayings.more', { count: sayings.length - ENTRY_SAYINGS_FIRST })}
 				</Button>
 			{/if}
-			<a href="/sayings">{t('entry.sayings.all')}</a>
+			{#if sameLanguage}
+				<a href={sayingsHref()}>{t('entry.sayings.all')}</a>
+			{/if}
 		</p>
 		{#each credits as [name, license] (name)}
 			<p class="credit">{t('entry.sayings.credit', { name, license })}</p>
