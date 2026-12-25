@@ -59,4 +59,19 @@ describe('germanPluralItems', () => {
 	it('never offers the table own plurals as wrong', () => {
 		expect((items[2].data as PluralItemData).choices).not.toContain('Staate');
 	});
+
+	it('offers no likely second plural without a table, and skips adjectival and same-plural feminine nouns', () => {
+		const more = new Map(
+			[
+				deBase(6, 'Pizza', 'die Pizza, die Pizzen'),
+				deBase(7, 'Schal', 'der Schal, die Schals'),
+				deBase(8, 'Erwachsener', 'der Erwachsener, die Erwachsene'),
+				deBase(9, 'Kriminelle', 'die Kriminelle, die Kriminelle')
+			].map((b) => [b.id, b])
+		);
+		const got = germanPluralItems([6, 7, 8, 9], more, data);
+		expect(got.map((i) => i.key)).toEqual(['6', '7']);
+		expect((got[0].data as PluralItemData).choices).not.toContain('Pizzas');
+		expect((got[1].data as PluralItemData).choices).not.toContain('Schale');
+	});
 });

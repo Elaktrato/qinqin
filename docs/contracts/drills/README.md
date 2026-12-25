@@ -225,7 +225,8 @@ level A1, A2 or B1, a rule, the blocks in order written as inside a sentence wit
 and an English and a Croatian translation). A file whose `language` is not `de` or with a problem is not used. Meanings
 and translations show in Croatian for a Croatian interface, else in English. A German noun is a noun whose entry has
 exactly one `article` line naming one article and the entry's written form, with at most one plural (`der Hund, die
-Hunde`); its `declension` attr, where there is one, has cells with their article (`dem Hund`).
+Hunde`), not an adjectival noun in its strong form (`der Erwachsener, die Erwachsene`) nor a `die` line whose
+plural is the word itself; its `declension` attr, where there is one, has cells with their article (`dem Hund`).
 
 - **`cases`**: per noun (not in the case skip list) one item per case it is asked in, in passes as `case-endings`. The
   right article is the case's for the gender (accusative den, die, das; dative dem, der, dem; genitive des, der, des;
@@ -251,8 +252,9 @@ Hunde`); its `declension` attr, where there is one, has cells with their article
   (after -er or -el; -en after -lein), -s; another
   noun in -e: -n, -s, the word; another masculine -e, umlaut + -e, -en, umlaut + -er, -er, -s; another neuter -e,
   umlaut + -er, -er, -s, -en, umlaut + -e (the umlaut on the last vowel before a consonant once -e, -er, -el or -en is
-  set aside; none where that vowel is no a, o, u, au or aa). Never one of the table's nominative plurals; at most four,
-  at least three, in an order fixed by the item.
+  set aside; none where that vowel is no a, o, u, au or aa). Never one of the table's nominative plurals, nor without
+  a table -s after a noun in -a, -i, -o or -u, or a form in -e beside an -s plural; at most four, at least three, in an
+  order fixed by the item.
 - **`separable-verbs`**: per verb three items, `present`, `subordinate`, `perfect`, the verbs the learner studies first
   (by written form, in the order of first review), then the file's order, in passes. The choices are the right
   sentence and two wrong ones, in an order fixed by the item: separable present unsplit in second place and split

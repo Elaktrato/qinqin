@@ -68,6 +68,11 @@ export function germanNoun(base: Pick<EntryBaseRow, 'written' | 'readings' | 'at
 		if (m === null || !ONE_WORD.test(m[1])) return null;
 		plural = m[1];
 	}
+	// An adjectival noun written in its strong form (der Erwachsener, die Erwachsene; die Kriminelle, die Kriminelle)
+	// changes with the article, and a feminine line whose plural is the word itself is one (or plural-only, die Shorts):
+	// no rule gives their forms.
+	if (article === 'der' && base.written.endsWith('er') && plural === base.written.slice(0, -1)) return null;
+	if (article === 'die' && plural === base.written) return null;
 	return {
 		written: base.written,
 		article,

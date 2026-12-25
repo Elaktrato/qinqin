@@ -4,7 +4,8 @@
 // dative, and the genders m, f, n and pl (the plural). Every slot is a candidate from the start: the words are the
 // German drill data's phrases (grammarData/de.json), not the learner's cards. A slot without a determiner in the
 // singular takes a mass noun (starker Kaffee), every other slot a count noun, and the plural after meine only a phrase
-// the data does not mark `possessive: false` (meine großen Städte). The phrase is the slot's next one at its
+// the data does not mark `possessive: false` (meine guten Freunde, not
+// meine großen Städte). The phrase is the slot's next one at its
 // answers so far, in an order fixed by the slot. The choices are the adjective's stem with -e, -en, -er, -es and -em.
 
 import type { DrillAnswer } from '#lib/studycore/drills.ts';

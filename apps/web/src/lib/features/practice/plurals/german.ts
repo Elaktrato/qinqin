@@ -78,10 +78,16 @@ export function germanPluralItems(
 			continue;
 		// The table's other plurals (die Staaten, die Stäte) are never offered as wrong.
 		const own = new Set((noun.table?.plural.nominative ?? []).map((c) => c.replace(/^die\s+/u, '')));
+		// Without a table a second plural is unknown, so the commonest doubles are not offered: -s after a vowel (die
+		// Pizzen, die Pizzas) and -e or umlaut + -e beside an -s plural (die Schals, die Schale).
+		const doubtful = (c: string): boolean =>
+			noun.table === null &&
+			((/[aiou]$/u.test(noun.written) && c === `${noun.written}s`) ||
+				(noun.plural.endsWith('s') && c.endsWith('e')));
 		const choices = [noun.plural];
 		for (const c of germanPluralCandidates(noun.written, noun.gender)) {
 			if (choices.length >= MAX_CHOICES) break;
-			if (choices.includes(c) || own.has(c)) continue;
+			if (choices.includes(c) || own.has(c) || doubtful(c)) continue;
 			choices.push(c);
 		}
 		if (choices.length < MIN_CHOICES) continue;
