@@ -7,7 +7,7 @@
 	import { getEntryCollocations } from '#lib/api/collocations.ts';
 	import { existingApp } from '#lib/context/context.ts';
 	import { t } from '#lib/i18n/index.ts';
-	import { studyLang } from '#lib/i18n/lang.ts';
+	import { glossLang, studyLang } from '#lib/i18n/lang.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import { Button } from '#lib/ui/index.ts';
 	import SectionHeading from '#lib/ui/SectionHeading.svelte';
@@ -16,6 +16,8 @@
 	let { entryId, language }: { entryId: number; language: string } = $props();
 
 	const app = existingApp();
+	// The packs' meanings are English.
+	const english = glossLang('en');
 	// Pinyin follows Settings → Reading aids; kana always shows.
 	const romanisation = useRomanisation();
 	const uid = $props.id();
@@ -53,7 +55,7 @@
 				<li>
 					<span class="phrase" lang={studyLang(language)}>{before}<strong>{partner}</strong>{after}</span>
 					{#if reading}<span class="reading">{reading}</span>{/if}
-					{#if c.meaning}<span class="meaning">{c.meaning}</span>{/if}
+					{#if c.meaning}<span class="meaning" lang={english}>{c.meaning}</span>{/if}
 				</li>
 			{/each}
 		</ul>

@@ -37,6 +37,7 @@ describe('EntryCollocations', () => {
 		const first = view.getAllByRole('listitem')[0]!;
 		expect(first.querySelector('strong')?.textContent).toBe('treffen0');
 		expect(first.querySelector('[lang]')?.getAttribute('lang')).toBe('de');
+		expect(first.querySelector('.meaning')?.getAttribute('lang')).toBe('en');
 		expect(first.textContent).toContain('m0');
 		expect(section.textContent).toContain('30');
 		expect(section.textContent).toContain('German words that go together (Wiktionary)');
