@@ -6,12 +6,12 @@
   data, Copyright Unicode, Inc., Unicode License v3, `scripts/images/openmoji/LICENSE-UNICODE.txt`). It is made by
   `node scripts/build-topic-labels.mjs --groups <openmoji.json>` from the pinned file (`scripts/images/pins.json`) and
   is distributed under CC BY-SA 4.0.
-- `openmoji-topics.tsv` (group and subgroup → topic), `reviewers.json` and the batch files `zh/`, `ja/`, `ru/`, `pt/`, `es/`, `ms/` and `lt/` (the
+- `openmoji-topics.tsv` (group and subgroup → topic), `reviewers.json` and the batch files `zh/`, `ja/`, `ru/`, `pt/`, `es/`, `ms/`, `lt/` and `en/` (the
   words to label and the answers of the labelling and teacher agents) are written for qinqin (qinqin contributors) and,
   like the labels built from them, are shared under **CC BY-SA 4.0**: the batches are keyed to CC-CEDICT, JMdict and
-  OpenRussian words and English Wiktionary's Portuguese, Spanish, Malay and Lithuanian entries (forms, readings, JMdict sequence numbers,
-  `ru-words`, `pt-words`, `es-words` and `lt-words` keys; no dictionary glosses), all CC BY-SA 4.0. `ru/REVIEW.md` records the Russian teacher review
-  (#723), `pt/REVIEW.md` the European Portuguese one (#747), `ms/REVIEW.md` the Malay one (#210), `lt/REVIEW.md` the Lithuanian one (#206), `es/REVIEW.md` the
+  OpenRussian words and English Wiktionary's Portuguese, Spanish, Malay, Lithuanian and English entries (forms, readings, JMdict sequence numbers,
+  `ru-words`, `pt-words`, `es-words`, `lt-words` and `en-words` keys; no dictionary glosses), all CC BY-SA 4.0. `ru/REVIEW.md` records the Russian teacher review
+  (#723), `pt/REVIEW.md` the European Portuguese one (#747), `ms/REVIEW.md` the Malay one (#210), `lt/REVIEW.md` the Lithuanian one (#206), `en/REVIEW.md` the English one, `es/REVIEW.md` the
   Spanish labels, which await their teacher review (#207).
 - The labels files built from them, `server/internal/topics/labels/<lang>.json`, are **CC BY-SA 4.0**: adapted from
   OpenMoji's groups and keyed to CC-CEDICT, JMdict, OpenRussian and English Wiktionary; each file's `attribution` credits them (see `docs/sources.md`,

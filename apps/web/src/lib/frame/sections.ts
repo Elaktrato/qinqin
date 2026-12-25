@@ -104,7 +104,7 @@ export function frameSections(state: FeatureSwitchesValue, language: string | nu
 		label: t('nav.dictionary'),
 		href: '/search',
 		icon: 'search',
-		match: ['/search', '/entry', '/lookups', '/corrections']
+		match: ['/search', '/entry', '/lookups', '/corrections', '/sayings']
 	});
 	if (on('stats'))
 		places.push({

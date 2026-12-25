@@ -15,6 +15,8 @@
 	"activity.source.drill.cases.label": "ドイツ語の格",
 	"activity.source.drill.classifiers.count": "{count, plural, other {助数詞の解答{n}問}}",
 	"activity.source.drill.classifiers.label": "助数詞",
+	"activity.source.drill.collocations.count": "{count, plural, other {連語の回答{n}件}}",
+	"activity.source.drill.collocations.label": "よく一緒に使う語（連語）",
 	"activity.source.drill.conjugation.count": "{count, plural, other {活用の解答{n}問}}",
 	"activity.source.drill.conjugation.label": "活用ドリル",
 	"activity.source.drill.counterReadings.count": "{count, plural, other {助数詞の読みの解答{n}問}}",

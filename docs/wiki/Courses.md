@@ -51,8 +51,8 @@ travel courses' phrases and reviewed by agents acting as native-speaker teachers
 
 ## The bundled courses
 
-qinqin ships nine courses, installed with the other bundled packs (`zh-course`, `ja-course`, `ru-course`,
-`de-course`, `pt-course`, `es-course`, `ms-course`, `lt-course`, `ko-course`):
+qinqin ships ten courses, installed with the other bundled packs (`zh-course`, `ja-course`, `ru-course`,
+`de-course`, `pt-course`, `es-course`, `ms-course`, `lt-course`, `ko-course`, `en-course`):
 
 - **Chinese (≈ HSK 1–4):** a start section that begins before the characters: it asks which characters you want to
   learn (simplified or traditional) and how you want to see the sounds (pinyin, bopomofo or both), explains what they
@@ -114,6 +114,16 @@ qinqin ships nine courses, installed with the other bundled packs (`zh-course`, 
   without accent marks, as Lithuanian is; the reading shows each word's stress from the dictionary. Titles,
   explanations and translations are in English. Every unit of ≈ A1–B1 has a reading text. It was reviewed by agents
   acting as native-speaker teachers of Lithuanian, not yet by a person.
+- **British English (≈ A1–B1), for German and Croatian speakers:** the pronunciation and spelling of Britain;
+  American forms are shown and labelled. A start section "Sounds and spelling": English and its alphabet, spelling
+  that is not phonetic, British and American English, the two th sounds, w, v and r, short and long vowels, word
+  endings, stress and weak forms (the sounds lessons of the English grammar, each sound written in IPA), then first
+  words (greetings, please and thank you) and numbers and the clock (half past three is 3:30, not halb vier or pola
+  četiri); then ≈ A1 (13 units), ≈ A2 (14) and ≈ B1 (12), placing every ≈ A1–B1 lesson of the English grammar. The
+  words come from `en-levels` (estimated levels, not an official CEFR list). Titles and explanations are in English,
+  German and Croatian; the reading text of every unit is translated into German and Croatian only (an English
+  interface shows the English alone), and a Croatian interface opens the Croatian grammar lessons (`en-grammar-hr`).
+  It was reviewed by agents acting as teachers of British English, not yet by a person.
 - **Korean (beginner to intermediate):** standard Korean of Seoul, written in Hangul only (no romanization); where a
   word is said differently from how it is spelled, its standard pronunciation shows under it in Hangul (한국어 [한구거]).
   A start section "Before the words": a note on Hangul, then the letters in groups (the basic vowels, the basic

@@ -84,6 +84,7 @@ function open(settings: Record<string, unknown> = {}, events: StudyEvent[] = [])
 			'POST /api/drills/conjugation/words': { words: [TABERU] },
 			// The counter drills (#179): nothing to count here.
 			'POST /api/drills/measure-words/words': { words: [], pools: {} },
+			'POST /api/drills/collocations/words': { words: [] },
 			'GET /api/drills/counters': { counters: [] }
 		}
 	});

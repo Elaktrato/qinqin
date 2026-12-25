@@ -20,7 +20,7 @@ import { articlesOf } from '#lib/aids/genders.ts';
 import type { HintKind, HintMode } from '#lib/features/flashcards/face/hints.ts';
 import type { ReviewEvent, ReviewGrade } from '#lib/studycore/types.ts';
 
-export type StarterProfile = 'ja' | 'zh' | 'ru' | 'pt' | 'ms' | 'ko' | 'es' | 'lt' | 'de';
+export type StarterProfile = 'ja' | 'zh' | 'ru' | 'pt' | 'ms' | 'ko' | 'es' | 'lt' | 'de' | 'en';
 
 /** The workspace-settings key (docs/contracts/settings/workspace-settings.json). */
 export const STARTER_SETTINGS_KEY = 'starter';
@@ -47,7 +47,9 @@ export const STARTER_THRESHOLDS: Readonly<Record<StarterProfile, readonly number
 	// Lithuanian (#206): as Russian, the picture to let go of; the word with its accent marks (lt-words' stress reading).
 	lt: [0, 2, 4],
 	// German: as Portuguese, the picture to let go of; a noun is learnt with its article (der Hund, die Katze, das Haus).
-	de: [0, 2, 4]
+	de: [0, 2, 4],
+	// English: as Malay, the picture to let go of; the word as it is written (IPA is never on a front).
+	en: [0, 2, 4]
 };
 
 /** The language profile that has stages, or null (other languages get Starter mode when #199 defines theirs). */
@@ -257,7 +259,8 @@ const STAGES: Readonly<Record<StarterProfile, readonly StageSpec[]>> = {
 	ko: KO_STAGES,
 	es: RU_STAGES,
 	lt: RU_STAGES,
-	de: RU_STAGES
+	de: RU_STAGES,
+	en: RU_STAGES
 };
 
 const KANA_NORMAL: StageSpec = { stage: 4, picture: 'normal', main: 'reading', annotation: 'none', forced: {} };
@@ -373,8 +376,9 @@ function slotFor(
 	// German: a noun with the first article of its dictionary's article line (der Hund; der/das Teller gives der, the
 	// line's first gender being the standard one); any other word as it is written.
 	if (profile === 'de') return { text: withGermanArticle(entry), lang: written.lang };
-	// Malay: the word as it is written (no readings, no articles).
-	if (profile === 'ms') return written;
+	// Malay and English: the word as it is written (Malay has no readings or articles; an English front never shows
+	// IPA, and English has no gendered article to learn with the noun).
+	if (profile === 'ms' || profile === 'en') return written;
 	// Korean: the standard pronunciation in brackets ([학꾜]); one that sounds as written is no reading to show.
 	if (profile === 'ko') {
 		const pron = entry.readings.find((r) => r.type === 'pron');

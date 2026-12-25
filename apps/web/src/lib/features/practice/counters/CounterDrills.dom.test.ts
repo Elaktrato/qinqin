@@ -61,6 +61,7 @@ function open(language: string, ids: number[], settings: Record<string, unknown>
 	ctx = testContext({
 		routes: {
 			'POST /api/drills/measure-words/words': answer,
+			'POST /api/drills/collocations/words': { words: [] },
 			'GET /api/drills/counters': readings,
 			// The conjugation drill (Japanese): no verbs here.
 			'POST /api/drills/conjugation/words': { words: [] }

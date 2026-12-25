@@ -184,6 +184,11 @@ var typeChanges = map[string][]change{
 		{"language", both(setManifest("language", "pt"), replaceIn("exam.json", `"language":"es"`, `"language":"pt"`),
 			replaceIn("exam.json", `{"es":"Elige."}`, `{"pt":"Escolhe."}`)), registryColumn(pack.TypeExam, "language"), "pt", false},
 	},
+	pack.TypeCollocations: {
+		{"language", setManifest("language", "pt"), registryColumn(pack.TypeCollocations, "language"), "pt", false},
+		{"a phrase", replaceIn("collocations.tsv", "perro callejero\tcallejero", "perro ladrador\tladrador"),
+			`SELECT group_concat(phrase, '|') FROM collocations WHERE pack_id = ? ORDER BY ord`, "perro ladrador|poner un huevo", true},
+	},
 	pack.TypeFamilies: {
 		{"language", setManifest("language", "pt"), registryColumn(pack.TypeFamilies, "language"), "pt", false},
 		{"a link", replaceIn("families.tsv", "panadería\tpan", "panecillo\tpan"),
@@ -193,6 +198,11 @@ var typeChanges = map[string][]change{
 		{"a phrase", replaceIn("phrasebook.json", `"Hello."`, `"Hi."`), registryColumn(pack.TypePhrasebook, "phrasebook_json"), `"Hi."`, true},
 		{"language", both(setManifest("language", "pt"), replaceIn("phrasebook.json", `"language":"es"`, `"language":"pt"`)),
 			registryColumn(pack.TypePhrasebook, "language"), "pt", false},
+	},
+	pack.TypeSayings: {
+		{"language", setManifest("language", "pt"), registryColumn(pack.TypeSayings, "language"), "pt", false},
+		{"a saying", replaceIn("sayings.jsonl", "meter la pata", "estirar la pata"),
+			`SELECT group_concat(text, '|') FROM sayings WHERE pack_id = ? ORDER BY ord`, "estirar la pata|no hay mal que por bien no venga", true},
 	},
 	pack.TypePitch: {
 		{"language", setManifest("language", "pt"), registryColumn(pack.TypePitch, "language"), "pt", false},

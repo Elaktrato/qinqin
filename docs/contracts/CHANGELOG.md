@@ -5,6 +5,39 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## English Starter words and an English course (contract 322)
+
+- **`starter/stages.json`**: `thresholds`, `finalStage` and `stages` gain `en` (English) with Russian's three stages;
+  the reading is the word as it is written, as Malay's (an English front never shows IPA). Two new histories cover
+  it.
+- The server's Starter sets gain `starter-en` (163 words of British English, each naming its `en-words` key, with a
+  German and a Croatian review gloss).
+- **`courses/pack.json`**: an English course (`language` `en`) translates its texts, examples and sentences to build
+  into other languages only: such a translation has no `en` and at least one other language (no `en-…` either; five
+  new cases). A client shows the translation in the interface language, else none (an English interface, or one the
+  course is not translated into, sees the English alone); a sentence to build takes its first translation as the
+  prompt.
+
+## Words that go together (contract 321)
+
+- **`collocations/`** (new): the `collocations` pack type (format `collocations-tsv`: word, phrase, partner, reading,
+  meaning per line), how a word's phrases are found, `GET /api/entries/{id}/collocations` (up to 40 phrases, total,
+  credit), `POST /api/drills/collocations/words` (up to 3 phrases per word, each with its partner and 3 wrong choices)
+  and `GET /api/collocation-packs`; the drill `collocations` (mode `choose`). **`packages/pack-types.json`**: the
+  type `collocations` (registry `collocation_packs`, no package). Fixtures: `pack.json`, `choices.json`,
+  `answer.json`.
+
+## Sayings and idioms (contract 320)
+
+- **New `docs/contracts/sayings/`**: the `sayings` pack type (format `sayings-jsonl`: `sayings.jsonl` or
+  `sayings.jsonl.gz`, one saying per line with `text`, `variants`, `reading`, `kind` chengyu/yojijukugo/proverb/idiom,
+  `literal`, `meanings`, `examples`, `origin`, `rude`; `pack.json`), which sayings a list and an entry page get
+  (`search.json`: kind, a search folded for case, accents and tone marks, a reading also matched without its spaces,
+  the rude last; a whole word, in Korean a word's start, or in Chinese and Japanese any run of characters with a
+  kanji) and `GET /api/sayings` / `GET /api/entries/{id}/sayings` (`answer.json`: the saying's entry, a chengyu's
+  characters with their first meaning, the source; 400 on a bad kind, limit or offset, or a `q` over 100 characters).
+  `GET /api/saying-packs` lists the packs' credits (public).
+- **`packages/pack-types.json`**: the `sayings` row (registry `saying_packs`, one language, uploadable, no package).
 ## Starter decks skip regional words and old spellings (contract 319)
 
 - **`frequency/starter-variety.json`** (`frequency/README.md`, "Variety"): the attr `variety` values `regional` (a word

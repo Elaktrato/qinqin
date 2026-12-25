@@ -1,0 +1,52 @@
+{
+ "version": 1,
+ "rule": "collocations/choices",
+ "note": "The choices of a drill question (README, The drill's words): the pool is a pack's rows as [word, phrase, partner]; each case asks for `n` choices of the row [word, phrase, partner] with `except` (the word's partners) and expects the choices as a set (`choices`, the order is a hash of the phrase) or how many come (`count`); `before` is whether the partner stands before the word.",
+ "pool": [
+  ["Entscheidung", "eine Entscheidung treffen", "treffen"],
+  ["Entscheidung", "eine falsche Entscheidung", "falsche"],
+  ["Kaffee", "Kaffee trinken", "trinken"],
+  ["Kaffee", "Kaffee kochen", "kochen"],
+  ["Frage", "eine Frage stellen", "stellen"],
+  ["Frage", "eine offene Frage", "offene"],
+  ["Hund", "bissiger Hund", "bissiger"],
+  ["Hund", "treuer Hund", "treuer"],
+  ["Geld", "Geld verdienen", "verdienen"],
+  ["Kaffee", "Tasse Kaffee", "Tasse"],
+  ["Geld", "Geld ausgeben", "ausgeben"]
+ ],
+ "cases": [
+  {
+   "name": "partners after their word, the most alike first: verbs in -en for a verb, never the word's own partners",
+   "row": ["Entscheidung", "eine Entscheidung treffen", "treffen"],
+   "except": ["treffen", "falsche"],
+   "n": 4,
+   "before": false,
+   "choices": ["treffen", "trinken", "stellen", "kochen"]
+  },
+  {
+   "name": "partners before their word for an adjective before it, the noun Tasse least alike",
+   "row": ["Frage", "eine offene Frage", "offene"],
+   "except": ["stellen", "offene"],
+   "n": 4,
+   "before": true,
+   "choices": ["offene", "falsche", "bissiger", "treuer"]
+  },
+  {
+   "name": "fewer choices when the pool is short",
+   "row": ["Hund", "treuer Hund", "treuer"],
+   "except": ["bissiger", "treuer"],
+   "n": 6,
+   "before": true,
+   "count": 4
+  },
+  {
+   "name": "a phrase that does not write the word as spelt counts its partner as after it",
+   "row": ["Angst", "Ängste ausstehen", "ausstehen"],
+   "except": ["ausstehen"],
+   "n": 2,
+   "before": false,
+   "count": 2
+  }
+ ]
+}

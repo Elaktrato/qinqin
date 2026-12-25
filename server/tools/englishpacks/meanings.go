@@ -40,15 +40,14 @@ func englishMeanings(lx *lexicon, st *meaningStats) []glossLine {
 	var out []glossLine
 	for _, l := range lx.lemmas {
 		var senses [][]string
+		var pages []int
 		for _, s := range l.senses {
 			if g, ok := fitGloss(s.gloss, st); ok {
 				senses = append(senses, []string{g})
+				pages = append(pages, s.page)
 			}
 		}
-		if len(senses) > maxSenses {
-			st.cut += len(senses) - maxSenses
-			senses = senses[:maxSenses]
-		}
+		senses = capSenses(senses, pages, st)
 		if len(senses) == 0 {
 			st.none++
 			continue
@@ -106,21 +105,21 @@ func translatedMeanings(lx *lexicon, lang string, st *meaningStats) []glossLine 
 		}
 		// The translation tables come first: they give short German words by sense ("(sense) Käse"), where German
 		// Wiktionary's English pages often explain a word in a German sentence. Those fill the words with no table.
-		senses := tableSenses(l, lang, st)
+		senses, pages := tableSenses(l, lang, st)
 		switch {
 		case len(senses) > 0 && lang == "de":
 			st.fromTables++
 		case lang == "de" && len(l.de) > 0:
-			senses = l.de
+			senses, pages = l.de, nil
 			st.fromDewikt++
 		}
 		if l.joined {
 			senses = append([][]string{line}, senses...) // tire: the tyre line, then "a tier"'s own
+			if pages != nil {
+				pages = append([]int{0}, pages...)
+			}
 		}
-		if len(senses) > maxSenses {
-			st.cut += len(senses) - maxSenses
-			senses = senses[:maxSenses]
-		}
+		senses = capSenses(senses, pages, st)
 		if len(senses) == 0 {
 			st.none++
 			continue
@@ -133,9 +132,10 @@ func translatedMeanings(lx *lexicon, lang string, st *meaningStats) []glossLine 
 }
 
 // tableSenses groups a lemma's translation lines in lang by the table they come from, in table order.
-func tableSenses(l *lemma, lang string, st *meaningStats) [][]string {
+func tableSenses(l *lemma, lang string, st *meaningStats) ([][]string, []int) {
 	type group struct {
 		hint  string
+		page  int
 		words []string
 	}
 	var groups []*group
@@ -151,7 +151,7 @@ func tableSenses(l *lemma, lang string, st *meaningStats) [][]string {
 		hint := strings.Join(strings.Fields(packkit.CleanText(t.Sense)), " ")
 		g := byHint[hint]
 		if g == nil {
-			g = &group{hint: hint}
+			g = &group{hint: hint, page: t.Page}
 			byHint[hint] = g
 			groups = append(groups, g)
 		}
@@ -160,6 +160,7 @@ func tableSenses(l *lemma, lang string, st *meaningStats) [][]string {
 		}
 	}
 	var out [][]string
+	var pages []int
 	for _, g := range groups {
 		if lang == "hr" {
 			g.words = dropEkavian(g.words)
@@ -170,9 +171,47 @@ func tableSenses(l *lemma, lang string, st *meaningStats) [][]string {
 		}
 		if t, ok := fitGloss(text, st); ok {
 			out = append(out, []string{t})
+			pages = append(pages, g.page)
 		}
 	}
-	return out
+	return out, pages
+}
+
+// capSenses cuts a word's meanings to maxSenses. When the word merges several pages (Wiktionary's etymologies: flat,
+// level ground, and flat, an apartment), every later page's first meaning stays (a quarter of the cap at most) and the
+// other meanings fill the rest in their order, so the cut takes the last unprotected meanings of any page: a long first
+// page must not hide the everyday sense of another. pages is each meaning's page (nil: one page).
+func capSenses(senses [][]string, pages []int, st *meaningStats) [][]string {
+	if len(senses) <= maxSenses {
+		return senses
+	}
+	st.cut += len(senses) - maxSenses
+	if pages == nil {
+		return senses[:maxSenses]
+	}
+	// every later page's first meaning is kept (a quarter of the cap at most), the other meanings fill the rest in
+	// their order, and the kept meanings stay in their order
+	protect := map[int]bool{}
+	seen := map[int]bool{}
+	for i, p := range pages {
+		if !seen[p] {
+			seen[p] = true
+			if p > 0 && len(protect) < maxSenses/4 {
+				protect[i] = true
+			}
+		}
+	}
+	room := maxSenses - len(protect)
+	keep := make([][]string, 0, maxSenses)
+	for i, s := range senses {
+		if protect[i] {
+			keep = append(keep, s)
+		} else if room > 0 {
+			keep = append(keep, s)
+			room--
+		}
+	}
+	return keep
 }
 
 // dropEkavian leaves out the Serbian (ekavian) word of a table line when its Croatian (ijekavian) one is there too:
