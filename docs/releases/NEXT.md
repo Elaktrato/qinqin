@@ -17,7 +17,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 - **French as a study language (first step).** A French workspace reads its texts word by word with the French flag
   and a voice of France, and a lookup of an elided word reads each piece: *l'homme* gives *l'* (the) and *homme* (man),
-  *qu'il* gives *qu'* and *il*, while *aujourd'hui* stays one word. The French dictionaries (about 107,000 words with
+  *qu'il* gives *qu'* and *il*, while *aujourd'hui* stays one word. The Reader's free libraries list Project Gutenberg's French books. The French dictionaries (about 107,000 words with
   France's pronunciation, verb tables, English and German meanings) follow as data packs.
 - **Italian as a study language (first step).** An Italian workspace reads its texts word by word, and a lookup of an
   elided word reads each piece: *l'uomo* gives *l'* (the) and *uomo* (man), *dell'acqua* gives *dell'* and *acqua*,

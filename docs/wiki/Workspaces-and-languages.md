@@ -47,7 +47,7 @@ Any language can have a workspace; what it offers depends on the language's prof
 | Malay (`ms`) | none bundled yet | none | none | [verb prefixes, counting words](Practice-and-drills#malay-grammar-drills), dictation, translation | yes, through the form index, graded readers ≈ A1–B1 and news feeds | none |
 | English (`en`) | none bundled yet | none | none | dictation | whole words (irregular forms once the English word forms are installed) | IPA on cards, natural voice |
 | Italian (`it`) | none bundled yet | none | none | dictation, translation | whole words; an elided word is read by its pieces (*l'uomo*: *l'* and *uomo*, *dell'acqua*: *dell'* and *acqua*) | IPA on cards |
-| French (`fr`) | none bundled yet | none | none | dictation, translation | whole words; an elided word is read by its pieces (*l'homme*: *l'* and *homme*, *qu'il*: *qu'* and *il*; *aujourd'hui* stays whole) | IPA on cards |
+| French (`fr`) | none bundled yet | none | none | dictation, translation | whole words; an elided word is read by its pieces (*l'homme*: *l'* and *homme*, *qu'il*: *qu'* and *il*; *aujourd'hui* stays whole); Project Gutenberg | IPA on cards |
 
 The German, Russian, Portuguese and Korean dictionaries are remote packs like the Chinese and Japanese ones ([Russian](Data-and-licences#russian), [Portuguese](Data-and-licences#portuguese), [Korean](Data-and-licences#korean)): the image carries them, and a server installs those of the languages it is for. Flashcards, decks, the journal, stats and the rest work in every language.
 
