@@ -215,10 +215,15 @@ export function pluralItems(
 		offer(candidates.fillers, MIN_CHOICES);
 		if (choices.length < MIN_CHOICES) continue;
 		const key = String(id);
-		// A masculine noun whose plural is feminine (Italian l'uovo, le uova; il braccio, le braccia) takes the
-		// feminine plural article.
+		// A masculine noun in -o whose plural in -a is feminine (Italian l'uovo, le uova; il braccio, le braccia) takes
+		// the feminine plural article; not a masculine noun in -a or a compound (il capolinea, i capilinea).
 		const pluralGender: RomanceGender =
-			data.language === 'it' && gender === 'm' && /a$/u.test(romanceKey(answer)) ? 'f' : gender;
+			data.language === 'it' &&
+			gender === 'm' &&
+			/o$/u.test(romanceKey(base.written)) &&
+			/a$/u.test(romanceKey(answer))
+				? 'f'
+				: gender;
 		out.push({
 			key,
 			data: {

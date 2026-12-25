@@ -74,11 +74,13 @@
 			"chirurgo",
 			"coraggio",
 			"dio",
+			"est",
 			"farmaco",
 			"fiducia",
 			"filo",
 			"genio",
 			"ginocchio",
+			"gioventù",
 			"intonaco",
 			"lunga",
 			"manico",
@@ -88,12 +90,18 @@
 			"mezzanotte",
 			"mica",
 			"muro",
+			"nord",
 			"odio",
 			"olio",
+			"ovest",
 			"panico",
 			"pesca",
 			"sarcofago",
-			"stomaco"
+			"smog",
+			"stomaco",
+			"stress",
+			"sud",
+			"virtù"
 		],
 		"verb-forms": [
 			"accadere",
@@ -125,10 +133,20 @@
 		]
 	},
 	"articles": {
-		"m": ["il", "i"],
-		"f": ["la", "le"]
+		"m": [
+			"il",
+			"i"
+		],
+		"f": [
+			"la",
+			"le"
+		]
 	},
-	"verbTenses": ["present", "imperfect", "future"],
+	"verbTenses": [
+		"present",
+		"imperfect",
+		"future"
+	],
 	"verbFrames": {
 		"present": {
 			"1s": "io ___",

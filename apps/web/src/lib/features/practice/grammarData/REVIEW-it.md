@@ -46,7 +46,9 @@ Four reviews: the gender sample in two halves, the plural sample and the verb sa
   -ca/-ga (amiche), -cia/-gia (camicie, spiagge), -io (zii, studi), masculine -a (problemi), irregular plurals (uomini,
   uova, with le), and nouns that do not change (città, film), which the dictionary lists without a plural. The wrong
   choices keep the noun's gender and offer the other spelling of its ending (amico: amichi, not the feminine amiche,
-  which is a real word; amica: amice). Skips (24): uncountable nouns (coraggio, panico, odio, fiducia), adjectives
+  which is a real word; amica: amice). Skips (32): uncountable nouns (coraggio, panico, odio, fiducia; after the code review also est,
+  ovest, nord, sud, smog, stress, gioventù, virtù, which the dictionary lists without a plural, as it does the nouns
+  that do not change), adjectives
   (lunga, bianca, medio), dio (gli dei, an irregular article), nouns with an accepted second plural (farmaco: farmachi,
   genio: genii, olio: olii; chirurgo, stomaco, sarcofago, manico, intonaco), nouns with two plurals of different
   meaning (muro: muri, mura; filo; ginocchio), pesca and mezzanotte.

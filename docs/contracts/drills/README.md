@@ -182,7 +182,8 @@ elided article is joined to the noun without a space (l'amico).
   not change: the word, -i and -e with the accent dropped (città, citti, citte), then the plain spelling; a consonant
   ending: the word, -s, -i; any other noun whose plural is none of the rule's forms (uomini, uova): the regular plural
   and the singular. Never one of the entry's own forms, at most four and at least three. The plural's article follows
-  the plural's first sound, feminine for a masculine noun whose plural ends in -a (l'uovo, le uova).
+  the plural's first sound, feminine for a masculine noun in -o whose plural ends in -a (l'uovo, le uova; il
+  capolinea keeps i capilinea). A noun whose article varies (h, w, y, k, j, x, ps, pn, gn) is not asked here either.
 - **`verb-forms`** (Italian): as Spanish, with the six persons; a pronominal verb (an infinitive ending in -rsi,
   -rci, -rne, -rla, -rle, -rlo, -rsene, -rcene, -rsela, -rcela, -rvela) is never asked, here or in `conjugation`.
 

@@ -59,9 +59,11 @@ describe('the Italian plural drill', () => {
 			[2, itBase(2, 'amico', { pos: 'noun', gender: 'm', plural: ['amici'], feminine: ['amica'] })],
 			[3, itBase(3, 'uovo', { pos: 'noun', gender: 'm', plural: ['uova'] })],
 			[4, itBase(4, 'studio', { pos: 'noun', gender: 'm', plural: ['studi'] })],
-			[5, itBase(5, 'dio', { pos: 'noun', gender: 'm', plural: ['dei'] })]
+			[5, itBase(5, 'dio', { pos: 'noun', gender: 'm', plural: ['dei'] })],
+			[6, itBase(6, 'capolinea', { pos: 'noun', gender: 'm', plural: ['capilinea'] })],
+			[7, itBase(7, 'nord', { pos: 'noun', gender: 'm' })]
 		]);
-		const items = pluralItems([1, 2, 3, 4, 5], bases, data);
+		const items = pluralItems([1, 2, 3, 4, 5, 6, 7], bases, data);
 		const show = items.map(
 			(i) => `${i.data!.article} ${i.data!.written} → ${i.data!.pluralArticle} ${i.data!.answer}`
 		);
@@ -69,7 +71,8 @@ describe('the Italian plural drill', () => {
 			'la città → le città',
 			"l' amico → gli amici",
 			"l' uovo → le uova",
-			'lo studio → gli studi'
+			'lo studio → gli studi',
+			'il capolinea → i capilinea'
 		]);
 		expect(items[1].data!.choices.slice().sort()).toEqual(['amichi', 'amici', 'amico']);
 	});

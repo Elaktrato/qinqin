@@ -969,7 +969,12 @@
 			"id": "heute-kino",
 			"level": "A1",
 			"rule": "verb-second",
-			"parts": ["heute", "gehe", "ich", "ins Kino"],
+			"parts": [
+				"heute",
+				"gehe",
+				"ich",
+				"ins Kino"
+			],
 			"end": ".",
 			"en": "Today I'm going to the cinema.",
 			"hr": "Danas idem u kino."
@@ -978,7 +983,12 @@
 			"id": "wochenende-grosseltern",
 			"level": "A1",
 			"rule": "verb-second",
-			"parts": ["am Wochenende", "besuchen", "wir", "unsere Großeltern"],
+			"parts": [
+				"am Wochenende",
+				"besuchen",
+				"wir",
+				"unsere Großeltern"
+			],
 			"end": ".",
 			"en": "At the weekend we visit our grandparents.",
 			"hr": "Vikendom posjećujemo baku i djeda."
@@ -987,7 +997,12 @@
 			"id": "morgen-berlin",
 			"level": "A1",
 			"rule": "verb-second",
-			"parts": ["morgen", "fährt", "meine Schwester", "nach Berlin"],
+			"parts": [
+				"morgen",
+				"fährt",
+				"meine Schwester",
+				"nach Berlin"
+			],
 			"end": ".",
 			"en": "Tomorrow my sister is going to Berlin.",
 			"hr": "Sutra moja sestra putuje u Berlin."
@@ -996,7 +1011,12 @@
 			"id": "morgen-kaffee",
 			"level": "A1",
 			"rule": "verb-second",
-			"parts": ["jeden Morgen", "trinke", "ich", "einen Kaffee"],
+			"parts": [
+				"jeden Morgen",
+				"trinke",
+				"ich",
+				"einen Kaffee"
+			],
 			"end": ".",
 			"en": "Every morning I drink a coffee.",
 			"hr": "Svako jutro popijem kavu."
@@ -1005,7 +1025,11 @@
 			"id": "wien-tante",
 			"level": "A1",
 			"rule": "verb-second",
-			"parts": ["in Wien", "wohnt", "meine Tante"],
+			"parts": [
+				"in Wien",
+				"wohnt",
+				"meine Tante"
+			],
 			"end": ".",
 			"en": "My aunt lives in Vienna.",
 			"hr": "U Beču živi moja teta."
@@ -1014,7 +1038,11 @@
 			"id": "sieben-unterricht",
 			"level": "A1",
 			"rule": "verb-second",
-			"parts": ["um sieben Uhr", "beginnt", "der Unterricht"],
+			"parts": [
+				"um sieben Uhr",
+				"beginnt",
+				"der Unterricht"
+			],
 			"end": ".",
 			"en": "Class starts at seven o'clock.",
 			"hr": "Nastava počinje u sedam sati."
@@ -1024,7 +1052,11 @@
 			"level": "A1",
 			"rule": "question",
 			"fixed": 0,
-			"parts": ["wo", "wohnst", "du"],
+			"parts": [
+				"wo",
+				"wohnst",
+				"du"
+			],
 			"end": "?",
 			"en": "Where do you live?",
 			"hr": "Gdje živiš?"
@@ -1034,7 +1066,12 @@
 			"level": "A1",
 			"rule": "question",
 			"fixed": 0,
-			"parts": ["was", "machst", "du", "am Wochenende"],
+			"parts": [
+				"was",
+				"machst",
+				"du",
+				"am Wochenende"
+			],
 			"end": "?",
 			"en": "What are you doing at the weekend?",
 			"hr": "Što radiš za vikend?"
@@ -1044,7 +1081,11 @@
 			"level": "A1",
 			"rule": "question",
 			"fixed": 0,
-			"parts": ["wann", "kommt", "der Zug"],
+			"parts": [
+				"wann",
+				"kommt",
+				"der Zug"
+			],
 			"end": "?",
 			"en": "When does the train arrive?",
 			"hr": "Kada dolazi vlak?"
@@ -1054,7 +1095,11 @@
 			"level": "A1",
 			"rule": "question",
 			"fixed": 0,
-			"parts": ["wie viel", "kostet", "das Brot"],
+			"parts": [
+				"wie viel",
+				"kostet",
+				"das Brot"
+			],
 			"end": "?",
 			"en": "How much is the bread?",
 			"hr": "Koliko košta kruh?"
@@ -1064,7 +1109,12 @@
 			"level": "A1",
 			"rule": "question",
 			"fixed": 0,
-			"parts": ["warum", "lernst", "du", "Deutsch"],
+			"parts": [
+				"warum",
+				"lernst",
+				"du",
+				"Deutsch"
+			],
 			"end": "?",
 			"en": "Why are you learning German?",
 			"hr": "Zašto učiš njemački?"
@@ -1074,7 +1124,12 @@
 			"level": "A1",
 			"rule": "yes-no",
 			"fixed": 0,
-			"parts": ["hast", "du", "morgen", "Zeit"],
+			"parts": [
+				"hast",
+				"du",
+				"morgen",
+				"Zeit"
+			],
 			"end": "?",
 			"en": "Are you free tomorrow?",
 			"hr": "Imaš li sutra vremena?"
@@ -1084,7 +1139,11 @@
 			"level": "A1",
 			"rule": "yes-no",
 			"fixed": 0,
-			"parts": ["sprechen", "Sie", "Englisch"],
+			"parts": [
+				"sprechen",
+				"Sie",
+				"Englisch"
+			],
 			"end": "?",
 			"en": "Do you speak English?",
 			"hr": "Govorite li engleski?"
@@ -1094,7 +1153,11 @@
 			"level": "A1",
 			"rule": "yes-no",
 			"fixed": 0,
-			"parts": ["kommst", "du", "aus Spanien"],
+			"parts": [
+				"kommst",
+				"du",
+				"aus Spanien"
+			],
 			"end": "?",
 			"en": "Are you from Spain?",
 			"hr": "Jesi li iz Španjolske?"
@@ -1103,7 +1166,12 @@
 			"id": "moechte-tee",
 			"level": "A1",
 			"rule": "modal",
-			"parts": ["ich", "möchte", "einen Tee", "trinken"],
+			"parts": [
+				"ich",
+				"möchte",
+				"einen Tee",
+				"trinken"
+			],
 			"end": ".",
 			"en": "I'd like to drink a cup of tea.",
 			"hr": "Htio bih popiti čaj."
@@ -1112,7 +1180,12 @@
 			"id": "muessen-arbeiten",
 			"level": "A1",
 			"rule": "modal",
-			"parts": ["wir", "müssen", "heute", "arbeiten"],
+			"parts": [
+				"wir",
+				"müssen",
+				"heute",
+				"arbeiten"
+			],
 			"end": ".",
 			"en": "We have to work today.",
 			"hr": "Danas moramo raditi."
@@ -1122,7 +1195,12 @@
 			"level": "A1",
 			"rule": "modal",
 			"fixed": 0,
-			"parts": ["kannst", "du", "mir", "helfen"],
+			"parts": [
+				"kannst",
+				"du",
+				"mir",
+				"helfen"
+			],
 			"end": "?",
 			"en": "Can you help me?",
 			"hr": "Možeš li mi pomoći?"
@@ -1131,7 +1209,13 @@
 			"id": "sonntag-schlafen",
 			"level": "A1",
 			"rule": "modal",
-			"parts": ["am Sonntag", "will", "ich", "lange", "schlafen"],
+			"parts": [
+				"am Sonntag",
+				"will",
+				"ich",
+				"lange",
+				"schlafen"
+			],
 			"end": ".",
 			"en": "On Sunday I want to sleep in.",
 			"hr": "U nedjelju želim dugo spavati."
@@ -1140,8 +1224,22 @@
 			"id": "darfst-rauchen",
 			"level": "A1",
 			"rule": "modal",
-			"parts": ["du", "darfst", "hier", "nicht", "rauchen"],
-			"accept": [["du", "darfst", "nicht", "hier", "rauchen"]],
+			"parts": [
+				"du",
+				"darfst",
+				"hier",
+				"nicht",
+				"rauchen"
+			],
+			"accept": [
+				[
+					"du",
+					"darfst",
+					"nicht",
+					"hier",
+					"rauchen"
+				]
+			],
 			"end": ".",
 			"en": "You're not allowed to smoke here.",
 			"hr": "Ovdje ne smiješ pušiti."
@@ -1150,7 +1248,12 @@
 			"id": "stehe-auf",
 			"level": "A1",
 			"rule": "separable",
-			"parts": ["ich", "stehe", "um sechs Uhr", "auf"],
+			"parts": [
+				"ich",
+				"stehe",
+				"um sechs Uhr",
+				"auf"
+			],
 			"end": ".",
 			"en": "I get up at six o'clock.",
 			"hr": "Ustajem u šest sati."
@@ -1159,7 +1262,12 @@
 			"id": "film-faengt-an",
 			"level": "A1",
 			"rule": "separable",
-			"parts": ["der Film", "fängt", "um acht", "an"],
+			"parts": [
+				"der Film",
+				"fängt",
+				"um acht",
+				"an"
+			],
 			"end": ".",
 			"en": "The film starts at eight.",
 			"hr": "Film počinje u osam."
@@ -1168,7 +1276,13 @@
 			"id": "samstag-einkaufen",
 			"level": "A1",
 			"rule": "separable",
-			"parts": ["am Samstag", "kaufen", "wir", "im Supermarkt", "ein"],
+			"parts": [
+				"am Samstag",
+				"kaufen",
+				"wir",
+				"im Supermarkt",
+				"ein"
+			],
 			"end": ".",
 			"en": "On Saturday we do our shopping at the supermarket.",
 			"hr": "U subotu kupujemo u supermarketu."
@@ -1178,7 +1292,12 @@
 			"level": "A1",
 			"rule": "separable",
 			"fixed": 0,
-			"parts": ["ruf", "mich", "morgen", "an"],
+			"parts": [
+				"ruf",
+				"mich",
+				"morgen",
+				"an"
+			],
 			"end": "!",
 			"en": "Call me tomorrow!",
 			"hr": "Nazovi me sutra!"
@@ -1187,7 +1306,13 @@
 			"id": "muss-aufstehen",
 			"level": "A1",
 			"rule": "separable",
-			"parts": ["ich", "muss", "morgen", "früh", "aufstehen"],
+			"parts": [
+				"ich",
+				"muss",
+				"morgen",
+				"früh",
+				"aufstehen"
+			],
 			"end": ".",
 			"en": "I have to get up early tomorrow.",
 			"hr": "Sutra moram rano ustati."
@@ -1196,7 +1321,13 @@
 			"id": "film-gesehen",
 			"level": "A2",
 			"rule": "perfect",
-			"parts": ["wir", "haben", "gestern", "einen Film", "gesehen"],
+			"parts": [
+				"wir",
+				"haben",
+				"gestern",
+				"einen Film",
+				"gesehen"
+			],
 			"end": ".",
 			"en": "We watched a film yesterday.",
 			"hr": "Jučer smo gledali film."
@@ -1205,7 +1336,13 @@
 			"id": "italien-gefahren",
 			"level": "A2",
 			"rule": "perfect",
-			"parts": ["letztes Jahr", "sind", "wir", "nach Italien", "gefahren"],
+			"parts": [
+				"letztes Jahr",
+				"sind",
+				"wir",
+				"nach Italien",
+				"gefahren"
+			],
 			"end": ".",
 			"en": "Last year we went to Italy.",
 			"hr": "Prošle godine putovali smo u Italiju."
@@ -1215,7 +1352,12 @@
 			"level": "A2",
 			"rule": "perfect",
 			"fixed": 0,
-			"parts": ["habt", "ihr", "schon", "gegessen"],
+			"parts": [
+				"habt",
+				"ihr",
+				"schon",
+				"gegessen"
+			],
 			"end": "?",
 			"en": "Have you eaten yet?",
 			"hr": "Jeste li već jeli?"
@@ -1224,7 +1366,12 @@
 			"id": "zug-angekommen",
 			"level": "A2",
 			"rule": "perfect",
-			"parts": ["der Zug", "ist", "pünktlich", "angekommen"],
+			"parts": [
+				"der Zug",
+				"ist",
+				"pünktlich",
+				"angekommen"
+			],
 			"end": ".",
 			"en": "The train arrived on time.",
 			"hr": "Vlak je stigao na vrijeme."
@@ -1233,37 +1380,104 @@
 			"id": "regnet-deshalb",
 			"level": "A2",
 			"rule": "connectors",
-			"parts": ["es", "regnet", ",", "deshalb", "bleiben", "wir", "zu Hause"],
+			"parts": [
+				"es",
+				"regnet",
+				",",
+				"deshalb",
+				"bleiben",
+				"wir",
+				"zu Hause"
+			],
 			"end": ".",
 			"en": "It's raining, so we're staying at home.",
 			"hr": "Pada kiša, zato ostajemo kod kuće.",
-			"accept": [["es", "regnet", ",", "wir", "bleiben", "deshalb", "zu Hause"]]
+			"accept": [
+				[
+					"es",
+					"regnet",
+					",",
+					"wir",
+					"bleiben",
+					"deshalb",
+					"zu Hause"
+				]
+			]
 		},
 		{
 			"id": "zuerst-dann",
 			"level": "A2",
 			"rule": "connectors",
-			"parts": ["zuerst", "frühstücke", "ich", ",", "dann", "gehe", "ich", "zur Arbeit"],
+			"parts": [
+				"zuerst",
+				"frühstücke",
+				"ich",
+				",",
+				"dann",
+				"gehe",
+				"ich",
+				"zur Arbeit"
+			],
 			"end": ".",
 			"en": "First I have breakfast, then I go to work.",
 			"hr": "Prvo doručkujem, zatim idem na posao.",
-			"accept": [["zuerst", "frühstücke", "ich", ",", "ich", "gehe", "dann", "zur Arbeit"]]
+			"accept": [
+				[
+					"zuerst",
+					"frühstücke",
+					"ich",
+					",",
+					"ich",
+					"gehe",
+					"dann",
+					"zur Arbeit"
+				]
+			]
 		},
 		{
 			"id": "kaffee-aber-tee",
 			"level": "A2",
 			"rule": "connectors",
-			"parts": ["ich", "trinke", "keinen Kaffee", ",", "aber", "ich", "trinke", "Tee"],
+			"parts": [
+				"ich",
+				"trinke",
+				"keinen Kaffee",
+				",",
+				"aber",
+				"ich",
+				"trinke",
+				"Tee"
+			],
 			"end": ".",
 			"en": "I don't drink coffee, but I drink tea.",
 			"hr": "Ne pijem kavu, ali pijem čaj.",
-			"accept": [["ich", "trinke", "keinen Kaffee", ",", "aber", "Tee", "trinke", "ich"]]
+			"accept": [
+				[
+					"ich",
+					"trinke",
+					"keinen Kaffee",
+					",",
+					"aber",
+					"Tee",
+					"trinke",
+					"ich"
+				]
+			]
 		},
 		{
 			"id": "bett-denn",
 			"level": "A2",
 			"rule": "connectors",
-			"parts": ["wir", "gehen", "ins Bett", ",", "denn", "wir", "sind", "müde"],
+			"parts": [
+				"wir",
+				"gehen",
+				"ins Bett",
+				",",
+				"denn",
+				"wir",
+				"sind",
+				"müde"
+			],
 			"end": ".",
 			"en": "We're going to bed because we're tired.",
 			"hr": "Idemo spavati jer smo umorni."
@@ -1272,8 +1486,28 @@
 			"id": "muede-trotzdem",
 			"level": "A2",
 			"rule": "connectors",
-			"parts": ["wir", "sind", "müde", ",", "trotzdem", "gehen", "wir", "zur Arbeit"],
-			"accept": [["wir", "sind", "müde", ",", "wir", "gehen", "trotzdem", "zur Arbeit"]],
+			"parts": [
+				"wir",
+				"sind",
+				"müde",
+				",",
+				"trotzdem",
+				"gehen",
+				"wir",
+				"zur Arbeit"
+			],
+			"accept": [
+				[
+					"wir",
+					"sind",
+					"müde",
+					",",
+					"wir",
+					"gehen",
+					"trotzdem",
+					"zur Arbeit"
+				]
+			],
 			"end": ".",
 			"en": "We're tired, but we're still going to work.",
 			"hr": "Umorni smo, ali ipak idemo na posao."
@@ -1282,28 +1516,74 @@
 			"id": "zu-hause-weil",
 			"level": "A2",
 			"rule": "subordinate",
-			"parts": ["ich", "bleibe", "zu Hause", ",", "weil", "es", "regnet"],
+			"parts": [
+				"ich",
+				"bleibe",
+				"zu Hause",
+				",",
+				"weil",
+				"es",
+				"regnet"
+			],
 			"end": ".",
 			"en": "I'm staying at home because it's raining.",
 			"hr": "Ostajem kod kuće jer pada kiša.",
-			"accept": [["ich", "bleibe", ",", "weil", "es", "regnet", ",", "zu Hause"]]
+			"accept": [
+				[
+					"ich",
+					"bleibe",
+					",",
+					"weil",
+					"es",
+					"regnet",
+					",",
+					"zu Hause"
+				]
+			]
 		},
 		{
 			"id": "glaube-dass",
 			"level": "A2",
 			"rule": "subordinate",
-			"parts": ["ich", "glaube", ",", "dass", "er", "heute", "nicht", "kommt"],
+			"parts": [
+				"ich",
+				"glaube",
+				",",
+				"dass",
+				"er",
+				"heute",
+				"nicht",
+				"kommt"
+			],
 			"end": ".",
 			"en": "I don't think he's coming today.",
 			"hr": "Mislim da danas ne dolazi.",
-			"accept": [["ich", "glaube", "nicht", ",", "dass", "er", "heute", "kommt"]]
+			"accept": [
+				[
+					"ich",
+					"glaube",
+					"nicht",
+					",",
+					"dass",
+					"er",
+					"heute",
+					"kommt"
+				]
+			]
 		},
 		{
 			"id": "weisst-wann",
 			"level": "A2",
 			"rule": "subordinate",
 			"fixed": 0,
-			"parts": ["weißt", "du", ",", "wann", "der Bus", "fährt"],
+			"parts": [
+				"weißt",
+				"du",
+				",",
+				"wann",
+				"der Bus",
+				"fährt"
+			],
 			"end": "?",
 			"en": "Do you know when the bus leaves?",
 			"hr": "Znaš li kada polazi autobus?"
@@ -1312,7 +1592,15 @@
 			"id": "sagt-keine-zeit",
 			"level": "A2",
 			"rule": "subordinate",
-			"parts": ["sie", "sagt", ",", "dass", "sie", "keine Zeit", "hat"],
+			"parts": [
+				"sie",
+				"sagt",
+				",",
+				"dass",
+				"sie",
+				"keine Zeit",
+				"hat"
+			],
 			"end": ".",
 			"en": "She says she has no time.",
 			"hr": "Kaže da nema vremena."
@@ -1321,7 +1609,16 @@
 			"id": "weiss-ob",
 			"level": "A2",
 			"rule": "subordinate",
-			"parts": ["ich", "weiß", "nicht", ",", "ob", "er", "zu Hause", "ist"],
+			"parts": [
+				"ich",
+				"weiß",
+				"nicht",
+				",",
+				"ob",
+				"er",
+				"zu Hause",
+				"ist"
+			],
 			"end": ".",
 			"en": "I don't know whether he's at home.",
 			"hr": "Ne znam je li kod kuće."
@@ -1331,7 +1628,16 @@
 			"level": "A2",
 			"rule": "subordinate",
 			"fixed": 0,
-			"parts": ["kannst", "du", "mir", "sagen", ",", "wo", "der Bahnhof", "ist"],
+			"parts": [
+				"kannst",
+				"du",
+				"mir",
+				"sagen",
+				",",
+				"wo",
+				"der Bahnhof",
+				"ist"
+			],
 			"end": "?",
 			"en": "Can you tell me where the station is?",
 			"hr": "Možeš li mi reći gdje je kolodvor?"
@@ -1340,17 +1646,46 @@
 			"id": "wenn-sonne",
 			"level": "A2",
 			"rule": "subordinate",
-			"parts": ["wir", "gehen", "spazieren", ",", "wenn", "die Sonne", "scheint"],
+			"parts": [
+				"wir",
+				"gehen",
+				"spazieren",
+				",",
+				"wenn",
+				"die Sonne",
+				"scheint"
+			],
 			"end": ".",
 			"en": "We go for a walk when the sun is shining.",
 			"hr": "Idemo u šetnju kad sunce sja.",
-			"accept": [["wir", "gehen", ",", "wenn", "die Sonne", "scheint", ",", "spazieren"]]
+			"accept": [
+				[
+					"wir",
+					"gehen",
+					",",
+					"wenn",
+					"die Sonne",
+					"scheint",
+					",",
+					"spazieren"
+				]
+			]
 		},
 		{
 			"id": "berlin-arbeiten-moechte",
 			"level": "B1",
 			"rule": "subordinate",
-			"parts": ["er", "lernt", "Deutsch", ",", "weil", "er", "in Berlin", "arbeiten", "möchte"],
+			"parts": [
+				"er",
+				"lernt",
+				"Deutsch",
+				",",
+				"weil",
+				"er",
+				"in Berlin",
+				"arbeiten",
+				"möchte"
+			],
 			"end": ".",
 			"en": "He's learning German because he'd like to work in Berlin.",
 			"hr": "Uči njemački jer želi raditi u Berlinu."
@@ -1359,7 +1694,17 @@
 			"id": "muede-geschlafen",
 			"level": "B1",
 			"rule": "subordinate",
-			"parts": ["wir", "sind", "müde", ",", "weil", "wir", "schlecht", "geschlafen", "haben"],
+			"parts": [
+				"wir",
+				"sind",
+				"müde",
+				",",
+				"weil",
+				"wir",
+				"schlecht",
+				"geschlafen",
+				"haben"
+			],
 			"end": ".",
 			"en": "We're tired because we slept badly.",
 			"hr": "Umorni smo jer smo loše spavali."
@@ -1368,7 +1713,16 @@
 			"id": "damit-verstehst",
 			"level": "B1",
 			"rule": "subordinate",
-			"parts": ["ich", "spreche", "langsam", ",", "damit", "du", "mich", "verstehst"],
+			"parts": [
+				"ich",
+				"spreche",
+				"langsam",
+				",",
+				"damit",
+				"du",
+				"mich",
+				"verstehst"
+			],
 			"end": ".",
 			"en": "I'm speaking slowly so that you understand me.",
 			"hr": "Govorim polako da me razumiješ."
@@ -1377,7 +1731,16 @@
 			"id": "wenn-zeit",
 			"level": "B1",
 			"rule": "clause-first",
-			"parts": ["wenn", "ich", "Zeit", "habe", ",", "komme", "ich", "vorbei"],
+			"parts": [
+				"wenn",
+				"ich",
+				"Zeit",
+				"habe",
+				",",
+				"komme",
+				"ich",
+				"vorbei"
+			],
 			"end": ".",
 			"en": "If I have time, I'll drop by.",
 			"hr": "Ako imam vremena, svratit ću."
@@ -1386,7 +1749,15 @@
 			"id": "weil-regnet",
 			"level": "B1",
 			"rule": "clause-first",
-			"parts": ["weil", "es", "regnet", ",", "bleiben", "wir", "zu Hause"],
+			"parts": [
+				"weil",
+				"es",
+				"regnet",
+				",",
+				"bleiben",
+				"wir",
+				"zu Hause"
+			],
 			"end": ".",
 			"en": "Because it's raining, we're staying at home.",
 			"hr": "Budući da pada kiša, ostajemo kod kuće."
@@ -1395,7 +1766,16 @@
 			"id": "als-kinder",
 			"level": "B1",
 			"rule": "clause-first",
-			"parts": ["als", "wir", "Kinder", "waren", ",", "wohnten", "wir", "in Graz"],
+			"parts": [
+				"als",
+				"wir",
+				"Kinder",
+				"waren",
+				",",
+				"wohnten",
+				"wir",
+				"in Graz"
+			],
 			"end": ".",
 			"en": "When we were children, we lived in Graz.",
 			"hr": "Kad smo bili djeca, živjeli smo u Grazu."
@@ -1404,7 +1784,16 @@
 			"id": "nachdem-gegessen",
 			"level": "B1",
 			"rule": "clause-first",
-			"parts": ["nachdem", "wir", "gegessen", "hatten", ",", "gingen", "wir", "spazieren"],
+			"parts": [
+				"nachdem",
+				"wir",
+				"gegessen",
+				"hatten",
+				",",
+				"gingen",
+				"wir",
+				"spazieren"
+			],
 			"end": ".",
 			"en": "After we had eaten, we went for a walk.",
 			"hr": "Nakon što smo jeli, otišli smo u šetnju."
@@ -1413,7 +1802,15 @@
 			"id": "obwohl-regnet",
 			"level": "B1",
 			"rule": "clause-first",
-			"parts": ["obwohl", "es", "regnet", ",", "gehen", "wir", "spazieren"],
+			"parts": [
+				"obwohl",
+				"es",
+				"regnet",
+				",",
+				"gehen",
+				"wir",
+				"spazieren"
+			],
 			"end": ".",
 			"en": "Although it's raining, we're going for a walk.",
 			"hr": "Iako pada kiša, idemo u šetnju."
@@ -1422,7 +1819,16 @@
 			"id": "um-zu-arbeiten",
 			"level": "B1",
 			"rule": "zu-infinitive",
-			"parts": ["wir", "lernen", "Deutsch", ",", "um", "in Österreich", "zu", "arbeiten"],
+			"parts": [
+				"wir",
+				"lernen",
+				"Deutsch",
+				",",
+				"um",
+				"in Österreich",
+				"zu",
+				"arbeiten"
+			],
 			"end": ".",
 			"en": "We're learning German in order to work in Austria.",
 			"hr": "Učimo njemački da bismo radili u Austriji."
@@ -1431,7 +1837,14 @@
 			"id": "schwer-aufzustehen",
 			"level": "B1",
 			"rule": "zu-infinitive",
-			"parts": ["es", "ist", "schwer", ",", "früh", "aufzustehen"],
+			"parts": [
+				"es",
+				"ist",
+				"schwer",
+				",",
+				"früh",
+				"aufzustehen"
+			],
 			"end": ".",
 			"en": "It's hard to get up early.",
 			"hr": "Teško je rano ustati."
@@ -1440,17 +1853,43 @@
 			"id": "keine-lust-kochen",
 			"level": "B1",
 			"rule": "zu-infinitive",
-			"parts": ["ich", "habe", "keine Lust", ",", "heute", "zu", "kochen"],
+			"parts": [
+				"ich",
+				"habe",
+				"keine Lust",
+				",",
+				"heute",
+				"zu",
+				"kochen"
+			],
 			"end": ".",
 			"en": "I don't feel like cooking today.",
 			"hr": "Nemam volje danas kuhati.",
-			"accept": [["ich", "habe", "heute", "keine Lust", ",", "zu", "kochen"]]
+			"accept": [
+				[
+					"ich",
+					"habe",
+					"heute",
+					"keine Lust",
+					",",
+					"zu",
+					"kochen"
+				]
+			]
 		},
 		{
 			"id": "mann-neben-uns",
 			"level": "B1",
 			"rule": "relative",
-			"parts": ["das", "ist", "der Mann", ",", "der", "neben uns", "wohnt"],
+			"parts": [
+				"das",
+				"ist",
+				"der Mann",
+				",",
+				"der",
+				"neben uns",
+				"wohnt"
+			],
 			"end": ".",
 			"en": "That's the man who lives next door to us.",
 			"hr": "To je čovjek koji živi pokraj nas."
@@ -1459,31 +1898,83 @@
 			"id": "buch-spannend",
 			"level": "B1",
 			"rule": "relative",
-			"parts": ["das Buch", ",", "das", "ich", "lese", ",", "ist", "spannend"],
+			"parts": [
+				"das Buch",
+				",",
+				"das",
+				"ich",
+				"lese",
+				",",
+				"ist",
+				"spannend"
+			],
 			"end": ".",
 			"en": "The book I'm reading is exciting.",
 			"hr": "Knjiga koju čitam napeta je.",
-			"accept": [["das Buch", "ist", "spannend", ",", "das", "ich", "lese"]]
+			"accept": [
+				[
+					"das Buch",
+					"ist",
+					"spannend",
+					",",
+					"das",
+					"ich",
+					"lese"
+				]
+			]
 		},
 		{
 			"id": "frau-lehrerin",
 			"level": "B1",
 			"rule": "relative",
-			"parts": ["die Frau", ",", "mit der", "ich", "spreche", ",", "ist", "meine Lehrerin"],
+			"parts": [
+				"die Frau",
+				",",
+				"mit der",
+				"ich",
+				"spreche",
+				",",
+				"ist",
+				"meine Lehrerin"
+			],
 			"end": ".",
 			"en": "The woman I'm talking to is my teacher.",
 			"hr": "Žena s kojom razgovaram moja je profesorica.",
-			"accept": [["die Frau", "ist", "meine Lehrerin", ",", "mit der", "ich", "spreche"]]
+			"accept": [
+				[
+					"die Frau",
+					"ist",
+					"meine Lehrerin",
+					",",
+					"mit der",
+					"ich",
+					"spreche"
+				]
+			]
 		},
 		{
 			"id": "freundin-der",
 			"level": "B1",
 			"rule": "relative",
-			"parts": ["das", "ist", "die Freundin", ",", "der", "ich", "das Buch", "gebe"],
+			"parts": [
+				"das",
+				"ist",
+				"die Freundin",
+				",",
+				"der",
+				"ich",
+				"das Buch",
+				"gebe"
+			],
 			"end": ".",
 			"en": "That's the friend I'm giving the book to.",
 			"hr": "To je prijateljica kojoj dajem knjigu."
 		}
 	],
-	"pluralOnly": ["Eltern", "Ferien", "Geschwister", "Leute"]
+	"pluralOnly": [
+		"Eltern",
+		"Ferien",
+		"Geschwister",
+		"Leute"
+	]
 }
