@@ -39,6 +39,8 @@
 	const release = keepAwake();
 	onDestroy(release);
 
+	// The step buttons stay focusable at the ends (aria-disabled, not disabled): a disabled button that has focus drops
+	// it to the page, and the arrow keys, which the dialog hears, would stop working.
 	function step(by: number): void {
 		const next = at + by;
 		if (next >= 0 && next < phrases.length) at = next;
@@ -86,14 +88,14 @@
 			<IconButton
 				icon="back"
 				label={t('courses.phrasebook.previous')}
-				disabled={at === 0}
+				aria-disabled={at === 0}
 				onclick={() => step(-1)}
 			/>
 			<span class="count">{t('courses.phrasebook.count', { n: at + 1, of: phrases.length })}</span>
 			<IconButton
 				icon="forward"
 				label={t('courses.phrasebook.next')}
-				disabled={at === phrases.length - 1}
+				aria-disabled={at === phrases.length - 1}
 				onclick={() => step(1)}
 			/>
 		</div>
@@ -101,6 +103,10 @@
 {/if}
 
 <style>
+	.steps :global([aria-disabled='true']) {
+		color: var(--readable-muted);
+		cursor: not-allowed;
+	}
 	.show-this {
 		box-sizing: border-box;
 		width: 100vw;

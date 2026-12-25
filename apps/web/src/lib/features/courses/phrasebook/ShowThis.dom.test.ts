@@ -36,4 +36,21 @@ describe('Show this', () => {
 			'Konnichiwa.'
 		);
 	});
+
+	it('keeps the step buttons focusable at the ends, so the arrow keys go on working', async () => {
+		const ctx = testContext();
+		render(ShowThis, {
+			context: ctx.context,
+			props: {
+				phrases: [phrase('はい。', 'Hai.'), phrase('いいえ。', 'Iie.')],
+				at: 1,
+				language: 'ja',
+				onclose: vi.fn()
+			}
+		});
+		const next = screen.getByRole('button', { name: 'Next phrase' });
+		expect(next.getAttribute('aria-disabled')).toBe('true');
+		expect((next as HTMLButtonElement).disabled).toBe(false);
+		expect(screen.getByRole('button', { name: 'Previous phrase' }).getAttribute('aria-disabled')).toBe('false');
+	});
 });
