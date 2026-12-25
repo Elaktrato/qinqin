@@ -11,9 +11,9 @@
 // English (written by server/tools/englishpacks): British English is taught, so a word used only in North America or an
 // American spelling (`US`) is labelled, an American spelling linking its British headword (color: colour).
 //
-// French and Italian (written by server/tools/romancepacks): the standard language is taught, so a word used only in
-// some regions (`regional`: Quebec, Belgium, Switzerland, Africa; Italian dialect areas) is labelled, a regional form
-// linking its standard word (Quebec y: il).
+// French (written by server/tools/romancepacks): the French of France is taught, so a word used only in other regions
+// (`regional`: Quebec, Canada, Louisiana, Belgium, Switzerland, Africa) is labelled, a regional form naming the word it
+// stands for (Quebec y: il), linked when that word is not regional itself.
 
 import { goLower } from '#lib/languages/diacritics.ts';
 

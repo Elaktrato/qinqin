@@ -183,7 +183,7 @@ describe('WordFacts for Portuguese (#745)', () => {
 
 	it('labels a French regional word, and a regional form with its standard word linked', async () => {
 		open('fr', { variety: 'regional', spelling: 'il' }, { hits: { il: [{ id: 4, written: 'il' }] } });
-		await waitFor(() => expect(line()).toBe('regional form · standard: il'));
+		await waitFor(() => expect(line()).toBe('regional form · for il'));
 		expect(screen.getByRole('link', { name: 'il' }).getAttribute('href')).toBe('/entry/4');
 		cleanup();
 		open('fr', { variety: 'regional' });

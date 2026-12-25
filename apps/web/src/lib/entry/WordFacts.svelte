@@ -151,7 +151,7 @@
 						: variety.label === 'americanSpelling'
 							? 'entry.word.spelling.inBritain'
 							: variety.label === 'regionalSpelling'
-								? 'entry.word.spelling.standard'
+								? 'entry.word.spelling.for'
 								: 'entry.word.spelling.inPortugal'
 	);
 	let spellingLink = $state<string | null>(null);
