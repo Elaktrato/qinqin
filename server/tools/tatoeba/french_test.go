@@ -249,3 +249,30 @@ func TestFrenchRulesCheck(t *testing.T) {
 		}
 	}
 }
+
+// TestFrenchStartNotName: a common word that starts a sentence and is mostly written small inside sentences is the
+// common word, not a name written alike (Cette is ce's, not the town Cette); with too few sightings it is left to the
+// name rows as before.
+func TestFrenchStartNotName(t *testing.T) {
+	rr, err := loadRules("rules.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	words := &wordIndex{byLemma: map[string][]entryWord{}, headwords: map[string][]formRow{}, language: "fr"}
+	for _, e := range [][2]string{{"ce", "determiner"}, {"Cette", "name"}, {"maison", "noun"}} {
+		words.byLemma[e[0]+"\t"+e[1]] = []entryWord{{key: e[0] + "|" + e[1], written: e[0], pos: e[1]}}
+		words.headwords[strings.ToLower(e[0])] = append(words.headwords[strings.ToLower(e[0])], formRow{form: e[0], lemma: e[0], pos: e[1]})
+	}
+	forms := &formIndex{byKey: map[string][]formRow{"cette": {{form: "cette", lemma: "ce", pos: "determiner"}}}}
+	for seen, want := range map[int]string{3: "ce|determiner", 0: "Cette|name"} {
+		names := newNameCounts()
+		for range seen {
+			names.add(joinPieces(splitWords("Il aime cette maison.", frenchLang), frenchLang, words))
+		}
+		l := &wordLinker{forms: forms, words: words, names: names, rules: rr.French, skip: map[string]bool{}, headwords: true, held: map[string]bool{}}
+		toks := joinPieces(splitWords("Cette maison.", frenchLang), frenchLang, words)
+		if got, _, _ := l.link(toks, 0); got.key != want {
+			t.Errorf("Cette seen %d times inside sentences: %q, want %q", seen, got.key, want)
+		}
+	}
+}
