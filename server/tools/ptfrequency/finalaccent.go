@@ -1,8 +1,10 @@
 package main
 
 import (
+	"cmp"
 	"fmt"
 	"maps"
+	"regexp"
 	"slices"
 	"strings"
 )
@@ -151,4 +153,42 @@ func (ix *index) pronominalBase(mapped []listedForm) ([]listedForm, int) {
 		}
 	}
 	return mapped, n
+}
+
+var (
+	// compoundRe is English Wiktionary's sense of an Italian verb form with its pronouns joined: "compound of the
+	// infinitive fare with lo" (farlo), "compound of di', the second-person singular imperative form of dire, with mi"
+	// (dimmi). The verb is the last name before "with".
+	compoundRe = regexp.MustCompile(`(?i)^compound of (?:the infinitive )?([\p{L}']+)(?:,? the [^,]*? form of ([\p{L}]+))?`)
+	// shortFormRe is the sense of a short form: "apocopic form of fare" (far), "(before a vowel) apocopic form of
+	// quella" (quell'), "apocopic form of sono" (son).
+	shortFormRe = regexp.MustCompile(`(?i)^apocopic form of ([\p{L}]+)`)
+)
+
+// shortFormOf is the words an Italian entry is a joined or short form of, when every English sense of it says so
+// (farlo, dimmi of fare and dire; far, buon, po', quel of fare, buono, poco, quello; son of essere through the form
+// sono): the entry takes no count and its listed form counts for those words, as a form of their tables does
+// (language.shortForms). nil for another entry.
+func (ix *index) shortFormOf(i int) []int {
+	if !lg.shortForms || len(ix.senses[i]) == 0 {
+		return nil
+	}
+	var out []int
+	for _, s := range ix.senses[i] {
+		bare := strings.TrimSpace(labelsRe.ReplaceAllString(s, ""))
+		var name string
+		if m := compoundRe.FindStringSubmatch(bare); m != nil {
+			name = cmp.Or(m[2], strings.TrimSuffix(m[1], "'"))
+		} else if m := shortFormRe.FindStringSubmatch(bare); m != nil {
+			name = m[1]
+		} else {
+			return nil // a sense of its own
+		}
+		for _, j := range ix.forms[formKey(name)] {
+			if w := ix.words[j]; j != i && w.taught() && w.isLower() && !slices.Contains(out, j) {
+				out = append(out, j)
+			}
+		}
+	}
+	return out
 }

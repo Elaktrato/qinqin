@@ -568,7 +568,9 @@ func levelsReport(c levelsConfig, ps []placement, st levelsStats) string {
 	fmt.Fprintf(&b, "- placed by hand: %d (A1 %d, A2 %d, B1 %d, B2 %d); kept out of every level: %s\n",
 		st.byHand[0]+st.byHand[1]+st.byHand[2]+st.byHand[3], st.byHand[0], st.byHand[1], st.byHand[2], st.byHand[3], list(st.kept))
 	fmt.Fprintf(&b, "- refused, %s in %s: %s\n", lg.untaughtWord, lg.wordsPack, all(st.refusedVariety))
-	fmt.Fprintf(&b, "- refused, a %s word of %s: %s\n", lg.otherWords, filepath.Base(c.brazilian), all(st.refusedBrazilian))
+	if c.brazilian != "" { // Italian names no list of the other variety's words
+		fmt.Fprintf(&b, "- refused, a %s word of %s: %s\n", lg.otherWords, filepath.Base(c.brazilian), all(st.refusedBrazilian))
+	}
 	fmt.Fprintf(&b, "- no word of %s: %s\n", lg.wordsPack, all(st.unknown))
 	fmt.Fprintf(&b, "- entries naming their word by key (%s): %d; its forms with no level: %s\n", filepath.Base(c.keys), st.keyed, all(st.unusedKeys))
 	b.WriteString("\n## Sets (the levels of each set's placed words)\n\n")

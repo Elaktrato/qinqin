@@ -1,0 +1,1574 @@
+# Level placements of it-levels (Italian plan I3): estimated A1–B2 levels of standard Italian, "not official CEFR
+# levels". Columns, tab-separated: the word as it-words writes its headword, the level (A1, A2, B1, B2, or - for
+# none), and the set it moves with (for -, the reason). A1 and A2 hold exactly these words; B1 and B2 hold their lines
+# and then the most frequent remaining words of it-frequency. A line never removes a word from the dictionary: - only
+# keeps it out of the level decks. Regional words and spellings no longer used are refused by the build whatever a
+# line says. Placed and reviewed by agents acting as native teachers of Italian, not yet by a person
+# (humanReviewed: false).
+# `go run ./tools/ptfrequency levels --language it` reads it and its REPORT-levels.md lists what it placed and refused.
+# A1
+io	A1	pronouns
+tu	A1	pronouns
+lui	A1	pronouns
+lei	A1	pronouns
+Lei	A1	pronouns
+noi	A1	pronouns
+voi	A1	pronouns
+loro	A1	pronouns
+mi	A1	pronouns
+ti	A1	pronouns
+ci	A1	pronouns
+vi	A1	pronouns
+si	A1	pronouns
+lo	A1	pronouns
+la	A1	pronouns
+li	A1	pronouns
+le	A1	pronouns
+gli	A1	pronouns
+ne	A1	pronouns
+me	A1	pronouns
+te	A1	pronouns
+sé	A1	pronouns
+questo	A1	demonstratives
+quello	A1	demonstratives
+per piacere	A1	greetings
+dispiacere	A1	greetings
+per favore	A1	greetings
+come stai	A1	greetings
+a presto	A1	greetings
+va bene	A1	greetings
+ciao	A1	greetings
+buongiorno	A1	greetings
+buonasera	A1	greetings
+buonanotte	A1	greetings
+salve	A1	greetings
+arrivederci	A1	greetings
+addio	A1	greetings
+grazie	A1	greetings
+prego	A1	greetings
+scusa	A1	greetings
+scusi	A1	greetings
+sì	A1	greetings
+no	A1	greetings
+benvenuto	A1	greetings
+piacere	A1	greetings
+signore	A1	greetings
+signora	A1	greetings
+signorina	A1	greetings
+vero	A1	greetings
+c'è	A1	function-words
+il	A1	function-words
+i	A1	function-words
+l'	A1	function-words
+un	A1	function-words
+uno	A1	function-words
+una	A1	function-words
+un'	A1	function-words
+di	A1	function-words
+a	A1	function-words
+da	A1	function-words
+in	A1	function-words
+con	A1	function-words
+su	A1	function-words
+per	A1	function-words
+tra	A1	function-words
+fra	A1	function-words
+del	A1	function-words
+al	A1	function-words
+dal	A1	function-words
+nel	A1	function-words
+sul	A1	function-words
+e	A1	function-words
+o	A1	function-words
+ma	A1	function-words
+perché	A1	function-words
+che	A1	function-words
+se	A1	function-words
+come	A1	function-words
+quando	A1	function-words
+dove	A1	function-words
+anche	A1	function-words
+neanche	A1	function-words
+molto	A1	function-words
+più	A1	function-words
+meno	A1	function-words
+tanto	A1	function-words
+poco	A1	function-words
+bene	A1	function-words
+male	A1	function-words
+già	A1	function-words
+ancora	A1	function-words
+tutto	A1	function-words
+niente	A1	function-words
+nulla	A1	function-words
+qualcosa	A1	function-words
+qualcuno	A1	function-words
+nessuno	A1	function-words
+altro	A1	function-words
+solo	A1	function-words
+allora	A1	function-words
+poi	A1	function-words
+dopo	A1	function-words
+prima	A1	function-words
+qui	A1	function-words
+qua	A1	function-words
+lì	A1	function-words
+là	A1	function-words
+vicino	A1	function-words
+lontano	A1	function-words
+davanti	A1	function-words
+dietro	A1	function-words
+sopra	A1	function-words
+sotto	A1	function-words
+dentro	A1	function-words
+fuori	A1	function-words
+giù	A1	function-words
+sinistra	A1	function-words
+destra	A1	function-words
+così	A1	function-words
+mai	A1	function-words
+sempre	A1	function-words
+quasi	A1	function-words
+non	A1	function-words
+ecco	A1	function-words
+che cosa	A1	question-words
+chi	A1	question-words
+quanto	A1	question-words
+quale	A1	question-words
+mio	A1	possessives
+tuo	A1	possessives
+suo	A1	possessives
+nostro	A1	possessives
+vostro	A1	possessives
+zero	A1	numbers
+due	A1	numbers
+tre	A1	numbers
+quattro	A1	numbers
+cinque	A1	numbers
+sei	A1	numbers
+sette	A1	numbers
+otto	A1	numbers
+nove	A1	numbers
+dieci	A1	numbers
+undici	A1	numbers
+dodici	A1	numbers
+tredici	A1	numbers
+quattordici	A1	numbers
+quindici	A1	numbers
+sedici	A1	numbers
+diciassette	A1	numbers
+diciotto	A1	numbers
+diciannove	A1	numbers
+venti	A1	numbers
+ventuno	A1	numbers
+ventidue	A1	numbers
+ventitré	A1	numbers
+trenta	A1	numbers
+quaranta	A1	numbers
+cinquanta	A1	numbers
+sessanta	A1	numbers
+settanta	A1	numbers
+ottanta	A1	numbers
+novanta	A1	numbers
+cento	A1	numbers
+numero	A1	numbers
+primo	A1	numbers
+secondo	A1	numbers
+terzo	A1	numbers
+a volte	A1	time
+giorno	A1	time
+settimana	A1	time
+mese	A1	time
+anno	A1	time
+ora	A1	time
+minuto	A1	time
+mattina	A1	time
+pomeriggio	A1	time
+sera	A1	time
+notte	A1	time
+oggi	A1	time
+ieri	A1	time
+domani	A1	time
+adesso	A1	time
+volta	A1	time
+compleanno	A1	time
+tempo	A1	time
+orologio	A1	time
+mezzo	A1	time
+quarto	A1	time
+presto	A1	time
+tardi	A1	time
+fine settimana	A1	days
+lunedì	A1	days
+martedì	A1	days
+mercoledì	A1	days
+giovedì	A1	days
+venerdì	A1	days
+sabato	A1	days
+domenica	A1	days
+weekend	A1	days
+gennaio	A1	months
+febbraio	A1	months
+marzo	A1	months
+aprile	A1	months
+maggio	A1	months
+giugno	A1	months
+luglio	A1	months
+agosto	A1	months
+settembre	A1	months
+ottobre	A1	months
+novembre	A1	months
+dicembre	A1	months
+primavera	A1	seasons
+estate	A1	seasons
+autunno	A1	seasons
+inverno	A1	seasons
+famiglia	A1	family
+padre	A1	family
+madre	A1	family
+papà	A1	family
+mamma	A1	family
+figlio	A1	family
+figlia	A1	family
+fratello	A1	family
+sorella	A1	family
+nonno	A1	family
+nonna	A1	family
+zio	A1	family
+zia	A1	family
+cugino	A1	family
+cugina	A1	family
+marito	A1	family
+moglie	A1	family
+ragazzo	A1	family
+ragazza	A1	family
+fidanzato	A1	family
+fidanzata	A1	family
+bambino	A1	family
+bambina	A1	family
+bebè	A1	family
+uomo	A1	family
+donna	A1	family
+amico	A1	family
+amica	A1	family
+persona	A1	family
+gente	A1	family
+nome	A1	introductions
+cognome	A1	introductions
+età	A1	introductions
+paese	A1	introductions
+nazionalità	A1	introductions
+italiano	A1	introductions
+inglese	A1	introductions
+tedesco	A1	introductions
+francese	A1	introductions
+spagnolo	A1	introductions
+lingua	A1	introductions
+indirizzo	A1	introductions
+telefono	A1	introductions
+email	A1	introductions
+studente	A1	introductions
+studentessa	A1	introductions
+sposato	A1	introductions
+vivere	A1	introductions
+abitare	A1	introductions
+chiamarsi	A1	introductions
+essere	A1	introductions
+celibe	A1	introductions
+nubile	A1	introductions
+corpo	A1	body
+testa	A1	body
+faccia	A1	body
+occhio	A1	body
+naso	A1	body
+bocca	A1	body
+orecchio	A1	body
+capello	A1	body
+mano	A1	body
+braccio	A1	body
+gamba	A1	body
+piede	A1	body
+dito	A1	body
+dente	A1	body
+schiena	A1	body
+pancia	A1	body
+colore	A1	colours
+bianco	A1	colours
+nero	A1	colours
+rosso	A1	colours
+blu	A1	colours
+azzurro	A1	colours
+verde	A1	colours
+giallo	A1	colours
+grigio	A1	colours
+marrone	A1	colours
+arancione	A1	colours
+rosa	A1	colours
+viola	A1	colours
+buono	A1	adjectives-basic
+cattivo	A1	adjectives-basic
+grande	A1	adjectives-basic
+piccolo	A1	adjectives-basic
+nuovo	A1	adjectives-basic
+vecchio	A1	adjectives-basic
+giovane	A1	adjectives-basic
+alto	A1	adjectives-basic
+basso	A1	adjectives-basic
+bello	A1	adjectives-basic
+brutto	A1	adjectives-basic
+lungo	A1	adjectives-basic
+corto	A1	adjectives-basic
+caro	A1	adjectives-basic
+economico	A1	adjectives-basic
+facile	A1	adjectives-basic
+difficile	A1	adjectives-basic
+caldo	A1	adjectives-basic
+freddo	A1	adjectives-basic
+pulito	A1	adjectives-basic
+sporco	A1	adjectives-basic
+aperto	A1	adjectives-basic
+chiuso	A1	adjectives-basic
+simpatico	A1	adjectives-basic
+antipatico	A1	adjectives-basic
+interessante	A1	adjectives-basic
+noioso	A1	adjectives-basic
+importante	A1	adjectives-basic
+migliore	A1	adjectives-basic
+veloce	A1	adjectives-basic
+lento	A1	adjectives-basic
+grasso	A1	adjectives-basic
+magro	A1	adjectives-basic
+biondo	A1	adjectives-basic
+bruno	A1	adjectives-basic
+divertente	A1	adjectives-basic
+contento	A1	feelings
+triste	A1	feelings
+stanco	A1	feelings
+malato	A1	feelings
+felice	A1	feelings
+fame	A1	feelings
+sete	A1	feelings
+sonno	A1	feelings
+volere	A1	feelings
+amare	A1	feelings
+cibo	A1	food
+colazione	A1	food
+pranzo	A1	food
+cena	A1	food
+acqua	A1	food
+latte	A1	food
+caffè	A1	food
+tè	A1	food
+succo	A1	food
+birra	A1	food
+vino	A1	food
+pane	A1	food
+carne	A1	food
+pesce	A1	food
+pollo	A1	food
+uovo	A1	food
+frutta	A1	food
+mela	A1	food
+banana	A1	food
+patata	A1	food
+pomodoro	A1	food
+insalata	A1	food
+riso	A1	food
+formaggio	A1	food
+prosciutto	A1	food
+zuppa	A1	food
+panino	A1	food
+cioccolato	A1	food
+gelato	A1	food
+verdura	A1	food
+pasta	A1	food
+pizza	A1	food
+ristorante	A1	food
+bar	A1	food
+menù	A1	food
+bicchiere	A1	food
+piatto	A1	food
+tazza	A1	food
+conto	A1	restaurant
+dolce	A1	restaurant
+cameriere	A1	restaurant
+camera da letto	A1	house
+casa	A1	house
+appartamento	A1	house
+camera	A1	house
+stanza	A1	house
+cucina	A1	house
+bagno	A1	house
+soggiorno	A1	house
+finestra	A1	house
+porta	A1	house
+tavolo	A1	house
+sedia	A1	house
+letto	A1	house
+divano	A1	house
+armadio	A1	house
+giardino	A1	house
+doccia	A1	house
+frigorifero	A1	house
+televisione	A1	house
+chiave	A1	house
+città	A1	city
+via	A1	city
+strada	A1	city
+piazza	A1	city
+negozio	A1	city
+supermercato	A1	city
+banca	A1	city
+ospedale	A1	city
+farmacia	A1	city
+museo	A1	city
+parco	A1	city
+cinema	A1	city
+albergo	A1	city
+hotel	A1	city
+stazione	A1	city
+aeroporto	A1	city
+mercato	A1	city
+ufficio	A1	city
+spiaggia	A1	city
+montagna	A1	city
+mare	A1	city
+fiume	A1	city
+macchina	A1	transport
+auto	A1	transport
+autobus	A1	transport
+metropolitana	A1	transport
+metro	A1	transport
+treno	A1	transport
+aereo	A1	transport
+taxi	A1	transport
+bicicletta	A1	transport
+biglietto	A1	transport
+viaggio	A1	transport
+vacanza	A1	transport
+sole	A1	weather
+pioggia	A1	weather
+piovere	A1	weather
+vento	A1	weather
+nevicare	A1	weather
+neve	A1	weather
+camicia	A1	clothes
+maglietta	A1	clothes
+pantaloni	A1	clothes
+vestito	A1	clothes
+scarpa	A1	clothes
+cappotto	A1	clothes
+giacca	A1	clothes
+occhiali	A1	clothes
+borsa	A1	clothes
+gonna	A1	clothes
+maglione	A1	clothes
+scuola	A1	school
+università	A1	school
+classe	A1	school
+professore	A1	school
+professoressa	A1	school
+insegnante	A1	school
+libro	A1	school
+penna	A1	school
+carta	A1	school
+esame	A1	school
+domanda	A1	school
+risposta	A1	school
+parola	A1	school
+esercizio	A1	school
+lavoro	A1	work
+medico	A1	work
+poliziotto	A1	work
+computer	A1	work
+cellulare	A1	work
+telefonino	A1	work
+soldi	A1	work
+euro	A1	work
+musica	A1	leisure
+film	A1	leisure
+calcio	A1	leisure
+sport	A1	leisure
+cane	A1	nature
+gatto	A1	nature
+prezzo	A1	shopping
+cosa	A1	nouns-basic
+avere	A1	verbs-basic
+stare	A1	verbs-basic
+andare	A1	verbs-basic
+venire	A1	verbs-basic
+fare	A1	verbs-basic
+potere	A1	verbs-basic
+dovere	A1	verbs-basic
+dire	A1	verbs-basic
+sapere	A1	verbs-basic
+conoscere	A1	verbs-basic
+vedere	A1	verbs-basic
+guardare	A1	verbs-basic
+sentire	A1	verbs-basic
+ascoltare	A1	verbs-basic
+parlare	A1	verbs-basic
+mangiare	A1	verbs-basic
+bere	A1	verbs-basic
+lavorare	A1	verbs-basic
+studiare	A1	verbs-basic
+leggere	A1	verbs-basic
+scrivere	A1	verbs-basic
+preferire	A1	verbs-basic
+comprare	A1	verbs-basic
+pagare	A1	verbs-basic
+costare	A1	verbs-basic
+aprire	A1	verbs-basic
+chiudere	A1	verbs-basic
+entrare	A1	verbs-basic
+uscire	A1	verbs-basic
+arrivare	A1	verbs-basic
+tornare	A1	verbs-basic
+cominciare	A1	verbs-basic
+finire	A1	verbs-basic
+dormire	A1	verbs-basic
+svegliarsi	A1	verbs-basic
+alzarsi	A1	verbs-basic
+lavarsi	A1	verbs-basic
+giocare	A1	verbs-basic
+ballare	A1	verbs-basic
+cantare	A1	verbs-basic
+cucinare	A1	verbs-basic
+viaggiare	A1	verbs-basic
+guidare	A1	verbs-basic
+prendere	A1	verbs-basic
+dare	A1	verbs-basic
+mettere	A1	verbs-basic
+portare	A1	verbs-basic
+cercare	A1	verbs-basic
+pensare	A1	verbs-basic
+credere	A1	verbs-basic
+capire	A1	verbs-basic
+chiedere	A1	verbs-basic
+aiutare	A1	verbs-basic
+aspettare	A1	verbs-basic
+scendere	A1	verbs-basic
+salire	A1	verbs-basic
+correre	A1	verbs-basic
+nuotare	A1	verbs-basic
+imparare	A1	verbs-basic
+vestirsi	A1	verbs-basic
+# A2
+vita	A2	nouns-basic
+problema	A2	nouns-basic
+parte	A2	nouns-basic
+secolo	A2	time
+epoca	A2	time
+mezzogiorno	A2	time
+mezzanotte	A2	time
+data	A2	time
+momento	A2	time
+passato	A2	time
+futuro	A2	time
+presente	A2	time
+prossimo	A2	time
+scorso	A2	time
+puntuale	A2	time
+ritardo	A2	time
+appuntamento	A2	time
+orario	A2	time
+calendario	A2	time
+fine	A2	time
+Natale	A2	time
+Pasqua	A2	time
+centro commerciale	A2	shopping
+carta di credito	A2	shopping
+offerta	A2	shopping
+saldo	A2	shopping
+sconto	A2	shopping
+contanti	A2	shopping
+resto	A2	shopping
+moneta	A2	shopping
+bancomat	A2	shopping
+centesimo	A2	shopping
+cliente	A2	shopping
+commesso	A2	shopping
+vendere	A2	shopping
+spendere	A2	shopping
+risparmiare	A2	shopping
+regalo	A2	shopping
+regalare	A2	shopping
+taglia	A2	shopping
+panetteria	A2	shopping
+macelleria	A2	shopping
+fruttivendolo	A2	shopping
+libreria	A2	shopping
+edicola	A2	shopping
+gratis	A2	shopping
+lista	A2	shopping
+spesa	A2	shopping
+pronto soccorso	A2	health
+infermiere	A2	health
+infermiera	A2	health
+cuore	A2	health
+collo	A2	health
+ginocchio	A2	health
+spalla	A2	health
+gola	A2	health
+pelle	A2	health
+sangue	A2	health
+osso	A2	health
+labbro	A2	health
+petto	A2	health
+salute	A2	health
+malattia	A2	health
+dolore	A2	health
+febbre	A2	health
+influenza	A2	health
+raffreddore	A2	health
+tosse	A2	health
+medicina	A2	health
+medicinale	A2	health
+pastiglia	A2	health
+dentista	A2	health
+sano	A2	health
+ferita	A2	health
+incidente	A2	health
+ambulanza	A2	health
+emergenza	A2	health
+respirare	A2	health
+curare	A2	health
+ricetta	A2	health
+tovagliolo	A2	restaurant
+mancia	A2	restaurant
+friggere	A2	restaurant
+tagliare	A2	restaurant
+assaggiare	A2	restaurant
+ordinare	A2	restaurant
+prenotare	A2	restaurant
+delizioso	A2	restaurant
+sapore	A2	restaurant
+salato	A2	restaurant
+piccante	A2	restaurant
+vegetariano	A2	restaurant
+cuoco	A2	restaurant
+antipasto	A2	restaurant
+contorno	A2	restaurant
+aggiungere	A2	restaurant
+consigliare	A2	restaurant
+sala	A2	house
+ascensore	A2	house
+balcone	A2	house
+terrazza	A2	house
+garage	A2	house
+corridoio	A2	house
+scala	A2	house
+pavimento	A2	house
+soffitto	A2	house
+parete	A2	house
+muro	A2	house
+lampada	A2	house
+quadro	A2	house
+specchio	A2	house
+lavatrice	A2	house
+forno	A2	house
+lavandino	A2	house
+vasca	A2	house
+lenzuolo	A2	house
+cuscino	A2	house
+coperta	A2	house
+asciugamano	A2	house
+sapone	A2	house
+mobile	A2	house
+affittare	A2	house
+affitto	A2	house
+trasloco	A2	house
+traslocare	A2	house
+pianta	A2	house
+edificio	A2	house
+palazzo	A2	house
+piscina	A2	house
+pulire	A2	house
+riordinare	A2	house
+stirare	A2	house
+spazzatura	A2	house
+buttare	A2	house
+luce	A2	house
+riscaldamento	A2	house
+rumore	A2	house
+legno	A2	house
+cortile	A2	house
+nuvola	A2	weather
+nuvoloso	A2	weather
+temporale	A2	weather
+temperatura	A2	weather
+grado	A2	weather
+clima	A2	weather
+cielo	A2	weather
+stella	A2	weather
+luna	A2	weather
+terra	A2	weather
+aria	A2	weather
+fuoco	A2	weather
+nebbia	A2	weather
+umido	A2	weather
+secco	A2	weather
+sembrare	A2	verbs
+restare	A2	verbs
+rimanere	A2	verbs
+passare	A2	verbs
+lasciare	A2	verbs
+provare	A2	verbs
+riuscire	A2	verbs
+ricordare	A2	verbs
+dimenticare	A2	verbs
+trovare	A2	verbs
+cambiare	A2	verbs
+usare	A2	verbs
+mandare	A2	verbs
+spedire	A2	verbs
+ricevere	A2	verbs
+restituire	A2	verbs
+prestare	A2	verbs
+mostrare	A2	verbs
+sedersi	A2	verbs
+crescere	A2	verbs
+festeggiare	A2	verbs
+partire	A2	verbs
+fermarsi	A2	verbs
+camminare	A2	verbs
+saltare	A2	verbs
+cadere	A2	verbs
+importare	A2	verbs
+interessare	A2	verbs
+disturbare	A2	verbs
+preparare	A2	verbs
+scegliere	A2	verbs
+decidere	A2	verbs
+mancare	A2	verbs
+succedere	A2	verbs
+continuare	A2	verbs
+durare	A2	verbs
+comprendere	A2	verbs
+immaginare	A2	verbs
+sognare	A2	verbs
+desiderare	A2	verbs
+permettere	A2	verbs
+vietare	A2	verbs
+accendere	A2	verbs
+spegnere	A2	verbs
+rompere	A2	verbs
+riparare	A2	verbs
+funzionare	A2	verbs
+togliere	A2	verbs
+tenere	A2	verbs
+muovere	A2	verbs
+toccare	A2	verbs
+fumare	A2	verbs
+rilassarsi	A2	verbs
+pettinarsi	A2	verbs
+radersi	A2	verbs
+odorare	A2	verbs
+suonare	A2	verbs
+presentare	A2	verbs
+accompagnare	A2	verbs
+condividere	A2	verbs
+organizzare	A2	verbs
+partecipare	A2	verbs
+scoprire	A2	verbs
+valere	A2	verbs
+firmare	A2	verbs
+compilare	A2	verbs
+consegnare	A2	verbs
+raccogliere	A2	verbs
+riempire	A2	verbs
+servire	A2	verbs
+godersi	A2	verbs
+bastare	A2	verbs
+dimenticarsi	A2	verbs
+divertirsi	A2	verbs
+annoiarsi	A2	verbs
+sposarsi	A2	verbs
+preoccuparsi	A2	verbs
+arrabbiarsi	A2	verbs
+raccontare	A2	communication
+rispondere	A2	communication
+chiamata	A2	communication
+telefonata	A2	communication
+messaggio	A2	communication
+conversazione	A2	communication
+discutere	A2	communication
+opinione	A2	communication
+idea	A2	communication
+notizia	A2	communication
+informazione	A2	communication
+chiacchierare	A2	communication
+per esempio	A2	function-words
+di fronte	A2	function-words
+d'accordo	A2	function-words
+di nuovo	A2	function-words
+anche se	A2	function-words
+stesso	A2	function-words
+contro	A2	function-words
+durante	A2	function-words
+verso	A2	function-words
+né	A2	function-words
+mentre	A2	function-words
+però	A2	function-words
+inoltre	A2	function-words
+qualsiasi	A2	function-words
+qualunque	A2	function-words
+forse	A2	function-words
+magari	A2	function-words
+subito	A2	function-words
+piano	A2	function-words
+insieme	A2	function-words
+solamente	A2	function-words
+veramente	A2	function-words
+specialmente	A2	function-words
+normalmente	A2	function-words
+finalmente	A2	function-words
+velocemente	A2	function-words
+intorno	A2	function-words
+indietro	A2	function-words
+avanti	A2	function-words
+alcuno	A2	function-words
+qualche	A2	function-words
+ogni	A2	function-words
+ciascuno	A2	function-words
+abbastanza	A2	function-words
+troppo	A2	function-words
+soprattutto	A2	function-words
+vario	A2	function-words
+cioè	A2	function-words
+quindi	A2	function-words
+invece	A2	function-words
+comunque	A2	function-words
+circa	A2	function-words
+viaggiatore	A2	travel
+passeggero	A2	travel
+valigia	A2	travel
+passaporto	A2	travel
+bagaglio	A2	travel
+mappa	A2	travel
+cartina	A2	travel
+turista	A2	travel
+turismo	A2	travel
+straniero	A2	travel
+frontiera	A2	travel
+confine	A2	travel
+volo	A2	travel
+volare	A2	travel
+prenotazione	A2	travel
+alloggio	A2	travel
+reception	A2	travel
+gita	A2	travel
+escursione	A2	travel
+moto	A2	travel
+nave	A2	travel
+barca	A2	travel
+visitare	A2	travel
+visita	A2	travel
+macchina fotografica	A2	leisure
+pallacanestro	A2	leisure
+tennis	A2	leisure
+partita	A2	leisure
+squadra	A2	leisure
+vincere	A2	leisure
+perdere	A2	leisure
+giocatore	A2	leisure
+palestra	A2	leisure
+canzone	A2	leisure
+concerto	A2	leisure
+teatro	A2	leisure
+programma	A2	leisure
+serie	A2	leisure
+giornale	A2	leisure
+rivista	A2	leisure
+romanzo	A2	leisure
+foto	A2	leisure
+fotografia	A2	leisure
+festa	A2	leisure
+gioco	A2	leisure
+giocattolo	A2	leisure
+pittura	A2	leisure
+disegno	A2	leisure
+disegnare	A2	leisure
+dipingere	A2	leisure
+chitarra	A2	leisure
+pianoforte	A2	leisure
+hobby	A2	leisure
+passeggiare	A2	leisure
+passeggiata	A2	leisure
+riposare	A2	leisure
+gruppo	A2	leisure
+ballo	A2	leisure
+radio	A2	leisure
+discoteca	A2	leisure
+video	A2	leisure
+premio	A2	leisure
+sciare	A2	leisure
+palla	A2	leisure
+semaforo	A2	city
+angolo	A2	city
+ponte	A2	city
+viale	A2	city
+centro	A2	city
+quartiere	A2	city
+zona	A2	city
+comune	A2	city
+posta	A2	city
+questura	A2	city
+distributore	A2	city
+fermata	A2	city
+parcheggio	A2	city
+parcheggiare	A2	city
+traffico	A2	city
+autostrada	A2	city
+camion	A2	city
+entrata	A2	city
+ingresso	A2	city
+uscita	A2	city
+andata	A2	city
+ritorno	A2	city
+campagna	A2	city
+lago	A2	city
+bosco	A2	city
+isola	A2	city
+costa	A2	city
+attraversare	A2	city
+girare	A2	city
+seguire	A2	city
+dritto	A2	city
+chilometro	A2	city
+luogo	A2	city
+posto	A2	city
+cammino	A2	city
+servizio	A2	city
+chiesa	A2	city
+biblioteca	A2	city
+francobollo	A2	city
+cartolina	A2	city
+buon appetito	A2	greetings
+scusare	A2	greetings
+ehi	A2	greetings
+augurio	A2	greetings
+complimenti	A2	greetings
+congratulazioni	A2	greetings
+tesoro	A2	greetings
+salutare	A2	greetings
+saluto	A2	greetings
+invitare	A2	greetings
+invito	A2	greetings
+attenzione	A2	greetings
+fortuna	A2	greetings
+permesso	A2	greetings
+favore	A2	greetings
+lezione	A2	school
+corso	A2	school
+materia	A2	school
+matematica	A2	school
+storia	A2	school
+geografia	A2	school
+scienza	A2	school
+arte	A2	school
+voto	A2	school
+promuovere	A2	school
+bocciare	A2	school
+dizionario	A2	school
+lavagna	A2	school
+quaderno	A2	school
+matita	A2	school
+gomma	A2	school
+liceo	A2	school
+laurea	A2	school
+compito	A2	school
+compiti	A2	school
+esempio	A2	school
+errore	A2	school
+frase	A2	school
+lettera	A2	school
+pagina	A2	school
+testo	A2	school
+significare	A2	school
+ripetere	A2	school
+spiegare	A2	school
+spiegazione	A2	school
+tradurre	A2	school
+esercitarsi	A2	school
+insegnare	A2	school
+maestro	A2	school
+maestra	A2	school
+argomento	A2	school
+silenzio	A2	school
+cultura	A2	school
+descrivere	A2	school
+costume da bagno	A2	clothes
+calzino	A2	clothes
+stivale	A2	clothes
+abito	A2	clothes
+cravatta	A2	clothes
+cintura	A2	clothes
+cappello	A2	clothes
+sciarpa	A2	clothes
+guanto	A2	clothes
+pigiama	A2	clothes
+jeans	A2	clothes
+camicetta	A2	clothes
+anello	A2	clothes
+collana	A2	clothes
+orecchino	A2	clothes
+ombrello	A2	clothes
+zaino	A2	clothes
+portafoglio	A2	clothes
+togliersi	A2	clothes
+moda	A2	clothes
+avere ragione	A2	feelings
+paura	A2	feelings
+nervoso	A2	feelings
+preoccupato	A2	feelings
+tranquillo	A2	feelings
+allegro	A2	feelings
+allegria	A2	feelings
+arrabbiato	A2	feelings
+sorpresa	A2	feelings
+sorprendere	A2	feelings
+innamorato	A2	feelings
+innamorarsi	A2	feelings
+amore	A2	feelings
+odiare	A2	feelings
+vergogna	A2	feelings
+emozionato	A2	feelings
+spaventare	A2	feelings
+piangere	A2	feelings
+ridere	A2	feelings
+sorridere	A2	feelings
+baciare	A2	feelings
+bacio	A2	feelings
+abbraccio	A2	feelings
+abbracciare	A2	feelings
+buffo	A2	feelings
+fretta	A2	feelings
+voglia	A2	feelings
+consiglio	A2	feelings
+ragione	A2	feelings
+azienda	A2	work
+ditta	A2	work
+capo	A2	work
+lavoratore	A2	work
+impiegato	A2	work
+impiegata	A2	work
+riunione	A2	work
+avvocato	A2	work
+ingegnere	A2	work
+segretario	A2	work
+segretaria	A2	work
+autista	A2	work
+parrucchiere	A2	work
+giornalista	A2	work
+pompiere	A2	work
+meccanico	A2	work
+architetto	A2	work
+scrittore	A2	work
+attore	A2	work
+attrice	A2	work
+cantante	A2	work
+artista	A2	work
+pittore	A2	work
+musicista	A2	work
+direttore	A2	work
+stipendio	A2	work
+contratto	A2	work
+colloquio	A2	work
+esperienza	A2	work
+professione	A2	work
+affari	A2	work
+fabbrica	A2	work
+internet	A2	work
+schermo	A2	work
+portatile	A2	work
+dottore	A2	work
+annuncio	A2	work
+duecento	A2	numbers
+trecento	A2	numbers
+quattrocento	A2	numbers
+cinquecento	A2	numbers
+seicento	A2	numbers
+settecento	A2	numbers
+ottocento	A2	numbers
+novecento	A2	numbers
+mille	A2	numbers
+milione	A2	numbers
+quinto	A2	numbers
+sesto	A2	numbers
+settimo	A2	numbers
+ottavo	A2	numbers
+nono	A2	numbers
+decimo	A2	numbers
+dozzina	A2	numbers
+metà	A2	numbers
+paio	A2	numbers
+ultimo	A2	numbers
+animale	A2	nature
+uccello	A2	nature
+cavallo	A2	nature
+mucca	A2	nature
+gallina	A2	nature
+pecora	A2	nature
+topo	A2	nature
+leone	A2	nature
+orso	A2	nature
+albero	A2	nature
+fiore	A2	nature
+erba	A2	nature
+pietra	A2	nature
+natura	A2	nature
+nord	A2	nature
+sud	A2	nature
+est	A2	nature
+ovest	A2	nature
+mondo	A2	nature
+pianeta	A2	nature
+coniglio	A2	nature
+elefante	A2	nature
+scimmia	A2	nature
+foglia	A2	nature
+nipote	A2	family
+cognato	A2	family
+cognata	A2	family
+vicina	A2	family
+collega	A2	family
+sposo	A2	family
+sposa	A2	family
+coppia	A2	family
+suocero	A2	family
+suocera	A2	family
+matrimonio	A2	family
+divorziare	A2	family
+sposare	A2	family
+nascere	A2	family
+morire	A2	family
+amicizia	A2	family
+gemello	A2	family
+adolescente	A2	family
+adulto	A2	family
+anziano	A2	family
+genitori	A2	family
+trasporto	A2	transport
+bici	A2	transport
+frutti di mare	A2	food
+merenda	A2	food
+biscotto	A2	food
+torta	A2	food
+burro	A2	food
+marmellata	A2	food
+yogurt	A2	food
+olio	A2	food
+sale	A2	food
+zucchero	A2	food
+aglio	A2	food
+cipolla	A2	food
+lattuga	A2	food
+carota	A2	food
+peperone	A2	food
+fagiolo	A2	food
+fragola	A2	food
+uva	A2	food
+pera	A2	food
+limone	A2	food
+melone	A2	food
+anguria	A2	food
+pesca	A2	food
+ananas	A2	food
+maiale	A2	food
+manzo	A2	food
+agnello	A2	food
+gambero	A2	food
+tonno	A2	food
+salmone	A2	food
+salsiccia	A2	food
+bevanda	A2	food
+bibita	A2	food
+ghiaccio	A2	food
+chilo	A2	food
+grammo	A2	food
+litro	A2	food
+lattina	A2	food
+pacchetto	A2	food
+pezzo	A2	food
+bottiglia	A2	food
+scatola	A2	food
+sacchetto	A2	food
+coltello	A2	food
+forchetta	A2	food
+cucchiaio	A2	food
+fresco	A2	food
+hamburger	A2	food
+miele	A2	food
+toast	A2	food
+peggiore	A2	adjectives
+gradevole	A2	adjectives
+gentile	A2	adjectives
+intelligente	A2	adjectives
+furbo	A2	adjectives
+stupido	A2	adjectives
+serio	A2	adjectives
+timido	A2	adjectives
+educato	A2	adjectives
+sincero	A2	adjectives
+generoso	A2	adjectives
+coraggioso	A2	adjectives
+forte	A2	adjectives
+debole	A2	adjectives
+povero	A2	adjectives
+ricco	A2	adjectives
+famoso	A2	adjectives
+pericoloso	A2	adjectives
+sicuro	A2	adjectives
+comodo	A2	adjectives
+scomodo	A2	adjectives
+rumoroso	A2	adjectives
+buio	A2	adjectives
+scuro	A2	adjectives
+chiaro	A2	adjectives
+pieno	A2	adjectives
+vuoto	A2	adjectives
+leggero	A2	adjectives
+pesante	A2	adjectives
+duro	A2	adjectives
+morbido	A2	adjectives
+largo	A2	adjectives
+stretto	A2	adjectives
+rotondo	A2	adjectives
+enorme	A2	adjectives
+diverso	A2	adjectives
+uguale	A2	adjectives
+simile	A2	adjectives
+normale	A2	adjectives
+strano	A2	adjectives
+speciale	A2	adjectives
+possibile	A2	adjectives
+impossibile	A2	adjectives
+necessario	A2	adjectives
+perfetto	A2	adjectives
+terribile	A2	adjectives
+orribile	A2	adjectives
+meraviglioso	A2	adjectives
+stupendo	A2	adjectives
+fantastico	A2	adjectives
+incredibile	A2	adjectives
+eccellente	A2	adjectives
+falso	A2	adjectives
+certo	A2	adjectives
+giusto	A2	adjectives
+sbagliato	A2	adjectives
+libero	A2	adjectives
+occupato	A2	adjectives
+pronto	A2	adjectives
+rotto	A2	adjectives
+unico	A2	adjectives
+antico	A2	adjectives
+moderno	A2	adjectives
+tradizionale	A2	adjectives
+tipico	A2	adjectives
+pubblico	A2	adjectives
+privato	A2	adjectives
+internazionale	A2	adjectives
+popolare	A2	adjectives
+naturale	A2	adjectives
+semplice	A2	adjectives
+complicato	A2	adjectives
+preferito	A2	adjectives
+principale	A2	adjectives
+cinese	A2	adjectives
+giapponese	A2	adjectives
+europeo	A2	adjectives
+americano	A2	adjectives
+minore	A2	adjectives
+maggiore	A2	adjectives
+
+# Kept out of every level: forms whose word is the card, in the order of it-frequency
+sono	-	verb form; the infinitive is the card (essere)
+della	-	contraction; del, al, nel, dal, sul and the articles are the cards (di/la)
+so	-	verb form; the infinitive is the card (essere/sapere)
+alla	-	contraction; del, al, nel, dal, sul and the articles are the cards (la)
+credo	-	verb form; the infinitive is the card (credere)
+delle	-	contraction; del, al, nel, dal, sul and the articles are the cards (di/le)
+sto	-	verb form; the infinitive is the card (stare)
+nella	-	contraction; del, al, nel, dal, sul and the articles are the cards (in/la)
+visto	-	participle; the infinitive is the card (vedere)
+sulla	-	contraction; del, al, nel, dal, sul and the articles are the cards (la/su)
+dai	-	contraction; del, al, nel, dal, sul and the articles are the cards (da/dare/i)
+dalla	-	contraction; del, al, nel, dal, sul and the articles are the cards (da/la)
+preso	-	participle; the infinitive is the card (prendere)
+miei	-	plural form; the singular is the card (mio)
+alle	-	contraction; del, al, nel, dal, sul and the articles are the cards (le)
+ero	-	verb form; the infinitive is the card (essere)
+sentito	-	participle; the infinitive is the card (sentire)
+trovato	-	participle; the infinitive is the card (trovare)
+ai	-	contraction; del, al, nel, dal, sul and the articles are the cards (avere/i)
+bella	-	feminine or plural form; the masculine singular is the card (bello)
+degli	-	contraction; del, al, nel, dal, sul and the articles are the cards (di/gli)
+tuoi	-	feminine or plural form; the masculine singular is the card (tuo)
+ucciso	-	participle; the infinitive is the card (uccidere)
+suoi	-	plural form; the singular is the card (suo)
+pensato	-	participle; the infinitive is the card (pensare)
+nei	-	contraction; del, al, nel, dal, sul and the articles are the cards (i/in)
+perso	-	participle; the infinitive is the card (perdere)
+state	-	participle; the infinitive is the card (essere/stare)
+giorni	-	plural or feminine form; the singular is the card (giorno)
+col	-	contraction; del, al, nel, dal, sul and the articles are the cards (con/il)
+salva	-	verb form; the infinitive is the card (salvare)
+parlato	-	participle; the infinitive is the card (parlare)
+mani	-	plural or feminine form; the singular is the card (mano)
+nelle	-	contraction; del, al, nel, dal, sul and the articles are the cards (in/le)
+piccola	-	feminine or plural form; the masculine singular is the card (piccolo)
+chiama	-	verb form; the infinitive is the card (chiamare)
+scelto	-	participle; the infinitive is the card (scegliere)
+ascolta	-	verb form; the infinitive is the card (ascoltare)
+unica	-	feminine or plural form; the masculine singular is the card (unico)
+nuova	-	feminine or plural form; the masculine singular is the card (nuovo)
+sicura	-	feminine or plural form; the masculine singular is the card (sicuro)
+mandato	-	participle; the infinitive is the card (mandare)
+dalle	-	contraction; del, al, nel, dal, sul and the articles are the cards (da/le)
+negli	-	contraction; del, al, nel, dal, sul and the articles are the cards (gli/in)
+fu	-	verb form; the infinitive is the card (essere)
+agli	-	contraction; del, al, nel, dal, sul and the articles are the cards (gli)
+sulle	-	contraction; del, al, nel, dal, sul and the articles are the cards (le/su/sulla)
+provato	-	participle; the infinitive is the card (provare)
+parole	-	plural or feminine form; the singular is the card (parola)
+arrivato	-	participle; the infinitive is the card (arrivare)
+sui	-	contraction; del, al, nel, dal, sul and the articles are the cards (i/su)
+dello	-	contraction; del, al, nel, dal, sul and the articles are the cards (di/lo)
+dimenticato	-	participle; the infinitive is the card (dimenticare)
+rubato	-	participle; the infinitive is the card (rubare)
+allo	-	contraction; del, al, nel, dal, sul and the articles are the cards (lo)
+resta	-	verb form; the infinitive is the card (restare)
+nello	-	contraction; del, al, nel, dal, sul and the articles are the cards (in/lo)
+colpito	-	participle; the infinitive is the card (colpire)
+sparato	-	participle; the infinitive is the card (sparare)
+do	-	verb form; the infinitive is the card (dare/dovere)
+manca	-	verb form; the infinitive is the card (mancare)
+riuscito	-	participle; the infinitive is the card (riuscire)
+conosciuto	-	participle; the infinitive is the card (conoscere)
+dagli	-	contraction; del, al, nel, dal, sul and the articles are the cards (da/gli)
+mentito	-	participle; the infinitive is the card (mentire)
+temo	-	verb form; the infinitive is the card (temere)
+svegliato	-	participle; the infinitive is the card (svegliare)
+scorsa	-	participle; the infinitive is the card (scorrere)
+attraverso	-	verb form; the infinitive is the card (attraversare)
+coinvolto	-	participle; the infinitive is the card (coinvolgere)
+coi	-	contraction; del, al, nel, dal, sul and the articles are the cards (con/i)
+trovata	-	participle; the infinitive is the card (trovare)
+de	-	verb form; the infinitive is the card (dovere)
+pagato	-	participle; the infinitive is the card (pagare)
+conta	-	verb form; the infinitive is the card (contare)
+passa	-	verb form; the infinitive is the card (passare)
+bloccato	-	participle; the infinitive is the card (bloccare)
+dia	-	feminine or plural form; the masculine singular is the card (dare/dio)
+invitato	-	participle; the infinitive is the card (invitare)
+speso	-	participle; the infinitive is the card (spendere)
+amo	-	verb form; the infinitive is the card (amare/avere)
+frega	-	verb form; the infinitive is the card (fregare)
+rovinato	-	participle; the infinitive is the card (rovinare)
+scomparsa	-	feminine or plural form; the masculine singular is the card (scomparso)
+controllato	-	participle; the infinitive is the card (controllare)
+attaccato	-	participle; the infinitive is the card (attaccare)
+tenuto	-	participle; the infinitive is the card (tenere)
+creato	-	participle; the infinitive is the card (creare)
+tagliato	-	participle; the infinitive is the card (tagliare)
+smesso	-	participle; the infinitive is the card (smettere)
+bevuto	-	participle; the infinitive is the card (bere)
+ordinato	-	participle; the infinitive is the card (ordinare)
+distrutto	-	participle; the infinitive is the card (distruggere)
+seduta	-	feminine or plural form; the masculine singular is the card (sedere/seduto)
+stanca	-	feminine or plural form; the masculine singular is the card (stanco)
+lettere	-	plural or feminine form; the singular is the card (lettera)
+grossa	-	feminine or plural form; the masculine singular is the card (grosso)
+dallo	-	contraction; del, al, nel, dal, sul and the articles are the cards (da/lo)
+organizzato	-	participle; the infinitive is the card (organizzare)
+inventato	-	participle; the infinitive is the card (inventare)
+sugli	-	contraction; del, al, nel, dal, sul and the articles are the cards (gli/su)
+accaduto	-	participle; the infinitive is the card (accadere)
+cresciuto	-	participle; the infinitive is the card (crescere)
+tentato	-	participle; the infinitive is the card (tentare)
+registrato	-	participle; the infinitive is the card (registrare)
+accorto	-	participle; the infinitive is the card (accorgersi)
+collegato	-	participle; the infinitive is the card (collegare)
+acceso	-	participle; the infinitive is the card (accendere)
+superato	-	participle; the infinitive is the card (superare)
+mancato	-	participle; the infinitive is the card (mancare)
+firmato	-	participle; the infinitive is the card (firmare)
+fregato	-	participle; the infinitive is the card (fregare)
+sospettato	-	participle; the infinitive is the card (sospettare)
+inviato	-	participle; the infinitive is the card (inviare)
+causato	-	participle; the infinitive is the card (causare)
+informato	-	participle; the infinitive is the card (informare)
+incastrato	-	participle; the infinitive is the card (incastrare)
+toccato	-	participle; the infinitive is the card (toccare)
+sullo	-	contraction; del, al, nel, dal, sul and the articles are the cards (lo/su)
+saltato	-	participle; the infinitive is the card (saltare)
+cancellato	-	participle; the infinitive is the card (cancellare)
+indovina	-	verb form; the infinitive is the card (indovinare)
+figurato	-	participle; the infinitive is the card (figurare)
+spento	-	participle; the infinitive is the card (spegnere)
+dovuto	-	participle; the infinitive is the card (dovere)
+trattato	-	participle; the infinitive is the card (trattare)
+nata	-	feminine or plural form; the masculine singular is the card (nascere/nato)
+segreta	-	feminine or plural form; the masculine singular is the card (segreto)
+spinto	-	participle; the infinitive is the card (spingere)
+pulita	-	feminine or plural form; the masculine singular is the card (pulito)
+sconfitto	-	participle; the infinitive is the card (sconfiggere)
+filmato	-	participle; the infinitive is the card (filmare)
+figa	-	feminine or plural form; the masculine singular is the card (figo)
+armata	-	feminine or plural form; the masculine singular is the card (armato)
+impazzito	-	participle; the infinitive is the card (impazzire)
+accada	-	verb form; the infinitive is the card (accadere)
+addormentato	-	participle; the infinitive is the card (addormentare)
+raggiunto	-	participle; the infinitive is the card (raggiungere)
+sepolto	-	participle; the infinitive is the card (seppellire)
+combinato	-	participle; the infinitive is the card (combinare)
+considerato	-	participle; the infinitive is the card (considerare)
+esagerato	-	participle; the infinitive is the card (esagerare)
+sistemato	-	participle; the infinitive is the card (sistemare)
+soddisfatto	-	participle; the infinitive is the card (soddisfare)
+lanciato	-	participle; the infinitive is the card (lanciare)
+accetto	-	verb form; the infinitive is the card (accettare)
+trasferito	-	participle; the infinitive is the card (trasferire)
+sognato	-	participle; the infinitive is the card (sognare)
+rinchiuso	-	participle; the infinitive is the card (rinchiudere)
+studiato	-	participle; the infinitive is the card (studiare)
+minima	-	feminine or plural form; the masculine singular is the card (minimo)
+richiesto	-	participle; the infinitive is the card (richiedere)
+servito	-	participle; the infinitive is the card (servire)
+ubriaca	-	verb form; the infinitive is the card (ubriacare)
+bassa	-	feminine or plural form; the masculine singular is the card (basso)
+bruciato	-	participle; the infinitive is the card (bruciare)
+legata	-	participle; the infinitive is the card (legare)
+rovina	-	verb form; the infinitive is the card (rovinare)
+eccitato	-	participle; the infinitive is the card (eccitare)
+stupro	-	verb form; the infinitive is the card (stuprare)
+spedito	-	participle; the infinitive is the card (spedire)
+investito	-	participle; the infinitive is the card (investire)
+giunto	-	participle; the infinitive is the card (giungere)
+interrotto	-	participle; the infinitive is the card (interrompere)
+regalato	-	participle; the infinitive is the card (regalare)
+riconosciuto	-	participle; the infinitive is the card (riconoscere)
+dritta	-	feminine or plural form; the masculine singular is the card (dritto)
+svenuto	-	participle; the infinitive is the card (svenire)
+massima	-	feminine or plural form; the masculine singular is the card (massimo)
+incazzato	-	participle; the infinitive is the card (incazzare)
+accompagno	-	verb form; the infinitive is the card (accompagnare)
+cuori	-	plural or feminine form; the singular is the card (cuore)
+accetta	-	verb form; the infinitive is the card (accettare/accetto)
+svegliata	-	feminine or plural form; the masculine singular is the card (svegliare/svegliato)
+realizzato	-	participle; the infinitive is the card (realizzare)
+spinta	-	feminine or plural form; the masculine singular is the card (spingere/spinto)
+dichiarato	-	participle; the infinitive is the card (dichiarare)
+sopravvissuto	-	participle; the infinitive is the card (sopravvivere)
+basato	-	participle; the infinitive is the card (basare)
+scontato	-	participle; the infinitive is the card (scontare)
+desidero	-	verb form; the infinitive is the card (desiderare)
+rapito	-	participle; the infinitive is the card (rapire)
+concluso	-	participle; the infinitive is the card (concludere)
+trasformato	-	participle; the infinitive is the card (trasformare)
+incasinato	-	participle; the infinitive is the card (incasinare)
+prenotato	-	participle; the infinitive is the card (prenotare)
+avvelenato	-	participle; the infinitive is the card (avvelenare)
+nominato	-	participle; the infinitive is the card (nominare)
+avvisato	-	participle; the infinitive is the card (avvisare)
+feci	-	verb form; the infinitive is the card (fare/farsi)
+compiuto	-	participle; the infinitive is the card (compiere)
+determinato	-	participle; the infinitive is the card (determinare)
+chiacchierata	-	participle; the infinitive is the card (chiacchierare)
+topi	-	plural or feminine form; the singular is the card (topo)
+proibito	-	participle; the infinitive is the card (proibire)
+onorato	-	participle; the infinitive is the card (onorare)
+portiera	-	plural or feminine form; the singular is the card (portiere)
+addestrato	-	participle; the infinitive is the card (addestrare)
+ammazzato	-	participle; the infinitive is the card (ammazzare)
+benedetto	-	participle; the infinitive is the card (benedire)
+segnato	-	participle; the infinitive is the card (segnare)
+infranto	-	participle; the infinitive is the card (infrangere)
+mirando	-	gerund; the infinitive is the card (mirare)
+respinto	-	participle; the infinitive is the card (respingere)
+indica	-	verb form; the infinitive is the card (indicare)
+avvertito	-	participle; the infinitive is the card (avvertire)
+turbato	-	participle; the infinitive is the card (turbare)
+aggiornato	-	participle; the infinitive is the card (aggiornare)
+leggera	-	feminine or plural form; the masculine singular is the card (leggero)
+scaduto	-	participle; the infinitive is the card (scadere)
+distratto	-	participle; the infinitive is the card (distrarre)
+sbattuto	-	participle; the infinitive is the card (sbattere)
+spostato	-	participle; the infinitive is the card (spostare)
+giunta	-	participle; the infinitive is the card (giungere)
+invitata	-	plural or feminine form; the singular is the card (invitare/invitato)
+pagherò	-	verb form; the infinitive is the card (pagare)
+ritardato	-	participle; the infinitive is the card (ritardare)
+pianificato	-	participle; the infinitive is the card (pianificare)
+completato	-	participle; the infinitive is the card (completare)
+votato	-	participle; the infinitive is the card (votare)
+presso	-	participle; the infinitive is the card (premere)
+sviluppato	-	participle; the infinitive is the card (sviluppare)
+sconfitta	-	feminine or plural form; the masculine singular is the card (sconfiggere/sconfitto)
+positiva	-	feminine or plural form; the masculine singular is the card (positivo)
+sdraiato	-	participle; the infinitive is the card (sdraiare)
+noiosa	-	plural or feminine form; the singular is the card (noioso)
+detta	-	participle; the infinitive is the card (dire)
+danneggiato	-	participle; the infinitive is the card (danneggiare)
+fida	-	verb form; the infinitive is the card (fidare/fidarsi)
+estratto	-	participle; the infinitive is the card (estrarre)
+comanda	-	verb form; the infinitive is the card (comandare)
+versato	-	participle; the infinitive is the card (versare)
+scopata	-	feminine or plural form; the masculine singular is the card (scopato)
+portafogli	-	plural or feminine form; the singular is the card (portafoglio)
+incrociato	-	participle; the infinitive is the card (incrociare)
+fissa	-	verb form; the infinitive is the card (fissare)
+congelato	-	participle; the infinitive is the card (congelare)
+scarica	-	verb form; the infinitive is the card (scaricare)
+cava	-	verb form; the infinitive is the card (cavare)
+curiosa	-	verb form; the infinitive is the card (curiosare)
+ispirato	-	participle; the infinitive is the card (ispirare)
+appassionato	-	participle; the infinitive is the card (appassionare)
+manco	-	verb form; the infinitive is the card (mancare)
+divertito	-	participle; the infinitive is the card (divertire)
+sbronzo	-	verb form; the infinitive is the card (sbronzarsi)
+puntato	-	participle; the infinitive is the card (puntare)
+tagliata	-	feminine or plural form; the masculine singular is the card (tagliare/tagliato)
+soffiata	-	participle; the infinitive is the card (soffiare)
+adottato	-	participle; the infinitive is the card (adottare)
+fornito	-	participle; the infinitive is the card (fornire)
+rilevato	-	participle; the infinitive is the card (rilevare)
+costato	-	participle; the infinitive is the card (costare)
+torturato	-	participle; the infinitive is the card (torturare)
+sprecato	-	participle; the infinitive is the card (sprecare)
+associato	-	participle; the infinitive is the card (associare)
+rapida	-	feminine or plural form; the masculine singular is the card (rapido)
+bagnato	-	participle; the infinitive is the card (bagnare)
+ruba	-	verb form; the infinitive is the card (rubare)
+imbarazzato	-	participle; the infinitive is the card (imbarazzare)
+esaurito	-	participle; the infinitive is the card (esaurire)
+tesi	-	verb form; the infinitive is the card (tendere/teso)
+legittima	-	feminine or plural form; the masculine singular is the card (legittimo)
+zampe	-	plural or feminine form; the singular is the card (zampa)
+ritirata	-	participle; the infinitive is the card (ritirare)
+piantato	-	participle; the infinitive is the card (piantare)
+dorato	-	participle; the infinitive is the card (dorare)
+interrogato	-	participle; the infinitive is the card (interrogare)
+modificato	-	participle; the infinitive is the card (modificare)
+rintracciato	-	participle; the infinitive is the card (rintracciare)
+impari	-	verb form; the infinitive is the card (imparare)
+ritirato	-	participle; the infinitive is the card (ritirare)
+sciolto	-	participle; the infinitive is the card (sciogliere)
+sacrificato	-	participle; the infinitive is the card (sacrificare)
+rilevante	-	verb form; the infinitive is the card (rilevare)
+dipinto	-	participle; the infinitive is the card (dipingere)
+incrocio	-	verb form; the infinitive is the card (incrociare)
+piccolina	-	plural or feminine form; the singular is the card (piccolino)
+inserito	-	participle; the infinitive is the card (inserire)
+esclusiva	-	feminine or plural form; the masculine singular is the card (esclusivo)
+sigillato	-	participle; the infinitive is the card (sigillare)
+be	-	be', short for beh or bene (the interjection beh is the card)
+okay	-	English
+ad	-	a before a vowel (a is the card)
+ed	-	e before a vowel (e is the card)
+ce	-	ci before lo, la, ne (ci is the card)
+cagare	-	vulgar
+fottersi	-	vulgar
+porno	-	vulgar
+colere	-	archaic (to worship); its count is other words' forms

@@ -32,6 +32,9 @@ type language struct {
 	// namesUncounted: the words pack keeps names as words (part of speech name: John, Londra), which take no count
 	// (Italian).
 	namesUncounted bool
+	// shortForms: an entry whose every sense calls it a verb with its pronouns joined or a short form of a word
+	// counts for that word (Italian farlo, dimmi, far, buon: finalaccent.go shortFormOf).
+	shortForms bool
 	// The default paths of the files that steer the count (from server/); "" for none.
 	rules, stoplist, spellings, otherList, listPin, placements, levelKeys string
 	freqName, levelsName                                                  string
@@ -111,7 +114,7 @@ var italian = language{
 	code: "it", name: "Italian", builder: "romancepacks",
 	wordsPack: "it-words", formsPack: "it-forms", glossPack: "enwiktionary-it-en", freqPack: "it-frequency", levelsPack: "it-levels",
 	other: "regional", old: "old", otherWords: "regional", oldWords: "spellings no longer used",
-	apocopesAreWords: true, finalAccent: true, namesUncounted: true,
+	finalAccent: true, namesUncounted: true, shortForms: true,
 	stoplist: "tools/ptfrequency/it/stoplist.tsv", spellings: "tools/ptfrequency/it/spellings.tsv", listPin: "tools/ptfrequency/it/pin.json",
 	placements:    "tools/ptfrequency/it/levels-placements.tsv",
 	levelKeys:     "tools/ptfrequency/it/level-keys.tsv",
