@@ -152,11 +152,11 @@ choices, no unnatural or impolite frame, particles and numbers without a finding
 
 1. and 2. Minor (2 items): 닫다 offered 달아요 and 달았어요, real forms of 달다 ("sweet", "hang"). 달다 is now in
    `otherVerbs`; 닫다 offers 닫어요, 닫요 / 닫었어요, 닫았요 and the other tense (four choices), as the reviewer proposed.
-2. Minor (2 items): 가까와요 and 가까왔어요 were the standard spelling before 1988 and still appear in older texts. A
+3. Minor (2 items): 가까와요 and 가까왔어요 were the standard spelling before 1988 and still appear in older texts. A
    ㅂ stem of more than one syllable in ㅏ or ㅗ (가깝다, 고맙다) no longer gets the 와 form; the ㅂ kept with the other
    vowel takes its place (가깝어요, 가깝었어요), as proposed (`conjugate.ts`). One-syllable stems keep it (더와요, and
    도워요 for 돕다), as does 어렵다 (어려와요 was never standard).
-3. Minor (6 items, kept): 알어요, 살어요, 놀어요 (알었어요 …) are common colloquial Seoul pronunciations, but not the
+4. Minor (6 items, kept): 알어요, 살어요, 놀어요 (알었어요 …) are common colloquial Seoul pronunciations, but not the
    standard spelling, so they stay as wrong in a written drill. The reviewer asked for wrong-answer feedback ("Often
    heard in casual speech, but the standard written form is 알아요"); the drill has no feedback text, so this is an open
    point below.

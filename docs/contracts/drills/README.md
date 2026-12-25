@@ -174,18 +174,23 @@ elided article is joined to the noun without a space (l'amico).
   un and un' where both would be l' (acqua). A noun beginning with h, w, y, k, j, x, ps, pn or gn is never asked (its
   article varies). The meaning shown in the three Italian drills is the first gloss whose leading labels say neither
   archaic, obsolete nor dated, or the first gloss when every one does.
-- **`plurals`** (Italian): a noun with gender `m` or `f`, exactly one plural (or none, for a noun ending in an accented
-  vowel or a consonant, which is its own plural: città, film), no space or hyphen, whose plural is not just -o or -e
-  to -i nor -a to -e. The choices are the plural and the learner's other spellings of its ending, keeping the gender:
-  -co/-go: -ci, -chi, then the singular; -ca/-ga: -che, -ce, then the singular and -chie; -cia/-gia: -cie, -ce, then
-  the singular; -io: -i, -ii, then the singular; a masculine noun in -a: -i, -e, then the singular; a noun that does
-  not change: the word, -i and -e with the accent dropped (città, citti, citte), then the plain spelling; a consonant
-  ending: the word, -s, -i; any other noun whose plural is none of the rule's forms (uomini, uova): the regular plural
-  and the singular. Never one of the entry's own forms, at most four and at least three. The plural's article follows
+- **`plurals`** (Italian): a noun with gender `m` or `f`, not `plural-only`, written in letters only, exactly one
+  plural (or none, for a noun ending in an accented vowel or a consonant, which is its own plural: città, film), whose
+  plural is not just -o or -e to -i nor -a to -e. A noun ending in an accented vowel or a consonant is asked only when
+  its plural is the word itself (a loanword's listed plural managers is not asked: standard Italian says i manager).
+  The choices are the plural and the learner's other spellings of its ending, keeping the gender: -co/-go: -ci, -chi,
+  then the singular; masculine -ca/-ga: -chi, -ci, then the singular; feminine -ca/-ga: -che, -ce, then the singular
+  and -chie; -cia/-gia: -cie, -ce, then the singular; -io: -i, -ii, then the singular; another masculine noun in -a:
+  -i, -e, then the singular; a noun that does not change: the word, -i and -e with the accent dropped (città, citti,
+  citte), then the plain spelling; a consonant ending: the word, -s, -i; any other noun whose plural is none of the
+  rule's forms (uomini, uova): the regular plural and the singular. Never the entry's plural, feminine or feminine
+  plural as a wrong choice (the singular may be one), at most four and at least three. The plural's article follows
   the plural's first sound, feminine for a masculine noun in -o whose plural ends in -a (l'uovo, le uova; il
   capolinea keeps i capilinea). A noun whose article varies (h, w, y, k, j, x, ps, pn, gn) is not asked here either.
-- **`verb-forms`** (Italian): as Spanish, with the six persons; a pronominal verb (an infinitive ending in -rsi,
-  -rci, -rne, -rla, -rle, -rlo, -rsene, -rcene, -rsela, -rcela, -rvela) is never asked, here or in `conjugation`.
+  Uncountable nouns, which the dictionary also lists without a plural, are left out only by the skip list, which is
+  made by hand and not complete.
+- **`verb-forms`** (Italian): as Spanish, with the six persons; a verb whose infinitive does not end in -re (a
+  pronominal verb: chiamarsi, andarsene, esservi, fargliela) is never asked, here or in `conjugation`.
 
 **Malay** lists `affixes` and `classifiers`, two drills of the project's own data (`grammarData/ms.json`: per verb
 root its sentences, each with one gap `___`, the form that fills it and exactly three that do not, all four different,

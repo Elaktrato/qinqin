@@ -427,12 +427,14 @@ The same three drills for an Italian workspace (standard Italian), built from th
   (l'amico), and asks its plural (gli ___) among three or four forms: -ci or -chi (amici, laghi), -che or -ce
   (amiche), -cie or -ce (camicie, arance), -i or -ii (negozi, zii), a masculine noun in -a (problemi), the nouns that
   do not change (le città, i film) and irregular plurals (gli uomini, le uova). The wrong choices keep the noun's
-  gender (amichi, not the feminine amiche). Uncountable nouns the word list names (il coraggio, il nord, lo stress) and nouns with two accepted plurals are
-  not asked.
+  gender (amichi, not the feminine amiche; il duca, i duchi, not duche). Loanwords stay unchanged (i manager), so one
+  whose dictionary lists an English plural is not asked; nor are nouns used only in the plural, abbreviations,
+  shortened forms (il signor, po'), nouns with two accepted plurals, and the uncountable nouns the word list names
+  (il coraggio, il nord, lo stress).
 - **Verb forms** shows a verb you study, a tense (present, imperfetto, futuro semplice) and a person (io ___, tu ___,
   lui/lei ___, noi ___, voi ___, loro ___), and you choose the form among the tense's six forms. The lui form is also
   the form of lei and the formal Lei. Verbs said of no person (piovere), verbs used in the third person (succedere,
-  bastare) and pronominal verbs (chiamarsi, andarsene) are left out.
+  bastare) and pronominal verbs (chiamarsi, andarsene, esservi) are left out.
 
 The meaning shown under a word is its first one that the dictionary does not label archaic, obsolete or dated. The
 person cues and word lists are in `apps/web/src/lib/features/practice/grammarData/it.json` (CC BY-SA 4.0), reviewed by

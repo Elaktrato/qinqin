@@ -46,6 +46,12 @@ describe('the Italian plural drill', () => {
 		expect(itPluralCandidates('zio', 'm', 'zii')!.errors).toEqual(['zi', 'zii']);
 		expect(itPluralCandidates('problema', 'm', 'problemi')!.errors).toEqual(['problemi', 'probleme']);
 		expect(itPluralCandidates('uomo', 'm', 'uomini')!.errors).toEqual(['uomi', 'uomo']);
+		expect(itPluralCandidates('duca', 'm', 'duchi')).toEqual({ errors: ['duchi', 'duci'], fillers: ['duca'] });
+		expect(itPluralCandidates('film', 'm', 'film')!.errors).toEqual(['film', 'films', 'filmi']);
+		// A loanword's English plural, an abbreviation and a shortened form are not asked.
+		expect(itPluralCandidates('manager', 'm', 'managers')).toBeNull();
+		expect(itPluralCandidates('nov.', 'm', 'nov.')).toBeNull();
+		expect(itPluralCandidates("po'", 'm', "po'")).toBeNull();
 		expect(itPluralCandidates('libro', 'm', 'libri')).toBeNull();
 		expect(itPluralCandidates('casa', 'f', 'case')).toBeNull();
 	});
@@ -54,6 +60,7 @@ describe('the Italian plural drill', () => {
 		expect(itInvariable('città')).toBe(true);
 		expect(itInvariable('film')).toBe(true);
 		expect(itInvariable('foto')).toBe(false);
+		expect(itInvariable('112')).toBe(false);
 		const bases = new Map([
 			[1, itBase(1, 'città', { pos: 'noun', gender: 'f' })],
 			[2, itBase(2, 'amico', { pos: 'noun', gender: 'm', plural: ['amici'], feminine: ['amica'] })],
@@ -61,9 +68,10 @@ describe('the Italian plural drill', () => {
 			[4, itBase(4, 'studio', { pos: 'noun', gender: 'm', plural: ['studi'] })],
 			[5, itBase(5, 'dio', { pos: 'noun', gender: 'm', plural: ['dei'] })],
 			[6, itBase(6, 'capolinea', { pos: 'noun', gender: 'm', plural: ['capilinea'] })],
-			[7, itBase(7, 'nord', { pos: 'noun', gender: 'm' })]
+			[7, itBase(7, 'nord', { pos: 'noun', gender: 'm' })],
+			[8, itBase(8, 'playoff', { pos: 'noun', gender: 'm', number: 'plural-only' })]
 		]);
-		const items = pluralItems([1, 2, 3, 4, 5, 6, 7], bases, data);
+		const items = pluralItems([1, 2, 3, 4, 5, 6, 7, 8], bases, data);
 		const show = items.map(
 			(i) => `${i.data!.article} ${i.data!.written} → ${i.data!.pluralArticle} ${i.data!.answer}`
 		);
@@ -86,13 +94,14 @@ describe('the Italian verb drill', () => {
 		imperfect: row('parlavo parlavi parlava parlavamo parlavate parlavano'),
 		future: row('parlerò parlerai parlerà parleremo parlerete parleranno')
 	};
-	test('asks the present, imperfetto and futuro; leaves out pronominal and skipped verbs', () => {
+	test('asks the present, imperfetto and futuro; leaves out pronominal verbs (any infinitive not in -re) and skipped verbs', () => {
 		const bases = new Map([
 			[1, itBase(1, 'parlare', { pos: 'verb' }, { conjugation })],
 			[2, itBase(2, 'chiamarsi', { pos: 'verb' }, { conjugation })],
-			[3, itBase(3, 'piovere', { pos: 'verb' }, { conjugation })]
+			[3, itBase(3, 'piovere', { pos: 'verb' }, { conjugation })],
+			[4, itBase(4, 'esservi', { pos: 'verb' }, { conjugation })]
 		]);
-		const items = verbFormItems([1, 2, 3], bases, data);
+		const items = verbFormItems([1, 2, 3, 4], bases, data);
 		expect(new Set(items.map((i) => i.data!.written))).toEqual(new Set(['parlare']));
 		expect(new Set(items.map((i) => i.data!.tense))).toEqual(new Set(['present', 'imperfect', 'future']));
 		const lei = items.find((i) => i.data!.tense === 'future' && i.data!.person === '3s')!;

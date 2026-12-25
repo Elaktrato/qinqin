@@ -229,17 +229,15 @@ export function romanceSkipped(
 	return detail !== undefined && data.skip[drill].has(`${key}:${romanceKey(detail)}`);
 }
 
-/** The endings of an Italian pronominal verb: an infinitive with si, ne, ci, la or their pairs joined (Italian plan I6). */
-const ITALIAN_PRONOMINAL = /r(?:si|ci|ne|la|le|lo|sene|cene|sela|cela|vela)$/u;
-
 /**
  * romanceVerbSkipped: whether the verb-form and conjugation drills leave out a verb: the skip lists, and an Italian
- * pronominal verb (chiamarsi, andarsene, metterci), whose table holds the bare forms (chiamo) that the cue io ___
- * would teach without mi; its plain verb is asked instead (teachers' round 1).
+ * verb whose infinitive does not end in -re, a pronominal verb (chiamarsi, andarsene, esservi, fargliela), whose table
+ * holds the bare forms (chiamo) that the cue io ___ would teach without mi; its plain verb is asked instead
+ * (teachers' round 1).
  */
 export function romanceVerbSkipped(data: Pick<RomanceDrillData, 'skip' | 'language'>, written: string): boolean {
 	if (romanceSkipped(data, 'verb-forms', written)) return true;
-	return data.language === 'it' && ITALIAN_PRONOMINAL.test(written.normalize('NFC').toLowerCase());
+	return data.language === 'it' && !/re$/u.test(written.normalize('NFC').toLowerCase());
 }
 
 /**

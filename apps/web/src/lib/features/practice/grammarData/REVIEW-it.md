@@ -43,21 +43,23 @@ Four reviews: the gender sample in two halves, the plural sample and the verb sa
   Loanwords beginning with h, w, y, k, j or x and nouns beginning with ps, pn or gn are left out by the code
   (`italianArticleUnsure`): usage of their article varies (lo/il pneumatico, un hotel).
 - **Plurals**: the drill asks a noun whose plural is not just -o → -i, -a → -e or -e → -i: -co/-go (amici, laghi),
-  -ca/-ga (amiche), -cia/-gia (camicie, spiagge), -io (zii, studi), masculine -a (problemi), irregular plurals (uomini,
-  uova, with le), and nouns that do not change (città, film), which the dictionary lists without a plural. The wrong
-  choices keep the noun's gender and offer the other spelling of its ending (amico: amichi, not the feminine amiche,
-  which is a real word; amica: amice). Skips (32): uncountable nouns (coraggio, panico, odio, fiducia; after the code review also est,
-  ovest, nord, sud, smog, stress, gioventù, virtù, which the dictionary lists without a plural, as it does the nouns
-  that do not change), adjectives
-  (lunga, bianca, medio), dio (gli dei, an irregular article), nouns with an accepted second plural (farmaco: farmachi,
-  genio: genii, olio: olii; chirurgo, stomaco, sarcofago, manico, intonaco), nouns with two plurals of different
-  meaning (muro: muri, mura; filo; ginocchio), pesca and mezzanotte.
+  -ca/-ga (amiche), -cia/-gia (camicie, spiagge), -io (zii, studi), masculine -a (problemi), irregular plurals
+  (uomini, uova, with le), and nouns that do not change (città, film), which the dictionary lists without a plural.
+  The wrong choices keep the noun's gender and offer the other spelling of its ending (amico: amichi, not the feminine
+  amiche, which is a real word; amica: amice). Skips (59): uncountable nouns (coraggio, panico, odio, fiducia; after
+  the code review also est, ovest, nord, sud and their compounds, smog, stress, caos, relax, privacy and other
+  loanwords, gioventù, virtù, which the dictionary lists without a plural, as it does the nouns that do not change),
+  shortened forms (signor, san, mal), adjectives (lunga, bianca, medio), dio (gli dei, an irregular article), nouns
+  with an accepted second plural (farmaco: farmachi, genio: genii, olio: olii; chirurgo, stomaco, sarcofago, manico,
+  intonaco), nouns with two plurals of different meaning (muro: muri, mura; filo; ginocchio), pesca and mezzanotte.
 - **Verb skips** (26): impersonal verbs and verbs used in the third person (piovere, nevicare, succedere, accadere,
   capitare, avvenire, spettare, bastare, importare, dispiacere, parere, scadere, occorrere, bisognare, grandinare,
   tuonare), tables with non-standard forms (riavere, sedere and possedere: siederò, compiere: compievo, eseguire:
   eseguisco), and verbs a learner meets as another word (popolare, militare, starare) or only as pronominal
-  (vergognare, arrendere). Pronominal verbs and verbs with a pronoun joined (chiamarsi, andarsene, esserci, farcela)
-  are left out by the code: their tables hold the bare forms without the pronoun.
+  (vergognare, arrendere). Verbs whose infinitive does not end in -re, the pronominal verbs and verbs with a pronoun
+  joined (chiamarsi, andarsene, esserci, farcela) are left out by the code: their tables hold the bare forms without
+  the pronoun.
+
 
 Found for the dictionary packs, not for this file (a later data build): first English meanings that are rare or
 archaic (ufficio "moral duty", penna "feather", stazione "posture", testo "earthenware lid"), accents on monosyllables
