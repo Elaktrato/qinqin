@@ -1,0 +1,1017 @@
+{
+ "version": 1,
+ "rule": "phrasebooks/pack",
+ "note": "phrasebook.json files the format accepts (valid, with the phrase count) and refuses (README, The pack and Limits).",
+ "cases": [
+  {
+   "name": "a valid phrasebook",
+   "valid": true,
+   "phrases": 3,
+   "file": {
+    "version": 1,
+    "language": "es",
+    "translations": [
+     "en",
+     "de"
+    ],
+    "situations": [
+     {
+      "id": "essentials",
+      "tip": {
+       "en": "Say hola to everyone.",
+       "de": "Man grüßt alle mit hola."
+      },
+      "phrases": [
+       {
+        "text": "Hola.",
+        "reading": "",
+        "translation": {
+         "en": "Hello.",
+         "de": "Hallo."
+        }
+       },
+       {
+        "text": "¿Qué desea?",
+        "reading": "",
+        "translation": {
+         "en": "What would you like?",
+         "de": "Was darf es sein?"
+        },
+        "hear": true,
+        "note": {
+         "en": "Heard in shops.",
+         "de": "Hört man in Geschäften."
+        }
+       }
+      ]
+     },
+     {
+      "id": "diet",
+      "phrases": [
+       {
+        "text": "Soy vegetariano.",
+        "reading": "",
+        "translation": {
+         "en": "I'm vegetarian.",
+         "de": "Ich bin Vegetarier."
+        }
+       }
+      ]
+     }
+    ],
+    "mark": "Frases"
+   }
+  },
+  {
+   "name": "situations may be left out, a phrase needs no note",
+   "valid": true,
+   "phrases": 1,
+   "file": {
+    "version": 1,
+    "language": "ja",
+    "translations": [
+     "en"
+    ],
+    "situations": [
+     {
+      "id": "emergency",
+      "phrases": [
+       {
+        "text": "助けて！",
+        "reading": "tasukete!",
+        "translation": {
+         "en": "Help!"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "version 2 is refused",
+   "valid": false,
+   "file": {
+    "version": 2,
+    "language": "es",
+    "translations": [
+     "en",
+     "de"
+    ],
+    "situations": [
+     {
+      "id": "essentials",
+      "tip": {
+       "en": "Say hola to everyone.",
+       "de": "Man grüßt alle mit hola."
+      },
+      "phrases": [
+       {
+        "text": "Hola.",
+        "reading": "",
+        "translation": {
+         "en": "Hello.",
+         "de": "Hallo."
+        }
+       },
+       {
+        "text": "¿Qué desea?",
+        "reading": "",
+        "translation": {
+         "en": "What would you like?",
+         "de": "Was darf es sein?"
+        },
+        "hear": true,
+        "note": {
+         "en": "Heard in shops.",
+         "de": "Hört man in Geschäften."
+        }
+       }
+      ]
+     },
+     {
+      "id": "diet",
+      "phrases": [
+       {
+        "text": "Soy vegetariano.",
+        "reading": "",
+        "translation": {
+         "en": "I'm vegetarian.",
+         "de": "Ich bin Vegetarier."
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "translations must start with en",
+   "valid": false,
+   "file": {
+    "version": 1,
+    "language": "es",
+    "translations": [
+     "de",
+     "en"
+    ],
+    "situations": [
+     {
+      "id": "essentials",
+      "tip": {
+       "en": "Say hola to everyone.",
+       "de": "Man grüßt alle mit hola."
+      },
+      "phrases": [
+       {
+        "text": "Hola.",
+        "reading": "",
+        "translation": {
+         "en": "Hello.",
+         "de": "Hallo."
+        }
+       },
+       {
+        "text": "¿Qué desea?",
+        "reading": "",
+        "translation": {
+         "en": "What would you like?",
+         "de": "Was darf es sein?"
+        },
+        "hear": true,
+        "note": {
+         "en": "Heard in shops.",
+         "de": "Hört man in Geschäften."
+        }
+       }
+      ]
+     },
+     {
+      "id": "diet",
+      "phrases": [
+       {
+        "text": "Soy vegetariano.",
+        "reading": "",
+        "translation": {
+         "en": "I'm vegetarian.",
+         "de": "Ich bin Vegetarier."
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "a repeated translation language is refused",
+   "valid": false,
+   "file": {
+    "version": 1,
+    "language": "es",
+    "translations": [
+     "en",
+     "en"
+    ],
+    "situations": [
+     {
+      "id": "essentials",
+      "tip": {
+       "en": "Say hola to everyone.",
+       "de": "Man grüßt alle mit hola."
+      },
+      "phrases": [
+       {
+        "text": "Hola.",
+        "reading": "",
+        "translation": {
+         "en": "Hello.",
+         "de": "Hallo."
+        }
+       },
+       {
+        "text": "¿Qué desea?",
+        "reading": "",
+        "translation": {
+         "en": "What would you like?",
+         "de": "Was darf es sein?"
+        },
+        "hear": true,
+        "note": {
+         "en": "Heard in shops.",
+         "de": "Hört man in Geschäften."
+        }
+       }
+      ]
+     },
+     {
+      "id": "diet",
+      "phrases": [
+       {
+        "text": "Soy vegetariano.",
+        "reading": "",
+        "translation": {
+         "en": "I'm vegetarian.",
+         "de": "Ich bin Vegetarier."
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "an unknown situation is refused",
+   "valid": false,
+   "file": {
+    "version": 1,
+    "language": "es",
+    "translations": [
+     "en",
+     "de"
+    ],
+    "situations": [
+     {
+      "id": "nightlife",
+      "tip": {
+       "en": "Say hola to everyone.",
+       "de": "Man grüßt alle mit hola."
+      },
+      "phrases": [
+       {
+        "text": "Hola.",
+        "reading": "",
+        "translation": {
+         "en": "Hello.",
+         "de": "Hallo."
+        }
+       },
+       {
+        "text": "¿Qué desea?",
+        "reading": "",
+        "translation": {
+         "en": "What would you like?",
+         "de": "Was darf es sein?"
+        },
+        "hear": true,
+        "note": {
+         "en": "Heard in shops.",
+         "de": "Hört man in Geschäften."
+        }
+       }
+      ]
+     },
+     {
+      "id": "diet",
+      "phrases": [
+       {
+        "text": "Soy vegetariano.",
+        "reading": "",
+        "translation": {
+         "en": "I'm vegetarian.",
+         "de": "Ich bin Vegetarier."
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "situations out of order are refused",
+   "valid": false,
+   "file": {
+    "version": 1,
+    "language": "es",
+    "translations": [
+     "en",
+     "de"
+    ],
+    "situations": [
+     {
+      "id": "diet",
+      "phrases": [
+       {
+        "text": "Soy vegetariano.",
+        "reading": "",
+        "translation": {
+         "en": "I'm vegetarian.",
+         "de": "Ich bin Vegetarier."
+        }
+       }
+      ]
+     },
+     {
+      "id": "essentials",
+      "tip": {
+       "en": "Say hola to everyone.",
+       "de": "Man grüßt alle mit hola."
+      },
+      "phrases": [
+       {
+        "text": "Hola.",
+        "reading": "",
+        "translation": {
+         "en": "Hello.",
+         "de": "Hallo."
+        }
+       },
+       {
+        "text": "¿Qué desea?",
+        "reading": "",
+        "translation": {
+         "en": "What would you like?",
+         "de": "Was darf es sein?"
+        },
+        "hear": true,
+        "note": {
+         "en": "Heard in shops.",
+         "de": "Hört man in Geschäften."
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "a situation twice is refused",
+   "valid": false,
+   "file": {
+    "version": 1,
+    "language": "es",
+    "translations": [
+     "en",
+     "de"
+    ],
+    "situations": [
+     {
+      "id": "essentials",
+      "tip": {
+       "en": "Say hola to everyone.",
+       "de": "Man grüßt alle mit hola."
+      },
+      "phrases": [
+       {
+        "text": "Hola.",
+        "reading": "",
+        "translation": {
+         "en": "Hello.",
+         "de": "Hallo."
+        }
+       },
+       {
+        "text": "¿Qué desea?",
+        "reading": "",
+        "translation": {
+         "en": "What would you like?",
+         "de": "Was darf es sein?"
+        },
+        "hear": true,
+        "note": {
+         "en": "Heard in shops.",
+         "de": "Hört man in Geschäften."
+        }
+       }
+      ]
+     },
+     {
+      "id": "diet",
+      "phrases": [
+       {
+        "text": "Soy vegetariano.",
+        "reading": "",
+        "translation": {
+         "en": "I'm vegetarian.",
+         "de": "Ich bin Vegetarier."
+        }
+       }
+      ]
+     },
+     {
+      "id": "diet",
+      "phrases": [
+       {
+        "text": "Soy vegetariano.",
+        "reading": "",
+        "translation": {
+         "en": "I'm vegetarian.",
+         "de": "Ich bin Vegetarier."
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "a situation without phrases is refused",
+   "valid": false,
+   "file": {
+    "version": 1,
+    "language": "es",
+    "translations": [
+     "en",
+     "de"
+    ],
+    "situations": [
+     {
+      "id": "essentials",
+      "tip": {
+       "en": "Say hola to everyone.",
+       "de": "Man grüßt alle mit hola."
+      },
+      "phrases": [
+       {
+        "text": "Hola.",
+        "reading": "",
+        "translation": {
+         "en": "Hello.",
+         "de": "Hallo."
+        }
+       },
+       {
+        "text": "¿Qué desea?",
+        "reading": "",
+        "translation": {
+         "en": "What would you like?",
+         "de": "Was darf es sein?"
+        },
+        "hear": true,
+        "note": {
+         "en": "Heard in shops.",
+         "de": "Hört man in Geschäften."
+        }
+       }
+      ]
+     },
+     {
+      "id": "diet",
+      "phrases": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "a translation missing a language is refused",
+   "valid": false,
+   "file": {
+    "version": 1,
+    "language": "es",
+    "translations": [
+     "en",
+     "de"
+    ],
+    "situations": [
+     {
+      "id": "essentials",
+      "tip": {
+       "en": "Say hola to everyone.",
+       "de": "Man grüßt alle mit hola."
+      },
+      "phrases": [
+       {
+        "text": "Hola.",
+        "reading": "",
+        "translation": {
+         "en": "Hello."
+        }
+       },
+       {
+        "text": "¿Qué desea?",
+        "reading": "",
+        "translation": {
+         "en": "What would you like?",
+         "de": "Was darf es sein?"
+        },
+        "hear": true,
+        "note": {
+         "en": "Heard in shops.",
+         "de": "Hört man in Geschäften."
+        }
+       }
+      ]
+     },
+     {
+      "id": "diet",
+      "phrases": [
+       {
+        "text": "Soy vegetariano.",
+        "reading": "",
+        "translation": {
+         "en": "I'm vegetarian.",
+         "de": "Ich bin Vegetarier."
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "a translation with an extra language is refused",
+   "valid": false,
+   "file": {
+    "version": 1,
+    "language": "es",
+    "translations": [
+     "en",
+     "de"
+    ],
+    "situations": [
+     {
+      "id": "essentials",
+      "tip": {
+       "en": "Say hola to everyone.",
+       "de": "Man grüßt alle mit hola."
+      },
+      "phrases": [
+       {
+        "text": "Hola.",
+        "reading": "",
+        "translation": {
+         "en": "Hello.",
+         "de": "Hallo.",
+         "fr": "Bonjour."
+        }
+       },
+       {
+        "text": "¿Qué desea?",
+        "reading": "",
+        "translation": {
+         "en": "What would you like?",
+         "de": "Was darf es sein?"
+        },
+        "hear": true,
+        "note": {
+         "en": "Heard in shops.",
+         "de": "Hört man in Geschäften."
+        }
+       }
+      ]
+     },
+     {
+      "id": "diet",
+      "phrases": [
+       {
+        "text": "Soy vegetariano.",
+        "reading": "",
+        "translation": {
+         "en": "I'm vegetarian.",
+         "de": "Ich bin Vegetarier."
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "a tip missing a language is refused",
+   "valid": false,
+   "file": {
+    "version": 1,
+    "language": "es",
+    "translations": [
+     "en",
+     "de"
+    ],
+    "situations": [
+     {
+      "id": "essentials",
+      "tip": {
+       "en": "Say hola to everyone."
+      },
+      "phrases": [
+       {
+        "text": "Hola.",
+        "reading": "",
+        "translation": {
+         "en": "Hello.",
+         "de": "Hallo."
+        }
+       },
+       {
+        "text": "¿Qué desea?",
+        "reading": "",
+        "translation": {
+         "en": "What would you like?",
+         "de": "Was darf es sein?"
+        },
+        "hear": true,
+        "note": {
+         "en": "Heard in shops.",
+         "de": "Hört man in Geschäften."
+        }
+       }
+      ]
+     },
+     {
+      "id": "diet",
+      "phrases": [
+       {
+        "text": "Soy vegetariano.",
+        "reading": "",
+        "translation": {
+         "en": "I'm vegetarian.",
+         "de": "Ich bin Vegetarier."
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "the same text twice in a situation is refused",
+   "valid": false,
+   "file": {
+    "version": 1,
+    "language": "es",
+    "translations": [
+     "en",
+     "de"
+    ],
+    "situations": [
+     {
+      "id": "essentials",
+      "tip": {
+       "en": "Say hola to everyone.",
+       "de": "Man grüßt alle mit hola."
+      },
+      "phrases": [
+       {
+        "text": "Hola.",
+        "reading": "",
+        "translation": {
+         "en": "Hello.",
+         "de": "Hallo."
+        }
+       },
+       {
+        "text": "¿Qué desea?",
+        "reading": "",
+        "translation": {
+         "en": "What would you like?",
+         "de": "Was darf es sein?"
+        },
+        "hear": true,
+        "note": {
+         "en": "Heard in shops.",
+         "de": "Hört man in Geschäften."
+        }
+       },
+       {
+        "text": "Hola.",
+        "reading": "",
+        "translation": {
+         "en": "Hello.",
+         "de": "Hallo."
+        }
+       }
+      ]
+     },
+     {
+      "id": "diet",
+      "phrases": [
+       {
+        "text": "Soy vegetariano.",
+        "reading": "",
+        "translation": {
+         "en": "I'm vegetarian.",
+         "de": "Ich bin Vegetarier."
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "a blank text is refused",
+   "valid": false,
+   "file": {
+    "version": 1,
+    "language": "es",
+    "translations": [
+     "en",
+     "de"
+    ],
+    "situations": [
+     {
+      "id": "essentials",
+      "tip": {
+       "en": "Say hola to everyone.",
+       "de": "Man grüßt alle mit hola."
+      },
+      "phrases": [
+       {
+        "text": " ",
+        "reading": "",
+        "translation": {
+         "en": "Hello.",
+         "de": "Hallo."
+        }
+       },
+       {
+        "text": "¿Qué desea?",
+        "reading": "",
+        "translation": {
+         "en": "What would you like?",
+         "de": "Was darf es sein?"
+        },
+        "hear": true,
+        "note": {
+         "en": "Heard in shops.",
+         "de": "Hört man in Geschäften."
+        }
+       }
+      ]
+     },
+     {
+      "id": "diet",
+      "phrases": [
+       {
+        "text": "Soy vegetariano.",
+        "reading": "",
+        "translation": {
+         "en": "I'm vegetarian.",
+         "de": "Ich bin Vegetarier."
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "a line break is refused",
+   "valid": false,
+   "file": {
+    "version": 1,
+    "language": "es",
+    "translations": [
+     "en",
+     "de"
+    ],
+    "situations": [
+     {
+      "id": "essentials",
+      "tip": {
+       "en": "Say hola to everyone.",
+       "de": "Man grüßt alle mit hola."
+      },
+      "phrases": [
+       {
+        "text": "Hola.\nAdiós.",
+        "reading": "",
+        "translation": {
+         "en": "Hello.",
+         "de": "Hallo."
+        }
+       },
+       {
+        "text": "¿Qué desea?",
+        "reading": "",
+        "translation": {
+         "en": "What would you like?",
+         "de": "Was darf es sein?"
+        },
+        "hear": true,
+        "note": {
+         "en": "Heard in shops.",
+         "de": "Hört man in Geschäften."
+        }
+       }
+      ]
+     },
+     {
+      "id": "diet",
+      "phrases": [
+       {
+        "text": "Soy vegetariano.",
+        "reading": "",
+        "translation": {
+         "en": "I'm vegetarian.",
+         "de": "Ich bin Vegetarier."
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "a text over 300 bytes is refused",
+   "valid": false,
+   "file": {
+    "version": 1,
+    "language": "es",
+    "translations": [
+     "en",
+     "de"
+    ],
+    "situations": [
+     {
+      "id": "essentials",
+      "tip": {
+       "en": "Say hola to everyone.",
+       "de": "Man grüßt alle mit hola."
+      },
+      "phrases": [
+       {
+        "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "reading": "",
+        "translation": {
+         "en": "Hello.",
+         "de": "Hallo."
+        }
+       },
+       {
+        "text": "¿Qué desea?",
+        "reading": "",
+        "translation": {
+         "en": "What would you like?",
+         "de": "Was darf es sein?"
+        },
+        "hear": true,
+        "note": {
+         "en": "Heard in shops.",
+         "de": "Hört man in Geschäften."
+        }
+       }
+      ]
+     },
+     {
+      "id": "diet",
+      "phrases": [
+       {
+        "text": "Soy vegetariano.",
+        "reading": "",
+        "translation": {
+         "en": "I'm vegetarian.",
+         "de": "Ich bin Vegetarier."
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "an unknown member is refused",
+   "valid": false,
+   "file": {
+    "version": 1,
+    "language": "es",
+    "translations": [
+     "en",
+     "de"
+    ],
+    "situations": [
+     {
+      "id": "essentials",
+      "tip": {
+       "en": "Say hola to everyone.",
+       "de": "Man grüßt alle mit hola."
+      },
+      "phrases": [
+       {
+        "text": "Hola.",
+        "reading": "",
+        "translation": {
+         "en": "Hello.",
+         "de": "Hallo."
+        },
+        "audio": "x.mp3"
+       },
+       {
+        "text": "¿Qué desea?",
+        "reading": "",
+        "translation": {
+         "en": "What would you like?",
+         "de": "Was darf es sein?"
+        },
+        "hear": true,
+        "note": {
+         "en": "Heard in shops.",
+         "de": "Hört man in Geschäften."
+        }
+       }
+      ]
+     },
+     {
+      "id": "diet",
+      "phrases": [
+       {
+        "text": "Soy vegetariano.",
+        "reading": "",
+        "translation": {
+         "en": "I'm vegetarian.",
+         "de": "Ich bin Vegetarier."
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "a mark over 48 bytes is refused",
+   "valid": false,
+   "file": {
+    "version": 1,
+    "language": "es",
+    "translations": [
+     "en",
+     "de"
+    ],
+    "situations": [
+     {
+      "id": "essentials",
+      "tip": {
+       "en": "Say hola to everyone.",
+       "de": "Man grüßt alle mit hola."
+      },
+      "phrases": [
+       {
+        "text": "Hola.",
+        "reading": "",
+        "translation": {
+         "en": "Hello.",
+         "de": "Hallo."
+        }
+       },
+       {
+        "text": "¿Qué desea?",
+        "reading": "",
+        "translation": {
+         "en": "What would you like?",
+         "de": "Was darf es sein?"
+        },
+        "hear": true,
+        "note": {
+         "en": "Heard in shops.",
+         "de": "Hört man in Geschäften."
+        }
+       }
+      ]
+     },
+     {
+      "id": "diet",
+      "phrases": [
+       {
+        "text": "Soy vegetariano.",
+        "reading": "",
+        "translation": {
+         "en": "I'm vegetarian.",
+         "de": "Ich bin Vegetarier."
+        }
+       }
+      ]
+     }
+    ],
+    "mark": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   }
+  }
+ ]
+}

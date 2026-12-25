@@ -191,6 +191,15 @@
    "package": null,
    "requiresLexicon": false,
    "optionalPackage": false
+  },
+  {
+   "type": "phrasebook",
+   "registry": "phrasebook_packs",
+   "languages": "one",
+   "uploadable": true,
+   "package": null,
+   "requiresLexicon": false,
+   "optionalPackage": false
   }
  ]
 }

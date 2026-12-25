@@ -15,6 +15,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **Phrasebook.** Courses has a **Phrasebook** for each study language: about 300 travel sentences in 14 situations
+  (from the pharmacy and the train station to allergies and emergencies), each with its reading, its meaning, audio
+  and a **Show this** button that fills the screen in large type for the person you talk to. It works offline once
+  opened, and **Keep audio offline** saves a situation's server-voice audio on the device. Written for qinqin and
+  reviewed by agents acting as native-speaker teachers (CC BY-SA 4.0); run `qinqin seed` once after the update
+  (Docker: `docker compose exec qinqin qinqin seed`) to install the phrasebooks.
 - **English dictionary packs.** English can be installed as a study language with about 90,000 words: British spelling
   and Received Pronunciation IPA, American words and spellings labelled ("American spelling · in Britain: colour")
   with the American IPA beside the British one, English definitions, German and Croatian meanings, and a form index

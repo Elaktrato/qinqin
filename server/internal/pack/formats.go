@@ -79,6 +79,9 @@ const (
 	// families.tsv.gz, a word and the word it is made from per line
 	// (docs/contracts/families/).
 	FormatFamiliesTSV = "families-tsv"
+	// FormatPhrasebookJSON is a phrasebook pack: phrasebook.json, the
+	// phrases of one language by situation (docs/contracts/phrasebooks/).
+	FormatPhrasebookJSON = "phrasebook-json"
 )
 
 // Formats is every valid manifest format, in the order the validation
@@ -86,5 +89,5 @@ const (
 var Formats = []string{
 	FormatJSON, FormatCedict, FormatUnihan, FormatJMdict, FormatKanjidic2, FormatYomitan, FormatGlossesJSON,
 	FormatYomitanFreq, FormatFreqCSV,
-	FormatAudioIndex, FormatComponentsTSV, FormatStrokesJSONLGz, FormatThemesJSON, FormatFontSlices, FormatRulesJSON, FormatImagesSVG, FormatCourseJSON, FormatOriginsJSONL, FormatGlyphFormsSVG, FormatPitchTSV, FormatKokoroONNX, FormatPiperONNX, FormatFormsTSV, FormatDecksJSON, FormatExamJSON, FormatFamiliesTSV,
+	FormatAudioIndex, FormatComponentsTSV, FormatStrokesJSONLGz, FormatThemesJSON, FormatFontSlices, FormatRulesJSON, FormatImagesSVG, FormatCourseJSON, FormatOriginsJSONL, FormatGlyphFormsSVG, FormatPitchTSV, FormatKokoroONNX, FormatPiperONNX, FormatFormsTSV, FormatDecksJSON, FormatExamJSON, FormatFamiliesTSV, FormatPhrasebookJSON,
 }

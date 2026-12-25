@@ -461,6 +461,51 @@ unverified facts marked unverified) must stay the same in both places.
   under CC BY-SA 4.0** (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin;
   `plugins/data/ms-culture` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). Its words are looked up in
   the installed Malay dictionary; no level list is copied. **Reviewed by agents acting as native-speaker teachers, not yet by a person**.
+- **Japanese phrasebook** (`ja-phrasebook`, type `phrasebook`; bundled): useful Japanese phrases for travellers in 14 situations with
+  translations into English, notes and local tips, **written for qinqin by the project and released under CC BY-SA 4.0**
+  (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/ja-phrasebook` with
+  `LICENSE` and `ATTRIBUTION.md`); many phrases come from `ja-travel`. **Reviewed by agents acting as native-speaker
+  teachers, not yet by a person**.
+- **Chinese phrasebook** (`zh-phrasebook`, type `phrasebook`; bundled): useful Chinese phrases for travellers in 14 situations with
+  translations into English, notes and local tips, **written for qinqin by the project and released under CC BY-SA 4.0**
+  (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/zh-phrasebook` with
+  `LICENSE` and `ATTRIBUTION.md`); many phrases come from `zh-travel`. **Reviewed by agents acting as native-speaker
+  teachers, not yet by a person**.
+- **Spanish phrasebook** (`es-phrasebook`, type `phrasebook`; bundled): useful Spanish phrases for travellers in 14 situations with
+  translations into English and German, notes and local tips, **written for qinqin by the project and released under CC BY-SA 4.0**
+  (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/es-phrasebook` with
+  `LICENSE` and `ATTRIBUTION.md`); many phrases come from `es-travel`. **Reviewed by agents acting as native-speaker
+  teachers, not yet by a person**.
+- **German phrasebook** (`de-phrasebook`, type `phrasebook`; bundled): useful German phrases for travellers in 14 situations with
+  translations into English and Croatian, notes and local tips, **written for qinqin by the project and released under CC BY-SA 4.0**
+  (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/de-phrasebook` with
+  `LICENSE` and `ATTRIBUTION.md`); many phrases come from `de-travel`. **Reviewed by agents acting as native-speaker
+  teachers, not yet by a person**.
+- **Korean phrasebook** (`ko-phrasebook`, type `phrasebook`; bundled): useful Korean phrases for travellers in 14 situations with
+  translations into English and German, notes and local tips, **written for qinqin by the project and released under CC BY-SA 4.0**
+  (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/ko-phrasebook` with
+  `LICENSE` and `ATTRIBUTION.md`); many phrases come from `ko-travel`. **Reviewed by agents acting as native-speaker
+  teachers, not yet by a person**.
+- **European Portuguese phrasebook** (`pt-phrasebook`, type `phrasebook`; bundled): useful European Portuguese phrases for travellers in 14 situations with
+  translations into English and German, notes and local tips, **written for qinqin by the project and released under CC BY-SA 4.0**
+  (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/pt-phrasebook` with
+  `LICENSE` and `ATTRIBUTION.md`); many phrases come from `pt-travel`. **Reviewed by agents acting as native-speaker
+  teachers, not yet by a person**.
+- **Russian phrasebook** (`ru-phrasebook`, type `phrasebook`; bundled): useful Russian phrases for travellers in 14 situations with
+  translations into English and German, notes and local tips, **written for qinqin by the project and released under CC BY-SA 4.0**
+  (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/ru-phrasebook` with
+  `LICENSE` and `ATTRIBUTION.md`); many phrases come from `ru-travel`. **Reviewed by agents acting as native-speaker
+  teachers, not yet by a person**.
+- **Lithuanian phrasebook** (`lt-phrasebook`, type `phrasebook`; bundled): useful Lithuanian phrases for travellers in 14 situations with
+  translations into English, notes and local tips, **written for qinqin by the project and released under CC BY-SA 4.0**
+  (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/lt-phrasebook` with
+  `LICENSE` and `ATTRIBUTION.md`); many phrases come from `lt-travel`. **Reviewed by agents acting as native-speaker
+  teachers, not yet by a person**.
+- **Malay phrasebook** (`ms-phrasebook`, type `phrasebook`; bundled): useful Malay phrases for travellers in 14 situations with
+  translations into English, notes and local tips, **written for qinqin by the project and released under CC BY-SA 4.0**
+  (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/ms-phrasebook` with
+  `LICENSE` and `ATTRIBUTION.md`); many phrases come from `ms-travel`. **Reviewed by agents acting as native-speaker
+  teachers, not yet by a person**.
 - **Russian course (≈ A1–B1)** (`ru-course`, type `course`; bundled, #725): the course skeleton (a start section on
   reading Cyrillic, stress, reading rules, hard and soft consonants and first phrases; sections ≈ A1–B1, units,
   themes, the placement of the `ru-grammar` lessons, checkpoints), the start section's notes and checks and the

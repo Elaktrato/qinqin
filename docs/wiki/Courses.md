@@ -24,6 +24,31 @@ this device, so **Continue course** on Home follows the course you opened last; 
 course, never a specialised one. Each course keeps its own progress, and
 a word you already have a card for gets no second one.
 
+- **Phrasebook** last, when the language has one installed (see [The phrasebook](#the-phrasebook)).
+
+## The phrasebook
+
+The **Phrasebook** card opens useful sentences for travel in your workspace's language, grouped by situation:
+essentials, getting around, asking the way, hotel, eating out, allergies and diet, shopping, sightseeing, small talk,
+pharmacy, doctor, emergency, phone and internet, and when something goes wrong. The search field above the list finds
+a phrase in any situation by its text, its reading or its meaning.
+
+A situation shows a short local tip, the phrases **You say** and the phrases **You may hear** (the waiter's question,
+the pharmacist's answer). Each phrase has its reading (as your reading setting shows it), its meaning in your interface
+language (English where there is none), a play button and a **Show this** button. Show this fills the screen with the
+phrase in large type for the person you talk to, keeps the screen awake, and steps through the situation with the
+arrows.
+
+The whole phrasebook is one download, which the device keeps: a phrasebook you opened once opens offline. Phrases
+play with the read-aloud voices (the natural voice where the server offers it for the language, see
+[What each language has](Workspaces-and-languages#what-each-language-has)); offline, a phrase plays with the device's voice. **Keep audio offline** in a situation saves the server voice's
+audio of its phrases on the device, so they play in that voice offline too; **Remove audio** deletes it again. The
+audio stays on the device when you sign out.
+
+There is one phrasebook per study language (`<language>-phrasebook`, CC BY-SA 4.0), written for this project from the
+travel courses' phrases and reviewed by agents acting as native-speaker teachers. Its format is in
+[Data pack format](Data-pack-format) and `docs/contracts/phrasebooks/`.
+
 ## The bundled courses
 
 qinqin ships nine courses, installed with the other bundled packs (`zh-course`, `ja-course`, `ru-course`,

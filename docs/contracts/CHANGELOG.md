@@ -5,6 +5,15 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Phrasebooks (contract 308)
+
+- **New `docs/contracts/phrasebooks/`**: the `phrasebook` pack type (format `phrasebook-json`, registry
+  `phrasebook_packs`, migration 151; `pack.json`): phrases of one language by situation, each with its reading, its
+  translations, an optional note and `hear`, and an optional tip per situation; the situation ids of
+  `situations.json`; `GET /api/phrasebooks?language=` (public, credits, hash, phrase count) and
+  `GET /api/phrasebooks/{id}` (signed in, every phrase), both kept by the service worker for offline use.
+  **`packages/pack-types.json`** gains `phrasebook`.
+
 ## Starter decks skip English words of North America (contract 307)
 
 - **`frequency/starter-variety.json`** (`frequency/README.md`, "Variety"): the attr `variety` value `US` (an English word
