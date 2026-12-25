@@ -143,16 +143,21 @@ func (l *language) englishVariety(s kSense, gloss string) (variety string, named
 // regionNamed reports whether a gloss's leading label names a region of either variety: one of the region words, or
 // a region tag written as words ("(North America) car").
 func (l *language) regionNamed(gloss string) bool {
+	return labelNames(gloss, slices.Concat(l.TaughtWords, l.OtherWords), slices.Concat(l.TaughtTags, l.OtherTags))
+}
+
+// labelNames reports whether a gloss's leading label names one of the region words or region tags.
+func labelNames(gloss string, words, tags []string) bool {
 	m := leadLabel.FindStringSubmatch(gloss)
 	if m == nil {
 		return false
 	}
 	lb := strings.ToLower(m[1])
-	if slices.ContainsFunc(slices.Concat(l.TaughtWords, l.OtherWords), func(w string) bool { return strings.Contains(lb, w) }) {
+	if slices.ContainsFunc(words, func(w string) bool { return strings.Contains(lb, w) }) {
 		return true
 	}
 	parts := strings.FieldsFunc(lb, func(r rune) bool { return r == ',' || r == ';' })
-	return slices.ContainsFunc(slices.Concat(l.TaughtTags, l.OtherTags), func(t string) bool {
+	return slices.ContainsFunc(tags, func(t string) bool {
 		name := strings.ToLower(strings.ReplaceAll(t, "-", " "))
 		// A whole label part ("US", "North America"), never a substring ("usually").
 		return slices.ContainsFunc(parts, func(w string) bool { return strings.TrimSpace(w) == name })
@@ -187,7 +192,7 @@ func (l *language) dropPreferenceLabels(e *kEntry) {
 		return
 	}
 	for i := range e.Senses {
-		if !pref && l.regionNamed(glossOf(e.Senses[i])) {
+		if !pref && labelNames(glossOf(e.Senses[i]), l.OtherWords, l.OtherTags) { // not drigaille's "(Brittany)"
 			continue
 		}
 		e.Senses[i].Tags = slices.DeleteFunc(slices.Clone(e.Senses[i].Tags), func(t string) bool { return slices.Contains(l.OtherTags, t) })

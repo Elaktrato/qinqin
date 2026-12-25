@@ -49,8 +49,11 @@ func (lx *lexicon) addGerman(e kEntry) {
 			}
 		}
 	}
-	if len(cands) == 0 && len(lx.byWord[e.Word]) == 1 && !lx.byWord[e.Word][0].fromGerman {
-		cands = lx.byWord[e.Word] // not an entry of another German page (les: Artikel, then Pronomen)
+	// A page of no word class (a phrase, an abbreviation) joins the word's one entry, unless another German page made
+	// it (les: Artikel, then Pronomen); a noun, verb, adjective or adverb page of a word English has only in another
+	// class makes its own entry (enceinte: the adjective "schwanger", English only the noun).
+	if len(cands) == 0 && len(lx.byWord[e.Word]) == 1 && !lx.byWord[e.Word][0].fromGerman && !slices.Contains(wordClasses, pos) {
+		cands = lx.byWord[e.Word]
 	}
 	var target *lemma
 	switch len(cands) {
@@ -89,7 +92,7 @@ func (lx *lexicon) addGerman(e kEntry) {
 			}
 		}
 		if guessed && target.spelling == "" {
-			lx.deGuesses = append(lx.deGuesses, deGuess{word: e.Word, pos: pos, target: target, senses: senses})
+			lx.deGuesses = append(lx.deGuesses, deGuess{word: e.Word, pos: target.pos, target: target, senses: senses})
 		}
 	}
 	if target != nil && target.spelling != "" {
@@ -170,6 +173,9 @@ func (lg *language) germanLabelled(g, variety string, raw []string) string {
 	}
 	return "(" + strings.Join(parts, ", ") + ") " + g
 }
+
+// wordClasses are the parts of speech whose German page never joins an entry of another one.
+var wordClasses = []string{"noun", "verb", "adjective", "adverb"}
 
 // posKin are the parts of speech a German page's part of speech may stand for when the word has no entry of its own
 // part of speech.
