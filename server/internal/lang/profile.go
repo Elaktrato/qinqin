@@ -111,7 +111,8 @@ type Profile struct {
 	// it, as the dictionary writes it (l', dell'); a last apostrophe no entry
 	// keeps is dropped; a hyphen between letters cuts such a word too, in
 	// neither piece (French dit-il: dit and il) (lemma/README.md, "Elided
-	// words").
+	// words"). English has it for its contractions, cut the other way: the
+	// apostrophe starts the clitic (it + 's, we + 'll, did + n't).
 	Elision bool `json:"elision"`
 }
 
@@ -218,7 +219,7 @@ var Profiles = []Profile{
 	{Code: "ms", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: noFolding, WordCounts: true, Translation: true, GrammarDrills: []string{"affixes", "classifiers"}, Clitics: noClitics, SeparableParticles: noParticles},
 	{Code: "it", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: []string{FoldDiacritics}, GenderAid: GenderGrammar, WordCounts: true, Translation: true, GrammarDrills: []string{"genders", "plurals", "verb-forms"}, Clitics: noClitics, IPA: true, SeparableParticles: noParticles, Elision: true},
 	{Code: "fr", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: []string{FoldDiacritics}, GenderAid: GenderGrammar, WordCounts: true, Translation: true, GrammarDrills: noDrills, Clitics: noClitics, IPA: true, SeparableParticles: noParticles, Elision: true},
-	{Code: "en", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: []string{FoldDiacritics}, WordCounts: true, GrammarDrills: noDrills, Clitics: noClitics, IPA: true, SeparableParticles: noParticles},
+	{Code: "en", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: []string{FoldDiacritics}, WordCounts: true, GrammarDrills: noDrills, Clitics: noClitics, IPA: true, SeparableParticles: noParticles, Elision: true},
 	{Code: "*", Script: ScriptOther, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: noFolding, Compounds: true, GrammarDrills: noDrills, Clitics: noClitics, SeparableParticles: noParticles},
 }
 

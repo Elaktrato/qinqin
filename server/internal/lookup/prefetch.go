@@ -38,13 +38,20 @@ func hintsOf(rules *lemma.Table) lemma.Hints {
 // text's probes do not stay alive for the whole request; a window met
 // again builds its probes anew, which are the same.
 func windowProbes(l Lang, runes []rune, offset int, budget *Budget, c *Cache, remember bool) ([]rune, []probe, bool) {
-	if offset < 0 || offset >= len(runes) || !wordStart(l.Code, runes[offset]) {
+	// An English clitic starts at its apostrophe ('s, 'll of it's, we'll:
+	// pieceBounds) and is read as a word.
+	clitic := offset >= 0 && offset+1 < len(runes) && contracts(l.Code) && apostrophe(runes[offset]) && wordRune(runes[offset+1])
+	if !clitic && (offset < 0 || offset >= len(runes) || !wordStart(l.Code, runes[offset])) {
 		return nil, nil, false
 	}
-	words := WordMode(l.Code, runes, offset)
+	words := clitic || WordMode(l.Code, runes, offset)
 	window := runes[offset:min(offset+MaxWindowRunes, len(runes))]
 	if words {
-		_, end := WordSpan(l.Code, runes, offset)
+		from := offset
+		if clitic {
+			from++
+		}
+		_, end := WordSpan(l.Code, runes, from)
 		window = runes[offset:end]
 	}
 	limit := MaxWindowWork + MaxCompoundWork
@@ -187,7 +194,7 @@ func (s Service) Prefetch(ctx context.Context, l Lang, text string) error {
 		// elision (elidedParts: l' and uomo of l'uomo), after the text's
 		// windows (no word mode offset of the text).
 		if elision && WordMode(l.Code, runes, i) {
-			for _, piece := range elidedPieces(window) {
+			for _, piece := range elidedPieces(l.Code, window) {
 				if w, ps, ok := windowProbes(l, piece, 0, budget, c, true); ok {
 					wins, windows = append(wins, w), append(windows, ps)
 				}

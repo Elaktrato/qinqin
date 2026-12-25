@@ -243,6 +243,13 @@ vowel with an apostrophe joined to the next word (*l'uomo*, *dell'acqua*, *c'è*
   **6** pieces is read whole only. A lookup answers the part under its offset; segmentation (`/api/segment`) gives
   each part as a token. Its prefetch reads each single piece (and a last one without its apostrophe) with the word;
   a run of several pieces (*aujourd'hui* of *qu'aujourd'hui*) is read when the lookup asks for it.
+- **English contractions** (`elision` on the English profile too): English cuts the other way. The pieces start at
+  each apostrophe between two letters, the apostrophe kept with the piece after it, as en-words writes the clitics
+  (*it* | *'s*, *we* | *'ll*, *they* | *'ve*), and *n't* is cut before its *n* (*did* | *n't*; en-words has no *n't*,
+  so *didn't* gives *did* alone). A contraction en-words has whole is found whole first (*don't*, *can't*,
+  *o'clock*), and a closing apostrophe is dropped as above (*students'*). A lookup at such an apostrophe answers the
+  piece it starts (*'s*), so the web sends the offset of the apostrophe itself; at a closing apostrophe it answers
+  the piece it ends.
 
 ## Separable verbs
 

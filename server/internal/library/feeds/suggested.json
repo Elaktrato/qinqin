@@ -172,6 +172,24 @@
    "language": "lt",
    "level": "advanced",
    "levelHint": "C1+"
+  },
+  {
+   "id": "bbc-6-minute-english",
+   "name": "BBC Learning English: 6 Minute English",
+   "url": "https://feeds.bbci.co.uk/learningenglish/english/features/6-minute-english/rss",
+   "siteUrl": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english",
+   "language": "en",
+   "level": "intermediate",
+   "levelHint": "B1–B2"
+  },
+  {
+   "id": "bbc-news",
+   "name": "BBC News",
+   "url": "https://feeds.bbci.co.uk/news/rss.xml",
+   "siteUrl": "https://www.bbc.co.uk/news",
+   "language": "en",
+   "level": "advanced",
+   "levelHint": "B2–C1"
   }
  ]
 }

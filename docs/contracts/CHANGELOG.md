@@ -5,6 +5,15 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## English contractions in the Reader and English news feeds (contract 325)
+
+- **`languages/profiles.json`**: `en` has `elision` `true`. An English word-mode lookup keeps an apostrophe between
+  letters in the word and reads a contraction no entry matches whole as its parts, cut before the apostrophe (*it* +
+  *'s*, *we* + *'ll*, *did* + *n't*); a lookup at that apostrophe answers the part it starts, so a client sends the
+  apostrophe's own offset there (`lemma/README.md`, "Elided words").
+- **Suggested feeds** (`GET /api/library/feeds/suggested`): English ones (BBC Learning English's 6 Minute English, BBC
+  News).
+
 ## Italian grammar drills and Starter words (contract 324)
 
 - **`languages/profiles.json`**: `it` lists `grammarDrills` `genders`, `plurals` and `verb-forms`.

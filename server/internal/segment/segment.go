@@ -94,7 +94,7 @@ func (s Service) MatchAt(ctx context.Context, language, text string, offset int)
 	runes := []rune(text)
 	if lookup.WordMode(language, runes, offset) {
 		start, end := lookup.WordSpan(language, runes, offset)
-		offset = lookup.PieceOffset(runes, offset)
+		offset = lookup.PieceOffset(language, runes, offset)
 		parts, err := s.Lookup.Parts(ctx, lookup.LangOf(language), runes, start, end, nil)
 		if err != nil {
 			return nil, fmt.Errorf("segment: %w", err)

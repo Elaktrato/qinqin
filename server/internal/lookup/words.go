@@ -281,11 +281,24 @@ const maxElidedPieces = 6
 // between two letters, the hyphen in neither piece (dit | il of dit-il, a | t
 // | il of a-t-il). starts[k] and ends[k] are the offsets of piece k; nil when
 // the word has no cut.
-func pieceBounds(runes []rune, start, end int) (starts, ends []int) {
+//
+// English (contractions) cuts the other way: before an apostrophe between two
+// letters, the apostrophe kept with the piece after it, as en-words writes
+// the clitics ('s, 'll, 've, 'm of it's, we'll, they've, I'm), and n't before
+// its n (did | n't of didn't). A contraction en-words has whole (don't,
+// can't, o'clock) is found whole before the pieces are read.
+func pieceBounds(runes []rune, start, end int, contractions bool) (starts, ends []int) {
 	starts = []int{start}
 	for i := start + 1; i < end; i++ {
 		switch {
-		case apostrophe(runes[i-1]) && wordRune(runes[i]):
+		case contractions && apostrophe(runes[i]) && wordRune(runes[i-1]) && i+1 < end && wordRune(runes[i+1]):
+			cut := i
+			if (runes[i+1] == 't' || runes[i+1] == 'T') && (i+2 == end || !wordRune(runes[i+2])) &&
+				(runes[i-1] == 'n' || runes[i-1] == 'N') && i-1 > starts[len(starts)-1] {
+				cut = i - 1
+			}
+			ends, starts = append(ends, cut), append(starts, cut)
+		case !contractions && apostrophe(runes[i-1]) && wordRune(runes[i]):
 			ends, starts = append(ends, i), append(starts, i)
 		case joiner(runes[i]) && wordRune(runes[i-1]) && i+1 < end && wordRune(runes[i+1]):
 			ends, starts = append(ends, i), append(starts, i+1)
@@ -319,7 +332,7 @@ func pieceBounds(runes []rune, start, end int) (starts, ends []int) {
 // matches is skipped. A run ending the word in an apostrophe that no entry
 // keeps (a closing quotation mark: parola') is also tried without it.
 func (s Service) elidedParts(ctx context.Context, l Lang, runes []rune, start, end int, kinds []string) ([]Part, error) {
-	starts, ends := pieceBounds(runes, start, end)
+	starts, ends := pieceBounds(runes, start, end, contracts(l.Code))
 	if starts == nil {
 		starts, ends = []int{start}, []int{end}
 	}
@@ -360,8 +373,8 @@ func (s Service) elidedParts(ctx context.Context, l Lang, runes []rune, start, e
 // elidedPieces are the pieces of a word that elidedParts reads one by one,
 // each on its own (l' and uomo of l'uomo, dit and il of dit-il, and parola of
 // parola'); none for a word without a cut (pieceBounds) or a last apostrophe.
-func elidedPieces(word []rune) [][]rune {
-	starts, ends := pieceBounds(word, 0, len(word))
+func elidedPieces(code string, word []rune) [][]rune {
+	starts, ends := pieceBounds(word, 0, len(word), contracts(code))
 	if starts == nil {
 		if len(word) > 1 && apostrophe(word[len(word)-1]) {
 			return [][]rune{word[:len(word)-1]}
@@ -385,18 +398,30 @@ func elidedPieces(word []rune) [][]rune {
 // letter before an apostrophe (only a language with elision has a word-mode
 // lookup there, WordMode), so that a lookup at the apostrophe answers the
 // piece it ends, also when elidedParts dropped a last apostrophe (parola').
-func PieceOffset(runes []rune, offset int) int {
+// In English an apostrophe before a letter starts its piece ('s of it's) and
+// stays.
+func PieceOffset(code string, runes []rune, offset int) int {
 	if offset > 0 && offset < len(runes) && apostrophe(runes[offset]) {
+		if contracts(code) && offset+1 < len(runes) && wordRune(runes[offset+1]) {
+			return offset
+		}
 		return offset - 1
 	}
 	return offset
+}
+
+// contracts reports whether the language writes contractions whose clitic
+// starts at the apostrophe (English it's, we'll, didn't), the other way round
+// from elision (Italian l'uomo): pieceBounds.
+func contracts(code string) bool {
+	return lang.Primary(code) == "en"
 }
 
 // lookupWord is Lookup in word mode: the results of the word part holding
 // offset, with offsets of text.
 func (s Service) lookupWord(ctx context.Context, l Lang, runes []rune, offset int, kinds []string) ([]Result, error) {
 	start, end := WordSpan(l.Code, runes, offset)
-	offset = PieceOffset(runes, offset)
+	offset = PieceOffset(l.Code, runes, offset)
 	parts, err := s.Parts(ctx, l, runes, start, end, kinds)
 	if err != nil {
 		return nil, err

@@ -2,6 +2,7 @@ package lookup_test
 
 import (
 	"context"
+	"slices"
 	"testing"
 
 	"qinqin/internal/dbtest"
@@ -215,5 +216,71 @@ func TestHyphenParts(t *testing.T) {
 	// A lookup on the pronoun of dit-il answers il.
 	if rs := run(t, s, "fr", "« Oui », dit-il.", 13); len(rs) == 0 || rs[0].Term != "il" {
 		t.Errorf("il of dit-il = %+v", rs)
+	}
+}
+
+// enWords is a small English dictionary: contractions en-words has whole
+// (don't, o'clock), the clitics it writes with their apostrophe ('s, 'll),
+// and plain words.
+const enWords = `{"entries": [
+ {"written": "don't", "kind": "word", "glosses": ["do not"]},
+ {"written": "o'clock", "kind": "word", "glosses": ["of the clock"]},
+ {"written": "'s", "kind": "word", "glosses": ["is; has; of (possessive)"]},
+ {"written": "'ll", "kind": "word", "glosses": ["will"]},
+ {"written": "it", "kind": "word", "glosses": ["it"]},
+ {"written": "we", "kind": "word", "glosses": ["we"]},
+ {"written": "did", "kind": "word", "glosses": ["past of do"]},
+ {"written": "don", "kind": "word", "glosses": ["to put on"]},
+ {"written": "t", "kind": "word", "glosses": ["the letter t"]},
+ {"written": "students", "kind": "word", "glosses": ["more than one student"]}
+]}`
+
+// TestContractionParts: English cuts a contraction before its apostrophe, the
+// apostrophe kept with the clitic (it + 's, we + 'll), n't before its n (did,
+// and no part for n't, which en-words lacks); a contraction en-words has whole
+// stays one (don't, never don + t), and a closing apostrophe is dropped
+// (students'). A lookup at the apostrophe of it's answers 's.
+func TestContractionParts(t *testing.T) {
+	sqlDB := dbtest.Open(t)
+	importPack(t, sqlDB, pack.Manifest{
+		ID: "en-test", Name: "en", Version: "1", Type: "dictionary", Language: "en",
+		License: "CC0-1.0", Attribution: "test", Format: "json",
+	}, "dictionary.json", enWords)
+	s := service(sqlDB)
+	type part struct {
+		start, end int
+		term       string
+	}
+	for _, c := range []struct {
+		text string
+		want []part
+	}{
+		{"don't", []part{{0, 5, "don't"}}},
+		{"Don’t", []part{{0, 5, "don't"}}},
+		{"o'clock", []part{{0, 7, "o'clock"}}},
+		{"it's", []part{{0, 2, "it"}, {2, 4, "'s"}}},
+		{"We’ll", []part{{0, 2, "we"}, {2, 5, "'ll"}}},
+		{"didn't", []part{{0, 3, "did"}}},
+		{"students'", []part{{0, 8, "students"}}},
+	} {
+		runes := []rune(c.text)
+		start, end := lookup.WordSpan("en", runes, 0)
+		parts, err := s.Parts(context.Background(), lookup.LangOf("en"), runes, start, end, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var got []part
+		for _, p := range parts {
+			got = append(got, part{p.Start, p.End, p.Results[0].Term})
+		}
+		if !slices.Equal(got, c.want) {
+			t.Errorf("%q = %v, want %v", c.text, got, c.want)
+		}
+	}
+	if rs := run(t, s, "en", "I think it's late.", 10); len(rs) == 0 || rs[0].Term != "'s" || rs[0].Start != 10 || rs[0].End != 12 {
+		t.Errorf("at the apostrophe of it's = %+v", rs)
+	}
+	if rs := run(t, s, "en", "I think it's late.", 8); len(rs) == 0 || rs[0].Term != "it" {
+		t.Errorf("it of it's = %+v", rs)
 	}
 }

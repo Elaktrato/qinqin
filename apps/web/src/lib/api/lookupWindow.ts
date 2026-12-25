@@ -105,11 +105,17 @@ export function lookupWindow(
 	let base = offset;
 	while (base > 0 && MARK.test(points[base])) base--;
 	if (base < offset && LETTER.test(points[base])) offset = base;
-	// With elision (Italian, French) an apostrophe after a letter is that word's (l' of l'uomo): the lookup starts at the letter.
-	if (offset > 0 && APOSTROPHE.test(points[offset]) && LETTER.test(points[offset - 1]) && profileOf(lang).elision)
+	// With elision (Italian, French) an apostrophe after a letter is that word's (l' of l'uomo): the lookup starts at the
+	// letter. In English an apostrophe before a letter starts its clitic ('s of it's, words.go PieceOffset): the word is
+	// the letter's, the offset stays at the apostrophe.
+	let clitic = false;
+	if (offset > 0 && APOSTROPHE.test(points[offset]) && LETTER.test(points[offset - 1]) && profileOf(lang).elision) {
+		clitic = primaryLanguage(lang) === 'en' && LETTER.test(points[offset + 1] ?? '');
 		offset--;
+	}
 	if (wordMode(lang, points[offset])) {
 		const { start, end } = wordSpan(points, offset, profileOf(lang).elision);
+		if (clitic) offset++;
 		if (clause && profileOf(lang).separableParticles.length > 0) {
 			let from = start;
 			while (from > 0 && !CLAUSE_BREAK.test(points[from - 1])) from--;
