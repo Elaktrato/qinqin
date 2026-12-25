@@ -380,8 +380,12 @@ func (l *wordLinker) linkRows(t wordToken) ([]formRow, linkKind) {
 		if rows = slices.DeleteFunc(slices.Clone(rows), func(r formRow) bool { return !proper(r) || abbreviation(r) }); len(rows) == 0 {
 			return nil, linkName
 		}
-	} else if common := slices.DeleteFunc(slices.Clone(rows), proper); !t.capital && len(common) > 0 {
-		rows = common // вера written small is the word, not the name Вера
+	} else if common := slices.DeleteFunc(slices.Clone(rows), proper); len(common) > 0 &&
+		(!t.capital || t.start && l.names.all[t.key] >= l.rules.NameMinCount) {
+		// вера written small is the word, not the name Вера; so is a word
+		// that starts a sentence and is seen often enough to be told no name
+		// (French Cette, not the town Cette).
+		rows = common
 	}
 	if !allCaps(t.text) {
 		// Ti, Se, So at the start of a sentence are ti, se, so, never the
