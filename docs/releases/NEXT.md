@@ -58,6 +58,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   qinqin's own estimate, made by agents acting as teachers of British English) give an English workspace level decks
   under Ready-made decks and a level check (`en-levels`, bundled). The English packs move to the `data-2026-12-25`
   release, with the everyday meaning first in German and Croatian.
+- **English theme decks.** Ten ready-made English decks under Ready-made decks: survival words and phrases,
+  numbers and time, family and people, food and drink, home and town, everyday verbs, describing words in pairs,
+  British and American words, and false friends for German and for Croatian speakers (become is not bekommen,
+  eventually is not eventualno), each explained in English, German and Croatian. Reviewed by agents acting as teachers,
+  not yet by a person.
 - **English grammar.** 113 grammar lessons for British English, explained in German or in Croatian (the same lessons
   and examples, so a workspace shows them in its explanation language): seven pronunciation lessons with British IPA,
   then ≈ A1 to B2, with fill-the-gap and word-order exercises. Written by an AI model and reviewed by agents acting as

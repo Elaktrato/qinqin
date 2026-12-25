@@ -221,3 +221,37 @@ func TestBundledLithuanianDecksImport(t *testing.T) {
 		}
 	}
 }
+
+// The committed en-decks pack imports: its ten theme decks of British English, each titled and explained in English,
+// German and Croatian, every word named by its en-words key (<word>|<part of speech>) with that word as its form.
+func TestBundledEnglishDecksImport(t *testing.T) {
+	p, err := pack.LoadPack("../../../plugins/data/en-decks")
+	if err != nil {
+		t.Fatal(err)
+	}
+	ctx := context.Background()
+	sqlDB := dbtest.Open(t)
+	r, err := deckpacks.Import(ctx, sqlDB, p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if r.Decks != 10 {
+		t.Fatalf("%d decks, want 10", r.Decks)
+	}
+	got, err := deckpacks.Get(ctx, sqlDB, "en-decks")
+	if err != nil || got.File == nil || got.License != "CC-BY-SA-4.0" || got.Language != "en" {
+		t.Fatalf("Get = %+v, %v", got, err)
+	}
+	for _, d := range got.File.Decks {
+		for _, l := range []string{"en", "de", "hr"} {
+			if d.Title[l] == "" || d.Note[l] == "" {
+				t.Errorf("deck %s: no %s title or note", d.ID, l)
+			}
+		}
+		for _, e := range d.Entries {
+			if word, _, ok := strings.Cut(e.Key, "|"); !ok || word != e.Form || e.Reading != "" {
+				t.Errorf("deck %s: %+v: want the key's word as the form, no reading", d.ID, e)
+			}
+		}
+	}
+}
