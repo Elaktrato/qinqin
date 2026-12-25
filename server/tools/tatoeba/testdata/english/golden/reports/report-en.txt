@@ -1,0 +1,60 @@
+Tatoeba English sentences (English plan), downloaded 2026-12-25, version tatoeba@2026-12-25+qinqin@fixture
+rules SHA-256 6095a7d769fa1f756a01ffecb815d46c27a1535cd75a9e4757e9f39d309b6413, max 5 per word, 4 to 200 characters
+words: en-words fixture; form index: en-forms fixture (10 rows read)
+licence statement as read: These files are released under CC BY 2.0 FR. A part of our sentences are also available under CC0 1.0.
+
+en-sentences-tatoeba-de (translations: deu)
+  sentences read (eng): 10, past the text filters: 6
+  dropped:
+    orphan (no owner): 0
+    owner not native (nativeOnly): 0
+    unreliable tag: 1
+    deny tag: 0
+    negative review: 0
+    control characters in the text: 0
+    length out of bounds: 0
+    deny word: 0
+    no usable translation: 3
+    near duplicate: 0
+    words the form index does not know: 0
+    no word that files: 0
+    skip list (teacher review): 0
+  bundled: 6 sentences under 14 words (22 sentence rows after import)
+
+en-sentences-tatoeba-hr (translations: hrv)
+  sentences read (eng): 10, past the text filters: 2
+  dropped:
+    orphan (no owner): 0
+    owner not native (nativeOnly): 0
+    unreliable tag: 1
+    deny tag: 0
+    negative review: 0
+    control characters in the text: 0
+    length out of bounds: 0
+    deny word: 0
+    no usable translation: 7
+    near duplicate: 0
+    words the form index does not know: 0
+    no word that files: 0
+    skip list (teacher review): 0
+  bundled: 2 sentences under 10 words (12 sentence rows after import)
+
+filing (each word of the sentences past the text filters):
+  filed under one word: 29 (100.0%)
+  names (not filed): 0 (0.0%)
+  forms of several words (not filed): 0 (0.0%)
+  lemmas with several entries of their part of speech (not filed): 0 (0.0%)
+  lemmas without a en-words entry (not filed): 0 (0.0%)
+  skipWords (not filed): 0 (0.0%)
+  not in the form index: 0 (0.0%)
+
+most frequent ambiguous words:
+
+most frequent homograph lemmas:
+
+most frequent lemmas without a en-words entry:
+
+most frequent words the index does not know:
+
+skip list: 1 lines, 0 matched a sentence
+  line 2 matched nothing (sentence 9000099 gone, filtered out or no longer filed under *)

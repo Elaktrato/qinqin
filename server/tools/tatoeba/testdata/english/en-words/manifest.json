@@ -1,0 +1,10 @@
+{
+  "id": "en-words",
+  "name": "English words (test fixture)",
+  "version": "fixture",
+  "type": "dictionary",
+  "language": "en",
+  "license": "CC0 1.0",
+  "attribution": "qinqin test fixtures",
+  "format": "json"
+}

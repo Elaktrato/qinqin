@@ -32,6 +32,9 @@ type filedLang struct {
 	// filedConfig.Lemma), and a word read several ways goes to the reading
 	// ranked first (korean_link.go).
 	lemmaTable bool
+	// contractions: English clitics after an apostrophe (english.go,
+	// contraction): don't is read as do, I'm and Tom's as I and Tom.
+	contractions bool
 	// variety: the sentences go through the variety filter (variety.go),
 	// with these names; nil: no filter.
 	variety *varietyNames
@@ -43,7 +46,7 @@ type filedLang struct {
 }
 
 // languageName names a pack's translation language in its texts.
-var languageName = map[string]string{"en": "English", "de": "German"}
+var languageName = map[string]string{"en": "English", "de": "German", "hr": "Croatian"}
 
 // withArticle is a language name with its indefinite article: "an English", "a German".
 func withArticle(name string) string {

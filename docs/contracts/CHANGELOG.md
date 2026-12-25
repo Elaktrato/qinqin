@@ -5,13 +5,22 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Graded readers: questions about each chapter (contract 307)
+## Graded readers: questions about each chapter (contract 308)
 
 - **`graded/README.md`**: a short text or a story chapter may carry `questions`: none or 2–5 multiple-choice
   questions `{question, meaning, options: [{text, meaning}], answer}` in the text's language and script with short
   English meanings, graded on the device. **`graded/format.json`**: cases for valid questions and every refusal.
   **`graded/catalogue.json`**: each entry gains **`questions`**, a list per chapter (empty where a chapter has none).
   The Reader shows them under the chapter and offers **Listen first** (the chapter read aloud with its text hidden).
+
+## Starter decks skip English words of North America (contract 307)
+
+- **`frequency/starter-variety.json`** (`frequency/README.md`, "Variety"): the attr `variety` value `US` (an English word
+  or spelling of North America only) joins `BR` and `pre1990` as a variety not taught: its row takes no place in a
+  Top 500/1000/2000 deck. New case: the pack `us`.
+- A row whose best entry is of a variety not taught now takes the first other word entry written so (and read so)
+  whose variety is taught, by priority, then id, before it is skipped (in the fixture, *money*: the noun, not a US slang
+  adjective that sorts first). New case: the pack `mixed`.
 
 ## English entries: the US variety and the American IPA (contract 306)
 
