@@ -20,7 +20,7 @@ func TestBundledPacksKeepEveryGrammarPackOfALanguage(t *testing.T) {
 		"es": {"es-grammar", "es-grammar-de"},
 		"ms": {"ms-grammar"},
 		"lt": {"lt-grammar"},
-		"it": {"it-grammar"},
+		"it": {"it-grammar", "it-grammar-de"},
 		"de": {"de-grammar-hr", "de-grammar-en"},
 	} {
 		found, err := bundledPacks([]string{root}, seedchoice.Choice{Languages: []string{language}}, "", nil)
