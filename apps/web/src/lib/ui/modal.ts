@@ -73,7 +73,7 @@ export interface ModalOptions {
 
 // focusQuietly focuses an element that is not a tab stop (a paragraph):
 // it joins the tab order only while it has focus.
-function focusQuietly(el: HTMLElement): void {
+export function focusQuietly(el: HTMLElement): void {
 	if (el.tabIndex < 0 && !el.hasAttribute('tabindex')) {
 		el.tabIndex = -1;
 		el.addEventListener('blur', () => el.removeAttribute('tabindex'), { once: true });
