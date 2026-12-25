@@ -422,6 +422,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Copy text in the Reader on a phone.** Selecting text with a finger opened the lookup straight away, which took
   the selection away, so nothing could be copied. A finger selection now stays selected, with a bar at the foot of the
   screen: **Look up**, **Copy**, and in a book **Highlight** and **Listen**. Tapping a word still looks it up at once.
+  The same bar comes up wherever words are looked up on a touch screen: grammar lessons, conversations, videos, photos
+  and study cards.
 
 - A word you marked known (by hand or by declaring a level in Setup) says **Known** under its ring on the word
   page, not "Not studied". The level check offer on Home waits until you have studied some cards: a Starter set

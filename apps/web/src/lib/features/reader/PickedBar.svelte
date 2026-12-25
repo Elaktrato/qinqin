@@ -13,8 +13,11 @@
 	// gets its height of room under its end (--lookup-sheet-space), so a selection on the last line stays above it.
 	let { lookup, highlighter = null }: { lookup: LookupController; highlighter?: HighlightActions | null } = $props();
 
-	/** The copy result, read out (the status region). */
+	/** The copy result, read out (the status region), for STATUS_MS. */
 	let status = $state('');
+	const STATUS_MS = 3000;
+	let statusTimer: ReturnType<typeof setTimeout> | undefined;
+	$effect(() => () => clearTimeout(statusTimer));
 	/** A highlight's notice (still loading, too long): shown only, the reader's own live region reads it. */
 	let notice = $state('');
 	let bar = $state<HTMLElement | null>(null);
@@ -75,6 +78,9 @@
 		status = '';
 		await tick();
 		status = ok ? t('reader.picked.copied') : t('reader.picked.copyFailed');
+		// It has been read out; it does not stay over the page.
+		clearTimeout(statusTimer);
+		statusTimer = setTimeout(() => (status = ''), STATUS_MS);
 	}
 
 	// A highlight made: the bar has done its job. One that could not be made (still loading, too long) says why.

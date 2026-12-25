@@ -33,6 +33,7 @@ import { anchorOf, inPopup, onLookupBackdrop, PopupPointer } from './popupPointe
 import type { PopupHost } from './popupHost';
 import { PopupStack } from './popupStack.svelte';
 import { copyTextOf } from './copySelection';
+import { focusOn, inPicked, PICKED_PRESS_MS } from './pickedBar';
 import { lookupSelection, selectionSpanTarget, type PickedSelection, type SelectionAt } from './selectionLookup';
 import { TAP_IGNORE, TAP_SETTLE_MS, TapTracker, tapProbes, touchClick, type PointerSample } from './tapGesture';
 
@@ -40,8 +41,6 @@ import { TAP_IGNORE, TAP_SETTLE_MS, TapTracker, tapProbes, touchClick, type Poin
 const isCloseKey = defaultMatcher('reader.close');
 
 const SELECTION_DEBOUNCE_MS = 250;
-/** How long after a press on the selection bar a selection that went away keeps the bar (the press took it). */
-const PICKED_PRESS_MS = 1000;
 const HIGHLIGHT = 'reader-lookup';
 
 /** What the whole open stack shares: how it was opened and its language. */
@@ -125,9 +124,6 @@ interface WordPoint {
 function hitTest(x: number, y: number): Element | null {
 	return typeof document.elementFromPoint === 'function' ? document.elementFromPoint(x, y) : null;
 }
-
-/** Whether an event target is on the selection bar. */
-const inPicked = (t: EventTarget | null): boolean => t instanceof Element && t.closest('[data-picked-bar]') !== null;
 
 function reducedMotion(): boolean {
 	return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -220,7 +216,7 @@ export class LookupController implements PopupHost {
 				this.closeTop();
 			} else if (this.picked && !isImeKey(e) && isCloseKey(e)) {
 				e.preventDefault();
-				if (inPicked(document.activeElement)) this.wordParagraph()?.focus(); // not lost with the bar
+				if (inPicked(document.activeElement)) focusOn(this.wordParagraph()); // not lost with the bar
 				this.dismissPicked();
 			}
 			// A keyboard selection (Shift+arrow, Ctrl+A) opens a lookup; keys on the bar itself select nothing.

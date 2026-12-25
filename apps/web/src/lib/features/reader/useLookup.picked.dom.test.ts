@@ -169,10 +169,17 @@ describe('a touch selection', () => {
 		expect(ctl.info).toBeNull();
 	});
 
-	it('Escape closes the bar and the selection', async () => {
+	it('Escape closes the bar and the selection, the focus going to the paragraph', async () => {
+		const bar = document.createElement('div');
+		bar.dataset.pickedBar = '';
+		const button = document.createElement('button');
+		bar.append(button);
+		document.body.append(bar);
 		press('touch');
 		await select();
+		button.focus();
 		window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+		expect(document.activeElement).toBe(container.querySelector('[data-p]'));
 		expect(ctl.picked).toBeNull();
 		expect(window.getSelection()?.isCollapsed).toBe(true);
 	});
