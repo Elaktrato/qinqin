@@ -396,6 +396,8 @@
 	"flashcards.print.colMeaning": "释义",
 	"flashcards.print.colReading": "读音",
 	"flashcards.print.colWord": "单词",
+	"flashcards.print.creditsWords": "释义来自你服务器上的词典，遵循各自的许可（CC-CEDICT 和 JMdict：CC BY-SA）。分享这张练习纸时请保留此说明。",
+	"flashcards.print.creditsWriting": "笔顺：来自 Make Me a Hanzi 的 Hanzi Writer 数据（Arphic Public License）和 KanjiVG（© Ulrich Apel，CC BY-SA 3.0）。分享这张练习纸时请保留此说明。",
 	"flashcards.print.empty": "没有可打印的单词。",
 	"flashcards.print.failed": "打印界面没有打开，请重试。",
 	"flashcards.print.guide": "辅助线",

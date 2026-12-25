@@ -407,6 +407,8 @@
 	"flashcards.print.colMeaning": "Reikšmė",
 	"flashcards.print.colReading": "Tarimas",
 	"flashcards.print.colWord": "Žodis",
+	"flashcards.print.creditsWords": "Reikšmės paimtos iš jūsų serverio žodynų, galioja jų licencijos (CC-CEDICT ir JMdict: CC BY-SA). Dalindamiesi lapu palikite šią pastabą.",
+	"flashcards.print.creditsWriting": "Brūkšnių tvarka: Hanzi Writer duomenys iš Make Me a Hanzi (Arphic Public License) ir KanjiVG (© Ulrich Apel, CC BY-SA 3.0). Dalindamiesi lapu palikite šią pastabą.",
 	"flashcards.print.empty": "Nėra žodžių spausdinti.",
 	"flashcards.print.failed": "Spausdinimo langas neatsivėrė. Bandykite dar kartą.",
 	"flashcards.print.guide": "Pagalbinės linijos",

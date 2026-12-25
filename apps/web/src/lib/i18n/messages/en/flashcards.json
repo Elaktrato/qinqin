@@ -407,6 +407,8 @@
 	"flashcards.print.colMeaning": "Meaning",
 	"flashcards.print.colReading": "Reading",
 	"flashcards.print.colWord": "Word",
+	"flashcards.print.creditsWords": "Meanings come from the dictionaries on your server, under their own licences (CC-CEDICT and JMdict: CC BY-SA). Keep this note if you share the sheet.",
+	"flashcards.print.creditsWriting": "Stroke order: Hanzi Writer data from Make Me a Hanzi (Arphic Public License) and KanjiVG (© Ulrich Apel, CC BY-SA 3.0). Keep this note if you share the sheet.",
 	"flashcards.print.empty": "There are no words to print.",
 	"flashcards.print.failed": "The print screen did not open. Try again.",
 	"flashcards.print.guide": "Guide lines",

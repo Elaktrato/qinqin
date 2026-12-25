@@ -384,5 +384,12 @@
 		"text": "GrayText",
 		"count": 3,
 		"reason": "The printable sheets (@media print only): paper is white with dark text whatever the theme, so the sheet uses the system colours of a light page (GrayText for the guide lines, the earlier strokes and the faint boxes to trace)."
+	},
+	{
+		"rule": "colour",
+		"file": "lib/features/flashcards/print/PrintView.svelte",
+		"text": "GrayText",
+		"count": 1,
+		"reason": "The printable sheets (@media print only): paper is white with dark text whatever the theme, so the sheet uses the system colours of a light page (GrayText for the guide lines, the earlier strokes and the faint boxes to trace)."
 	}
 ]

@@ -73,6 +73,8 @@ describe('the print view', () => {
 		expect(others.length).toBeGreaterThan(0);
 		expect(others.every((el) => el.hasAttribute('inert') || el.tagName === 'SCRIPT')).toBe(true);
 		expect(within(view).getByText('Word list · 2 words')).toBeTruthy();
+		// The credits the meanings' licences ask for travel with the sheet.
+		expect(within(view).getByText(/CC-CEDICT and JMdict: CC BY-SA/)).toBeTruthy();
 	});
 
 	it('leaves the meanings or the words blank for a test on paper', async () => {
@@ -91,6 +93,7 @@ describe('the print view', () => {
 		const view = await open('zh');
 		await fireEvent.click(within(view).getByRole('tab', { name: 'Writing sheet' }));
 		expect(within(view).getByText('Writing sheet · 3 characters')).toBeTruthy();
+		expect(within(view).getByText(/KanjiVG/)).toBeTruthy();
 		await waitFor(() => expect(within(view).getByText('3 strokes')).toBeTruthy());
 		const big = within(view).getByRole('region', { name: '大' });
 		// The model, then one box per stroke, then a row of 12 practice boxes.

@@ -396,6 +396,8 @@
 	"flashcards.print.colMeaning": "Significado",
 	"flashcards.print.colReading": "Lectura",
 	"flashcards.print.colWord": "Palabra",
+	"flashcards.print.creditsWords": "Los significados vienen de los diccionarios de tu servidor, con sus propias licencias (CC-CEDICT y JMdict: CC BY-SA). Conserva esta nota si compartes la hoja.",
+	"flashcards.print.creditsWriting": "Orden de trazos: datos de Hanzi Writer de Make Me a Hanzi (Arphic Public License) y KanjiVG (© Ulrich Apel, CC BY-SA 3.0). Conserva esta nota si compartes la hoja.",
 	"flashcards.print.empty": "No hay palabras para imprimir.",
 	"flashcards.print.failed": "No se abrió la pantalla de impresión. Inténtalo de nuevo.",
 	"flashcards.print.guide": "Líneas guía",

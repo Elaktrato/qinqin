@@ -243,6 +243,7 @@
 	"flashcards.listening.skip": "Button: the listening card leaves this session without a grade and stays due.",
 	"flashcards.listening.slower": "Text button on the listening card's front (CardListening board): plays the word at 0.75× speed. Same as the dictation card's button.",
 	"flashcards.print.blank": "Word list option: which column is left empty so the printed sheet works as a test.",
+	"flashcards.print.creditsWriting": "Printed at the foot of a writing sheet: the credits the stroke data's licences ask for. Keep the project names and licence names as they are.",
 	"flashcards.print.guide": "Writing sheet option: the dashed guide lines inside each box (田 = a cross, 米 = a cross and both diagonals).",
 	"flashcards.print.noPrint": "Shown in the Android app from before the print feature: its web view ignores the browser's print button.",
 	"flashcards.print.trace": "Writing sheet option: how many boxes of the first practice row show the character faintly, to write over.",

@@ -175,11 +175,9 @@
 			</Button>
 			<p class="hint">{t('flashcards.print.hint')}</p>
 		</div>
-		{#if strokesBusy}
-			<p class="hint" role="status">
-				{t('flashcards.print.loading', { done: strokes.size, total: writing.chars.length })}
-			</p>
-		{/if}
+		<p class="hint" role="status">
+			{strokesBusy ? t('flashcards.print.loading', { done: strokes.size, total: writing.chars.length }) : ''}
+		</p>
 		{#if kind === 'words' && words.truncated}
 			<p class="hint">{t('flashcards.print.wordsTruncated', { count: lines.length })}</p>
 		{/if}
@@ -207,6 +205,11 @@
 				trace={Number(trace)}
 				{lang}
 			/>
+		{/if}
+		{#if count > 0}
+			<p class="credits">
+				{kind === 'words' ? t('flashcards.print.creditsWords') : t('flashcards.print.creditsWriting')}
+			</p>
 		{/if}
 	</div>
 </div>
@@ -282,6 +285,13 @@
 		margin-bottom: var(--space-4);
 		border-bottom: 1px solid var(--line);
 	}
+	.credits {
+		margin: var(--space-4) 0 0;
+		padding-top: var(--space-2);
+		border-top: 1px solid var(--hair);
+		color: var(--readable-muted);
+		font-size: var(--font-size-xs);
+	}
 	.brand {
 		font-weight: var(--weight-heavy);
 		color: var(--accent);
@@ -327,8 +337,13 @@
 			background: transparent;
 		}
 		.brand,
-		.what {
+		.what,
+		.credits {
 			color: inherit;
+		}
+		.head,
+		.credits {
+			border-color: GrayText;
 		}
 	}
 </style>

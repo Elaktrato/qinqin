@@ -396,6 +396,8 @@
 	"flashcards.print.colMeaning": "Značenje",
 	"flashcards.print.colReading": "Čitanje",
 	"flashcards.print.colWord": "Riječ",
+	"flashcards.print.creditsWords": "Značenja dolaze iz rječnika na tvom poslužitelju, pod njihovim licencama (CC-CEDICT i JMdict: CC BY-SA). Zadrži ovu napomenu ako dijeliš list.",
+	"flashcards.print.creditsWriting": "Redoslijed poteza: podaci Hanzi Writera iz Make Me a Hanzi (Arphic Public License) i KanjiVG (© Ulrich Apel, CC BY-SA 3.0). Zadrži ovu napomenu ako dijeliš list.",
 	"flashcards.print.empty": "Nema riječi za ispis.",
 	"flashcards.print.failed": "Zaslon za ispis se nije otvorio. Pokušaj ponovno.",
 	"flashcards.print.guide": "Pomoćne linije",

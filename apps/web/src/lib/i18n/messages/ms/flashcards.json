@@ -407,6 +407,8 @@
 	"flashcards.print.colMeaning": "Maksud",
 	"flashcards.print.colReading": "Bacaan",
 	"flashcards.print.colWord": "Perkataan",
+	"flashcards.print.creditsWords": "Maksud diambil daripada kamus pada pelayan anda, di bawah lesen masing-masing (CC-CEDICT dan JMdict: CC BY-SA). Kekalkan nota ini jika anda berkongsi helaian ini.",
+	"flashcards.print.creditsWriting": "Urutan coretan: data Hanzi Writer daripada Make Me a Hanzi (Arphic Public License) dan KanjiVG (© Ulrich Apel, CC BY-SA 3.0). Kekalkan nota ini jika anda berkongsi helaian ini.",
 	"flashcards.print.empty": "Tiada perkataan untuk dicetak.",
 	"flashcards.print.failed": "Skrin cetak tidak dibuka. Cuba lagi.",
 	"flashcards.print.guide": "Garis panduan",
