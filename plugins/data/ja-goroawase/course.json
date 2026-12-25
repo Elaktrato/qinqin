@@ -1,0 +1,2826 @@
+{
+ "version": 1,
+ "language": "ja",
+ "kind": "special",
+ "title": {
+  "en": "Number wordplay (goroawase)"
+ },
+ "about": {
+  "en": "Reading numbers as words: 4649, phone numbers, history dates and the days of the year"
+ },
+ "mark": "語呂",
+ "checkpoints": {
+  "lesson": {
+   "questions": 5
+  },
+  "unit": {
+   "questions": 12,
+   "passPercent": 80
+  },
+  "section": {
+   "questions": 0
+  }
+ },
+ "sections": [
+  {
+   "id": "go-basics",
+   "level": null,
+   "title": {
+    "en": "How it works"
+   },
+   "units": [
+    {
+     "id": "go-readings",
+     "title": {
+      "en": "The readings that numbers lend"
+     },
+     "grammar": [
+      "ja-grammar:n5-counters"
+     ],
+     "text": {
+      "title": "数字の読み方（教室で）",
+      "body": "先生：今日は語呂合わせの勉強です。まず、1はなんと読みますか。\n学生：「いち」です。\n先生：そうですね。ほかに「ひとつ」の「ひ」や、英語の「ワン」もあります。\n学生：え、英語も使うんですか。\n先生：はい。外来語も使えます。それから、長い読み方は略して、最初の音だけにします。だから、8は「は」、3は「さ」や「み」になります。\n学生：0はどうですか。\n先生：「れい」「ゼロ」「まる」、それにアルファベットのオーに形が似ているので、「お」とも読みます。\n学生：へえ、数字ひとつに、読み方がこんなにあるんですね。",
+      "translation": {
+       "en": "Teacher: Today we're studying number wordplay. First, how do you read 1?\nStudent: Ichi.\nTeacher: That's right. There's also the hi of hitotsu, and the English wan.\nStudent: Oh, you use English too?\nTeacher: Yes. You can use loanwords too. And you shorten long readings to their first sound. So 8 becomes ha, and 3 becomes sa or mi.\nStudent: What about 0?\nTeacher: Rei, zero, maru, and, because it looks like the letter O, also o.\nStudent: Wow, one digit has this many readings."
+      }
+     },
+     "notes": [
+      {
+       "id": "many-readings",
+       "title": {
+        "en": "Why one number has many readings"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "語呂合わせ (goroawase) is reading a number as a word. It works because every Japanese number has several readings, and wordplay may use any of them:\n\n- the Sino-Japanese reading (音読み, on'yomi) you count with: いち, に, さん, し, ご…\n- the native Japanese numbers (訓読み, kun'yomi), heard when you count things with つ (ひとつ, ふたつ, みっつ…) and in the old way of counting aloud: ひい, ふう, みい, よう, いつ, むう, なな, やあ, ここの, とお;\n- English numbers that came in as loanwords (外来語): ワン, ツー, スリー, フォー, テン.\n\nSo the digit 1 can be い (from いち), ひ or ひと (from ひとつ) or ワン."
+         },
+         "examples": [
+          {
+           "text": "1は「いち」とも「ひとつ」とも読みます。",
+           "reading": "ichi wa \"ichi\" to mo \"hitotsu\" to mo yomimasu.",
+           "translation": {
+            "en": "1 is read both ichi and hitotsu."
+           }
+          },
+          {
+           "text": "「いち」は音読み、「ひとつ」は訓読みです。",
+           "reading": "\"ichi\" wa on'yomi, \"hitotsu\" wa kun'yomi desu.",
+           "translation": {
+            "en": "Ichi is the on reading, hitotsu the kun reading."
+           }
+          },
+          {
+           "text": "数字には読み方がたくさんあります。",
+           "reading": "sūji ni wa yomikata ga takusan arimasu.",
+           "translation": {
+            "en": "Numbers have many readings."
+           }
+          },
+          {
+           "text": "「ツー」は英語から来た外来語です。",
+           "reading": "\"tsū\" wa eigo kara kita gairaigo desu.",
+           "translation": {
+            "en": "Tsū is a loanword that came from English."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "The second trick is the short form: you keep only the first sound of a reading. いち gives い, さん gives さ, ろく gives ろ, はち gives は, and from the counting words ひとつ gives ひ, みっつ gives み, やっつ gives や and ここのつ gives こ. Wordplay likes to shorten a reading like this.\n\nZero has its own set: れい (零), ゼロ, まる (a circle: people read 0 aloud as まる, as in 三〇五 \"san maru go\"), and お, because 0 looks like the letter O."
+         },
+         "examples": [
+          {
+           "text": "やっつの「や」は8の読み方です。",
+           "reading": "yattsu no \"ya\" wa hachi no yomikata desu.",
+           "translation": {
+            "en": "The ya of yattsu is a reading of 8."
+           }
+          },
+          {
+           "text": "0は「れい」や「ゼロ」と読みます。",
+           "reading": "zero wa \"rei\" ya \"zero\" to yomimasu.",
+           "translation": {
+            "en": "0 is read rei or zero."
+           }
+          },
+          {
+           "text": "0は丸の形なので、「まる」とも読みます。",
+           "reading": "zero wa maru no katachi na node, \"maru\" to mo yomimasu.",
+           "translation": {
+            "en": "0 is round, so it is also read maru."
+           }
+          },
+          {
+           "text": "部屋の番号を「さんまるご」と言う人もいます。",
+           "reading": "heya no bangō o \"san maru go\" to iu hito mo imasu.",
+           "translation": {
+            "en": "Some people say a room number as san-maru-go (305)."
+           }
+          },
+          {
+           "text": "長い読み方を略して、最初の音だけ使います。",
+           "reading": "nagai yomikata o ryakushite, saisho no oto dake tsukaimasu.",
+           "translation": {
+            "en": "You shorten the long reading and use only the first sound."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Here are the sounds that wordplay uses most, from 0 to 10:\n\n0 れい・ゼロ・まる・お / 1 い・ひ・ひと・ワン (あい) / 2 に・ふ・ふた・ツー (ふう) / 3 さ・さん・み (す) / 4 し・よ・よん・フォー / 5 ご・こ・いつ / 6 ろ・ろく・む (る) / 7 な・なな・しち (なっ) / 8 は・ば・ぱ・や・はち / 9 く・きゅう・こ / 10 と・とお・じゅう・テン (て)\n\nThe readings in brackets are rarer stretches you will meet in pager codes, greetings and dates.\n\nCounting things with つ, you meet the native readings every day: 八つ (やっつ), 九つ (ここのつ) and 十 (とお), which has no つ."
+         },
+         "examples": [
+          {
+           "text": "りんごを九つください。",
+           "reading": "ringo o kokonotsu kudasai.",
+           "translation": {
+            "en": "Nine apples, please."
+           }
+          },
+          {
+           "text": "子どもが「ひとつ、ふたつ…」と、十まで数えています。",
+           "reading": "kodomo ga \"hitotsu, futatsu…\" to, tō made kazoete imasu.",
+           "translation": {
+            "en": "The child is counting hitotsu, futatsu… up to ten."
+           }
+          },
+          {
+           "text": "卵を八つ買いました。",
+           "reading": "tamago o yattsu kaimashita.",
+           "translation": {
+            "en": "I bought eight eggs."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Where do the readings ひ and ふ for 1 and 2 come from?"
+         },
+         "answer": {
+          "en": "From ひとつ and ふたつ"
+         },
+         "wrong": [
+          {
+           "en": "From English"
+          },
+          {
+           "en": "From the shape of the digits"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Why can 0 be read お?"
+         },
+         "answer": {
+          "en": "It looks like the letter O"
+         },
+         "wrong": [
+          {
+           "en": "It is short for おはよう"
+          },
+          {
+           "en": "It comes from おく (a hundred million)"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which reading of 8 comes from the counting word やっつ?"
+         },
+         "answer": {
+          "en": "や"
+         },
+         "wrong": [
+          {
+           "en": "は"
+          },
+          {
+           "en": "ぱ"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "りんごを九つください。How many apples?"
+         },
+         "answer": {
+          "en": "Nine"
+         },
+         "wrong": [
+          {
+           "en": "Five"
+          },
+          {
+           "en": "Seven"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "rules",
+       "title": {
+        "en": "The rules of the game"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Wordplay is loose, and that is what makes it fun. Four freedoms let a number fit a word:\n\n- voiced or not: は can become ば or ぱ, こ can become ご, し can become じ (the dakuten, 濁点, comes and goes);\n- long vowels and small っ don't count: 0840 is おはよう and 710 is なっとう;\n- a ん can be slipped in: 710 is also なんと;\n- you mix freely: one word can use an on reading, a short form and an English number together."
+         },
+         "examples": [
+          {
+           "text": "濁点があってもなくても大丈夫です。",
+           "reading": "dakuten ga atte mo nakute mo daijōbu desu.",
+           "translation": {
+            "en": "It's fine with or without the voicing marks."
+           }
+          },
+          {
+           "text": "8は「は」でも「ば」でもいいです。",
+           "reading": "hachi wa \"ha\" demo \"ba\" demo ii desu.",
+           "translation": {
+            "en": "8 can be ha or ba."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "The point is that the word is easy to remember, not that the sound is exact. Say the result aloud: if it sounds close enough to a real word and makes people smile, it works. A pronunciation that \"almost\" fits is part of the joke."
+         },
+         "examples": [
+          {
+           "text": "発音が少し違っても、覚えやすければいいです。",
+           "reading": "hatsuon ga sukoshi chigatte mo, oboeyasukereba ii desu.",
+           "translation": {
+            "en": "Even if the pronunciation is a little off, it's fine as long as it's easy to remember."
+           }
+          },
+          {
+           "text": "39は「サンキュー」と読めます。",
+           "reading": "san kyū wa \"sankyū\" to yomemasu.",
+           "translation": {
+            "en": "39 can be read sankyū."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Can 8 stand for ば in wordplay?"
+         },
+         "answer": {
+          "en": "Yes: voiced and unvoiced sounds count as the same"
+         },
+         "wrong": [
+          {
+           "en": "No: only は"
+          },
+          {
+           "en": "Only in English words"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What matters most in a good number word?"
+         },
+         "answer": {
+          "en": "That it is easy to remember"
+         },
+         "wrong": [
+          {
+           "en": "That every sound is exact"
+          },
+          {
+           "en": "That it uses only on readings"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "数字には",
+        "読み方が",
+        "たくさん",
+        "あります。"
+       ],
+       "reading": "sūji ni wa yomikata ga takusan arimasu.",
+       "translation": {
+        "en": "Numbers have many readings."
+       }
+      },
+      {
+       "tiles": [
+        "1は",
+        "「いち」とも",
+        "「ひとつ」とも",
+        "読みます。"
+       ],
+       "reading": "ichi wa \"ichi\" to mo \"hitotsu\" to mo yomimasu.",
+       "translation": {
+        "en": "1 is read both ichi and hitotsu."
+       }
+      },
+      {
+       "tiles": [
+        "りんごを",
+        "九つ",
+        "ください。"
+       ],
+       "reading": "ringo o kokonotsu kudasai.",
+       "translation": {
+        "en": "Nine apples, please."
+       }
+      },
+      {
+       "tiles": [
+        "卵を",
+        "八つ",
+        "買いました。"
+       ],
+       "reading": "tamago o yattsu kaimashita.",
+       "translation": {
+        "en": "I bought eight eggs."
+       }
+      },
+      {
+       "tiles": [
+        "長い",
+        "読み方を",
+        "略して",
+        "使います。"
+       ],
+       "reading": "nagai yomikata o ryakushite tsukaimasu.",
+       "translation": {
+        "en": "You shorten the long reading and use it."
+       }
+      },
+      {
+       "tiles": [
+        "0は",
+        "「ゼロ」とも",
+        "読みます。"
+       ],
+       "reading": "zero wa \"zero\" to mo yomimasu.",
+       "translation": {
+        "en": "0 is also read zero."
+       }
+      }
+     ],
+     "words": [
+      "語呂合わせ",
+      "数字",
+      "読み方",
+      "音読み",
+      "訓読み",
+      "外来語",
+      "略す",
+      "ゼロ",
+      "丸|まる",
+      "濁点",
+      "発音",
+      "数える",
+      "八つ",
+      "九つ",
+      "十|とお"
+     ]
+    },
+    {
+     "id": "go-classic",
+     "title": {
+      "en": "The famous ones"
+     },
+     "grammar": [
+      "ja-grammar:n3-tte"
+     ],
+     "text": {
+      "title": "おばあちゃんの暗号",
+      "body": "うちのおばあちゃんは、数字でメッセージを送るのが好きだ。朝は「0840」、夜は「0833」。最初は意味が分からなかったけど、母に聞いたら「おはよう」と「おやすみ」だって。\nこの前、誕生日のプレゼントを送ったら、「39」が来た。「サンキュー」だ。\n先週は「3341」。読んでみたら「さみしい」だった。ぼくは急いで電話をかけた。おばあちゃんは「数字なら、はずかしくないからね」と笑っていた。今度の日曜日、会いに行こうと思う。",
+      "translation": {
+       "en": "My grandma likes sending messages in numbers. In the morning \"0840\", at night \"0833\". At first I didn't get what they meant, but when I asked my mother, she said they're ohayō and oyasumi.\nThe other day, when I sent her a birthday present, \"39\" came: thank you.\nLast week it was \"3341\". When I read it, it was samishii, I'm lonely. I quickly phoned her. Grandma laughed and said, \"With numbers it isn't embarrassing, you see.\" I'm thinking of going to see her this Sunday."
+      }
+     },
+     "notes": [
+      {
+       "id": "greetings",
+       "title": {
+        "en": "Greetings in numbers"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Some number words are so well known that almost everyone can read them:\n\n- 4649 よろしく: よ (4) ろ (6) し (4) く (9). \"Nice to meet you, please be kind to me\": you see it in messages and on signs. Today it sounds a little retro and playful. In manga about delinquents you may see it written 夜露死苦, kanji chosen for their tough look; it is a joke spelling, never used in real messages.\n- 39 サンキュー: さん (3) きゅう (9), English \"thank you\".\n- 8181 バイバイ: ば (8) い (1), twice. Bye-bye."
+         },
+         "examples": [
+          {
+           "text": "4649って、「よろしく」って意味だよ。",
+           "reading": "yon roku yon kyū tte, \"yoroshiku\" tte imi da yo.",
+           "translation": {
+            "en": "4649 means yoroshiku, you know."
+           }
+          },
+          {
+           "text": "これからもよろしくお願いします。",
+           "reading": "kore kara mo yoroshiku onegai shimasu.",
+           "translation": {
+            "en": "I look forward to working with you from now on too."
+           }
+          },
+          {
+           "text": "メールの最後に、サンキューのつもりで39と書きました。",
+           "reading": "mēru no saigo ni, sankyū no tsumori de san kyū to kakimashita.",
+           "translation": {
+            "en": "I wrote 39 at the end of the mail to mean thank you."
+           }
+          },
+          {
+           "text": "子どもが手を振って「バイバイ」と言いました。",
+           "reading": "kodomo ga te o futte \"baibai\" to iimashita.",
+           "translation": {
+            "en": "The child waved and said bye-bye."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "More of the same kind:\n\n- 0840 おはよう: お (0) は (8) よ (4), and the last 0 stands for the long sound. Good morning.\n- 0833 おやすみ: お (0) や (8) す (3, from スリー) み (3). Good night.\n- 3341 さみしい: さ (3) み (3) し (4) い (1). I'm lonely. さみしい is a casual way to say さびしい; both are written 寂しい.\n- 1122 いい夫婦: いい (11) ふう (2) ふ (2). A good married couple.\n\nWords like these are 挨拶 (greetings) and feelings: short, warm and easy to send."
+         },
+         "examples": [
+          {
+           "text": "朝、友達に0840って送ったよ。",
+           "reading": "asa, tomodachi ni zero hachi yon zero tte okutta yo.",
+           "translation": {
+            "en": "In the morning I sent 0840 to my friend."
+           }
+          },
+          {
+           "text": "おやすみ。また明日ね。",
+           "reading": "oyasumi. mata ashita ne.",
+           "translation": {
+            "en": "Good night. See you tomorrow."
+           }
+          },
+          {
+           "text": "一人で留守番をするのは寂しいです。",
+           "reading": "hitori de rusuban o suru no wa sabishii desu.",
+           "translation": {
+            "en": "Staying home alone is lonely."
+           }
+          },
+          {
+           "text": "おはようは朝の挨拶です。",
+           "reading": "ohayō wa asa no aisatsu desu.",
+           "translation": {
+            "en": "Ohayō is a morning greeting."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How is 4649 read?"
+         },
+         "answer": {
+          "en": "よろしく"
+         },
+         "wrong": [
+          {
+           "en": "しろくろ"
+          },
+          {
+           "en": "よむよく"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Why can 39 mean thank you?"
+         },
+         "answer": {
+          "en": "さん + きゅう sounds like サンキュー"
+         },
+         "wrong": [
+          {
+           "en": "3 and 9 are lucky"
+          },
+          {
+           "en": "39 is the date of a holiday"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "0833 is a message for…"
+         },
+         "answer": {
+          "en": "the end of the day"
+         },
+         "wrong": [
+          {
+           "en": "the morning"
+          },
+          {
+           "en": "a birthday"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "4649って、どういう意味？ The って here means…"
+         },
+         "answer": {
+          "en": "as for, talking about"
+         },
+         "wrong": [
+          {
+           "en": "and"
+          },
+          {
+           "en": "because"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "luck",
+       "title": {
+        "en": "Lucky and unlucky numbers"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Wordplay also works against some numbers. 4 can be read し, like 死 (death), and 9 can be read く, like 苦 (suffering, as in 苦しい). So 4 and 9 are 忌み数, unlucky numbers, and many people avoid them: some hospitals and flats skip room numbers with a 4 in them (104, 204…), many people avoid giving a present in a set of four, and 49 (しく, read as 死苦) is the worst of all. This is one reason why people often say よん rather than し."
+         },
+         "examples": [
+          {
+           "text": "4は「死」と同じ音なので、縁起が悪いと言われます。",
+           "reading": "yon wa \"shi\" to onaji oto na node, engi ga warui to iwaremasu.",
+           "translation": {
+            "en": "4 has the same sound as death, so people say it's unlucky."
+           }
+          },
+          {
+           "text": "4と9は忌み数だと言われています。",
+           "reading": "yon to kyū wa imikazu da to iwarete imasu.",
+           "translation": {
+            "en": "4 and 9 are said to be unlucky numbers."
+           }
+          },
+          {
+           "text": "病院によっては、4のつく部屋番号がありません。",
+           "reading": "byōin ni yotte wa, yon no tsuku heya bangō ga arimasen.",
+           "translation": {
+            "en": "Some hospitals have no room numbers with a 4 in them."
+           }
+          },
+          {
+           "text": "贈り物では、四つのセットを避ける人が多いです。",
+           "reading": "okurimono de wa, yottsu no setto o sakeru hito ga ōi desu.",
+           "translation": {
+            "en": "Many people avoid sets of four as gifts."
+           }
+          },
+          {
+           "text": "9は「苦」に聞こえるので、不吉だと思う人もいます。",
+           "reading": "kyū wa \"ku\" ni kikoeru node, fukitsu da to omou hito mo imasu.",
+           "translation": {
+            "en": "9 sounds like suffering, so some people think it's ominous."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Other numbers are lucky. 8 (八) is called 末広がり, \"widening towards the end\", because the character opens out at the bottom like a fan: things will grow and get better. 7 is lucky too: think of the seven lucky gods (七福神), and lucky seven from English. Many people choose these numbers for a car or a phone. Like all superstitions, how much people care depends on the person: many don't mind at all."
+         },
+         "examples": [
+          {
+           "text": "八は末広がりで、縁起がいい数字です。",
+           "reading": "hachi wa suehirogari de, engi ga ii sūji desu.",
+           "translation": {
+            "en": "Eight widens towards the end, so it's a lucky number."
+           }
+          },
+          {
+           "text": "車の番号に、7や8を選ぶ人が多いです。",
+           "reading": "kuruma no bangō ni, nana ya hachi o erabu hito ga ōi desu.",
+           "translation": {
+            "en": "Many people choose 7 or 8 for their car number."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Why is 4 avoided?"
+         },
+         "answer": {
+          "en": "One reading, し, sounds like 死 (death)"
+         },
+         "wrong": [
+          {
+           "en": "It is hard to write"
+          },
+          {
+           "en": "It is an odd number"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does 末広がり say about 8?"
+         },
+         "answer": {
+          "en": "It opens out like a fan: things will grow"
+         },
+         "wrong": [
+          {
+           "en": "It looks like a snowman"
+          },
+          {
+           "en": "It sounds like the word for money"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "4649って、",
+        "「よろしく」って",
+        "意味だよ。"
+       ],
+       "reading": "yon roku yon kyū tte, \"yoroshiku\" tte imi da yo.",
+       "translation": {
+        "en": "4649 means yoroshiku, you know."
+       }
+      },
+      {
+       "tiles": [
+        "39は",
+        "「サンキュー」と",
+        "読めます。"
+       ],
+       "reading": "san kyū wa \"sankyū\" to yomemasu.",
+       "translation": {
+        "en": "39 can be read sankyū."
+       }
+      },
+      {
+       "tiles": [
+        "4は",
+        "縁起が",
+        "悪いと",
+        "言われます。"
+       ],
+       "reading": "yon wa engi ga warui to iwaremasu.",
+       "translation": {
+        "en": "People say 4 is unlucky."
+       }
+      },
+      {
+       "tiles": [
+        "八は",
+        "末広がりで、",
+        "縁起が",
+        "いい",
+        "数字です。"
+       ],
+       "reading": "hachi wa suehirogari de, engi ga ii sūji desu.",
+       "translation": {
+        "en": "Eight widens towards the end, so it's a lucky number."
+       }
+      },
+      {
+       "tiles": [
+        "贈り物では、",
+        "四つの",
+        "セットを",
+        "避ける人が",
+        "多いです。"
+       ],
+       "reading": "okurimono de wa, yottsu no setto o sakeru hito ga ōi desu.",
+       "translation": {
+        "en": "Many people avoid sets of four as gifts."
+       }
+      },
+      {
+       "tiles": [
+        "おはようは",
+        "朝の",
+        "挨拶です。"
+       ],
+       "reading": "ohayō wa asa no aisatsu desu.",
+       "translation": {
+        "en": "Ohayō is a morning greeting."
+       }
+      }
+     ],
+     "words": [
+      {
+       "word": "よろしく",
+       "key": "j:2846370"
+      },
+      "サンキュー",
+      "バイバイ",
+      "おはよう",
+      {
+       "word": "おやすみ",
+       "meaning": {
+        "en": "good night"
+       }
+      },
+      "寂しい",
+      "挨拶",
+      "意味",
+      "忌み数",
+      "縁起",
+      "縁起が悪い",
+      "不吉",
+      "末広がり",
+      "番号",
+      {
+       "word": "避ける",
+       "meaning": {
+        "en": "to avoid"
+       }
+      },
+      "死",
+      "苦"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "go-life",
+   "level": null,
+   "title": {
+    "en": "In everyday life"
+   },
+   "units": [
+    {
+     "id": "go-days",
+     "title": {
+      "en": "Days of the year from wordplay"
+     },
+     "grammar": [
+      "ja-grammar:n4-to-iu"
+     ],
+     "text": {
+      "title": "今日は何の日？（ラジオ）",
+      "body": "おはようございます。「今日は何の日」の時間です。今日は2月22日、猫の日です。2を「に」と読んで、ニャン、ニャン、ニャン。猫の鳴き声ですね。1987年に、猫が好きな人たちとペットフードの協会が作った記念日だそうです。\nちなみに、犬の日は11月1日。ワン、ワン、ワンです。みなさんは猫派ですか、犬派ですか。\n番組では、みなさんのお宅の猫の写真をお待ちしています。それでは、また明日。",
+      "translation": {
+       "en": "Good morning. It's time for \"What day is it today?\". Today is 22 February, Cat Day. Read 2 as ni, and you get nyan, nyan, nyan: a cat's miaow. It's said to be a day made in 1987 by cat lovers and the pet food association.\nBy the way, Dog Day is 1 November: wan, wan, wan. Are you a cat person or a dog person?\nWe look forward to photos of your cats at home. Until tomorrow, then."
+      }
+     },
+     "notes": [
+      {
+       "id": "animal-days",
+       "title": {
+        "en": "Couples, cats and dogs"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Japan has thousands of 記念日 (kinenbi), days set aside to celebrate or promote something. They are not public holidays (祝日): nobody gets the day off. Associations, companies and ministries set them up, and many are chosen by wordplay on the date: month and day are read together as one number.\n\nThe best known is 11月22日, いい夫婦の日 (Good Couples' Day): いい (11) ふうふ (22). A leisure research centre proposed it in 1988, and every year people talk about couples on that day."
+         },
+         "examples": [
+          {
+           "text": "11月22日は「いい夫婦の日」という記念日です。",
+           "reading": "jūichigatsu nijūninichi wa \"ii fūfu no hi\" to iu kinenbi desu.",
+           "translation": {
+            "en": "22 November is a day called Good Couples' Day."
+           }
+          },
+          {
+           "text": "記念日は祝日ではないので、学校は休みになりません。",
+           "reading": "kinenbi wa shukujitsu de wa nai node, gakkō wa yasumi ni narimasen.",
+           "translation": {
+            "en": "Commemorative days aren't public holidays, so schools don't close."
+           }
+          },
+          {
+           "text": "いい夫婦の日に、両親に花をあげました。",
+           "reading": "ii fūfu no hi ni, ryōshin ni hana o agemashita.",
+           "translation": {
+            "en": "On Good Couples' Day I gave my parents flowers."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Animals get days too, from the sounds they make. A cat says ニャン, which sounds like 2 (に), so 2月22日 is 猫の日 (Cat Day): ニャン・ニャン・ニャン. A committee of cat lovers set it up in 1987 with the pet food makers' association, after asking the public for ideas. A dog says ワン, English \"one\", so 11月1日 is 犬の日 (Dog Day): ワン・ワン・ワン, also from 1987."
+         },
+         "examples": [
+          {
+           "text": "猫の鳴き声は「ニャン」、犬は「ワン」です。",
+           "reading": "neko no nakigoe wa \"nyan\", inu wa \"wan\" desu.",
+           "translation": {
+            "en": "A cat's cry is nyan, a dog's is wan."
+           }
+          },
+          {
+           "text": "2月22日は猫の日です。",
+           "reading": "nigatsu nijūninichi wa neko no hi desu.",
+           "translation": {
+            "en": "22 February is Cat Day."
+           }
+          },
+          {
+           "text": "犬の日は、ワンワンワンで11月1日です。",
+           "reading": "inu no hi wa, wan wan wan de jūichigatsu tsuitachi desu.",
+           "translation": {
+            "en": "Dog Day is 1 November, from wan wan wan."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Is いい夫婦の日 a day off?"
+         },
+         "answer": {
+          "en": "No: it is a commemorative day, not a public holiday"
+         },
+         "wrong": [
+          {
+           "en": "Yes, for married people"
+          },
+          {
+           "en": "Yes, for everyone"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Why is Cat Day on 22 February?"
+         },
+         "answer": {
+          "en": "2 (に) sounds like a cat's ニャン"
+         },
+         "wrong": [
+          {
+           "en": "Cats were brought to Japan that day"
+          },
+          {
+           "en": "February is the month of the cat"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "「猫の日」という日 means…"
+         },
+         "answer": {
+          "en": "a day called Cat Day"
+         },
+         "wrong": [
+          {
+           "en": "a day like Cat Day"
+          },
+          {
+           "en": "a day after Cat Day"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "health-food",
+       "title": {
+        "en": "Noses, teeth and natto"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Doctors and dentists like wordplay days because they help people remember a health message:\n\n- 3月3日 耳の日 (Ear Day): み (3) み (3), the same day as ひな祭り, the Dolls' Festival. The ear doctors' society promotes it.\n- 8月7日 鼻の日 (Nose Day): は (8) な (7). Set up by the same society in 1961.\n- 11月8日 いい歯の日 (Good Teeth Day): いい (11) は (8). From the dental association, 1993.\n- 9月9日 救急の日 (Emergency Day): きゅう・きゅう. The health ministry set it up in 1982; many towns hold first-aid events."
+         },
+         "examples": [
+          {
+           "text": "3月3日は耳の日です。",
+           "reading": "sangatsu mikka wa mimi no hi desu.",
+           "translation": {
+            "en": "3 March is Ear Day."
+           }
+          },
+          {
+           "text": "8月7日は「はな」で鼻の日です。",
+           "reading": "hachigatsu nanoka wa \"hana\" de hana no hi desu.",
+           "translation": {
+            "en": "7 August is Nose Day, from ha-na."
+           }
+          },
+          {
+           "text": "いい歯の日に、歯医者で検診を受けました。",
+           "reading": "ii ha no hi ni, haisha de kenshin o ukemashita.",
+           "translation": {
+            "en": "On Good Teeth Day I had a check-up at the dentist."
+           }
+          },
+          {
+           "text": "救急の日に、町で応急手当の教室がありました。",
+           "reading": "kyūkyū no hi ni, machi de ōkyū teate no kyōshitsu ga arimashita.",
+           "translation": {
+            "en": "On Emergency Day there was a first-aid class in town."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Food makers love them as well:\n\n- 7月10日 納豆の日: なっ (7) とう (10). Natto makers in Kansai started it in 1981; since 1992 the national natto association has kept it all over Japan.\n- 8月31日 野菜の日: や (8) さ (3) い (1). Greengrocers and others set it up in 1983.\n- 肉の日: に (2) く (9). 2月9日, and the 29th of every month too: many supermarkets and yakiniku restaurants have meat sales on the 29th.\n\nWhen you see a date with a sale or a campaign, try reading it as a word."
+         },
+         "examples": [
+          {
+           "text": "7月10日は納豆の日なので、スーパーで納豆が安かったです。",
+           "reading": "shichigatsu tōka wa nattō no hi na node, sūpā de nattō ga yasukatta desu.",
+           "translation": {
+            "en": "10 July is Natto Day, so natto was cheap at the supermarket."
+           }
+          },
+          {
+           "text": "8月31日は野菜の日だから、サラダを作ろう。",
+           "reading": "hachigatsu sanjūichinichi wa yasai no hi da kara, sarada o tsukurō.",
+           "translation": {
+            "en": "31 August is Vegetable Day, so let's make a salad."
+           }
+          },
+          {
+           "text": "毎月29日は肉の日です。",
+           "reading": "maitsuki nijūkunichi wa niku no hi desu.",
+           "translation": {
+            "en": "The 29th of every month is Meat Day."
+           }
+          },
+          {
+           "text": "この記念日の由来を知っていますか。",
+           "reading": "kono kinenbi no yurai o shitte imasu ka.",
+           "translation": {
+            "en": "Do you know where this day comes from?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which day is 鼻の日 (Nose Day)?"
+         },
+         "answer": {
+          "en": "7 August"
+         },
+         "wrong": [
+          {
+           "en": "3 March"
+          },
+          {
+           "en": "8 November"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Why is 9月9日 救急の日?"
+         },
+         "answer": {
+          "en": "きゅう・きゅう sounds like 救急 (emergency)"
+         },
+         "wrong": [
+          {
+           "en": "Ambulances were invented that day"
+          },
+          {
+           "en": "9 is a lucky number"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Why do many supermarkets have a meat sale on the 29th?"
+         },
+         "answer": {
+          "en": "に (2) く (9) sounds like 肉"
+         },
+         "wrong": [
+          {
+           "en": "It is payday"
+          },
+          {
+           "en": "The 29th is a public holiday"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "11月22日は",
+        "「いい夫婦の日」という",
+        "記念日です。"
+       ],
+       "reading": "jūichigatsu nijūninichi wa \"ii fūfu no hi\" to iu kinenbi desu.",
+       "translation": {
+        "en": "22 November is a day called Good Couples' Day."
+       }
+      },
+      {
+       "tiles": [
+        "2月22日は",
+        "猫の日です。"
+       ],
+       "reading": "nigatsu nijūninichi wa neko no hi desu.",
+       "translation": {
+        "en": "22 February is Cat Day."
+       }
+      },
+      {
+       "tiles": [
+        "毎月",
+        "29日は",
+        "肉の日です。"
+       ],
+       "reading": "maitsuki nijūkunichi wa niku no hi desu.",
+       "translation": {
+        "en": "The 29th of every month is Meat Day."
+       }
+      },
+      {
+       "tiles": [
+        "記念日は",
+        "祝日では",
+        "ありません。"
+       ],
+       "reading": "kinenbi wa shukujitsu de wa arimasen.",
+       "translation": {
+        "en": "A commemorative day is not a public holiday."
+       }
+      },
+      {
+       "tiles": [
+        "8月7日は",
+        "鼻の日です。"
+       ],
+       "reading": "hachigatsu nanoka wa hana no hi desu.",
+       "translation": {
+        "en": "7 August is Nose Day."
+       }
+      },
+      {
+       "tiles": [
+        "この",
+        "記念日の",
+        "由来を",
+        "知っていますか。"
+       ],
+       "reading": "kono kinenbi no yurai o shitte imasu ka.",
+       "translation": {
+        "en": "Do you know where this day comes from?"
+       }
+      }
+     ],
+     "words": [
+      "記念日",
+      "祝日",
+      "夫婦",
+      "猫",
+      "犬",
+      "鳴き声",
+      "耳",
+      "鼻",
+      "歯",
+      "救急",
+      "納豆",
+      "野菜",
+      {
+       "word": "肉",
+       "meaning": {
+        "en": "meat"
+       }
+      },
+      "毎月",
+      "由来",
+      "協会"
+     ]
+    },
+    {
+     "id": "go-phone",
+     "title": {
+      "en": "Phone numbers, shop ads and prices"
+     },
+     "grammar": [
+      "ja-grammar:n4-you-ni-purpose"
+     ],
+     "text": {
+      "title": "新しい店の電話番号",
+      "body": "妻：お店の電話番号、どれにする？\n夫：パン屋だから、8で「パ」、2で…「ン」は無理か。うーん、難しいな。\n妻：じゃあ、「よいパン」で4182は？　よ、い、パ、ン。\n夫：最後の2は「に」だよ。それに、4182は歯医者さんの「よい歯に」と同じだよ。\n妻：細かいことはいいの。語呂合わせは、覚えやすければいいんだから。\n夫：そうか。お客さんが覚えやすいように、看板にも大きく書こう。\n妻：値段は全部、298円とか198円にする？\n夫：それは語呂合わせじゃなくて、安く見せるためだよ。",
+      "translation": {
+       "en": "Wife: Which phone number shall we take for the shop?\nHusband: It's a bakery, so 8 for pa and 2 for n… no, that won't work. Hmm, it's hard.\nWife: Then what about 4182 for yoi pan, good bread? Yo, i, pa, n.\nHusband: The last 2 is ni, though. And 4182 is the same as the dentist's yoi ha ni.\nWife: Never mind the details. A pun only has to be easy to remember.\nHusband: True. Let's write it big on the sign too, so that customers remember it.\nWife: Shall we make all the prices 298 yen or 198 yen?\nHusband: That's not wordplay, that's to make things look cheap."
+      }
+     },
+     "notes": [
+      {
+       "id": "numbers-ads",
+       "title": {
+        "en": "A number you can't forget"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "A Japanese phone number ends in four digits (下四桁, shimo yonketa), and a business can often ask for a particular one. Shops and clinics pick four digits that spell what they do, so that customers remember the number from an ad or a sign. The first two numbers below are invented examples:\n\n- a dentist ending in 4182: よ (4) い (1) は (8) に (2), よい歯に (\"for good teeth\");\n- a flower shop ending in 8783: は (8) な (7) や (8) さん (3), 花屋さん;\n- a removal firm using 0123, which just counts up: zero, one, two, three, easy to remember."
+         },
+         "examples": [
+          {
+           "text": "覚えやすいように、電話番号を語呂合わせにしました。",
+           "reading": "oboeyasui yō ni, denwa bangō o goroawase ni shimashita.",
+           "translation": {
+            "en": "We made our phone number a pun so that it's easy to remember."
+           }
+          },
+          {
+           "text": "この歯医者の番号は4182、「よい歯に」です。",
+           "reading": "kono haisha no bangō wa yon ichi hachi ni, \"yoi ha ni\" desu.",
+           "translation": {
+            "en": "This dentist's number is 4182: yoi ha ni, for good teeth."
+           }
+          },
+          {
+           "text": "駅前の花屋さんの電話番号は8783です。",
+           "reading": "ekimae no hanaya-san no denwa bangō wa hachi nana hachi san desu.",
+           "translation": {
+            "en": "The number of the flower shop in front of the station is 8783."
+           }
+          },
+          {
+           "text": "引っ越しの広告で、0123という番号を見ました。",
+           "reading": "hikkoshi no kōkoku de, zero ichi ni san to iu bangō o mimashita.",
+           "translation": {
+            "en": "I saw the number 0123 in a removal ad."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "You meet these numbers on shop signs (看板), on flyers in the letterbox and in TV ads. A good number makes a strong impression (印象) and works as free advertising (宣伝): people remember it without writing it down. Read the last four digits of an ad aloud and the shop often tells you what it sells."
+         },
+         "examples": [
+          {
+           "text": "看板の番号を見ただけで、何の店か分かりました。",
+           "reading": "kanban no bangō o mita dake de, nan no mise ka wakarimashita.",
+           "translation": {
+            "en": "Just from the number on the sign, I knew what kind of shop it was."
+           }
+          },
+          {
+           "text": "いい番号は、お金をかけない宣伝になります。",
+           "reading": "ii bangō wa, okane o kakenai senden ni narimasu.",
+           "translation": {
+            "en": "A good number is advertising that costs nothing."
+           }
+          },
+          {
+           "text": "語呂合わせの番号は印象に残ります。",
+           "reading": "goroawase no bangō wa inshō ni nokorimasu.",
+           "translation": {
+            "en": "A pun number stays in your mind."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "A dentist's number ends in 4182. What does it say?"
+         },
+         "answer": {
+          "en": "よい歯に (for good teeth)"
+         },
+         "wrong": [
+          {
+           "en": "よい花 (good flowers)"
+          },
+          {
+           "en": "いい夫婦 (a good couple)"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Why do shops choose pun numbers?"
+         },
+         "answer": {
+          "en": "So customers remember them easily"
+         },
+         "wrong": [
+          {
+           "en": "Because they are cheaper"
+          },
+          {
+           "en": "Because the law asks for it"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "覚えやすいように means…"
+         },
+         "answer": {
+          "en": "so that it's easy to remember"
+         },
+         "wrong": [
+          {
+           "en": "because it's easy to remember"
+          },
+          {
+           "en": "although it's easy to remember"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "prices-plates",
+       "title": {
+        "en": "Prices and car plates"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Prices like 298円 or 1,980円 are everywhere in Japanese shops. This is not wordplay: it is the same habit as 2.99 in other countries, though Japan likes 8 more than 9 at the end, perhaps because 8 is the lucky 末広がり number. A price just under a round number looks cheaper (298 yen \"isn't 300 yet\"). So don't try to read every price as a word; 8 and 80 at the end of a price are mostly a price habit."
+         },
+         "examples": [
+          {
+           "text": "このお弁当は298円です。",
+           "reading": "kono obentō wa nihyaku kyūjū hachi en desu.",
+           "translation": {
+            "en": "This boxed lunch is 298 yen."
+           }
+          },
+          {
+           "text": "1980円の値段は、2000円より安く見えます。",
+           "reading": "sen kyūhyaku hachijū en no nedan wa, nisen en yori yasuku miemasu.",
+           "translation": {
+            "en": "A price of 1,980 yen looks cheaper than 2,000 yen."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Car number plates (ナンバープレート) are another place for wordplay. For a fee, drivers can choose the four digits on their plate. Popular choices include 1122 (いい夫婦), 2525 (にこにこ, smiling) and lucky 8 and 7. The most popular numbers, such as 1, 7, 8 and 8888, are drawn by lottery (抽選) everywhere, because so many people want them, and in some regions numbers like 1122 and 2525 are too. Each digit of a number is one 桁 (keta), so a plate has a four-digit number."
+         },
+         "examples": [
+          {
+           "text": "父は車のナンバープレートを1122にしました。",
+           "reading": "chichi wa kuruma no nanbā purēto o ichi ichi ni ni ni shimashita.",
+           "translation": {
+            "en": "My father chose 1122 for his car's number plate."
+           }
+          },
+          {
+           "text": "2525は「にこにこ」と読めるので人気です。",
+           "reading": "ni go ni go wa \"nikoniko\" to yomeru node ninki desu.",
+           "translation": {
+            "en": "2525 is popular because it can be read nikoniko."
+           }
+          },
+          {
+           "text": "人気の番号は抽選になります。",
+           "reading": "ninki no bangō wa chūsen ni narimasu.",
+           "translation": {
+            "en": "Popular numbers go to a lottery."
+           }
+          },
+          {
+           "text": "ナンバーは四桁の数字です。",
+           "reading": "nanbā wa yonketa no sūji desu.",
+           "translation": {
+            "en": "A plate number has four digits."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Why do many prices end in 8 or 80, like 298円?"
+         },
+         "answer": {
+          "en": "It looks cheaper than the round number"
+         },
+         "wrong": [
+          {
+           "en": "8 sounds like a word for cheap"
+          },
+          {
+           "en": "Prices must end in 8 by law"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does a car plate 2525 say?"
+         },
+         "answer": {
+          "en": "にこにこ (smiling)"
+         },
+         "wrong": [
+          {
+           "en": "ふじふじ (Mount Fuji)"
+          },
+          {
+           "en": "にくにく (meat)"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How are the most popular plate numbers given out?"
+         },
+         "answer": {
+          "en": "By lottery"
+         },
+         "wrong": [
+          {
+           "en": "By age"
+          },
+          {
+           "en": "To the first person"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "覚えやすいように、",
+        "電話番号を",
+        "語呂合わせに",
+        "しました。"
+       ],
+       "reading": "oboeyasui yō ni, denwa bangō o goroawase ni shimashita.",
+       "translation": {
+        "en": "We made our phone number a pun so that it's easy to remember."
+       }
+      },
+      {
+       "tiles": [
+        "語呂合わせの",
+        "番号は",
+        "印象に",
+        "残ります。"
+       ],
+       "reading": "goroawase no bangō wa inshō ni nokorimasu.",
+       "translation": {
+        "en": "A pun number stays in your mind."
+       }
+      },
+      {
+       "tiles": [
+        "このお弁当は",
+        "298円です。"
+       ],
+       "reading": "kono obentō wa nihyaku kyūjū hachi en desu.",
+       "translation": {
+        "en": "This boxed lunch is 298 yen."
+       }
+      },
+      {
+       "tiles": [
+        "人気の",
+        "番号は",
+        "抽選に",
+        "なります。"
+       ],
+       "reading": "ninki no bangō wa chūsen ni narimasu.",
+       "translation": {
+        "en": "Popular numbers go to a lottery."
+       }
+      },
+      {
+       "tiles": [
+        "看板の",
+        "番号を",
+        "見ただけで",
+        "分かりました。"
+       ],
+       "reading": "kanban no bangō o mita dake de wakarimashita.",
+       "translation": {
+        "en": "Just from the number on the sign, I knew."
+       }
+      },
+      {
+       "tiles": [
+        "2525は",
+        "「にこにこ」と",
+        "読めます。"
+       ],
+       "reading": "ni go ni go wa \"nikoniko\" to yomemasu.",
+       "translation": {
+        "en": "2525 can be read nikoniko."
+       }
+      }
+     ],
+     "words": [
+      "電話番号",
+      "歯医者",
+      "花屋",
+      "引っ越し",
+      "広告",
+      "看板",
+      "宣伝",
+      "印象",
+      "値段",
+      "ナンバープレート",
+      "抽選",
+      {
+       "word": "桁",
+       "meaning": {
+        "en": "digit (of a number)"
+       }
+      },
+      "人気"
+     ]
+    },
+    {
+     "id": "go-pager",
+     "title": {
+      "en": "Pager messages: a bit of history"
+     },
+     "grammar": [
+      "ja-grammar:n4-sou-hearsay"
+     ],
+     "text": {
+      "title": "母のポケベル",
+      "body": "母が古い箱から小さい機械を出してきた。「これ、ポケベル。お母さんが高校生のとき、みんな持ってたのよ」。画面には数字しか出ないので、友達と数字の暗号でやりとりしたそうだ。\n「0840はおはよう、724106はなにしてる。公衆電話に並んで、一生懸命ボタンを押したの」。\n「じゃあ、14106は？」と聞くと、母は少し赤くなって「愛してる」と答えた。お父さんに送ったのかと聞いたら、「それは秘密」だって。",
+      "translation": {
+       "en": "My mother brought out a small device from an old box. \"This is a pager. When I was in high school, everyone had one.\" Only numbers appeared on the screen, so she says she and her friends talked in number codes.\n\"0840 is good morning, 724106 is what are you doing. We queued at public phones and pressed the buttons for all we were worth.\"\nWhen I asked, \"So what's 14106?\", my mother went a little red and answered, \"I love you.\" When I asked if she'd sent it to Dad, she said, \"That's a secret.\""
+      }
+     },
+     "notes": [
+      {
+       "id": "pager",
+       "title": {
+        "en": "When messages were only numbers"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Before mobile phones were cheap enough for everyone, there was the ポケベル (pokeberu, from \"pocket bell\"), a small pager. The first ones (1968) could only beep; from 1987 they could show numbers, and that is when number messages began. Someone called it, often from a public phone (公衆電話), and typed numbers on the keypad; the numbers appeared on the pager's little screen (画面). At first it was used for work, but in the 1990s it became a craze among high school girls (女子高生) and young people: in the peak years, around the middle of the decade, there were more than ten million contracts."
+         },
+         "examples": [
+          {
+           "text": "昔は公衆電話からポケベルにメッセージを送ったそうです。",
+           "reading": "mukashi wa kōshū denwa kara pokeberu ni messēji o okutta sō desu.",
+           "translation": {
+            "en": "I hear people used to send messages to pagers from public phones."
+           }
+          },
+          {
+           "text": "当時、ポケベルは女子高生の間で流行しました。",
+           "reading": "tōji, pokeberu wa joshikōsei no aida de ryūkō shimashita.",
+           "translation": {
+            "en": "At the time, pagers were all the rage among high school girls."
+           }
+          },
+          {
+           "text": "画面には数字しか出ませんでした。",
+           "reading": "gamen ni wa sūji shika demasen deshita.",
+           "translation": {
+            "en": "Only numbers appeared on the screen."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Later pagers could show kana, and soon mobile phones (携帯電話) with mail took over. The last pager service in Japan ended in September 2019. For people who were young in the nineties, the number messages are a fond memory: ask a parent's generation (世代) and they may still know a few by heart."
+         },
+         "examples": [
+          {
+           "text": "携帯電話が広まって、ポケベルは使われなくなりました。",
+           "reading": "keitai denwa ga hiromatte, pokeberu wa tsukawarenaku narimashita.",
+           "translation": {
+            "en": "Mobile phones spread, and pagers stopped being used."
+           }
+          },
+          {
+           "text": "母の世代にとって、ポケベルは懐かしいものだそうです。",
+           "reading": "haha no sedai ni totte, pokeberu wa natsukashii mono da sō desu.",
+           "translation": {
+            "en": "I hear my mother's generation feels nostalgic about pagers."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What could pagers show from 1987, before kana came in?"
+         },
+         "answer": {
+          "en": "Only numbers"
+         },
+         "wrong": [
+          {
+           "en": "Photos"
+          },
+          {
+           "en": "Long mails in kanji"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Who made pagers a craze in the 1990s?"
+         },
+         "answer": {
+          "en": "High school girls and young people"
+         },
+         "wrong": [
+          {
+           "en": "Only doctors"
+          },
+          {
+           "en": "Retired people"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "送ったそうです means…"
+         },
+         "answer": {
+          "en": "I hear they sent"
+         },
+         "wrong": [
+          {
+           "en": "they seem about to send"
+          },
+          {
+           "en": "they want to send"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "codes",
+       "title": {
+        "en": "Reading pager codes"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Pager codes use the same readings as all wordplay, plus two extras: 10 can be て (from テン) and 1 can be あい (the letter I looks like 1).\n\n- 14106 愛してる: あい (1) し (4) て (10) る (6). I love you.\n- 724106 なにしてる: な (7) に (2) し (4) て (10) る (6). What are you doing?\n- 0906 遅れる: お (0) く (9) れ (0, from れい) る (6). I'll be late.\n\nSix can be る here because ろく is shortened and changed a little: close enough."
+         },
+         "examples": [
+          {
+           "text": "14106は「愛してる」という意味です。",
+           "reading": "ichi yon ichi zero roku wa \"aishiteru\" to iu imi desu.",
+           "translation": {
+            "en": "14106 means I love you."
+           }
+          },
+          {
+           "text": "恋人に「724106」と送りました。",
+           "reading": "koibito ni \"nana ni yon ichi zero roku\" to okurimashita.",
+           "translation": {
+            "en": "I sent 724106 to my sweetheart."
+           }
+          },
+          {
+           "text": "0906は「遅れる」の暗号です。",
+           "reading": "zero kyū zero roku wa \"okureru\" no angō desu.",
+           "translation": {
+            "en": "0906 is the code for I'll be late."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Reading a code is like solving a small puzzle: split the digits, try each reading, and say the result aloud. Many codes had more than one reading, and friends made up their own."
+         },
+         "examples": [
+          {
+           "text": "この暗号、どう読むか分かる？",
+           "reading": "kono angō, dō yomu ka wakaru?",
+           "translation": {
+            "en": "Can you tell how to read this code?"
+           }
+          },
+          {
+           "text": "10は「テン」の「て」と読むこともあります。",
+           "reading": "jū wa \"ten\" no \"te\" to yomu koto mo arimasu.",
+           "translation": {
+            "en": "10 is sometimes read te, from ten."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How is 14106 read?"
+         },
+         "answer": {
+          "en": "あいしてる"
+         },
+         "wrong": [
+          {
+           "en": "いしいれる"
+          },
+          {
+           "en": "ひとよひとむ"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "In pager codes, 10 can be…"
+         },
+         "answer": {
+          "en": "て (from テン)"
+         },
+         "wrong": [
+          {
+           "en": "む"
+          },
+          {
+           "en": "や"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does 0906 tell your friend?"
+         },
+         "answer": {
+          "en": "I'll be late"
+         },
+         "wrong": [
+          {
+           "en": "Good morning"
+          },
+          {
+           "en": "Thank you"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "昔は",
+        "ポケベルで",
+        "メッセージを",
+        "送ったそうです。"
+       ],
+       "reading": "mukashi wa pokeberu de messēji o okutta sō desu.",
+       "translation": {
+        "en": "I hear people used to send messages by pager."
+       }
+      },
+      {
+       "tiles": [
+        "14106は",
+        "「愛してる」という",
+        "意味です。"
+       ],
+       "reading": "ichi yon ichi zero roku wa \"aishiteru\" to iu imi desu.",
+       "translation": {
+        "en": "14106 means I love you."
+       }
+      },
+      {
+       "tiles": [
+        "画面には",
+        "数字しか",
+        "出ませんでした。"
+       ],
+       "reading": "gamen ni wa sūji shika demasen deshita.",
+       "translation": {
+        "en": "Only numbers appeared on the screen."
+       }
+      },
+      {
+       "tiles": [
+        "母の",
+        "世代にとって、",
+        "ポケベルは",
+        "懐かしい",
+        "ものだそうです。"
+       ],
+       "reading": "haha no sedai ni totte, pokeberu wa natsukashii mono da sō desu.",
+       "translation": {
+        "en": "I hear my mother's generation feels nostalgic about pagers."
+       }
+      },
+      {
+       "tiles": [
+        "0906は",
+        "「遅れる」の",
+        "暗号です。"
+       ],
+       "reading": "zero kyū zero roku wa \"okureru\" no angō desu.",
+       "translation": {
+        "en": "0906 is the code for I'll be late."
+       }
+      }
+     ],
+     "words": [
+      "ポケベル",
+      "公衆電話",
+      "画面",
+      "女子高生",
+      "当時",
+      "流行",
+      "携帯電話",
+      "広まる",
+      "世代",
+      "懐かしい",
+      "恋人",
+      "暗号",
+      "遅れる",
+      "愛する"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "go-memo",
+   "level": null,
+   "title": {
+    "en": "Memorising"
+   },
+   "units": [
+    {
+     "id": "go-history",
+     "title": {
+      "en": "History dates"
+     },
+     "grammar": [
+      "ja-grammar:n4-passive"
+     ],
+     "text": {
+      "title": "父と娘の歴史の勉強",
+      "body": "娘：お父さん、鎌倉幕府って何年にできたか知ってる？\n父：もちろん。いい国つくろう鎌倉幕府、1192年だよ。\n娘：ブー。今の教科書だと、1185年が多いよ。「いい箱つくろう」って習ったよ。\n父：えっ、いつ変わったんだ？　お父さんは試験に1192と書いて、丸をもらったのに。\n娘：その年に守護と地頭が置かれて、全国に力が広がったから、そこを始まりと考える人が多いんだって。\n父：なるほど。じゃあ、鳴くよウグイス平安京は？\n娘：それは今も794年。安心して。",
+      "translation": {
+       "en": "Daughter: Dad, do you know what year the Kamakura shogunate began?\nFather: Of course. Ii kuni tsukurō Kamakura bakufu: 1192.\nDaughter: Wrong! Most textbooks now say 1185. We learned ii hako tsukurō.\nFather: What? When did that change? I wrote 1192 in an exam and got it marked right.\nDaughter: That year military governors and estate stewards were appointed and his power spread over the whole country, so they say many people think of that as the start.\nFather: I see. Then what about nakuyo uguisu Heian-kyō?\nDaughter: That's still 794. Don't worry."
+      }
+     },
+     "notes": [
+      {
+       "id": "capitals",
+       "title": {
+        "en": "Capitals, guns and a faith from abroad"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Japanese pupils learn history dates (in 西暦, the Western calendar) with sentences that hide the number. Almost every pupil knows these:\n\n- 794 鳴くよウグイス平安京 (nakuyo uguisu Heian-kyō): な (7) く (9) よ (4). \"The bush warbler sings: Heian-kyō!\" In 794 the capital (都) was moved to Heian-kyō, today's Kyoto.\n- 710 なんと素敵な平城京: な (7) と (10), with a free ん in between: \"What a lovely Heijō-kyō!\" In 710 the capital was moved to Heijō-kyō in Nara. Some say 立派な or 見事な in place of 素敵な; the number is the same."
+         },
+         "examples": [
+          {
+           "text": "794年に都が平安京に移されました。",
+           "reading": "nanahyaku kyūjū yonen ni miyako ga heiankyō ni utsusaremashita.",
+           "translation": {
+            "en": "In 794 the capital was moved to Heian-kyō."
+           }
+          },
+          {
+           "text": "年は西暦で覚えます。",
+           "reading": "toshi wa seireki de oboemasu.",
+           "translation": {
+            "en": "You learn the years in the Western calendar."
+           }
+          },
+          {
+           "text": "鳴くよウグイス、平安京。",
+           "reading": "nakuyo uguisu, heiankyō.",
+           "translation": {
+            "en": "The bush warbler sings: Heian-kyō."
+           }
+          },
+          {
+           "text": "なんと素敵な平城京。",
+           "reading": "nanto suteki na heijōkyō.",
+           "translation": {
+            "en": "What a lovely Heijō-kyō."
+           }
+          },
+          {
+           "text": "歴史の年は、語呂合わせで暗記すると楽です。",
+           "reading": "rekishi no toshi wa, goroawase de anki suru to raku desu.",
+           "translation": {
+            "en": "History dates are easy to memorise with wordplay."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Two more from the sixteenth century, both starting with 以後 (igo, \"from then on\"): い (1) ご (5).\n\n- 1543 鉄砲伝来 (the arrival of guns): 以後よさんか、鉄砲伝来, い (1) ご (5) よ (4) さん (3). Portuguese travellers brought guns to the island of Tanegashima. Many books read よさん as 予算 (budget), as in 以後予算なくなる鉄砲伝来, \"from then on the budget runs out\": guns cost money. The rest of the line differs from book to book; 以後よさん is the part everyone keeps.\n- 1549 キリスト教伝来 (the arrival of Christianity): 以後よく広まるキリスト教, い (1) ご (5) よ (4) く (9): \"from then on, Christianity spread well\"."
+         },
+         "examples": [
+          {
+           "text": "1543年に、鉄砲が日本に伝えられました。",
+           "reading": "sen gohyaku yonjū sannen ni, teppō ga nihon ni tsutaeraremashita.",
+           "translation": {
+            "en": "In 1543 guns were brought to Japan."
+           }
+          },
+          {
+           "text": "鉄砲伝来は「以後よさん」で覚えます。",
+           "reading": "teppō denrai wa \"igo yosan\" de oboemasu.",
+           "translation": {
+            "en": "You remember the arrival of guns with igo yosan."
+           }
+          },
+          {
+           "text": "以後よく広まるキリスト教。",
+           "reading": "igo yoku hiromaru kirisutokyō.",
+           "translation": {
+            "en": "From then on, Christianity spread well."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What does 鳴くよウグイス平安京 help you remember?"
+         },
+         "answer": {
+          "en": "794, the move of the capital to Heian-kyō"
+         },
+         "wrong": [
+          {
+           "en": "710, the move to Nara"
+          },
+          {
+           "en": "1543, the arrival of guns"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "In 1549 (以後よく), what came to Japan?"
+         },
+         "answer": {
+          "en": "Christianity"
+         },
+         "wrong": [
+          {
+           "en": "Guns"
+          },
+          {
+           "en": "A new capital"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "都が移されました means…"
+         },
+         "answer": {
+          "en": "the capital was moved"
+         },
+         "wrong": [
+          {
+           "en": "the capital moved away by itself"
+          },
+          {
+           "en": "they will move the capital"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "kamakura",
+       "title": {
+        "en": "1192 or 1185? When a date changes"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "For decades every pupil learned いい国つくろう鎌倉幕府, \"let's build a good country, Kamakura shogunate\": いい (11) く (9) に (2), 1192. That year Minamoto no Yoritomo was made 征夷大将軍, the shogun, and the Kamakura shogunate (鎌倉幕府) was said to begin.\n\nHistorians now see the shogunate as built step by step. In 1185 Yoritomo won the right to place his own men as 守護 (military governors) in the provinces and 地頭 (estate stewards) on the estates, which gave him power over the whole country. Many see this as the real start. It is also the year the rival Taira clan (平家) was destroyed at Dan-no-ura (壇ノ浦)."
+         },
+         "examples": [
+          {
+           "text": "いい国つくろう鎌倉幕府。",
+           "reading": "ii kuni tsukurō kamakura bakufu.",
+           "translation": {
+            "en": "Let's build a good country, Kamakura shogunate."
+           }
+          },
+          {
+           "text": "1192年に、源頼朝は将軍になりました。",
+           "reading": "sen hyaku kyūjū ninen ni, minamoto no yoritomo wa shōgun ni narimashita.",
+           "translation": {
+            "en": "In 1192 Minamoto no Yoritomo became shogun."
+           }
+          },
+          {
+           "text": "1185年に、守護と地頭が置かれました。",
+           "reading": "sen hyaku hachijū gonen ni, shugo to jitō ga okaremashita.",
+           "translation": {
+            "en": "In 1185 military governors and estate stewards were appointed."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "So today many textbooks (教科書) give 1185, and present the beginning as a process rather than one year. Pupils got a new sentence: いい箱つくろう鎌倉幕府, いい (11) は (8) こ (5), \"let's build a good box\". Parents who learned 1192 are often surprised. The lesson: a mnemonic keeps a number, not the truth, and the history behind it can change as research goes on. Other theories (説) even start earlier."
+         },
+         "examples": [
+          {
+           "text": "今の教科書では、鎌倉幕府の始まりを1185年とするものが多いです。",
+           "reading": "ima no kyōkasho de wa, kamakura bakufu no hajimari o sen hyaku hachijū gonen to suru mono ga ōi desu.",
+           "translation": {
+            "en": "Many of today's textbooks put the start of the Kamakura shogunate in 1185."
+           }
+          },
+          {
+           "text": "鎌倉幕府の始まりには、いくつもの説があります。",
+           "reading": "kamakura bakufu no hajimari ni wa, ikutsu mo no setsu ga arimasu.",
+           "translation": {
+            "en": "There are several theories about when the Kamakura shogunate began."
+           }
+          },
+          {
+           "text": "いい箱つくろう鎌倉幕府。",
+           "reading": "ii hako tsukurō kamakura bakufu.",
+           "translation": {
+            "en": "Let's build a good box, Kamakura shogunate."
+           }
+          },
+          {
+           "text": "父は「いい国」で覚えたので、試験の答えが違うと驚いていました。",
+           "reading": "chichi wa \"ii kuni\" de oboeta node, shiken no kotae ga chigau to odoroite imashita.",
+           "translation": {
+            "en": "My father learned it as ii kuni, so he was surprised the exam answer is different."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What happened in 1192?"
+         },
+         "answer": {
+          "en": "Yoritomo was made shogun"
+         },
+         "wrong": [
+          {
+           "en": "Guns arrived"
+          },
+          {
+           "en": "The capital moved to Kyoto"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Why do many textbooks now give 1185?"
+         },
+         "answer": {
+          "en": "Yoritomo then gained power over the whole country through governors and stewards"
+         },
+         "wrong": [
+          {
+           "en": "The old sentence was too hard"
+          },
+          {
+           "en": "1192 was a printing error"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How does いい箱つくろう encode 1185?"
+         },
+         "answer": {
+          "en": "いい (11) は (8) こ (5)"
+         },
+         "wrong": [
+          {
+           "en": "い (1) は (8) こ (5) つ (2)"
+          },
+          {
+           "en": "いい (11) は (8) こ (9)"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "794年に",
+        "都が",
+        "平安京に",
+        "移されました。"
+       ],
+       "reading": "nanahyaku kyūjū yonen ni miyako ga heiankyō ni utsusaremashita.",
+       "translation": {
+        "en": "In 794 the capital was moved to Heian-kyō."
+       }
+      },
+      {
+       "tiles": [
+        "鳴くよ",
+        "ウグイス、",
+        "平安京。"
+       ],
+       "reading": "nakuyo uguisu, heiankyō.",
+       "translation": {
+        "en": "The bush warbler sings: Heian-kyō."
+       }
+      },
+      {
+       "tiles": [
+        "鉄砲が",
+        "日本に",
+        "伝えられました。"
+       ],
+       "reading": "teppō ga nihon ni tsutaeraremashita.",
+       "translation": {
+        "en": "Guns were brought to Japan."
+       }
+      },
+      {
+       "tiles": [
+        "いい国",
+        "つくろう",
+        "鎌倉幕府。"
+       ],
+       "reading": "ii kuni tsukurō kamakura bakufu.",
+       "translation": {
+        "en": "Let's build a good country, Kamakura shogunate."
+       }
+      },
+      {
+       "tiles": [
+        "守護と",
+        "地頭が",
+        "置かれました。"
+       ],
+       "reading": "shugo to jitō ga okaremashita.",
+       "translation": {
+        "en": "Military governors and estate stewards were appointed."
+       }
+      },
+      {
+       "tiles": [
+        "歴史の",
+        "年は",
+        "語呂合わせで",
+        "暗記します。"
+       ],
+       "reading": "rekishi no toshi wa goroawase de anki shimasu.",
+       "translation": {
+        "en": "You memorise history dates with wordplay."
+       }
+      }
+     ],
+     "words": [
+      "歴史",
+      "西暦",
+      "暗記",
+      "都",
+      "平城京",
+      "平安京",
+      "ウグイス",
+      "素敵",
+      "鉄砲",
+      "伝来",
+      "キリスト教",
+      "鎌倉幕府",
+      {
+       "word": "将軍",
+       "meaning": {
+        "en": "shogun"
+       }
+      },
+      {
+       "word": "守護",
+       "meaning": {
+        "en": "shugo (military governor)"
+       }
+      },
+      {
+       "word": "地頭",
+       "key": "j:1421390",
+       "meaning": {
+        "en": "jitō (estate steward)"
+       }
+      },
+      "教科書",
+      "説",
+      "試験"
+     ]
+    },
+    {
+     "id": "go-math",
+     "title": {
+      "en": "Maths and science"
+     },
+     "grammar": [
+      "ja-grammar:n4-yasui-nikui"
+     ],
+     "text": {
+      "title": "テストの前の日",
+      "body": "明日は数学のテストだ。ルート2とルート3の語呂合わせを、小学生の弟の前で言ってみた。「一夜一夜に人見頃、人並みにおごれや」。弟は「何それ、変なの」と笑ったが、もう一度言うと、弟も覚えてしまった。\n円周率も「産医師異国に向こう」で3.14159265まで言える。数字だけでは覚えにくいのに、お医者さんが外国へ行く絵を思い浮かべると、すぐ出てくる。\nあさっては化学。今夜は、水兵リーベ僕の船の続きを練習しよう。",
+      "translation": {
+       "en": "Tomorrow is the maths test. I tried saying the mnemonics for the square roots of 2 and 3 in front of my little brother, who is in primary school: \"Hitoyo hitoyo ni hitomigoro, hitonami ni ogoreya.\" He laughed and said, \"What's that, it's weird,\" but when I said it once more, he had learned it too.\nI can say pi up to 3.14159265 with san'ishi ikoku ni mukō. Numbers alone are hard to remember, but when I picture a doctor going abroad, they come out at once.\nThe day after tomorrow is chemistry. Tonight I'll practise the rest of suihei rībe boku no fune."
+      }
+     },
+     "notes": [
+      {
+       "id": "roots-pi",
+       "title": {
+        "en": "Square roots and pi"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "In maths (数学) class, pupils remember long numbers with sentences that make a little picture. The best known are for square roots (平方根); the decimal point (小数点) is skipped.\n\n- √2 = 1.41421356: 一夜一夜に人見頃 (hitoyo hitoyo ni hitomigoro), ひと (1) よ (4) ひと (1) よ (4) に (2) ひと (1) み (3) ご (5) ろ (6). \"Night after night, people are at their best to see.\"\n- √3 = 1.7320508: 人並みにおごれや (hitonami ni ogoreya), ひと (1) な (7) み (3) に (2) お (0) ご (5) れ (0) や (8). \"Treat people like everyone else does.\""
+         },
+         "examples": [
+          {
+           "text": "ルート2は「一夜一夜に人見頃」で覚えます。",
+           "reading": "rūto ni wa \"hitoyo hitoyo ni hitomigoro\" de oboemasu.",
+           "translation": {
+            "en": "You remember the square root of 2 with hitoyo hitoyo ni hitomigoro."
+           }
+          },
+          {
+           "text": "ルート3は「人並みにおごれや」です。",
+           "reading": "rūto san wa \"hitonami ni ogoreya\" desu.",
+           "translation": {
+            "en": "The square root of 3 is hitonami ni ogoreya."
+           }
+          },
+          {
+           "text": "「人並みに奢れや」と漢字で書くこともあります。",
+           "reading": "\"hitonami ni ogoreya\" to kanji de kaku koto mo arimasu.",
+           "translation": {
+            "en": "It is sometimes written in kanji as 人並みに奢れや."
+           }
+          },
+          {
+           "text": "平方根の語呂合わせは、意味が分からなくても覚えやすいです。",
+           "reading": "heihōkon no goroawase wa, imi ga wakaranakute mo oboeyasui desu.",
+           "translation": {
+            "en": "Square-root puns are easy to remember even if they make no sense."
+           }
+          },
+          {
+           "text": "小数点のあとの数字を、文にします。",
+           "reading": "shōsūten no ato no sūji o, bun ni shimasu.",
+           "translation": {
+            "en": "You turn the digits after the decimal point into a sentence."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Pi (円周率) has a famous one too: 産医師異国に向こう (san'ishi ikoku ni mukō), \"the obstetrician heads abroad\": さん (3) い (1) し (4) い (1) こ (5) く (9) に (2) む (6) こう (5) = 3.14159265. Some people know a much longer version that goes on for dozens of digits.\n\nPictures help: a doctor going off to a foreign country (異国) is easier to see than a row of digits, and long numbers are hard to remember (覚えにくい) without a story."
+         },
+         "examples": [
+          {
+           "text": "円周率の3.14159265は、「産医師異国に向こう」で覚えます。",
+           "reading": "enshūritsu no san ten ichi yon ichi go kyū ni roku go wa, \"san'ishi ikoku ni mukō\" de oboemasu.",
+           "translation": {
+            "en": "You remember pi, 3.14159265, with san'ishi ikoku ni mukō."
+           }
+          },
+          {
+           "text": "数字だけだと覚えにくいです。",
+           "reading": "sūji dake da to oboenikui desu.",
+           "translation": {
+            "en": "Numbers alone are hard to remember."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which number does 一夜一夜に人見頃 give?"
+         },
+         "answer": {
+          "en": "√2 = 1.41421356"
+         },
+         "wrong": [
+          {
+           "en": "√3 = 1.7320508"
+          },
+          {
+           "en": "π = 3.14159265"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "In 人並みにおごれや, which digit is お?"
+         },
+         "answer": {
+          "en": "0"
+         },
+         "wrong": [
+          {
+           "en": "8"
+          },
+          {
+           "en": "5"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "覚えにくい means…"
+         },
+         "answer": {
+          "en": "hard to remember"
+         },
+         "wrong": [
+          {
+           "en": "easy to remember"
+          },
+          {
+           "en": "not remembered yet"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "elements",
+       "title": {
+        "en": "Elements: wordplay without numbers"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Chemistry (化学) has a famous mnemonic that plays with sounds, not numbers: 水兵リーベ僕の船 (suihei rībe boku no fune), \"the sailor loves my ship\" (リーベ is German Liebe, love). It gives the first ten elements (元素) of the periodic table (周期表) in order: 水 H (水素, hydrogen), 兵 He, リー Li, ベ Be, ぼ B, く C, の N and O, ふ F, ね Ne. Each sound comes from the element's symbol (記号) or its name.\n\nMany pupils go on with a longer line for the next elements. The trick is the same as with numbers: turn something dry into a short, silly sentence."
+         },
+         "examples": [
+          {
+           "text": "水兵リーベ僕の船。",
+           "reading": "suihei rībe boku no fune.",
+           "translation": {
+            "en": "The sailor loves my ship."
+           }
+          },
+          {
+           "text": "化学の授業で、元素の順番を覚えました。",
+           "reading": "kagaku no jugyō de, genso no junban o oboemashita.",
+           "translation": {
+            "en": "In chemistry class I learned the order of the elements."
+           }
+          },
+          {
+           "text": "「水」は水素のことです。",
+           "reading": "\"sui\" wa suiso no koto desu.",
+           "translation": {
+            "en": "Sui stands for hydrogen."
+           }
+          },
+          {
+           "text": "元素の記号を、音で覚えます。",
+           "reading": "genso no kigō o, oto de oboemasu.",
+           "translation": {
+            "en": "You remember the element symbols by their sounds."
+           }
+          },
+          {
+           "text": "周期表のはじめは、語呂合わせで覚えやすいです。",
+           "reading": "shūkihyō no hajime wa, goroawase de oboeyasui desu.",
+           "translation": {
+            "en": "The start of the periodic table is easy to remember with wordplay."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "The times tables (九九), which help with sums (計算), are not wordplay, but they use the same trick of short readings: にさんがろく (2 × 3 = 6), with が added for rhythm, so the chant sticks. Japanese science (理科) and maths are full of little memory tricks like these."
+         },
+         "examples": [
+          {
+           "text": "九九は「にさんがろく」のように覚えます。",
+           "reading": "kuku wa \"ni san ga roku\" no yō ni oboemasu.",
+           "translation": {
+            "en": "You learn the times tables like ni san ga roku."
+           }
+          },
+          {
+           "text": "理科も数学も、覚え方の工夫がたくさんあります。",
+           "reading": "rika mo sūgaku mo, oboekata no kufū ga takusan arimasu.",
+           "translation": {
+            "en": "Science and maths are both full of memory tricks."
+           }
+          },
+          {
+           "text": "計算が速い人は、九九をよく覚えています。",
+           "reading": "keisan ga hayai hito wa, kuku o yoku oboete imasu.",
+           "translation": {
+            "en": "People who calculate fast know their times tables well."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What does 水兵リーベ僕の船 help you remember?"
+         },
+         "answer": {
+          "en": "The first ten elements in order"
+         },
+         "wrong": [
+          {
+           "en": "The digits of pi"
+          },
+          {
+           "en": "The square root of 5"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "In 水兵リーベ, 水 stands for…"
+         },
+         "answer": {
+          "en": "H (hydrogen)"
+         },
+         "wrong": [
+          {
+           "en": "O (oxygen)"
+          },
+          {
+           "en": "Water as an element"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "ルート2は",
+        "「一夜一夜に人見頃」で",
+        "覚えます。"
+       ],
+       "reading": "rūto ni wa \"hitoyo hitoyo ni hitomigoro\" de oboemasu.",
+       "translation": {
+        "en": "You remember the square root of 2 with hitoyo hitoyo ni hitomigoro."
+       }
+      },
+      {
+       "tiles": [
+        "数字だけだと",
+        "覚えにくいです。"
+       ],
+       "reading": "sūji dake da to oboenikui desu.",
+       "translation": {
+        "en": "Numbers alone are hard to remember."
+       }
+      },
+      {
+       "tiles": [
+        "周期表の",
+        "はじめは",
+        "覚えやすいです。"
+       ],
+       "reading": "shūkihyō no hajime wa oboeyasui desu.",
+       "translation": {
+        "en": "The start of the periodic table is easy to remember."
+       }
+      },
+      {
+       "tiles": [
+        "化学の",
+        "授業で",
+        "元素の",
+        "順番を",
+        "覚えました。"
+       ],
+       "reading": "kagaku no jugyō de genso no junban o oboemashita.",
+       "translation": {
+        "en": "In chemistry class I learned the order of the elements."
+       }
+      },
+      {
+       "tiles": [
+        "九九は",
+        "「にさんがろく」のように",
+        "覚えます。"
+       ],
+       "reading": "kuku wa \"ni san ga roku\" no yō ni oboemasu.",
+       "translation": {
+        "en": "You learn the times tables like ni san ga roku."
+       }
+      }
+     ],
+     "words": [
+      "数学",
+      "平方根",
+      "小数点",
+      "一夜|ひとよ",
+      "人並み",
+      "見頃",
+      "奢る",
+      "円周率",
+      "異国",
+      "化学",
+      "元素",
+      "周期表",
+      "水素",
+      "記号",
+      "計算",
+      "九九",
+      "理科"
+     ]
+    },
+    {
+     "id": "go-make",
+     "title": {
+      "en": "Make your own"
+     },
+     "grammar": [
+      "ja-grammar:n3-ba-ii"
+     ],
+     "text": {
+      "title": "自転車の鍵",
+      "body": "新しい自転車の鍵の番号は2960だった。すぐ忘れそうなので、語呂合わせを考えた。\nまず、29と60に区切る。2は「に」か「ふ」、9は「く」、6は「ろ」、0は「お」。並べると「ふくろお」。あ、「ふくろう」だ。\n自転車のかごに、大きな梟が座っている絵を想像した。梟は「不苦労」に通じるので、縁起がいい鳥だそうだ。これなら、もう忘れない。\n次の日、駐輪場で鍵を開けるとき、本当に梟の顔が浮かんできて、思わず笑ってしまった。",
+      "translation": {
+       "en": "The number of my new bike lock was 2960. I felt I'd forget it right away, so I thought up a pun.\nFirst I split it into 29 and 60. 2 is ni or fu, 9 is ku, 6 is ro, 0 is o. Put together: fukuroo. Oh, it's fukurō, owl!\nI imagined a big owl sitting in the basket of my bike. They say the owl is a lucky bird, because its name sounds like 不苦労, \"no hardship\". Now I won't forget.\nThe next day, when I unlocked my bike at the bicycle park, an owl's face really did pop into my head, and I couldn't help laughing."
+      }
+     },
+     "notes": [
+      {
+       "id": "steps",
+       "title": {
+        "en": "Four steps from number to word"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "You can make a number word for anything you need to remember: a locker number, a room number, the combination of a bicycle lock (自転車の鍵). Four steps:\n\n1. Split (区切る) the number into short pieces of two or three digits.\n2. Write the readings of each digit under it: on, kun, short forms, English.\n3. Look for a word (単語) or a short phrase that fits. Voicing and long vowels are free.\n4. Imagine (想像する) a funny picture with it. The sillier, the better it sticks."
+         },
+         "examples": [
+          {
+           "text": "どう読めばいいか分からないときは、数字を区切ってみましょう。",
+           "reading": "dō yomeba ii ka wakaranai toki wa, sūji o kugitte mimashō.",
+           "translation": {
+            "en": "When you don't know how to read it, try splitting the number."
+           }
+          },
+          {
+           "text": "自転車の鍵の番号を、語呂合わせで覚えました。",
+           "reading": "jitensha no kagi no bangō o, goroawase de oboemashita.",
+           "translation": {
+            "en": "I remembered my bike lock's number with a pun."
+           }
+          },
+          {
+           "text": "単語が見つかったら、おもしろい絵を想像すればいいです。",
+           "reading": "tango ga mitsukattara, omoshiroi e o sōzō sureba ii desu.",
+           "translation": {
+            "en": "Once you've found a word, you just need to imagine a funny picture."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Some worked examples:\n\n- 2960: ふ (2) く (9) ろ (6) う (0, お, read long): ふくろう, an owl (フクロウ, in kanji 梟). Owls are a lucky charm in Japan, partly from a pun of their own: 不苦労, \"no hardship\".\n- 5963: ご (5) く (9) ろう (6) さん (3): ごくろうさん, \"thanks for your hard work\" (said to people below you; to a boss or a teacher, say お疲れさまです).\n- 4126: よ (4) い (1) ふ (2) ろ (6): よい風呂, \"a nice bath\".\n\nIf one reading doesn't work, try another combination (組み合わせ) of readings."
+         },
+         "examples": [
+          {
+           "text": "2960は「ふくろう」と読めます。",
+           "reading": "ni kyū roku zero wa \"fukurō\" to yomemasu.",
+           "translation": {
+            "en": "2960 can be read fukurō, owl."
+           }
+          },
+          {
+           "text": "フクロウは縁起がいい鳥だと言われています。",
+           "reading": "fukurō wa engi ga ii tori da to iwarete imasu.",
+           "translation": {
+            "en": "The owl is said to be a lucky bird."
+           }
+          },
+          {
+           "text": "4126は「よい風呂」と読めます。",
+           "reading": "yon ichi ni roku wa \"yoi furo\" to yomemasu.",
+           "translation": {
+            "en": "4126 can be read yoi furo, a nice bath."
+           }
+          },
+          {
+           "text": "5963は「ご苦労さん」です。",
+           "reading": "go kyū roku san wa \"gokurōsan\" desu.",
+           "translation": {
+            "en": "5963 is gokurōsan."
+           }
+          },
+          {
+           "text": "読み方の組み合わせを変えれば、ほかの言葉も作れます。",
+           "reading": "yomikata no kumiawase o kaereba, hoka no kotoba mo tsukuremasu.",
+           "translation": {
+            "en": "If you change the combination of readings, you can make other words too."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How can 2960 be read?"
+         },
+         "answer": {
+          "en": "ふくろう (owl)"
+         },
+         "wrong": [
+          {
+           "en": "にくろく"
+          },
+          {
+           "en": "ふたつくろう"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is the first step?"
+         },
+         "answer": {
+          "en": "Split the number into short pieces"
+         },
+         "wrong": [
+          {
+           "en": "Draw a picture"
+          },
+          {
+           "en": "Change the number"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "どう読めばいいか means…"
+         },
+         "answer": {
+          "en": "how I should read it"
+         },
+         "wrong": [
+          {
+           "en": "how well I read it"
+          },
+          {
+           "en": "how I read it yesterday"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "practice",
+       "title": {
+        "en": "Practice, and one warning"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Practise (練習する) with numbers around you: your birthday (誕生日), your house number, the time of your train. Try 8 as は, ば, ぱ or や; try 0 as お, れ or まる. Make up a word, then say it to a friend and see if they can find the number again."
+         },
+         "examples": [
+          {
+           "text": "誕生日の数字で語呂合わせを作ってみました。",
+           "reading": "tanjōbi no sūji de goroawase o tsukutte mimashita.",
+           "translation": {
+            "en": "I tried making a pun from the numbers of my birthday."
+           }
+          },
+          {
+           "text": "毎日少しずつ練習すれば、すぐ上手になります。",
+           "reading": "mainichi sukoshi zutsu renshū sureba, sugu jōzu ni narimasu.",
+           "translation": {
+            "en": "If you practise a little every day, you'll soon get good at it."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "One warning: don't use a famous number word or your birthday as a PIN (暗証番号) or a password (パスワード). 4649 or 1122 is the first thing someone else will try. Wordplay is for remembering a number you were given, not for choosing a secret one."
+         },
+         "examples": [
+          {
+           "text": "暗証番号に4649を使うのはやめましょう。",
+           "reading": "anshō bangō ni yon roku yon kyū o tsukau no wa yamemashō.",
+           "translation": {
+            "en": "Let's not use 4649 as a PIN."
+           }
+          },
+          {
+           "text": "誕生日をパスワードにするのは危ないです。",
+           "reading": "tanjōbi o pasuwādo ni suru no wa abunai desu.",
+           "translation": {
+            "en": "Making your birthday your password is risky."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Is 4649 a good PIN?"
+         },
+         "answer": {
+          "en": "No: it is one of the first numbers anyone will try"
+         },
+         "wrong": [
+          {
+           "en": "Yes: it is easy to remember"
+          },
+          {
+           "en": "Yes: it means yoroshiku"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How can you read 4126?"
+         },
+         "answer": {
+          "en": "よいふろ (a nice bath)"
+         },
+         "wrong": [
+          {
+           "en": "しにふろ"
+          },
+          {
+           "en": "よいにむ"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "どう",
+        "読めば",
+        "いいか",
+        "分かりません。"
+       ],
+       "reading": "dō yomeba ii ka wakarimasen.",
+       "translation": {
+        "en": "I don't know how I should read it."
+       }
+      },
+      {
+       "tiles": [
+        "数字を",
+        "区切って",
+        "みましょう。"
+       ],
+       "reading": "sūji o kugitte mimashō.",
+       "translation": {
+        "en": "Let's try splitting the number."
+       }
+      },
+      {
+       "tiles": [
+        "2960は",
+        "「ふくろう」と",
+        "読めます。"
+       ],
+       "reading": "ni kyū roku zero wa \"fukurō\" to yomemasu.",
+       "translation": {
+        "en": "2960 can be read fukurō, owl."
+       }
+      },
+      {
+       "tiles": [
+        "おもしろい",
+        "絵を",
+        "想像すれば",
+        "いいです。"
+       ],
+       "reading": "omoshiroi e o sōzō sureba ii desu.",
+       "translation": {
+        "en": "You just need to imagine a funny picture."
+       }
+      },
+      {
+       "tiles": [
+        "暗証番号に",
+        "4649を",
+        "使うのは",
+        "やめましょう。"
+       ],
+       "reading": "anshō bangō ni yon roku yon kyū o tsukau no wa yamemashō.",
+       "translation": {
+        "en": "Let's not use 4649 as a PIN."
+       }
+      },
+      {
+       "tiles": [
+        "毎日",
+        "少しずつ",
+        "練習すれば",
+        "上手に",
+        "なります。"
+       ],
+       "reading": "mainichi sukoshi zutsu renshū sureba jōzu ni narimasu.",
+       "translation": {
+        "en": "If you practise a little every day, you'll get good at it."
+       }
+      }
+     ],
+     "words": [
+      "自転車",
+      {
+       "word": "鍵",
+       "meaning": {
+        "en": "key; lock"
+       }
+      },
+      "区切る",
+      "単語",
+      "想像",
+      {
+       "word": "フクロウ",
+       "meaning": {
+        "en": "owl"
+       }
+      },
+      "組み合わせ",
+      "ご苦労さん",
+      "風呂",
+      "縁起がいい",
+      "練習",
+      "誕生日",
+      "暗証番号",
+      "パスワード"
+     ]
+    }
+   ]
+  }
+ ]
+}

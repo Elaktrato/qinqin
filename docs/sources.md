@@ -464,6 +464,18 @@ unverified facts marked unverified) must stay the same in both places.
   under CC BY-SA 4.0** (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin;
   `plugins/data/ja-culture` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). Its words are looked up in
   JMdict; no level list is copied. **Reviewed by agents acting as native-speaker teachers, not yet by a person**.
+- **Role language in Japanese fiction** (`ja-yakuwarigo`, type `course`, `kind: "special"`; bundled): a specialised course beside
+  the Japanese course (役割語: how old professors, young ladies, samurai, tough guys and dialect characters talk in manga, anime and games, each beside the everyday form): notes, quick checks, the words chosen for each unit,
+  sentences to build and short invented reading texts; every character and line is invented and nothing is quoted from a real work (the term is credited to Kinsui Satoshi) with English translations, **written for qinqin by the project and released
+  under CC BY-SA 4.0** (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/ja-yakuwarigo` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). Its words are looked up in
+  JMdict; no level list is copied. **Reviewed by agents acting as native-speaker teachers, not yet by a person**.
+- **Number wordplay (goroawase)** (`ja-goroawase`, type `course`, `kind: "special"`; bundled): a specialised course beside
+  the Japanese course (語呂合わせ: reading numbers as words, 4649 and friends, days of the year, phone numbers and pager codes, history dates and maths mnemonics): notes, quick checks, the words chosen for each unit,
+  sentences to build and short reading texts; the well-known mnemonics are common knowledge, checked against several web sources (listed in `REVIEW.md`) with English translations, **written for qinqin by the project and released
+  under CC BY-SA 4.0** (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/ja-goroawase` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). Its words are looked up in
+  JMdict; no level list is copied. **Reviewed by agents acting as native-speaker teachers, not yet by a person**.
 - **Chinese culture** (`zh-culture`, type `course`, `kind: "special"`; bundled): a specialised culture course beside
   the Chinese course (people, everyday life, the country): notes, quick checks, the words chosen for each unit,
   sentences to build and short reading texts with English translations, **written for qinqin by the project and released
