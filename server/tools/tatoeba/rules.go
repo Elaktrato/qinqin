@@ -148,6 +148,12 @@ type FiledRules struct {
 	// dire, voir) is the verb's, not a noun or adverb written alike, unless
 	// preferReadings names another part of speech for it.
 	VerbHeadwordFirst bool `json:"verbHeadwordFirst,omitempty"`
+	// CommonShare: a word that starts a sentence and is written with a
+	// capital in at most this share of its sightings inside sentences (seen
+	// nameMinCount times) is the common word, not a name written alike
+	// (French Cette, the determiner, not the town); 0 leaves such a word to
+	// the name rows.
+	CommonShare float64 `json:"commonShare,omitempty"`
 	// PreferReadings: a word written so (lower case) that still has several
 	// readings is filed under the one of the part of speech named, when it
 	// has one (Spanish más: the adverb, not the conjunction of mathematics;
@@ -218,6 +224,9 @@ func (r *FiledRules) check(name string) error {
 		return fmt.Errorf("%s: reviewWords must be at least 1", name)
 	case len(r.Packs) == 0:
 		return fmt.Errorf("%s: no packs", name)
+	}
+	if r.CommonShare < 0 || r.CommonShare >= r.NameShare {
+		return fmt.Errorf("%s: commonShare must be at least 0 and below nameShare", name)
 	}
 	for rare, common := range r.RareLemmas {
 		if rare == "" || common == "" || rare == common {
