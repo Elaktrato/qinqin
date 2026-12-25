@@ -5,6 +5,7 @@
 	// for its own item.
 	import { t } from '#lib/i18n/index.ts';
 	import { glossLang, studyLang } from '#lib/i18n/lang.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import { ChoiceGrid } from '#lib/ui/index.ts';
 	import { itemChoice } from '../choice.svelte';
 	import type { DrillQuestionProps } from '../types';
@@ -14,6 +15,9 @@
 
 	const data = $derived(item.data as CollocationItemData);
 	const lang = $derived(studyLang(data.language));
+	const romanisation = useRomanisation();
+	// Pinyin and romaji follow Settings → Reading aids; kana always shows.
+	const reading = $derived(romanisation.text(data.reading, data.language));
 	// The packs' meanings are English.
 	const english = glossLang('en');
 	const answer = itemChoice(
@@ -33,7 +37,7 @@
 				___
 			</span>{/if}{data.frame[1]}
 	</p>
-	{#if answer.done && data.reading}<p class="reading">{data.reading}</p>{/if}
+	{#if answer.done && reading}<p class="reading">{reading}</p>{/if}
 	{#if data.meaning}<p class="gloss" lang={english}>{data.meaning}</p>{/if}
 </div>
 <ChoiceGrid

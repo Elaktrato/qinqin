@@ -57,7 +57,7 @@
 
 <style>
 	.error {
-		margin: 0 0 0.6rem;
+		margin: 0 0 var(--space-2);
 		color: var(--readable-bad);
 		font-weight: 600;
 		padding-inline-start: var(--space-2);

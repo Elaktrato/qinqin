@@ -8,6 +8,7 @@
 	import { existingApp } from '#lib/context/context.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { studyLang } from '#lib/i18n/lang.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import { Button } from '#lib/ui/index.ts';
 	import SectionHeading from '#lib/ui/SectionHeading.svelte';
 	import { COLLOCATIONS_FIRST, splitAtPartner, type Collocations } from './collocations';
@@ -15,6 +16,8 @@
 	let { entryId, language }: { entryId: number; language: string } = $props();
 
 	const app = existingApp();
+	// Pinyin follows Settings → Reading aids; kana always shows.
+	const romanisation = useRomanisation();
 	const uid = $props.id();
 	const none: Collocations = { collocations: [], total: 0, source: null };
 	let found = $state<Collocations>(none);
@@ -46,9 +49,10 @@
 		<ul class="phrases">
 			{#each shown as c (c.phrase)}
 				{@const [before, partner, after] = splitAtPartner(c)}
+				{@const reading = romanisation.text(c.reading, language)}
 				<li>
 					<span class="phrase" lang={studyLang(language)}>{before}<strong>{partner}</strong>{after}</span>
-					{#if c.reading}<span class="reading">{c.reading}</span>{/if}
+					{#if reading}<span class="reading">{reading}</span>{/if}
 					{#if c.meaning}<span class="meaning">{c.meaning}</span>{/if}
 				</li>
 			{/each}
