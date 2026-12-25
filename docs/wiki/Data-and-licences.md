@@ -883,7 +883,8 @@ uploaded to a new `data-*` pre-release and their lines replace the old ones.
 
 English is a study language with English, German or Croatian meanings, the English of **Britain** taught: British
 spelling (*colour*, *centre*, *realise*) and the Received Pronunciation IPA first, American spellings, words and IPA
-labelled US in the data (the app shows that label once the English packs are pinned). The Portuguese rules apply:
+labelled US: the word page names an American word or spelling ("American spelling · in Britain: colour") and
+shows the American IPA after the British one. The Portuguese rules apply:
 one language pair per dictionary pack, the shared data in a language-only pack. `server/tools/englishpacks` builds, from kaikki.org's extracts of English Wiktionary and German
 Wiktionary (CC BY-SA 4.0), for the words of Hermit Dave's FrequencyWords list for English (its 50,000 most frequent
 forms, OpenSubtitles 2018, CC BY-SA 4.0 content; pinned in `server/tools/englishpacks/pin.json`) and the words with a

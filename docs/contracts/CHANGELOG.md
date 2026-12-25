@@ -5,6 +5,13 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## English entries: the US variety and the American IPA (contract 306)
+
+- **`inflection/README.md`**: the entry attr `variety` gains `US` (en-words: a word or spelling of North America only;
+  the app teaches British English), `spelling` names an American spelling's British headword (*color*: *colour*), and
+  the new attr **`ipaUS`** holds the American IPA where it differs from the British reading. The word page labels such
+  an entry ("American spelling · in Britain: colour") and shows the American IPA last in the line under the headword.
+
 ## Piper voices for Spanish, Portuguese and Russian (contract 305)
 
 - **`speech/fetch.json`**: four more Piper recipes, one pack per voice: `piper-es-davefx` (male, CC0-1.0),
