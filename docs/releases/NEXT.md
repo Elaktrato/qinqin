@@ -440,7 +440,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   for a gap, notices, matching content, the writer's main idea, sentences to put in order, a sentence to place, and
   texts with two questions, choices marked ①–④. TOPIK has levels instead of a pass mark, so the report shows the
   level the reading score reaches (level 1 from 40 of 100, level 2 from 70). Written for qinqin and checked by
-  reviewers who solved every question blind; not yet reviewed by a native speaker.
+  reviewers who solved every question blind; not yet reviewed by a native speaker. TOPIK II (`ko-exam-topik2`, levels
+  3–6, 250 questions, about five full exams of 50 questions in 70 minutes) adds grammar gaps, expressions of the same
+  meaning, graphs, headlines, longer cloze texts, editorials and fiction; its report shows level 3 to 6.
 - **HSK practice exams.** Chinese workspaces get Practice → Practice exams in the style of the new HSK, starting with
   HSK 3 (`zh-exam-hsk3`, 561 questions): matching replies, words for the gaps, short texts with
   three choices, and characters typed from pinyin; and HSK 4 (`zh-exam-hsk4`, 494 questions, reading only), which

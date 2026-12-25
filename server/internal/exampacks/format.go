@@ -1,6 +1,6 @@
 // Package exampacks stores exam packs (#659): a collection of practice-exam questions for one level of one
 // language (ja-exam-n1 to ja-exam-n5: JLPT N1 to N5, zh-exam-hsk1 to zh-exam-hsk6: HSK 1 to 6, de-exam-a1 and
-// de-exam-a2: CEFR A1 and A2, ko-exam-topik1: the reading part of TOPIK I), each tagged with its section, question
+// de-exam-a2: CEFR A1 and A2, ko-exam-topik1 and ko-exam-topik2: the reading parts of TOPIK I and II), each tagged with its section, question
 // type and the word or grammar lesson it tests, and the paper the level's exam follows (minutes, items per question
 // type). The pack's exam.json is stored as imported, like a deck pack; an exam is drawn from it when one is started. A
 // reading text and its questions are one item, so they are always drawn together. Format:
