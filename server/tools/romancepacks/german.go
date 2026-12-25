@@ -175,7 +175,7 @@ func (lg *language) germanLabelled(g, variety string, raw []string) string {
 	return "(" + strings.Join(parts, ", ") + ") " + g
 }
 
-// wordClasses are the parts of speech whose German page never joins an entry of another one.
+// wordClasses are the parts of speech whose German page joins no entry of another part of speech outside posKin.
 var wordClasses = []string{"noun", "verb", "adjective", "adverb"}
 
 // posKin are the parts of speech a German page's part of speech may stand for when the word has no entry of its own
