@@ -469,7 +469,7 @@ func TestSenseOrder(t *testing.T) {
 				{Glosses: []string{"A small, bright light."}},
 				{Glosses: []string{"A lamp post."}, Translations: []kTranslation{{Code: "de", Word: "Laterne"}}},
 			},
-			// both labels name too few of the first sense's words to be matched there, and each shares one of three
+			// both labels name too few of the first sense's words to be matched there, and each shares one word with it
 			Translations: []kTranslation{{Code: "de", Word: "Licht", Sense: "light source lamp"}, {Code: "de", Word: "Glanz", Sense: "bright shine glow"}},
 		}, []string{"Licht", "Laterne", "Glanz"}},
 		{"a table without a German or Croatian line neither wins nor blocks the move", kEntry{
@@ -509,6 +509,13 @@ func TestSenseOrder(t *testing.T) {
 			},
 			Translations: []kTranslation{{Code: "de", Word: "grün", Sense: "having green as its colour"}},
 		}, []string{"grün", "unreif"}},
+		{"a label that named no sense moves with one shared word", kEntry{
+			Senses: []kSense{
+				{Glosses: []string{"A seller of fresh fish."}},
+				{Glosses: []string{"A dog."}, Translations: []kTranslation{{Code: "de", Word: "Hund"}}},
+			},
+			Translations: []kTranslation{{Code: "de", Word: "Spieler", Sense: "(card games) fish who plays poorly"}},
+		}, []string{"Spieler", "Hund"}},
 		{"a generic head noun is no shared word", kEntry{
 			Senses:       []kSense{{Glosses: []string{"A person who fishes."}}, {Glosses: []string{"(slang) A gullible person."}, Translations: []kTranslation{{Code: "de", Word: "Trottel"}}}},
 			Translations: []kTranslation{{Code: "de", Word: "Gimpel", Sense: "gullible person"}},
