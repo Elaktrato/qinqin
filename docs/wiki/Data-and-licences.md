@@ -62,6 +62,8 @@ which the image downloads and checks when it is built):
 | Lithuanian grammar (≈ A1–B1) (`lt-grammar`) | Grammar lessons for Standard Lithuanian explained in English, a sounds-and-spelling level (letters, stress), then ≈ A1 to B1, written for qinqin by an AI model; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 |
 | Lithuanian theme decks (`lt-decks`) | Seven ready-made decks (survival words and phrases, numbers and time, family and people, food and drink, home and town, everyday verbs, describing words in pairs), chosen for qinqin from the Lithuanian dictionaries; their accents and meanings come from the installed Lithuanian packs; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 |
 | Lithuanian course (≈ A1–B1) (`lt-course`) | A beginner course for Standard Lithuanian: a sounds-and-spelling start, then ≈ A1–B1 units with reading texts and English translations; the units' words come from `lt-levels` on your server; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 |
+| Englische Grammatik auf Deutsch (britisch, ≈ A1–B2) (`en-grammar-de`) | Grammar lessons for British English explained in German, for German speakers: seven sounds lessons with British IPA, then ≈ A1 to B2, written for qinqin by an AI model; reviewed by agents acting as British teachers of English and native German speakers, not yet by a person | CC BY-SA 4.0 |
+| Engleska gramatika na hrvatskom (britanski, ≈ A1–B2) (`en-grammar-hr`) | The same lessons and English examples explained in Croatian, for Croatian speakers; reviewed by agents acting as Croatian teachers of English and native Croatian speakers, not yet by a person | CC BY-SA 4.0 |
 | European Portuguese theme decks (`pt-decks`) | Eight ready-made decks (survival words and phrases, numbers and time, family, food and drink and the café, Portugal and Brazil, forms of address, false friends for English and for German speakers), chosen for qinqin from the Wiktionary-based `pt-words`; their pronunciation and meanings come from the installed packs; reviewed by agents acting as native-speaker teachers and native German and English speakers, not yet by a person | CC BY-SA 4.0 |
 | Malay theme decks (`ms-decks`) | Seven ready-made decks (survival words and phrases, numbers, days and time, family and forms of address, food and drink at the stall, Malaysian words that differ from Indonesian, words from English, counting words), chosen for qinqin from the Malay dictionaries; their meanings come from the installed `enwiktionary-ms-en` and `ms-en-ai` packs; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 |
 | Korean course (Hangul to intermediate) (`ko-course`) | The course from the first letter of Hangul to the intermediate level: a start section that opens the Hangul trainer, then 20 beginner and 30 intermediate units, each with a reading text, titles, notes and translations in English and German; its words come from the installed `ko-levels`; written by an AI model; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 |
@@ -980,6 +982,13 @@ and the zips as `english-packs-release`. Locally, from `server/`:
 go run ./tools/englishpacks build --enwikt kaikki.org-dictionary-English.jsonl.gz --dewikt kaikki.org-dictionary-Englisch.jsonl \
   --freq en_full.txt --version kaikki-YYYY-MM-DD --out /tmp/en-packs
 ```
+
+The English grammar packs are committed, not built by the workflow: `en-grammar-de` (project, `grammar`, CC BY-SA 4.0)
+holds 113 [grammar lessons](Grammar-lessons) of British English explained in German (seven sounds lessons with British
+IPA, then ≈ A1–B2), built from `authored/` by `node scripts/build-grammar-pack.mjs --pack en-de`; `en-grammar-hr`
+explains the same lessons with the same English examples in Croatian (`--pack en-hr`, built after it). Both were
+reviewed by agents acting as teachers of English and native German or Croatian speakers, not yet by a person
+(their `REVIEW.md`).
 
 ## Local-only packs
 
