@@ -7,6 +7,9 @@
 // Spanish (#207, Spanish plan S6; written by server/tools/spanishpacks): a word or spelling of Latin America (`LatAm`)
 // or a spelling the Real Academia no longer uses (`old`) is labelled the same way, linking the headword Spain uses or
 // today's spelling; a word of Spain (`ES`) carries no label, being the norm taught.
+//
+// English (written by server/tools/englishpacks): British English is taught, so a word used only in North America or an
+// American spelling (`US`) is labelled, an American spelling linking its British headword (color: colour).
 
 import { goLower } from '#lib/languages/diacritics.ts';
 
@@ -17,7 +20,9 @@ export type VarietyLabel =
 	| 'latinAmerica'
 	| 'latinAmericanSpelling'
 	| 'oldSpelling'
-	| 'otherSpelling';
+	| 'otherSpelling'
+	| 'northAmerica'
+	| 'americanSpelling';
 
 export interface EntryVariety {
 	/** The label shown, or null for a word of the variety taught (Portugal, Spain) or common to all, with no other spelling. */
@@ -33,6 +38,7 @@ export function entryVariety(attrs: Readonly<Record<string, string>> | undefined
 	if (variety === 'BR') return { label: spelling === null ? 'brazil' : 'brazilianSpelling', spelling };
 	if (variety === 'pre1990') return { label: 'pre1990', spelling };
 	if (variety === 'LatAm') return { label: spelling === null ? 'latinAmerica' : 'latinAmericanSpelling', spelling };
+	if (variety === 'US') return { label: spelling === null ? 'northAmerica' : 'americanSpelling', spelling };
 	if (variety === 'old') return { label: spelling === null ? 'otherSpelling' : 'oldSpelling', spelling };
 	return { label: spelling === null ? null : 'otherSpelling', spelling };
 }
@@ -44,7 +50,7 @@ export interface SpellingHit {
 	attrs?: Readonly<Record<string, string>>;
 }
 
-const OTHER_SPELLINGS = new Set(['BR', 'pre1990', 'old']);
+const OTHER_SPELLINGS = new Set(['BR', 'pre1990', 'old', 'US']);
 
 /**
  * spellingHref: the address of the headword `spelling` names (a search hit written so, not itself another spelling),

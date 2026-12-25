@@ -66,12 +66,17 @@ test-results/
 /plugins/data/de-hr-ai/
 /plugins/data/de-sentences-tatoeba-en/
 /plugins/data/de-sentences-tatoeba-hr/
+/plugins/data/dewiktionary-en-de/
 /plugins/data/dewiktionary-es-de/
 /plugins/data/dewiktionary-hr/
 /plugins/data/dewiktionary-lt-de/
 /plugins/data/dewiktionary-pt-de/
 /plugins/data/dewiktionary-ru-de/
+/plugins/data/en-forms/
+/plugins/data/en-words/
 /plugins/data/enwiktionary-de-en/
+/plugins/data/enwiktionary-en-en/
+/plugins/data/enwiktionary-en-hr/
 /plugins/data/enwiktionary-es-en/
 /plugins/data/enwiktionary-ko-en/
 /plugins/data/enwiktionary-lt-en/

@@ -1863,7 +1863,8 @@ English as a study language, British English taught (owner, 2026-12-24), with Ge
 definitions: the plan is `docs/superpowers/plans/2026-12-24-english-plan.md` (its §1 is the survey this section records).
 American words, spellings and pronunciations are shown and labelled, never taught as the norm. The Portuguese rules
 apply: one language pair per dictionary pack (en→en, en→de, en→hr), shared data in language-only `en-*` packs, every
-licence read again from the source's own page when the packs are built. None is pinned yet.
+licence read again from the source's own page when the packs are built. The five packs are pinned on the
+`data-2026-12-24` release (english-packs run 51673283260, kaikki extracts of 2026-12-24).
 
 **Sources surveyed (2026-12-24)**
 
