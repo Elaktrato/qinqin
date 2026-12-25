@@ -15,6 +15,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **Printable study sheets.** Export on a deck page or in the card browser now also offers **Print or save as PDF**:
+  a word list (with the meanings or the words left blank to test yourself on paper) or, for Chinese and Japanese, a
+  writing sheet with each character's stroke order and practice boxes to trace and fill. The Android app prints
+  through Android's print screen (also for the practice exam report), so it needs the new app version; an older app
+  warns on its first screen that the server uses a feature it lacks.
 - **English dictionary packs.** English can be installed as a study language with about 90,000 words: British spelling
   and Received Pronunciation IPA, American words and spellings labelled ("American spelling · in Britain: colour")
   with the American IPA beside the British one, English definitions, German and Croatian meanings, and a form index

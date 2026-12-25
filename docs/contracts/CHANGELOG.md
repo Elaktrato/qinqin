@@ -5,6 +5,13 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## The `print` bridge feature (contract 307)
+
+- **`version/version.json`**: the server's `bridge.features` gains **`print`**: the web app prints a page (the
+  printable sheets, the practice exam report) through the shell's `QinqinPrint` plugin, since the Android WebView
+  ignores `window.print()`. The level stays 1; a shell without it warns `shellOutdated` (missing `print`) on its
+  first-run screen, and the web app's Print says the app cannot print.
+
 ## English entries: the US variety and the American IPA (contract 306)
 
 - **`inflection/README.md`**: the entry attr `variety` gains `US` (en-words: a word or spelling of North America only;

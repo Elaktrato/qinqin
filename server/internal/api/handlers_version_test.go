@@ -95,7 +95,7 @@ func TestVersionIsPublicAndMinimal(t *testing.T) {
 		t.Errorf("anonymous answer carries buildDate: %v", m)
 	}
 	b, _ := m["bridge"].(map[string]any)
-	want := []string{"files", "haptics", "keep-awake", "local-notifications", "share", "status-bar", "tts"}
+	want := []string{"files", "haptics", "keep-awake", "local-notifications", "print", "share", "status-bar", "tts"}
 	f, ok := b["features"].([]any)
 	same := ok && len(f) == len(want)
 	for i := 0; same && i < len(want); i++ {

@@ -5,7 +5,7 @@ import "qinqin/internal/update"
 // ContractVersion is the version of the client contracts in docs/contracts/.
 // It goes up by one in the change that adds a CHANGELOG entry a client must
 // follow (docs/contracts/version/README.md).
-const ContractVersion = 306
+const ContractVersion = 307
 
 // BridgeLevel and BridgeFeatures say what this server's web app uses from a
 // native shell (docs/contracts/version/README.md): features it uses when the
@@ -14,12 +14,13 @@ const ContractVersion = 306
 //   - haptics: lib/native/haptics.ts buzzes on grading through QinqinShell.vibrate;
 //   - keep-awake: lib/native/awake.ts keeps the screen on during a study session (QinqinShell.keepAwake);
 //   - local-notifications: lib/native/notifications.ts (QinqinNotifications; groundwork for reminders);
+//   - print: lib/native/print.ts prints a page (the printable sheets, the exam report) through QinqinPrint;
 //   - share: lib/native/share.ts and incoming.ts (QinqinShare: share out, shared and selected text in);
 //   - status-bar: lib/native/bars.ts sends the theme's chrome colour to QinqinShell.setBars;
 //   - tts: lib/native/speech.ts speaks the device voice through QinqinSpeech.
 const BridgeLevel = 1
 
-var bridgeFeatures = []string{"files", "haptics", "keep-awake", "local-notifications", "share", "status-bar", "tts"}
+var bridgeFeatures = []string{"files", "haptics", "keep-awake", "local-notifications", "print", "share", "status-bar", "tts"}
 
 // Build is what the binary knows about itself (set with -ldflags in the image).
 type Build struct {

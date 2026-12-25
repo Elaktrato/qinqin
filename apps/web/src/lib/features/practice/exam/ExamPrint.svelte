@@ -1,9 +1,11 @@
 <script lang="ts">
 	// "Print or save as PDF" (#659): the report on paper, every missed question opened, with a small header and the
-	// estimate's caveat. Print opens the browser's print dialog, where "Save as PDF" is one of the printers; on paper only
+	// estimate's caveat. Print opens the browser's print dialog, where "Save as PDF" is one of the printers (in the
+	// Android app, Android's print service: lib/native print.ts); on paper only
 	// the sheet shows, in dark text on white whatever the theme.
 	import { t } from '#lib/i18n/index.ts';
 	import { APP_NAME } from '#lib/frame/app.ts';
+	import { printPage } from '#lib/native/print.ts';
 	import { Button } from '#lib/ui/index.ts';
 	import { practiceHref } from '../route';
 	import { reportDate } from './dates';
@@ -21,7 +23,11 @@
 <div class="tools no-print">
 	<p>{t('practice.exam.print.hint')}</p>
 	<div class="buttons">
-		<Button variant="primary" icon="download" onclick={() => window.print()}>
+		<Button
+			variant="primary"
+			icon="download"
+			onclick={() => void printPage(`${APP_NAME} – ${t('practice.exam.report.title')}`)}
+		>
 			{t('practice.exam.print.print')}
 		</Button>
 		<Button href={practiceHref({ view: 'examReport', id: record.id })}>{t('practice.exam.print.close')}</Button>
