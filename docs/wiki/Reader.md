@@ -167,12 +167,12 @@ the server's natural voice or the device's) and stops at the end of the chapter 
 **Show the text** above the blurred column, or **Hide the text** in the read-aloud bar (also while reading aloud the
 usual way), brings it back or hides it again; another chapter or book shows its text.
 
-A graded reader with questions (Chinese and German so far) has **Questions about this chapter** at the end of each chapter: three multiple-choice questions
+Every graded reader has **Questions about this chapter** at the end of each chapter: three multiple-choice questions
 in the text's language, written at the text's level, with **Show in English** for the question and its answers. They
 are checked on your device as you pick, show the right answer when you miss it and your score when all are answered;
 **Try again** clears them. When a listen-first reading reaches the end, the page moves to the questions. Nothing is
-sent or saved, and no AI key is needed. The other languages follow. Your own
-books keep [Check my understanding](#check-my-understanding) with your AI key.
+sent or saved, and no AI key is needed. Your own books keep [Check my understanding](#check-my-understanding) with
+your AI key.
 
 ## Check my understanding
 

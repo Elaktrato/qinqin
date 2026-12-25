@@ -16,9 +16,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 ## New
 
 - **Listen first in the Reader.** The new eye button beside **Read aloud** reads a chapter to you with the text
-  blurred, then you show the text when you are ready, so any book or graded story becomes listening practice. Graded
-  readers in Chinese and German now end each chapter with three questions about it, in the text's language with an
-  English translation on tap, checked on your device without an AI key (more languages to follow).
+  blurred, then you show the text when you are ready, so any book or graded story becomes listening practice. Every
+  graded reader (all nine languages that have them) now ends each chapter with three questions about it, in the
+  text's language with an English translation on tap, checked on your device without an AI key.
 - **Similar words.** Words with a similar meaning that are easy to mix up, side by side: 知道 · 认识, 知る · 分かる,
   wissen · kennen, ser · estar, say · tell and about a hundred more pairs in Chinese, Japanese, German (explained in
   Croatian too), Spanish, Portuguese, Russian, Korean, English, Lithuanian and Malay. A new Practice drill asks which

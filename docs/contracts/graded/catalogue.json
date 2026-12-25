@@ -554,7 +554,65 @@
      }
     ],
     "questions": [
-     []
+     [
+      {
+       "question": "小さいパンは一ついくらですか。",
+       "meaning": "How much is one small bread roll?",
+       "options": [
+        {
+         "text": "百円",
+         "meaning": "one hundred yen"
+        },
+        {
+         "text": "三百円",
+         "meaning": "three hundred yen"
+        },
+        {
+         "text": "五百円",
+         "meaning": "five hundred yen"
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "一番人気があるパンはどれですか。",
+       "meaning": "Which bread is the most popular?",
+       "options": [
+        {
+         "text": "肉のパン",
+         "meaning": "meat bread"
+        },
+        {
+         "text": "甘いパン",
+         "meaning": "sweet bread"
+        },
+        {
+         "text": "卵のパン",
+         "meaning": "egg bread"
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "お客さんは何を飲みますか。",
+       "meaning": "What does the customer get to drink?",
+       "options": [
+        {
+         "text": "冷たいお茶",
+         "meaning": "cold tea"
+        },
+        {
+         "text": "熱いコーヒー",
+         "meaning": "hot coffee"
+        },
+        {
+         "text": "冷たい牛乳",
+         "meaning": "cold milk"
+        }
+       ],
+       "answer": 2
+      }
+     ]
     ],
     "humanReviewed": false
    },
@@ -585,7 +643,65 @@
      }
     ],
     "questions": [
-     []
+     [
+      {
+       "question": "パーティーはどこでしますか。",
+       "meaning": "Where is the party?",
+       "options": [
+        {
+         "text": "さそった人の家",
+         "meaning": "at the home of the person who invited Yamada"
+        },
+        {
+         "text": "山田さんの家",
+         "meaning": "at Yamada's home"
+        },
+        {
+         "text": "駅の近くの店",
+         "meaning": "at a shop near the station"
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "パーティーは何時からですか。",
+       "meaning": "What time does the party start?",
+       "options": [
+        {
+         "text": "午後一時から",
+         "meaning": "from one in the afternoon"
+        },
+        {
+         "text": "夕方の六時から",
+         "meaning": "from six in the evening"
+        },
+        {
+         "text": "夜の八時から",
+         "meaning": "from eight at night"
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "山田さんは何を持って行きますか。",
+       "meaning": "What will Yamada bring?",
+       "options": [
+        {
+         "text": "料理",
+         "meaning": "food"
+        },
+        {
+         "text": "ケーキ",
+         "meaning": "cake"
+        },
+        {
+         "text": "飲み物",
+         "meaning": "drinks"
+        }
+       ],
+       "answer": 2
+      }
+     ]
     ],
     "humanReviewed": false
    },
@@ -693,7 +809,65 @@
     ],
     "glosses": [],
     "questions": [
-     []
+     [
+      {
+       "question": "Откуда Анна?",
+       "meaning": "Where is Anna from?",
+       "options": [
+        {
+         "text": "Из Берлина.",
+         "meaning": "From Berlin."
+        },
+        {
+         "text": "Из Москвы.",
+         "meaning": "From Moscow."
+        },
+        {
+         "text": "Из Петербурга.",
+         "meaning": "From Petersburg."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Где работает Анна?",
+       "meaning": "Where does Anna work?",
+       "options": [
+        {
+         "text": "В ресторане.",
+         "meaning": "In a restaurant."
+        },
+        {
+         "text": "В гостинице.",
+         "meaning": "In a hotel."
+        },
+        {
+         "text": "В магазине.",
+         "meaning": "In a shop."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Где работает Иван?",
+       "meaning": "Where does Ivan work?",
+       "options": [
+        {
+         "text": "В гостинице.",
+         "meaning": "In a hotel."
+        },
+        {
+         "text": "В аптеке.",
+         "meaning": "In a pharmacy."
+        },
+        {
+         "text": "В ресторане.",
+         "meaning": "In a restaurant."
+        }
+       ],
+       "answer": 2
+      }
+     ]
     ],
     "humanReviewed": false
    }
