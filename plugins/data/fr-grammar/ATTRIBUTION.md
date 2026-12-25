@@ -29,8 +29,8 @@ per level and their order are qinqin's own; the levels are estimates ("≈ A1" t
   English label and the lesson). `node scripts/build-grammar-pack.mjs --pack fr` validates the fragments and writes
   `lessons.json` and `COVERAGE.md` (the row-to-lesson table). Never edit `lessons.json` by hand.
 - **Variety.** The French of France as it is taught today, neutral everyday register, the usual spelling (the 1990
-  corrections accepted). Regional forms (the Belgian and Swiss septante and
-  nonante) and features of casual speech (the dropped ne, on for nous, quand tu arrives for the future) are named in the
+  corrections accepted). Regional forms (such as the Belgian and Swiss
+  septante) and features of casual speech (the dropped ne, on for nous, quand tu arrives for the future) are named in the
   explanations, never taught as the norm.
 - **IPA readings.** Every sounds-and-spelling example has a broad IPA transcription of
   standard French between slashes, as the fr-words dictionary writes it: the nasal vowels with the combining tilde

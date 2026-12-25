@@ -1,7 +1,7 @@
 # French grammar explained in German — coverage
 
 French grammar explained in German, for German speakers. The French taught is the French of France (standard pronunciation, the spelling most French texts use, with the
-1990 corrections accepted but not required); regional forms (the Belgian and Swiss septante and nonante) are named as
+1990 corrections accepted but not required); regional forms (such as the Belgian and Swiss septante) are named as
 regional, never taught as the norm. The CEFR describes what a learner can do, not which grammar to teach, and no DELF, DALF or
 France Education International text is reproduced: the selection and order of grammar points per level are
 qinqin’s own, and the levels are estimates. Explanations, examples, IPA, translations and exercises were

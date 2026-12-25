@@ -285,7 +285,7 @@ const IT_SOURCE = 'Italian grammar explained in English. ' + IT_SOURCE_TAIL;
 const IT_DE_SOURCE = 'Italian grammar explained in German, for German speakers. ' + IT_SOURCE_TAIL;
 const FR_SOURCE_TAIL =
 	'The French taught is the French of France (standard pronunciation, the spelling most French texts use, with the\n' +
-	'1990 corrections accepted but not required); regional forms (the Belgian and Swiss septante and nonante) are named as\n' +
+	'1990 corrections accepted but not required); regional forms (such as the Belgian and Swiss septante) are named as\n' +
 	'regional, never taught as the norm. The CEFR describes what a learner can do, not which grammar to teach, and no DELF, DALF or\n' +
 	'France Education International text is reproduced: the selection and order of grammar points per level are\n' +
 	'qinqin\u2019s own, and the levels are estimates. Explanations, examples, IPA, translations and exercises were\n' +
@@ -690,7 +690,7 @@ export function checkItIpa(reading) {
 // IPA writes it: the oral vowels (with ɛ, ɔ, ø, œ, ə, and a beside the back ɑ that the dictionaries keep in pâte), the nasal vowels written with the
 // combining tilde (U+0303: ɑ̃ ɛ̃ ɔ̃ œ̃), the glides j, w and ɥ, the uvular ʁ, the linking mark ‿ of a liaison, the
 // syllable dot and spaces. French has no lexical stress, so no stress mark is written; the length mark ː is refused
-// too. A letter of the spelling (c, h, q, x, r) is refused; y is the vowel of tu.
+// too. A letter of the spelling (c, g, h, q, r, x) is refused; y is the vowel of tu.
 const FR_IPA = new Set([...'aɑeɛiouyøœəɔjwɥbdfɡklmnɲŋpʁstvzʃʒ\u0303‿. ']);
 const FR_NASAL_BASES = new Set([...'ɑɛɔœ']);
 export function checkFrIpa(reading) {
