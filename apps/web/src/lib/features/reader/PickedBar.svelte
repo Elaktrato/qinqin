@@ -59,13 +59,14 @@
 		notice = '';
 	});
 
-	// A selection low on the screen scrolls up above the bar when it starts somewhere new (not while its end handle
-	// moves): the page stays free to scroll on. The room under the page's end comes first, for the last line.
-	const startKey = $derived(lookup.picked ? `${lookup.picked.span.p}:${lookup.picked.span.start}` : '');
+	// A selection low on the screen scrolls up above the bar when the bar comes up, once: the page stays free to
+	// scroll on, and the selection's handles are not fought. The room under the page's end comes first, for the last
+	// line.
+	let scrolled = false;
 	$effect(() => {
-		void startKey;
 		const el = bar;
-		if (!el) return;
+		if (!el || scrolled) return;
+		scrolled = true;
 		untrack(() => {
 			keepSpace();
 			lookup.keepWordAbove(el.getBoundingClientRect().top);

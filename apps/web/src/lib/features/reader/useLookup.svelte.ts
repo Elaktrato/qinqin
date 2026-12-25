@@ -34,7 +34,7 @@ import { anchorOf, inPopup, onLookupBackdrop, PopupPointer } from './popupPointe
 import type { PopupHost } from './popupHost';
 import { PopupStack } from './popupStack.svelte';
 import { copyTextOf } from './copySelection';
-import { inPicked, leaveBar, PICKED_PRESS_MS } from './pickedBar';
+import { inPicked, leaveBar, PICKED_PRESS_MS, samePlace } from './pickedBar';
 import { lookupSelection, selectionSpanTarget, type PickedSelection, type SelectionAt } from './selectionLookup';
 import { TAP_IGNORE, TAP_SETTLE_MS, TapTracker, tapProbes, touchClick, type PointerSample } from './tapGesture';
 
@@ -399,10 +399,7 @@ export class LookupController implements PopupHost {
 		this.#selectionAbort = null;
 		this.#selectionSpan = null;
 		this.selectedSpan = null;
-		this.picked = leaveBar(
-			untrack(() => this.picked),
-			this.wordParagraph()
-		); // effects call close()
+		this.picked = leaveBar(() => this.picked, this.wordParagraph()); // effects call close()
 		clearTimeout(this.#selectionTimer);
 		cancelAnimationFrame(this.#frame);
 		this.#frame = 0;
@@ -677,7 +674,7 @@ export class LookupController implements PopupHost {
 		}
 		if (this.#touchSelecting) {
 			// A finger selects to copy as often as to look up: the page stays selected, the bar offers both.
-			this.close(); // a tap's lookup still on its way must not open over the bar
+			if (!samePlace(this.picked?.span, span)) this.close(); // a tap lookup on its way must not open over the bar
 			this.#word = paragraphElement(container, span.p);
 			this.selectedSpan = forHighlight;
 			this.picked = { span, target, paragraph: text, copy: copyTextOf(selection.getRangeAt(0)) };
@@ -697,7 +694,7 @@ export class LookupController implements PopupHost {
 
 	/** Closes the selection bar; with `deselect` (Escape) the page's selection goes too. */
 	dismissPicked(deselect = true): void {
-		this.picked = leaveBar(this.picked, this.wordParagraph());
+		this.picked = leaveBar(() => this.picked, this.wordParagraph());
 		this.selectedSpan = null;
 		if (deselect && typeof window !== 'undefined') window.getSelection()?.removeAllRanges();
 	}

@@ -66,7 +66,7 @@ describe('PickedBar', () => {
 		expect(button('Listen')).toBeTruthy();
 	});
 
-	it('scrolls the selection above the bar once, not again when the screen resizes', async () => {
+	it('scrolls the selection above the bar once, when it comes up, not again on a resize', async () => {
 		const lookup = show();
 		await tick();
 		expect(lookup.keepWordAbove).toHaveBeenCalledOnce();
