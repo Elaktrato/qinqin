@@ -4,9 +4,12 @@
 	// red text and icon (it opens a confirm sheet; never a red fill). Sticky above the phone's bottom bar, or above the
 	// phone's own navigation bar where the bottom bar does not show (#483).
 	//
-	// API: <ActionBar label actions />
+	// API: <ActionBar label actions floating? />
 	//   label    the toolbar's accessible name ("4 selected")
 	//   actions  { id, label, icon, onclick, danger?, disabled? }[]
+	//   floating fixed at the foot of the screen over the page (above the bottom bar), for a selection of page text
+	//            (the reader's PickedBar, which keeps a press on it from taking the page's selection)
+	//   element  the bar's element (bind:element), to measure it
 	import Icon from './Icon.svelte';
 	import type { IconName } from './icons/lucide';
 
@@ -18,10 +21,15 @@
 		danger?: boolean;
 		disabled?: boolean;
 	};
-	let { label, actions }: { label: string; actions: Action[] } = $props();
+	let {
+		label,
+		actions,
+		floating = false,
+		element = $bindable(null)
+	}: { label: string; actions: Action[]; floating?: boolean; element?: HTMLElement | null } = $props();
 </script>
 
-<div class="action-bar" role="toolbar" aria-label={label}>
+<div bind:this={element} class="action-bar" class:floating role="toolbar" aria-label={label}>
 	{#each actions as action (action.id)}
 		<button
 			type="button"
@@ -47,6 +55,14 @@
 		padding-bottom: var(--bottom-safe-pad);
 		border-top: 1px solid var(--line);
 		background: var(--panel);
+	}
+	.floating {
+		position: fixed;
+		left: 0;
+		right: 0;
+		z-index: calc(var(--layer-float) - 10);
+		margin: 0;
+		box-shadow: var(--shadow-float);
 	}
 	.action {
 		flex: 1;

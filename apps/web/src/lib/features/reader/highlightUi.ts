@@ -28,7 +28,8 @@ export interface HighlightActions {
 	readonly color: HighlightColor;
 	readonly ready: boolean;
 	readonly notice: string;
-	pick(color: HighlightColor): void;
+	/** Highlights the selection; resolves false when it refused or the save failed (the notice says why). */
+	pick(color: HighlightColor): Promise<boolean>;
 	note(): void;
 	/** Reads the selection aloud (#232); the bar shows the button only when it is given. */
 	readAloud?: () => void;
