@@ -1,0 +1,1598 @@
+[
+	{
+		"id": "b1-short-text-0001",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo Jana,\nich stehe leider noch im Stau auf der Autobahn. Ich schaffe es nicht um 19.30 Uhr zum Kino, sondern erst gegen 19.50 Uhr. Der Film fängt zum Glück erst um 20 Uhr an. Kannst du schon die Karten an der Kasse abholen? Ich habe sie online auf meinen Namen reserviert. Warte bitte nicht vorne am Haupteingang, sondern am Seiteneingang neben dem Parkhaus. Dort ist es nicht so voll.\nBis gleich!\nMehmet"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0001-1",
+				"stem": "Was soll Jana machen?",
+				"choices": [
+					"die Karten abholen",
+					"die Karten online reservieren",
+					"im Parkhaus warten"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Mehmet asks: \"Kannst du schon die Karten an der Kasse abholen?\" He has already reserved them online himself.",
+					"hr": "Mehmet pita: „Kannst du schon die Karten an der Kasse abholen?” Karte je sam već rezervirao na internetu."
+				}
+			},
+			{
+				"id": "b1-short-text-0001-2",
+				"stem": "Wo treffen sich Jana und Mehmet?",
+				"choices": [
+					"am Haupteingang",
+					"an der Kasse",
+					"am Seiteneingang"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He writes that she should wait \"am Seiteneingang neben dem Parkhaus\", not at the main entrance.",
+					"hr": "Piše da ga čeka „am Seiteneingang neben dem Parkhaus”, a ne na glavnom ulazu."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0002",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Lieber Paul,\nich muss heute länger arbeiten und komme erst um halb acht nach Hause. Im Kühlschrank steht noch Gemüsesuppe von gestern. Du musst sie nur zehn Minuten warm machen. Bitte geh nach dem Essen mit Bello eine Runde spazieren, aber nicht in den Park, weil dort gerade gebaut wird. Und vergiss nicht: Um 17 Uhr hast du Gitarrenunterricht bei Frau Lorenz!\nKuss, Mama"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0002-1",
+				"stem": "Was soll Paul nach dem Essen machen?",
+				"choices": [
+					"Gemüsesuppe kochen",
+					"Gitarre üben",
+					"mit dem Hund spazieren gehen"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Bitte geh nach dem Essen mit Bello eine Runde spazieren\": Bello is the dog. The soup is already made; he only has to heat it.",
+					"hr": "„Bitte geh nach dem Essen mit Bello eine Runde spazieren”: Bello je pas. Juha je već skuhana, treba je samo podgrijati."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0003",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo Frau Becker,\ndie Teambesprechung am Mittwoch findet leider nicht statt, weil Herr Schäfer krank ist. Wir haben sie auf Donnerstag, 10 Uhr, verschoben. Der Raum bleibt gleich (Raum 214). Könnten Sie bitte die Verkaufszahlen vom letzten Monat mitbringen? Die Präsentation macht diesmal Frau Yilmaz, Sie müssen also nichts vorbereiten.\nViele Grüße\nTobias Kern"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0003-1",
+				"stem": "Wann ist die Besprechung jetzt?",
+				"choices": [
+					"am Mittwoch",
+					"am Donnerstag",
+					"am Freitag"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The meeting was moved: \"Wir haben sie auf Donnerstag, 10 Uhr, verschoben.\"",
+					"hr": "Sastanak je pomaknut: „Wir haben sie auf Donnerstag, 10 Uhr, verschoben.”"
+				}
+			},
+			{
+				"id": "b1-short-text-0003-2",
+				"stem": "Frau Becker soll …",
+				"choices": [
+					"die Verkaufszahlen mitbringen.",
+					"die Präsentation halten.",
+					"einen anderen Raum suchen."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She is asked to bring \"die Verkaufszahlen vom letzten Monat\". Frau Yilmaz gives the presentation.",
+					"hr": "Treba donijeti „die Verkaufszahlen vom letzten Monat”. Prezentaciju drži gospođa Yilmaz."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0004",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Praxis Dr. med. Anna Hoffmann\nAllgemeinmedizin\n\nUnsere Praxis bleibt vom 4. bis 15. August wegen Urlaub geschlossen.\nIn dringenden Fällen wenden Sie sich bitte an unsere Vertretung:\nDr. Samir Aziz, Lindenstraße 8, Tel. 0221 45 67 89\nSprechzeiten der Vertretung: Mo–Fr 8–12 Uhr, Di und Do auch 15–18 Uhr.\nRezepte können Sie bis zum 1. August bei uns abholen.\nAb dem 18. August sind wir wieder für Sie da."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0004-1",
+				"stem": "Bis wann kann man Rezepte bei Dr. Hoffmann abholen?",
+				"choices": [
+					"bis zum 1. August",
+					"bis zum 4. August",
+					"bis zum 15. August"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The sign says: \"Rezepte können Sie bis zum 1. August bei uns abholen.\" The practice is closed from 4 to 15 August.",
+					"hr": "Na natpisu piše: „Rezepte können Sie bis zum 1. August bei uns abholen.” Ordinacija je zatvorena od 4. do 15. kolovoza."
+				}
+			},
+			{
+				"id": "b1-short-text-0004-2",
+				"stem": "Dr. Aziz hat am Dienstagnachmittag …",
+				"choices": [
+					"keine Sprechstunde.",
+					"von 15 bis 18 Uhr Sprechstunde.",
+					"nur bis 12 Uhr geöffnet."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "His hours are Mon–Fri 8–12, and \"Di und Do auch 15–18 Uhr\", so on Tuesday afternoon he is open from 15 to 18.",
+					"hr": "Radi od ponedjeljka do petka 8–12, a „Di und Do auch 15–18 Uhr”, dakle u utorak poslijepodne od 15 do 18 sati."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0005",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bäckerei Schröder\n\nLiebe Kundinnen und Kunden,\nab dem 1. März haben wir neue Öffnungszeiten:\nMontag bis Freitag: 6.30–18.00 Uhr\nSamstag: 7.00–13.00 Uhr\nSonntag: 8.00–11.00 Uhr\nMittwochs schließen wir schon um 14 Uhr.\nBestellungen für Torten nehmen wir bis spätestens drei Tage vorher an, gern auch telefonisch.\nIhr Team der Bäckerei Schröder"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0005-1",
+				"stem": "Am Mittwoch ist die Bäckerei …",
+				"choices": [
+					"bis 18 Uhr geöffnet.",
+					"bis 13 Uhr geöffnet.",
+					"bis 14 Uhr geöffnet."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Mittwochs schließen wir schon um 14 Uhr\": on Wednesdays it closes earlier than on the other weekdays.",
+					"hr": "„Mittwochs schließen wir schon um 14 Uhr”: srijedom se zatvara ranije nego ostalim radnim danima."
+				}
+			},
+			{
+				"id": "b1-short-text-0005-2",
+				"stem": "Eine Torte muss man …",
+				"choices": [
+					"spätestens drei Tage vorher bestellen.",
+					"am Sonntag abholen.",
+					"persönlich in der Bäckerei bestellen."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Cake orders are taken \"bis spätestens drei Tage vorher\"; ordering by phone is also fine.",
+					"hr": "Narudžbe torti primaju se „bis spätestens drei Tage vorher”; može se naručiti i telefonom."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0006",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Verkaufe Damenfahrrad\n\nGut erhaltenes Fahrrad, 28 Zoll, 7 Gänge, Farbe Dunkelblau, drei Jahre alt. Mit Licht, Korb und neuem Schloss. Die Reifen habe ich im Frühling gewechselt. Ich verkaufe es, weil ich nach Hamburg umziehe und dort mit der Bahn zur Arbeit fahre. Preis: 180 Euro (neu 450 Euro). Ansehen und Probefahren am Wochenende möglich.\nBitte nur per SMS: 0176 2345 891, Agnieszka"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0006-1",
+				"stem": "Warum verkauft Agnieszka das Fahrrad?",
+				"choices": [
+					"Es ist zu alt.",
+					"Sie zieht in eine andere Stadt.",
+					"Sie hat ein neues Fahrrad gekauft."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She writes: \"weil ich nach Hamburg umziehe\", so she is moving to another city.",
+					"hr": "Piše: „weil ich nach Hamburg umziehe”, dakle seli se u drugi grad."
+				}
+			},
+			{
+				"id": "b1-short-text-0006-2",
+				"stem": "Wie kann man Agnieszka erreichen?",
+				"choices": [
+					"per E-Mail",
+					"per Anruf",
+					"per SMS"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The ad says \"Bitte nur per SMS\": only text messages, no calls.",
+					"hr": "U oglasu piše „Bitte nur per SMS”: samo poruke, bez poziva."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0007",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Guten Tag, Herr Novak, hier ist Sabine Wolf von der Zahnarztpraxis Dr. Brandt. Ich rufe wegen Ihres Termins am Montag um 9.15 Uhr an. Leider ist Dr. Brandt an diesem Vormittag auf einer Fortbildung. Wir könnten Ihnen stattdessen Dienstag um 8.30 Uhr oder Mittwoch um 16 Uhr anbieten. Bitte rufen Sie uns bis Freitagmittag zurück und sagen Sie, welcher Termin Ihnen besser passt. Vielen Dank und auf Wiederhören."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0007-1",
+				"stem": "Was soll Herr Novak tun?",
+				"choices": [
+					"am Montag um 9.15 Uhr kommen",
+					"bis Freitagmittag in der Praxis anrufen",
+					"am Dienstag um 8.30 Uhr kommen"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Bitte rufen Sie uns bis Freitagmittag zurück\": he has to call first and choose one of the two new times.",
+					"hr": "„Bitte rufen Sie uns bis Freitagmittag zurück”: mora prvo nazvati i odabrati jedan od dva nova termina."
+				}
+			},
+			{
+				"id": "b1-short-text-0007-2",
+				"stem": "Warum muss der Termin verschoben werden?",
+				"choices": [
+					"Herr Novak hat keine Zeit.",
+					"Frau Wolf ist im Urlaub.",
+					"Der Zahnarzt ist nicht da."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Dr. Brandt is away that morning: \"auf einer Fortbildung\" (at a training course).",
+					"hr": "Dr. Brandt tog jutra nije tamo: „auf einer Fortbildung” (na stručnom usavršavanju)."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0008",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Kursteilnehmerinnen und Kursteilnehmer,\nab nächster Woche findet unser Deutschkurs B1 nicht mehr in Raum 12, sondern in Raum 31 im dritten Stock statt. Die Uhrzeit ändert sich nicht: dienstags und donnerstags von 18 bis 20.15 Uhr. Am Donnerstag schreiben wir den Test zu Kapitel 6. Bringen Sie bitte Ihr Wörterbuch mit, Handys sind während des Tests nicht erlaubt.\nBis Dienstag!\nIhre Kursleiterin Elena Russo"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0008-1",
+				"stem": "Was ändert sich ab nächster Woche?",
+				"choices": [
+					"der Raum",
+					"die Uhrzeit",
+					"die Kursleiterin"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The course moves \"nicht mehr in Raum 12, sondern in Raum 31\"; the text says the time stays the same.",
+					"hr": "Tečaj se održava „nicht mehr in Raum 12, sondern in Raum 31”; vrijeme ostaje isto."
+				}
+			},
+			{
+				"id": "b1-short-text-0008-2",
+				"stem": "Was sollen die Teilnehmer zum Test mitbringen?",
+				"choices": [
+					"ein Wörterbuch",
+					"ihr Handy",
+					"das Buch zu Kapitel 6"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Bringen Sie bitte Ihr Wörterbuch mit\"; phones are not allowed during the test.",
+					"hr": "„Bringen Sie bitte Ihr Wörterbuch mit”; mobiteli tijekom testa nisu dopušteni."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0009",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallenbad Am Stadtpark\n\nWichtige Information!\nWegen der Schwimm-Meisterschaften der Schulen ist das große Becken am Samstag, 12. Oktober, den ganzen Tag gesperrt. Das Kinderbecken und die Sauna sind wie immer von 9 bis 21 Uhr geöffnet. Besitzer einer Jahreskarte können dafür an einem anderen Tag ihrer Wahl kostenlos die Sauna besuchen. Bitte zeigen Sie dazu Ihre Karte an der Kasse.\nWir danken für Ihr Verständnis."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0009-1",
+				"stem": "Was kann man am 12. Oktober nicht benutzen?",
+				"choices": [
+					"das große Becken",
+					"das Kinderbecken",
+					"die Sauna"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"das große Becken ... gesperrt\": the big pool is closed; the children's pool and the sauna are open as usual.",
+					"hr": "„das große Becken ... gesperrt”: veliki bazen je zatvoren, a dječji bazen i sauna rade kao i obično."
+				}
+			},
+			{
+				"id": "b1-short-text-0009-2",
+				"stem": "Wer eine Jahreskarte hat, …",
+				"choices": [
+					"bekommt Geld zurück.",
+					"kann einmal gratis in die Sauna.",
+					"darf an den Meisterschaften teilnehmen."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Annual pass holders can visit the sauna \"kostenlos\" (free) on another day of their choice.",
+					"hr": "Vlasnici godišnje karte mogu nekog drugog dana po izboru „kostenlos” (besplatno) ići u saunu."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0010",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo Frau Kaya,\nhier ist Ihre Nachbarin Monika aus dem zweiten Stock. Der Postbote hat heute Vormittag ein Paket für Sie bei mir abgegeben. Es ist ziemlich schwer! Ich bin heute bis 16 Uhr bei der Arbeit und danach ab 18 Uhr beim Sport. Sie können es also zwischen 16 und 18 Uhr oder morgen früh vor acht Uhr bei mir abholen. Wenn das nicht geht, schreiben Sie mir einfach.\nLiebe Grüße\nMonika"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0010-1",
+				"stem": "Wann kann Frau Kaya das Paket heute abholen?",
+				"choices": [
+					"am Vormittag",
+					"nach 18 Uhr",
+					"zwischen 16 und 18 Uhr"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Monika is at work until 16:00 and at sport from 18:00, so today it is \"zwischen 16 und 18 Uhr\".",
+					"hr": "Monika je na poslu do 16 sati, a od 18 sati na sportu, pa danas može „zwischen 16 und 18 Uhr”."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0011",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo ihr Lieben,\nich ziehe Ende Juni für ein Jahr nach Kanada! Vorher möchte ich mich am Samstag, den 22. Juni, von euch verabschieden. Wir treffen uns um 19 Uhr im Restaurant „Da Luca“ in der Bahnhofstraße. Das Essen bezahle ich, nur die Getränke bezahlt bitte jeder selbst. Bitte bringt keine Geschenke mit – in meinen Koffer passt nichts mehr! Schreibt mir lieber einen Tipp für Kanada auf eine Karte. Sagt mir bitte bis Mittwoch Bescheid, ob ihr kommt.\nEure Ivana"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0011-1",
+				"stem": "Was bezahlen die Gäste selbst?",
+				"choices": [
+					"das Essen",
+					"die Getränke",
+					"das Essen und die Getränke"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Das Essen bezahle ich, nur die Getränke bezahlt bitte jeder selbst.\"",
+					"hr": "„Das Essen bezahle ich, nur die Getränke bezahlt bitte jeder selbst.” Gosti plaćaju samo piće."
+				}
+			},
+			{
+				"id": "b1-short-text-0011-2",
+				"stem": "Ivana wünscht sich …",
+				"choices": [
+					"einen Tipp für Kanada.",
+					"Bücher über Kanada.",
+					"viele Geschenke."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She asks for no presents (her suitcase is full) but \"einen Tipp für Kanada\" written on a card.",
+					"hr": "Ne želi poklone (kofer joj je pun), nego „einen Tipp für Kanada” napisan na čestitki."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0012",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Lea,\nvielen Dank, dass du heute Abend auf Emil und Mia aufpasst! Wir sind im Theater und kommen gegen 23 Uhr zurück. Die Kinder haben schon gegessen. Mia darf noch eine halbe Stunde fernsehen, Emil soll um 20 Uhr ins Bett, weil er morgen früh einen Ausflug mit dem Fußballverein macht. Pizza für dich liegt im Gefrierschrank. Falls etwas ist, ruf bitte Thomas an, mein Handy ist im Theater aus.\nViele Grüße\nKatrin"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0012-1",
+				"stem": "Warum soll Emil früh ins Bett?",
+				"choices": [
+					"Er ist krank.",
+					"Er macht morgen einen Ausflug.",
+					"Er hat schon ferngesehen."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Emil goes to bed at 20:00 \"weil er morgen früh einen Ausflug mit dem Fußballverein macht\".",
+					"hr": "Emil ide spavati u 20 sati „weil er morgen früh einen Ausflug mit dem Fußballverein macht”."
+				}
+			},
+			{
+				"id": "b1-short-text-0012-2",
+				"stem": "Wen soll Lea anrufen, wenn es ein Problem gibt?",
+				"choices": [
+					"Katrin",
+					"Mia",
+					"Thomas"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Falls etwas ist, ruf bitte Thomas an\": Katrin's phone is switched off in the theatre.",
+					"hr": "„Falls etwas ist, ruf bitte Thomas an”: Katrinin mobitel je u kazalištu isključen."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0013",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Sonnen-Apotheke\n\nHeute, Mittwoch, haben wir ab 13 Uhr geschlossen.\nDen Notdienst übernimmt heute die Rosen-Apotheke am Marktplatz 3. Sie ist bis morgen früh um 8 Uhr geöffnet. Bitte beachten Sie: Für den Notdienst in der Nacht zahlen Sie eine Gebühr von 2,50 Euro.\nBestellte Medikamente können Sie ab morgen, 8 Uhr, wieder bei uns abholen.\nIhre Sonnen-Apotheke"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0013-1",
+				"stem": "Wo bekommt man heute Abend Medikamente?",
+				"choices": [
+					"in der Rosen-Apotheke",
+					"in der Sonnen-Apotheke",
+					"beim Arzt am Marktplatz"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The Sonnen-Apotheke closes at 13:00; the emergency service (\"Notdienst\") is at the Rosen-Apotheke until 8:00 tomorrow.",
+					"hr": "Sonnen-Apotheke se zatvara u 13 sati; dežurna ljekarna („Notdienst”) je Rosen-Apotheke do sutra u 8 sati."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0014",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Mitfahrgelegenheit nach München\n\nIch fahre am Freitag, 8. November, mit dem Auto von Stuttgart nach München und habe noch zwei Plätze frei. Abfahrt: 15 Uhr am Hauptbahnhof Stuttgart, Ankunft ca. 17.30 Uhr am Ostbahnhof München. Preis pro Person: 20 Euro. Ich nehme nur kleines Gepäck mit, also keine großen Koffer! Rauchen ist im Auto nicht erlaubt. Zurück fahre ich am Sonntagabend.\nInteresse? Schreib an luca.ferri@mailbox.de"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0014-1",
+				"stem": "Was darf man nicht mitnehmen?",
+				"choices": [
+					"einen Rucksack",
+					"einen großen Koffer",
+					"eine kleine Tasche"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Ich nehme nur kleines Gepäck mit, also keine großen Koffer!\"",
+					"hr": "„Ich nehme nur kleines Gepäck mit, also keine großen Koffer!” Velik kofer nije dopušten."
+				}
+			},
+			{
+				"id": "b1-short-text-0014-2",
+				"stem": "Wo kommt das Auto in München an?",
+				"choices": [
+					"am Flughafen",
+					"am Hauptbahnhof",
+					"am Ostbahnhof"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Ankunft ca. 17.30 Uhr am Ostbahnhof München\"; the Hauptbahnhof is where it leaves in Stuttgart.",
+					"hr": "„Ankunft ca. 17.30 Uhr am Ostbahnhof München”; s glavnog kolodvora (Hauptbahnhof) polazi u Stuttgartu."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0015",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo Frau Schmidt, hier ist der Salon „Schnittpunkt“, Dilara am Apparat. Sie haben morgen um 14 Uhr einen Termin zum Färben bei uns. Leider ist unsere Kollegin Jasmin krank geworden. Ich könnte Ihnen morgen um 14 Uhr nur das Schneiden anbieten, das Färben würde dann am Samstag um 10 Uhr gehen. Oder Sie kommen nächsten Dienstag um 11 Uhr für beides. Rufen Sie uns bitte kurz zurück. Danke schön!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0015-1",
+				"stem": "Wann kann Frau Schmidt sich die Haare an einem Tag schneiden und färben lassen?",
+				"choices": [
+					"morgen um 14 Uhr",
+					"am Samstag um 10 Uhr",
+					"am Dienstag um 11 Uhr"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Oder Sie kommen nächsten Dienstag um 11 Uhr für beides\": both on one day only on Tuesday.",
+					"hr": "„Oder Sie kommen nächsten Dienstag um 11 Uhr für beides”: oboje u jednom danu može samo u utorak."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0016",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Eltern der U12,\nwegen des starken Regens ist der Rasenplatz am Sportpark seit gestern gesperrt. Das Training am Donnerstag findet deshalb in der Turnhalle der Goetheschule statt. Es beginnt wie immer um 17 Uhr, endet aber schon um 18 Uhr statt um 18.30 Uhr. Bitte geben Sie Ihren Kindern Hallenschuhe mit, Fußballschuhe sind in der Halle verboten.\nSportliche Grüße\nTrainer Marek Nowak"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0016-1",
+				"stem": "Wann endet das Training am Donnerstag?",
+				"choices": [
+					"um 17 Uhr",
+					"um 18 Uhr",
+					"um 18.30 Uhr"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"endet aber schon um 18 Uhr statt um 18.30 Uhr\": 18:30 is the usual end.",
+					"hr": "„endet aber schon um 18 Uhr statt um 18.30 Uhr”: 18.30 je uobičajeni kraj."
+				}
+			},
+			{
+				"id": "b1-short-text-0016-2",
+				"stem": "Die Kinder sollen … mitbringen.",
+				"choices": [
+					"Fußballschuhe",
+					"Regenjacken",
+					"Hallenschuhe"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Bitte geben Sie Ihren Kindern Hallenschuhe mit\"; football boots are not allowed in the hall.",
+					"hr": "„Bitte geben Sie Ihren Kindern Hallenschuhe mit”; kopačke u dvorani nisu dopuštene."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0017",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Gasthaus Zur Linde\n\nMittagstisch von Montag bis Freitag, 11.30–14.30 Uhr\nJeden Tag zwei Gerichte zur Auswahl, eins davon immer vegetarisch.\nHauptgericht mit Salat: 9,50 Euro\nHauptgericht mit Salat und Suppe: 11,50 Euro\nKaffee nach dem Essen: gratis\nFür Gruppen ab acht Personen bitten wir um Reservierung.\nAm Wochenende gibt es keinen Mittagstisch, sondern unsere normale Speisekarte."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0017-1",
+				"stem": "Wie viel kostet ein Hauptgericht mit Salat und Suppe?",
+				"choices": [
+					"11,50 Euro",
+					"9,50 Euro",
+					"12,50 Euro"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Hauptgericht mit Salat und Suppe: 11,50 Euro\"; 9,50 Euro is the price without soup.",
+					"hr": "„Hauptgericht mit Salat und Suppe: 11,50 Euro”; 9,50 eura je cijena bez juhe."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0018",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Café Morgenrot sucht Aushilfe!\n\nWir suchen ab sofort eine freundliche Aushilfe für den Service, ca. 12 Stunden pro Woche, vor allem samstags und sonntags von 9 bis 15 Uhr. Erfahrung ist nicht nötig, aber du solltest gut Deutsch sprechen und mindestens 18 Jahre alt sein. Wir zahlen 14 Euro pro Stunde, dazu kommt das Trinkgeld. Komm einfach mit deinem Lebenslauf vorbei, am besten nachmittags. Frag nach Sandra.\nCafé Morgenrot, Kirchgasse 5"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0018-1",
+				"stem": "Wann soll die Aushilfe vor allem arbeiten?",
+				"choices": [
+					"nachmittags",
+					"am Wochenende",
+					"jeden Abend"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The job is \"vor allem samstags und sonntags\", i.e. at the weekend. \"Nachmittags\" is the best time to drop in with a CV.",
+					"hr": "Posao je „vor allem samstags und sonntags”, dakle vikendom. „Nachmittags” je najbolje vrijeme da se donese životopis."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0019",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Sehr geehrte Mieterinnen und Mieter,\nam Dienstag, 14. Januar, werden zwischen 8 und 12 Uhr die Wasser- und Heizungszähler in allen Wohnungen abgelesen. Bitte sorgen Sie dafür, dass jemand zu Hause ist, oder geben Sie Ihren Schlüssel vorher bei Familie Demir im Erdgeschoss ab. Wer an diesem Tag nicht da sein kann, kann die Zählerstände auch selbst fotografieren und bis zum 20. Januar per E-Mail an die Hausverwaltung schicken.\nMit freundlichen Grüßen\nHausverwaltung Krüger"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0019-1",
+				"stem": "Bis wann muss man die Fotos der Zählerstände schicken?",
+				"choices": [
+					"bis zum 20. Januar",
+					"bis zum 14. Januar",
+					"bis 12 Uhr"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Tenants can photograph the \"Zählerstände\" (meter readings, the numbers shown on the meters) and send them \"bis zum 20. Januar per E-Mail\". The 14th is the day of the reading.",
+					"hr": "Stanari mogu fotografirati „Zählerstände” (stanja brojila, brojke na brojilima) i poslati ih „bis zum 20. Januar per E-Mail”. 14. siječnja je dan očitanja."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0020",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Sehr geehrter Herr Petrović,\nleider hat sich die Abflugzeit Ihres Fluges nach Split am 3. Juli geändert. Sie fliegen nicht mehr um 7.10 Uhr, sondern erst um 11.45 Uhr ab Frankfurt. Der Rückflug am 17. Juli bleibt unverändert. Wenn Ihnen die neue Zeit nicht passt, können Sie die Reise bis zum 10. Juni kostenlos absagen. Ihr Transfer vom Flughafen zum Hotel wird automatisch geändert.\nMit freundlichen Grüßen\nIhr Reisebüro Sonnenschein"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0020-1",
+				"stem": "Wann fliegt Herr Petrović jetzt nach Split?",
+				"choices": [
+					"um 7.10 Uhr",
+					"um 11.45 Uhr",
+					"am 17. Juli"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"nicht mehr um 7.10 Uhr, sondern erst um 11.45 Uhr\"; 17 July is the return flight.",
+					"hr": "„nicht mehr um 7.10 Uhr, sondern erst um 11.45 Uhr”; 17. srpnja je povratni let."
+				}
+			},
+			{
+				"id": "b1-short-text-0020-2",
+				"stem": "Was kann Herr Petrović bis zum 10. Juni machen?",
+				"choices": [
+					"einen Transfer buchen",
+					"den Rückflug ändern",
+					"die Reise ohne Kosten absagen"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He can cancel the trip \"bis zum 10. Juni kostenlos\". The transfer is changed automatically, and the return flight stays the same.",
+					"hr": "Može otkazati putovanje „bis zum 10. Juni kostenlos”. Prijevoz se mijenja automatski, a povratni let ostaje isti."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0021",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Eltern,\nam Montag, 7. April, kommt die Fotografin Frau Peters in unseren Kindergarten. Sie macht Einzelfotos und Gruppenfotos. Wenn Sie auch Fotos mit Geschwistern möchten, bringen Sie die Geschwister bitte zwischen 8 und 9 Uhr mit. Das Fotografieren ist kostenlos; Sie bezahlen nur die Bilder, die Sie bestellen. Bitte geben Sie den Zettel bis Freitag zurück, wenn Ihr Kind nicht fotografiert werden soll.\nIhr Team der Kita Sonnenblume"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0021-1",
+				"stem": "Wenn Eltern keine Fotos von ihrem Kind wollen, sollen sie …",
+				"choices": [
+					"den Zettel bis Freitag zurückgeben.",
+					"zwischen 8 und 9 Uhr kommen.",
+					"Frau Peters anrufen."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Bitte geben Sie den Zettel bis Freitag zurück, wenn Ihr Kind nicht fotografiert werden soll.\"",
+					"hr": "„Bitte geben Sie den Zettel bis Freitag zurück, wenn Ihr Kind nicht fotografiert werden soll.” Između 8 i 9 sati dolaze braća i sestre."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0022",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi Jonas,\nich bin bis Sonntag bei meinen Eltern in Leipzig. Kannst du bitte am Freitag den Müll rausbringen? Diese Woche ist eigentlich der Biomüll dran, das Papier erst nächste Woche. Außerdem kommt am Samstag zwischen 10 und 12 Uhr ein Mann wegen des Internets – bitte lass ihn rein, der Router steht in meinem Zimmer. Ich bringe dir dafür Kuchen von meiner Oma mit!\nDanke, Sophie"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0022-1",
+				"stem": "Welchen Müll soll Jonas diese Woche rausbringen?",
+				"choices": [
+					"das Papier",
+					"den Biomüll",
+					"das Glas"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Diese Woche ist eigentlich der Biomüll dran, das Papier erst nächste Woche.\"",
+					"hr": "„Diese Woche ist eigentlich der Biomüll dran, das Papier erst nächste Woche.” Ovaj tjedan je na redu biootpad."
+				}
+			},
+			{
+				"id": "b1-short-text-0022-2",
+				"stem": "Was soll Jonas am Samstag machen?",
+				"choices": [
+					"nach Leipzig fahren",
+					"Kuchen backen",
+					"einen Mann in die Wohnung lassen"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "A man comes about the internet on Saturday: \"bitte lass ihn rein\". Sophie brings the cake herself.",
+					"hr": "U subotu dolazi čovjek zbog interneta: „bitte lass ihn rein”. Kolač donosi Sophie."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0023",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Fitnessstudio Aktiv\n\nNeu ab September: Yoga für Anfänger!\nImmer montags von 19 bis 20 Uhr im Kursraum 2. Der Kurs ist für Mitglieder kostenlos, Gäste zahlen 8 Euro pro Stunde. Es können höchstens 15 Personen mitmachen, deshalb müssen Sie sich vorher an der Theke oder in unserer App anmelden. Matten gibt es bei uns, bitte bringen Sie aber ein großes Handtuch mit.\nIhr Aktiv-Team"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0023-1",
+				"stem": "Was sollen alle Teilnehmer mitbringen?",
+				"choices": [
+					"eine Matte",
+					"8 Euro",
+					"ein Handtuch"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"bitte bringen Sie aber ein großes Handtuch mit\". Mats are provided, and only guests pay 8 euros.",
+					"hr": "„bitte bringen Sie aber ein großes Handtuch mit”. Prostirke ima u teretani, a 8 eura plaćaju samo gosti."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0024",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Tandempartner gesucht!\n\nHallo, ich heiße Yuki, komme aus Japan und lebe seit fünf Monaten in Freiburg. Ich mache gerade einen Deutschkurs und möchte mehr sprechen. Wer hat Lust, sich einmal pro Woche mit mir zu treffen? Eine Stunde sprechen wir Deutsch, eine Stunde Japanisch oder Englisch – wie du möchtest. Ich habe meistens abends nach 18 Uhr Zeit, am Wochenende auch tagsüber. Gern in einem Café in der Altstadt.\nMeldet euch: yuki.t@posteo.de"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0024-1",
+				"stem": "Was möchte Yuki vor allem?",
+				"choices": [
+					"einen Deutschkurs finden",
+					"mit Japanischunterricht Geld verdienen",
+					"mehr Deutsch sprechen"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Yuki already attends a course and writes \"möchte mehr sprechen\"; the tandem is an exchange, not paid lessons.",
+					"hr": "Yuki već pohađa tečaj i piše „möchte mehr sprechen”; tandem je razmjena, a ne plaćena nastava."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0025",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi Fatima,\nmein Zug hat 40 Minuten Verspätung, weil es irgendwo ein Problem mit den Signalen gibt. Ich komme also nicht um 17.10 Uhr, sondern erst gegen 17.50 Uhr an. Holst du mich trotzdem ab? Wenn es für dich zu spät ist, kein Problem, dann nehme ich den Bus Nummer 7. Ich warte am Ausgang Nord, beim Blumenladen. Und ich habe einen riesigen Koffer dabei, also komm bitte lieber mit dem Auto, nicht mit dem Fahrrad!\nKuss, Selin"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0025-1",
+				"stem": "Wann kommt Selin an?",
+				"choices": [
+					"um 17.10 Uhr",
+					"gegen 17.50 Uhr",
+					"um 18.30 Uhr"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"nicht um 17.10 Uhr, sondern erst gegen 17.50 Uhr\": the train is 40 minutes late.",
+					"hr": "„nicht um 17.10 Uhr, sondern erst gegen 17.50 Uhr”: vlak kasni 40 minuta."
+				}
+			},
+			{
+				"id": "b1-short-text-0025-2",
+				"stem": "Was soll Fatima machen?",
+				"choices": [
+					"mit dem Auto kommen",
+					"den Bus Nummer 7 nehmen",
+					"Blumen kaufen"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Selin has a huge suitcase: \"komm bitte lieber mit dem Auto\". The bus is Selin's plan if Fatima cannot come.",
+					"hr": "Selin ima golem kofer: „komm bitte lieber mit dem Auto”. Autobus je Selinin plan ako Fatima ne može doći."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0026",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo Marko,\nkann ich nächstes Wochenende dein Auto leihen? Mein Auto ist in der Werkstatt und ich muss am Samstag Mamas alten Schrank zu mir holen. Ich würde es am Freitagabend nach der Arbeit bei dir abholen und am Sonntag bis 12 Uhr zurückbringen – natürlich mit vollem Tank. Falls du es am Samstag selbst brauchst, frage ich Onkel Zoran. Gib mir bitte bis morgen Bescheid.\nLiebe Grüße\nMaja"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0026-1",
+				"stem": "Warum braucht Maja das Auto?",
+				"choices": [
+					"Sie besucht Onkel Zoran.",
+					"Sie muss einen Schrank transportieren.",
+					"Sie fährt damit zur Arbeit."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"ich muss am Samstag Mamas alten Schrank zu mir holen\". She would only ask Uncle Zoran if Marko needs the car.",
+					"hr": "„ich muss am Samstag Mamas alten Schrank zu mir holen”. Ujaka Zorana pitat će samo ako Marku treba auto."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0027",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Kundinnen und Kunden,\nab sofort können Sie Ihren Einkauf auch online bestellen und bei uns im Markt abholen. Bestellen Sie bis 12 Uhr, dann liegt alles ab 17 Uhr am selben Tag für Sie bereit. Die Abholstation finden Sie neben dem Eingang beim Getränkemarkt. Bei Bestellungen ab 50 Euro ist der Service kostenlos, darunter zahlen Sie 2 Euro. Getränkekisten können leider nicht online bestellt werden.\nIhr Frischmarkt Berger"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0027-1",
+				"stem": "Was kostet der Service bei einer Bestellung für 30 Euro?",
+				"choices": [
+					"2 Euro",
+					"nichts",
+					"50 Euro"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The service is free only \"ab 50 Euro\"; \"darunter zahlen Sie 2 Euro\", so 30 euros costs 2 euros extra.",
+					"hr": "Usluga je besplatna tek „ab 50 Euro”; „darunter zahlen Sie 2 Euro”, pa narudžba od 30 eura košta 2 eura više."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0028",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Stadtmuseum Rosenheim\n\nJeden ersten Sonntag im Monat ist der Eintritt für alle frei!\nNormaler Eintritt: Erwachsene 7 Euro, Schüler und Studenten 4 Euro, Kinder unter 6 Jahren immer frei.\nÖffnungszeiten: Dienstag bis Sonntag 10–17 Uhr, donnerstags bis 20 Uhr. Montags geschlossen.\nFührungen für Familien gibt es jeden Samstag um 14 Uhr (3 Euro pro Person, Anmeldung an der Kasse)."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0028-1",
+				"stem": "An welchem Tag ist das Museum bis 20 Uhr geöffnet?",
+				"choices": [
+					"am Sonntag",
+					"am Donnerstag",
+					"am Montag"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"donnerstags bis 20 Uhr\"; on the other days it closes at 17:00, and on Mondays it is closed.",
+					"hr": "„donnerstags bis 20 Uhr”; ostalim danima zatvara se u 17 sati, a ponedjeljkom je zatvoren."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0029",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo Andrea,\nhättest du Lust, am Montag mit mir die Schicht zu tauschen? Ich habe eigentlich Frühschicht von 6 bis 14 Uhr, aber mein Sohn hat um 9 Uhr einen Termin beim Kinderarzt und ich möchte ihn begleiten. Du hast doch Spätschicht von 14 bis 22 Uhr, oder? Dafür würde ich am Mittwoch gern deine Spätschicht übernehmen, falls du das möchtest. Die Chefin ist einverstanden, wenn wir beide zustimmen.\nDanke dir!\nRenate"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0029-1",
+				"stem": "Warum möchte Renate die Schicht tauschen?",
+				"choices": [
+					"Sie ist krank.",
+					"Sie möchte mit ihrem Sohn zum Arzt.",
+					"Die Chefin möchte es so."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Her son has an appointment \"beim Kinderarzt\" at 9:00 \"und ich möchte ihn begleiten\".",
+					"hr": "Njezin sin ima termin „beim Kinderarzt” u 9 sati „und ich möchte ihn begleiten”."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0030",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Sehr geehrte Frau Bauer,\nIhr Termin zur Blutabnahme ist am Freitag, 9. Mai, um 7.45 Uhr. Bitte kommen Sie nüchtern, das heißt: Ab 22 Uhr am Abend vorher nichts mehr essen. Wasser und ungesüßten Tee dürfen Sie trinken, aber keinen Kaffee. Ihre Tabletten nehmen Sie bitte erst nach der Blutabnahme. Bringen Sie Ihre Versichertenkarte mit. Die Ergebnisse besprechen wir eine Woche später.\nIhre Praxis Dr. Okafor"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0030-1",
+				"stem": "Was darf Frau Bauer am Morgen vor dem Termin trinken?",
+				"choices": [
+					"Tee ohne Zucker",
+					"Kaffee",
+					"Milch"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Wasser und ungesüßten Tee dürfen Sie trinken, aber keinen Kaffee\"; \"ungesüßt\" means without sugar.",
+					"hr": "„Wasser und ungesüßten Tee dürfen Sie trinken, aber keinen Kaffee”; „ungesüßt” znači bez šećera."
+				}
+			},
+			{
+				"id": "b1-short-text-0030-2",
+				"stem": "Wann soll Frau Bauer ihre Tabletten nehmen?",
+				"choices": [
+					"um 22 Uhr am Abend vorher",
+					"vor dem Termin",
+					"nach der Blutabnahme"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Ihre Tabletten nehmen Sie bitte erst nach der Blutabnahme.\"",
+					"hr": "„Ihre Tabletten nehmen Sie bitte erst nach der Blutabnahme.” Tablete tek nakon vađenja krvi."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0031",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Kinderflohmarkt im Bürgerhaus\n\nSamstag, 21. September, 10–14 Uhr\nVerkauft werden Kinderkleidung, Spielzeug, Bücher und Kinderwagen. Wer selbst verkaufen möchte, kann einen Tisch für 6 Euro mieten (Anmeldung bis 15. September bei Frau Weber, Tel. 0731 88 21 04). Bitte keine Kleidung für Erwachsene! Es gibt auch Kaffee und Kuchen; das Geld dafür geht an den neuen Spielplatz im Ort."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0031-1",
+				"stem": "Wofür ist das Geld aus dem Verkauf von Kaffee und Kuchen?",
+				"choices": [
+					"für den neuen Spielplatz",
+					"für Frau Weber",
+					"für neue Tische"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"das Geld dafür geht an den neuen Spielplatz im Ort\"; \"dafür\" refers to the coffee and cake.",
+					"hr": "„das Geld dafür geht an den neuen Spielplatz im Ort”; „dafür” se odnosi na kavu i kolače."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0032",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo zusammen,\nwie ihr wisst, ziehe ich am Samstag in meine neue Wohnung in der Gartenstraße. Wer kann mir helfen? Der Transporter steht um 9 Uhr vor meiner alten Wohnung. Die neue Wohnung ist im vierten Stock und es gibt keinen Aufzug – also bitte bequeme Schuhe anziehen! Zum Mittagessen gibt es Pizza, und abends lade ich alle zum Grillen auf den neuen Balkon ein. Bitte antwortet mir bis Donnerstag.\nEuer Ahmad"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0032-1",
+				"stem": "Was ist das Problem bei der neuen Wohnung?",
+				"choices": [
+					"Sie hat keinen Balkon.",
+					"Sie ist sehr klein.",
+					"Es gibt keinen Aufzug."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"im vierten Stock und es gibt keinen Aufzug\". It does have a balcony: the barbecue will be there.",
+					"hr": "„im vierten Stock und es gibt keinen Aufzug”. Balkon ima, ondje će biti roštilj."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0033",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Terminbestätigung – Bürgeramt Mitte\n\nSehr geehrte Frau Rahimi,\nIhr Termin zur Anmeldung Ihres neuen Wohnsitzes ist am 12. Februar um 10.20 Uhr an Schalter 4. Bitte bringen Sie Ihren Reisepass und die Bestätigung Ihres Vermieters mit. Ohne diese Bestätigung können wir Sie leider nicht anmelden. Wenn Sie zu dem Termin nicht kommen können, sagen Sie ihn bitte online ab, damit andere Bürgerinnen und Bürger ihn nutzen können.\nMit freundlichen Grüßen\nIhr Bürgeramt"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0033-1",
+				"stem": "Was muss Frau Rahimi unbedingt mitbringen?",
+				"choices": [
+					"eine Bestätigung des Vermieters",
+					"ihren Mietvertrag",
+					"ein Passfoto"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Ohne diese Bestätigung können wir Sie leider nicht anmelden\": she needs the landlord's confirmation (and her passport).",
+					"hr": "„Ohne diese Bestätigung können wir Sie leider nicht anmelden”: treba potvrdu stanodavca (i putovnicu)."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0034",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hey Bianca,\nmeine Schwester ist krank und kann morgen nicht mit zum Konzert von „Blaulicht“ kommen. Hast du Lust? Das Ticket hat 45 Euro gekostet, aber du musst mir nur 30 geben. Das Konzert ist in der Stadthalle und beginnt um 20 Uhr, Einlass ist ab 19 Uhr. Ich würde vorher gern noch etwas essen gehen. Wollen wir uns um 18 Uhr beim Thai-Restaurant gegenüber treffen?\nSag schnell Bescheid!\nNadine"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0034-1",
+				"stem": "Wie viel soll Bianca für das Ticket bezahlen?",
+				"choices": [
+					"45 Euro",
+					"30 Euro",
+					"20 Euro"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The ticket cost 45 euros, \"aber du musst mir nur 30 geben\".",
+					"hr": "Ulaznica je stajala 45 eura, „aber du musst mir nur 30 geben”."
+				}
+			},
+			{
+				"id": "b1-short-text-0034-2",
+				"stem": "Wann treffen sich die beiden?",
+				"choices": [
+					"um 18 Uhr",
+					"um 19 Uhr",
+					"um 20 Uhr"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Nadine suggests meeting \"um 18 Uhr beim Thai-Restaurant\" to eat first; 19:00 is when the doors open.",
+					"hr": "Nadine predlaže susret „um 18 Uhr beim Thai-Restaurant” da prvo nešto pojedu; u 19 sati otvaraju se vrata."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0035",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Sehr geehrte Familie Lombardi,\nvielen Dank für Ihre Buchung vom 2. bis 6. August (Doppelzimmer mit Zusatzbett). Sie können Ihr Zimmer am Anreisetag ab 15 Uhr beziehen. Am Abreisetag muss das Zimmer bis 11 Uhr frei sein; Ihr Gepäck können Sie danach gern an der Rezeption lassen. Frühstück gibt es von 7 bis 10 Uhr im Wintergarten. Parkplätze in unserer Garage kosten 12 Euro pro Nacht.\nWir freuen uns auf Sie!\nHotel Seeblick"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0035-1",
+				"stem": "Bis wann muss die Familie am 6. August das Zimmer verlassen?",
+				"choices": [
+					"bis 15 Uhr",
+					"bis 10 Uhr",
+					"bis 11 Uhr"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "6 August is the day they leave: \"Am Abreisetag muss das Zimmer bis 11 Uhr frei sein.\"",
+					"hr": "6. kolovoza je dan odlaska: „Am Abreisetag muss das Zimmer bis 11 Uhr frei sein.”"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0036",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Information der Stadtwerke\n\nWegen des Feiertags am Donnerstag, 1. Mai, wird der Restmüll in Ihrer Straße in dieser Woche nicht am Donnerstag, sondern schon am Mittwoch abgeholt. Bitte stellen Sie Ihre Tonne bis 6 Uhr morgens an die Straße. Die Gelbe Tonne wird wie geplant am Montag geleert. Weitere Termine finden Sie im Abfallkalender oder in unserer App.\nVielen Dank!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0036-1",
+				"stem": "Wann wird der Restmüll in dieser Woche abgeholt?",
+				"choices": [
+					"am Montag",
+					"am Mittwoch",
+					"am Donnerstag"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"nicht am Donnerstag, sondern schon am Mittwoch\" because of the holiday; Monday is for the yellow bin.",
+					"hr": "„nicht am Donnerstag, sondern schon am Mittwoch” zbog blagdana; ponedjeljak je za žutu kantu."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0037",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Kochkurs: Türkische Küche\n\nLernen Sie mit Köchin Ayşe Kılıç einfache Gerichte aus der Türkei kennen – von Linsensuppe bis Baklava. Der Kurs findet an drei Freitagabenden statt (7., 14. und 21. März), jeweils von 18 bis 21.30 Uhr in der Küche der Volkshochschule. Kosten: 69 Euro, Lebensmittel inklusive. Bitte bringen Sie eine Schürze und eine Dose für Reste mit.\nAnmeldung bis 28. Februar unter www.vhs-ulm.de"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0037-1",
+				"stem": "Was ist im Preis enthalten?",
+				"choices": [
+					"eine Schürze",
+					"die Lebensmittel",
+					"ein Kochbuch"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Kosten: 69 Euro, Lebensmittel inklusive\". The apron is something you bring yourself.",
+					"hr": "„Kosten: 69 Euro, Lebensmittel inklusive”. Pregaču polaznici donose sami."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0038",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Eltern der Klasse 7b,\nhiermit lade ich Sie herzlich zum Elternabend am Dienstag, 24. September, um 19.30 Uhr in Raum 108 ein. Themen sind der neue Stundenplan, die Hausaufgaben und das Praktikum in Klasse 8. Bitte beachten Sie auch: Am Donnerstag haben die Schülerinnen und Schüler frei, weil die Lehrer eine Konferenz haben. Bitte sagen Sie mir bis Freitag, ob Sie zum Elternabend kommen.\nMit freundlichen Grüßen\nKlaus Meier, Klassenlehrer"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0038-1",
+				"stem": "Warum haben die Kinder am Donnerstag frei?",
+				"choices": [
+					"Es ist Elternabend.",
+					"Die Lehrer haben eine Konferenz.",
+					"Die Kinder machen ein Praktikum."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"weil die Lehrer eine Konferenz haben\". The parents' evening is on Tuesday, the internship only in year 8.",
+					"hr": "„weil die Lehrer eine Konferenz haben”. Roditeljski sastanak je u utorak, a praksa tek u 8. razredu."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0039",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Frau Jankowski,\nwir fliegen morgen für zwei Wochen nach Portugal. Wäre es möglich, dass Sie in dieser Zeit unsere Pflanzen gießen? Die Pflanzen im Wohnzimmer brauchen nur einmal pro Woche Wasser, die Tomaten auf dem Balkon aber jeden zweiten Tag. Den Schlüssel werfe ich Ihnen heute Abend in den Briefkasten. Die Post müssen Sie nicht holen, das macht mein Bruder.\nHerzlichen Dank!\nIhre Familie Albrecht"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0039-1",
+				"stem": "Wie oft brauchen die Tomaten Wasser?",
+				"choices": [
+					"einmal pro Woche",
+					"jeden Tag",
+					"jeden zweiten Tag"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"die Tomaten auf dem Balkon aber jeden zweiten Tag\"; once a week is for the plants in the living room.",
+					"hr": "„die Tomaten auf dem Balkon aber jeden zweiten Tag”; jednom tjedno je za biljke u dnevnoj sobi."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0040",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Fahrgemeinschaft gesucht\n\nIch wohne in Bad Vilbel und arbeite hier in der Firma in der Buchhaltung, meistens von 8 bis 16.30 Uhr. Bis jetzt fahre ich jeden Tag allein mit dem Auto. Wer wohnt in der Nähe und möchte sich die Fahrt mit mir teilen? Wir könnten uns jede Woche abwechseln: eine Woche fahre ich, eine Woche fahren Sie. So sparen wir Benzin und schützen die Umwelt.\nMelden Sie sich bei Goran Babić, Büro 3.12, Tel. 241"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0040-1",
+				"stem": "Was schlägt Goran vor?",
+				"choices": [
+					"Sie fahren zusammen mit dem Bus.",
+					"Sie fahren immer mit seinem Auto.",
+					"Sie wechseln sich jede Woche beim Fahren ab."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"eine Woche fahre ich, eine Woche fahren Sie\": they take turns week by week.",
+					"hr": "„eine Woche fahre ich, eine Woche fahren Sie”: izmjenjuju se svaki tjedan."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0041",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo Stefan, hier ist Dario. Du, ich kann am Sonntag nicht mit zum Wandern kommen. Ich muss an dem Tag leider für eine Kollegin arbeiten, sie ist krank geworden. Und am Samstag habe ich ja Volleyball, also klappt es dieses Wochenende gar nicht. Geht ihr trotzdem? Dann viel Spaß! Kannst du übrigens meine Wanderkarte für Anja mitnehmen? Ich lege sie dir morgen in den Briefkasten. Und ruf mich an, wenn ihr zurück seid!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0041-1",
+				"stem": "Warum kann Dario nicht mitkommen?",
+				"choices": [
+					"Er ist krank.",
+					"Er muss arbeiten.",
+					"Er spielt am Sonntag Volleyball."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Ich muss an dem Tag leider für eine Kollegin arbeiten\": the colleague is ill, not Dario, and volleyball is on Saturday.",
+					"hr": "„Ich muss an dem Tag leider für eine Kollegin arbeiten”: bolesna je kolegica, a ne Dario, a odbojka je u subotu."
+				}
+			},
+			{
+				"id": "b1-short-text-0041-2",
+				"stem": "Was soll Stefan für Dario tun?",
+				"choices": [
+					"Anja eine Karte von Dario bringen",
+					"Dario am Samstag zum Volleyball fahren",
+					"einen Brief in Darios Briefkasten legen"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Dario asks: \"Kannst du übrigens meine Wanderkarte für Anja mitnehmen?\" Dario puts the map into Stefan's letterbox, not the other way round.",
+					"hr": "Dario pita: „Kannst du übrigens meine Wanderkarte für Anja mitnehmen?” Dario će kartu staviti u Stefanov poštanski sandučić, a ne obrnuto."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0042",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Unser Chor sucht neue Stimmen!\n\nDer Chor „Klangfarben“ singt Pop, Jazz und Lieder aus aller Welt. Wir proben jeden Mittwoch von 19.30 bis 21 Uhr im Musiksaal der Realschule. Besonders Männerstimmen fehlen uns! Noten lesen musst du nicht können, aber Spaß am Singen solltest du haben. Komm einfach zu einer Probe und hör zu. Der Monatsbeitrag beträgt 10 Euro, für Schüler 5 Euro.\nKontakt: Irina, 0157 3344 120"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0042-1",
+				"stem": "Wen sucht der Chor besonders?",
+				"choices": [
+					"Männer",
+					"Schüler",
+					"Leute, die Noten lesen können"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Besonders Männerstimmen fehlen uns!\" Reading music is not necessary.",
+					"hr": "„Besonders Männerstimmen fehlen uns!” Poznavanje nota nije potrebno."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0043",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Zimmer in WG frei!\n\nAb 1. Oktober ist in unserer Dreier-WG in Köln-Ehrenfeld ein Zimmer frei (16 m², möbliert). Die Miete beträgt 420 Euro warm, Internet inklusive. Wir sind Kemal (Student, 24) und Leonie (Krankenpflegerin, 27) und suchen eine ruhige Person, die nicht raucht. Haustiere sind leider nicht erlaubt, weil der Vermieter das nicht möchte. Besichtigung am Sonntag ab 15 Uhr.\nSchreibt uns: wg-ehrenfeld@web.de"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0043-1",
+				"stem": "Warum darf man keine Haustiere haben?",
+				"choices": [
+					"Der Vermieter ist dagegen.",
+					"Leonie hat eine Allergie.",
+					"Das Zimmer ist zu klein."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"weil der Vermieter das nicht möchte\": the landlord does not want pets.",
+					"hr": "„weil der Vermieter das nicht möchte”: stanodavac ne želi kućne ljubimce."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0044",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Achtung, Fahrgäste!\n\nWegen des Straßenfests in der Altstadt fährt die Buslinie 5 am Samstag und Sonntag von 10 bis 22 Uhr eine Umleitung. Die Haltestellen „Rathaus“ und „Marktplatz“ werden in dieser Zeit nicht angefahren. Bitte steigen Sie an der Ersatzhaltestelle in der Schillerstraße ein und aus. Von dort sind es etwa fünf Minuten zu Fuß bis zum Rathaus.\nIhre Verkehrsbetriebe"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0044-1",
+				"stem": "Wo halten die Busse der Linie 5 am Wochenende tagsüber?",
+				"choices": [
+					"am Rathaus",
+					"am Marktplatz",
+					"in der Schillerstraße"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The stops Rathaus and Marktplatz are not served; passengers use the replacement stop \"in der Schillerstraße\".",
+					"hr": "Stanice Rathaus i Marktplatz ne rade; putnici koriste zamjensku stanicu „in der Schillerstraße”."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0045",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Kolleginnen und Kollegen,\nab Montag gibt es in unserer Kantine eine neue Salatbar. Sie bezahlen den Salat nach Gewicht: 1,50 Euro pro 100 Gramm. Außerdem können Sie Ihr Mittagessen jetzt bis 10 Uhr morgens in der App bestellen. Bestellte Essen liegen ab 11.30 Uhr an einer eigenen Kasse für Sie bereit, so müssen Sie nicht warten. Die Kantine ist wie immer von 11.30 bis 14 Uhr geöffnet.\nIhr Kantinenteam"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0045-1",
+				"stem": "Bis wann muss man das Essen in der App bestellen?",
+				"choices": [
+					"bis 10 Uhr",
+					"bis 11.30 Uhr",
+					"bis 14 Uhr"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"bis 10 Uhr morgens in der App bestellen\"; from 11:30 the ordered food is ready.",
+					"hr": "„bis 10 Uhr morgens in der App bestellen”; od 11.30 naručena hrana je spremna."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0046",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Erinnerung von der Tierarztpraxis Dr. Seidel\n\nLiebe Frau Marić,\nIhre Katze Luna muss im nächsten Monat wieder geimpft werden. Bitte vereinbaren Sie telefonisch oder online einen Termin. Unsere Sprechstunde ist montags bis freitags von 9 bis 12 und von 15 bis 19 Uhr, samstags von 10 bis 12 Uhr. Bitte bringen Sie den Impfpass mit. Luna sollte in einer Transportbox sein.\nMit freundlichen Grüßen\nIhre Tierarztpraxis"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0046-1",
+				"stem": "Wann kann Frau Marić am Samstag mit Luna in die Praxis kommen?",
+				"choices": [
+					"von 9 bis 12 Uhr",
+					"von 10 bis 12 Uhr",
+					"von 15 bis 19 Uhr"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"samstags von 10 bis 12 Uhr\". 9 to 12 and 15 to 19 are the weekday hours.",
+					"hr": "„samstags von 10 bis 12 Uhr”. Od 9 do 12 i od 15 do 19 sati radi se radnim danima."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0047",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Tanzschule Rhythmus\n\nNeuer Kurs: Discofox für Paare\nAb Freitag, 10. Januar, sechs Abende, jeweils 20–21.30 Uhr\nPreis: 99 Euro pro Person\nSie haben keinen Partner? Kein Problem: Melden Sie sich trotzdem an, wir versuchen, einen Tanzpartner für Sie zu finden. Wichtig sind bequeme Schuhe mit glatter Sohle, Turnschuhe sind nicht geeignet.\nAnmeldung im Büro oder unter Tel. 0911 23 45 67"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0047-1",
+				"stem": "Wer keinen Partner hat, …",
+				"choices": [
+					"kann nicht am Kurs teilnehmen.",
+					"bezahlt weniger.",
+					"kann sich trotzdem anmelden."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Melden Sie sich trotzdem an\": the school tries to find a partner. The price is per person, so it is not lower.",
+					"hr": "„Melden Sie sich trotzdem an”: škola pokušava pronaći partnera. Cijena je po osobi, pa nije niža."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0048",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "5-km-Lauf für alle!\n\nAm Sonntag, 15. Juni, findet der 10. Rheinwiesen-Lauf statt. Start ist um 10 Uhr an der Rheinbrücke. Mitmachen kann jeder ab 12 Jahren, Kinder unter 12 laufen schon um 9 Uhr eine kurze Strecke von 1 km. Die Startgebühr beträgt 15 Euro; wer sich bis zum 31. Mai anmeldet, zahlt nur 10 Euro. Jeder Läufer bekommt ein T-Shirt. Duschen gibt es in der Sporthalle am Ziel."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0048-1",
+				"stem": "Wie viel zahlt man bei einer Anmeldung am 20. Mai?",
+				"choices": [
+					"12 Euro",
+					"15 Euro",
+					"10 Euro"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"wer sich bis zum 31. Mai anmeldet, zahlt nur 10 Euro\"; 20 May is before that date.",
+					"hr": "„wer sich bis zum 31. Mai anmeldet, zahlt nur 10 Euro”; 20. svibnja je prije tog datuma."
+				}
+			}
+		]
+	}
+]

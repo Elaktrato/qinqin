@@ -1,0 +1,1346 @@
+[
+	{
+		"id": "b2-long-text-0001",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Schrauben statt wegwerfen: Warum Reparaturcafés immer beliebter werden\n\nJeden zweiten Samstag verwandelt sich der Gemeindesaal im Leipziger Stadtteil Connewitz in eine Werkstatt. An langen Tischen sitzen Freiwillige mit Lötkolben, Nähmaschinen und Schraubenziehern, vor ihnen liegen Toaster, Fahrradlampen und Hosen mit kaputtem Reißverschluss. „Die meisten Leute kommen mit der Erwartung, dass ihr Gerät ohnehin nicht mehr zu retten ist“, erzählt die Gründerin Martina Kowalczyk. „Umso größer ist die Freude, wenn es nach einer halben Stunde wieder funktioniert.“\n\nDas Reparaturcafé gibt es seit sechs Jahren. Anfangs kamen nur ein paar Nachbarn, inzwischen bilden sich an manchen Tagen schon vor der Öffnung Schlangen. Nach Angaben der Initiative werden pro Termin rund 40 Gegenstände untersucht; etwa zwei Drittel davon können repariert werden. Bezahlt wird nicht; wer möchte, wirft etwas in eine Spendenkasse. Mit dem Geld werden Ersatzteile und Werkzeug gekauft.\n\nDabei geht es den Ehrenamtlichen nicht in erster Linie ums Sparen. „Natürlich freut sich jeder, wenn er kein neues Gerät kaufen muss“, sagt Kowalczyk. „Aber uns ist wichtiger, dass die Besucher verstehen, wie ihre Dinge funktionieren.“ Deshalb gilt eine feste Regel: Wer etwas bringt, bleibt dabei und schraubt nach Möglichkeit selbst mit. Viele seien überrascht, wie einfach manche Fehler zu beheben seien – oft sei nur ein Kabel locker oder eine Sicherung durchgebrannt.\n\nAllerdings stoßen auch die erfahrensten Helfer an Grenzen. Immer mehr Geräte sind so gebaut, dass man sie kaum öffnen kann, ohne sie zu beschädigen. Akkus sind fest verklebt, Ersatzteile werden vom Hersteller nur an Fachwerkstätten verkauft oder gar nicht mehr angeboten. „Bei manchen Smartphones müssen wir sofort aufgeben“, berichtet der pensionierte Elektriker Dragan Petrović, der seit dem ersten Tag dabei ist. „Das ist frustrierend, weil wir genau wissen, dass meistens nur ein kleines Teil defekt ist.“\n\nVerbraucherschützer sehen das ähnlich. Sie begrüßen, dass die Europäische Union die Hersteller künftig stärker in die Pflicht nehmen will: Ersatzteile sollen über mehrere Jahre lieferbar sein, Anleitungen öffentlich zugänglich. Ob das ausreicht, ist umstritten. Kritiker bemängeln, dass Reparaturen beim Fachhändler häufig so teuer bleiben, dass sich ein Neukauf trotzdem eher lohnt. Einige Städte zahlen deshalb inzwischen einen Zuschuss, wenn Bürger ein Gerät reparieren lassen, statt es zu ersetzen.\n\nMartina Kowalczyk hält solche Programme für einen Schritt in die richtige Richtung, warnt aber vor zu großen Erwartungen. „Gesetze können viel ändern, aber nicht unsere Gewohnheiten“, meint sie. Solange ein neuer Wasserkocher weniger koste als ein Kinobesuch, werde kaum jemand über eine Reparatur nachdenken. Ihr Café sieht sie daher auch als Ort, an dem sich diese Haltung langsam verändern kann – Schraube für Schraube."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0001-1",
+				"stem": "Was erfahren wir über die Besucher des Reparaturcafés?",
+				"choices": [
+					"Sie zahlen einen festen Betrag für jede Reparatur.",
+					"Viele rechnen nicht damit, dass ihr Gerät noch repariert werden kann.",
+					"Die meisten bringen ausschließlich Kleidung und Fahrräder mit."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Kowalczyk says most people come expecting that their device \"nicht mehr zu retten ist\". Nobody pays a fixed price: there is only a donation box.",
+					"hr": "Kowalczyk kaže da većina ljudi dolazi s očekivanjem da se uređaj „nicht mehr zu retten ist“. Fiksne cijene nema, postoji samo kutija za donacije."
+				}
+			},
+			{
+				"id": "b2-long-text-0001-2",
+				"stem": "Was ist den Helfern besonders wichtig?",
+				"choices": [
+					"dass die Besucher selbst mitarbeiten und dabei etwas lernen",
+					"dass die Besucher möglichst viel Geld sparen",
+					"dass an einem Tag möglichst viele Geräte fertig werden"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Saving money is \"nicht in erster Linie\" the point; what matters is that visitors understand their things, so they stay and help with the repair.",
+					"hr": "Ušteda novca nije glavni cilj („nicht in erster Linie“); važno je da posjetitelji razumiju svoje stvari, zato ostaju i sami sudjeluju u popravku."
+				}
+			},
+			{
+				"id": "b2-long-text-0001-3",
+				"stem": "Warum muss Herr Petrović bei manchen Smartphones aufgeben?",
+				"choices": [
+					"Weil ihm als Elektriker die nötige Erfahrung mit Smartphones fehlt.",
+					"Weil die Hersteller Reparaturen durch Laien gesetzlich verbieten.",
+					"Weil sich die Geräte kaum öffnen lassen und Ersatzteile schwer zu bekommen sind."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The text says many devices can hardly be opened without damage and spare parts are sold only to workshops or not at all. Nothing says repairs are forbidden by law.",
+					"hr": "U tekstu stoji da se mnogi uređaji teško otvaraju bez oštećenja, a rezervni dijelovi prodaju se samo servisima ili ih uopće nema. Nigdje ne piše da je popravak zakonom zabranjen."
+				}
+			},
+			{
+				"id": "b2-long-text-0001-4",
+				"stem": "Was kritisieren manche an den Plänen der EU?",
+				"choices": [
+					"Ersatzteile sollen nur für kurze Zeit angeboten werden.",
+					"Die Anleitungen sind für Laien zu kompliziert.",
+					"Reparaturen beim Fachhandel könnten trotzdem zu teuer bleiben."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Critics say repairs at a dealer often stay so expensive \"dass sich ein Neukauf trotzdem eher lohnt\". The EU wants parts available for several years, not a short time.",
+					"hr": "Kritičari kažu da popravci kod servisa često ostaju toliko skupi „dass sich ein Neukauf trotzdem eher lohnt“. EU želi da dijelovi budu dostupni više godina, a ne kratko."
+				}
+			},
+			{
+				"id": "b2-long-text-0001-5",
+				"stem": "Was meint Martina Kowalczyk zu Gesetzen?",
+				"choices": [
+					"Sie hält Gesetze für überflüssig, weil Reparaturcafés genügen.",
+					"Sie glaubt, dass billige Neugeräte weiterhin ein Problem bleiben.",
+					"Sie erwartet, dass sich das Verhalten der Menschen dadurch schnell ändert."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Laws cannot change habits: as long as a new kettle costs less than a cinema ticket, hardly anyone thinks of a repair. She calls the programmes a step in the right direction, so she does not find them superfluous.",
+					"hr": "Zakoni ne mogu promijeniti navike: dok novo kuhalo košta manje od odlaska u kino, gotovo nitko neće razmišljati o popravku. Programe naziva korakom u pravom smjeru, dakle ne smatra ih suvišnima."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0002",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Vier Tage arbeiten, fünf Tage Lohn? Was ein Modellversuch zeigt\n\nEin halbes Jahr lang haben 38 Unternehmen ausprobiert, wie es sich anfühlt, wenn die Belegschaft nur noch vier Tage pro Woche arbeitet – bei vollem Gehalt. Beteiligt waren Betriebe ganz unterschiedlicher Größe: eine Werbeagentur aus Köln, ein Pflegedienst in Sachsen, mehrere Handwerksbetriebe und ein Softwarehersteller mit über 300 Angestellten. Begleitet wurde der Versuch von einem Forschungsteam eines Wirtschaftsinstituts, das nun seine Ergebnisse vorgestellt hat. Insgesamt nahmen rund 2.500 Beschäftigte teil.\n\nDie wichtigste Erkenntnis: Die meisten Firmen wollen bei dem Modell bleiben. 29 der 38 Unternehmen gaben an, die verkürzte Woche zumindest in einer angepassten Form fortsetzen zu wollen. Nur vier kehrten vollständig zur alten Regelung zurück. Die Beschäftigten berichteten in Befragungen von weniger Stress und besserem Schlaf, außerdem sank die Zahl der Krankheitstage im Durchschnitt um ein Fünftel.\n\nÜberraschend war für die Forschenden vor allem, dass die Produktivität in vielen Betrieben kaum gelitten hat. „Wer weniger Zeit hat, geht mit ihr bewusster um“, erklärt die Projektleiterin Dr. Leyla Mansour. Viele Teams hätten überflüssige Besprechungen gestrichen, Abläufe vereinfacht und feste Zeiten eingeführt, in denen niemand gestört werden darf. „Der freie Tag war für viele eine starke Motivation, diese Änderungen tatsächlich umzusetzen.“\n\nAllerdings warnt Mansour davor, die Ergebnisse vorschnell zu verallgemeinern. Die teilnehmenden Unternehmen hätten sich freiwillig gemeldet und seien daher wohl besonders offen für neue Arbeitsmodelle gewesen. Außerdem habe sich gezeigt, dass sich das Konzept nicht überall gleich gut umsetzen lasse. Im Pflegedienst etwa mussten zusätzliche Kräfte eingestellt werden, weil die Versorgung der Patientinnen und Patienten an sieben Tagen gesichert sein muss. Dort stiegen die Kosten deutlich. Ähnliche Schwierigkeiten meldeten zwei Handwerksbetriebe, deren Kunden auch freitags jemanden erreichen wollten.\n\nAuch aus der Wirtschaft kommt Kritik. Arbeitgeberverbände weisen darauf hin, dass in vielen Branchen schon heute Fachkräfte fehlen. Wenn alle weniger arbeiteten, verschärfe sich dieses Problem noch. Befürworter halten dagegen, dass gerade attraktive Arbeitszeiten helfen könnten, neue Mitarbeiter zu gewinnen. Tatsächlich meldeten mehrere Betriebe aus dem Versuch, dass sich auf offene Stellen deutlich mehr Menschen beworben hätten als zuvor.\n\nFür Markus Wiegand, Inhaber einer Schreinerei bei Freiburg, ist die Sache klar. „Am Anfang hatte ich große Zweifel, ob wir unsere Aufträge noch rechtzeitig schaffen“, gibt er zu. Inzwischen arbeite sein Team von Montag bis Donnerstag etwas länger, dafür bleibe die Werkstatt freitags geschlossen. „Die Leute kommen ausgeruhter zur Arbeit, und es passieren weniger Fehler.“ Eine Lösung für alle sei das zwar nicht, meint Wiegand, aber man müsse es eben ausprobieren, bevor man urteile."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0002-1",
+				"stem": "Was sagt der Text über die Ergebnisse des Versuchs?",
+				"choices": [
+					"Die Mehrheit der Firmen möchte die Viertagewoche in irgendeiner Form beibehalten.",
+					"Fast die Hälfte der Firmen ist zur Fünftagewoche zurückgekehrt.",
+					"Die Krankheitstage haben sich in den meisten Betrieben halbiert."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "29 of 38 firms want to continue \"zumindest in einer angepassten Form\"; only four went back completely. Sick days fell by a fifth, not by half.",
+					"hr": "29 od 38 tvrtki želi nastaviti barem u prilagođenom obliku; samo su se četiri potpuno vratile na stari model. Dana bolovanja bilo je petinu manje, a ne upola manje."
+				}
+			},
+			{
+				"id": "b2-long-text-0002-2",
+				"stem": "Wie erklärt Dr. Mansour, dass die Produktivität kaum gesunken ist?",
+				"choices": [
+					"Die Angestellten haben an den vier Tagen deutlich mehr Stunden gearbeitet.",
+					"Die Firmen haben für die fehlende Zeit zusätzliche Mitarbeiter eingestellt.",
+					"Die Teams haben ihre Arbeit besser organisiert, um den freien Tag zu bekommen."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Teams cut meetings, simplified processes and set quiet times; the free day was \"eine starke Motivation\". Extra staff were hired only in the care service, and that raised costs.",
+					"hr": "Timovi su ukinuli suvišne sastanke, pojednostavili procese i uveli mirno vrijeme; slobodan dan bio je „eine starke Motivation“. Dodatne radnike zaposlila je samo služba za njegu, što je povećalo troškove."
+				}
+			},
+			{
+				"id": "b2-long-text-0002-3",
+				"stem": "Warum sind die Ergebnisse laut Dr. Mansour nur begrenzt aussagekräftig?",
+				"choices": [
+					"Weil der Versuch nur wenige Wochen gedauert hat.",
+					"Weil sich nur Firmen beteiligt haben, die selbst teilnehmen wollten.",
+					"Weil die Befragungen von den Firmen selbst durchgeführt wurden."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The firms \"hätten sich freiwillig gemeldet\" and were probably especially open to new models. The trial lasted half a year, not a few weeks.",
+					"hr": "Tvrtke su se prijavile dobrovoljno („freiwillig gemeldet“), pa su vjerojatno bile posebno otvorene za nove modele. Pokus je trajao pola godine, a ne nekoliko tjedana."
+				}
+			},
+			{
+				"id": "b2-long-text-0002-4",
+				"stem": "Was befürchten die Arbeitgeberverbände?",
+				"choices": [
+					"Dass der Mangel an Fachkräften noch größer wird.",
+					"Dass sich weniger Menschen auf offene Stellen bewerben.",
+					"Dass die Löhne in vielen Branchen sinken."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "They say skilled workers are already missing and the problem \"verschärfe sich\" if everyone works less. More applications were reported by firms in the trial, the opposite of the second choice.",
+					"hr": "Kažu da već sada nedostaje stručnih radnika i da bi se problem dodatno pogoršao („verschärfe sich“) kad bi svi manje radili. Tvrtke iz pokusa javile su da je prijava bilo više, a ne manje."
+				}
+			},
+			{
+				"id": "b2-long-text-0002-5",
+				"stem": "Wie steht Markus Wiegand heute zur Viertagewoche?",
+				"choices": [
+					"Er zweifelt weiterhin, ob sein Betrieb die Aufträge schafft.",
+					"Er empfiehlt sie allen Handwerksbetrieben ohne Einschränkung.",
+					"Er ist zufrieden, hält sie aber nicht für jeden Betrieb geeignet."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "His staff are more rested and make fewer mistakes, but he says \"Eine Lösung für alle sei das zwar nicht\". His doubts were only at the beginning.",
+					"hr": "Njegovi su radnici odmorniji i griješe manje, ali kaže da to nije rješenje za sve („Eine Lösung für alle sei das zwar nicht“). Sumnjao je samo na početku."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0003",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Wenn die Stadt zur Hitzefalle wird\n\nAn heißen Sommertagen kann es in der Innenstadt bis zu zehn Grad wärmer sein als im Umland. Fachleute sprechen von sogenannten Wärmeinseln: Asphalt, Beton und dunkle Dächer speichern die Hitze des Tages und geben sie nachts wieder ab. Die Folge sind Nächte, in denen die Temperatur kaum unter 25 Grad fällt. Besonders für ältere Menschen, Kleinkinder und Kranke ist das eine erhebliche Belastung. In Zukunft dürfte die Zahl solcher Tropennächte weiter zunehmen.\n\nViele Städte suchen deshalb nach Wegen, sich an die steigenden Temperaturen anzupassen. Als besonders wirksam gelten Bäume. Ein großer Straßenbaum spendet nicht nur Schatten, sondern kühlt seine Umgebung auch, indem er über seine Blätter Wasser verdunstet. Messungen zeigen, dass es unter einer dichten Baumkrone an der Oberfläche bis zu 15 Grad kühler sein kann als auf einem offenen Platz daneben.\n\nDoch neue Bäume zu pflanzen ist schwieriger, als man denkt. Unter vielen Straßen verlaufen Leitungen für Strom, Gas und Internet, sodass für die Wurzeln kaum Platz bleibt. Hinzu kommt, dass gerade junge Bäume in trockenen Sommern viel Wasser brauchen. „Wir verlieren jedes Jahr Bäume, die wir erst vor kurzem gepflanzt haben“, berichtet Stefanie Hoffmann, die im Grünflächenamt einer süddeutschen Großstadt arbeitet. Ihre Behörde setzt inzwischen auf Arten aus Südeuropa, die mit Trockenheit besser zurechtkommen als die heimische Linde oder der Ahorn. Ob sich diese Bäume langfristig bewähren, wird sich allerdings erst in einigen Jahrzehnten zeigen.\n\nNeben Bäumen werden auch andere Maßnahmen ausprobiert. In Wien etwa werden an manchen Straßen Anlagen aufgestellt, die feinen Wassernebel versprühen, in Rotterdam entstehen Plätze, die bei Starkregen Wasser sammeln und es später langsam abgeben. Begrünte Dächer und Fassaden können Gebäude im Sommer kühler halten und im Winter Heizkosten sparen. Allerdings sind solche Lösungen teuer, und nicht jeder Hausbesitzer ist bereit, dafür zu zahlen.\n\nDer Stadtklimatologe Prof. Ivan Horvat hält vor allem einen anderen Punkt für entscheidend: die Frischluftschneisen. Gemeint sind unbebaute Flächen wie Parks, Bahnstrecken oder Flusstäler, durch die kühle Luft aus dem Umland nachts in die Stadt strömen kann. „Wenn man solche Korridore mit Wohnblöcken zubaut, lässt sich das mit ein paar Bäumen nicht wieder ausgleichen“, warnt er. Gerade in wachsenden Städten, wo dringend Wohnungen gebraucht werden, führe das zu Konflikten.\n\nHorvat fordert deshalb, das Stadtklima bei jeder Planung von Anfang an mitzudenken. Viele Maßnahmen kosteten kaum etwas, wenn man sie früh berücksichtige, etwa helle Baumaterialien oder die richtige Ausrichtung von Gebäuden. „Teuer wird es erst, wenn man Fehler nachträglich korrigieren muss.“ Die heißen Sommer der vergangenen Jahre hätten gezeigt, dass die Zeit dafür knapp werde."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0003-1",
+				"stem": "Warum kühlt es in der Innenstadt nachts kaum ab?",
+				"choices": [
+					"Weil in der Stadt nachts mehr Verkehr ist als im Umland.",
+					"Weil dunkle Dächer das Sonnenlicht tagsüber zurückwerfen.",
+					"Weil Asphalt und Beton die Wärme speichern und nachts wieder abgeben."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Asphalt, concrete and dark roofs \"speichern die Hitze des Tages und geben sie nachts wieder ab\". Traffic is not mentioned, and the roofs store heat rather than reflect light.",
+					"hr": "Asfalt, beton i tamni krovovi „speichern die Hitze des Tages und geben sie nachts wieder ab“. Promet se ne spominje, a krovovi toplinu upijaju, a ne odbijaju svjetlost."
+				}
+			},
+			{
+				"id": "b2-long-text-0003-2",
+				"stem": "Welches Problem nennt Stefanie Hoffmann?",
+				"choices": [
+					"Ihre Behörde bekommt kein Geld für neue Bäume.",
+					"Viele junge Bäume überleben die trockenen Sommer nicht.",
+					"Bäume aus Südeuropa wachsen in Deutschland zu langsam."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She says they lose trees every year \"die wir erst vor kurzem gepflanzt haben\", because young trees need a lot of water. Southern European species are her solution, not a problem.",
+					"hr": "Kaže da svake godine gube stabla „die wir erst vor kurzem gepflanzt haben“, jer mlada stabla trebaju mnogo vode. Vrste iz južne Europe njezino su rješenje, a ne problem."
+				}
+			},
+			{
+				"id": "b2-long-text-0003-3",
+				"stem": "Was sagt der Text über begrünte Dächer und Fassaden?",
+				"choices": [
+					"Sie haben im Sommer und im Winter Vorteile, kosten aber viel.",
+					"Sie werden bisher nur in Wien und Rotterdam eingesetzt.",
+					"Sie sammeln bei Starkregen Wasser für trockene Tage."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Green roofs keep buildings cooler in summer and save heating costs in winter, but \"solche Lösungen\" are expensive. Collecting rain water is what the squares in Rotterdam do.",
+					"hr": "Zeleni krovovi ljeti hlade zgrade, a zimi štede troškove grijanja, ali su takva rješenja skupa. Kišnicu skupljaju trgovi u Rotterdamu."
+				}
+			},
+			{
+				"id": "b2-long-text-0003-4",
+				"stem": "Wovor warnt Prof. Horvat?",
+				"choices": [
+					"Davor, Flächen zu bebauen, durch die nachts kühle Luft in die Stadt kommt.",
+					"Davor, zu viele Bäume aus anderen Ländern zu pflanzen.",
+					"Davor, in wachsenden Städten zu wenige Wohnungen zu bauen."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "If the corridors for cool air are built over with housing, \"lässt sich das mit ein paar Bäumen nicht wieder ausgleichen\". He mentions the need for housing only as a source of conflict.",
+					"hr": "Ako se koridori za hladan zrak izgrade stambenim blokovima, to se ne može nadoknaditi s nekoliko stabala („lässt sich ... nicht wieder ausgleichen“). Potrebu za stanovima spominje samo kao izvor sukoba."
+				}
+			},
+			{
+				"id": "b2-long-text-0003-5",
+				"stem": "Welche Maßnahmen kosten laut Prof. Horvat kaum etwas, wenn man sie früh einplant?",
+				"choices": [
+					"Anlagen, die an heißen Tagen feinen Wassernebel versprühen.",
+					"Begrünte Dächer und Fassaden an allen neuen Wohnblöcken.",
+					"Helle Baumaterialien und die richtige Ausrichtung von Gebäuden."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He names „helle Baumaterialien oder die richtige Ausrichtung von Gebäuden“ as measures that cost almost nothing if planned early. Water mist (Vienna) and green roofs are other measures, and green roofs are called expensive.",
+					"hr": "Kao mjere koje gotovo ništa ne koštaju ako se rano uzmu u obzir navodi „helle Baumaterialien oder die richtige Ausrichtung von Gebäuden”. Vodena maglica (Beč) i zeleni krovovi druge su mjere, a za zelene krovove kaže se da su skupi."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0004",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "„Schlaf ist keine verlorene Zeit“\n\nJeder Dritte in Deutschland klagt über schlechten Schlaf. Die Schlafforscherin Dr. Anna Lewandowski erklärt im Interview, woran das liegt und was man selbst tun kann.\n\nFrau Dr. Lewandowski, schlafen die Menschen heute schlechter als früher?\n\nDas lässt sich gar nicht so leicht beantworten, weil es aus früheren Jahrzehnten kaum verlässliche Daten gibt. Sicher ist aber, dass viele Menschen weniger schlafen, als ihnen guttun würde. Die meisten Erwachsenen brauchen sieben bis acht Stunden. Ein großer Teil kommt unter der Woche auf deutlich weniger und versucht, das am Wochenende nachzuholen.\n\nFunktioniert das?\n\nNur bedingt. Wer am Samstag bis mittags im Bett bleibt, fühlt sich vielleicht kurzfristig erholt, bringt aber seinen inneren Rhythmus durcheinander. Am Sonntagabend kann er dann nicht einschlafen, und die neue Woche beginnt gleich wieder mit Müdigkeit. Wir nennen das manchmal einen sozialen Jetlag – als wäre man jedes Wochenende in eine andere Zeitzone geflogen.\n\nWelche Rolle spielen Handys und Bildschirme?\n\nEs wird oft behauptet, dass vor allem das blaue Licht der Displays den Schlaf störe. Das stimmt zwar, aber der Effekt ist kleiner, als viele glauben. Viel wichtiger ist, was wir auf dem Bildschirm tun. Wer kurz vor dem Schlafengehen noch dienstliche E-Mails liest oder in sozialen Netzwerken diskutiert, ist innerlich aufgewühlt. Ein ruhiger Film oder ein Hörbuch ist dagegen meist unproblematisch.\n\nWas raten Sie Menschen, die nachts lange wach liegen?\n\nZunächst: nicht ständig auf die Uhr schauen. Das erzeugt Druck, und Druck ist der größte Feind des Schlafs. Wer nach etwa zwanzig Minuten immer noch wach ist, sollte lieber aufstehen und etwas Entspannendes tun, bis er wieder müde wird. Außerdem hilft es enorm, jeden Tag zur gleichen Zeit aufzustehen, auch am Wochenende. Schlaftabletten sind dagegen höchstens eine Lösung für wenige Tage, weil der Körper sich schnell an sie gewöhnt.\n\nWann sollte man zum Arzt gehen?\n\nWenn die Probleme länger als drei Monate andauern und man sich tagsüber erschöpft fühlt, sollte man das unbedingt abklären lassen. Hinter Schlafstörungen können körperliche Ursachen stecken, zum Beispiel Atemaussetzer in der Nacht. Viele Betroffene warten leider jahrelang, weil sie glauben, schlechter Schlaf gehöre eben zum Leben dazu.\n\nSie selbst forschen seit über zwanzig Jahren zum Thema. Hat sich der Blick auf den Schlaf verändert?\n\nJa, zum Glück. Lange galt es als Zeichen von Stärke, mit wenig Schlaf auszukommen. Heute weiß man, dass Schlaf für das Gedächtnis, das Immunsystem und die Stimmung unverzichtbar ist. Er ist keine verlorene Zeit, sondern eine Investition in den nächsten Tag."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0004-1",
+				"stem": "Warum kann Dr. Lewandowski nicht sicher sagen, ob die Menschen früher besser schliefen?",
+				"choices": [
+					"Weil die Menschen früher weniger Schlaf brauchten.",
+					"Weil es aus der Vergangenheit kaum zuverlässige Zahlen gibt.",
+					"Weil man sich erst seit zwanzig Jahren wissenschaftlich mit Schlaf beschäftigt."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She says there are \"kaum verlässliche Daten\" from earlier decades. Twenty years is how long she herself has done research.",
+					"hr": "Kaže da iz ranijih desetljeća gotovo da nema pouzdanih podataka („kaum verlässliche Daten“). Dvadeset godina odnosi se na njezino vlastito istraživanje."
+				}
+			},
+			{
+				"id": "b2-long-text-0004-2",
+				"stem": "Was versteht die Forscherin unter einem „sozialen Jetlag“?",
+				"choices": [
+					"Die Müdigkeit nach einer Flugreise in eine andere Zeitzone.",
+					"Den Schlafmangel von Menschen, die nachts arbeiten.",
+					"Den gestörten Rhythmus, wenn man am Wochenende viel länger schläft."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Sleeping until noon on Saturday \"bringt seinen inneren Rhythmus durcheinander\"; it only feels as if one had flown to another time zone.",
+					"hr": "Spavanje do podne u subotu „bringt seinen inneren Rhythmus durcheinander“; samo je osjećaj kao da je čovjek odletio u drugu vremensku zonu."
+				}
+			},
+			{
+				"id": "b2-long-text-0004-3",
+				"stem": "Was sagt sie über die Nutzung von Handys vor dem Schlafen?",
+				"choices": [
+					"Das blaue Licht ist der wichtigste Grund für Schlafprobleme.",
+					"Auch Hörbücher und ruhige Filme sollte man abends vermeiden.",
+					"Aufregende Inhalte stören den Schlaf mehr als das Licht des Bildschirms."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The blue light has a smaller effect \"als viele glauben\"; what matters is what we do, e.g. work e-mails or online arguments. Audiobooks are \"meist unproblematisch\".",
+					"hr": "Plavo svjetlo ima manji učinak nego što mnogi misle („kleiner, als viele glauben“); važnije je što radimo, npr. poslovni e-mailovi ili rasprave na mrežama. Audioknjige su uglavnom bezopasne („meist unproblematisch“)."
+				}
+			},
+			{
+				"id": "b2-long-text-0004-4",
+				"stem": "Wer nachts lange wach liegt, sollte nach ihrer Meinung …",
+				"choices": [
+					"aufstehen und sich mit etwas Ruhigem beschäftigen.",
+					"regelmäßig auf die Uhr schauen, um die Zeit zu kontrollieren.",
+					"am Wochenende länger schlafen, um den Schlaf nachzuholen."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "After about twenty minutes one should \"lieber aufstehen und etwas Entspannendes tun\". Looking at the clock creates pressure, and sleeping in at weekends upsets the rhythm.",
+					"hr": "Nakon dvadesetak minuta treba „lieber aufstehen und etwas Entspannendes tun“. Gledanje na sat stvara pritisak, a dulje spavanje vikendom remeti ritam."
+				}
+			},
+			{
+				"id": "b2-long-text-0004-5",
+				"stem": "Warum gehen viele Betroffene erst spät zum Arzt?",
+				"choices": [
+					"Sie haben Angst, Schlaftabletten nehmen zu müssen.",
+					"Sie halten schlechten Schlaf für etwas Normales.",
+					"Sie fühlen sich tagsüber nicht müde genug."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Many wait for years \"weil sie glauben, schlechter Schlaf gehöre eben zum Leben dazu\".",
+					"hr": "Mnogi čekaju godinama „weil sie glauben, schlechter Schlaf gehöre eben zum Leben dazu“, tj. smatraju loš san normalnim."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0005",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Mehr als Bücher: Die Bibliothek als Treffpunkt\n\nWer an eine Bibliothek denkt, hat oft lange Regale, strenge Ruhe und eine Frau mit Brille vor Augen, die mahnend den Finger auf die Lippen legt. Mit der Wirklichkeit vieler öffentlicher Bibliotheken hat dieses Bild kaum noch etwas zu tun. In der neuen Stadtbibliothek von Bremerhaven zum Beispiel gibt es einen Raum mit 3D-Druckern, eine Nähwerkstatt, Spielkonsolen und ein Café. Im Erdgeschoss treffen sich nachmittags Schülerinnen und Schüler zur Hausaufgabenhilfe, abends finden Lesungen und Sprachtreffs statt.\n\n„Wir verstehen uns heute als dritter Ort“, erklärt die Leiterin Sabine Engel. Gemeint ist ein Ort neben Wohnung und Arbeitsplatz, an dem man Zeit verbringen kann, ohne etwas kaufen zu müssen. Solche Räume würden in den Städten immer seltener, sagt Engel. „Viele Menschen haben zu Hause keinen ruhigen Platz zum Lernen oder einfach niemanden, mit dem sie reden können. Bei uns ist jeder willkommen.“\n\nDie Zahlen geben ihr recht. Seit dem Umbau hat sich die Zahl der Besucher fast verdoppelt, obwohl die Ausleihe von gedruckten Büchern leicht zurückgegangen ist. Dafür werden E-Books und Hörbücher, die man über die Bibliothek herunterladen kann, deutlich häufiger genutzt. Besonders gefragt sind außerdem die Arbeitsplätze: An Wochentagen sind sie oft schon am Vormittag alle belegt, unter anderem von Studierenden und von Menschen, die im Homeoffice arbeiten und mal eine andere Umgebung brauchen.\n\nNicht alle sind mit dieser Entwicklung glücklich. Einige langjährige Nutzer beklagen, dass es in der Bibliothek zu laut geworden sei. „Früher konnte man hier in Ruhe Zeitung lesen, heute ist es wie in einem Einkaufszentrum“, schreibt ein Leser in einem Brief an die Lokalzeitung. Die Bibliothek hat darauf reagiert und im zweiten Stock einen Lesesaal eingerichtet, in dem Gespräche und Telefonate nicht erlaubt sind.\n\nFachleute sehen in dem Wandel eine notwendige Antwort auf die Digitalisierung. Wenn Informationen jederzeit im Internet verfügbar seien, müssten Bibliotheken mehr bieten als nur den Zugang zu Wissen, meint der Bibliothekswissenschaftler Tomasz Nowak. „Ihre Stärke liegt darin, dass sie Menschen zusammenbringen, die sich sonst nie begegnen würden.“ Gleichzeitig hätten sie eine wichtige Aufgabe dabei, Menschen den Umgang mit digitalen Medien beizubringen – etwa in Kursen für Senioren oder zum Erkennen von Falschmeldungen.\n\nOffen ist, wie lange sich die Kommunen das leisten können. Bibliotheken gehören zu den freiwilligen Leistungen einer Stadt, und wenn gespart werden muss, sind sie häufig als Erste betroffen. Sabine Engel hofft, dass die steigenden Besucherzahlen überzeugen. „Wer einmal gesehen hat, was hier an einem Samstag los ist, stellt die Bibliothek nicht mehr infrage.“"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0005-1",
+				"stem": "Was meint Sabine Engel mit einem „dritten Ort“?",
+				"choices": [
+					"einen Ort, an dem man sich aufhalten kann, ohne Geld auszugeben",
+					"den neuen Lesesaal, in dem man nicht telefonieren darf",
+					"einen Ort, an dem man vor allem arbeiten und lernen soll"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A third place is a place besides home and work \"an dem man Zeit verbringen kann, ohne etwas kaufen zu müssen\".",
+					"hr": "Treće mjesto je mjesto uz dom i posao „an dem man Zeit verbringen kann, ohne etwas kaufen zu müssen“, dakle bez trošenja novca."
+				}
+			},
+			{
+				"id": "b2-long-text-0005-2",
+				"stem": "Wie hat sich die Nutzung der Bibliothek seit dem Umbau verändert?",
+				"choices": [
+					"Es werden mehr gedruckte Bücher ausgeliehen, aber deutlich weniger E-Books.",
+					"Es kommen viel mehr Besucher, aber gedruckte Bücher werden seltener ausgeliehen.",
+					"Die Arbeitsplätze werden vor allem am Wochenende von Studierenden genutzt."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Visitor numbers almost doubled, \"obwohl die Ausleihe von gedruckten Büchern leicht zurückgegangen ist\". E-books are used more, and the desks are full on weekdays.",
+					"hr": "Broj posjetitelja gotovo se udvostručio, „obwohl die Ausleihe von gedruckten Büchern leicht zurückgegangen ist“. E-knjige se koriste više, a radna mjesta su puna radnim danima."
+				}
+			},
+			{
+				"id": "b2-long-text-0005-3",
+				"stem": "Worüber beschweren sich manche langjährige Nutzer?",
+				"choices": [
+					"Dass es in der Bibliothek keine Zeitungen mehr gibt.",
+					"Dass es in der Bibliothek nicht mehr ruhig genug ist.",
+					"Dass man im Lesesaal nicht telefonieren darf."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "They complain that it has become \"zu laut\". The reading room without phone calls is the library's answer to this complaint.",
+					"hr": "Žale se da je postalo „zu laut“. Čitaonica u kojoj se ne smije telefonirati odgovor je knjižnice na tu pritužbu."
+				}
+			},
+			{
+				"id": "b2-long-text-0005-4",
+				"stem": "Worin liegt laut Tomasz Nowak die besondere Stärke von Bibliotheken heute?",
+				"choices": [
+					"Sie bieten schnelleren Zugang zu Informationen als das Internet.",
+					"Sie besitzen mehr digitale Medien als andere Einrichtungen.",
+					"Sie bringen unterschiedliche Menschen miteinander in Kontakt."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Nowak: \"Ihre Stärke liegt darin, dass sie Menschen zusammenbringen, die sich sonst nie begegnen würden.\" Information is available on the internet anyway.",
+					"hr": "Nowak kaže: „Ihre Stärke liegt darin, dass sie Menschen zusammenbringen, die sich sonst nie begegnen würden.“ Informacije su ionako dostupne na internetu."
+				}
+			},
+			{
+				"id": "b2-long-text-0005-5",
+				"stem": "Warum ist die Zukunft der Bibliotheken unsicher?",
+				"choices": [
+					"Weil Städte beim Sparen oft zuerst bei den Bibliotheken kürzen.",
+					"Weil die Besucherzahlen in vielen Städten sinken.",
+					"Weil Bibliotheken keine digitalen Medien verleihen dürfen."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Libraries are a voluntary service, and when money must be saved \"sind sie häufig als Erste betroffen\". Visitor numbers in the text are rising.",
+					"hr": "Knjižnice su dobrovoljna usluga grada, pa su kod štednje često prve na udaru („häufig als Erste betroffen“). Broj posjetitelja u tekstu raste."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0006",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Kommentar: Gehört die Innenstadt den Fußgängern?\n\nDie Pläne der Stadtverwaltung sind ehrgeizig: Innerhalb von fünf Jahren soll die Altstadt weitgehend autofrei werden. Parkplätze am Straßenrand sollen verschwinden, an ihre Stelle sollen Bänke, Bäume und breitere Radwege treten. Lieferverkehr wäre nur noch morgens erlaubt. Seit die Pläne bekannt wurden, wird in der Stadt heftig darüber gestritten – in Leserbriefen, auf Bürgerversammlungen und in sozialen Netzwerken.\n\nDie Befürworter haben gute Argumente. Weniger Autos bedeuten weniger Lärm und sauberere Luft, und das kommt nicht nur den Anwohnern zugute. Erfahrungen aus anderen Städten zeigen außerdem, dass Fußgängerzonen die Innenstädte beleben können. In Kopenhagen oder im spanischen Pontevedra halten sich die Menschen heute deutlich länger im Zentrum auf als früher, Cafés und kleine Geschäfte profitieren davon. Wer zu Fuß unterwegs ist, bleibt eher vor einem Schaufenster stehen als jemand, der im Auto vorbeifährt.\n\nDie Gegner, allen voran viele Einzelhändler, sehen das anders. Sie fürchten, dass Kundinnen und Kunden aus dem Umland lieber in die Einkaufszentren am Stadtrand fahren, wo sie kostenlos parken können. Diese Sorge sollte man ernst nehmen, denn die Geschäfte in der Altstadt kämpfen schon heute mit dem Onlinehandel und hohen Mieten. Auch ältere und gehbehinderte Menschen fragen zu Recht, wie sie künftig ins Zentrum kommen sollen, wenn sie nicht mehr direkt vor der Arztpraxis parken können.\n\nBeide Seiten haben also nachvollziehbare Gründe. Was in der Debatte bisher fehlt, ist der Blick auf die Details. Denn ob eine autofreie Innenstadt funktioniert, hängt weniger von der Grundsatzentscheidung ab als davon, wie sie umgesetzt wird. Ohne gut ausgebaute Busverbindungen, ohne Parkhäuser am Rand der Altstadt und ohne einen Fahrdienst für Menschen mit eingeschränkter Mobilität wird das Projekt scheitern. Ebenso wichtig ist, dass die neuen Plätze tatsächlich so gestaltet werden, dass man sich gern dort aufhält. Eine leere Betonfläche ohne Schatten lockt niemanden an.\n\nDie Stadt wäre gut beraten, nicht alles auf einmal umzusetzen. Sinnvoller wäre es, mit einzelnen Straßen zu beginnen und die Veränderungen für einige Monate zu testen. So könnten Händler, Anwohner und Besucher selbst erleben, was sich verändert, und die Verwaltung könnte nachbessern, wo es nötig ist. Ein solcher Versuch würde zudem die Diskussion versachlichen. Momentan streiten beide Seiten über Befürchtungen und Hoffnungen – Erfahrungen vor Ort wären überzeugender als jedes Argument.\n\nEines ist jedenfalls sicher: So wie bisher kann es nicht bleiben. Die Altstadt ist zu eng für den heutigen Verkehr, und das Zentrum verliert an Attraktivität. Die Frage ist nicht, ob sich etwas ändert, sondern wie."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0006-1",
+				"stem": "Was sieht der Plan der Stadtverwaltung vor?",
+				"choices": [
+					"Alle Autos sollen sofort aus der Altstadt verschwinden.",
+					"Am Straßenrand sollen zusätzliche Parkplätze für Fahrräder entstehen.",
+					"Lieferwagen sollen nur noch zu bestimmten Zeiten in die Altstadt fahren dürfen."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Deliveries \"wäre nur noch morgens erlaubt\". The change is planned within five years, not at once, and the parking spaces give way to benches, trees and cycle lanes.",
+					"hr": "Dostava bi bila dopuštena samo ujutro („nur noch morgens erlaubt“). Promjena je planirana u roku od pet godina, a ne odmah, a umjesto parkirališta dolaze klupe, drveće i biciklističke staze."
+				}
+			},
+			{
+				"id": "b2-long-text-0006-2",
+				"stem": "Welche Erfahrung aus anderen Städten nennt der Autor?",
+				"choices": [
+					"Die Menschen bleiben dort länger im Zentrum, was kleinen Geschäften nützt.",
+					"Die Mieten für kleine Geschäfte im Zentrum sind dort deutlich gesunken.",
+					"Die Einkaufszentren am Stadtrand mussten dort nach und nach schließen."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "In Copenhagen and Pontevedra people stay \"deutlich länger im Zentrum\", and cafés and small shops benefit.",
+					"hr": "U Kopenhagenu i Pontevedri ljudi ostaju „deutlich länger im Zentrum“, a od toga imaju koristi kafići i male trgovine."
+				}
+			},
+			{
+				"id": "b2-long-text-0006-3",
+				"stem": "Was befürchten viele Einzelhändler?",
+				"choices": [
+					"Dass sie ihre Waren nicht mehr geliefert bekommen.",
+					"Dass Kunden aus der Umgebung lieber am Stadtrand einkaufen.",
+					"Dass ihre Mieten wegen der neuen Plätze steigen."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "They fear customers from the surrounding area will drive to the shopping centres \"am Stadtrand\", where parking is free.",
+					"hr": "Boje se da će kupci iz okolice radije voziti u trgovačke centre „am Stadtrand“, gdje je parkiranje besplatno."
+				}
+			},
+			{
+				"id": "b2-long-text-0006-4",
+				"stem": "Wovon hängt der Erfolg des Projekts nach Meinung des Autors vor allem ab?",
+				"choices": [
+					"von der Zustimmung der Mehrheit auf einer Bürgerversammlung",
+					"von der konkreten Umsetzung, etwa von Busverbindungen und attraktiven Plätzen",
+					"von der Grundsatzentscheidung, ob die Altstadt autofrei wird"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Success depends \"weniger von der Grundsatzentscheidung ab als davon, wie sie umgesetzt wird\": buses, car parks, a transport service and pleasant squares.",
+					"hr": "Uspjeh ovisi „weniger von der Grundsatzentscheidung ab als davon, wie sie umgesetzt wird“: o autobusima, garažama, prijevozu za osobe smanjene pokretljivosti i ugodnim trgovima."
+				}
+			},
+			{
+				"id": "b2-long-text-0006-5",
+				"stem": "Der Autor schlägt vor, …",
+				"choices": [
+					"das Projekt zu stoppen, bis sich beide Seiten geeinigt haben.",
+					"den Plan noch schneller als in fünf Jahren umzusetzen.",
+					"die Änderungen zuerst in einigen Straßen eine Zeit lang zu testen."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He recommends starting \"mit einzelnen Straßen\" and testing the changes for some months. He also says things cannot stay as they are, so he does not want to stop the project.",
+					"hr": "Predlaže da se počne „mit einzelnen Straßen“ i da se promjene testiraju nekoliko mjeseci. Kaže i da ne može ostati kao dosad, pa ne želi zaustaviti projekt."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0007",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Zählen für die Wissenschaft\n\nEine Stunde lang sitzt Elif Korkmaz auf einem Klappstuhl am Rand einer Wiese bei Kassel und beobachtet, welche Insekten auf den Blüten landen. In einer App notiert sie jede Hummel, jeden Schmetterling und jeden Käfer. „Anfangs konnte ich kaum eine Biene von einer Wespe unterscheiden“, erzählt die 34-jährige Bankangestellte und lacht. Inzwischen erkennt sie über 50 Arten. Elif Korkmaz ist eine von rund 12.000 Freiwilligen, die sich in diesem Sommer an einer bundesweiten Insektenzählung beteiligt haben.\n\nSolche Projekte werden als Bürgerwissenschaft bezeichnet: Laien sammeln Daten, die von Fachleuten ausgewertet werden. Für die Forschung ist das von großem Wert. „Kein Institut der Welt könnte so viele Orte gleichzeitig untersuchen“, sagt der Biologe Dr. Jonas Albrecht, der das Projekt leitet. Gerade bei Insekten fehlten lange verlässliche Langzeitdaten. Erst eine Studie von ehrenamtlichen Insektenkundlern aus Krefeld hatte vor einigen Jahren gezeigt, dass die Masse der Fluginsekten in manchen Schutzgebieten innerhalb von knapp drei Jahrzehnten um mehr als 75 Prozent zurückgegangen war. Das Ergebnis sorgte weltweit für Aufsehen. Seitdem ist das Interesse an solchen Langzeitbeobachtungen stark gewachsen.\n\nNatürlich ist die Qualität der Daten nicht immer perfekt. Manche Teilnehmer bestimmen Arten falsch, andere zählen nur an besonders schönen Tagen. Albrecht sieht darin kein grundsätzliches Problem. Durch die große Menge an Beobachtungen glichen sich viele Fehler aus, erklärt er. Außerdem werden alle Teilnehmenden zu Beginn online geschult, und Fotos von seltenen Arten werden von Experten überprüft, bevor sie in die Auswertung eingehen. Wer sich nicht sicher ist, kann eine Beobachtung außerdem als „unbestimmt“ markieren.\n\nDie bisherigen Ergebnisse bestätigen einen Trend, den auch andere Studien zeigen: In Gärten und auf Grünflächen in der Stadt werden oft mehr Insektenarten gezählt als auf landwirtschaftlich genutzten Feldern. Das liege vor allem an der größeren Vielfalt an Pflanzen und daran, dass dort weniger Pflanzenschutzmittel eingesetzt würden, so Albrecht. Allerdings seien gerade spezialisierte Arten, die auf bestimmte Pflanzen oder Lebensräume angewiesen sind, auch in der Stadt selten.\n\nFür den Biologen hat das Projekt noch einen weiteren Nutzen, der sich nicht in Zahlen messen lässt. Wer sich regelmäßig mit Insekten beschäftigt, nimmt seine Umgebung anders wahr. Viele Teilnehmende hätten berichtet, dass sie inzwischen Teile ihres Gartens bewusst wild wachsen lassen oder auf dem Balkon heimische Blumen pflanzen. „Man schützt nur, was man kennt“, sagt Albrecht.\n\nAuch Elif Korkmaz hat ihren Rasen inzwischen in eine Blumenwiese verwandelt. Die Nachbarn hätten anfangs skeptisch geschaut, erzählt sie. „Jetzt fragen sie mich, welche Samen ich gekauft habe.“ Im nächsten Sommer will sie wieder mitzählen – und diesmal ihre beiden Kinder mitnehmen."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0007-1",
+				"stem": "Was erfahren wir über Elif Korkmaz?",
+				"choices": [
+					"Sie arbeitet beruflich als Biologin in Kassel.",
+					"Sie hat ihr Wissen über Insekten erst durch das Projekt erworben.",
+					"Sie hat das Projekt zusammen mit anderen Freiwilligen gegründet."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "At first she could hardly tell a bee from a wasp; \"inzwischen\" she knows over 50 species. She works in a bank, and the project is led by Dr. Albrecht.",
+					"hr": "Isprva jedva da je razlikovala pčelu od ose, a „inzwischen“ prepoznaje više od 50 vrsta. Radi u banci, a projekt vodi dr. Albrecht."
+				}
+			},
+			{
+				"id": "b2-long-text-0007-2",
+				"stem": "Warum ist Bürgerwissenschaft für die Forschung besonders wertvoll?",
+				"choices": [
+					"Weil die Freiwilligen genauer beobachten als Fachleute.",
+					"Weil die Institute dadurch keine eigenen Studien mehr brauchen.",
+					"Weil Laien gleichzeitig an sehr vielen Orten Daten sammeln können."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Kein Institut der Welt könnte so viele Orte gleichzeitig untersuchen.\" The text even admits the volunteers sometimes make mistakes.",
+					"hr": "„Kein Institut der Welt könnte so viele Orte gleichzeitig untersuchen.“ Tekst čak priznaje da volonteri ponekad griješe."
+				}
+			},
+			{
+				"id": "b2-long-text-0007-3",
+				"stem": "Wie geht das Projekt mit möglichen Fehlern in den Daten um?",
+				"choices": [
+					"Die Freiwilligen werden geschult, und Fotos seltener Arten werden geprüft.",
+					"Beobachtungen von besonders schönen Tagen werden nicht berücksichtigt.",
+					"Es werden nur Fotos ausgewertet, die Listen aus der App dagegen nicht."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "All participants are trained online, and photos of rare species \"werden von Experten überprüft\". Counts on sunny days are named as a weakness, not removed.",
+					"hr": "Svi sudionici prolaze online obuku, a fotografije rijetkih vrsta provjeravaju stručnjaci („werden von Experten überprüft“). Brojanje samo po lijepom vremenu navodi se kao slabost, a ne isključuje se."
+				}
+			},
+			{
+				"id": "b2-long-text-0007-4",
+				"stem": "Der Text sagt, dass in Gärten und städtischen Grünflächen …",
+				"choices": [
+					"spezialisierte Arten besonders häufig zu finden sind.",
+					"mehr Pflanzenschutzmittel verwendet werden als auf dem Land.",
+					"häufig mehr Insektenarten vorkommen als auf Feldern."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "More species are counted there \"als auf landwirtschaftlich genutzten Feldern\", because of more plant variety and fewer pesticides. Specialised species are rare there too.",
+					"hr": "Ondje se izbroji više vrsta „als auf landwirtschaftlich genutzten Feldern“, zbog veće raznolikosti biljaka i manje pesticida. Specijalizirane vrste rijetke su i u gradu."
+				}
+			},
+			{
+				"id": "b2-long-text-0007-5",
+				"stem": "Was haben laut Dr. Albrecht viele Teilnehmende nach dem Projekt verändert?",
+				"choices": [
+					"Sie lassen Teile ihres Gartens wild wachsen oder pflanzen heimische Blumen.",
+					"Sie kaufen seltener Lebensmittel, für die Pflanzenschutzmittel nötig sind.",
+					"Sie haben in ihrer Nachbarschaft eigene Gruppen zum Zählen gegründet."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Many participants reported that they now let parts of their garden grow wild or plant native flowers on the balcony. Pesticides are mentioned only for fields, and nothing is said about new counting groups.",
+					"hr": "Mnogi sudionici kažu da sada dijelove vrta puštaju da divlje rastu ili na balkonu sade domaće cvijeće. Pesticidi se spominju samo u vezi s poljima, a o novim skupinama za brojanje nema ni riječi."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0008",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Jung und Alt unter einem Dach\n\nIm Erdgeschoss riecht es nach frisch gebackenem Kuchen, im Hof spielen Kinder Fußball, und auf einer Bank sitzen zwei ältere Damen und unterhalten sich. Das Mehrgenerationenhaus am Rand von Hannover sieht auf den ersten Blick aus wie ein gewöhnlicher Wohnblock. Doch hier wohnen 28 Haushalte zusammen, die sich bewusst für diese Form des Zusammenlebens entschieden haben: Familien mit kleinen Kindern, Alleinstehende, Paare im Ruhestand und eine Wohngemeinschaft von Studierenden.\n\nJede Partei hat ihre eigene Wohnung mit Küche und Bad. Hinzu kommen gemeinsame Räume: ein großer Saal für Feste, eine Werkstatt, ein Gästezimmer und ein Garten. Zweimal im Monat treffen sich alle Bewohner zu einer Versammlung, in der über Anschaffungen, Reparaturen und neue Mitbewohner entschieden wird. „Das kann manchmal anstrengend sein“, gibt Chiara Esposito zu, die mit ihrem Mann und zwei Kindern seit vier Jahren im Haus lebt. „Wir haben schon zwei Stunden darüber diskutiert, welche Farbe die Fahrradständer haben sollen.“ Trotzdem möchte sie nicht mehr anders wohnen.\n\nDer Grund liegt im Alltag. Wenn Esposito abends länger arbeiten muss, holt die pensionierte Lehrerin aus dem dritten Stock die Kinder vom Kindergarten ab. Die Studierenden wiederum helfen den Älteren bei Problemen mit dem Computer oder tragen schwere Einkäufe in die Wohnung. „Es ist kein Vertrag, bei dem jede Leistung abgerechnet wird“, betont Esposito. „Man hilft, weil man sich kennt.“\n\nWissenschaftler beobachten solche Projekte mit Interesse. Mehrere Untersuchungen kamen zu dem Ergebnis, dass ältere Menschen in gemeinschaftlichen Wohnformen seltener unter Einsamkeit leiden und länger selbstständig bleiben. Angesichts einer alternden Gesellschaft sehen viele darin ein Modell für die Zukunft. Allerdings, so die Forschenden, funktioniere es nur, wenn die Bewohner bereit seien, Zeit und Energie in die Gemeinschaft zu investieren. Wer nur eine günstige Wohnung suche, sei hier falsch.\n\nGünstig ist das Wohnen tatsächlich nicht automatisch. Die Bewohner haben sich zu einer Genossenschaft zusammengeschlossen und mussten beim Einzug einen Anteil von mehreren Tausend Euro zahlen. Die monatlichen Kosten liegen zwar unter dem Durchschnitt der Stadt, doch das Startkapital stellt für manche Interessenten eine große Hürde dar. Zudem ist es schwierig, geeignete Grundstücke zu finden, da die Genossenschaften mit privaten Investoren konkurrieren, die oft mehr bieten können.\n\nDie Warteliste für das Haus in Hannover ist trotzdem lang. Über 60 Haushalte hoffen auf einen freien Platz. Die Bewohner haben deshalb beschlossen, Interessierte bei der Gründung eigener Projekte zu beraten. „Wir können nicht alle aufnehmen“, sagt Esposito, „aber wir können zeigen, dass es funktioniert.“"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0008-1",
+				"stem": "Wie werden im Haus wichtige Entscheidungen getroffen?",
+				"choices": [
+					"Eine Hausverwaltung entscheidet nach Rücksprache mit den Familien.",
+					"Die ältesten Bewohner haben das letzte Wort.",
+					"Die Bewohner entscheiden gemeinsam bei regelmäßigen Treffen."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Twice a month \"treffen sich alle Bewohner zu einer Versammlung\", where purchases, repairs and new residents are decided.",
+					"hr": "Dvaput mjesečno „treffen sich alle Bewohner zu einer Versammlung“, na kojoj se odlučuje o nabavama, popravcima i novim stanarima."
+				}
+			},
+			{
+				"id": "b2-long-text-0008-2",
+				"stem": "Was sagt Chiara Esposito über die Versammlungen?",
+				"choices": [
+					"Sie finden zu selten statt, um alles zu besprechen.",
+					"Sie dauern manchmal sehr lange, auch wenn es um Kleinigkeiten geht.",
+					"Sie sind der wichtigste Grund, warum sie im Haus wohnt."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She admits they can be tiring: they once discussed the colour of the bicycle stands for two hours. The reason she stays is everyday help, not the meetings.",
+					"hr": "Priznaje da znaju biti naporni: jednom su dva sata raspravljali o boji stalka za bicikle. Ostaje zbog svakodnevne pomoći, a ne zbog sastanaka."
+				}
+			},
+			{
+				"id": "b2-long-text-0008-3",
+				"stem": "Wie funktioniert die Hilfe unter den Nachbarn?",
+				"choices": [
+					"Man unterstützt sich gegenseitig, ohne alles genau aufzurechnen.",
+					"Jede Hilfe wird in einem Vertrag festgehalten und bezahlt.",
+					"Vor allem die Älteren helfen den Familien mit Kindern."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Es ist kein Vertrag, bei dem jede Leistung abgerechnet wird\": the help goes both ways, e.g. students also help the older residents.",
+					"hr": "„Es ist kein Vertrag, bei dem jede Leistung abgerechnet wird“: pomoć ide u oba smjera, npr. i studenti pomažu starijima."
+				}
+			},
+			{
+				"id": "b2-long-text-0008-4",
+				"stem": "Welche Bedingung nennen die Forschenden für den Erfolg solcher Wohnformen?",
+				"choices": [
+					"Die Bewohner müssen sich aktiv für die Gemeinschaft engagieren.",
+					"Die Wohnungen müssen günstiger sein als in der übrigen Stadt.",
+					"Im Haus müssen mehr ältere als junge Menschen leben."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "It only works \"wenn die Bewohner bereit seien, Zeit und Energie in die Gemeinschaft zu investieren\". Someone looking only for a cheap flat is wrong there.",
+					"hr": "Funkcionira samo „wenn die Bewohner bereit seien, Zeit und Energie in die Gemeinschaft zu investieren“. Tko traži samo jeftin stan, nije na pravom mjestu."
+				}
+			},
+			{
+				"id": "b2-long-text-0008-5",
+				"stem": "Warum ist es für manche schwierig, in ein solches Projekt einzusteigen?",
+				"choices": [
+					"Weil die monatlichen Kosten deutlich über dem Durchschnitt liegen.",
+					"Weil Genossenschaften keine Familien mit Kindern aufnehmen.",
+					"Weil man beim Einzug eine größere Summe einzahlen muss."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Residents had to pay a share \"von mehreren Tausend Euro\"; this start capital is a big hurdle. Monthly costs are below the city average.",
+					"hr": "Stanari su morali uplatiti udio „von mehreren Tausend Euro“; taj početni kapital velika je prepreka. Mjesečni troškovi ispod su gradskog prosjeka."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0009",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Zu gut für die Tonne\n\nRund elf Millionen Tonnen Lebensmittel landen in Deutschland jedes Jahr im Müll. Das entspricht etwa 130 Kilogramm pro Person. Den größten Anteil daran haben nicht etwa Restaurants oder Supermärkte, sondern private Haushalte: Fast sechzig Prozent der Abfälle entstehen in den eigenen vier Wänden. Joghurt, dessen Mindesthaltbarkeitsdatum abgelaufen ist, trockenes Brot, Gemüse, das im Kühlschrank vergessen wurde.\n\nEin wichtiger Grund dafür ist ein weitverbreitetes Missverständnis. Viele Verbraucher halten das Mindesthaltbarkeitsdatum für ein Verfallsdatum und werfen Produkte weg, sobald es überschritten ist. Dabei gibt der Hersteller damit nur an, bis wann ein Lebensmittel bei richtiger Lagerung Eigenschaften wie Geschmack und Farbe garantiert behält. Danach ist es in den meisten Fällen noch lange genießbar. Anders ist es beim Verbrauchsdatum, das etwa auf frischem Fleisch oder Fisch steht: Hier sollte man sich tatsächlich daran halten.\n\nUm das Problem zu verringern, haben sich in den vergangenen Jahren zahlreiche Initiativen gegründet. Ehrenamtliche holen bei Bäckereien und Supermärkten Waren ab, die nicht mehr verkauft werden können, und verteilen sie kostenlos weiter. Apps vermitteln Restaurants und Läden, die am Ende des Tages übrig gebliebene Speisen zu reduzierten Preisen anbieten. Und einige Supermarktketten haben eigene Regale eingerichtet, in denen Obst mit kleinen Flecken oder Gemüse in ungewöhnlicher Form günstiger verkauft wird. Viele Kunden greifen dort gern zu, weil die Ware genauso gut schmeckt.\n\nKritiker geben allerdings zu bedenken, dass solche Angebote die eigentlichen Ursachen nicht beseitigen. „Viel Verschwendung entsteht schon, bevor die Ware überhaupt im Laden ankommt“, sagt die Agrarökonomin Dr. Mirjam Fischer. Landwirte könnten oft große Teile ihrer Ernte nicht verkaufen, weil Händler nur Kartoffeln einer bestimmten Größe annähmen. Außerdem seien Sonderangebote wie „Drei zum Preis von zwei“ problematisch, weil sie die Kunden dazu verleiteten, mehr zu kaufen, als sie brauchen.\n\nIn Frankreich ist es großen Supermärkten seit einigen Jahren gesetzlich verboten, unverkaufte Lebensmittel wegzuwerfen. Sie müssen sie stattdessen an gemeinnützige Organisationen spenden. Fischer hält ein solches Gesetz auch für Deutschland für sinnvoll, betont aber, dass es allein nicht genüge. Da der Großteil der Abfälle in Privathaushalten entstehe, müsse man vor allem dort ansetzen – etwa mit mehr Unterricht über Ernährung in den Schulen.\n\nWas jeder Einzelne tun kann, ist oft ganz einfach: vor dem Einkauf einen Blick in den Kühlschrank werfen, eine Liste schreiben und Reste kreativ verwerten. Wer unsicher ist, ob ein Produkt noch gut ist, sollte sich auf seine Sinne verlassen. Wenn es normal aussieht, riecht und schmeckt, kann man es meist ohne Bedenken essen. Auch die richtige Lagerung hilft: Brot bleibt zum Beispiel in einem Tontopf länger frisch als in einer Plastiktüte."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0009-1",
+				"stem": "Was sagt der Text darüber, wo die meisten Lebensmittelabfälle entstehen?",
+				"choices": [
+					"Mehr als die Hälfte entsteht in privaten Haushalten.",
+					"Der größte Teil stammt aus Restaurants und Supermärkten.",
+					"Jeder Haushalt wirft im Jahr etwa 130 Kilogramm weg."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Fast sechzig Prozent der Abfälle\" come from private households. The 130 kilograms are per person, not per household.",
+					"hr": "Gotovo šezdeset posto otpada („Fast sechzig Prozent der Abfälle“) nastaje u kućanstvima. 130 kilograma odnosi se na osobu, a ne na kućanstvo."
+				}
+			},
+			{
+				"id": "b2-long-text-0009-2",
+				"stem": "Was bedeutet das Mindesthaltbarkeitsdatum?",
+				"choices": [
+					"Nach diesem Tag darf ein Produkt nicht mehr gegessen werden.",
+					"Es steht vor allem auf frischem Fleisch und Fisch.",
+					"Bis zu diesem Tag garantiert der Hersteller zum Beispiel Geschmack und Farbe."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "It only says until when a food keeps qualities \"wie Geschmack und Farbe\"; afterwards it is usually still fine. Fresh meat and fish carry the \"Verbrauchsdatum\".",
+					"hr": "Ono samo kaže do kada hrana zadržava svojstva poput okusa i boje („wie Geschmack und Farbe“); nakon toga je obično još jestiva. Na svježem mesu i ribi stoji „Verbrauchsdatum“."
+				}
+			},
+			{
+				"id": "b2-long-text-0009-3",
+				"stem": "Was kritisiert Dr. Fischer?",
+				"choices": [
+					"Dass Ehrenamtliche Lebensmittel kostenlos weitergeben.",
+					"Dass Supermärkte Obst mit Flecken günstiger anbieten.",
+					"Dass Händler Ware ablehnen, die nicht die gewünschte Größe hat."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She says farmers cannot sell parts of their harvest \"weil Händler nur Kartoffeln einer bestimmten Größe annähmen\". The initiatives are not criticised, only called insufficient.",
+					"hr": "Kaže da poljoprivrednici ne mogu prodati dio uroda jer trgovci primaju samo krumpir određene veličine („nur Kartoffeln einer bestimmten Größe“). Inicijative ne kritizira, samo kaže da nisu dovoljne."
+				}
+			},
+			{
+				"id": "b2-long-text-0009-4",
+				"stem": "Wie beurteilt Dr. Fischer ein Gesetz wie in Frankreich?",
+				"choices": [
+					"Sie hält es für überflüssig, weil die Initiativen genug tun.",
+					"Sie findet es sinnvoll, aber nicht ausreichend.",
+					"Sie glaubt, dass es die Verschwendung in den Haushalten beendet."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She thinks such a law makes sense \"betont aber, dass es allein nicht genüge\", because most waste comes from households.",
+					"hr": "Smatra da je takav zakon smislen, ali naglašava da sam nije dovoljan („dass es allein nicht genüge“), jer većina otpada nastaje u kućanstvima."
+				}
+			},
+			{
+				"id": "b2-long-text-0009-5",
+				"stem": "Was rät der Text Verbrauchern, die unsicher sind, ob ein Lebensmittel noch gut ist?",
+				"choices": [
+					"Sie sollten es sicherheitshalber wegwerfen.",
+					"Sie sollten prüfen, ob es normal aussieht, riecht und schmeckt.",
+					"Sie sollten sich streng an das aufgedruckte Datum halten."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "One should \"sich auf seine Sinne verlassen\": if it looks, smells and tastes normal, it can usually be eaten.",
+					"hr": "Treba se osloniti na vlastita osjetila („sich auf seine Sinne verlassen“): ako normalno izgleda, miriše i ima normalan okus, obično se može jesti."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0010",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "„Die Maschine kennt den Leser nicht“\n\nProgramme für maschinelle Übersetzung werden immer besser. Braucht man bald keine Übersetzer mehr? Ein Gespräch mit Ivana Babić, die seit 25 Jahren Romane aus dem Kroatischen und dem Englischen ins Deutsche überträgt.\n\nFrau Babić, nutzen Sie selbst Übersetzungsprogramme?\n\nJa, gelegentlich. Wenn ich zum Beispiel einen Fachbegriff aus der Schifffahrt nicht kenne oder schnell prüfen will, wie ein Satz grundsätzlich gemeint ist, sind diese Programme durchaus hilfreich. Für meine eigentliche Arbeit taugen sie aber wenig. Ein Roman besteht nicht nur aus Informationen, sondern aus Rhythmus, Tonfall und Anspielungen. Genau da liegen die Schwächen der Maschinen.\n\nKönnen Sie ein Beispiel nennen?\n\nNehmen Sie einen Dialog, in dem eine Figur ironisch spricht. Das Programm übersetzt die Wörter korrekt, aber die Ironie geht verloren, weil sie sich aus dem Zusammenhang ergibt, manchmal aus einer Szene, die hundert Seiten zurückliegt. Oder denken Sie an Wortspiele und Dialekt. Da muss ich als Übersetzerin Entscheidungen treffen: Was ist an dieser Stelle wichtiger, die genaue Bedeutung oder die Wirkung auf den Leser? Eine Maschine kennt den Leser nicht.\n\nTrotzdem hört man, dass Verlage zunehmend Texte maschinell vorübersetzen lassen.\n\nDas stimmt, vor allem bei Sachbüchern und Unterhaltungsliteratur. Der Übersetzer bekommt dann einen fertigen Rohtext und soll ihn nur noch überarbeiten – für deutlich weniger Geld. Das klingt effizient, ist es aber oft nicht. Einen schlechten Text zu verbessern, kostet manchmal mehr Zeit, als ihn neu zu schreiben. Und die Gefahr ist groß, dass man sich an die Formulierungen der Maschine gewöhnt und am Ende alles gleich klingt.\n\nMachen Sie sich Sorgen um Ihren Beruf?\n\nUm meinen eigenen weniger, ich habe feste Verlage, die meine Arbeit schätzen. Aber für junge Kolleginnen und Kollegen wird es schwieriger. Früher hat man mit einfacheren Aufträgen angefangen, mit Gebrauchsanweisungen oder Werbetexten, und dabei das Handwerk gelernt. Genau diese Aufträge übernehmen jetzt die Programme. Wo sollen die Literaturübersetzer von morgen ihre Erfahrung sammeln?\n\nWas wünschen Sie sich?\n\nVor allem Transparenz. Leser sollten erfahren, ob ein Buch von einem Menschen oder mit Hilfe einer Maschine übersetzt wurde. Und ich wünsche mir, dass Übersetzer stärker als Autoren wahrgenommen werden. Wir schreiben ja jeden Satz eines Buches neu, nur eben in einer anderen Sprache. Immerhin steht der Name des Übersetzers inzwischen häufiger auf dem Umschlag als früher. Das ist ein kleiner, aber wichtiger Fortschritt.\n\nZum Schluss: Gibt es etwas, das Sie an den Programmen bewundern?\n\nIhre Geduld. Sie werden nie müde und beschweren sich nie über einen schwierigen Satz. Das kann ich von mir nicht behaupten."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0010-1",
+				"stem": "Wofür verwendet Frau Babić Übersetzungsprogramme?",
+				"choices": [
+					"um eine erste Fassung ihrer Romanübersetzungen zu erstellen",
+					"um unbekannte Fachwörter nachzuschlagen oder einen Satz grob zu verstehen",
+					"um den Rhythmus und den Tonfall eines Textes zu prüfen"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She uses them for an unknown \"Fachbegriff\" or to check \"wie ein Satz grundsätzlich gemeint ist\"; for her real work on novels they are of little use.",
+					"hr": "Koristi ih za nepoznat stručni izraz („Fachbegriff“) ili da provjeri kako je rečenica načelno zamišljena; za pravi rad na romanima gotovo su beskorisni."
+				}
+			},
+			{
+				"id": "b2-long-text-0010-2",
+				"stem": "Warum geht Ironie bei einer maschinellen Übersetzung oft verloren?",
+				"choices": [
+					"Weil sie sich aus dem größeren Zusammenhang des Buches ergibt.",
+					"Weil die Programme die einzelnen Wörter falsch übersetzen.",
+					"Weil Ironie in der deutschen Sprache unüblich ist."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The words are translated correctly, but irony \"ergibt sich aus dem Zusammenhang\", sometimes from a scene a hundred pages earlier.",
+					"hr": "Riječi su točno prevedene, ali ironija proizlazi iz konteksta („aus dem Zusammenhang“), ponekad iz scene sto stranica ranije."
+				}
+			},
+			{
+				"id": "b2-long-text-0010-3",
+				"stem": "Was hält Frau Babić davon, maschinelle Rohtexte zu überarbeiten?",
+				"choices": [
+					"Es spart oft weniger Zeit als erwartet und wird schlechter bezahlt.",
+					"Es ist effizient und bringt den Übersetzern mehr Geld.",
+					"Es ist nur bei Romanen sinnvoll, nicht bei Sachbüchern."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The work is paid \"deutlich weniger\", and improving a bad text sometimes takes more time than writing it anew. It only \"klingt effizient\".",
+					"hr": "Taj se posao plaća znatno slabije („deutlich weniger“), a poboljšati loš tekst ponekad traje dulje nego napisati ga iznova. To samo zvuči učinkovito."
+				}
+			},
+			{
+				"id": "b2-long-text-0010-4",
+				"stem": "Warum wird es für junge Übersetzer schwieriger?",
+				"choices": [
+					"Weil die Verlage nur noch mit bekannten Übersetzern arbeiten.",
+					"Weil Gebrauchsanweisungen heute schwieriger zu übersetzen sind.",
+					"Weil einfache Aufträge, mit denen man früher Erfahrung sammelte, wegfallen."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Beginners used to learn the craft with manuals and advertising texts, and \"genau diese Aufträge übernehmen jetzt die Programme\".",
+					"hr": "Početnici su nekad učili zanat na uputama za uporabu i reklamnim tekstovima, a upravo te poslove sada preuzimaju programi („genau diese Aufträge übernehmen jetzt die Programme“)."
+				}
+			},
+			{
+				"id": "b2-long-text-0010-5",
+				"stem": "Was wünscht sich Frau Babić?",
+				"choices": [
+					"Programme sollen nur noch für Sachbücher verwendet werden.",
+					"Leser sollen erfahren, auf welche Weise ein Buch übersetzt wurde.",
+					"Der Name des Übersetzers soll größer gedruckt werden als der des Autors."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She wants \"Transparenz\": readers should learn whether a person or a machine translated the book.",
+					"hr": "Želi transparentnost („Transparenz“): čitatelji trebaju saznati je li knjigu preveo čovjek ili stroj."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0011",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Lesen Jugendliche wirklich weniger?\n\nDie Klage ist alt: Jugendliche säßen nur noch vor dem Handy und läsen keine Bücher mehr. Eine neue Befragung einer Hamburger Forschungsgruppe, an der über 2.000 Zwölf- bis Neunzehnjährige teilgenommen haben, zeichnet ein genaueres Bild. Demnach ist der Anteil der Jugendlichen, die mindestens einmal pro Woche ein Buch lesen, in den vergangenen zehn Jahren zwar gesunken, aber weniger stark als befürchtet: von 44 auf 37 Prozent.\n\nAuffällig ist, dass sich das Leseverhalten verändert hat. Viele Jugendliche lesen heute vor allem auf dem Smartphone – Nachrichten, Beiträge in sozialen Netzwerken, Geschichten, die andere Jugendliche im Internet veröffentlichen. „Gelesen wird so viel wie nie zuvor, nur eben anders“, sagt die Studienleiterin Prof. Katharina Roth. Allerdings handle es sich dabei meist um kurze Texte, die schnell überflogen würden. Im Durchschnitt verbringen die Befragten fast vier Stunden täglich am Smartphone. Längere Texte konzentriert und aufmerksam zu lesen, falle vielen Jugendlichen dagegen zunehmend schwer.\n\nGenau darin sieht Roth das eigentliche Problem. Wer nie gelernt habe, sich über längere Zeit auf einen Text einzulassen, habe später auch in Ausbildung und Studium Schwierigkeiten, etwa beim Verstehen von Fachtexten. Ob gedruckt oder digital gelesen werde, sei dabei zweitrangig. Studien zeigten allerdings, dass Menschen anspruchsvolle Texte auf Papier im Durchschnitt etwas besser verstehen als am Bildschirm, vermutlich weil sie dort weniger abgelenkt würden.\n\nDie Befragung zeigt auch, wie groß der Einfluss der Familie ist. Jugendliche, denen als Kind regelmäßig vorgelesen wurde, lesen heute mehr als doppelt so häufig zum Vergnügen wie andere. Auch die Zahl der Bücher im Elternhaus spielt eine Rolle. Wie viel jemand liest, hängt also stark davon ab, wie er aufgewachsen ist. Bemerkenswert ist zudem der Unterschied zwischen den Geschlechtern: Mädchen lesen deutlich häufiger Bücher als Jungen, die wiederum mehr Zeit mit Videospielen verbringen.\n\nÜberraschend für viele Eltern dürfte sein, welche Rolle soziale Netzwerke für das Lesen spielen können. Auf Plattformen, auf denen junge Menschen Bücher vorstellen und empfehlen, entstehen regelrechte Trends. Romane, die dort beliebt sind, stehen kurz darauf auf den Bestsellerlisten. Buchhandlungen haben darauf reagiert und eigene Tische für diese Titel eingerichtet. „Das Smartphone ist also nicht nur Konkurrenz, sondern kann auch Lust auf Bücher machen“, so Roth.\n\nFür Schulen leitet die Forscherin daraus konkrete Empfehlungen ab. Statt nur klassische Pflichtlektüre zu behandeln, sollten Lehrkräfte auch Texte auswählen, die mit der Lebenswelt der Jugendlichen zu tun haben. Wichtig sei außerdem, im Unterricht regelmäßig Zeit für ruhiges, freies Lesen einzuplanen. „Lesen lernt man durch Lesen“, sagt Roth. „Und dafür braucht es vor allem eines: Zeit, die nicht sofort bewertet wird.“"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0011-1",
+				"stem": "Was zeigt die Befragung zum Anteil der Jugendlichen, die regelmäßig Bücher lesen?",
+				"choices": [
+					"Er ist in den letzten zehn Jahren deutlich gestiegen.",
+					"Er hat sich innerhalb von zehn Jahren halbiert.",
+					"Er ist zurückgegangen, aber nicht so stark wie erwartet."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The share fell from 44 to 37 percent, \"zwar gesunken, aber weniger stark als befürchtet\".",
+					"hr": "Udio je pao s 44 na 37 posto, dakle smanjio se, ali manje nego što se strahovalo („weniger stark als befürchtet“)."
+				}
+			},
+			{
+				"id": "b2-long-text-0011-2",
+				"stem": "Worin sieht Prof. Roth das eigentliche Problem?",
+				"choices": [
+					"Jugendliche lesen fast nur noch digitale statt gedruckte Texte.",
+					"Vielen fällt es schwer, sich lange auf einen Text zu konzentrieren.",
+					"Jugendliche lesen insgesamt viel weniger als früher."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Reading longer texts with concentration \"falle vielen Jugendlichen zunehmend schwer\". Whether print or digital is \"zweitrangig\", and she says people read more than ever.",
+					"hr": "Mnogim je mladima sve teže koncentrirano čitati dulje tekstove. Je li tekst tiskan ili digitalan, sporedno je („zweitrangig“), a čita se više nego ikad."
+				}
+			},
+			{
+				"id": "b2-long-text-0011-3",
+				"stem": "Was sagt der Text über den Einfluss der Familie?",
+				"choices": [
+					"Jungen lesen mehr, wenn die Eltern Videospiele verbieten.",
+					"Die Zahl der Bücher im Elternhaus spielt keine Rolle.",
+					"Wem als Kind vorgelesen wurde, der liest später öfter zum Vergnügen."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Young people who were read to as children read for pleasure \"mehr als doppelt so häufig\". The number of books at home does play a role.",
+					"hr": "Mladi kojima se u djetinjstvu redovito čitalo danas iz zadovoljstva čitaju više nego dvostruko češće. Broj knjiga kod kuće također igra ulogu."
+				}
+			},
+			{
+				"id": "b2-long-text-0011-4",
+				"stem": "Welche Rolle können soziale Netzwerke laut Text spielen?",
+				"choices": [
+					"Sie halten Jugendliche grundsätzlich vom Lesen ab.",
+					"Sie können junge Leute dazu bringen, bestimmte Bücher zu lesen.",
+					"Sie ersetzen bei vielen Jugendlichen den Besuch in der Buchhandlung."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Books recommended on such platforms become bestsellers; the smartphone \"kann auch Lust auf Bücher machen\".",
+					"hr": "Knjige preporučene na takvim platformama postaju bestseleri; pametni telefon može i probuditi želju za knjigama („kann auch Lust auf Bücher machen“)."
+				}
+			},
+			{
+				"id": "b2-long-text-0011-5",
+				"stem": "Prof. Roth empfiehlt den Schulen, …",
+				"choices": [
+					"im Unterricht regelmäßig Zeit für freies Lesen ohne Benotung einzuplanen.",
+					"nur noch Texte aus sozialen Netzwerken zu behandeln.",
+					"mehr klassische Pflichtlektüre zu lesen und abzufragen."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She wants regular time for free reading, \"Zeit, die nicht sofort bewertet wird\", and texts close to young people's lives in addition to the classics.",
+					"hr": "Želi redovito vrijeme za slobodno čitanje, „Zeit, die nicht sofort bewertet wird“, te uz klasike i tekstove bliske životu mladih."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0012",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Gebraucht ist das neue Neu\n\nNoch vor zwanzig Jahren hatte gebrauchte Kleidung bei vielen einen schlechten Ruf. Wer im Secondhandladen einkaufte, tat das meist, weil das Geld knapp war. Heute ist das anders: Vor allem junge Menschen kaufen gezielt gebrauchte Mode, ob in Vintage-Läden, auf Flohmärkten oder über Apps, in denen Privatleute ihre Kleidung weiterverkaufen. Nach Schätzungen der Branche wächst der Markt für Secondhandmode derzeit etwa dreimal so schnell wie der Modemarkt insgesamt.\n\nDie Gründe dafür sind vielfältig. Für viele spielt der Umweltgedanke eine wichtige Rolle. Die Herstellung von Kleidung verbraucht enorme Mengen an Wasser und Energie, und ein großer Teil der Textilien wird nach kurzer Zeit weggeworfen. Wer ein Kleidungsstück ein zweites oder drittes Mal trägt, verlängert dessen Lebensdauer und verringert so die Belastung für die Umwelt. Andere schätzen vor allem, dass sie auf diese Weise Einzelstücke finden, die nicht jeder trägt, oder hochwertige Marken zu erschwinglichen Preisen bekommen.\n\n„Für mich ist das wie eine Schatzsuche“, sagt die 22-jährige Studentin Hanna Becker, die seit drei Jahren fast ausschließlich gebrauchte Kleidung kauft. Neue Sachen leiste sie sich nur noch bei Unterwäsche und Schuhen. Ihren Kleiderschrank habe sie dadurch allerdings nicht verkleinert, gibt sie zu. „Aber ich habe ein besseres Gewissen.“ Am liebsten stöbert sie samstags auf Flohmärkten, wo sie oft mit den Verkäufern über den Preis verhandelt.\n\nGenau hier setzt die Kritik mancher Fachleute an. Die Konsumforscherin Dr. Nadia Haddad warnt davor, den Secondhandboom zu idealisieren. Studien deuten darauf hin, dass viele Menschen gebrauchte Kleidung nicht statt, sondern zusätzlich zu neuer Kleidung kaufen. Wenn man außerdem wisse, dass man ein Teil später problemlos weiterverkaufen könne, falle der Kauf leichter. „Im schlimmsten Fall beschleunigt das den Konsum sogar“, sagt Haddad. Dazu kämen die vielen Pakete, die beim Onlinehandel mit gebrauchter Ware verschickt und oft auch zurückgeschickt würden.\n\nAuch die großen Modeketten haben den Trend entdeckt. Einige nehmen inzwischen getragene Kleidung in ihren Filialen zurück und geben den Kunden dafür einen Gutschein für den nächsten Einkauf. Umweltverbände sehen das skeptisch: Ein großer Teil der gesammelten Ware werde nicht wieder verkauft, sondern ins Ausland exportiert oder zu Putzlappen verarbeitet. Der Gutschein wiederum sorge dafür, dass neue Kleidung gekauft werde. Sinnvoller wäre es nach Ansicht der Verbände, die gesammelten Stücke zu reparieren und in eigenen Läden weiterzuverkaufen.\n\nDennoch sind sich die meisten Experten einig, dass gebrauchte Kleidung grundsätzlich eine gute Entwicklung ist – vorausgesetzt, sie ersetzt tatsächlich Neukäufe. Haddad empfiehlt, sich vor jedem Kauf, ob neu oder gebraucht, eine einfache Frage zu stellen: Würde ich dieses Teil mindestens dreißigmal tragen? Wer ehrlich antworte, stelle oft fest, dass er es eigentlich gar nicht braucht."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0012-1",
+				"stem": "Wie hat sich das Image gebrauchter Kleidung verändert?",
+				"choices": [
+					"Früher kaufte man sie meist aus Geldmangel, heute oft ganz bewusst.",
+					"Früher war sie vor allem bei jungen Leuten beliebt, heute bei älteren.",
+					"Sie ist heute teurer als neue Kleidung derselben Marke."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "People used to buy it \"weil das Geld knapp war\"; today young people in particular buy it \"gezielt\".",
+					"hr": "Nekad se kupovala jer je novca bilo malo („weil das Geld knapp war“), a danas je osobito mladi kupuju namjerno („gezielt“)."
+				}
+			},
+			{
+				"id": "b2-long-text-0012-2",
+				"stem": "Warum kaufen manche Menschen gebrauchte Kleidung, obwohl sie genug Geld haben?",
+				"choices": [
+					"Weil neue Kleidung kaum noch in guter Qualität angeboten wird.",
+					"Weil sie so besondere Stücke und gute Marken günstig finden.",
+					"Weil sie beim Weiterverkauf in Apps mehr verdienen als im Laden."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Besides the environment, people value finding \"Einzelstücke\" and \"hochwertige Marken zu erschwinglichen Preisen\".",
+					"hr": "Osim zbog okoliša, ljudi cijene što pronalaze unikatne komade („Einzelstücke“) i kvalitetne marke po pristupačnim cijenama."
+				}
+			},
+			{
+				"id": "b2-long-text-0012-3",
+				"stem": "Was erfahren wir über Hanna Becker?",
+				"choices": [
+					"Sie kauft inzwischen auch Schuhe fast nur noch gebraucht.",
+					"Sie hat ihren Kleiderschrank dadurch deutlich verkleinert.",
+					"Sie besitzt dadurch nicht weniger Kleidung als vorher."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She admits she has \"nicht verkleinert\" her wardrobe; she only has a better conscience. Shoes and underwear she buys new.",
+					"hr": "Priznaje da garderobu nije smanjila („nicht verkleinert“), samo ima mirniju savjest. Cipele i donje rublje kupuje nove."
+				}
+			},
+			{
+				"id": "b2-long-text-0012-4",
+				"stem": "Wovor warnt Dr. Haddad?",
+				"choices": [
+					"Davor, dass Secondhandkäufe den Konsum insgesamt sogar steigern können.",
+					"Davor, dass gebrauchte Kleidung oft von schlechter Qualität ist.",
+					"Davor, dass Onlinehändler gebrauchte Ware zu teuer verkaufen."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Many buy used clothes \"nicht statt, sondern zusätzlich\" to new ones; \"im schlimmsten Fall beschleunigt das den Konsum sogar\".",
+					"hr": "Mnogi kupuju rabljenu odjeću ne umjesto nove, nego uz nju („zusätzlich“); u najgorem slučaju to čak ubrzava potrošnju."
+				}
+			},
+			{
+				"id": "b2-long-text-0012-5",
+				"stem": "Warum sehen Umweltverbände die Rücknahme in Modeketten kritisch?",
+				"choices": [
+					"Weil vieles nicht weiterverkauft wird und der Gutschein zu neuen Käufen führt.",
+					"Weil die Kunden für ihre Kleidung zu wenig Geld bekommen.",
+					"Weil die Ketten nur Kleidung ihrer eigenen Marke annehmen."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Much of the collected clothing is exported or made into cleaning rags, and the voucher \"sorge dafür, dass neue Kleidung gekauft werde\".",
+					"hr": "Velik dio prikupljene odjeće izvozi se ili se od nje rade krpe, a bon potiče kupnju nove odjeće („dass neue Kleidung gekauft werde“)."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0013",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Im Schlaf nach Wien: Die Rückkehr der Nachtzüge\n\nEs ist kurz vor 22 Uhr, als der Zug den Hamburger Hauptbahnhof verlässt. In den Abteilen werden die Betten bezogen, im Gang stehen Reisende mit Zahnbürsten in der Hand. Am nächsten Morgen um halb zehn soll der Zug in Wien ankommen. Lange Zeit schien es, als hätten solche Verbindungen keine Zukunft. Vor etwa zehn Jahren stellte die Deutsche Bahn ihre letzten eigenen Nachtzüge ein, weil sie sich wirtschaftlich nicht lohnten. Inzwischen erleben sie in Europa ein überraschendes Comeback.\n\nDen Anfang machten die Österreichischen Bundesbahnen, die viele der eingestellten Strecken übernahmen und ihr Angebot seitdem stetig erweitert haben. Mittlerweile fahren auch private Unternehmen Nachtzüge, etwa zwischen Berlin und Brüssel. Die Nachfrage ist groß: Vor allem in den Sommermonaten und vor Feiertagen sind viele Züge Wochen im Voraus ausgebucht.\n\nFür viele Fahrgäste ist der Klimaschutz ein entscheidendes Argument. Eine Bahnreise verursacht pro Person nur einen Bruchteil der Emissionen eines Fluges. Dazu kommt ein praktischer Vorteil: Wer über Nacht fährt, spart sich eine Hotelübernachtung und kommt direkt im Stadtzentrum an. „Ich steige abends ein, lese noch ein bisschen und wache am Ziel auf“, schwärmt Kemal Yıldız, der regelmäßig beruflich zwischen München und Rom pendelt. „Das ist viel entspannter als Sicherheitskontrollen und Warten am Flughafen.“\n\nDoch nicht alle Erfahrungen sind so positiv. In Internetforen beschweren sich Reisende über Verspätungen von mehreren Stunden, defekte Klimaanlagen oder Waggons, die kurzfristig ausgetauscht wurden, sodass gebuchte Schlafwagenplätze plötzlich nicht mehr verfügbar waren. Ein Grund dafür ist, dass viele der eingesetzten Wagen Jahrzehnte alt sind. Neue Fahrzeuge sind bestellt, doch ihre Auslieferung verzögert sich immer wieder.\n\nAuch die Preise schrecken manche ab. Ein Platz im Schlafwagen kann deutlich mehr kosten als ein Flug auf derselben Strecke. Das liegt nach Angaben der Bahnunternehmen unter anderem an den hohen Gebühren, die sie für die Benutzung der Schienen zahlen müssen und die in jedem Land unterschiedlich geregelt sind. Fluggesellschaften zahlen dagegen auf internationalen Strecken keine Steuer auf Kerosin. Verkehrsexperten fordern deshalb, dass die europäischen Staaten enger zusammenarbeiten und den grenzüberschreitenden Bahnverkehr gezielt fördern.\n\nDass die Nachtzüge eine echte Alternative zum Flugzeug werden, glaubt trotzdem kaum jemand. Dafür sei das Angebot zu klein und die Reisezeit für viele Strecken zu lang, sagt der Verkehrswissenschaftler Dr. Paul Schröder. Auf Entfernungen zwischen 600 und 1.500 Kilometern hätten sie aber großes Potenzial. „Wenn die Qualität stimmt, sind die Menschen auch bereit, etwas mehr zu bezahlen“, ist Schröder überzeugt. „Entscheidend ist, dass man sich auf den Zug verlassen kann.“"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0013-1",
+				"stem": "Warum hatte die Deutsche Bahn ihre eigenen Nachtzüge eingestellt?",
+				"choices": [
+					"Weil die Waggons zu alt geworden waren.",
+					"Weil die Österreichischen Bundesbahnen die Strecken kaufen wollten.",
+					"Weil sie damit kein Geld verdiente."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The trains were stopped \"weil sie sich wirtschaftlich nicht lohnten\". The old carriages are a problem of today's trains.",
+					"hr": "Vlakovi su ukinuti jer se nisu isplatili („weil sie sich wirtschaftlich nicht lohnten“). Stari vagoni problem su današnjih vlakova."
+				}
+			},
+			{
+				"id": "b2-long-text-0013-2",
+				"stem": "Was gefällt Kemal Yıldız am Nachtzug?",
+				"choices": [
+					"Dass er ohne Stress reisen kann und morgens schon am Ziel ist.",
+					"Dass der Nachtzug deutlich günstiger ist als ein Flug nach Rom.",
+					"Dass er im Zug abends noch ungestört arbeiten kann."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "He gets on in the evening and \"wache am Ziel auf\"; it is \"viel entspannter\" than the airport. The text says sleeper places often cost more than flights.",
+					"hr": "Navečer uđe u vlak i probudi se na odredištu („wache am Ziel auf“); to je mnogo opuštenije nego na aerodromu. Tekst kaže da je mjesto u spavaćim kolima često skuplje od leta."
+				}
+			},
+			{
+				"id": "b2-long-text-0013-3",
+				"stem": "Worüber beschweren sich manche Fahrgäste?",
+				"choices": [
+					"Dass die Züge oft zu früh am Ziel ankommen.",
+					"Dass gebuchte Schlafplätze manchmal kurzfristig wegfallen.",
+					"Dass die Züge im Sommer nicht fahren."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Carriages are sometimes swapped at short notice, \"sodass gebuchte Schlafwagenplätze plötzlich nicht mehr verfügbar waren\". People complain about delays, not early arrival.",
+					"hr": "Vagoni se ponekad zamijene u zadnji čas, pa rezervirana mjesta za spavanje odjednom nisu dostupna. Putnici se žale na kašnjenja, a ne na prerani dolazak."
+				}
+			},
+			{
+				"id": "b2-long-text-0013-4",
+				"stem": "Wie begründen die Bahnunternehmen die hohen Preise?",
+				"choices": [
+					"Mit der Steuer auf Kerosin.",
+					"Mit den hohen Gebühren für die Nutzung der Schienen.",
+					"Mit den Kosten für die neu bestellten Fahrzeuge."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "They point to \"hohen Gebühren\" for using the tracks. Kerosene is mentioned because airlines do not pay tax on it.",
+					"hr": "Navode visoke naknade za korištenje pruge („hohen Gebühren“). Kerozin se spominje jer zrakoplovne tvrtke na njega ne plaćaju porez."
+				}
+			},
+			{
+				"id": "b2-long-text-0013-5",
+				"stem": "Was meint Dr. Schröder?",
+				"choices": [
+					"Auf mittleren Entfernungen haben Nachtzüge gute Chancen, wenn sie zuverlässig sind.",
+					"Nachtzüge werden das Flugzeug bald auf den meisten Strecken ersetzen.",
+					"Die Fahrgäste sind nicht bereit, für den Nachtzug mehr zu zahlen."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Between 600 and 1,500 km they have \"großes Potenzial\", and people pay a bit more \"wenn die Qualität stimmt\". He does not think they will replace planes.",
+					"hr": "Na udaljenostima od 600 do 1500 km imaju velik potencijal, a ljudi će platiti malo više ako je kvaliteta dobra („wenn die Qualität stimmt“). Ne vjeruje da će zamijeniti avion."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0014",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Wenn der Alarm kommt und keiner da ist\n\nEs ist Dienstag, kurz nach elf Uhr, als in einem Dorf in der Uckermark die Sirene heult. Ein Schuppen am Ortsrand brennt. Zwanzig Minuten später ist das Feuer zwar unter Kontrolle, doch gelöscht haben es vor allem Kräfte aus dem Nachbarort. Aus dem eigenen Dorf waren nur drei Feuerwehrleute gekommen. „Für unser Löschfahrzeug brauchen wir mindestens sechs“, sagt Uwe Lehmann, der die Freiwillige Feuerwehr des Ortes seit zwölf Jahren leitet.\n\nAuf dem Papier hat seine Feuerwehr 28 aktive Mitglieder. Das Problem ist, dass die meisten von ihnen tagsüber gar nicht im Ort sind. Wer hier wohnt, arbeitet heute oft in Prenzlau, Schwedt oder sogar in Berlin und ist morgens um sechs aus dem Haus. „Abends und am Wochenende sind wir gut aufgestellt“, erklärt Lehmann. „Aber zwischen acht und siebzehn Uhr wird es eng.“ Früher hätten viele Mitglieder in der Landwirtschaft oder in kleinen Betrieben im Dorf gearbeitet und bei einem Alarm einfach alles stehen und liegen lassen können.\n\nSo wie in Lehmanns Dorf sieht es in vielen ländlichen Regionen aus. Außerhalb der größeren Städte wird der Brandschutz in Deutschland fast vollständig von Ehrenamtlichen getragen, denn Berufsfeuerwehren gibt es nur in Städten ab einer bestimmten Größe. Gleichzeitig ist die Zahl der Mitglieder in den vergangenen Jahrzehnten vielerorts gesunken.\n\nUm gegenzusteuern, setzen viele Feuerwehren auf frühe Nachwuchsarbeit. Lehmanns Feuerwehr hat vor drei Jahren eine Kinderfeuerwehr gegründet, in der schon Sechsjährige mitmachen können. Natürlich löschen die Kinder keine Brände, sondern lernen spielerisch, wie man einen Notruf absetzt oder sich bei Rauch richtig verhält. „Wer als Kind dabei ist, bleibt oft ein Leben lang“, hofft Lehmann. Erfreulich sei auch, dass inzwischen mehr Frauen und mehr Menschen mit Migrationshintergrund mitmachten als früher.\n\nSchwieriger ist die Lage bei den Arbeitgebern. Gesetzlich müssen sie ihre Beschäftigten für Einsätze freistellen, und der Lohnausfall wird ihnen von der Gemeinde erstattet. Trotzdem reagieren gerade kleine Betriebe oft zurückhaltend. „Wenn in einem Handwerksbetrieb mit fünf Leuten einer mitten am Tag verschwindet, steht die Baustelle still“, sagt Lehmann. Manche Bewerber erwähnten deshalb im Vorstellungsgespräch lieber nicht, dass sie bei der Feuerwehr sind.\n\nMarlene Wittkowski vom Landesfeuerwehrverband hält das Ehrenamt in seiner heutigen Form auf Dauer nicht für ausreichend. Sie schlägt vor, den aktiven Mitgliedern eine monatliche Aufwandsentschädigung zu zahlen und benachbarte Dörfer enger zusammenarbeiten zu lassen, etwa mit gemeinsamen Fahrzeugen und abgestimmten Dienstplänen für den Tag. „Nicht jedes Dorf kann alles allein leisten“, sagt sie. Eine Berufsfeuerwehr für das ganze Land hält sie dagegen für unbezahlbar. Lehmann sieht das ähnlich, auch wenn ihm der Gedanke schwerfällt, dass seine Feuerwehr eines Tages mit einer anderen zusammengelegt werden könnte."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0014-1",
+				"stem": "Welches Problem zeigt der Einsatz am Dienstagvormittag?",
+				"choices": [
+					"Die Feuerwehr aus dem Nachbarort kam erst nach zwanzig Minuten.",
+					"Aus dem eigenen Dorf kamen zu wenige Feuerwehrleute zum Einsatz.",
+					"Das Löschfahrzeug des Dorfes war für diesen Brand zu klein."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Only three firefighters came from the village itself, but the fire engine needs at least six. After twenty minutes the fire was already under control.",
+					"hr": "Iz samog sela došla su samo tri vatrogasca, a za vatrogasno vozilo potrebno ih je najmanje šest. Nakon dvadeset minuta požar je već bio pod kontrolom."
+				}
+			},
+			{
+				"id": "b2-long-text-0014-2",
+				"stem": "Warum ist es tagsüber schwieriger als früher, genug Leute zu finden?",
+				"choices": [
+					"Weil die Landwirte im Ort keine Zeit mehr für Einsätze haben.",
+					"Weil viele Mitglieder inzwischen nach Berlin gezogen sind.",
+					"Weil viele Mitglieder heute außerhalb des Dorfes arbeiten."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Most members live in the village but work in Prenzlau, Schwedt or Berlin. In the past many worked in farming or small firms in the village and could leave at once.",
+					"hr": "Većina članova živi u selu, ali radi u Prenzlauu, Schwedtu ili Berlinu. Prije su mnogi radili u poljoprivredi ili malim tvrtkama u selu i mogli su odmah sve ostaviti."
+				}
+			},
+			{
+				"id": "b2-long-text-0014-3",
+				"stem": "Was soll die Kinderfeuerwehr erreichen?",
+				"choices": [
+					"Kinder sollen früh gewonnen werden und später Mitglied bleiben.",
+					"Kinder sollen bei kleineren Bränden im Dorf schon mithelfen.",
+					"Die Eltern der Kinder sollen dadurch ebenfalls Mitglied werden."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "„Wer als Kind dabei ist, bleibt oft ein Leben lang.“ The children do not put out fires; they learn how to make an emergency call and behave in smoke.",
+					"hr": "„Wer als Kind dabei ist, bleibt oft ein Leben lang.” Djeca ne gase požare, nego uče kako nazvati hitnu službu i kako se ponašati u dimu."
+				}
+			},
+			{
+				"id": "b2-long-text-0014-4",
+				"stem": "Wie verhalten sich viele kleine Betriebe laut Text?",
+				"choices": [
+					"Sie lehnen Einsätze ab, weil die Gemeinde den Lohn nicht erstattet.",
+					"Sie sind zurückhaltend, weil ein Einsatz ihre Arbeit stark stören kann.",
+					"Sie stellen bei Bewerbungen am liebsten Mitglieder der Feuerwehr ein."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Small firms are often reluctant („zurückhaltend“) because the work stops when one of five people leaves; the lost pay is in fact refunded by the municipality.",
+					"hr": "Male tvrtke često su suzdržane („zurückhaltend”) jer posao stane kad jedan od pet ljudi ode; izgubljenu plaću općina zapravo nadoknađuje."
+				}
+			},
+			{
+				"id": "b2-long-text-0014-5",
+				"stem": "Was schlägt Marlene Wittkowski vor?",
+				"choices": [
+					"Eine Berufsfeuerwehr für die ländlichen Regionen einzurichten.",
+					"Jedem Dorf mehr Geld für eigene, moderne Fahrzeuge zu geben.",
+					"Mitglieder zu bezahlen und Nachbardörfer kooperieren zu lassen."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She proposes a monthly allowance for active members and closer cooperation between neighbouring villages, e.g. shared vehicles. A professional fire service for the whole region she considers unaffordable.",
+					"hr": "Predlaže mjesečnu naknadu za aktivne članove i bližu suradnju susjednih sela, primjerice zajednička vozila. Profesionalnu vatrogasnu postrojbu za cijelu pokrajinu smatra nepriuštivom."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0015",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Pro und Contra: Sollte der Eintritt in Museen kostenlos sein?\n\nIn mehreren europäischen Ländern ist der Besuch staatlicher Museen längst gratis. In Großbritannien zum Beispiel zahlt man für die großen nationalen Museen in London keinen Eintritt. Auch in Deutschland wird seit einiger Zeit darüber diskutiert, ob Museen ihre Türen für alle öffnen sollten, ohne Geld zu verlangen. Einige Städte haben es bereits ausprobiert, etwa mit einem kostenlosen Sonntag im Monat. Wir stellen die wichtigsten Argumente vor.\n\nDafür spricht vor allem, dass Kultur allen Menschen zugänglich sein sollte, unabhängig von ihrem Einkommen. Ein Eintrittspreis von 15 oder 20 Euro ist für eine Familie mit zwei Kindern eine spürbare Ausgabe. Wer wenig verdient, überlegt es sich zweimal, ob er dafür ins Museum geht. Befürworter verweisen außerdem darauf, dass die Sammlungen mit Steuergeld aufgebaut und erhalten werden. Sie gehören also im Grunde schon der Allgemeinheit. Hinzu kommt ein weiterer Effekt: Wer nichts bezahlen muss, schaut auch einmal spontan für eine halbe Stunde vorbei, um ein einzelnes Bild zu sehen. Das Museum wird so zu einem selbstverständlichen Teil des Alltags.\n\nDie Gegner halten diese Hoffnung für übertrieben. Sie berufen sich auf Untersuchungen, nach denen die Besucherzahlen zwar steigen, wenn der Eintritt wegfällt, sich die Zusammensetzung des Publikums aber kaum ändert. Es kämen vor allem Menschen häufiger, die ohnehin gern ins Museum gingen, also eher gebildete Bürger mit gutem Einkommen. Wer bisher keinen Bezug zur Kunst hatte, werde nicht allein durch einen freien Eintritt zum Museumsbesucher. Dafür brauche es andere Angebote, etwa Projekte mit Schulen oder Führungen in verschiedenen Sprachen.\n\nEin weiteres Argument ist das Geld. Die Einnahmen aus dem Ticketverkauf machen bei vielen Museen zwar nur einen kleinen Teil des Budgets aus, oft zwischen zehn und zwanzig Prozent. Doch gerade dieses Geld wird häufig für Sonderausstellungen, Restaurierungen oder Programme für Kinder und Schulklassen verwendet. Fällt es weg, müssten Städte und Länder den Ausfall ausgleichen – und ob sie das dauerhaft tun, ist angesichts knapper Kassen fraglich. Manche Museumsleiter befürchten zudem, dass mehr Besucher auch höhere Kosten für Personal und Reinigung bedeuten.\n\nUnd was sagen die Besucher selbst? Bei einer Umfrage unter Museumsgästen in einer deutschen Großstadt gaben zwei Drittel der Befragten an, sie würden häufiger ins Museum gehen, wenn es nichts kostete. Gleichzeitig sagte fast die Hälfte, ihnen sei ein Museumsbesuch durchaus etwas wert, solange der Preis angemessen sei. Viele schlugen einen Mittelweg vor: freien Eintritt für Kinder, Jugendliche und Menschen mit geringem Einkommen sowie für die Dauerausstellung, während für Sonderausstellungen weiterhin bezahlt werden muss.\n\nVielleicht liegt darin tatsächlich die Lösung. Denn am Ende geht es nicht nur um den Preis, sondern um die Frage, ob sich Menschen im Museum willkommen fühlen. Ein kostenloser Eintritt kann ein wichtiges Signal sein – aber er ersetzt nicht die Arbeit, neue Besuchergruppen anzusprechen."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0015-1",
+				"stem": "Welches Argument nennen die Befürworter des freien Eintritts?",
+				"choices": [
+					"Die Sammlungen werden ohnehin mit öffentlichem Geld finanziert.",
+					"Museen bekommen durch den Ticketverkauf zu wenig Geld.",
+					"In Großbritannien sind die Museen deshalb besser besucht als in Deutschland."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Supporters say the collections are built and kept \"mit Steuergeld\", so they already belong to the public.",
+					"hr": "Pobornici kažu da se zbirke grade i održavaju novcem poreznih obveznika („mit Steuergeld“), pa već pripadaju javnosti."
+				}
+			},
+			{
+				"id": "b2-long-text-0015-2",
+				"stem": "Was sagen die Gegner über die Wirkung des freien Eintritts?",
+				"choices": [
+					"Die Besucherzahlen ändern sich dadurch kaum.",
+					"Vor allem Menschen, die schon vorher Museen besucht haben, kommen dann öfter.",
+					"Menschen ohne Bezug zur Kunst kommen dadurch besonders häufig."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Visitor numbers do rise, but mainly people come more often \"die ohnehin gern ins Museum gingen\"; the mix of visitors hardly changes.",
+					"hr": "Broj posjetitelja raste, ali češće dolaze uglavnom oni koji ionako rado idu u muzej („die ohnehin gern ins Museum gingen“); sastav publike gotovo se ne mijenja."
+				}
+			},
+			{
+				"id": "b2-long-text-0015-3",
+				"stem": "Wofür verwenden Museen das Geld aus dem Ticketverkauf oft?",
+				"choices": [
+					"für den größten Teil ihrer laufenden Kosten",
+					"für die Gehälter des Personals und die Reinigung",
+					"für Sonderausstellungen und andere zusätzliche Angebote"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Ticket money is only 10–20 percent of the budget but is often used \"für Sonderausstellungen, Restaurierungen oder Programme\" for children and classes.",
+					"hr": "Novac od ulaznica čini samo 10–20 posto proračuna, ali se često troši na posebne izložbe, restauracije i programe za djecu i razrede."
+				}
+			},
+			{
+				"id": "b2-long-text-0015-4",
+				"stem": "Was zeigt die Umfrage unter Museumsgästen?",
+				"choices": [
+					"Die meisten lehnen jeden Eintrittspreis grundsätzlich ab.",
+					"Viele würden öfter kommen, wären aber auch bereit, einen fairen Preis zu zahlen.",
+					"Nur wenige würden bei freiem Eintritt häufiger ins Museum gehen."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Two thirds would go more often for free, yet almost half say a visit is worth something \"solange der Preis angemessen sei\".",
+					"hr": "Dvije trećine išle bi češće da je besplatno, ali gotovo polovica kaže da im posjet nešto vrijedi ako je cijena primjerena („solange der Preis angemessen sei“)."
+				}
+			},
+			{
+				"id": "b2-long-text-0015-5",
+				"stem": "Welche Meinung vertritt der Text am Ende?",
+				"choices": [
+					"Der Eintritt sollte für alle Ausstellungen sofort abgeschafft werden.",
+					"Der Preis ist das einzige Hindernis für einen Museumsbesuch.",
+					"Freier Eintritt allein reicht nicht, um neue Besuchergruppen zu gewinnen."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Free entry can be a signal, \"aber er ersetzt nicht die Arbeit, neue Besuchergruppen anzusprechen\". The text says it is \"nicht nur um den Preis\".",
+					"hr": "Besplatan ulaz može biti znak, ali ne zamjenjuje trud da se privuku nove skupine posjetitelja. Tekst kaže da nije riječ samo o cijeni („nicht nur um den Preis“)."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0016",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Zwei Sprachen, ein Kopf: Was die Forschung über mehrsprachige Kinder weiß\n\nIn vielen deutschen Familien wird zu Hause eine andere Sprache gesprochen als im Kindergarten: Türkisch, Polnisch, Arabisch, Russisch oder Kroatisch. Lange Zeit galt das als Problem. Eltern wurde geraten, mit ihren Kindern möglichst nur Deutsch zu sprechen, damit sie in der Schule keine Nachteile hätten. Heute weiß man, dass dieser Rat in den meisten Fällen falsch war.\n\n„Das menschliche Gehirn ist problemlos in der Lage, mehrere Sprachen gleichzeitig zu lernen“, erklärt die Sprachwissenschaftlerin Prof. Mira Šimić, die seit Jahren zur Mehrsprachigkeit bei Kindern forscht. Zwar sei der Wortschatz mehrsprachiger Kinder in jeder einzelnen Sprache anfangs manchmal kleiner als bei Gleichaltrigen, die nur eine Sprache sprechen. Zähle man aber die Wörter in beiden Sprachen zusammen, kennten sie oft sogar mehr. Bis zum Ende der Grundschule glichen sich die Unterschiede in der Regel aus.\n\nAuch das Mischen von Sprachen, das viele Eltern beunruhigt, sei kein Grund zur Sorge. Wenn ein Kind mitten im Satz vom Deutschen ins Polnische wechsle, zeige das nicht, dass es beide Sprachen durcheinanderbringe. Im Gegenteil: Oft nutze es einfach das Wort, das ihm in diesem Moment zur Verfügung stehe, ähnlich wie Erwachsene, die im Gespräch ein englisches Fachwort verwenden. „Mehrsprachige Kinder wissen sehr genau, mit wem sie welche Sprache sprechen können“, so Šimić.\n\nWas ist also wichtig? Die Forschung empfiehlt, dass Eltern mit ihren Kindern vor allem die Sprache sprechen, die sie selbst am besten beherrschen. Wer ein fehlerhaftes Deutsch spricht, ist für das Kind kein gutes Vorbild, während eine reiche, lebendige Familiensprache eine solide Grundlage schafft, auf der später auch das Deutsche aufbauen kann. Entscheidend sei außerdem, dass das Kind beide Sprachen häufig und in verschiedenen Situationen höre – beim Spielen, beim Vorlesen, im Gespräch mit Verwandten.\n\nUmstritten ist dagegen die Frage, ob Mehrsprachigkeit auch andere geistige Fähigkeiten fördert. Einige Studien kamen zu dem Ergebnis, dass mehrsprachige Kinder ihre Aufmerksamkeit besser steuern und schneller zwischen Aufgaben wechseln können. Neuere Untersuchungen mit größeren Gruppen konnten diese Vorteile allerdings nicht immer bestätigen. „Man sollte Mehrsprachigkeit nicht als Trainingsprogramm für das Gehirn verkaufen“, warnt Šimić. „Ihr Wert liegt woanders: in der Verbindung zur Familie und zur eigenen Herkunft und in den Möglichkeiten, die sie im späteren Leben eröffnet.“\n\nNoch immer wird dieser Wert in Deutschland zu wenig anerkannt, meinen viele Fachleute. Während Englisch oder Französisch als Zeichen von Bildung gelten, werden Herkunftssprachen wie Türkisch oder Arabisch selten als Stärke gesehen. Nur wenige Schulen bieten Unterricht in diesen Sprachen an. Šimić hält das für eine verpasste Chance – für die Kinder, aber auch für eine Gesellschaft, die auf Menschen mit vielfältigen Sprachkenntnissen angewiesen ist."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0016-1",
+				"stem": "Früher wurde Eltern geraten, …",
+				"choices": [
+					"ihre Kinder erst in der Schule Deutsch lernen zu lassen.",
+					"zu Hause mehrere Sprachen gleichzeitig zu verwenden.",
+					"mit ihren Kindern möglichst nur Deutsch zu sprechen."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Parents were told \"möglichst nur Deutsch zu sprechen\" so the children would have no disadvantages at school; today this advice is seen as wrong.",
+					"hr": "Roditeljima se savjetovalo da s djecom govore po mogućnosti samo njemački („möglichst nur Deutsch“), kako djeca ne bi bila u nepovoljnom položaju u školi; danas se taj savjet smatra pogrešnim."
+				}
+			},
+			{
+				"id": "b2-long-text-0016-2",
+				"stem": "Was sagt Prof. Šimić über den Wortschatz mehrsprachiger Kinder?",
+				"choices": [
+					"In beiden Sprachen zusammen kennen sie oft mehr Wörter als andere Kinder.",
+					"Er bleibt in jeder einzelnen Sprache dauerhaft kleiner als bei anderen.",
+					"Er ist schon vor der Grundschule in jeder Sprache größer als bei anderen."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Counting both languages together \"kennten sie oft sogar mehr\"; differences usually even out by the end of primary school, so they are not permanent.",
+					"hr": "Kad se zbroje riječi iz oba jezika, često znaju čak i više („kennten sie oft sogar mehr“); razlike se obično izjednače do kraja osnovne škole, dakle nisu trajne."
+				}
+			},
+			{
+				"id": "b2-long-text-0016-3",
+				"stem": "Wie erklärt sie das Mischen von Sprachen?",
+				"choices": [
+					"Das Kind kann die beiden Sprachen noch nicht unterscheiden.",
+					"Das Kind verwendet das Wort, das ihm gerade einfällt.",
+					"Das Kind ahmt Erwachsene nach, die englische Fachwörter benutzen."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The child uses \"das Wort, das ihm in diesem Moment zur Verfügung stehe\". Mixing does not mean it confuses the languages; adults are only a comparison.",
+					"hr": "Dijete koristi riječ koja mu je u tom trenutku dostupna („das Wort, das ihm in diesem Moment zur Verfügung stehe“). Miješanje ne znači da brka jezike, a odrasli su samo usporedba."
+				}
+			},
+			{
+				"id": "b2-long-text-0016-4",
+				"stem": "Welche Sprache sollten Eltern laut Forschung mit ihren Kindern sprechen?",
+				"choices": [
+					"die Sprache, die sie selbst am sichersten sprechen",
+					"die Sprache, die im Kindergarten gesprochen wird",
+					"an jedem Tag abwechselnd eine andere Sprache"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Research recommends the language \"die sie selbst am besten beherrschen\"; poor German is not a good model.",
+					"hr": "Istraživanja preporučuju jezik kojim roditelji sami najbolje vladaju („die sie selbst am besten beherrschen“); loš njemački nije dobar uzor."
+				}
+			},
+			{
+				"id": "b2-long-text-0016-5",
+				"stem": "Was meint Prof. Šimić zu den geistigen Vorteilen der Mehrsprachigkeit?",
+				"choices": [
+					"Sie wurden durch alle neueren Studien klar bestätigt.",
+					"Sie sind nicht eindeutig belegt und nicht der wichtigste Grund für Mehrsprachigkeit.",
+					"Sie sind der Hauptgrund, warum Kinder mehrere Sprachen lernen sollten."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Newer studies \"konnten diese Vorteile nicht immer bestätigen\", and she says the real value \"liegt woanders\": family, origin and later opportunities.",
+					"hr": "Novija istraživanja nisu uvijek potvrdila te prednosti, a ona kaže da je prava vrijednost drugdje („liegt woanders“): u vezi s obitelji, podrijetlom i kasnijim mogućnostima."
+				}
+			}
+		]
+	}
+]

@@ -1,0 +1,1580 @@
+[
+	{
+		"id": "b2-text-grammar-0001",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Lieber Jonas,\n\nendlich habe ich Zeit, dir von meinen Plänen für den Sommer zu erzählen. Wie du weißt, wollte ich schon lange einmal mit dem Fahrrad an der Donau entlangfahren. Jetzt ist es so weit: Im August habe ich zwei Wochen Urlaub, und die ganze Route von Passau nach Wien habe ich [1] weniger Abende geplant. Das von meinem Bruder [2] Zelt nehme ich mit, so spare ich mir teure Hotels.\n\nNun zu meiner Frage: Hättest du Lust, mitzukommen? Ich weiß, dass du nicht gern lange Strecken fährst, aber mehr als 60 Kilometer am Tag müssten wir nicht schaffen. Wenn es unterwegs stark regnet, können wir jederzeit in den Zug steigen. Meine Kollegin Ilka, die die Tour letztes Jahr gemacht hat, meinte, die Strecke [3] fast überall flach und gut ausgeschildert. Das klingt doch ideal für uns beide! [4] wir in Wien ankommen, lade ich dich in ein berühmtes Café zu einem Stück Torte ein.\n\nIch würde mich riesig freuen, wenn du dabei wärst. Schreib mir bis Ende des Monats, dann kann ich die Unterkünfte buchen. Ich bin schon sehr gespannt [5] deine Antwort!\n\nLiebe Grüße\nMarta"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0001-1",
+				"stem": "",
+				"choices": [
+					"außerhalb",
+					"innerhalb",
+					"anstatt"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "'innerhalb weniger Abende' (+ genitive) means 'within a few evenings'; 'außerhalb' (outside) and 'anstatt' (instead of) make no sense here.",
+					"hr": "„innerhalb weniger Abende“ (+ genitiv) znači 'unutar nekoliko večeri'; „außerhalb“ (izvan) i „anstatt“ (umjesto) ovdje nemaju smisla."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-genitive-prepositions"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0001-2",
+				"stem": "",
+				"choices": [
+					"geliehene",
+					"leihende",
+					"geliehenen"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The tent has been lent, so the Partizip II is needed, with the ending -e after 'das': 'das von meinem Bruder geliehene Zelt'. 'leihende' would mean the tent itself lends something.",
+					"hr": "Šator je posuđen, pa treba particip perfekta s nastavkom -e iza „das“: „das von meinem Bruder geliehene Zelt“. „leihende“ bi značilo da šator sam nešto posuđuje."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-extended-attribute"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0001-3",
+				"stem": "",
+				"choices": [
+					"seien",
+					"sei",
+					"seiest"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Reported speech uses Konjunktiv I: 'die Strecke sei flach'. 'die Strecke' is singular third person, so 'seien' (plural) and 'seiest' (du) are wrong.",
+					"hr": "Neupravni govor koristi Konjunktiv I: „die Strecke sei flach“. „die Strecke“ je 3. lice jednine, pa su „seien“ (množina) i „seiest“ (du) pogrešni."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-konjunktiv-i"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0001-4",
+				"stem": "",
+				"choices": [
+					"Solange",
+					"Sooft",
+					"Sobald"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "'Sobald' means 'as soon as': the invitation follows the single moment of arrival. 'Solange' (as long as) and 'Sooft' (whenever) do not fit a one-time arrival.",
+					"hr": "„Sobald“ znači 'čim': poziv slijedi nakon jednokratnog dolaska. „Solange“ (dok god) i „Sooft“ (kad god) ne odgovaraju jednom dolasku."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-falls-sobald"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0001-5",
+				"stem": "",
+				"choices": [
+					"auf",
+					"über",
+					"für"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The fixed phrase is 'gespannt sein auf + accusative' (to be curious about, to look forward to): 'gespannt auf deine Antwort'.",
+					"hr": "Ustaljeni izraz je „gespannt sein auf + akuzativ“ (biti znatiželjan, nestrpljivo čekati): „gespannt auf deine Antwort“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-adjective-prepositions"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0002",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Lärm durch Renovierung – wie würdet ihr reagieren?\n\nHallo zusammen,\n\nich brauche mal euren Rat. Seit drei Wochen renoviert mein Nachbar über mir seine Wohnung, und zwar fast jeden Tag ab sieben Uhr morgens. Für mich ist das ein echtes Problem, ich arbeite [1] im Schichtdienst und schlafe oft bis mittags. Anfangs habe ich nichts gesagt, weil ich verstehe, dass so ein Umbau nicht leise ablaufen kann. Inzwischen bin ich aber so müde, [2] ich mich bei der Arbeit kaum noch konzentrieren kann.\n\nLetzte Woche habe ich ihn im Treppenhaus angesprochen. Er war sehr freundlich und sagte, die Arbeiten seien spätestens Ende Mai [3]. Bis dahin sind es allerdings noch fünf Wochen. Laut Hausordnung ist Lärm nur werktags zwischen 8 und 12 Uhr und zwischen 15 und 18 Uhr erlaubt. Er nimmt also keine Rücksicht [4] die anderen Mieter.\n\nSoll ich mich direkt an die Hausverwaltung wenden oder noch einmal mit ihm reden? Ich möchte keinen Streit, wir verstehen uns [5] eigentlich gut. Andererseits kann es so nicht weitergehen. Habt ihr ähnliche Erfahrungen gemacht?\n\nDanke schon mal!\nLeon_K"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0002-1",
+				"stem": "",
+				"choices": [
+					"folglich",
+					"trotzdem",
+					"nämlich"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "'nämlich' gives the reason for what was just said: the noise is a problem because he works shifts. 'folglich' (consequently) and 'trotzdem' (nevertheless) reverse the logic.",
+					"hr": "„nämlich“ navodi razlog za upravo rečeno: buka je problem jer radi u smjenama. „folglich“ (stoga) i „trotzdem“ (ipak) obrću logiku."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-causal-connectors"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0002-2",
+				"stem": "",
+				"choices": [
+					"ob",
+					"damit",
+					"dass"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "'so müde, dass ...' expresses a result: so tired that he can hardly concentrate. 'ob' (whether) and 'damit' (so that, purpose) do not follow 'so + adjective'.",
+					"hr": "„so müde, dass ...“ izražava posljedicu: toliko umoran da se jedva može koncentrirati. „ob“ (je li) i „damit“ (kako bi) ne idu uz „so + pridjev“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-indem-sodass"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0002-3",
+				"stem": "",
+				"choices": [
+					"abgeschlossen",
+					"abschließend",
+					"abgeschlossene"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "State passive: 'sein + Partizip II' – 'die Arbeiten seien abgeschlossen' (the work will be finished). A participle after 'sein' takes no ending, so 'abgeschlossene' is wrong.",
+					"hr": "Pasiv stanja: „sein + particip perfekta“ – „die Arbeiten seien abgeschlossen“ (radovi će biti završeni). Particip iza „sein“ nema nastavak, pa je „abgeschlossene“ pogrešno."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-zustandspassiv"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0002-4",
+				"stem": "",
+				"choices": [
+					"auf",
+					"an",
+					"für"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "'Rücksicht nehmen auf + accusative' = to show consideration for: 'keine Rücksicht auf die anderen Mieter'.",
+					"hr": "„Rücksicht nehmen auf + akuzativ“ = obazirati se na nekoga: „keine Rücksicht auf die anderen Mieter“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-funktionsverben"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0002-5",
+				"stem": "",
+				"choices": [
+					"ja",
+					"denn",
+					"mal"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The modal particle 'ja' marks something both sides know: 'wir verstehen uns ja eigentlich gut'. 'denn' is used only in questions, 'mal' mainly in requests.",
+					"hr": "Modalna čestica „ja“ označava nešto poznato objema stranama: „wir verstehen uns ja eigentlich gut“. „denn“ se koristi samo u pitanjima, a „mal“ uglavnom u molbama."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-modal-particles"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0003",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Nachbarinnen und Nachbarn,\n\nwie manche von Ihnen wissen, wohnen wir, Familie Yılmaz aus dem zweiten Stock, jetzt seit zehn Jahren in diesem Haus. Das möchten wir gern mit Ihnen allen feiern! Am Samstag, dem 14. Juni, laden wir ab 16 Uhr zu einem kleinen Hoffest ein. Getränke und Gegrilltes bringen wir mit. [1] einen Salat oder einen Kuchen mitbringen möchte, dem sind wir natürlich sehr dankbar.\n\nDie Hausverwaltung hat uns erlaubt, die Bänke aus dem Keller zu benutzen, und wir räumen den Hof am nächsten Morgen selbstverständlich auf. Um 22 Uhr stellen wir die Musik leiser, [2] niemand gestört wird.\n\n[3] schlechten Wetters feiern wir im Gemeinschaftsraum im Erdgeschoss. Der Raum ist bereits für uns [4], und es gibt dort Platz für etwa fünfzig Personen. Unsere Kinder haben übrigens Einladungskarten gebastelt, die in den nächsten Tagen in Ihren Briefkästen liegen werden.\n\n[5] die Einladungskarten verteilt sind, können Sie sich auf der Liste im Treppenhaus eintragen. Bei Fragen klingeln Sie einfach bei uns. Auch Hilfe beim Aufbau nehmen wir gern an. Wir hoffen, dass möglichst viele von Ihnen kommen, auch die neuen Mieter aus dem vierten Stock, die wir noch kaum kennen.\n\nHerzliche Grüße\nAyşe und Murat Yılmaz"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0003-1",
+				"stem": "",
+				"choices": [
+					"Der",
+					"Wen",
+					"Wer"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "A relative clause about any person in general starts with 'wer': 'Wer ... mitbringen möchte, dem sind wir dankbar.' 'Wen' is accusative, but the person is the subject.",
+					"hr": "Odnosna rečenica o bilo kojoj osobi općenito počinje s „wer“: „Wer ... mitbringen möchte, dem sind wir dankbar.“ „Wen“ je akuzativ, a osoba je ovdje subjekt."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-wer-was-relative"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0003-2",
+				"stem": "",
+				"choices": [
+					"um",
+					"weil",
+					"damit"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "'damit' introduces a purpose clause with its own subject: 'damit niemand gestört wird'. 'um' needs 'zu' + infinitive, and 'weil' gives a reason, which makes no sense here.",
+					"hr": "„damit“ uvodi namjernu rečenicu s vlastitim subjektom: „damit niemand gestört wird“. „um“ traži „zu“ + infinitiv, a „weil“ navodi razlog, što ovdje nema smisla."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-um-zu-damit"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0003-3",
+				"stem": "",
+				"choices": [
+					"Bei",
+					"Trotz",
+					"Im Falle"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "'Im Falle + genitive' means 'in case of': 'Im Falle schlechten Wetters'. 'Bei' would need the dative (bei schlechtem Wetter), and 'Trotz' (despite) gives the wrong meaning.",
+					"hr": "„Im Falle + genitiv“ znači 'u slučaju': „Im Falle schlechten Wetters“. „Bei“ bi tražio dativ (bei schlechtem Wetter), a „Trotz“ (unatoč) daje pogrešno značenje."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-genitive-prepositions"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0003-4",
+				"stem": "",
+				"choices": [
+					"reservieren",
+					"reserviert",
+					"reservierte"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "State passive 'sein + Partizip II': 'Der Raum ist reserviert' (the room is booked). After 'sein' the participle has no ending; the infinitive is impossible.",
+					"hr": "Pasiv stanja „sein + particip perfekta“: „Der Raum ist reserviert“ (prostorija je rezervirana). Iza „sein“ particip nema nastavak, a infinitiv nije moguć."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-zustandspassiv"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0003-5",
+				"stem": "",
+				"choices": [
+					"Solange",
+					"Sobald",
+					"Ob"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "'Sobald' (as soon as): you can sign up from the moment the cards are out. 'Solange' (as long as) does not fit a single moment, and 'Ob' (whether) does not start a time clause.",
+					"hr": "„Sobald“ (čim): upisati se može od trenutka kad su pozivnice podijeljene. „Solange“ (dok god) ne odgovara jednom trenutku, a „Ob“ (je li) ne uvodi vremensku rečenicu."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-falls-sobald"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0004",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Jana,\n\ndu hast sicher schon von Mama gehört, dass Oma und Opa im September ihre goldene Hochzeit feiern. Fünfzig Jahre – kaum zu glauben! Ich habe mir überlegt, dass wir beide ihnen etwas Besonderes schenken könnten. Opa erzählt doch immer wieder [1] ihrer Hochzeitsreise an den Gardasee. Was hältst du davon, wenn wir ihnen ein Wochenende dort schenken?\n\nIch habe schon nach Hotels gesucht und ein kleines, von einer Familie [2] Hotel direkt am Ufer gefunden. Wenn wir die Kosten [3], wären es für jeden etwa 300 Euro. Das ist [4] viel Geld, aber für so einen Anlass lohnt es sich, finde ich.\n\nAußerdem plant Mama ein Fest im Gasthaus „Zur Linde“. Sie hat mich gefragt, ob wir alte Fotos sammeln könnten, um daraus eine Diashow zu machen. Du hast doch die Alben von Tante Vesna, oder? Es wäre toll, wenn du sie zum Fest mitbringen [5]. Ich kümmere mich dann um den Beamer und die Musik.\n\nSag mir bitte bald Bescheid, was du von der Idee hältst. Ich muss das Hotel nämlich bis Ende Juli reservieren, sonst sind die Zimmer am Wochenende weg.\n\nViele Grüße aus Köln\nTomislav"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0004-1",
+				"stem": "",
+				"choices": [
+					"an",
+					"von",
+					"auf"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The verb is 'erzählen von + dative' (to tell about): 'erzählt von ihrer Hochzeitsreise'. 'an' and 'auf' do not go with 'erzählen'.",
+					"hr": "Glagol je „erzählen von + dativ“ (pričati o): „erzählt von ihrer Hochzeitsreise“. „an“ i „auf“ ne idu uz „erzählen“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-verbs-prepositions"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0004-2",
+				"stem": "",
+				"choices": [
+					"führendes",
+					"geführtes",
+					"geführte"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The hotel is run by a family, so the Partizip II is needed: 'ein von einer Familie geführtes Hotel'. After 'ein' a neuter noun needs the ending -es.",
+					"hr": "Hotel vodi obitelj, pa treba particip perfekta: „ein von einer Familie geführtes Hotel“. Iza „ein“ imenica srednjeg roda traži nastavak -es."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-extended-attribute"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0004-3",
+				"stem": "",
+				"choices": [
+					"teilten",
+					"teilte",
+					"geteilt"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "In an unreal condition the Konjunktiv II of a regular verb looks like the Präteritum: 'Wenn wir die Kosten teilten'. 'teilte' does not match 'wir', and 'geteilt' would need an auxiliary.",
+					"hr": "U nestvarnom uvjetu Konjunktiv II pravilnog glagola izgleda kao preterit: „Wenn wir die Kosten teilten“. „teilte“ ne odgovara uz „wir“, a „geteilt“ bi trebao pomoćni glagol."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-irreal-condition"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0004-4",
+				"stem": "",
+				"choices": [
+					"obwohl",
+					"zwar",
+					"wenn"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The pair is 'zwar ..., aber': 'Das ist zwar viel Geld, aber ...'. 'obwohl' and 'wenn' are conjunctions and cannot stand in the middle of a main clause.",
+					"hr": "Par je „zwar ..., aber“: „Das ist zwar viel Geld, aber ...“. „obwohl“ i „wenn“ su veznici i ne mogu stajati usred glavne rečenice."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-concessive"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0004-5",
+				"stem": "",
+				"choices": [
+					"könnte",
+					"konntest",
+					"könntest"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After 'Es wäre toll, wenn ...' the Konjunktiv II is needed, in the 'du' form: 'wenn du sie mitbringen könntest'. 'könnte' is the ich/er form, 'konntest' is the past indicative.",
+					"hr": "Iza „Es wäre toll, wenn ...“ treba Konjunktiv II u obliku za „du“: „wenn du sie mitbringen könntest“. „könnte“ je oblik za ich/er, a „konntest“ je prošlo vrijeme indikativa."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-irreal-condition"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0005",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Cello mit 43 – zu spät?\n\nHallo liebe Musikfreunde,\n\nich habe vor einem halben Jahr angefangen, Cello zu spielen. Als Kind hatte ich nie die Gelegenheit, ein Instrument zu lernen, [1] meine Eltern dafür kein Geld hatten. Jetzt habe ich mir diesen Traum endlich erfüllt. Einmal pro Woche nehme ich Unterricht bei einer sehr geduldigen Lehrerin, und jeden Abend übe ich etwa eine halbe Stunde. Das ist nach einem langen Arbeitstag manchmal anstrengend, aber es macht mir unglaublich viel Spaß.\n\nAm Anfang klang es, [2] jemand eine alte, quietschende Tür öffnen würde – meine Familie hat sehr gelitten! Inzwischen kann ich schon einfache Stücke spielen, und darauf bin ich ziemlich stolz. Meine Lehrerin meint, ich [3] im nächsten Jahr sogar in einem Laienorchester mitspielen.\n\nAllerdings wohne ich in einem Mehrfamilienhaus mit ziemlich dünnen Wänden. Bisher hat sich niemand beschwert, [4] habe ich ein schlechtes Gewissen, wenn ich abends übe. Hat jemand Erfahrung mit einem Dämpfer oder einem sogenannten Silent-Cello? Ich frage mich, ob sich die Anschaffung lohnt oder ob der Klang darunter zu sehr leidet.\n\nGibt es etwas, [5] ich beim Üben besonders achten sollte?\n\nViele Grüße\nPaola"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0005-1",
+				"stem": "",
+				"choices": [
+					"da",
+					"denn",
+					"deshalb"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "'da' (as, because) is a subordinating conjunction, so the verb 'hatten' goes to the end. After 'denn' or 'deshalb' the verb would have to come earlier.",
+					"hr": "„da“ (budući da) je zavisni veznik, pa glagol „hatten“ ide na kraj. Iza „denn“ ili „deshalb“ glagol bi morao stajati ranije."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-causal-connectors"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0005-2",
+				"stem": "",
+				"choices": [
+					"als",
+					"ob",
+					"als ob"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "'als ob' + Konjunktiv II at the end means 'as if': 'als ob jemand eine Tür öffnen würde'. 'als' alone would need the verb right after it, and 'ob' alone means 'whether'.",
+					"hr": "„als ob“ + Konjunktiv II na kraju znači 'kao da': „als ob jemand eine Tür öffnen würde“. Samo „als“ tražilo bi glagol odmah iza sebe, a samo „ob“ znači 'je li'."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-als-ob"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0005-3",
+				"stem": "",
+				"choices": [
+					"könnest",
+					"können",
+					"könne"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The teacher's opinion is reported in Konjunktiv I: 'ich könne mitspielen'. 'könnest' is the du form and 'können' the plural.",
+					"hr": "Učiteljičino mišljenje prenosi se Konjunktivom I: „ich könne mitspielen“. „könnest“ je oblik za du, a „können“ množina."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-konjunktiv-i"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0005-4",
+				"stem": "",
+				"choices": [
+					"trotzdem",
+					"deshalb",
+					"obwohl"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Nobody has complained, but she still feels bad: 'trotzdem' (nevertheless) with the verb in second position. 'deshalb' gives the wrong logic, and 'obwohl' would need the verb at the end.",
+					"hr": "Nitko se nije žalio, a ipak ima grižnju savjesti: „trotzdem“ (ipak) s glagolom na drugom mjestu. „deshalb“ daje pogrešnu logiku, a „obwohl“ bi tražio glagol na kraju."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-obwohl"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0005-5",
+				"stem": "",
+				"choices": [
+					"worauf",
+					"woran",
+					"was"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "'achten auf', so after 'etwas' the relative word is 'worauf': 'etwas, worauf ich achten sollte'. 'woran' would need a verb with 'an', and 'was' lacks the preposition.",
+					"hr": "„achten auf“, pa iza „etwas“ odnosna riječ glasi „worauf“: „etwas, worauf ich achten sollte“. „woran“ bi tražio glagol s „an“, a „was“ nema prijedlog."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-wer-was-relative"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0006",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo Mehmet,\n\ngroße Neuigkeiten: Wir ziehen um! Nach fast zwei Jahren Suche haben wir endlich eine Wohnung mit Garten gefunden, in einem ruhigen Vorort von Leipzig. Sie liegt im Erdgeschoss eines frisch [1] Altbaus und hat sogar einen kleinen Kamin. Der Garten ist ziemlich verwildert, aber das stört uns nicht. Lena träumt schon [2] eigenen Tomaten und Kräutern, und ich möchte endlich einen Grillplatz bauen. Die Kinder bekommen zum ersten Mal jeder ein eigenes Zimmer, worüber sie sich natürlich besonders freuen.\n\nUnsere alte Wohnung haben wir zum Ende Oktober gekündigt; die Schlüssel sind bis zum 31. beim Vermieter [3]. Wir könnten am 25. oder am 26. Oktober umziehen, [4] wann der Umzugswagen frei ist. Hättest du an einem der beiden Tage Zeit, uns zu helfen? Die meisten Kisten packen wir selbst, aber für die schweren Schränke brauchen wir starke Hände.\n\n[5] alles klappt, haben wir ab November auch ein Gästezimmer. Du bist also herzlich eingeladen, uns mit deiner Familie zu besuchen, sooft du willst! Als Dankeschön für deine Hilfe gibt es natürlich ein großes Essen.\n\nMelde dich, wenn du kannst.\n\nViele Grüße\nDaniel"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0006-1",
+				"stem": "",
+				"choices": [
+					"renovierenden",
+					"renovierten",
+					"renoviert"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The old building has been renovated, so the Partizip II is used as an adjective with the genitive ending: 'eines frisch renovierten Altbaus'. Without an ending it cannot stand before the noun.",
+					"hr": "Stara zgrada je obnovljena, pa se particip perfekta koristi kao pridjev s nastavkom genitiva: „eines frisch renovierten Altbaus“. Bez nastavka ne može stajati ispred imenice."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-participle-adjectives"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0006-2",
+				"stem": "",
+				"choices": [
+					"über",
+					"auf",
+					"von"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The verb is 'träumen von + dative' (to dream of): 'träumt von eigenen Tomaten'.",
+					"hr": "Glagol je „träumen von + dativ“ (sanjati o): „träumt von eigenen Tomaten“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-verbs-prepositions"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0006-3",
+				"stem": "",
+				"choices": [
+					"abgeben",
+					"abzugegeben",
+					"abzugeben"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "'sein + zu + infinitive' means something must be done: 'die Schlüssel sind abzugeben'. With a separable verb 'zu' goes between the parts: ab-zu-geben.",
+					"hr": "„sein + zu + infinitiv“ znači da se nešto mora učiniti: „die Schlüssel sind abzugeben“. Kod odvojivog glagola „zu“ stoji između dijelova: ab-zu-geben."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-haben-zu"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0006-4",
+				"stem": "",
+				"choices": [
+					"je nachdem",
+					"sodass",
+					"obwohl"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "'je nachdem, wann ...' means 'depending on when': the date depends on the van. 'sodass' and 'obwohl' cannot be followed by 'wann'.",
+					"hr": "„je nachdem, wann ...“ znači 'ovisno o tome kada': datum ovisi o kombiju. Iza „sodass“ i „obwohl“ ne može stajati „wann“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-je-nachdem"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0006-5",
+				"stem": "",
+				"choices": [
+					"Sodass",
+					"Indem",
+					"Sofern"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "'Sofern' (provided that) sets a condition: 'Sofern alles klappt, ...'. 'Sodass' (so that) expresses a result and 'Indem' (by doing) a means; neither can start this sentence.",
+					"hr": "„Sofern“ (pod uvjetom da) postavlja uvjet: „Sofern alles klappt, ...“. „Sodass“ (tako da) izražava posljedicu, a „Indem“ (time što) način; nijedan ne može započeti ovu rečenicu."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-falls-sobald"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0007",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Sängerinnen und Sänger,\n\nunser Frühjahrskonzert rückt näher, und es gibt einige Änderungen. Da der große Saal der Stadthalle am 12. April schon [1] ist, findet das Konzert eine Woche später statt, am 19. April um 18 Uhr. Folglich verschieben sich auch die Proben: Die Generalprobe ist jetzt am Freitag, dem 18. April, von 19 bis 22 Uhr.\n\nNoch eine Bitte: [2] der Proben bleiben die Handys ab sofort in den Taschen. Das ständige Piepen hat in den letzten Wochen sehr gestört. Wer im Notfall erreichbar sein muss, stellt sein Handy bitte wenigstens auf lautlos.\n\nUnsere Chorleiterin Frau Nowak lässt außerdem ausrichten, jeder [3] den Text des neuen Liedes bis zur nächsten Probe auswendig können. Sie weiß, dass das viel verlangt ist, aber beim Konzert wollen wir ohne Notenblätter auftreten.\n\nWer an einem der beiden Termine nicht kann, [4] sollte sich bitte bis Sonntag bei mir melden. Für die Pause brauchen wir außerdem noch Leute, die Kuchen backen. Gebt mir [5] bis Mittwoch Bescheid, wer etwas mitbringt, dann kann ich eine Liste machen.\n\nViele Grüße und bis Donnerstag\nKatarzyna (für den Vorstand)"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0007-1",
+				"stem": "",
+				"choices": [
+					"vermietete",
+					"vermieten",
+					"vermietet"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "State passive 'sein + Partizip II': 'der Saal ist schon vermietet' (already let to someone else). After 'sein' the participle takes no ending.",
+					"hr": "Pasiv stanja „sein + particip perfekta“: „der Saal ist schon vermietet“ (već je iznajmljena drugima). Iza „sein“ particip nema nastavak."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-zustandspassiv"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0007-2",
+				"stem": "",
+				"choices": [
+					"Während",
+					"Seit",
+					"Außer"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "'Während + genitive' (during): 'Während der Proben'. 'Seit' and 'Außer' take the dative and do not mean 'during'.",
+					"hr": "„Während + genitiv“ (tijekom): „Während der Proben“. „Seit“ i „Außer“ traže dativ i ne znače 'tijekom'."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-genitive"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0007-3",
+				"stem": "",
+				"choices": [
+					"sollest",
+					"solle",
+					"sollen"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The conductor's message is reported in Konjunktiv I; 'jeder' is third person singular: 'jeder solle ... können'.",
+					"hr": "Poruka zborovođe prenosi se Konjunktivom I; „jeder“ je 3. lice jednine: „jeder solle ... können“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-konjunktiv-i"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0007-4",
+				"stem": "",
+				"choices": [
+					"den",
+					"wer",
+					"der"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After a clause with 'wer' the main clause may repeat the person with 'der' in the case it needs; 'sich melden' needs a subject, so nominative 'der'.",
+					"hr": "Iza rečenice s „wer“ glavna rečenica može ponoviti osobu s „der“ u potrebnom padežu; „sich melden“ traži subjekt, dakle nominativ „der“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-wer-was-relative"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0007-5",
+				"stem": "",
+				"choices": [
+					"denn",
+					"wohl",
+					"mal"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "In a request the particle 'mal' makes it sound casual and friendly: 'Gebt mir mal Bescheid'. 'denn' belongs in questions, 'wohl' expresses a guess.",
+					"hr": "U molbi čestica „mal“ zvuči opušteno i prijateljski: „Gebt mir mal Bescheid“. „denn“ pripada pitanjima, a „wohl“ izražava pretpostavku."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-modal-particles"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0008",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Tomaten auf dem Balkon – was mache ich falsch?\n\nHallo an alle Balkongärtner,\n\nletztes Jahr habe ich zum ersten Mal Tomaten auf meinem Balkon gepflanzt, und das Ergebnis war ziemlich enttäuschend. Die Pflanzen wuchsen zwar schnell, trugen aber kaum Früchte. Ein Nachbar meinte, das [1] am zu kleinen Topf gelegen haben.\n\nDieses Jahr möchte ich alles besser machen. Ich habe größere Kübel und spezielle Tomatenerde gekauft. [2] der Südlage meines Balkons bekommen die Pflanzen fast den ganzen Tag Sonne. Trotzdem werden seit ein paar Tagen die unteren Blätter gelb. [3] kann das liegen? Ich gieße jeden Abend, vielleicht ist das zu viel?\n\nUnd noch etwas: Lohnt es sich, die Seitentriebe zu entfernen? Meine Schwiegermutter, [4] ich übrigens die Samen habe, schwört darauf. In einem Video habe ich dagegen gehört, dass das bei kleinen Sorten nicht nötig ist.\n\n[5] es dieses Jahr wieder nicht klappen sollte, gebe ich nicht auf. Ich habe nämlich gemerkt, wie viel Freude mir die Arbeit mit den Pflanzen macht, auch nach einem langen Tag im Büro.\n\nÜber Tipps würde ich mich sehr freuen!\nBirgit aus Hannover"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0008-1",
+				"stem": "",
+				"choices": [
+					"könnten",
+					"könnte",
+					"konnte"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "'könnte + Partizip II + haben' expresses a guess about the past: 'das könnte am Topf gelegen haben'. 'könnten' is plural, and 'konnte' cannot express a guess.",
+					"hr": "„könnte + particip perfekta + haben“ izražava pretpostavku o prošlosti: „das könnte am Topf gelegen haben“. „könnten“ je množina, a „konnte“ ne izražava pretpostavku."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-subjective-modals"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0008-2",
+				"stem": "",
+				"choices": [
+					"Trotz",
+					"Statt",
+					"Aufgrund"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The sunny position is the reason for the sun, so 'Aufgrund + genitive' (because of) is right. 'Trotz' (despite) and 'Statt' (instead of) give the wrong meaning.",
+					"hr": "Južni položaj razlog je sunca, pa je točno „Aufgrund + genitiv“ (zbog). „Trotz“ (unatoč) i „Statt“ (umjesto) daju pogrešno značenje."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-genitive-prepositions"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0008-3",
+				"stem": "",
+				"choices": [
+					"Woran",
+					"Worauf",
+					"Wovon"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The phrase is 'liegen an' (to be caused by), so the question word is 'Woran kann das liegen?'.",
+					"hr": "Izraz je „liegen an“ (biti uzrokovano nečim), pa je upitna riječ „Woran kann das liegen?“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-da-wo-compounds"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0008-4",
+				"stem": "",
+				"choices": [
+					"von dem",
+					"von der",
+					"der"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "'die Samen von jemandem haben' needs 'von + dative', and 'Schwiegermutter' is feminine: 'von der'. 'von dem' is masculine/neuter.",
+					"hr": "„die Samen von jemandem haben“ traži „von + dativ“, a „Schwiegermutter“ je ženskog roda: „von der“. „von dem“ je muški/srednji rod."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-relative-dat-prep"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0008-5",
+				"stem": "",
+				"choices": [
+					"Auch wenn",
+					"Sobald",
+					"Damit"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "'Auch wenn' (even if) introduces a concession: even if it fails again, she won't give up. 'Sobald' (as soon as) and 'Damit' (so that) make the sentence illogical.",
+					"hr": "„Auch wenn“ (čak i ako) uvodi dopusnu rečenicu: čak i ako opet ne uspije, neće odustati. „Sobald“ (čim) i „Damit“ (kako bi) čine rečenicu nelogičnom."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-concessive"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0009",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Selin,\n\nwie schön, dass du zu unserer Hochzeit kommst! Emre und ich freuen uns riesig. Hier noch ein paar Informationen für deine Planung.\n\nDie Trauung findet am 6. September um 14 Uhr im Standesamt Bremen-Mitte statt. Danach feiern wir in einem Restaurant an der Weser, [1] Terrasse einen herrlichen Blick auf den Fluss bietet. Für Gäste, die von weiter weg anreisen, haben wir im Hotel „Am Wall“ einige Zimmer vormerken lassen. Sie sind bis Ende Juli unter dem Stichwort „Hochzeit Demir“ [2]; danach gehen sie in den normalen Verkauf.\n\nDu hast mich gefragt, was wir uns wünschen. Ehrlich gesagt haben wir schon alles, [3] man für einen Haushalt braucht. Am meisten würden wir uns [4] einen kleinen Beitrag zu unserer Hochzeitsreise nach Japan freuen. Wir wollen dort drei Wochen bleiben und unter anderem Kyoto und Osaka besuchen.\n\nÜbrigens: Plan für den Sonntag lieber nichts ein. Die Feier wird [5] bis spät in die Nacht dauern, und am Sonntagvormittag gibt es noch einen gemeinsamen Brunch für die ganze Familie.\n\nIch freue mich so, dich endlich wiederzusehen!\n\nAlles Liebe\nDeine Ela"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0009-1",
+				"stem": "",
+				"choices": [
+					"dessen",
+					"deren",
+					"dem"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The terrace belongs to the restaurant (neuter), so the genitive relative pronoun is 'dessen': 'ein Restaurant, dessen Terrasse ...'. 'deren' refers to feminine or plural nouns.",
+					"hr": "Terasa pripada restoranu (srednji rod), pa je odnosna zamjenica u genitivu „dessen“: „ein Restaurant, dessen Terrasse ...“. „deren“ se odnosi na imenice ženskog roda ili množinu."
+				}
+			},
+			{
+				"id": "b2-text-grammar-0009-2",
+				"stem": "",
+				"choices": [
+					"zu gebucht",
+					"zu buchen",
+					"buchen zu"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "'sein + zu + infinitive' means 'can be done': 'Sie sind ... zu buchen' (they can be booked). 'zu' stands before the infinitive, never before a participle.",
+					"hr": "„sein + zu + infinitiv“ znači 'može se učiniti': „Sie sind ... zu buchen“ (mogu se rezervirati). „zu“ stoji ispred infinitiva, nikad ispred participa."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-haben-zu"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0009-3",
+				"stem": "",
+				"choices": [
+					"das",
+					"wo",
+					"was"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After 'alles' the relative pronoun is 'was': 'alles, was man braucht'. 'das' would need a concrete noun before it, and 'wo' refers to a place.",
+					"hr": "Iza „alles“ odnosna zamjenica je „was“: „alles, was man braucht“. „das“ bi trebao konkretnu imenicu ispred sebe, a „wo“ se odnosi na mjesto."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-wer-was-relative"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0009-4",
+				"stem": "",
+				"choices": [
+					"an",
+					"von",
+					"über"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "'sich freuen über + accusative' means to be pleased about something you get: 'uns über einen Beitrag freuen'. 'an' and 'von' do not go with 'sich freuen'.",
+					"hr": "„sich freuen über + akuzativ“ znači radovati se nečemu što se dobije: „uns über einen Beitrag freuen“. „an“ i „von“ ne idu uz „sich freuen“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-verbs-prepositions"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0009-5",
+				"stem": "",
+				"choices": [
+					"denn",
+					"wohl",
+					"mal"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "'werden + wohl' expresses a confident guess about the future: 'Die Feier wird wohl bis spät dauern'. 'denn' is for questions, 'mal' for requests.",
+					"hr": "„werden + wohl“ izražava sigurnu pretpostavku o budućnosti: „Die Feier wird wohl bis spät dauern“. „denn“ je za pitanja, a „mal“ za molbe."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-futur-ii"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0010",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Mein Weg zum ersten Halbmarathon – Woche 8\n\nVor zwei Monaten konnte ich keine fünf Kilometer laufen, [1] außer Atem zu kommen. Heute schaffe ich problemlos fünfzehn. Mein Trainingsplan, der von einer Trainerin aus unserem Lauftreff [2] wurde, sieht vier Einheiten pro Woche vor: zwei lockere Läufe, ein Intervalltraining und einen langen Lauf am Sonntag. Am Anfang war vor allem das frühe Aufstehen hart, inzwischen ist das Laufen am Morgen eine feste Gewohnheit geworden.\n\nLetzten Sonntag bin ich zum ersten Mal 18 Kilometer gelaufen. Die letzten drei Kilometer waren eine Qual. Ich fühlte mich, als [3] ich Steine in den Beinen. Zu Hause habe ich mich eine Stunde lang nicht vom Sofa bewegt, aber ich war unglaublich zufrieden mit mir.\n\nBis zum Wettkampf im Oktober sind es noch sechs Wochen. Mein Ziel ist eine Zeit unter zwei Stunden. [4] ich das schaffe oder nicht, ich werde auf jeden Fall stolz auf mich sein, denn vor einem Jahr hätte ich mir so etwas nie zugetraut.\n\nWer mich am 12. Oktober anfeuern möchte: Ich bin an meiner grünen Mütze leicht [5]. Ich freue mich über jeden, der am Straßenrand steht!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0010-1",
+				"stem": "",
+				"choices": [
+					"statt",
+					"um",
+					"ohne"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "'ohne ... zu' + infinitive means 'without doing': she could not run five kilometres without getting out of breath. 'statt' and 'um' make the sentence illogical.",
+					"hr": "„ohne ... zu“ + infinitiv znači 'a da ne': nije mogla trčati pet kilometara, a da ne ostane bez daha. „statt“ i „um“ čine rečenicu nelogičnom."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-statt-ohne-zu"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0010-2",
+				"stem": "",
+				"choices": [
+					"erstellen",
+					"erstellt",
+					"erstellend"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The Präteritum passive is 'wurde + Partizip II': 'der von einer Trainerin erstellt wurde'.",
+					"hr": "Pasiv u preteritu je „wurde + particip perfekta“: „der von einer Trainerin erstellt wurde“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-passive-present"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0010-3",
+				"stem": "",
+				"choices": [
+					"hätte",
+					"hatte",
+					"hat"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "'als' + verb in Konjunktiv II means 'as if': 'als hätte ich Steine in den Beinen'. The indicative forms 'hatte' and 'hat' cannot follow this 'als'.",
+					"hr": "„als“ + glagol u Konjunktivu II znači 'kao da': „als hätte ich Steine in den Beinen“. Indikativni oblici „hatte“ i „hat“ ne mogu stajati iza ovog „als“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-als-ob"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0010-4",
+				"stem": "",
+				"choices": [
+					"Ob",
+					"Wenn",
+					"Falls"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "'Ob ... oder nicht' = whether ... or not: 'Ob ich das schaffe oder nicht, ich werde ...'. 'Wenn' and 'Falls' cannot be followed by 'oder nicht'.",
+					"hr": "„Ob ... oder nicht“ = bilo ... ili ne: „Ob ich das schaffe oder nicht, ich werde ...“. Iza „Wenn“ i „Falls“ ne može slijediti „oder nicht“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-je-nachdem"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0010-5",
+				"stem": "",
+				"choices": [
+					"erkennen",
+					"zu erkannt",
+					"zu erkennen"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "'sein + zu + infinitive' means 'can be done': 'Ich bin leicht zu erkennen' (I can easily be recognised). 'zu' needs the infinitive, not the participle.",
+					"hr": "„sein + zu + infinitiv“ znači 'može se': „Ich bin leicht zu erkennen“ (lako me je prepoznati). „zu“ traži infinitiv, a ne particip."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-haben-zu"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0011",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Frau Kowalska,\n\nvielen Dank noch einmal, dass Sie sich während unseres Urlaubs um Minka kümmern! Ohne Ihre Hilfe hätten wir sie in eine Tierpension [1], und das wäre für sie bestimmt sehr stressig gewesen.\n\nHier die wichtigsten Informationen: Minka bekommt morgens und abends je eine halbe Dose Nassfutter. Die [2] Dose steht immer im Kühlschrank, die vollen Dosen finden Sie im Schrank neben der Tür. Frisches Wasser braucht sie jeden Tag. Am liebsten liegt sie nachmittags auf der Fensterbank im Wohnzimmer, lassen Sie also bitte die Vorhänge offen. Sie [3] sich keine Sorgen zu machen, wenn sie in den ersten Tagen wenig frisst – das tut sie oft, wenn wir weg sind. Sollte sie aber länger als zwei Tage gar nichts fressen, rufen Sie bitte die Tierarztpraxis an; die Nummer hängt am Kühlschrank.\n\n[4] wir weg sind, dürfen Sie übrigens gern unseren Parkplatz im Hof benutzen. Wir kommen am 24. August gegen Abend zurück. Falls etwas Unerwartetes passiert, rufen Sie mich [5] an, mein Handy habe ich immer dabei.\n\nAls kleines Dankeschön bringen wir Ihnen etwas Leckeres aus Kroatien mit.\n\nHerzliche Grüße\nIvana und Marko Perić"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0011-1",
+				"stem": "",
+				"choices": [
+					"gebracht müssen",
+					"bringen müssen",
+					"bringen gemusst"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A modal verb with another verb in a perfect tense uses two infinitives: 'hätten ... bringen müssen'. 'gemusst' is used only without another verb.",
+					"hr": "Modalni glagol s drugim glagolom u perfektnom vremenu koristi dva infinitiva: „hätten ... bringen müssen“. „gemusst“ se koristi samo bez drugog glagola."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-double-infinitive"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0011-2",
+				"stem": "",
+				"choices": [
+					"anbrechende",
+					"angebrochene",
+					"angebrochen"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The tin has already been opened, so the Partizip II is used as an adjective: 'die angebrochene Dose'. Before a noun it needs the ending -e.",
+					"hr": "Limenka je već otvorena, pa se particip perfekta koristi kao pridjev: „die angebrochene Dose“. Ispred imenice treba nastavak -e."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-participle-adjectives"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0011-3",
+				"stem": "",
+				"choices": [
+					"brauchen",
+					"müssen",
+					"sollen"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "'nicht/kein ... brauchen + zu' means 'don't need to': 'Sie brauchen sich keine Sorgen zu machen'. 'müssen' and 'sollen' are never used with 'zu'.",
+					"hr": "„nicht/kein ... brauchen + zu“ znači 'ne trebati': „Sie brauchen sich keine Sorgen zu machen“. „müssen“ i „sollen“ nikad se ne koriste sa „zu“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-brauchen-zu"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0011-4",
+				"stem": "",
+				"choices": [
+					"Seitdem",
+					"Solange",
+					"Nachdem"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "'Solange' (as long as) covers the whole time they are away. 'Seitdem' refers to something that has already begun, and 'Nachdem' needs a completed action in an earlier tense.",
+					"hr": "„Solange“ (dok god) obuhvaća cijelo vrijeme njihove odsutnosti. „Seitdem“ se odnosi na nešto što je već počelo, a „Nachdem“ traži završenu radnju u ranijem vremenu."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-falls-sobald"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0011-5",
+				"stem": "",
+				"choices": [
+					"denn",
+					"einfach",
+					"wohl"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "In a request the particle 'einfach' means 'just, without worrying': 'rufen Sie mich einfach an'. 'denn' is used only in questions, 'wohl' for guesses.",
+					"hr": "U molbi čestica „einfach“ znači 'slobodno, bez brige': „rufen Sie mich einfach an“. „denn“ se koristi samo u pitanjima, a „wohl“ za pretpostavke."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-modal-particles"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0012",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Gebrauchter Campingbus – lohnt sich das?\n\nHallo zusammen,\n\nmein Mann und ich überlegen, einen gebrauchten Campingbus zu kaufen. Wir haben zwei Kinder (6 und 9) und möchten in den Ferien flexibler unterwegs sein. Bisher haben wir immer Ferienwohnungen gemietet, was auf Dauer ziemlich teuer ist. Mit einem eigenen Bus könnten wir außerdem spontan entscheiden, wo wir übernachten.\n\nJetzt haben wir ein Angebot gefunden, das uns sehr reizt: ein Bus aus dem Jahr 2012 mit 180.000 Kilometern für 24.000 Euro. Der Verkäufer behauptet, er [1] den Motor erst vor einem Jahr komplett erneuern lassen. Laut seinen Angaben [2] der Wagen außerdem regelmäßig in der Werkstatt gewesen sein. [3] eines Serviceheftes hat er uns allerdings nur ein paar lose Rechnungen gezeigt, und das macht mich etwas misstrauisch.\n\nUnsere Freunde raten uns, den Bus vor dem Kauf von einem Gutachter prüfen zu lassen. Das kostet zwar etwa 150 Euro, scheint mir aber sinnvoll. Bevor wir eine Entscheidung [4], möchten wir trotzdem eure Meinung hören: Ist der Preis angemessen? Worauf sollten wir bei der Besichtigung besonders achten?\n\nWir wären [5] ehrliche Erfahrungsberichte sehr dankbar!\n\nViele Grüße\nAgnieszka"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0012-1",
+				"stem": "",
+				"choices": [
+					"habe",
+					"hätten",
+					"habest"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The claim is reported in Konjunktiv I: 'er habe ... erneuern lassen'. 'hätten' is plural, 'habest' the du form.",
+					"hr": "Tvrdnja se prenosi Konjunktivom I: „er habe ... erneuern lassen“. „hätten“ je množina, a „habest“ oblik za du."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-konjunktiv-i"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0012-2",
+				"stem": "",
+				"choices": [
+					"will",
+					"darf",
+					"soll"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "'sollen + infinitive' reports what other people claim: according to the seller, the van 'soll ... gewesen sein'. 'will' would mean the van itself claims it, and 'darf' cannot express a claim.",
+					"hr": "„sollen + infinitiv“ prenosi tvrdnju drugih: prema prodavaču, kombi „soll ... gewesen sein“. „will“ bi značilo da to tvrdi sam kombi, a „darf“ ne izražava tvrdnju."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-subjective-modals"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0012-3",
+				"stem": "",
+				"choices": [
+					"Statt",
+					"Trotz",
+					"Wegen"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "There was no service book, only receipts: 'Statt eines Serviceheftes' (instead of). 'Trotz' (despite) and 'Wegen' (because of) do not fit the meaning.",
+					"hr": "Nije bilo servisne knjižice, samo računi: „Statt eines Serviceheftes“ (umjesto). „Trotz“ (unatoč) i „Wegen“ (zbog) ne odgovaraju značenju."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-genitive-prepositions"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0012-4",
+				"stem": "",
+				"choices": [
+					"stellen",
+					"treffen",
+					"nehmen"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The fixed noun-verb phrase is 'eine Entscheidung treffen' (to make a decision). 'stellen' and 'nehmen' do not combine with 'Entscheidung'.",
+					"hr": "Ustaljena imenično-glagolska veza je „eine Entscheidung treffen“ (donijeti odluku). „stellen“ i „nehmen“ ne idu uz „Entscheidung“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-funktionsverben"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0012-5",
+				"stem": "",
+				"choices": [
+					"auf",
+					"für",
+					"an"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The adjective goes with 'für': 'dankbar für + accusative' (grateful for). 'auf' and 'an' do not combine with 'dankbar'.",
+					"hr": "Pridjev ide s „für“: „dankbar für + akuzativ“ (zahvalan za). „auf“ i „an“ ne idu uz „dankbar“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-adjective-prepositions"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0013",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Sanja,\n\nstell dir vor, ich habe ein neues Hobby: Seit Januar besuche ich einen Töpferkurs an der Volkshochschule! Eigentlich wollte ich nur einen Ausgleich zum Büroalltag finden, [1] inzwischen ist daraus eine echte Leidenschaft geworden. Jeden Dienstagabend sitze ich an der Töpferscheibe und vergesse völlig die Zeit. Meine ersten Versuche waren ziemlich schief, aber das gehört wohl dazu.\n\nMittlerweile stehen in meiner Wohnung so viele [2] Tassen und Schalen, dass ich kaum noch Platz habe. Deshalb möchte ich einige Stücke auf dem Kunsthandwerkermarkt im Mai verkaufen. Meine Kursleiterin hat mich dazu ermutigt; sie meinte, meine Sachen [3] bestimmt Käufer finden.\n\nBei den Preisen bin ich mir allerdings unsicher. Je günstiger ich die Sachen anbiete, [4] mehr verkaufe ich wahrscheinlich, aber das Material und das Brennen kosten auch Geld. Du hast doch letztes Jahr deinen Schmuck auf Märkten verkauft. Hättest du Lust, mit mir zusammen einen Stand zu mieten? Dann könnten wir uns die Standgebühr teilen, und du könntest mir ein paar Tipps geben.\n\nBis Mai [5] ich sicher noch zwanzig weitere Tassen getöpfert haben – genug Ware gibt es also!\n\nLiebe Grüße\nAnnika"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0013-1",
+				"stem": "",
+				"choices": [
+					"aber",
+					"sondern",
+					"denn"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "'aber' shows a contrast: she only wanted some balance, but it became a passion. 'sondern' needs a negation before it, and 'denn' would give a reason.",
+					"hr": "„aber“ pokazuje suprotnost: htjela je samo malo opuštanja, ali to je postala strast. „sondern“ traži prethodnu negaciju, a „denn“ bi navodio razlog."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-sondern-aber"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0013-2",
+				"stem": "",
+				"choices": [
+					"selbst gemachte",
+					"selbst machende",
+					"selbst gemachten"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The cups were made by herself, so the Partizip II is used; after 'viele' the adjective takes the strong ending -e: 'viele selbst gemachte Tassen'.",
+					"hr": "Šalice je sama izradila, pa se koristi particip perfekta; iza „viele“ pridjev ima jak nastavak -e: „viele selbst gemachte Tassen“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-participle-adjectives"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0013-3",
+				"stem": "",
+				"choices": [
+					"wurden",
+					"worden",
+					"würden"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "In reported speech, when Konjunktiv I looks like the indicative (sie werden), the Konjunktiv II 'würden' is used: 'meine Sachen würden Käufer finden'.",
+					"hr": "U neupravnom govoru, kad Konjunktiv I izgleda kao indikativ (sie werden), koristi se Konjunktiv II „würden“: „meine Sachen würden Käufer finden“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-konjunktiv-i"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0013-4",
+				"stem": "",
+				"choices": [
+					"als",
+					"desto",
+					"so"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The pair is 'je ... desto' (the ...-er, the ...-er): 'Je günstiger ..., desto mehr verkaufe ich'.",
+					"hr": "Par je „je ... desto“ (što ... to): „Je günstiger ..., desto mehr verkaufe ich“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-je-desto"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0013-5",
+				"stem": "",
+				"choices": [
+					"würde",
+					"werde",
+					"wurde"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Futur II ('werden' + Partizip II + 'haben') says what will be finished by a point in the future: 'Bis Mai werde ich ... getöpfert haben'.",
+					"hr": "Futur II („werden“ + particip perfekta + „haben“) kaže što će biti završeno do nekog trenutka u budućnosti: „Bis Mai werde ich ... getöpfert haben“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-futur-ii"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0014",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Mitglieder des Schachclubs Springer,\n\nwie auf der letzten Versammlung beschlossen, richten wir am 22. und 23. November zum ersten Mal ein offenes Turnier aus. Wir erwarten etwa 60 Spielerinnen und Spieler, [1] Vereine aus ganz Franken kommen. Die Stadt hat uns dafür die Turnhalle der Lessing-Schule kostenlos zur Verfügung [2].\n\nDamit alles reibungslos läuft, brauchen wir eure Unterstützung: beim Aufbau am Freitagabend, bei der Anmeldung am Samstagmorgen und beim Verkauf von Kaffee und Kuchen. Die Aufgaben [3] sich gut mit dem eigenen Spiel verbinden, denn die Schichten dauern nur zwei Stunden. Eine Liste zum Eintragen hängt am Schwarzen Brett im Vereinsheim.\n\n[4] der Siegerehrung am Sonntag gegen 18 Uhr laden wir alle Helferinnen und Helfer zu einem gemeinsamen Abendessen in die Pizzeria „Da Mario“ ein. Die Kosten übernimmt der Verein. Wer selbst am Turnier teilnehmen möchte, kann sich ab sofort online anmelden.\n\nEin solches Turnier ist für unseren kleinen Club eine große Chance, neue Mitglieder zu gewinnen, besonders unter jüngeren Leuten. Wir freuen uns auf ein spannendes Wochenende und zählen [5] euch!\n\nMit freundlichen Grüßen\nGiulia Ferraro und Jan Becker\nfür den Vorstand"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0014-1",
+				"stem": "",
+				"choices": [
+					"dessen",
+					"deren",
+					"die"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The clubs belong to the players (plural), so the genitive relative pronoun is 'deren'. 'dessen' refers to a masculine or neuter singular noun.",
+					"hr": "Klubovi pripadaju igračima (množina), pa je odnosna zamjenica u genitivu „deren“. „dessen“ se odnosi na imenicu muškog ili srednjeg roda u jednini."
+				}
+			},
+			{
+				"id": "b2-text-grammar-0014-2",
+				"stem": "",
+				"choices": [
+					"gestellt",
+					"gegeben",
+					"genommen"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The fixed phrase is 'etwas zur Verfügung stellen' (to make something available): 'hat ... zur Verfügung gestellt'.",
+					"hr": "Ustaljeni izraz je „etwas zur Verfügung stellen“ (staviti nešto na raspolaganje): „hat ... zur Verfügung gestellt“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-funktionsverben"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0014-3",
+				"stem": "",
+				"choices": [
+					"sind",
+					"lassen",
+					"haben"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "'sich + lassen + infinitive' is a passive alternative meaning 'can be done': 'Die Aufgaben lassen sich gut verbinden' (the tasks can easily be combined).",
+					"hr": "„sich + lassen + infinitiv“ zamjena je za pasiv sa značenjem 'može se': „Die Aufgaben lassen sich gut verbinden“ (zadaci se lako mogu povezati)."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-passive-alternatives"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0014-4",
+				"stem": "",
+				"choices": [
+					"Nach",
+					"Seit",
+					"Bis"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "'Nach der Siegerehrung' (after the award ceremony) is the nominal form of 'nachdem die Sieger geehrt worden sind'. 'Seit' does not fit a future event, and 'Bis' cannot stand before an article like this.",
+					"hr": "„Nach der Siegerehrung“ (nakon proglašenja pobjednika) imenski je oblik od „nachdem die Sieger geehrt worden sind“. „Seit“ ne odgovara budućem događaju, a „Bis“ ne može ovako stajati ispred člana."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-nominalisation"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0014-5",
+				"stem": "",
+				"choices": [
+					"an",
+					"mit",
+					"auf"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "'zählen auf + accusative' means 'to count on, to rely on': 'wir zählen auf euch'.",
+					"hr": "„zählen auf + akuzativ“ znači 'računati na, oslanjati se na': „wir zählen auf euch“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-verbs-prepositions"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0015",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Mama, lieber Papa,\n\nwie ihr wisst, kommt unser Baby Anfang März zur Welt. Nach langem Überlegen habe ich beschlossen, danach drei Monate Elternzeit zu nehmen. So kann ich Ana in den ersten Wochen unterstützen und die erste Zeit mit unserem Kind ganz bewusst erleben. Mein Chef war anfangs ziemlich skeptisch, [1] war er zum Glück einverstanden. Meine Aufgaben werden während meiner Abwesenheit von einer extra dafür [2] Kollegin übernommen, und im Juni kehre ich ganz normal an meinen Arbeitsplatz zurück.\n\nDen Antrag auf Elterngeld habe ich schon ausgefüllt. Die Sachbearbeiterin hat mir geschrieben, ich [3] ihn aber erst nach der Geburt abschicken, weil die Geburtsurkunde dazugehört.\n\nIch weiß, dass ihr euch manchmal Sorgen macht, ob wir das finanziell schaffen. Aber ich bin fest davon [4], dass uns diese Zeit als Familie guttun wird. Wir haben in den letzten zwei Jahren genug gespart, und Ana arbeitet ab dem Herbst wieder in Teilzeit.\n\nIch fände [5] schön, wenn ihr uns im April besuchen würdet. Dann könnt ihr euer Enkelkind endlich kennenlernen. Ana freut sich auch schon sehr auf euch.\n\nGanz liebe Grüße\nEuer Mateo"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0015-1",
+				"stem": "",
+				"choices": [
+					"denn",
+					"dennoch",
+					"obwohl"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "'dennoch' (nevertheless) is followed by the verb: 'dennoch war er einverstanden'. 'denn' gives a reason, 'obwohl' needs the verb at the end.",
+					"hr": "Iza „dennoch“ (ipak) slijedi glagol: „dennoch war er einverstanden“. „denn“ navodi razlog, a „obwohl“ traži glagol na kraju."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-concessive"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0015-2",
+				"stem": "",
+				"choices": [
+					"eingearbeiteten",
+					"eingearbeitete",
+					"einarbeitenden"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The colleague has been trained for it: Partizip II, with the dative ending -en after 'einer': 'von einer extra dafür eingearbeiteten Kollegin'. 'einarbeitenden' would mean she is training someone.",
+					"hr": "Kolegica je za to uvedena u posao: particip perfekta, s dativnim nastavkom -en iza „einer“: „von einer extra dafür eingearbeiteten Kollegin“. „einarbeitenden“ bi značilo da ona nekoga uvodi u posao."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-extended-attribute"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0015-3",
+				"stem": "",
+				"choices": [
+					"dürfen",
+					"durfte",
+					"dürfe"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The clerk's message is reported in Konjunktiv I: 'ich dürfe ihn erst nach der Geburt abschicken'. 'dürfen' does not match 'ich', and 'durfte' is the past indicative.",
+					"hr": "Poruka službenice prenosi se Konjunktivom I: „ich dürfe ihn erst nach der Geburt abschicken“. „dürfen“ ne odgovara uz „ich“, a „durfte“ je prošlo vrijeme indikativa."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-konjunktiv-i"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0015-4",
+				"stem": "",
+				"choices": [
+					"überzeugend",
+					"überzeugt",
+					"überzeugen"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "'überzeugt sein von' means 'to be convinced of': 'Ich bin fest davon überzeugt, dass ...'. 'überzeugend' means 'convincing'.",
+					"hr": "„überzeugt sein von“ znači 'biti uvjeren u': „Ich bin fest davon überzeugt, dass ...“. „überzeugend“ znači 'uvjerljiv'."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-adjective-prepositions"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0015-5",
+				"stem": "",
+				"choices": [
+					"sich",
+					"es",
+					"ihn"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "'es' announces the following 'wenn' clause: 'Ich fände es schön, wenn ...'. 'sich' and 'ihn' cannot refer to a clause.",
+					"hr": "„es“ najavljuje rečenicu s „wenn“ koja slijedi: „Ich fände es schön, wenn ...“. „sich“ i „ihn“ ne mogu upućivati na rečenicu."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-es-correlate"
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-text-grammar-0016",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Spieleabend in Nürnberg – Mitspieler gesucht!\n\nHallo zusammen,\n\nwir sind eine kleine Gruppe zwischen 25 und 50, die sich jeden zweiten Donnerstag zum Brettspielen trifft. Wir spielen vor allem moderne Strategiespiele, aber auch kooperative Spiele, [1] alle gemeinsam gegen das Spiel antreten. Leider sind zwei unserer Stammspieler vor Kurzem weggezogen, [2] suchen wir jetzt Verstärkung.\n\nWir treffen uns abwechselnd bei einem von uns zu Hause, meistens ab 19 Uhr. Für Getränke und Knabbereien ist immer [3], du musst also nichts mitbringen außer guter Laune. Vorkenntnisse brauchst du keine; neue Spiele erklären wir vor dem Start ausführlich, und niemand wird ausgelacht, wenn er beim ersten Mal Fehler macht. Ab und zu probieren wir auch Spiele aus, die einer von uns neu gekauft hat.\n\n[4] uns wichtig ist, ist eine entspannte Atmosphäre. Natürlich wollen wir auch gewinnen, aber am Ende zählt der gemeinsame Abend. Wer nur einmal vorbeischauen möchte, ist genauso willkommen wie jemand, der regelmäßig kommen will.\n\nHast du Lust bekommen? Dann melde dich [5] per Nachricht bei mir, ich schicke dir gern die Adresse für den nächsten Termin.\n\nBis bald, hoffentlich am Spieltisch!\nOmar"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-text-grammar-0016-1",
+				"stem": "",
+				"choices": [
+					"bei denen",
+					"bei dem",
+					"bei der"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "'Spiele' is plural, so the dative relative pronoun is 'denen': 'Spiele, bei denen alle gemeinsam antreten'.",
+					"hr": "„Spiele“ je množina, pa je odnosna zamjenica u dativu „denen“: „Spiele, bei denen alle gemeinsam antreten“."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b1-relative-dat-prep"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0016-2",
+				"stem": "",
+				"choices": [
+					"daher",
+					"weil",
+					"obwohl"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "'daher' (that's why) is followed by the verb: '..., daher suchen wir jetzt Verstärkung'. 'weil' and 'obwohl' would need the verb at the end.",
+					"hr": "Iza „daher“ (zato) slijedi glagol: „..., daher suchen wir jetzt Verstärkung“. „weil“ i „obwohl“ tražili bi glagol na kraju."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-causal-connectors"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0016-3",
+				"stem": "",
+				"choices": [
+					"gesorgt",
+					"sorgen",
+					"sorgend"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The impersonal state passive 'Für ... ist gesorgt' means 'is taken care of'. It needs the Partizip II after 'ist'.",
+					"hr": "Bezlični pasiv stanja „Für ... ist gesorgt“ znači 'za ... je pobrinuto (osigurano)'. Iza „ist“ treba particip perfekta."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-zustandspassiv"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0016-4",
+				"stem": "",
+				"choices": [
+					"Das",
+					"Wer",
+					"Was"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "A clause without a noun before it that means 'the thing that' starts with 'was': 'Was uns wichtig ist, ist ...'. 'Wer' would refer to a person.",
+					"hr": "Rečenica bez imenice ispred sebe sa značenjem 'ono što' počinje s „was“: „Was uns wichtig ist, ist ...“. „Wer“ bi se odnosio na osobu."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-wer-was-relative"
+				}
+			},
+			{
+				"id": "b2-text-grammar-0016-5",
+				"stem": "",
+				"choices": [
+					"denn",
+					"wohl",
+					"ruhig"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "'ruhig' in an imperative means 'feel free to': 'melde dich ruhig bei mir'. 'denn' belongs in questions, and 'wohl' expresses a guess.",
+					"hr": "„ruhig“ u imperativu znači 'slobodno': „melde dich ruhig bei mir“. „denn“ pripada pitanjima, a „wohl“ izražava pretpostavku."
+				},
+				"tests": {
+					"grammar": "de-grammar-en:b2-modal-particles"
+				}
+			}
+		]
+	}
+]
