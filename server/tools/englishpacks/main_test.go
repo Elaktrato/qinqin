@@ -465,10 +465,13 @@ func TestSenseOrder(t *testing.T) {
 			Translations: []kTranslation{{Code: "de", Word: "Kind", Sense: "child (colloquial)"}},
 		}, []string{"Mädchen", "Kind"}},
 		{"a tie: the first label in page order moves", kEntry{
-			Senses:       []kSense{{Glosses: []string{"A small, bright light."}}},
+			Senses: []kSense{
+				{Glosses: []string{"A small, bright light."}},
+				{Glosses: []string{"A lamp post."}, Translations: []kTranslation{{Code: "de", Word: "Laterne"}}},
+			},
+			// both labels name too few of the first sense's words to be matched there, and each shares one of three
 			Translations: []kTranslation{{Code: "de", Word: "Licht", Sense: "light source lamp"}, {Code: "de", Word: "Glanz", Sense: "bright shine glow"}},
-			// both labels name too few of the sense's words to be matched there, and each shares one
-		}, []string{"Licht", "Glanz"}},
+		}, []string{"Licht", "Laterne", "Glanz"}},
 		{"a label matched to a sense without a table of its own stays there", kEntry{
 			Senses: []kSense{
 				{Glosses: []string{"(archaic) A small wooden box."}},
@@ -486,10 +489,10 @@ func TestSenseOrder(t *testing.T) {
 		}, []string{"Sohn", "rejeton", "Adoptivsohn"}},
 		{"a label that named no sense needs more than one common word", kEntry{
 			Senses: []kSense{
-				{Glosses: []string{"A person who sells fish."}},
+				{Glosses: []string{"A seller of fresh fish."}},
 				{Glosses: []string{"A dog."}, Translations: []kTranslation{{Code: "de", Word: "Hund"}}},
 			},
-			Translations: []kTranslation{{Code: "de", Word: "Spieler", Sense: "(card games) person who plays poorly"}},
+			Translations: []kTranslation{{Code: "de", Word: "Spieler", Sense: "(card games) fish who plays poorly"}},
 		}, []string{"Hund", "Spieler"}},
 		{"a Croatian line makes a sense's own table", kEntry{
 			Senses:       []kSense{{Glosses: []string{"A female child."}, Translations: []kTranslation{{Code: "sh", Word: "djevojčica"}}}, {Glosses: []string{"A young woman."}}},
@@ -497,7 +500,7 @@ func TestSenseOrder(t *testing.T) {
 		}, []string{"djevojčica", "Mädchen", "Kind"}},
 		{"another label sharing a word does not displace the one at the first sense", kEntry{
 			Senses:       []kSense{{Glosses: []string{"A female child."}}, {Glosses: []string{"A young female adult."}, Translations: []kTranslation{{Code: "de", Word: "junge Frau"}}}},
-			Translations: []kTranslation{{Code: "de", Word: "Mädchen", Sense: "female child"}, {Code: "de", Word: "Frau", Sense: "young female adult"}},
+			Translations: []kTranslation{{Code: "de", Word: "Frau", Sense: "young female adult"}, {Code: "de", Word: "Mädchen", Sense: "female child"}},
 		}, []string{"Mädchen", "junge Frau", "Frau"}},
 		{"a generic head noun is no shared word", kEntry{
 			Senses:       []kSense{{Glosses: []string{"A person who fishes."}}, {Glosses: []string{"(slang) A gullible person."}, Translations: []kTranslation{{Code: "de", Word: "Trottel"}}}},

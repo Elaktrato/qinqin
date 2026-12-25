@@ -371,9 +371,9 @@ func (lx *lexicon) readGerman(e kEntry) {
 //
 // The first sense (the first the words keep: firstPlainSense) is the everyday one and nearly always has a table. When
 // it has no German or Croatian table, neither its own nor a page-level one placed there, the page-level German or
-// Croatian table whose label shares the most words with its gloss (generic head nouns such as "person" left out; the
-// first in page order on a tie) moves there, so a rare meaning does not come first. It may come from a sense that has
-// a table of its own (one shared word is enough: son's "a male person in relation to his parents", matched to the
+// Croatian table whose label shares the most words with its gloss (generic words such as "person" left out:
+// genericWords; the first in page order on a tie) moves there, so a rare meaning does not come first. It may come from
+// a sense that has a table of its own (one shared word is enough: son's "a male person in relation to his parents", matched to the
 // adopted son's sense) or have named no sense (two shared words or a third of the label's are needed: star's
 // "celestial body ... night sky"); a table at a sense without one of its own is that sense's and stays.
 func senseOrder(e kEntry) []kTranslation {
@@ -395,6 +395,9 @@ func senseOrder(e kEntry) []kTranslation {
 	if f := firstPlainSense(e.Senses); f < len(e.Senses) && !hasWantedTable(e.Senses[f]) {
 		first, top := "", 0
 		gloss := labelWords(glossOf(e.Senses[f]))
+		for w := range genericWords {
+			delete(gloss, w)
+		}
 		for _, l := range labels {
 			si := best[l].i
 			if si == f && wanted[l] {
@@ -406,12 +409,7 @@ func senseOrder(e kEntry) []kTranslation {
 				continue
 			}
 			words := tableLabelWords(l)
-			n := 0
-			for w := range words {
-				if gloss[w] && !genericWords[w] {
-					n++
-				}
-			}
+			n := sharedWords(gloss, words)
 			// A label that named no sense needs two shared words or a third of its own.
 			if si == len(e.Senses) && n < 2 && 3*n < len(words) {
 				continue
@@ -473,8 +471,9 @@ func tableLabelWords(label string) map[string]bool {
 	return labelWords(seeAlso.ReplaceAllString(label, ""))
 }
 
-// genericWords are the head nouns many glosses share ("A person who fishes", "A gullible person"): sharing one says
-// nothing about the sense, so they do not count when a table moves to the first sense.
+// genericWords are the words many glosses share, head nouns such as person, thing and kind and fillers such as used and
+// any ("A person who fishes", "A gullible person"): sharing one says nothing about the sense, so they do not count when
+// a table moves to the first sense.
 var genericWords = map[string]bool{"person": true, "people": true, "thing": true, "things": true, "act": true, "state": true, "quality": true, "kind": true, "type": true, "part": true, "used": true, "any": true}
 
 // firstPlainSense is the index of the page's first sense the words keep (not a form, an alternative spelling or a
