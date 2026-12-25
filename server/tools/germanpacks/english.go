@@ -40,7 +40,7 @@ func englishManifest(version string) manifest {
 		Notice: "The English meanings of German words from [English Wiktionary](" + enWiktURL + "), with the article and plural of nouns " +
 			"and the IPA pronunciation, from the [kaikki.org](" + enKaikkiURL + ") extract of " + version + ", shared under [CC BY-SA 4.0](" + bySA4URI + "). " +
 			"Irregular forms (ging, Häuser) have short entries that point to the dictionary form, from Wiktionary's form-of pages. " +
-				"Verbs carry Wiktionary's conjugation table (present, simple past, perfect, Konjunktiv II, imperative). " +
+			"Verbs carry Wiktionary's conjugation table (present, simple past, perfect, Konjunktiv II, imperative). " +
 			"The selection was made automatically and may contain errors.",
 	}
 }
