@@ -1,0 +1,41 @@
+package main
+
+import (
+	"strings"
+	"testing"
+)
+
+const frenchDict = `{"entries":[
+{"written":"avoir","key":"avoir|verb","pos":["verb"],"attrs":{"conjugation":"{\"present\":{\"3s\":[\"a\"],\"2p\":[\"avez\"]}}"}},
+{"written":"vous","key":"vous|pronoun","pos":["pronoun"]},
+{"written":"il","key":"il|pronoun","pos":["pronoun"]},
+{"written":"peut-être","key":"peut-être|adverb","pos":["adverb"]}
+]}`
+
+// TestFrenchHyphenPieces: a hyphenated form that is no word counts for the words of its pieces (avez-vous: avoir and
+// vous), the t that joins a verb to its pronoun takes none (a-t-il), a hyphenated headword keeps its own count
+// (peut-être), and a form with a piece that is no word counts for nothing (jean-claude).
+func TestFrenchHyphenPieces(t *testing.T) {
+	old := lg
+	lg = french
+	t.Cleanup(func() { lg = old })
+	ix := round4Index(t, frenchDict, `{"entries":[]}`)
+	var st freqStats
+	list := "avez-vous 100\na-t-il 40\npeut-être 30\njean-claude 20\nvous 10\n"
+	rows, err := ix.rank(strings.NewReader(list), stoplist{words: map[string]string{}, forms: map[string]string{}, matched: map[string]bool{}}, spellings{}, brazilian{}, &st)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := map[string]int64{}
+	for _, r := range rows {
+		got[r.written] = r.count
+	}
+	for w, want := range map[string]int64{"avoir": 140, "vous": 110, "il": 40, "peut-être": 30} {
+		if got[w] != want {
+			t.Errorf("%s: count %d, want %d (rows %v)", w, got[w], want, got)
+		}
+	}
+	if st.pieces != 2 || st.unmapped != 1 {
+		t.Errorf("pieces %d, unmapped %d; want 2 and 1 (jean-claude)", st.pieces, st.unmapped)
+	}
+}

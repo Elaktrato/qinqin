@@ -5,6 +5,9 @@ type listedForm struct {
 	form  string
 	count int64
 	words []int
+	// pieces: the words are those of a hyphenated form's pieces (hyphen.go), each in the form, so each takes its
+	// count whatever the others' evidence.
+	pieces bool
 }
 
 // homographShare: a headword several entries share (quarto, the room and the ordinal) is their evidence only when

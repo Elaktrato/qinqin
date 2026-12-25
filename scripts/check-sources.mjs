@@ -721,7 +721,11 @@ export const FRENCH_PACKS = {
 	'fr-words': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'fr-forms': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'enwiktionary-fr-en': { kind: 'meanings', gloss: 'en', licence: 'CC BY-SA 4.0' },
-	'dewiktionary-fr-de': { kind: 'meanings', gloss: 'de', licence: 'CC BY-SA 4.0' }
+	'dewiktionary-fr-de': { kind: 'meanings', gloss: 'de', licence: 'CC BY-SA 4.0' },
+	'fr-frequency': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'fr-levels': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'fr-sentences-tatoeba-en': { kind: 'sentences', gloss: 'en', licence: 'CC BY 2.0 FR' },
+	'fr-sentences-tatoeba-de': { kind: 'sentences', gloss: 'de', licence: 'CC BY 2.0 FR' }
 };
 
 /** The Italian packs (rule u): built by server/tools/romancepacks --language it (docs/sources.md, "Italian"). */

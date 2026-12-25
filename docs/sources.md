@@ -2030,8 +2030,8 @@ The packs are built by `server/tools/romancepacks --language fr`. The four Wikti
 |---|---|---|---|
 | English Wiktionary via kaikki.org (`kaikki.org/dictionary/French/`) | `fr-words`, `enwiktionary-fr-en`, `fr-forms` | CC BY-SA 4.0 / GFDL (we use CC BY-SA) | 593 MB, 404,127 lines, ≈107,000 entries that are no form page; senses labelled `Quebec`, `Canada`, `Louisiana`, `Belgium`, `Switzerland` and other regions; verb tables with the passé simple, both subjunctives and the auxiliary of the compound tenses (avoir + past participle); about 360 pages of the 1990 reform's spellings (ognon) and of the spellings it replaced, which name their headword only in the gloss |
 | German Wiktionary via kaikki.org (`kaikki.org/dewiktionary/Französisch/`) | `dewiktionary-fr-de` | CC BY-SA 4.0 / GFDL | 13,453 entries: German meanings are filled from the translation tables of German Wiktionary's German entries, as for Spanish |
-| FrequencyWords (`github.com/hermitdave/FrequencyWords`, `content/2018/fr/fr_full.txt`) | `fr-frequency`, `fr-levels` (planned) | MIT (code), CC BY-SA 4.0 (content) | OpenSubtitles 2018 |
-| Tatoeba (`fra`, `eng`, `deu`, links) | sentence packs (planned) | CC BY 2.0 FR (some CC0 1.0) | |
+| FrequencyWords (`github.com/hermitdave/FrequencyWords`, `content/2018/fr/fr_full.txt`) | `fr-frequency`, `fr-levels` | MIT (code), CC BY-SA 4.0 (content) | OpenSubtitles 2018; pinned in `server/tools/ptfrequency/fr/pin.json` (10,161,151 bytes) |
+| Tatoeba (`fra`, `eng`, `deu`, links) | `fr-sentences-tatoeba-en`, `fr-sentences-tatoeba-de` | CC BY 2.0 FR (some CC0 1.0) | downloaded on the day of the build |
 | CEFR lists (France Éducation international, *Référentiels*; the FLELex lists) | not used | copyrighted or no open licence for redistribution | levels will be estimates, labelled as such |
 
 **Packs**
@@ -2042,6 +2042,9 @@ The packs are built by `server/tools/romancepacks --language fr`. The four Wikti
 | `fr-forms` | form index: conjugated forms, agreeing past participles, plurals and feminines, contraction parts (du: de + le) | CC BY-SA 4.0 | `server/tools/romancepacks` |
 | `enwiktionary-fr-en` | English meanings | CC BY-SA 4.0 | `server/tools/romancepacks` |
 | `dewiktionary-fr-de` | German meanings (with the translation-table fill) | CC BY-SA 4.0 | `server/tools/romancepacks` |
+| `fr-frequency` | how often each word occurs in subtitles, every form counted for its word (a hyphenated form such as *avez-vous* for the words of its pieces) | CC BY-SA 4.0 | `server/tools/ptfrequency --language fr` |
+| `fr-levels` | estimated A1–B2 word levels (not official DELF levels): about 1,600 words placed by hand by agents acting as teachers, the rest of B1 and B2 by frequency | CC BY-SA 4.0 | `server/tools/ptfrequency levels --language fr` |
+| `fr-sentences-tatoeba-en`, `fr-sentences-tatoeba-de` | Tatoeba sentences with English or German translations, filed under the fr-words entries | CC BY 2.0 FR (some CC0 1.0); the filing CC BY-SA 4.0 | `server/tools/tatoeba french` |
 
 ## Italian
 

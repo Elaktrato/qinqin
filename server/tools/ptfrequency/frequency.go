@@ -514,7 +514,7 @@ func (ix *index) rank(r io.Reader, stop stoplist, sp spellings, br brazilian, st
 			}
 			ws = nil // no word: unaccented may still find the word it is written without its accents
 		}
-		mapped = append(mapped, listedForm{form, n, ws})
+		mapped = append(mapped, listedForm{form, n, ws, how == "pieces"})
 	}
 	if err := sc.Err(); err != nil {
 		return nil, err
@@ -544,7 +544,7 @@ func (ix *index) rank(r io.Reader, stop stoplist, sp spellings, br brazilian, st
 			if ix.words[i].noCount != "" {
 				continue
 			}
-			if 2*evidence[i] >= top || ix.formless(i) || (ix.isHead(i, m.form) && homographShare*evidence[i] >= top) {
+			if m.pieces || 2*evidence[i] >= top || ix.formless(i) || (ix.isHead(i, m.form) && homographShare*evidence[i] >= top) {
 				counts[i] += m.count
 			} else {
 				st.notEstablished++
