@@ -195,6 +195,15 @@ func TestCommittedPackNotices(t *testing.T) {
 		"es-levels":               {"not the official levels of the Instituto Cervantes", "[FrequencyWords](https://github.com/hermitdave/FrequencyWords)", "CC BY-SA 4.0"},
 		"es-sentences-tatoeba-en": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "credits.tsv", "Latin American"},
 		"es-sentences-tatoeba-de": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "credits.tsv", "Latin American"},
+		// Built by server/tools/romancepacks, ptfrequency and tatoeba (romance-packs workflow): standard Italian taught.
+		"it-words":                {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0", "IPA of Italy"},
+		"enwiktionary-it-en":      {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0", "regional ones last"},
+		"dewiktionary-it-de":      {"[German Wiktionary](https://de.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0", "regional ones last"},
+		"it-forms":                {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0", "contraction"},
+		"it-frequency":            {"[FrequencyWords](https://github.com/hermitdave/FrequencyWords)", "CC BY-SA 4.0", "counts of every form"},
+		"it-levels":               {"not official CEFR levels", "[FrequencyWords](https://github.com/hermitdave/FrequencyWords)", "CC BY-SA 4.0"},
+		"it-sentences-tatoeba-en": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "credits.tsv"},
+		"it-sentences-tatoeba-de": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "credits.tsv"},
 		// Built by server/tools/lithuanianpacks (#206): Wiktionary via kaikki.org, AI-written packs kept apart,
 		// FrequencyWords, Tatoeba; lt-levels is committed.
 		"lt-words":                {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0", "accent marks"},

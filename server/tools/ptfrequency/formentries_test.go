@@ -292,9 +292,11 @@ func round4Index(t *testing.T, dict, glosses string) *index {
 	if err := ix.addGlosses(filepath.Join(dir, "en")); err != nil {
 		t.Fatal(err)
 	}
-	var err error
-	if ix.rules, err = readRules("../../../plugins/data/pt-lemma/rules.json"); err != nil {
-		t.Fatal(err)
+	if lg.rules != "" { // the run's language's clitic rules, from server/ (Portuguese's; Italian has none)
+		var err error
+		if ix.rules, err = readRules(filepath.Join("../..", lg.rules)); err != nil {
+			t.Fatal(err)
+		}
 	}
 	ix.markFormEntries()
 	return ix

@@ -5857,6 +5857,70 @@
 				],
 				"type": "object"
 			},
+			"ExplainAnswer": {
+				"properties": {
+					"translation": {
+						"type": "string"
+					},
+					"words": {
+						"items": {
+							"$ref": "#/components/schemas/ExplainWord"
+						},
+						"type": "array"
+					},
+					"grammar": {
+						"items": {
+							"$ref": "#/components/schemas/GrammarPoint"
+						},
+						"type": "array"
+					},
+					"provider": {
+						"type": "string"
+					},
+					"model": {
+						"type": "string"
+					},
+					"createdAt": {
+						"type": "string"
+					},
+					"saved": {
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"translation",
+					"words",
+					"grammar",
+					"provider",
+					"model",
+					"createdAt",
+					"saved"
+				],
+				"type": "object"
+			},
+			"ExplainWord": {
+				"properties": {
+					"text": {
+						"type": "string"
+					},
+					"reading": {
+						"type": "string"
+					},
+					"meaning": {
+						"type": "string"
+					},
+					"role": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"text",
+					"reading",
+					"meaning",
+					"role"
+				],
+				"type": "object"
+			},
 			"ExportDictionary": {
 				"properties": {
 					"packId": {
@@ -7215,6 +7279,33 @@
 					"annotationId",
 					"quote",
 					"correction"
+				],
+				"type": "object"
+			},
+			"GrammarPoint": {
+				"properties": {
+					"point": {
+						"type": "string"
+					},
+					"note": {
+						"type": "string"
+					},
+					"pack": {
+						"type": "string"
+					},
+					"lesson": {
+						"type": "string"
+					},
+					"title": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"point",
+					"note",
+					"pack",
+					"lesson",
+					"title"
 				],
 				"type": "object"
 			},
@@ -44826,6 +44917,64 @@
 					}
 				],
 				"summary": "Whether the short answer answers the question, with a short, kind explanation and the passage's…",
+				"tags": [
+					"reader"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "self"
+			}
+		},
+		"/api/reader/explain": {
+			"post": {
+				"description": "Serves POST /api/reader/explain {language, sentence, explanationLanguage?, again?}: how the sentence is built, word by word, with its translation and grammar points (each linked to the installed lesson that teaches it, when one does), in the explanation language (English without one). An answer saved for the same sentence is sent without a provider call (saved: true) unless again is true, which asks the provider anew and replaces it. 422 empty and 413 too_long for the sentence; an answer without a translation or words is bad_reply.",
+				"operationId": "post_api_reader_explain",
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"properties": {
+									"language": {
+										"type": "string"
+									},
+									"sentence": {
+										"type": "string"
+									},
+									"explanationLanguage": {
+										"type": "string"
+									},
+									"again": {
+										"type": "boolean"
+									}
+								},
+								"type": "object"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ExplainAnswer"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "How the sentence is built, word by word, with its translation and grammar points…",
 				"tags": [
 					"reader"
 				],

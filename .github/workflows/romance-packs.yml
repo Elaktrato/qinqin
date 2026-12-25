@@ -1,20 +1,24 @@
 name: romance-packs
 
 # Builds the Wiktionary packs of a Romance study language with `go run ./tools/romancepacks build --language <code>`
-# (French, the French of France taught; Italian next): <code>-words (the language-only words: headword, IPA of the taught
-# variety, grammar, conjugation tables with the auxiliary, variety and spelling labels; no meanings),
-# enwiktionary-<code>-en and dewiktionary-<code>-de (one meaning pack per language pair) and <code>-forms (the form index
-# of the words' tables and English Wiktionary's pages of inflected forms), from kaikki.org's extracts of English and
-# German Wiktionary. Words with no meaning in a pair take the German (English) words whose translation table lists them
-# (tools/internal/wiktfill: kaikki.org's extracts of German Wiktionary's German entries and English Wiktionary's English
-# entries). The teacher review's meaning fixes (tools/romancepacks/gloss-overrides-<code>.tsv) are applied to the meaning
-# packs.
-# It records each extract's URL, size and SHA-256, the Wiktionary edition's licence page (read at build time; the run
-# stops when it names no CC BY-SA licence) and kaikki.org's own text about the data, uploads the pack folders, the
-# report with the teachers' review sample and the release zips as workflow artifacts, with the report and the pin lines
-# in the job summary. Nothing is published or committed: a maintainer uploads the zips to the data release and commits
-# the pins (docs/wiki/Data-and-licences.md). A pull request runs it when labelled `romance-packs-fr` (French) or
-# `romance-packs-it` (Italian); a manual run names the language.
+# (French, the French of France taught, and Italian, the standard Italian of Italy): <code>-words (the language-only
+# words: headword, IPA of the taught variety, grammar, conjugation tables with the auxiliary, variety and spelling
+# labels; no meanings), enwiktionary-<code>-en and dewiktionary-<code>-de (one meaning pack per language pair) and
+# <code>-forms (the form index of the words' tables and English Wiktionary's pages of inflected forms), from
+# kaikki.org's extracts of English and German Wiktionary. Words with no meaning in a pair take the German (English)
+# words whose translation table lists them (tools/internal/wiktfill: kaikki.org's extracts of German Wiktionary's German
+# entries and English Wiktionary's English entries). The teacher review's meaning fixes
+# (tools/romancepacks/gloss-overrides-<code>.tsv) are applied to the meaning packs. When
+# server/tools/ptfrequency/<code>/pin.json pins the language's FrequencyWords list, it then builds <code>-frequency and
+# <code>-levels (tools/ptfrequency), and when tools/tatoeba has a command for the language (italian; french to come),
+# <code>-sentences-tatoeba-en and -de from Tatoeba's exports (CC BY 2.0 FR, read from the downloads page at build time);
+# each of those steps is skipped, and says so in the summary, otherwise. It records each extract's URL, size and
+# SHA-256, the Wiktionary edition's licence page (read at build time; the run stops when it names no CC BY-SA licence)
+# and kaikki.org's own text about the data, uploads the pack folders, the report with the teachers' review sample and
+# the release zips as workflow artifacts, with the report and the pin lines in the job summary. Nothing is published or
+# committed: a maintainer uploads the zips to the data release and commits the pins (docs/wiki/Data-and-licences.md). A
+# pull request runs it when labelled `romance-packs-fr` (French) or `romance-packs-it` (Italian); a manual run names the
+# language.
 on:
   pull_request:
     types: [labeled]
@@ -61,8 +65,8 @@ jobs:
           set -euo pipefail
           lang="${INPUT_LANGUAGE:-${LABEL#romance-packs-}}"
           case "$lang" in
-            fr) en=French de=Französisch ;;
-            it) en=Italian de=Italienisch ;;
+            fr) en=French de=Französisch tatoeba=french code=fra ;;
+            it) en=Italian de=Italienisch tatoeba=italian code=ita ;;
             *) echo "::error::unknown language '$lang' (label '$LABEL'): want fr or it"; exit 1 ;;
           esac
           # Stop before gigabytes of downloads when the tool has no settings file for the language yet.
@@ -70,10 +74,18 @@ jobs:
             echo "::error::server/tools/romancepacks registers no language $lang (no lang_$lang.go)"
             exit 1
           fi
+          # The frequency and levels step runs when tools/ptfrequency pins the language's FrequencyWords list, the
+          # Tatoeba steps when tools/tatoeba has a command for it; each is skipped (said in the summary) otherwise.
+          frequency=no
+          if [ -f "server/tools/ptfrequency/$lang/pin.json" ]; then frequency=yes; fi
+          if ! grep -qsE "^[[:space:]]*case \"$tatoeba\":" server/tools/tatoeba/main.go; then tatoeba=""; fi
           {
             echo "LANGUAGE=$lang"
             echo "KAIKKI_EN=$en"
             echo "KAIKKI_DE=$de"
+            echo "FREQUENCY=$frequency"
+            echo "TATOEBA_COMMAND=$tatoeba"
+            echo "TATOEBA_CODE=$code"
           } >> "$GITHUB_ENV"
       # extract BASE NAME OUT LICENCE: the JSONL that kaikki.org's page BASE links for the language NAME (its file name
       # has changed over time: .jsonl or .jsonl.gz), downloaded to OUT with a generic User-Agent; the URL into OUT.url.
@@ -159,6 +171,132 @@ jobs:
           echo '--- filled.tsv.gz.b64 begin ---'
           gzip -9n < "$RUNNER_TEMP/report/filled.tsv" | base64
           echo '--- filled.tsv.gz.b64 end ---'
+      # <code>-frequency and <code>-levels (as spanish-packs builds es-frequency and es-levels), from the <code>-words and
+      # <code>-forms just built and FrequencyWords' list, downloaded at the commit server/tools/ptfrequency/<code>/pin.json
+      # names (the frequency build refuses a file whose size or SHA-256 differs from the pin).
+      - name: Build the frequency and levels packs
+        working-directory: server
+        run: |
+          set -euo pipefail
+          if [ "$FREQUENCY" != yes ]; then
+            printf '\n## Frequency\n\nSkipped: no tools/ptfrequency/%s/pin.json.\n' "$LANGUAGE" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          up="$RUNNER_TEMP/upstream"
+          pin="tools/ptfrequency/$LANGUAGE/pin.json"
+          commit="$(jq -r .commit "$pin")"
+          url="https://raw.githubusercontent.com/hermitdave/FrequencyWords/$commit/$(jq -r .path "$pin")"
+          curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$up/${LANGUAGE}_full.txt" "$url"
+          printf -- '\n## Frequency\n\n- FrequencyWords: %s (%s bytes, sha256 %s)\n' "$url" "$(stat -c %s "$up/${LANGUAGE}_full.txt")" "$(sha256sum "$up/${LANGUAGE}_full.txt" | cut -d' ' -f1)" >> "$GITHUB_STEP_SUMMARY"
+          packs="$RUNNER_TEMP/packs"
+          version="frequencywords@${commit:0:7}+$(jq -r .version "$packs/$LANGUAGE-words/manifest.json")"
+          go run ./tools/ptfrequency --language "$LANGUAGE" --words "$packs/$LANGUAGE-words" --forms "$packs/$LANGUAGE-forms" \
+            --glosses "$packs/enwiktionary-$LANGUAGE-en" --list "$up/${LANGUAGE}_full.txt" --version "$version" --out "$packs"
+          # The levels' version names the frequency build and the placements' last commit; the meanings keep rude
+          # words out of the frequency fill.
+          go run ./tools/ptfrequency levels --language "$LANGUAGE" --words "$packs/$LANGUAGE-words" --frequency "$packs/$LANGUAGE-frequency" \
+            --glosses "$packs/enwiktionary-$LANGUAGE-en" \
+            --version "$version+levels@$(git log -1 --format=%h -- "tools/ptfrequency/$LANGUAGE/levels-placements.tsv")" --out "$packs"
+          mv "$packs/REPORT-frequency.md" "$packs/REPORT-levels.md" "$RUNNER_TEMP/report/"
+          cat "$RUNNER_TEMP/report/REPORT-frequency.md" "$RUNNER_TEMP/report/REPORT-levels.md" >> "$GITHUB_STEP_SUMMARY"
+      # Tatoeba publishes its exports at fixed addresses and refreshes them weekly: what this run read is recorded by URL,
+      # size and SHA-256 in the summary, the downloads page (its licence statement) goes into the report and the packs'
+      # ATTRIBUTION.md, and the release zips are what remote-packs.tsv pins. The per-language files where Tatoeba has
+      # them; the tags, user languages and reviews only exist for the whole export (as spanish-packs does).
+      - name: Download Tatoeba's sentences and read the licence
+        run: |
+          set -euo pipefail
+          if [ -z "$TATOEBA_COMMAND" ]; then
+            printf '\n## Tatoeba\n\nSkipped: server/tools/tatoeba has no command for %s.\n' "$LANGUAGE" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          up="$RUNNER_TEMP/tatoeba"
+          mkdir -p "$up" "$RUNNER_TEMP/report"
+          tat=https://downloads.tatoeba.org/exports
+          printf '\n## Tatoeba\n\n' >> "$GITHUB_STEP_SUMMARY"
+          # A failed download names its URL and HTTP status, so a moved file is found from the log alone.
+          fetch() {
+            curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$2" "$1" || { echo "::error::download failed ($?): $1 (HTTP $(curl -s -o /dev/null -w '%{http_code}' "$1"))"; return 1; }
+            printf -- '- %s (%s bytes, sha256 %s), read %s\n' "$1" "$(stat -c %s "$2")" "$(sha256sum "$2" | cut -d' ' -f1)" "$(date -u +%F)" >> "$GITHUB_STEP_SUMMARY"
+          }
+          fetch https://tatoeba.org/en/downloads "$up/downloads.html"
+          fetch https://tatoeba.org/en/terms_of_use "$up/terms.html"
+          for page in downloads terms; do
+            sed -e 's/<[^>]*>/ /g' "$up/$page.html" | tr -s ' \t' ' ' | sed -e '/^ *$/d' > "$RUNNER_TEMP/report/licence-tatoeba-$page.txt"
+          done
+          if ! grep -qiE 'CC[ -]?BY[ -]2\.0[ -]FR' "$RUNNER_TEMP/report/licence-tatoeba-downloads.txt"; then
+            echo "https://tatoeba.org/en/downloads does not state CC BY 2.0 FR: read the licence again before building"
+            exit 1
+          fi
+          {
+            printf -- '- the downloads page, the lines that name a licence:\n\n```\n'
+            grep -iE 'CC[ -]?BY|CC0|licen' "$RUNNER_TEMP/report/licence-tatoeba-downloads.txt" | head -c 1500 || true
+            printf '\n```\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+          c="$TATOEBA_CODE"
+          for l in "$c" eng deu; do
+            fetch "$tat/per_language/$l/${l}_sentences_detailed.tsv.bz2" "$up/${l}_sentences_detailed.tsv.bz2"
+          done
+          # CC0: the per-language lists of the three languages, else the whole export's list.
+          cc0=yes
+          for l in "$c" eng deu; do
+            if ! curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$up/${l}_sentences_CC0.tsv.bz2" "$tat/per_language/$l/${l}_sentences_CC0.tsv.bz2"; then cc0=no; fi
+          done
+          if [ "$cc0" = yes ]; then
+            for l in "$c" eng deu; do printf -- '- %s\n' "$tat/per_language/$l/${l}_sentences_CC0.tsv.bz2" >> "$GITHUB_STEP_SUMMARY"; done
+          else
+            rm -f "${up:?}"/*_sentences_CC0.tsv.bz2
+            fetch "$tat/sentences_CC0.tar.bz2" "$up/sentences_CC0.tar.bz2"
+            tar -xjf "$up/sentences_CC0.tar.bz2" -C "$up"
+          fi
+          # The links of the two pairs, else the whole links file (both directions, every language).
+          if curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$up/$c-eng_links.tsv.bz2" "$tat/per_language/$c/$c-eng_links.tsv.bz2" &&
+            curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$up/$c-deu_links.tsv.bz2" "$tat/per_language/$c/$c-deu_links.tsv.bz2"; then
+            printf -- '- %s\n- %s\n' "$tat/per_language/$c/$c-eng_links.tsv.bz2" "$tat/per_language/$c/$c-deu_links.tsv.bz2" >> "$GITHUB_STEP_SUMMARY"
+          else
+            rm -f "${up:?}/${c:?}"-*_links.tsv.bz2
+            fetch "$tat/links.tar.bz2" "$up/links.tar.bz2"
+            tar -xjf "$up/links.tar.bz2" -C "$up"
+          fi
+          fetch "$tat/tags.tar.bz2" "$up/tags.tar.bz2"
+          fetch "$tat/user_languages.tar.bz2" "$up/user_languages.tar.bz2"
+          fetch "$tat/users_sentences.csv" "$up/users_sentences.csv"
+          tar -xjf "$up/tags.tar.bz2" -C "$up"
+          tar -xjf "$up/user_languages.tar.bz2" -C "$up"
+          ls -l "$up"
+      # <code>-sentences-tatoeba-en and -de: filed under the <code>-words entries through <code>-forms
+      # (server/tools/tatoeba, rules.json's section of the language). The teacher review's sample goes into the log too.
+      - name: Build the Tatoeba sentence packs
+        working-directory: server
+        run: |
+          set -euo pipefail
+          if [ -z "$TATOEBA_COMMAND" ]; then exit 0; fi
+          up="$RUNNER_TEMP/tatoeba"
+          c="$TATOEBA_CODE"
+          day="$(date -u +%F)"
+          version="tatoeba@$day+qinqin@$(git log -1 --format=%h -- tools/tatoeba)"
+          args=()
+          for l in "$c" eng deu; do args+=(--sentences "$up/${l}_sentences_detailed.tsv.bz2"); done
+          for f in "$up"/*_sentences_CC0.tsv.bz2 "$up"/sentences_CC0.csv; do
+            if [ -f "$f" ]; then args+=(--cc0 "$f"); fi
+          done
+          for f in "$up/$c-eng_links.tsv.bz2" "$up/$c-deu_links.tsv.bz2" "$up"/links.csv; do
+            if [ -f "$f" ]; then args+=(--links "$f"); fi
+          done
+          go run ./tools/tatoeba "$TATOEBA_COMMAND" "${args[@]}" --forms "$RUNNER_TEMP/packs/$LANGUAGE-forms" --words "$RUNNER_TEMP/packs/$LANGUAGE-words" \
+            --tags "$up/tags.csv" --user-languages "$up/user_languages.csv" --reviews "$up/users_sentences.csv" \
+            --licence-page "$up/downloads.html" --export-date "$day" --version "$version" \
+            --out "$RUNNER_TEMP/packs" --reports "$RUNNER_TEMP/report"
+          {
+            printf '\n## Tatoeba sentence packs\n\n```\n'
+            cat "$RUNNER_TEMP/report/report-$LANGUAGE.txt"
+            printf '```\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+          # The teacher review's sample in the log too (gzip, base64, between markers): some sandboxes can read job logs
+          # but not artifacts.
+          echo "--- review-$LANGUAGE.tsv.gz.b64 begin ---"
+          gzip -9n < "$RUNNER_TEMP/report/review-$LANGUAGE.tsv" | base64
+          echo "--- review-$LANGUAGE.tsv.gz.b64 end ---"
       # The zips a data release serves and the lines that pin them in plugins/data/remote-packs.tsv.
       - name: Build the release zips and their pins
         working-directory: server
@@ -166,6 +304,8 @@ jobs:
           set -euo pipefail
           release="data-$(date -u +%F)"
           ids="$LANGUAGE-words enwiktionary-$LANGUAGE-en dewiktionary-$LANGUAGE-de $LANGUAGE-forms"
+          if [ "$FREQUENCY" = yes ]; then ids="$ids $LANGUAGE-frequency $LANGUAGE-levels"; fi
+          if [ -n "$TATOEBA_COMMAND" ]; then ids="$ids $LANGUAGE-sentences-tatoeba-en $LANGUAGE-sentences-tatoeba-de"; fi
           for id in $ids; do
             # This build replaces any pin of the same pack.
             sed -i "/^$id\t/d" ../plugins/data/remote-packs.tsv

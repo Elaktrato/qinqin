@@ -70,6 +70,7 @@
 //   s. the English packs (ENGLISH_PACKS): rule l for "language": "en" (docs/sources.md, "English"); an English pack
 //      with English definitions states no "glossLanguage", as every English meaning pack.
 //   t. the French packs (FRENCH_PACKS): rule l for "language": "fr" (docs/sources.md, "French").
+//   u. the Italian packs (ITALIAN_PACKS): rule l for "language": "it" (docs/sources.md, "Italian").
 //
 // Exit code 0 when everything agrees, 1 with one message per problem.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -711,7 +712,21 @@ export const FRENCH_PACKS = {
 	'dewiktionary-fr-de': { kind: 'meanings', gloss: 'de', licence: 'CC BY-SA 4.0' }
 };
 
-/** The languages whose packs follow the one-pair rule, each with its table (rules l, m, n, o, p, q, s and t). */
+/** The Italian packs (rule u): built by server/tools/romancepacks --language it (docs/sources.md, "Italian"). */
+export const ITALIAN_PACKS = {
+	'it-words': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'it-forms': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'enwiktionary-it-en': { kind: 'meanings', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'dewiktionary-it-de': { kind: 'meanings', gloss: 'de', licence: 'CC BY-SA 4.0' },
+	'it-frequency': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'it-levels': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'it-sentences-tatoeba-en': { kind: 'sentences', gloss: 'en', licence: 'CC BY 2.0 FR' },
+	'it-sentences-tatoeba-de': { kind: 'sentences', gloss: 'de', licence: 'CC BY 2.0 FR' },
+	'it-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'it-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY-SA 4.0' }
+};
+
+/** The languages whose packs follow the one-pair rule, each with its table (rules l, m, n, o, p, q, s, t and u). */
 const ONE_PAIR_LANGUAGES = [
 	{ lang: 'ru', name: 'Russian', table: RUSSIAN_PACKS, tableName: 'RUSSIAN_PACKS', section: 'Russian' },
 	{
@@ -732,7 +747,8 @@ const ONE_PAIR_LANGUAGES = [
 		section: 'Lithuanian (#206)'
 	},
 	{ lang: 'en', name: 'English', table: ENGLISH_PACKS, tableName: 'ENGLISH_PACKS', section: 'English' },
-	{ lang: 'fr', name: 'French', table: FRENCH_PACKS, tableName: 'FRENCH_PACKS', section: 'French' }
+	{ lang: 'fr', name: 'French', table: FRENCH_PACKS, tableName: 'FRENCH_PACKS', section: 'French' },
+	{ lang: 'it', name: 'Italian', table: ITALIAN_PACKS, tableName: 'ITALIAN_PACKS', section: 'Italian' }
 ];
 
 /**
@@ -1083,7 +1099,8 @@ export function checkSources(root) {
 		...Object.keys(SPANISH_PACKS),
 		...Object.keys(LITHUANIAN_PACKS),
 		...Object.keys(ENGLISH_PACKS),
-		...Object.keys(FRENCH_PACKS)
+		...Object.keys(FRENCH_PACKS),
+		...Object.keys(ITALIAN_PACKS)
 	]);
 	const manifests = new Map(); // manifest id -> [dir, manifest] (plugins/data), for rule l
 

@@ -61,6 +61,9 @@ type language struct {
 	Elide func(article, word string) string
 	// HistoricPast reports that the past tagged "historic" (French passé simple) is the table's preterite.
 	HistoricPast bool
+	// FormSpelling writes a table cell as the language writes the word (Italian: without the stress marks English
+	// Wiktionary's tables put on a vowel that is not the last, pàrlo is parlo); nil keeps it.
+	FormSpelling func(form string) string
 }
 
 // Pack ids, from the language code.

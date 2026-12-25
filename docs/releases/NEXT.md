@@ -15,6 +15,14 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **Top decks leave out regional and old words.** The Top 500/1000/2000 starter decks now skip a word the dictionary
+  marks as regional (Tuscan *babbo* beside *papà*; French words of Quebec or Belgium) or as an old spelling (*giuoco*
+  for *gioco*, Spanish spellings no longer used), and take the common word written the same way when there is one,
+  as they already did for Brazilian Portuguese and American English words.
+- **Explain this sentence in the Reader.** The lookup of a word in a book, and the selection bar on a phone, can ask
+  your AI key to explain the sentence: a translation, every word with its reading, meaning and role, and the grammar
+  points, each linked to the installed grammar lesson that teaches it. The answer is saved, so the same sentence costs
+  only once.
 - **French as a study language (first step).** A French workspace reads its texts word by word with the French flag
   and a voice of France, and a lookup of an elided word reads each piece: *l'homme* gives *l'* (the) and *homme* (man),
   *qu'il* gives *qu'* and *il*, while *aujourd'hui* stays one word. The Reader's free libraries list Project Gutenberg's French books. The French dictionaries (about 107,000 words with
@@ -46,8 +54,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   comparison under Similar words. It needs no cards.
 - **Italian as a study language (first step).** An Italian workspace reads its texts word by word, and a lookup of an
   elided word reads each piece: *l'uomo* gives *l'* (the) and *uomo* (man), *dell'acqua* gives *dell'* and *acqua*,
-  with the typographic apostrophe (l’uomo) too, while *po'* stays one word. The Italian dictionaries follow as data
-  packs.
+  with the typographic apostrophe (l’uomo) too, while *po'* stays one word.
+- **Italian dictionaries.** Italian words with the IPA of Italy, gender, plurals and full conjugation tables (with
+  avere or essere), meanings in English or in German (words of a region labelled, never taught as the norm), example
+  sentences from Tatoeba, a frequency list behind the Top decks and estimated A1–B2 levels (not official CILS, CELI or
+  PLIDA levels). Conjugated forms, plurals and elided words lead to their word in the Reader and in search.
 - **Italian grammar lessons.** An Italian workspace gets 100 grammar lessons explained in English or in German: nine
   on sounds and spelling (with IPA: open and closed e and o, double consonants), then ≈ A1 to B1, from articles and
   the present tense to the passato prossimo, pronouns, the congiuntivo and if clauses, each with fill-the-gap practice

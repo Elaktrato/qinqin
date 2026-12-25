@@ -5,6 +5,21 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Starter decks skip regional words and old spellings (contract 319)
+
+- **`frequency/starter-variety.json`** (`frequency/README.md`, "Variety"): the attr `variety` values `regional` (a word
+  of a region only, in the Romance packs: Italian teaches the Italian of Italy, French the French of France) and `old`
+  (a spelling or form no longer used; also the Spanish packs' value) join `BR`, `pre1990` and `US` as varieties not
+  taught: their rows take no place in a Top 500/1000/2000 deck. The fixture's lexicon entries and packs may name their
+  own `language` (`packLanguages`); new case: the Italian pack `italian` (Tuscan *babbo*, the old spelling *giuoco*).
+
+## Explain this sentence (contract 318)
+
+- **`explain/README.md`** (new): `POST /api/reader/explain {language, sentence, explanationLanguage?, again?}` answers
+  a sentence's translation, its words (reading, meaning, role) and grammar points linked to installed lessons, written
+  by the learner's AI key and saved per user, language, explanation language and sentence; a saved answer comes back
+  with `saved: true` and no provider call, `again: true` asks anew.
+
 ## French (contract 317)
 
 - **`languages/profiles.json`**: an **`fr`** profile (the French of France: Latin script, read word by word, folding
