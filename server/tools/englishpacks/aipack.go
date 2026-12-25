@@ -239,14 +239,14 @@ func writeAI(c buildConfig, lx *lexicon, ranked []string, hrLines, enLines, deLi
 	if err != nil {
 		return "", err
 	}
-	report += fmt.Sprintf("- words with AI meanings: %d; answers skipping the entry (names, letters): %d; senses naming no "+
+	report += fmt.Sprintf("- entries with AI meanings: %d; answers skipping the entry (names, letters): %d; senses naming no "+
 		"definition: %d; answers for no gap (the entry has a Croatian line now, or is gone): %d\n", len(lines), skipped, badOf, unused)
 	return report, packkit.WritePack(filepath.Join(c.out, idAI), m, map[string][]byte{
 		"glosses.json": data,
 		"LICENSE": []byte(packkit.BySALicence("the Croatian meanings in this directory (glosses.json), written by an AI model for qinqin " +
 			"from English Wiktionary's definitions (" + enWiktURL + ") via kaikki.org.")),
 		"ATTRIBUTION.md": []byte(attribution(m, append(slices.Clone(inputs), "AI answers: tools/englishpacks/ai-glosses.jsonl.gz",
-			fmt.Sprintf("%d words with AI meanings", len(lines)))...)),
+			fmt.Sprintf("%d entries with AI meanings", len(lines)))...)),
 	})
 }
 
