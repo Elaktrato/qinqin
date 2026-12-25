@@ -1,0 +1,2215 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 15,
+			"label": "Congiuntivo imperfetto: forms",
+			"lesson": {
+				"id": "b1-subjunctive-imperfect-forms",
+				"level": "b1",
+				"title": "Congiuntivo imperfetto: che parlassi, che fossi",
+				"summary": "The imperfect subjunctive is built on the stem of the imperfetto: parlavo → parlassi, facevo → facessi, dicevo → dicessi. The endings are -ssi, -ssi, -sse, -ssimo, -ste, -ssero. Only essere (fossi), dare (dessi) and stare (stessi) are irregular.",
+				"pattern": [
+					"-are: parlassi, parlassi, parlasse, parlassimo, parlaste, parlassero",
+					"-ere: prendessi... · -ire: dormissi... · facevo → facessi, bevevo → bevessi",
+					"essere: fossi, fossi, fosse, fossimo, foste, fossero · dare: dessi · stare: stessi"
+				],
+				"body": [
+					"The congiuntivo imperfetto is the subjunctive you need after a main verb in the past or in the conditional (Volevo che tu venissi, Vorrei che tu venissi), after se in a hypothetical condition (Se avessi tempo...) and after come se. Its forms are very regular. Take the stem of the -are, -ere or -ire infinitive, keep the vowel of the conjugation and add -ssi, -ssi, -sse, -ssimo, -ste, -ssero: parlassi, parlassi, parlasse, parlassimo, parlaste, parlassero; prendessi, prendesse, prendessimo; dormissi, dormisse, dormissero. Avere is regular: avessi, avesse, avessimo, aveste, avessero. The io and tu forms are the same (che io parlassi, che tu parlassi), so add the pronoun when the person is not clear from context.",
+					"Verbs with a long stem in the imperfetto keep that stem here too, which is a great help: fare (facevo) → facessi, dire (dicevo) → dicessi, bere (bevevo) → bevessi, porre (ponevo) → ponessi, tradurre (traducevo) → traducessi. So if you know the imperfetto, you know the congiuntivo imperfetto. The only real irregulars are essere (fossi, fossi, fosse, fossimo, foste, fossero), dare (dessi, dessi, desse, dessimo, deste, dessero) and stare (stessi, stessi, stesse, stessimo, steste, stessero). The stress stays on the vowel before -ss-, also in the long forms: parlàssimo, parlàssero, fóssero (the accent is not written).",
+					"Learners say dassi and stassi by analogy with parlassi; the standard forms are dessi and stessi. Do not mix up the voi form of this tense with the passato remoto: parlaste is both, but tu parlasti (passato remoto) is not che tu parlassi, and venisti is not venissi. In everyday speech you will hear the indicative imperfetto instead (volevo che venivi); it is very common, but it is not standard, so use the subjunctive when you write and in careful speech. German speakers can lean on the Konjunktiv II: wenn ich hätte, wenn ich wäre correspond closely to se avessi, se fossi. English has almost no special form left (if I were), so English speakers have to learn to hear these endings."
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-imperfect-forms-1",
+						"text": "Volevo che tu venissi alla festa.",
+						"translation": "I wanted you to come to the party.",
+						"focus": "venissi",
+						"distractors": [
+							"venisti",
+							"venga",
+							"venivi"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-imperfect-forms-2",
+						"text": "Speravamo che il treno arrivasse in orario.",
+						"translation": "We were hoping the train would arrive on time.",
+						"focus": "arrivasse",
+						"distractors": [
+							"arrivassi",
+							"arrivi",
+							"arrivava"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-imperfect-forms-3",
+						"text": "Se fossi in te, accetterei subito.",
+						"translation": "If I were you, I'd accept straight away.",
+						"focus": "fossi",
+						"distractors": [
+							"sarei",
+							"ero",
+							"sia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-imperfect-forms-4",
+						"text": "Il medico voleva che io bevessi più acqua.",
+						"translation": "The doctor wanted me to drink more water.",
+						"focus": "bevessi",
+						"distractors": [
+							"bevassi",
+							"bevesse",
+							"bevvi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-imperfect-forms-5",
+						"text": "Pensavano che noi facessimo tardi.",
+						"translation": "They thought we were running late.",
+						"focus": "facessimo",
+						"distractors": [
+							"fassimo",
+							"facciamo",
+							"facessero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-imperfect-forms-6",
+						"text": "Vorrei che mi dessi una mano.",
+						"translation": "I'd like you to give me a hand.",
+						"focus": "dessi",
+						"distractors": [
+							"dassi",
+							"dai",
+							"daresti"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-imperfect-forms-7",
+						"text": "Avevo paura che i bambini stessero male.",
+						"translation": "I was afraid the children were ill.",
+						"focus": "stessero",
+						"distractors": [
+							"stassero",
+							"stiano",
+							"starebbero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-imperfect-forms-8",
+						"text": "Era necessario che voi diceste la verità.",
+						"translation": "It was necessary for you to tell the truth.",
+						"focus": "diceste",
+						"distractors": [
+							"dicessi",
+							"dite",
+							"dicevate"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "Congiuntivo imperfetto and trapassato: concordance of tenses",
+			"lesson": {
+				"id": "b1-subjunctive-imperfect-uses",
+				"level": "b1",
+				"title": "Concordance of tenses: pensavo che fosse, credevo che fosse partito",
+				"summary": "With a main verb in the present, the subjunctive is present (penso che sia). With a main verb in the past or in the conditional, it is imperfect for the same time (pensavo che fosse) and trapassato for an earlier time (pensavo che fosse partito).",
+				"pattern": [
+					"present main verb: Penso che sia a casa. / Penso che sia già partito.",
+					"past main verb: Pensavo che fosse a casa. / Pensavo che fosse già partito.",
+					"later event: Pensavo che sarebbe venuto. · Vorrei che tu venissi."
+				],
+				"body": [
+					"Italian matches the tense of the subjunctive to the tense of the main verb. This is the consecutio temporum. When the main verb is in the present (penso, credo, è strano), use the congiuntivo presente for something happening at the same time and the congiuntivo passato for something earlier: Penso che Marco sia a casa; Penso che sia già partito. When the main verb is in a past tense (pensavo, ho pensato, credevo, avevo paura), the whole system moves back: the congiuntivo imperfetto for the same time and the congiuntivo trapassato (avessi or fossi + past participle) for an earlier time: Pensavo che Marco fosse a casa (I thought he was at home); Pensavo che fosse già partito (I thought he had already left). Non pensavo che avessero già venduto la casa.",
+					"For something that comes later than a past main verb, Italian uses the condizionale passato, the future in the past: Ero sicuro che sarebbe arrivata in tempo (I was sure she would arrive in time); Pensavo che mi avresti chiamato. A main verb in the conditional of wishing (vorrei, preferirei, mi piacerebbe) takes the congiuntivo imperfetto, even though it is about the present: Vorrei che tu mi ascoltassi; Preferirei che non fumaste in casa. Impersonal expressions follow the same rules: È meglio che tu non glielo dica (now), but Era meglio che tu non glielo dicessi (then).",
+					"English speakers carry over the English sequence and write Vorrei che tu mi ascolti or Pensavo che lui sia stanco; with vorrei and with a past main verb the subjunctive must be imperfect: Vorrei che tu mi ascoltassi, Pensavo che fosse stanco. They also translate she would arrive with a present conditional (Ero sicuro che arriverebbe); Italian needs the condizionale passato, sarebbe arrivata, even when the event is still to come. German speakers often forget the subjunctive altogether after verbs of thinking (Ich dachte, er ist zu Hause → Pensavo che è a casa); in Italian, verbs of opinion and belief take the subjunctive: Pensavo che fosse a casa. In speech the imperfetto indicativo is often heard (pensavo che era a casa); it is colloquial, not standard."
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-imperfect-uses-1",
+						"text": "Pensavo che Marco fosse a casa.",
+						"translation": "I thought Marco was at home.",
+						"focus": "fosse",
+						"distractors": [
+							"sia",
+							"sarà",
+							"è stato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-imperfect-uses-2",
+						"text": "Credevo che tu fossi già partito.",
+						"translation": "I thought you had already left.",
+						"focus": "fossi",
+						"distractors": [
+							"sei",
+							"sia",
+							"sarai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-imperfect-uses-3",
+						"text": "Non pensavo che avessero già venduto la casa.",
+						"translation": "I didn't think they had already sold the house.",
+						"focus": "avessero",
+						"distractors": [
+							"abbiano",
+							"hanno",
+							"avessimo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-imperfect-uses-4",
+						"text": "Ero sicuro che sarebbe arrivata in tempo.",
+						"translation": "I was sure she would arrive in time.",
+						"focus": "sarebbe arrivata",
+						"distractors": [
+							"arriverebbe",
+							"sarà arrivata",
+							"sia arrivata"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-imperfect-uses-5",
+						"text": "Vorrei che tu mi ascoltassi.",
+						"translation": "I wish you would listen to me.",
+						"focus": "ascoltassi",
+						"distractors": [
+							"ascolti",
+							"ascolterai",
+							"ascoltavi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-imperfect-uses-6",
+						"text": "Mi sembra che adesso tu sia stanco.",
+						"translation": "It seems to me that you're tired now.",
+						"focus": "sia",
+						"distractors": [
+							"fossi",
+							"sarai",
+							"saresti"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-imperfect-uses-7",
+						"text": "Era meglio che tu non glielo dicessi.",
+						"translation": "It was better for you not to tell him.",
+						"focus": "dicessi",
+						"distractors": [
+							"dica",
+							"dici",
+							"diresti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-imperfect-uses-8",
+						"text": "Speravo che voi aveste già trovato casa.",
+						"translation": "I was hoping you had already found a flat.",
+						"focus": "aveste",
+						"distractors": [
+							"abbiate",
+							"avete",
+							"avessimo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Periodo ipotetico: real",
+			"lesson": {
+				"id": "b1-if-clauses-real",
+				"level": "b1",
+				"title": "Real conditions: se piove, resto a casa",
+				"summary": "A real condition is one that can well happen: se + present, then present or imperative (se piove, resto a casa; se finisci, chiamami), or se + future, then future (se domani farà bello, andremo al mare). Never a conditional or a subjunctive in a real condition.",
+				"pattern": [
+					"se + present → present or imperative: Se piove, resto a casa. / Se finisci presto, chiamami.",
+					"se + future → future: Se domani farà bel tempo, andremo al mare.",
+					"se + past → present: Se hai finito, puoi andare. · Sbrigati, altrimenti perdi il treno."
+				],
+				"body": [
+					"The periodo ipotetico della realtà talks about conditions that may well be true or come true. The verb after se is in the indicative. For general truths and for the near future, use the present in both parts: Se piove, resto a casa. Se hai fame, c'è della pasta in frigo. The second part can also be an imperative: Se finisci presto, chiamami. The se-clause can come first or second: Resto a casa se piove. For something in the past that may be true, use a past tense after se: Se avete già mangiato, possiamo partire. Se hai finito, puoi andare. For habits in the past, use the imperfetto in both parts: Quando ero piccolo, se pioveva restavamo a casa.",
+					"Unlike English, Italian can put the future after se when both parts are about the future: Se domani farà bel tempo, andremo al mare (literally: if tomorrow it will be fine, we will go). This is correct and quite usual, especially in writing; in speech the present is more common in both parts (Se domani fa bel tempo, andiamo al mare). If the se-part is in the future, the other part is in the future too; after a present, the other part can be present or future (Se domani piove, resto a casa or resterò a casa). To say otherwise (or else), use altrimenti or se no: Sbrigati, altrimenti perdi il treno. Mangia qualcosa, se no ti viene fame.",
+					"The most frequent mistake of both English and German speakers is to put a conditional or a subjunctive into a real condition (se pioverebbe, se piova). In a real condition, se is always followed by the indicative. German speakers have another trap: German wenn means both if and when. For something that will certainly happen, Italian uses quando, not se: Quando arrivo a casa, ti scrivo (I will get home), but Se arrivo in tempo, ti chiamo (I may not). Unlikely or impossible conditions (se avessi tempo, se avessi saputo) are the next lesson."
+				],
+				"examples": [
+					{
+						"id": "b1-if-clauses-real-1",
+						"text": "Se piove, resto a casa.",
+						"translation": "If it rains, I stay at home.",
+						"focus": "piove",
+						"distractors": [
+							"piova",
+							"piovesse",
+							"pioverebbe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-clauses-real-2",
+						"text": "Se finisci presto, chiamami.",
+						"translation": "If you finish early, call me.",
+						"focus": "chiamami",
+						"distractors": [
+							"chiamarmi",
+							"chiameresti",
+							"chiamassi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-clauses-real-3",
+						"text": "Se domani farà bel tempo, andremo al mare.",
+						"translation": "If the weather is nice tomorrow, we'll go to the seaside.",
+						"focus": "andremo",
+						"distractors": [
+							"andremmo",
+							"andassimo",
+							"andati"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-clauses-real-4",
+						"text": "Quando ero piccolo, se pioveva restavamo a casa.",
+						"translation": "When I was little, if it rained we stayed at home.",
+						"focus": "pioveva",
+						"distractors": [
+							"piovesse",
+							"piova",
+							"pioverebbe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-clauses-real-5",
+						"text": "Se hai fame, c'è della pasta in frigo.",
+						"translation": "If you're hungry, there's some pasta in the fridge.",
+						"focus": "hai",
+						"distractors": [
+							"abbia",
+							"avessi",
+							"avresti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-clauses-real-6",
+						"text": "Se non ti sbrighi, perdi il treno.",
+						"translation": "If you don't hurry up, you'll miss the train.",
+						"focus": "perdi",
+						"distractors": [
+							"perdessi",
+							"perda",
+							"perso"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-clauses-real-7",
+						"text": "Se avete già mangiato, possiamo partire.",
+						"translation": "If you've already eaten, we can leave.",
+						"focus": "avete",
+						"distractors": [
+							"abbiate",
+							"aveste",
+							"avreste"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-clauses-real-8",
+						"text": "Mangia qualcosa, altrimenti ti viene fame.",
+						"translation": "Eat something, otherwise you'll get hungry.",
+						"focus": "altrimenti",
+						"distractors": [
+							"invece",
+							"anzi",
+							"dunque"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "Periodo ipotetico: possible and impossible",
+			"lesson": {
+				"id": "b1-if-clauses-hypothetical",
+				"level": "b1",
+				"title": "Hypothetical conditions: se avessi tempo, verrei; se avessi saputo, sarei venuto",
+				"summary": "Unlikely or unreal now: se + congiuntivo imperfetto, then condizionale presente (se avessi tempo, verrei). Unreal in the past: se + congiuntivo trapassato, then condizionale passato (se avessi saputo, sarei venuto). Never a conditional after se in a condition.",
+				"pattern": [
+					"now or future, unlikely: se + cong. imperfetto → condizionale: Se avessi tempo, verrei.",
+					"past, unreal: se + cong. trapassato → cond. passato: Se avessi saputo, sarei venuto.",
+					"mixed: Se mi avessi ascoltato, adesso non saresti in questa situazione."
+				],
+				"body": [
+					"When a condition is unlikely or contrary to the facts now, the verb after se goes into the congiuntivo imperfetto and the other part into the condizionale presente: Se avessi tempo, verrei con voi (I haven't got time). Se fossi ricco, comprerei una casa al mare. Che cosa faresti se vincessi alla lotteria? Se fossi in te is the usual way to give advice: Se fossi in te, ci penserei due volte. Compare Se ho tempo, vengo (it's possible) with Se avessi tempo, verrei (I don't think I will have time). The forms look like past tenses, but they are about now or the future.",
+					"When the condition is about the past and did not happen, use the congiuntivo trapassato after se (avessi or fossi + participle) and the condizionale passato in the other part: Se avessi saputo, sarei venuto (I didn't know, so I didn't come). Se fossimo partiti prima, non avremmo perso il treno. The two parts can also belong to different times: an unreal past condition with a present result takes the condizionale presente: Se mi avessi ascoltato, adesso non saresti in questa situazione. In relaxed speech, Italians very often use the imperfetto indicativo in both parts for the past (Se lo sapevo, venivo); you will hear it everywhere, but write and say Se l'avessi saputo, sarei venuto in careful Italian.",
+					"Se io sarei is the mistake Italians notice most; the conditional never goes after se in a condition. Learners carry it over from English if I would and German würde. Say se fossi, se avessi, se potessi; the conditional goes only in the other part. English speakers also mix up the past forms: if I had known is se avessi saputo, not se ho saputo or se avrei saputo. German speakers do well to translate wenn ich gewusst hätte, wäre ich gekommen part by part: hätte gewusst = avessi saputo, wäre gekommen = sarei venuto, with the same choice of avere and essere as in the passato prossimo."
+				],
+				"examples": [
+					{
+						"id": "b1-if-clauses-hypothetical-1",
+						"text": "Se avessi tempo, verrei con voi.",
+						"translation": "If I had time, I'd come with you.",
+						"focus": "avessi",
+						"distractors": [
+							"avrei",
+							"abbia",
+							"ho"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-clauses-hypothetical-2",
+						"text": "Se fossi ricco, comprerei una casa al mare.",
+						"translation": "If I were rich, I'd buy a house by the sea.",
+						"focus": "comprerei",
+						"distractors": [
+							"comprassi",
+							"compro",
+							"comprerò"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-clauses-hypothetical-3",
+						"text": "Se avessi saputo, sarei venuto.",
+						"translation": "If I had known, I would have come.",
+						"focus": "avessi saputo",
+						"distractors": [
+							"avrei saputo",
+							"ho saputo",
+							"avessi sapere"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-clauses-hypothetical-4",
+						"text": "Se fossimo partiti prima, non avremmo perso il treno.",
+						"translation": "If we had left earlier, we wouldn't have missed the train.",
+						"focus": "avremmo perso",
+						"distractors": [
+							"avessimo perso",
+							"abbiamo perso",
+							"perderemo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-clauses-hypothetical-5",
+						"text": "Se mi avessi ascoltato, adesso non saresti in questa situazione.",
+						"translation": "If you had listened to me, you wouldn't be in this situation now.",
+						"focus": "saresti",
+						"distractors": [
+							"saresti stato",
+							"fossi",
+							"sei"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-clauses-hypothetical-6",
+						"text": "Che cosa faresti se vincessi alla lotteria?",
+						"translation": "What would you do if you won the lottery?",
+						"focus": "vincessi",
+						"distractors": [
+							"vinceresti",
+							"vinca",
+							"vinto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-clauses-hypothetical-7",
+						"text": "Se fosse stato più attento, non sarebbe caduto.",
+						"translation": "If he had been more careful, he wouldn't have fallen.",
+						"focus": "fosse stato",
+						"distractors": [
+							"sarebbe stato",
+							"sia stato",
+							"era stato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-clauses-hypothetical-8",
+						"text": "Se fossi in te, ci penserei due volte.",
+						"translation": "If I were you, I'd think twice.",
+						"focus": "fossi",
+						"distractors": [
+							"sarei",
+							"sono",
+							"fosse"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Come se + congiuntivo imperfetto; magari",
+			"lesson": {
+				"id": "b1-come-se",
+				"level": "b1",
+				"title": "Come se fosse, magari fosse vero",
+				"summary": "Come se (as if) is always followed by the subjunctive: imperfect for the same time (parla come se fosse il capo), trapassato for an earlier time (come se avessi detto una stupidaggine). Magari + imperfect subjunctive is a wish (magari fosse vero!); magari + indicative means maybe.",
+				"pattern": [
+					"come se + cong. imperfetto: Parla come se fosse il capo.",
+					"come se + cong. trapassato: Mi guardava come se avessi detto una stupidaggine.",
+					"wish: Magari fosse vero! Se solo mi avessi chiamato! · maybe: Magari domani viene."
+				],
+				"body": [
+					"Come se compares a real situation with an imagined one. It is always followed by the subjunctive, and the tense does not depend on the main verb: use the congiuntivo imperfetto when the imagined thing is at the same time (Parla come se fosse il capo; Parlava come se fosse il capo) and the congiuntivo trapassato when it comes before (Mi guardava come se avessi detto una stupidaggine). Si comportava come se ci conoscessimo da anni. A very common fixed phrase is come se niente fosse, as if nothing had happened: Ha continuato a lavorare come se niente fosse.",
+					"Magari has two uses. Followed by the congiuntivo imperfetto or trapassato, it expresses a wish that is unlikely or impossible, like if only: Magari fosse vero! Magari avessi più tempo! Magari l'avessi saputo prima! On its own as an answer, Magari! means I wish. Se solo does the same job: Se solo mi avessi chiamato! Followed by the indicative, magari is an everyday adverb meaning maybe or perhaps: Magari domani viene anche Paolo. Magari ci vediamo stasera. So Magari viene (maybe he'll come) and Magari venisse! (if only he came!) are very different sentences.",
+					"English uses as if with the indicative (he talks as if he was the boss), so English speakers write come se è il capo; Italian needs come se fosse. German speakers have the right idea with als ob + Konjunktiv, but should not use the conditional (come se sarebbe ✗), which is wrong after come se as after se. Never use the present subjunctive after come se or after the wishing magari (magari sia vero ✗). The wish with magari belongs to everyday speech in the whole of Italy; in formal writing you may also meet volesse il cielo che, which sounds old-fashioned."
+				],
+				"examples": [
+					{
+						"id": "b1-come-se-1",
+						"text": "Parla come se fosse il capo.",
+						"translation": "He talks as if he were the boss.",
+						"focus": "fosse",
+						"distractors": [
+							"è",
+							"sia",
+							"sarebbe"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-come-se-2",
+						"text": "Mi guardava come se avessi detto una stupidaggine.",
+						"translation": "He was looking at me as if I had said something stupid.",
+						"focus": "avessi detto",
+						"distractors": [
+							"avrei detto",
+							"ho detto",
+							"abbia detto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-come-se-3",
+						"text": "Fa freddo come se fossimo a gennaio.",
+						"translation": "It's as cold as if it were January.",
+						"focus": "fossimo",
+						"distractors": [
+							"siamo",
+							"saremmo",
+							"siamo stati"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-come-se-4",
+						"text": "Magari fosse vero!",
+						"translation": "If only it were true!",
+						"focus": "fosse",
+						"distractors": [
+							"fossi",
+							"sia",
+							"foste"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-come-se-5",
+						"text": "Ha continuato a lavorare come se niente fosse.",
+						"translation": "He carried on working as if nothing had happened.",
+						"focus": "fosse",
+						"distractors": [
+							"era",
+							"sia",
+							"sarebbe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-come-se-6",
+						"text": "Magari domani viene anche Paolo.",
+						"translation": "Maybe Paolo will come tomorrow too.",
+						"focus": "Magari",
+						"distractors": [
+							"Come se",
+							"Se solo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-come-se-7",
+						"text": "Se solo mi avessi chiamato!",
+						"translation": "If only you had called me!",
+						"focus": "avessi chiamato",
+						"distractors": [
+							"avresti chiamato",
+							"hai chiamato",
+							"abbia chiamato"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-come-se-8",
+						"text": "Si comportava come se ci conoscessimo da anni.",
+						"translation": "He behaved as if we had known each other for years.",
+						"focus": "conoscessimo",
+						"distractors": [
+							"conosciamo",
+							"conosceremmo",
+							"conoscevamo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Reported speech: dice che, chiede se",
+			"lesson": {
+				"id": "b1-reported-speech-present",
+				"level": "b1",
+				"title": "Reported speech: dice che, chiede se, dice di",
+				"summary": "With a reporting verb in the present, the tense stays the same: «Sono stanca» → Dice che è stanca. Yes-no questions take se (mi chiede se ho fame), others keep their question word; an order becomes di + infinitive (dice di aspettare). Persons and pronouns change.",
+				"pattern": [
+					"statement: «Arrivo domani.» → Scrive che arriva domani.",
+					"question: «Hai fame?» → Mi chiede se ho fame. · «Dove abitate?» → Vuole sapere dove abitiamo.",
+					"order: «Aspettate qui!» → Dice di aspettare qui."
+				],
+				"body": [
+					"To report what someone says, thinks or asks now, put the reporting verb in the present (dice, scrive, racconta, chiede, domanda, vuole sapere) and keep the tense of the original words: «Arriverò domani sera» → Marco scrive che arriverà domani sera. «Il museo chiude alle sei» → La guida ci dice che il museo chiude alle sei. What changes are the persons: the verb, the pronouns and the possessives move to the point of view of the person who reports. «Non mi piace il pesce» → Anna dice che non le piace il pesce. «Questa è mia sorella» → Dice che quella è sua sorella. After dire with the indicative, che cannot be left out as that can in English: Dice che è stanca, not Dice è stanca.",
+					"A yes-no question is introduced by se: «Hai fame?» → Mi chiede se ho fame. «Puoi aiutarmi?» → Ti chiedo se puoi aiutarmi. Questions with a question word keep it, with no che: Vogliono sapere dove abitiamo; Gli domando quanto costa il biglietto; Mi chiede perché sono in ritardo. In careful written Italian the verb of an indirect question can also be in the subjunctive (Mi chiede dove io abiti); in speech the indicative is normal and fully correct. An order or a request becomes di + infinitive: «Aspettate qui!» → Il capo dice di aspettare qui. «Non toccare!» → Mi dice di non toccare.",
+					"English speakers leave out che after dice, because English can drop that. With questions, learners often do the opposite and add che (chiede che se, vuole sapere che dove); se and the question word stand alone. German speakers translate ob with se correctly, but often put the verb at the end of the clause by habit (mi chiede se fame ho ✗); Italian keeps the normal word order: se ho fame. Both groups translate tells us to wait as dice aspettare or dice che aspettare; the order needs di: dice di aspettare. Remember to change the pronoun: «mi piace» reported about Anna becomes le piace (gli piace for a man); gli for a woman is colloquial, not standard."
+				],
+				"examples": [
+					{
+						"id": "b1-reported-speech-present-1",
+						"text": "Mi chiede se ho fame.",
+						"translation": "She's asking me if I'm hungry.",
+						"focus": "se",
+						"distractors": [
+							"che",
+							"cosa",
+							"di"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-present-2",
+						"text": "Il capo dice di aspettare qui.",
+						"translation": "The boss says to wait here.",
+						"focus": "di aspettare",
+						"distractors": [
+							"aspettare",
+							"che aspettare",
+							"di aspetta"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-present-3",
+						"text": "Marco scrive che arriverà domani sera.",
+						"translation": "Marco writes that he'll arrive tomorrow evening.",
+						"focus": "arriverà",
+						"distractors": [
+							"arrivasse",
+							"arrivato",
+							"arrivare"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-present-4",
+						"text": "Vogliono sapere dove abitiamo.",
+						"translation": "They want to know where we live.",
+						"focus": "dove",
+						"distractors": [
+							"che dove",
+							"dove che",
+							"se dove"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-present-5",
+						"text": "Ti chiedo se puoi aiutarmi.",
+						"translation": "I'm asking you if you can help me.",
+						"focus": "puoi",
+						"distractors": [
+							"possi",
+							"potere",
+							"potuto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-present-6",
+						"text": "Anna dice che non le piace il pesce.",
+						"translation": "Anna says she doesn't like fish.",
+						"focus": "le",
+						"distractors": [
+							"la",
+							"lei",
+							"li"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-present-7",
+						"text": "Gli domando quanto costa il biglietto.",
+						"translation": "I ask him how much the ticket costs.",
+						"focus": "quanto",
+						"distractors": [
+							"che quanto",
+							"se quanto",
+							"quanti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-present-8",
+						"text": "La guida ci dice che il museo chiude alle sei.",
+						"translation": "The guide tells us that the museum closes at six.",
+						"focus": "chiude",
+						"distractors": [
+							"chiudesse",
+							"chiuso",
+							"chiudere"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "Reported speech in the past: ha detto che... tense changes",
+			"lesson": {
+				"id": "b1-reported-speech-past",
+				"level": "b1",
+				"title": "Reported speech in the past: ha detto che sarebbe venuto",
+				"summary": "After a reporting verb in the past, tenses move back: present → imperfetto, passato prossimo → trapassato prossimo, future → condizionale passato (ha detto che sarebbe venuto). Orders become di + infinitive; time words change (domani → il giorno dopo).",
+				"pattern": [
+					"«Sono stanca.» → Ha detto che era stanca. · «Ho perso le chiavi.» → Ha detto che aveva perso le chiavi.",
+					"«Verrò domani.» → Ha detto che sarebbe venuto il giorno dopo.",
+					"«Non copiate!» → Ci ha detto di non copiare. · oggi → quel giorno, ieri → il giorno prima"
+				],
+				"body": [
+					"When the reporting verb is in a past tense (ha detto, disse, aveva scritto, mi ha chiesto), the tenses of the original words move one step back. The present becomes the imperfetto: «Sono stanca» → Mi ha detto che quel giorno era stanca. The passato prossimo becomes the trapassato prossimo: «Ho perso le chiavi ieri» → Luca ha raccontato che aveva perso le chiavi il giorno prima. The future becomes the condizionale passato, the future in the past: «Verrò domani» → Ha detto che sarebbe venuto il giorno dopo. «Ti chiamerò» → Mi aveva promesso che mi avrebbe chiamato. The imperfetto and the trapassato stay as they are.",
+					"Questions follow the same rules: «Vuoi un caffè?» → Mi ha chiesto se volevo un caffè; «Dove hai parcheggiato?» → Gli ho chiesto dove aveva parcheggiato. In more formal Italian the subjunctive is also correct in a reported question: Gli ho chiesto dove avesse parcheggiato. Orders become di + infinitive: «Non copiate!» → Il professore ci ha detto di non copiare. Words of time and place change with the point of view: oggi → quel giorno, domani → il giorno dopo, ieri → il giorno prima, adesso → allora, qui → lì, questo → quello. When something is still true at the moment you report it, you may keep the present: Ha detto che è stanco (and he still is).",
+					"English speakers translate he said he would come with the present conditional: ha detto che verrebbe. In Italian the future in the past is the condizionale passato: ha detto che sarebbe venuto, even if the coming has not happened yet (ha detto che verrà is also heard when the event is still ahead, but sarebbe venuto is always right). German reported speech keeps the present in the Konjunktiv I (er sagte, er sei müde), so German speakers tend to say ha detto che è stanco; that is only possible when it is still true, and the imperfetto is the safe choice. Do not use a subjunctive after dire, raccontare, annunciare or promettere in a statement: ha detto che era stanca, not che fosse stanca."
+				],
+				"examples": [
+					{
+						"id": "b1-reported-speech-past-1",
+						"text": "Ha detto che sarebbe venuto il giorno dopo.",
+						"translation": "He said he would come the next day.",
+						"focus": "sarebbe venuto",
+						"distractors": [
+							"verrebbe",
+							"verrà",
+							"venisse"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-2",
+						"text": "Mi ha detto che quel giorno era stanca.",
+						"translation": "She told me she was tired that day.",
+						"focus": "era",
+						"distractors": [
+							"è",
+							"sia",
+							"sarebbe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-3",
+						"text": "Luca ha raccontato che aveva perso le chiavi il giorno prima.",
+						"translation": "Luca said he had lost his keys the day before.",
+						"focus": "aveva perso",
+						"distractors": [
+							"avrebbe perso",
+							"avesse perso",
+							"perderà"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-4",
+						"text": "Mi ha chiesto se volevo un caffè.",
+						"translation": "He asked me if I wanted a coffee.",
+						"focus": "volevo",
+						"distractors": [
+							"vorrò",
+							"voluto",
+							"volere"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-5",
+						"text": "Il professore ci ha detto di non copiare.",
+						"translation": "The teacher told us not to copy.",
+						"focus": "di non copiare",
+						"distractors": [
+							"non copiare",
+							"di non copiate",
+							"che non copiare"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-6",
+						"text": "Gli ho chiesto dove avesse parcheggiato.",
+						"translation": "I asked him where he had parked.",
+						"focus": "avesse parcheggiato",
+						"distractors": [
+							"abbia parcheggiato",
+							"avrà parcheggiato",
+							"parcheggiato"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-7",
+						"text": "Mi aveva promesso che mi avrebbe chiamato.",
+						"translation": "He had promised me he would call me.",
+						"focus": "avrebbe chiamato",
+						"distractors": [
+							"chiamerebbe",
+							"chiamerà",
+							"chiamasse"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-8",
+						"text": "Hanno annunciato che il volo era stato cancellato.",
+						"translation": "They announced that the flight had been cancelled.",
+						"focus": "era stato",
+						"distractors": [
+							"fosse stato",
+							"sarà stato",
+							"sia stato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "The passive: essere, venire and andare + participle (va fatto)",
+			"lesson": {
+				"id": "b1-passive",
+				"level": "b1",
+				"title": "The passive: è stato costruito, viene consegnata, va fatto",
+				"summary": "The passive is essere + past participle, in every tense (il ponte è stato costruito); venire + participle in simple tenses only, for an action (la posta viene consegnata); andare + participle for what must be done (va fatto, vanno firmati). The agent takes da.",
+				"pattern": [
+					"essere + participle: Il ponte è stato costruito nel 1960 da un ingegnere.",
+					"venire + participle (simple tenses): La posta viene consegnata ogni mattina.",
+					"andare + participle = must be: Questi documenti vanno firmati. · sono andati persi"
+				],
+				"body": [
+					"The Italian passive is formed with essere and the past participle, which agrees with the subject like an adjective: Il ponte è stato costruito nel 1960; Le finestre sono state chiuse; La lettera sarà spedita domani. The person who does the action, the agent, is introduced by da (with its articles: dal, dalla): Questo libro è stato scritto da una giornalista. In compound tenses there are two participles, stato and the main one, and both agree: La casa è stata venduta.",
+					"In the simple tenses (presente, imperfetto, futuro, passato remoto, condizionale) you can use venire instead of essere: La posta viene consegnata ogni mattina; Il vincitore verrà annunciato domani. Venire makes it clear that you mean an action, not a state: la porta viene chiusa alle otto (someone closes it) versus la porta è chiusa (it is closed). Venire cannot be used in compound tenses: è stato costruito, never è venuto costruito. Andare + participle expresses obligation, like must be: Questi documenti vanno firmati entro venerdì; Il caffè va servito caldo; Va fatto subito. With verbs of losing and destroying, andare is a plain passive: Tutti i dati sono andati persi.",
+					"English speakers translate by with per and say scritto per una giornalista; the agent always takes da. German speakers are used to werden and like to use venire everywhere, but a compound tense with venire (è venuto costruito, from ist gebaut worden) is wrong: use essere, è stato costruito. Both groups forget the agreement of the participle: le finestre sono state chiuse, i dati sono andati persi. In everyday Italian, the passive is used less than in English; the si passivante and an active sentence with a general subject are frequent alternatives (next lesson)."
+				],
+				"examples": [
+					{
+						"id": "b1-passive-1",
+						"text": "Il ponte è stato costruito nel 1960.",
+						"translation": "The bridge was built in 1960.",
+						"focus": "è stato costruito",
+						"distractors": [
+							"è venuto costruito",
+							"ha stato costruito",
+							"è costruito stato"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-2",
+						"text": "La posta viene consegnata ogni mattina.",
+						"translation": "The post is delivered every morning.",
+						"focus": "viene",
+						"distractors": [
+							"vengono",
+							"ha",
+							"viene stata"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-3",
+						"text": "Questo libro è stato scritto da una giornalista.",
+						"translation": "This book was written by a journalist.",
+						"focus": "da",
+						"distractors": [
+							"per",
+							"di",
+							"dal"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-4",
+						"text": "Questi documenti vanno firmati entro venerdì.",
+						"translation": "These documents must be signed by Friday.",
+						"focus": "vanno",
+						"distractors": [
+							"va",
+							"hanno",
+							"vanno stati"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-5",
+						"text": "Le finestre sono state chiuse.",
+						"translation": "The windows have been closed.",
+						"focus": "chiuse",
+						"distractors": [
+							"chiuso",
+							"chiusi",
+							"chiusa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-6",
+						"text": "Tutti i dati sono andati persi.",
+						"translation": "All the data was lost.",
+						"focus": "persi",
+						"distractors": [
+							"perso",
+							"perse",
+							"persa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-7",
+						"text": "Il vincitore verrà annunciato domani.",
+						"translation": "The winner will be announced tomorrow.",
+						"focus": "verrà",
+						"distractors": [
+							"verranno",
+							"avrà",
+							"sarà venuto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-8",
+						"text": "Il caffè va servito caldo.",
+						"translation": "Coffee should be served hot.",
+						"focus": "va servito",
+						"distractors": [
+							"va servita",
+							"ha servito",
+							"va servire"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "Si passivante and si impersonale with reflexive verbs (ci si alza presto)",
+			"lesson": {
+				"id": "b1-si-passivante",
+				"level": "b1",
+				"title": "Si passivante and si impersonale: si vendono case, ci si alza presto",
+				"summary": "Si + verb in the third person is how Italian says one, you or people. With a plural object the verb is plural (si vendono libri usati). Compound tenses take essere (si è parlato). With a reflexive verb, si si becomes ci si (ci si alza presto).",
+				"pattern": [
+					"si + verb agreeing with the object: Si vende la casa. / Si vendono libri usati.",
+					"no object: Si dorme male. · adjectives plural: Quando si è stanchi... · Si è parlato di politica.",
+					"reflexive verbs: ci si: In vacanza ci si alza tardi."
+				],
+				"body": [
+					"Italian often expresses a general subject (one, you, people, German man) with si and a verb in the third person. When there is a direct object, the construction is passive in meaning and the verb agrees with that object: Si vende la casa, but Si vendono libri usati; Le tasse si pagano entro giugno; Da qui si vede il mare. This is the si passivante. Without a direct object, with intransitive verbs or verbs used absolutely, the verb is singular: Con questo caldo non si dorme; Si va in centro a piedi; In questo ristorante si mangia bene. This is the si impersonale.",
+					"In compound tenses both use essere: Si è parlato molto di politica; Si sono vendute tutte le case (the participle agrees with the plural object). An adjective or a noun that refers to the general subject is plural: Quando si è stanchi, si lavora male; Da giovani si è più ottimisti. With a reflexive verb you would need two si, which Italian avoids: the first one becomes ci. In vacanza ci si alza tardi; In Italia ci si saluta con due baci; Non ci si annoia mai. Object pronouns go before si (lo si fa, la si vede), and si becomes se before ne: Se ne parla molto.",
+					"The commonest mistake, also among Italians in casual speech, is a singular verb with a plural object: si vende libri. In standard Italian say si vendono libri. English speakers tend to translate you or they literally (tu dormi male con questo caldo, loro parlano italiano qui) where si is more natural. German speakers like to translate man with uno (uno non sa mai); it exists, but si is the normal form. Do not write si si alza: the impersonal form of alzarsi is ci si alza, and of annoiarsi ci si annoia."
+				],
+				"examples": [
+					{
+						"id": "b1-si-passivante-1",
+						"text": "In questo negozio si vendono libri usati.",
+						"translation": "This shop sells second-hand books.",
+						"focus": "vendono",
+						"distractors": [
+							"vende",
+							"venduti",
+							"vendano"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-passivante-2",
+						"text": "In vacanza ci si alza tardi.",
+						"translation": "On holiday you get up late.",
+						"focus": "ci si alza",
+						"distractors": [
+							"si si alza",
+							"si ci alza",
+							"ci si alzano"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-passivante-3",
+						"text": "Quando si è stanchi, si lavora male.",
+						"translation": "When you're tired, you work badly.",
+						"focus": "stanchi",
+						"distractors": [
+							"stanco",
+							"stanca",
+							"stancati"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-passivante-4",
+						"text": "Ieri sera si è parlato molto di politica.",
+						"translation": "Last night there was a lot of talk about politics.",
+						"focus": "si è parlato",
+						"distractors": [
+							"si ha parlato",
+							"si è parlata",
+							"si parlato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-passivante-5",
+						"text": "Da qui si vede il mare.",
+						"translation": "You can see the sea from here.",
+						"focus": "vede",
+						"distractors": [
+							"vedono",
+							"vista",
+							"veda"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-passivante-6",
+						"text": "Con questo caldo non si dorme.",
+						"translation": "You can't sleep in this heat.",
+						"focus": "si dorme",
+						"distractors": [
+							"si dormono",
+							"si dormire",
+							"dorme si"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-passivante-7",
+						"text": "Le tasse si pagano entro giugno.",
+						"translation": "Taxes are paid by June.",
+						"focus": "pagano",
+						"distractors": [
+							"paga",
+							"pagate",
+							"pagati"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-passivante-8",
+						"text": "Si sono vendute tutte le case del quartiere.",
+						"translation": "All the houses in the area have been sold.",
+						"focus": "vendute",
+						"distractors": [
+							"venduto",
+							"venduti",
+							"vendita"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Fare + infinitive: farsi tagliare i capelli, far vedere",
+			"lesson": {
+				"id": "b1-fare-causativo",
+				"level": "b1",
+				"title": "Fare + infinitive: faccio riparare la macchina, mi faccio tagliare i capelli",
+				"summary": "Fare + infinitive means to have something done or to make someone do something: faccio riparare la macchina, il film mi ha fatto ridere. Farsi + infinitive is for yourself (mi sono fatta tagliare i capelli). Pronouns go with fare (glielo faccio vedere); the person takes a when there is an object.",
+				"pattern": [
+					"have something done: Domani faccio riparare la macchina. · for yourself: Mi faccio tagliare i capelli.",
+					"make someone do: Il film mi ha fatto ridere. · Ho fatto venire l'idraulico.",
+					"with an object, the person takes a: Ho fatto vedere le foto a Maria. → Gliele ho fatte vedere."
+				],
+				"body": [
+					"Fare followed directly by an infinitive, with no preposition, means to have something done by someone else or to make someone do something: Domani faccio riparare la macchina (the mechanic will do it); Ho fatto venire l'idraulico; Il film mi ha fatto ridere. Fare and the infinitive form a block: nothing goes between them except a pronoun attached to fare (farmi sapere). Before an infinitive, fare often loses its final e: far vedere, far sapere. When you have something done for yourself, use the reflexive farsi, with essere in compound tenses: Mi faccio tagliare i capelli; Mi sono fatta tagliare i capelli; Si è fatto fare un vestito.",
+					"The person who does the action is a direct object when the infinitive has no object of its own (L'ho fatto venire; Li faccio entrare), but an indirect object, with a, when there is one: Ho fatto vedere le foto a Maria → Le ho fatto vedere le foto. Object pronouns go before fare, or are attached to it in the infinitive and the imperative, never to the second verb: Glielo faccio vedere subito; Puoi farmi sapere quando arrivi? Fammi vedere! Lasciare + infinitive means to let or allow, not to cause: Non mi lasciano uscire la sera; Lasciami dormire!",
+					"English speakers translate I had my hair cut word for word, or say ho avuto i capelli tagliati, which is not Italian: the standard form is mi sono fatto (or fatta) tagliare i capelli. In everyday speech mi sono tagliato (or tagliata) i capelli is also very common for a visit to the hairdresser. German lassen has two meanings that Italian keeps apart: ich lasse das Auto reparieren is faccio riparare la macchina (causing), but lass mich schlafen is lasciami dormire (allowing). German and English speakers both tend to attach the pronoun to the infinitive (faccio vederlo ✗); it goes with fare: lo faccio vedere."
+				],
+				"examples": [
+					{
+						"id": "b1-fare-causativo-1",
+						"text": "Domani faccio riparare la macchina.",
+						"translation": "Tomorrow I'm having the car repaired.",
+						"focus": "faccio riparare",
+						"distractors": [
+							"faccio a riparare",
+							"faccio riparata",
+							"faccio riparo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-fare-causativo-2",
+						"text": "Mi sono fatta tagliare i capelli.",
+						"translation": "I've had my hair cut.",
+						"focus": "sono",
+						"distractors": [
+							"ho",
+							"è",
+							"sei"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-fare-causativo-3",
+						"text": "Le ho fatto vedere le foto delle vacanze.",
+						"translation": "I showed her the holiday photos.",
+						"focus": "Le",
+						"distractors": [
+							"La",
+							"Lei",
+							"Si"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-fare-causativo-4",
+						"text": "Il film mi ha fatto ridere tantissimo.",
+						"translation": "The film made me laugh a lot.",
+						"focus": "fatto ridere",
+						"distractors": [
+							"fatto a ridere",
+							"fatto riso",
+							"fare ridere"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-fare-causativo-5",
+						"text": "Puoi farmi sapere quando arrivi?",
+						"translation": "Can you let me know when you arrive?",
+						"focus": "farmi sapere",
+						"distractors": [
+							"mi fare sapere",
+							"farmi a sapere",
+							"fami sapere"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-fare-causativo-6",
+						"text": "Glielo faccio vedere subito.",
+						"translation": "I'll show it to him right away.",
+						"focus": "Glielo",
+						"distractors": [
+							"Gli lo",
+							"Lo gli",
+							"Le lo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-fare-causativo-7",
+						"text": "Lasciami dormire ancora un po'!",
+						"translation": "Let me sleep a little longer!",
+						"focus": "Lasciami",
+						"distractors": [
+							"Lasciarmi",
+							"Lascia mi",
+							"Mi lasciami"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-fare-causativo-8",
+						"text": "Ho fatto venire l'idraulico.",
+						"translation": "I got the plumber to come.",
+						"focus": "fatto venire",
+						"distractors": [
+							"fatto a venire",
+							"fatto venuto",
+							"venuto fare"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "Infinitive as a noun, after prepositions, and instructions (non fumare, il mangiare)",
+			"lesson": {
+				"id": "b1-infinitive-uses",
+				"level": "b1",
+				"title": "The infinitive: fumare fa male, prima di uscire, non toccare",
+				"summary": "Where English uses -ing, Italian uses the infinitive: as a subject (fumare fa male), after prepositions (prima di uscire, senza salutare, dopo aver mangiato) and in instructions (tagliare le cipolle). Non + infinitive is the negative imperative of tu (non toccare!).",
+				"pattern": [
+					"subject: Fumare fa male. · Il mangiare è importante.",
+					"after prepositions: prima di uscire, senza dire niente, invece di lavorare, dopo aver mangiato",
+					"orders: Non toccare! (tu) · instructions: Tagliare le cipolle. · decidere di, cominciare a"
+				],
+				"body": [
+					"The infinitive can be the subject of a sentence, where English uses a form in -ing: Fumare fa male alla salute (smoking is bad for you); Viaggiare apre la mente. With the article it becomes a real noun: il mangiare (food, eating), il bere, il sapere (knowledge), il dovere (duty), il piacere (pleasure); some of these are fixed words in the dictionary. After prepositions, Italian always uses the infinitive: prima di uscire (before going out), senza salutare nessuno, invece di lamentarti, per imparare. For something completed before, use the past infinitive, avere or essere + participle: dopo aver mangiato, dopo essere arrivati. Avere often loses its final e: aver mangiato.",
+					"The negative imperative of tu is non + infinitive: Non toccare, è caldo! Non preoccuparti! (or non ti preoccupare). For Lei and voi, non goes before the normal imperative: non tocchi, non toccate. Instructions for anyone, as on signs, in recipes and in manuals, are also given in the infinitive: Non fumare; Agitare prima dell'uso; Tagliare le cipolle e farle rosolare nell'olio. Many verbs are followed by an infinitive with di (decidere di, finire di, cercare di), with a (cominciare a, imparare a, riuscire a) or with no preposition (dovere, potere, volere, piacere): Ho deciso di cambiare lavoro; Ho cominciato a studiare; Devo partire.",
+					"English speakers translate -ing with the gerund and say fumando fa male or prima di uscendo; after a preposition and as a subject, Italian uses the infinitive, never the gerund. They also tend to say non tocca! for don't touch!, which is the third person; for tu it is non toccare. German speakers are used to zu + infinitive and look for one preposition; in Italian the verb decides: decidere di, cominciare a, volere with none. A German nominalised infinitive (das Rauchen) usually has no article in Italian: Fumare fa male, not Il fumare fa male, which sounds bookish."
+				],
+				"examples": [
+					{
+						"id": "b1-infinitive-uses-1",
+						"text": "Fumare fa male alla salute.",
+						"translation": "Smoking is bad for your health.",
+						"focus": "Fumare",
+						"distractors": [
+							"Fumando",
+							"Fumo",
+							"Fumato"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-infinitive-uses-2",
+						"text": "Prima di uscire, chiudi la finestra.",
+						"translation": "Before you go out, close the window.",
+						"focus": "di uscire",
+						"distractors": [
+							"di uscendo",
+							"uscire",
+							"che uscire"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-infinitive-uses-3",
+						"text": "Se n'è andato senza salutare nessuno.",
+						"translation": "He left without saying goodbye to anyone.",
+						"focus": "salutare",
+						"distractors": [
+							"salutando",
+							"salutato",
+							"saluta"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-infinitive-uses-4",
+						"text": "Non toccare, è caldo!",
+						"translation": "Don't touch, it's hot!",
+						"focus": "toccare",
+						"distractors": [
+							"toccato",
+							"toccando",
+							"toccavi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-infinitive-uses-5",
+						"text": "Dopo aver mangiato, facciamo una passeggiata.",
+						"translation": "After eating, let's go for a walk.",
+						"focus": "aver mangiato",
+						"distractors": [
+							"essere mangiato",
+							"avendo mangiato",
+							"aver mangiando"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-infinitive-uses-6",
+						"text": "Invece di lamentarti, aiutami!",
+						"translation": "Instead of complaining, help me!",
+						"focus": "lamentarti",
+						"distractors": [
+							"lamentandoti",
+							"ti lamentare",
+							"lamenti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-infinitive-uses-7",
+						"text": "Tagliare le cipolle e farle rosolare nell'olio.",
+						"translation": "Cut the onions and brown them in the oil.",
+						"focus": "Tagliare",
+						"distractors": [
+							"Tagliando",
+							"Tagliato",
+							"Tagliati"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-infinitive-uses-8",
+						"text": "Ho deciso di cambiare lavoro.",
+						"translation": "I've decided to change jobs.",
+						"focus": "di cambiare",
+						"distractors": [
+							"cambiare",
+							"a cambiare",
+							"per cambiare"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "Pronominal verbs: andarsene, farcela, cavarsela, prendersela",
+			"lesson": {
+				"id": "b1-pronominal-verbs",
+				"level": "b1",
+				"title": "Pronominal verbs: me ne vado, ce la faccio, me la cavo, te la prendi",
+				"summary": "Some everyday verbs have fixed pronouns that change the meaning: andarsene (to leave: me ne vado), farcela (to manage: ce la faccio), cavarsela (to get by: me la cavo), prendersela (to take offence). Compound tenses: essere (me ne sono andato) or avere + agreement with la (ce l'ho fatta).",
+				"pattern": [
+					"andarsene: me ne vado, te ne vai, se ne va · me ne sono andato · vattene!",
+					"farcela: ce la faccio, non ce la faccio più · ce l'ho fatta",
+					"cavarsela: me la cavo · prendersela: te la prendi, se l'è presa · avercela con qualcuno"
+				],
+				"body": [
+					"A group of very common verbs are made of a verb and one or two fixed pronouns, and the pronouns change the meaning. Andarsene means to leave, to go away: me ne vado, te ne vai, se ne va, ce ne andiamo, ve ne andate, se ne vanno. The reflexive pronoun becomes me, te, se, ce, ve before ne. In compound tenses it takes essere: me ne sono andato, Marco se n'è andato a mezzanotte. In the imperative the pronouns are attached: vattene! andiamocene! Farcela means to manage, to make it: ce la faccio, ce la fai, ce la fa; Non ce la faccio più (I can't take it any more); Alla fine ce l'abbiamo fatta. Since la comes before the participle, the participle agrees with it: fatta.",
+					"Cavarsela means to get by, to cope: Con l'inglese me la cavo abbastanza bene; Te la sei cavata bene all'esame. Prendersela means to take something badly, to get offended: Non prendertela, scherzavo!; Paola se l'è presa per una battuta. Avercela con qualcuno means to be angry with someone: Perché ce l'hai con me? Others you will hear every day are smetterla (Smettila! Stop it!), sentirsela (Non me la sento, I don't feel up to it) and, in informal speech, fregarsene (to not care at all), which is too blunt for formal situations. In compound tenses with la, the participle ends in -a: me la sono cavata, se l'è presa, ce l'ho fatta.",
+					"Learners say mi ne vado or ci la faccio; before ne, lo, la, li and le, mi, ti, si, ci, vi become me, te, se, ce, ve. Do not drop the pronouns: vado means I go, me ne vado means I'm leaving; faccio is I do, ce la faccio is I can manage. In the negative imperative of tu, use the infinitive with the pronouns attached: non prendertela (or non te la prendere), not non prenditela. English speakers like to translate I made it with l'ho fatto; that means I did it. German speakers can think of es schaffen for farcela and etwas übel nehmen for prendersela."
+				],
+				"examples": [
+					{
+						"id": "b1-pronominal-verbs-1",
+						"text": "È tardi, me ne vado.",
+						"translation": "It's late, I'm off.",
+						"focus": "me ne vado",
+						"distractors": [
+							"mi ne vado",
+							"ne me vado",
+							"me ne vada"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-2",
+						"text": "Non ce la faccio più!",
+						"translation": "I can't take it any more!",
+						"focus": "ce la faccio",
+						"distractors": [
+							"ci la faccio",
+							"ce lo faccio",
+							"la ce faccio"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-3",
+						"text": "Alla fine ce l'abbiamo fatta.",
+						"translation": "In the end we made it.",
+						"focus": "fatta",
+						"distractors": [
+							"fatto",
+							"fatti",
+							"fatte"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-4",
+						"text": "Con l'inglese me la cavo abbastanza bene.",
+						"translation": "I get by quite well in English.",
+						"focus": "me la cavo",
+						"distractors": [
+							"mi la cavo",
+							"me lo cavo",
+							"me la cava"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-5",
+						"text": "Non prendertela, scherzavo!",
+						"translation": "Don't be offended, I was joking!",
+						"focus": "prendertela",
+						"distractors": [
+							"prenditela",
+							"prendersela",
+							"ti la prendere"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-6",
+						"text": "Marco se n'è andato a mezzanotte.",
+						"translation": "Marco left at midnight.",
+						"focus": "se n'è andato",
+						"distractors": [
+							"si n'è andato",
+							"se n'ha andato",
+							"se ne ha andato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-7",
+						"text": "Perché ce l'hai con me?",
+						"translation": "Why are you angry with me?",
+						"focus": "ce l'hai",
+						"distractors": [
+							"ci l'hai",
+							"ce lo hai",
+							"la ci hai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-8",
+						"text": "Paola se l'è presa per una battuta.",
+						"translation": "Paola got offended over a joke.",
+						"focus": "presa",
+						"distractors": [
+							"preso",
+							"presi",
+							"prese"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "Altered nouns: -ino, -etto, -one, -accio (gattino, librone, tempaccio)",
+			"lesson": {
+				"id": "b1-suffixes",
+				"level": "b1",
+				"title": "Altered nouns: gattino, casetta, librone, tempaccio",
+				"summary": "Suffixes add size or feeling to a noun: -ino, -etto, -ello make it small or dear (gattino, casetta), -one makes it big (librone), -accio makes it bad (tempaccio, parolaccia). They keep the gender, except -one, which often turns a feminine noun masculine (la porta → il portone).",
+				"pattern": [
+					"small or dear: -ino, -etto, -ello: gatto → gattino, casa → casetta, sorella → sorellina",
+					"big: -one: libro → librone, porta → il portone · bad: -accio: tempo → tempaccio",
+					"false friends: il postino, il bottone, il mattone, la focaccia are words of their own"
+				],
+				"body": [
+					"Italian can add a suffix to a noun to say that the thing is small, big, dear or bad. The noun keeps its gender and number, and the ending agrees as usual: -ino, -ina, -ini, -ine. Small or affectionate: -ino (gatto → gattino, ragazzo → ragazzino, sorella → sorellina), -etto (casa → casetta, libro → libretto) and -ello (paese → paesello). Big: -one (libro → librone, naso → nasone). Bad or ugly: -accio (tempo → tempaccio, parola → parolaccia, a swear word). Nouns ending in -co and -go keep the hard sound with an h: amico → amichetto, lago → laghetto. The plural of -accia is -acce, without i: le parolacce, le ragazzacce.",
+					"With -one, many feminine nouns become masculine: la porta → il portone (the main door of a building), la donna → il donnone, la palla → il pallone (football). Some altered nouns have become words of their own with a new meaning: il tavolino (coffee table), il libretto (booklet, also the opera libretto), il telefonino (mobile phone). Others only look altered and have nothing to do with the base word: il postino (postman) is not a small posto, and il bottone, il mattone, il burrone, la focaccia and il tacchino are simply words. You cannot add any suffix to any noun: use the ones you have heard, and check the dictionary.",
+					"English has few suffixes like these (booklet, kitchenette), so English speakers tend to use piccolo and grande for everything; that is correct, but altered nouns sound much more natural in everyday speech, especially -ino and -etto. German speakers know -chen and -lein, which always make a noun neuter; in Italian the gender stays (la casa → la casetta), apart from the -one switch. Which suffix sounds most natural is partly regional: -ino and -etto are used everywhere, while -uccio (casuccia, tender or slightly pitying) is more typical of central and southern Italy."
+				],
+				"examples": [
+					{
+						"id": "b1-suffixes-1",
+						"text": "Abbiamo trovato un gattino in giardino.",
+						"translation": "We found a kitten in the garden.",
+						"focus": "gattino",
+						"distractors": [
+							"gattina",
+							"gattini",
+							"gatino"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-suffixes-2",
+						"text": "Che tempaccio oggi!",
+						"translation": "What awful weather today!",
+						"focus": "tempaccio",
+						"distractors": [
+							"tempaccia",
+							"tempoaccio",
+							"tempaccie"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-suffixes-3",
+						"text": "Mi ha regalato un librone di ricette.",
+						"translation": "He gave me a huge recipe book.",
+						"focus": "librone",
+						"distractors": [
+							"librona",
+							"libroone",
+							"libroni"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-suffixes-4",
+						"text": "Entrate dal portone principale.",
+						"translation": "Come in through the main door.",
+						"focus": "portone",
+						"distractors": [
+							"portona",
+							"portoni",
+							"portono"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-suffixes-5",
+						"text": "La mia sorellina ha sei anni.",
+						"translation": "My little sister is six.",
+						"focus": "sorellina",
+						"distractors": [
+							"sorellino",
+							"sorellini",
+							"sorelline"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-suffixes-6",
+						"text": "Non dire parolacce davanti ai bambini!",
+						"translation": "Don't swear in front of the children!",
+						"focus": "parolacce",
+						"distractors": [
+							"parolaccie",
+							"parolacci",
+							"parolaccia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-suffixes-7",
+						"text": "Abitano in una casetta in montagna.",
+						"translation": "They live in a little house in the mountains.",
+						"focus": "casetta",
+						"distractors": [
+							"casetto",
+							"casette",
+							"caseta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-suffixes-8",
+						"text": "Il postino passa alle dieci.",
+						"translation": "The postman comes at ten.",
+						"focus": "postino",
+						"distractors": [
+							"postina",
+							"postini",
+							"postetto"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "Connectors for opinions and arguments (comunque, invece, quindi, infatti, tuttavia, anzi)",
+			"lesson": {
+				"id": "b1-connectors-argument",
+				"level": "b1",
+				"title": "Connectors: comunque, invece, quindi, infatti, tuttavia, anzi",
+				"summary": "Connectors link ideas: quindi (so), invece (instead, whereas), tuttavia and però (however), comunque (anyway), anzi (on the contrary, or rather), siccome (since). Infatti confirms what was said (sure enough); it never corrects, as English in fact can.",
+				"pattern": [
+					"result: quindi, perciò, dunque · contrast: però, tuttavia, invece, mentre · anyway: comunque",
+					"confirmation: infatti (sure enough) · correction: anzi (on the contrary), in realtà",
+					"cause first: Siccome pioveva, siamo rimasti a casa. · opinion: secondo me, per me"
+				],
+				"body": [
+					"To build an argument you need words that show how ideas are related. For a consequence, use quindi, perciò or dunque (so, therefore): Il treno era in ritardo, quindi ho preso un taxi. For a contrast, use però (but, however; very common in speech), tuttavia (more formal) and invece (instead, on the other hand): Il progetto è interessante; tuttavia costa troppo. Pensavo di uscire; invece sono rimasto a casa. Mentre contrasts two facts: Io lavoro, mentre tu dormi. Comunque means anyway or in any case, often after a doubt: Non so se ti piacerà; comunque, provalo. For a cause that comes first in the sentence, use siccome (since, as), not perché: Siccome pioveva, siamo rimasti a casa.",
+					"Two connectors are traps. Infatti confirms what has just been said or expected, like indeed or sure enough: Aveva detto che avrebbe piovuto, e infatti è piovuto tutto il giorno. Anzi corrects or strengthens what came before, often after a negative: Non è antipatico, anzi, è molto gentile (on the contrary); Ci vediamo domani, anzi, stasera (or rather). To introduce an opinion, use secondo me or per me (in my opinion): Secondo me, hai ragione tu. To add a point, use inoltre (moreover); to weigh two sides, da un lato... dall'altro.",
+					"English speakers use infatti for in fact when they mean actually or on the contrary; that is anzi or in realtà: Non è caro, anzi (not infatti). They also translate eventually with eventualmente, which means if necessary; eventually is alla fine. German speakers translate also with allora everywhere; for a logical consequence Italian prefers quindi, and allora is more for well or then in conversation. A siccome clause comes first: Siccome ero stanco, sono andato a letto; for a cause at the end, use perché: Sono andato a letto perché ero stanco. Secondo me takes the pronoun me, never secondo io."
+				],
+				"examples": [
+					{
+						"id": "b1-connectors-argument-1",
+						"text": "Non è antipatico, anzi, è molto gentile.",
+						"translation": "He isn't unpleasant; on the contrary, he's very kind.",
+						"focus": "anzi",
+						"distractors": [
+							"tuttavia",
+							"eppure"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-2",
+						"text": "Aveva detto che avrebbe piovuto, e infatti è piovuto tutto il giorno.",
+						"translation": "He'd said it would rain, and sure enough it rained all day.",
+						"focus": "infatti",
+						"distractors": [
+							"invece",
+							"tuttavia"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-3",
+						"text": "Pensavo di uscire; invece sono rimasto a casa.",
+						"translation": "I was thinking of going out; instead I stayed at home.",
+						"focus": "invece",
+						"distractors": [
+							"infatti",
+							"quindi",
+							"inoltre"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-4",
+						"text": "Il treno era in ritardo, quindi ho preso un taxi.",
+						"translation": "The train was late, so I took a taxi.",
+						"focus": "quindi",
+						"distractors": [
+							"tuttavia",
+							"invece",
+							"anzi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-5",
+						"text": "Non so se ti piacerà; comunque, provalo.",
+						"translation": "I don't know if you'll like it; anyway, try it.",
+						"focus": "comunque",
+						"distractors": [
+							"infatti",
+							"inoltre"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-6",
+						"text": "Il progetto è interessante; tuttavia costa troppo.",
+						"translation": "The project is interesting; however, it costs too much.",
+						"focus": "tuttavia",
+						"distractors": [
+							"infatti",
+							"quindi",
+							"inoltre"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-7",
+						"text": "Siccome pioveva, siamo rimasti a casa.",
+						"translation": "Since it was raining, we stayed at home.",
+						"focus": "Siccome",
+						"distractors": [
+							"Quindi",
+							"Anzi",
+							"Invece"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-8",
+						"text": "Secondo me, hai ragione tu.",
+						"translation": "In my opinion, you're right.",
+						"focus": "Secondo me",
+						"distractors": [
+							"Secondo io",
+							"Secondo a me",
+							"Seconda me"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

@@ -308,3 +308,11 @@ Each checked that exactly one option is right by the text, that the question can
 wording stays at the text's level, the English meanings, and that no option gives the answer away by its form. The
 fixes were mostly distractors that were arguably right, words above the level, and right answers longer than the
 others. The drafts and the rounds' findings are kept with the project's files, not in git.
+
+The questions of the Japanese, Korean, Spanish, Portuguese, Russian, Lithuanian and Malay texts were written and
+reviewed the same way: a fresh pair of agent teachers per round (one teacher of the language as a foreign language,
+one native-speaking school teacher), then a single fresh teacher, until a round found nothing to fix (three or four
+rounds per language). Besides the findings above, these rounds caught options that did not fit the question's
+grammar (case after the question word in Russian and Lithuanian, a future question with present answers in Korean),
+wrong options that another chapter of the same story makes defensible, and questions that assumed a speaker's gender
+the text does not give.
