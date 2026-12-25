@@ -823,6 +823,26 @@ go run ./tools/romancepacks build --language fr --enwikt kaikki.org-dictionary-F
   --dewikt-de kaikki.org-dictionary-Deutsch.jsonl --enwikt-en kaikki.org-dictionary-English.jsonl   # the fill-in; optional
 ```
 
+## Italian
+
+Italian is being added as a study language, standard Italian taught (regional words and senses shown and labelled),
+with English or German meanings. Its Wiktionary packs (`it-words`, `it-forms`, `enwiktionary-it-en`,
+`dewiktionary-it-de`) are built by `server/tools/romancepacks` with `--language it` (settings in `lang_it.go`: table
+cells keep a written stress mark only on the last letter, as Italian spelling does, plus è, dà, sé and the other
+accented one-syllable words; verb tables name their auxiliary, avere or essere; the articulated prepositions such as
+dell' and nella are contractions); none is pinned yet. The frequency list `it-frequency` and the estimated levels
+`it-levels` come from `server/tools/ptfrequency --language it` (FrequencyWords, with the accents subtitles drop put
+back: perche is perché). Grammar: `it-grammar` and `it-grammar-de` ([Grammar lessons](Grammar-lessons)). Sources:
+`docs/sources.md`, "Italian".
+
+**Building them** (maintainers): label a pull request `romance-packs-it` (or run the `romance-packs` workflow by hand
+with the language `it`). It works as for French (above), with the extracts named on
+`https://kaikki.org/dictionary/Italian/` and `https://kaikki.org/dewiktionary/Italienisch/`. Locally, from `server/`:
+
+```sh
+go run ./tools/romancepacks build --language it --enwikt kaikki.org-dictionary-Italian.jsonl --dewikt kaikki.org-dictionary-Italienisch.jsonl --version kaikki-YYYY-MM-DD --out /tmp/it-packs
+```
+
 ## Lithuanian
 
 Lithuanian is a study language with English or German meanings (#206), with the same rules as Russian: one language
