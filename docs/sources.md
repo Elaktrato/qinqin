@@ -652,6 +652,16 @@ unverified facts marked unverified) must stay the same in both places.
   fill leaves out (slang and loan words, a wrong spelling, a word with a misleading dictionary entry); that is the
   project's choice, not a copy of the list. An AI model wrote it; it was **reviewed by agents acting as native-speaker
   teachers of Lithuanian in four rounds, not yet by a person** (`REVIEW.md`); errors are possible.
+- **English course (≈ A1–B1)** (`en-course`, type `course`; bundled): the course skeleton (a start section "Sounds and
+  spelling" that opens the sounds lessons of `en-grammar-de`, then ≈ A1–B1 units with themes and the grammar lessons),
+  the start section's notes and checks in English, German and Croatian and the reading texts of ≈ A1–B1 with their
+  German and Croatian translations, **written for qinqin by the project and released under CC BY-SA 4.0** (credit:
+  "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/en-course` with `LICENSE`,
+  `ATTRIBUTION.md` and `REVIEW.md`). The selection and order are qinqin's own, not taken from a textbook or a
+  published list. The pack contains **no level-list words**: each server fills the units from its installed
+  `en-levels` (estimated levels, CC BY-SA 4.0), the English topic labels and `en-frequency`. An AI model wrote it; it
+  was **reviewed by agents acting as teachers of British English to German- and Croatian-speaking adults, not yet by
+  a person** (`REVIEW.md`); errors are possible.
 - **Korean course (Hangul to intermediate)** (`ko-course`, type `course`; bundled, #209, K16): the course skeleton (a
   start section "Before the words" whose script lessons open the Hangul trainer: the basic vowels and consonants, the
   aspirated and tense consonants, the compound vowels, syllable blocks, final consonants, the main sound changes and
@@ -715,7 +725,7 @@ Licence checks done at the time of writing (2026-11-26), for sources that were l
 
 ## Starter sets (Starter mode, #214)
 
-`server/internal/starter/sets/starter-zh.json`, `starter-ja.json`, `starter-ru.json`, `starter-pt.json`, `starter-ms.json`, `starter-es.json`, `starter-ko.json`, `starter-lt.json` and `starter-de.json`
+`server/internal/starter/sets/starter-zh.json`, `starter-ja.json`, `starter-ru.json`, `starter-pt.json`, `starter-ms.json`, `starter-es.json`, `starter-ko.json`, `starter-lt.json`, `starter-de.json` and `starter-en.json`
 (embedded in the server) are short word lists for Starter mode: a written form, an optional
 reading, a one-word English gloss and the picture each word should have in an
 images pack. The Russian list (#724) also names each word's `ru-words` entry by its key and carries a German
@@ -746,11 +756,17 @@ form, which is the key of every German dictionary (`Katze`, `essen`; the noun Es
 an English and a Croatian review gloss (`glossHr`), because German is learnt here with English meanings
 (`enwiktionary-de-en`) or Croatian ones (`dewiktionary-hr`, `de-hr-ai`); its 161 words reuse the other lists' pictures
 for the same meanings, and every word has a meaning in both languages. A noun's card shows the first article of its
-dictionary's article line (der Hund; der/das Tee gives der). The **project wrote them**: the choice and order of words, the
+dictionary's article line (der Hund; der/das Tee gives der). The English list teaches British English (trousers,
+biscuit, autumn, mobile phone, railway station, fridge; never a word `en-words` marks `US`): it names each word's
+`en-words` entry by its key (`cat|noun`), writes the form the key gives and no reading (its front shows the word as
+written, never IPA), and carries an English review gloss with a German (`glossDe`) and a Croatian (`glossHr`) one,
+because English is learnt here with German meanings (`dewiktionary-en-de`) or Croatian ones (`enwiktionary-en-hr`,
+`en-hr-ai`), or English definitions (`enwiktionary-en-en`); its 163 words come from the German list's meanings and
+pictures, with the cup and the lorry added. The **project wrote them**: the choice and order of words, the
 glosses and the picture pairing. They copy no third-party text; the dictionary
 entries and the pictures they point at stay under their own licences (see
 "Pictures"), and each file's `license` is **CC BY-SA 4.0** (credit "qinqin contributors, CC BY-SA 4.0";
-the owner decided on 2026-11-26 against a CC0 exception, `LICENSING.md`). They hold 146 (Chinese), 145 (Japanese), 150 (Russian, #724), 151 (European Portuguese, #748), 158 (Malay, #210), 151 (Spanish, #207), 153 (Korean, #209), 148 (Lithuanian, #206) and 161 (German) words (#275; the owner's
+the owner decided on 2026-11-26 against a CC0 exception, `LICENSING.md`). They hold 146 (Chinese), 145 (Japanese), 150 (Russian, #724), 151 (European Portuguese, #748), 158 (Malay, #210), 151 (Spanish, #207), 153 (Korean, #209), 148 (Lithuanian, #206), 161 (German) and 163 (English) words (#275; the owner's
 target was about 150), each with the picture the server serves for it. They were
 **reviewed by agents acting as native-speaker teachers, not yet by a person**: two
 teacher agents per language and an adjudicator (for Malay and Lithuanian one teacher agent) read every word, its dictionary entry
@@ -758,7 +774,8 @@ and its picture (for Russian also the stress and both glosses, for Portuguese th
 reviewer agents the German glosses; for Lithuanian one teacher agent of Standard Lithuanian read words, accents,
 pictures and both glosses in two rounds; for Korean the first two rounds were played by the agent that built the set and
 the third by two independent agents, a Korean and a German teacher, without an adjudicator; for German two teacher
-agents, one for English-speaking and one for Croatian-speaking learners, and an adjudicator) (notes: `server/internal/starter/sets/REVIEW.md`); `humanReviewed` stays
+agents, one for English-speaking and one for Croatian-speaking learners, and an adjudicator; for English two teacher agents
+of British English, one for German-speaking and one for Croatian-speaking learners, and the builder as adjudicator) (notes: `server/internal/starter/sets/REVIEW.md`); `humanReviewed` stays
 `false` until the owner has read them, and each file's `attribution` says so. The Spanish list was chosen by one agent
 acting as a native-speaker teacher of the Spanish of Spain, then reviewed the same way (two teacher agents, one of them
 German-speaking, and an adjudicator); its `attribution` says so.
@@ -960,6 +977,13 @@ Wiktionary (Wiktionary contributors) and OpenMoji, as each file's `attribution` 
   `enwiktionary-lt-en` (or `lt-en-ai`, marked AI); the batches keep only the words and the answers. No picture hints.
   Reviewers: `lt-labeller`, two Lithuanian teacher agents and an adjudicator (`scripts/topics/reviewers.json`;
   `scripts/topics/lt/REVIEW.md`).
+- **English** (read 2026-12-25): the 3,514 words of A1–B1 of the `en-levels` placements
+  (`server/tools/englishpacks/levels-placements.tsv`, from FrequencyWords' English list, CC BY-SA 4.0; used only to
+  choose the words), each keyed by the `en-words` entry its form resolves to (`<word>|<part of speech>`; English
+  Wiktionary via kaikki.org, CC BY-SA 4.0), and labelled as whole words for a course of British English. The agents
+  read the English definitions of `enwiktionary-en-en`; the batches keep only the words and the answers. No picture
+  hints. Reviewers: `en-labeller`, two British teacher agents and an adjudicator (`scripts/topics/reviewers.json`;
+  `scripts/topics/en/REVIEW.md`).
 - **Korean** (#209, read 2026-12-23): the 11,613 beginner and intermediate entries of `ko-words` (the Basic Korean
   Dictionary's own learner levels, 한국어기초사전, NIKL, export of 2026-06-19, CC BY-SA 2.0 KR), each keyed by its
   entry key (`krdict:<id>`, `krdict:<id>/<written>` for a phrase, `krdict:<id>/<n>` past the 100-character key limit; homographs apart: 사과 the apple and the apology) and
@@ -2075,8 +2099,11 @@ English as a study language, British English taught (owner, 2026-12-24), with Ge
 definitions: the plan is `docs/superpowers/plans/2026-12-24-english-plan.md` (its §1 is the survey this section records).
 American words, spellings and pronunciations are shown and labelled, never taught as the norm. The Portuguese rules
 apply: one language pair per dictionary pack (en→en, en→de, en→hr), shared data in language-only `en-*` packs, every
-licence read again from the source's own page when the packs are built. The five packs are pinned on the
-`data-2026-12-24` release (english-packs run 51673283260, kaikki extracts of 2026-12-24).
+licence read again from the source's own page when the packs are built. The nine remote packs (`en-words`, `en-forms`,
+`enwiktionary-en-en`, `dewiktionary-en-de`, `enwiktionary-en-hr`, `en-frequency`, `en-hr-ai`, `en-sentences-tatoeba-de`,
+`en-sentences-tatoeba-hr`) are pinned on the `data-2026-12-25` release (english-packs runs 51777364842 and, for the
+three meaning packs, 51811891980; kaikki extracts of 2026-12-25); `en-levels` is committed
+(`server/tools/englishpacks/REVIEW-levels.md`).
 
 **Sources surveyed (2026-12-24)**
 
@@ -2101,6 +2128,9 @@ kept)
 | `enwiktionary-en-hr` | Croatian meanings from English Wiktionary's Croatian and Serbo-Croatian translation lines (Latin, not marked Serbian, Bosnian or ekavian, tone marks taken off) | CC BY-SA 4.0 | `server/tools/englishpacks` |
 | `en-frequency` | word frequency: FrequencyWords' counts added to each form's headword through `en-forms` (went: go), an American spelling's to its British headword (color: colour) | CC BY-SA 4.0 | `server/tools/englishpacks` |
 | `en-hr-ai` | **AI English–Croatian meanings**: Croatian meanings for frequent English words whose entries have no Croatian translation line, written by an AI model (Claude, Anthropic) from English Wiktionary's definitions and checked once by agents acting as teachers; not checked one by one | CC BY-SA 4.0 (made from Wiktionary's text, so under its licence) | the AI's answers, committed as `server/tools/englishpacks/ai-glosses.jsonl.gz`, for the entries of the build's `gaps.tsv` |
+| `en-levels` (committed in `plugins/data/en-levels`) | estimated A1–B2 word levels, not an official CEFR list: 6,046 words of `en-words` placed by agents acting as teachers of English as a foreign language (British English), each level reviewed once and ordered by `en-frequency` | CC BY-SA 4.0 | `go run ./tools/englishpacks levels` (`levels-placements.tsv`) |
+| `en-decks` (committed in `plugins/data/en-decks`) | ten theme decks of `en-words` entries by key: survival, numbers and time, family and people, food and drink, home and town, everyday verbs, describing words in pairs, British and American words, false friends for German and for Croatian speakers; titles and notes in English, German and Croatian; reviewed by agents acting as teachers of British English, not yet by a person (`REVIEW.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin; `go run ./tools/englishpacks decks` checks it against `en-words` |
+| `en-course` (committed in `plugins/data/en-course`) | the course ≈ A1–B1 with its sounds-and-spelling start; titles and notes in English, German and Croatian, text translations in German and Croatian; no level-list words (the server fills units from `en-levels`). Written by an AI model, reviewed by agents acting as teachers of British English, not yet by a person (`REVIEW.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin |
 | `en-sentences-tatoeba-de` | Tatoeba's English sentences with German translations, filed under `en-words` through `en-forms` | CC BY 2.0 FR (some CC0 1.0); the filing CC BY-SA 4.0 | `go run ./tools/tatoeba english` (the `english-packs` workflow) |
 | `en-sentences-tatoeba-hr` | Tatoeba's English sentences with Croatian translations, filed the same way | CC BY 2.0 FR (some CC0 1.0); the filing CC BY-SA 4.0 | `go run ./tools/tatoeba english` |
 | `en-grammar-de` (committed in `plugins/data/en-grammar-de`) | grammar: 113 lessons of British English explained in German, 7 sounds lessons with British IPA then ≈ A1–B2 (levels are estimates, qinqin's own selection). Written by an AI model, reviewed by agents acting as British teachers of English and native German speakers, not yet by a person (`REVIEW.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin; `node scripts/build-grammar-pack.mjs --pack en-de` |
@@ -3354,8 +3384,8 @@ the device keeps under the pack's licence and notice). Licence evidence checked 
 
 | Pack | Upstream | Licence | Pictures | Word mappings |
 |---|---|---|---|---|
-| `images-openmoji` | [OpenMoji](https://openmoji.org) 17.0.0, black-outline SVGs (`openmoji-svg-black.zip`, 3,702,558 bytes) | CC BY-SA 4.0 (README and `LICENSE.txt`) | 1,185 (2.1 MB of SVG) | 6,677 (zh 1,949, ja 1,318, ko 911, ms 533, de 496, lt 464, pt 405, es 394, ru 207) |
-| `images-mulberry` | [Mulberry Symbols](https://mulberrysymbols.org) v3.6.1 by Steve Lee (`mulberry-symbols.zip`, 52,347,398 bytes; 3,435 symbols) | CC BY-SA 4.0 (website and `LICENSE.txt`: "Copyright 2018-2026 Steve Lee ... Creative Commons Attribution-Share Alike License", link to `by-sa/4.0`), not 2.0 UK as an older note said | 782 (5.2 MB of SVG, in colour) | 3,437 (ja 1,159, ko 669, zh 370, lt 258, ms 216, de 215, es 198, pt 193, ru 159) |
+| `images-openmoji` | [OpenMoji](https://openmoji.org) 17.0.0, black-outline SVGs (`openmoji-svg-black.zip`, 3,702,558 bytes) | CC BY-SA 4.0 (README and `LICENSE.txt`) | 1,185 (2.1 MB of SVG) | 6,786 (zh 1,949, ja 1,318, ko 911, ms 533, de 496, lt 464, pt 405, es 394, ru 207, en 109) |
+| `images-mulberry` | [Mulberry Symbols](https://mulberrysymbols.org) v3.6.1 by Steve Lee (`mulberry-symbols.zip`, 52,347,398 bytes; 3,435 symbols) | CC BY-SA 4.0 (website and `LICENSE.txt`: "Copyright 2018-2026 Steve Lee ... Creative Commons Attribution-Share Alike License", link to `by-sa/4.0`), not 2.0 UK as an older note said | 782 (5.2 MB of SVG, in colour) | 3,491 (ja 1,159, ko 669, zh 370, lt 258, ms 216, de 215, es 198, pt 193, ru 159, en 54) |
 
 - **Credit** (shown on the Sources page and in each pack's `ATTRIBUTION.md`): OpenMoji's own wording, "All emojis
   designed by OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0"; Mulberry's, "Mulberry Symbols
@@ -3371,12 +3401,12 @@ the device keeps under the pack's licence and notice). Licence evidence checked 
   own pack directory with its licence text, is never `go:embed`ded (a Dockerfile test checks this), and is not part of
   the web build. Whether pictures inside an Android APK's assets would be more than a collection is unsettled (see
   the v0.8.0 data-sources audit); the APK's web assets carry none, it asks the server.
-- **The mapping** (`scripts/images/<pack>/map.tsv`, committed, 377 kB and 184 kB) is derived data: the Unicode CLDR
+- **The mapping** (`scripts/images/<pack>/map.tsv`, committed, 383 kB and 187 kB) is derived data: the Unicode CLDR
   emoji annotations of the study languages (CLDR 49.0.0, Copyright Unicode, Inc., [Unicode License v3](https://www.unicode.org/license.txt);
   the annotations' names and keywords), the English glosses of the bundled dictionaries, OpenMoji's English annotations
   and tags, and Mulberry's English symbol names; it is distributed with the packs under CC BY-SA 4.0 and carries the
   Unicode notice. `scripts/build-picture-map.mjs` makes it (rules in `scripts/picture-match.mjs`, tested); `manual.tsv`
-  holds the hand-checked and reviewed rows (3,988 OpenMoji and 1,994 Mulberry, most from the review below). Before the 2026-12-24 review below, only words an unambiguous match covers had a
+  holds the hand-checked and reviewed rows (4,097 OpenMoji and 2,050 Mulberry, most from the review below). Before the 2026-12-24 review below, only words an unambiguous match covers had a
   picture. The doubtful automatic rows of the Starter words, HSK 1-2 and ≈ N5-N4 (532) were reviewed by teacher
   agents (#274, `scripts/images/review/`, not yet by a person): 262 removed (`scripts/images/<pack>/removed.tsv`), 14
   changed to another OpenMoji picture (manual rows), 256 kept. For Chinese, Mulberry covers only words of the HSK 3.0 word list (a
@@ -3391,6 +3421,7 @@ the device keeps under the pack's licence and notice). Licence evidence checked 
   Mulberry rows.
   **German** likewise: the 161 Starter words by their written form (`Katze`, the key of every German dictionary), 107
   OpenMoji and 54 Mulberry rows (Messer's is the picture review's row).
+  **English** likewise: the 163 Starter words by their `en-words` key (`cat|noun`), 109 OpenMoji and 54 Mulberry rows.
   **The 2026-12-24 review and expansion** (`scripts/images/review/<lang>-check-NN.json` and `<lang>-expand-NN.json`,
   agents acting as two teachers and an adjudicator per language, `reviewers.json`; not yet by a person): every
   automatic Chinese and Japanese row no earlier batch had reviewed (4,961, Starter words aside) was checked, 1,134

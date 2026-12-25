@@ -2,6 +2,7 @@ package main
 
 import (
 	"encoding/json"
+	"fmt"
 	"io"
 	"os"
 	"path/filepath"
@@ -673,5 +674,103 @@ func TestAIMeanings(t *testing.T) {
 	}
 	if !strings.Contains(string(b), "\twell|noun\twell\tnoun\t1) A hole sunk into the ground to reach water. ¦ 2) A spring of water.\t") {
 		t.Errorf("gaps.tsv lacks well|noun with its numbered definitions:\n%s", b)
+	}
+}
+
+func TestLevels(t *testing.T) {
+	out := buildFixture(t)
+	place := filepath.Join(t.TempDir(), "placements.tsv")
+	if err := os.WriteFile(place, []byte("# test\nhouse\tA2\ngo\tA1\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	dir := t.TempDir()
+	if err := run([]string{"levels", "--frequency", filepath.Join(out, idFrequency), "--words", filepath.Join(out, idWords),
+		"--placements", place, "--version", "2026-12-25", "--out", dir}, io.Discard); err != nil {
+		t.Fatal(err)
+	}
+	b, err := os.ReadFile(filepath.Join(dir, idLevels, "levels.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(b), `"go"`) || !strings.Contains(string(b), `"house"`) {
+		t.Errorf("levels.json lacks go or house: %s", b)
+	}
+	if err := os.WriteFile(place, []byte("zorblefluxes\tB1\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := run([]string{"levels", "--frequency", filepath.Join(out, idFrequency), "--words", filepath.Join(out, idWords),
+		"--placements", place, "--version", "2026-12-25", "--out", dir}, io.Discard); err == nil {
+		t.Error("a placement naming no en-words word was accepted")
+	}
+}
+
+// TestCapSenses: a long first page keeps its first meanings, and the first meaning of a later page (flat, an
+// apartment) stays in place of its last ones; one page is cut as it comes.
+func TestCapSenses(t *testing.T) {
+	var senses [][]string
+	var pages []int
+	for i := range maxSenses + 5 {
+		senses = append(senses, []string{fmt.Sprint("level ", i)})
+		pages = append(pages, 0)
+	}
+	senses = append(senses, []string{"apartment"}, []string{"rooms"})
+	pages = append(pages, 1, 1)
+	st := &meaningStats{dropped: map[string]int{}}
+	got := capSenses(senses, pages, st)
+	if len(got) != maxSenses || got[0][0] != "level 0" || got[maxSenses-2][0] != fmt.Sprint("level ", maxSenses-2) || got[maxSenses-1][0] != "apartment" {
+		t.Errorf("capSenses kept %v", got)
+	}
+	if st.cut != 7 {
+		t.Errorf("cut = %d, want 7", st.cut)
+	}
+	if got := capSenses(senses, nil, &meaningStats{}); len(got) != maxSenses || got[maxSenses-1][0] != fmt.Sprint("level ", maxSenses-1) {
+		t.Errorf("one page: kept %v", got)
+	}
+	// three pages: the second page's first meaning sits just inside the cap, the third's past it; both stay
+	var three [][]string
+	var threePages []int
+	for i := range 31 {
+		three = append(three, []string{fmt.Sprint("p0-", i)})
+		threePages = append(threePages, 0)
+	}
+	for i := range 9 {
+		three = append(three, []string{fmt.Sprint("p1-", i)})
+		threePages = append(threePages, 1)
+	}
+	for i := range 3 {
+		three = append(three, []string{fmt.Sprint("p2-", i)})
+		threePages = append(threePages, 2)
+	}
+	got = capSenses(three, threePages, &meaningStats{})
+	has := func(s string) bool { return slices.ContainsFunc(got, func(g []string) bool { return g[0] == s }) }
+	if len(got) != maxSenses || !has("p1-0") || !has("p2-0") || got[0][0] != "p0-0" || got[len(got)-1][0] != "p2-0" {
+		t.Errorf("three pages: kept %v", got)
+	}
+	if got := capSenses(senses[:3], pages[:3], &meaningStats{}); len(got) != 3 {
+		t.Errorf("short list cut to %v", got)
+	}
+}
+
+// TestDecks: the decks check accepts entries keyed by en-words entries with their written word, and refuses a key
+// en-words lacks and a form that is not the entry's word.
+func TestDecks(t *testing.T) {
+	out := buildFixture(t)
+	words := filepath.Join(out, idWords)
+	decks := filepath.Join(t.TempDir(), "decks.json")
+	write := func(entries string) {
+		t.Helper()
+		if err := os.WriteFile(decks, []byte(`{"version":1,"language":"en","decks":[{"id":"home","entries":[`+entries+`]}]}`), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write(`{"key":"house|noun","form":"house"}`)
+	if err := run([]string{"decks", "--words", words, "--decks", decks}, io.Discard); err != nil {
+		t.Errorf("a deck of en-words entries: %v", err)
+	}
+	for _, bad := range []string{`{"key":"zorblefluxes|noun","form":"zorblefluxes"}`, `{"key":"house|noun","form":"houses"}`} {
+		write(bad)
+		if err := run([]string{"decks", "--words", words, "--decks", decks}, io.Discard); err == nil {
+			t.Errorf("%s was accepted", bad)
+		}
 	}
 }

@@ -183,7 +183,7 @@ export function jaTargets(levels, jmdict, picture, levelNames) {
  * is not given per sense.
  */
 export function senseRows(language) {
-	return !['ru', 'de', 'pt', 'es', 'ms', 'ko', 'lt'].includes(language);
+	return !['ru', 'de', 'pt', 'es', 'ms', 'ko', 'lt', 'en'].includes(language);
 }
 
 const stressOf = (w) => w.readings?.find((r) => r.type === 'stress')?.value ?? w.written;
@@ -575,6 +575,34 @@ export function ltTargets(placements, senses, levelNames) {
 	for (const line of placements.split('\n')) {
 		if (line === '' || line.startsWith('#')) continue;
 		const [word, , key, level] = line.split('\t');
+		if (!byLevel.has(level) || !key || seen.has(key)) continue;
+		seen.add(key);
+		byLevel.get(level).push({ word, key });
+	}
+	return [...byLevel.values()].flat().map(({ word, key }) => ({
+		key,
+		form: word,
+		pos: key.split('|')[1] ?? '',
+		senses: (senses.get(key) ?? []).slice(0, 4).map((g, i) => ({ n: i + 1, glosses: [g] })),
+		picture: []
+	}));
+}
+
+/**
+ * The English words to label: the A1-B1 words of the en-levels placements (`<word>\t<level>` lines, in level then
+ * file order), each keyed by the en-words entry its form resolves to: the first entry of the dictionary with that
+ * written form (en-words writes a word's main part of speech first, and the level import picks that entry), with its
+ * first four meanings from `senses` (key -> meaning strings). A form no entry writes is left out.
+ */
+export function enTargets(placements, entries, senses, levelNames) {
+	const keyOf = new Map();
+	for (const e of entries) if (!keyOf.has(e.written)) keyOf.set(e.written, e.key);
+	const byLevel = new Map(levelNames.map((l) => [l, []]));
+	const seen = new Set();
+	for (const line of placements.split('\n')) {
+		if (line === '' || line.startsWith('#')) continue;
+		const [word, level] = line.split('\t');
+		const key = keyOf.get(word);
 		if (!byLevel.has(level) || !key || seen.has(key)) continue;
 		seen.add(key);
 		byLevel.get(level).push({ word, key });

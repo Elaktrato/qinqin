@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "courses/pack",
- "note": "The course pack's data file course.json (format course-json, #221): which files a server accepts (`error` null) and, for a refused one, a substring of the message. The pack holds only the project's own content; no level-list words: a unit's `words` (words the course chose itself, as a written form or `form|reading`, at most 40, or an object `{word, key, meaning}` naming the dictionary entry key that picks the entry and the meaning to show by explanation language) are only for a section without a level. `kind` is `base` (the default) or `special`, a specialised course beside the base course, which has no `levels` and no levelled section; `about` is its one line, a title in the interface languages; `mark` a short word in the course's language (at most 24 bytes) its card shows while it has no picture. Go: server/internal/courses/pack_contract_test.go.",
+ "note": "The course pack's data file course.json (format course-json, #221): which files a server accepts (`error` null) and, for a refused one, a substring of the message. The pack holds only the project's own content; no level-list words: a unit's `words` (words the course chose itself, as a written form or `form|reading`, at most 40, or an object `{word, key, meaning}` naming the dictionary entry key that picks the entry and the meaning to show by explanation language) are only for a section without a level. `kind` is `base` (the default) or `special`, a specialised course beside the base course, which has no `levels` and no levelled section; `about` is its one line, a title in the interface languages; `mark` a short word in the course's language (at most 24 bytes) its card shows while it has no picture. Go: server/internal/courses/pack_contract_test.go. An English course (language `en`, contract 322) translates its texts, examples and sentences to build into other languages only: such a translation has no `en` and at least one other language.",
  "cases": [
   {
    "name": "a valid course",
@@ -5361,6 +5361,378 @@
     ]
    },
    "error": "grammarLanguages"
+  },
+  {
+   "name": "an English course translates its texts, examples and sentences into other languages, not into English",
+   "course": {
+    "version": 1,
+    "language": "en",
+    "title": {
+     "en": "English"
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Start"
+      },
+      "units": [
+       {
+        "id": "hello",
+        "title": {
+         "en": "Hello",
+         "de": "Hallo"
+        },
+        "test": false,
+        "text": {
+         "title": "Hello",
+         "body": "Hello! How are you?",
+         "translation": {
+          "de": "Hallo! Wie geht es dir?",
+          "hr": "Bok! Kako si?"
+         }
+        },
+        "notes": [
+         {
+          "id": "hi",
+          "title": {
+           "en": "Saying hello"
+          },
+          "pages": [
+           {
+            "body": {
+             "en": "Say hello.",
+             "de": "Sag hallo."
+            },
+            "examples": [
+             {
+              "text": "Hello!",
+              "reading": "",
+              "translation": {
+               "de": "Hallo!"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "build": [
+         {
+          "tiles": [
+           "How",
+           "are",
+           "you?"
+          ],
+          "translation": {
+           "hr": "Kako si?"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "error": null
+  },
+  {
+   "name": "an English course's text translation has no English",
+   "course": {
+    "version": 1,
+    "language": "en",
+    "title": {
+     "en": "English"
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Start"
+      },
+      "units": [
+       {
+        "id": "hello",
+        "title": {
+         "en": "Hello",
+         "de": "Hallo"
+        },
+        "test": false,
+        "text": {
+         "title": "Hello",
+         "body": "Hello! How are you?",
+         "translation": {
+          "en": "Hello! How are you?",
+          "de": "Hallo! Wie geht es dir?"
+         }
+        },
+        "notes": [
+         {
+          "id": "hi",
+          "title": {
+           "en": "Saying hello"
+          },
+          "pages": [
+           {
+            "body": {
+             "en": "Say hello.",
+             "de": "Sag hallo."
+            },
+            "examples": [
+             {
+              "text": "Hello!",
+              "reading": "",
+              "translation": {
+               "de": "Hallo!"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "build": [
+         {
+          "tiles": [
+           "How",
+           "are",
+           "you?"
+          ],
+          "translation": {
+           "hr": "Kako si?"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "error": "not into English"
+  },
+  {
+   "name": "an English course's text translation has no regional English either (en-GB)",
+   "course": {
+    "version": 1,
+    "language": "en",
+    "title": {
+     "en": "English"
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Start"
+      },
+      "units": [
+       {
+        "id": "hello",
+        "title": {
+         "en": "Hello",
+         "de": "Hallo"
+        },
+        "test": false,
+        "text": {
+         "title": "Hello",
+         "body": "Hello! How are you?",
+         "translation": {
+          "de": "Hallo! Wie geht es dir?",
+          "en-GB": "Hello! How are you?"
+         }
+        },
+        "notes": [
+         {
+          "id": "hi",
+          "title": {
+           "en": "Saying hello"
+          },
+          "pages": [
+           {
+            "body": {
+             "en": "Say hello.",
+             "de": "Sag hallo."
+            },
+            "examples": [
+             {
+              "text": "Hello!",
+              "reading": "",
+              "translation": {
+               "de": "Hallo!"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "build": [
+         {
+          "tiles": [
+           "How",
+           "are",
+           "you?"
+          ],
+          "translation": {
+           "hr": "Kako si?"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "error": "not into English"
+  },
+  {
+   "name": "an English course's example translation has no English",
+   "course": {
+    "version": 1,
+    "language": "en",
+    "title": {
+     "en": "English"
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Start"
+      },
+      "units": [
+       {
+        "id": "hello",
+        "title": {
+         "en": "Hello",
+         "de": "Hallo"
+        },
+        "test": false,
+        "text": {
+         "title": "Hello",
+         "body": "Hello! How are you?",
+         "translation": {
+          "de": "Hallo! Wie geht es dir?"
+         }
+        },
+        "notes": [
+         {
+          "id": "hi",
+          "title": {
+           "en": "Saying hello"
+          },
+          "pages": [
+           {
+            "body": {
+             "en": "Say hello.",
+             "de": "Sag hallo."
+            },
+            "examples": [
+             {
+              "text": "Hello!",
+              "reading": "",
+              "translation": {
+               "en": "Hello!",
+               "de": "Hallo!"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "build": [
+         {
+          "tiles": [
+           "How",
+           "are",
+           "you?"
+          ],
+          "translation": {
+           "hr": "Kako si?"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "error": "not into English"
+  },
+  {
+   "name": "an English course's sentence to build needs a translation",
+   "course": {
+    "version": 1,
+    "language": "en",
+    "title": {
+     "en": "English"
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Start"
+      },
+      "units": [
+       {
+        "id": "hello",
+        "title": {
+         "en": "Hello",
+         "de": "Hallo"
+        },
+        "test": false,
+        "text": {
+         "title": "Hello",
+         "body": "Hello! How are you?",
+         "translation": {
+          "de": "Hallo! Wie geht es dir?"
+         }
+        },
+        "notes": [
+         {
+          "id": "hi",
+          "title": {
+           "en": "Saying hello"
+          },
+          "pages": [
+           {
+            "body": {
+             "en": "Say hello.",
+             "de": "Sag hallo."
+            },
+            "examples": [
+             {
+              "text": "Hello!",
+              "reading": "",
+              "translation": {
+               "de": "Hallo!"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "build": [
+         {
+          "tiles": [
+           "How",
+           "are",
+           "you?"
+          ],
+          "translation": {}
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "error": "no translation"
   }
  ]
 }

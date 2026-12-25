@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"unicode"
@@ -61,6 +62,11 @@ var bundledCourseList = []bundledCourse{
 	// Hangul trainer, and each level section holds two levels of ko-grammar.
 	{id: "ko-course", language: "ko", grammarPack: "ko-grammar", wordScheme: "ko-levels", written: []string{"beginner", "intermediate"},
 		languages: []string{"en", "de"}, grammarLevels: 2},
+	// British English: titles and notes in English, German and Croatian; its texts and examples translated into German
+	// and Croatian only (an English course has no English translation); the start section opens en-grammar-de's sounds
+	// lessons, and every unit of ≈ A1–B1 has a reading text.
+	{id: "en-course", language: "en", grammarPack: "en-grammar-de", wordScheme: "en-levels", written: []string{"a1", "a2", "b1"},
+		languages: []string{"en", "de", "hr"}, latin: true},
 }
 
 // TestBundledCourses checks the shipped course packs without a database: each loads and passes the import check, is
@@ -140,7 +146,7 @@ func TestBundledCourses(t *testing.T) {
 							t.Errorf("unit %s: %s is not in %s levels 1–%d", u.ID, ch, b.charScheme, b.charLevels)
 						}
 					}
-					hasText := u.Text != nil && u.Text.Translation["en"] != ""
+					hasText := u.Text != nil && (u.Text.Translation["en"] != "" || c.Language == "en" && len(u.Text.Translation) > 0)
 					if b.charScheme == "" && len(u.Characters) > 0 {
 						t.Errorf("unit %s: characters in a course without a character list", u.ID)
 					}
@@ -222,13 +228,25 @@ func untranslated(c *courses.Course, languages []string) []string {
 			}
 		}
 	}
+	// an English course translates its texts and examples into the other languages only
+	lines := languages
+	if c.Language == "en" {
+		lines = slices.DeleteFunc(slices.Clone(languages), func(l string) bool { return l == "en" })
+	}
+	needLine := func(where string, t courses.Title) {
+		for _, l := range lines {
+			if t[l] == "" {
+				out = append(out, where+" ("+l+")")
+			}
+		}
+	}
 	need("course title", c.Title)
 	for _, s := range c.Sections {
 		need("section "+s.ID, s.Title)
 		for _, u := range s.Units {
 			need("unit "+u.ID, u.Title)
 			if u.Text != nil {
-				need("unit "+u.ID+" text", u.Text.Translation)
+				needLine("unit "+u.ID+" text", u.Text.Translation)
 			}
 			for _, n := range u.Notes {
 				w := "unit " + u.ID + " note " + n.ID
@@ -236,7 +254,7 @@ func untranslated(c *courses.Course, languages []string) []string {
 				for _, p := range n.Pages {
 					need(w+" page", p.Body)
 					for _, e := range p.Examples {
-						need(w+" example "+e.Text, e.Translation)
+						needLine(w+" example "+e.Text, e.Translation)
 					}
 				}
 				for _, ch := range n.Checks {

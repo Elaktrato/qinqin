@@ -1,0 +1,11 @@
+{
+  "id": "en-words",
+  "name": "English words (Wiktionary)",
+  "version": "kaikki-2026-12-25+qinqin@76f60135b",
+  "type": "dictionary",
+  "language": "en",
+  "license": "CC BY-SA 4.0",
+  "attribution": "English Wiktionary contributors (https://en.wiktionary.org), via kaikki.org's wiktextract extract (https://kaikki.org)",
+  "notice": "English words with their part of speech, British IPA (Received Pronunciation) and, where it differs, American IPA (a word Wiktionary gives only an American IPA has only that), and labels for American words and spellings, from [English Wiktionary](https://en.wiktionary.org) via [kaikki.org](https://kaikki.org), shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). This pack holds no meanings: the meaning packs of one language each (enwiktionary-en-en, dewiktionary-en-de, enwiktionary-en-hr) add them. qinqin teaches British English: it made the British spelling the headword where Wiktionary keeps the meanings on the American one (colour, not color), marked words used only in North America, and left out the names of people, rare names, old words and old meanings. This was done automatically and may contain errors.",
+  "format": "json"
+}

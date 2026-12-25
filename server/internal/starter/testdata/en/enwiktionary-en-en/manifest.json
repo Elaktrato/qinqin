@@ -1,0 +1,12 @@
+{
+  "id": "enwiktionary-en-en",
+  "name": "Wiktionary English–English",
+  "version": "kaikki-2026-12-25+qinqin@0cd7b06cf",
+  "type": "dictionary",
+  "language": "en",
+  "rudeLabels": true,
+  "license": "CC BY-SA 4.0",
+  "attribution": "English Wiktionary contributors (https://en.wiktionary.org), via kaikki.org's wiktextract extract (https://kaikki.org)",
+  "notice": "English definitions of English words from [English Wiktionary](https://en.wiktionary.org) via [kaikki.org](https://kaikki.org), shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), for learners who read English explanations. Old and rare meanings are left out, and a British spelling's meanings drop the labels that only say where the American spelling is used (\"(US)\"); a definition over 300 characters is shortened to its first sentences or clauses, and a word keeps at most 32 meanings; otherwise the text is Wiktionary's, except for the teacher review's fixes listed in the build report. They attach to the words of en-words (install it first); the words' IPA and labels come from there. A US spelling gets one line naming its British headword, written by qinqin.",
+  "format": "glosses-json"
+}
