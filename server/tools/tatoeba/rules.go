@@ -140,6 +140,14 @@ type FiledRules struct {
 	// standard word has it too (French: a is avoir's, not the regional
 	// pronoun a; connais is connaître's, not connaitre's).
 	StandardFirst bool `json:"standardFirst,omitempty"`
+	// RareLemmas maps a rare lemma to the common one whose forms it shares:
+	// a form of both is the common one's (French saurer → savoir: saura,
+	// saurais; verrer → voir).
+	RareLemmas map[string]string `json:"rareLemmas,omitempty"`
+	// VerbHeadwordFirst: a form that is a verb's own headword (an infinitive:
+	// dire, voir) is the verb's, not a noun or adverb written alike, unless
+	// preferReadings names another part of speech for it.
+	VerbHeadwordFirst bool `json:"verbHeadwordFirst,omitempty"`
 	// PreferReadings: a word written so (lower case) that still has several
 	// readings is filed under the one of the part of speech named, when it
 	// has one (Spanish más: the adverb, not the conjunction of mathematics;
@@ -210,6 +218,11 @@ func (r *FiledRules) check(name string) error {
 		return fmt.Errorf("%s: reviewWords must be at least 1", name)
 	case len(r.Packs) == 0:
 		return fmt.Errorf("%s: no packs", name)
+	}
+	for rare, common := range r.RareLemmas {
+		if rare == "" || common == "" || rare == common {
+			return fmt.Errorf("%s: rareLemmas %q: %q: need two different lemmas", name, rare, common)
+		}
 	}
 	for w, lemma := range r.PreferLemmas {
 		if w == "" || lemma == "" || w != strings.ToLower(w) || w == lemma {

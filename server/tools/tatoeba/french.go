@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"io"
+	"slices"
 	"strings"
 	"text/template"
 	"unicode"
@@ -77,14 +78,16 @@ func joinPieces(toks []wordToken, l *filedLang, words *wordIndex) []wordToken {
 			continue
 		}
 		first := true
-		for _, p := range strings.FieldsFunc(t.text, func(r rune) bool { return r == '-' || r == '\u2011' }) {
+		pieces := strings.FieldsFunc(t.text, func(r rune) bool { return r == '-' || r == '\u2011' })
+		beforePronoun := slices.ContainsFunc(pieces[min(1, len(pieces)):], func(p string) bool { return hyphenPronouns[strings.ToLower(p)] })
+		for _, p := range pieces {
 			if p == "t" || p == "T" {
 				continue
 			}
 			r, _ := utf8.DecodeRuneInString(p)
 			pt := wordToken{text: p, key: lemmaforms.Key(l.code, p), capital: unicode.IsUpper(r), letters: t.letters}
 			if first {
-				pt.initial, pt.start, pt.pause = t.initial, t.start, t.pause
+				pt.initial, pt.start, pt.pause, pt.verbFirst = t.initial, t.start, t.pause, beforePronoun
 				first = false
 			}
 			out = append(out, pt)
@@ -121,6 +124,15 @@ var frAttributionEdits = []string{
 var frAttributionText = strings.NewReplacer(frAttributionEdits...).Replace(itAttributionText)
 
 var frAttributionTemplate = template.Must(template.New("attribution").Parse(frAttributionText))
+
+// hyphenPronouns are the pronouns a hyphen joins to a verb before them
+// (laisse-moi, avez-vous, va-t'en), as in tools/ptfrequency/hyphen.go: the
+// first piece before one is a verb when it can be (verbFirst).
+var hyphenPronouns = map[string]bool{
+	"je": true, "tu": true, "il": true, "elle": true, "on": true, "nous": true, "vous": true, "ils": true, "elles": true,
+	"le": true, "la": true, "les": true, "lui": true, "leur": true, "moi": true, "toi": true, "y": true, "en": true,
+	"ce": true, "te": true, "t'": true, "m'": true,
+}
 
 // loadJoinedForms reads the keys of the forms written with a hyphen or an
 // apostrophe from the form index (grands-mères, quelqu'une), which joinPieces
