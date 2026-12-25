@@ -21,8 +21,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   packs.
 - **Italian grammar lessons.** An Italian workspace gets 100 grammar lessons explained in English: nine on sounds
   and spelling (with IPA: open and closed e and o, double consonants), then ≈ A1 to B1, from articles and the present
-  tense to the passato prossimo, pronouns, the congiuntivo and if clauses, each with fill-the-gap and word-order
-  practice. Standard Italian is taught; regional forms are named as regional. Written for qinqin by an AI model and
+  tense to the passato prossimo, pronouns, the congiuntivo and if clauses, each with fill-the-gap practice and, where
+  the word order is fixed, word-order practice. Standard Italian is taught; regional forms are named as regional. Written for qinqin by an AI model and
   reviewed by agents acting as native teachers; no person has reviewed them yet.
 - **English dictionary packs.** English can be installed as a study language with about 90,000 words: British spelling
   and Received Pronunciation IPA, American words and spellings labelled ("American spelling · in Britain: colour")
