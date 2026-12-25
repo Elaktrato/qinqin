@@ -423,6 +423,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Simple German news.** nachrichtenleicht.de (Deutschlandfunk's news in simple German, about A2) is a suggested feed
   in the Reader.
 - Study all says so when the selected Chinese words are single characters, which have fewer exercises.
+- **Korean practice exams.** Korean workspaces get Practice → Practice exams in the style of the reading part of
+  TOPIK I (`ko-exam-topik1`, 640 questions, about sixteen full exams, 60 minutes): what a text is about, words and forms
+  for a gap, notices, matching content, the writer's main idea, sentences to put in order, a sentence to place, and
+  texts with two questions, choices marked ①–④. TOPIK has levels instead of a pass mark, so the report shows the
+  level the reading score reaches (level 1 from 40 of 100, level 2 from 70). Written for qinqin and checked by
+  reviewers who solved every question blind; not yet reviewed by a native speaker.
 - **HSK practice exams.** Chinese workspaces get Practice → Practice exams in the style of the new HSK, starting with
   HSK 3 (`zh-exam-hsk3`, 561 questions): matching replies, words for the gaps, short texts with
   three choices, and characters typed from pinyin; and HSK 4 (`zh-exam-hsk4`, 494 questions, reading only), which

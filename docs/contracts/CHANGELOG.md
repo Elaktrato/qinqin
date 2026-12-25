@@ -5,6 +5,16 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## TOPIK-style practice exams (contract 314)
+
+- **`exam-packs/README.md`**: a fourth scoring, `topik`: a paper of reading types only, scored right ÷ questions × 100
+  and read as the TOPIK level the score reaches (TOPIK I: level 1 from 40, level 2 from 70; TOPIK II: level 3 from 40,
+  4 from 50, 5 from 64, 6 from 77; the real marks scaled to the reading points). Eight new reading types for the
+  Korean papers: `topic`, `blank` (one gap), `similar-meaning` (one underline), `main-idea`, `sentence-sequence`,
+  `insert-sentence`, `headline` (texts with questions) and `cloze-long` (numbered blanks). The pack list and the `exam`
+  event carry `"scoring": "topik"`; a TOPIK paper marks its choices ①–④. **`exam-packs/items.json`**: cases for the
+  new types. First pack: `ko-exam-topik1`.
+
 ## German practice exams: CEFR scoring and notices to match (contract 313)
 
 - **`exam-packs/README.md`**: a paper's `scoring` may be **`cefr`** (vocabulary, grammar and reading, each section

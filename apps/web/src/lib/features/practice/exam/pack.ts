@@ -4,12 +4,15 @@
 export const SECTIONS = ['vocab', 'grammar', 'reading', 'writing'] as const;
 export type Section = (typeof SECTIONS)[number];
 
-/** How a report scores an exam of the paper: as the JLPT (two parts on 0–60), as the HSK (sections on 0–100) or as a
- * CEFR exam (vocabulary, grammar and reading, each on 0–100). */
-export type Scoring = 'jlpt' | 'hsk' | 'cefr';
+/**
+ * How a report scores an exam of the paper: as the JLPT (two parts on 0–60), as the HSK (sections on 0–100), as a CEFR
+ * exam (vocabulary, grammar and reading, each on 0–100) or as the TOPIK (reading on 0–100, read as the TOPIK level
+ * reached).
+ */
+export type Scoring = 'jlpt' | 'hsk' | 'cefr' | 'topik';
 
 /** scoringOf reads a pack's or an event's scoring: an absent or unknown one is the JLPT's. */
-export const scoringOf = (v: unknown): Scoring => (v === 'hsk' || v === 'cefr' ? v : 'jlpt');
+export const scoringOf = (v: unknown): Scoring => (v === 'hsk' || v === 'cefr' || v === 'topik' ? v : 'jlpt');
 
 /** What a question tests: a dictionary word or a grammar lesson ("ja-grammar:n1-…"). */
 export interface ExamTests {
