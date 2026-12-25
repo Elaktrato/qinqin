@@ -191,7 +191,7 @@
 				"body": [
 					"Der subjonctif ist der Modus eines Satzes, der nicht als Tatsache hingestellt, sondern durch eine Notwendigkeit, einen Willen oder ein Gefühl gesehen wird. Die erste Gruppe ist die Notwendigkeit: il faut que, il est nécessaire que, il est important que, il vaut mieux que. Il faut que je parte heißt ich muss gehen, gesagt von einer bestimmten Person; für eine allgemeine Regel nimmt das Französische den Infinitiv: il faut partir, man muss gehen, wir müssen los. Die zweite Gruppe ist der Wille: vouloir, souhaiter, aimer (j'aimerais que), préférer, demander, exiger, accepter, refuser, attendre que. Je voudrais que tu m'aides; le directeur exige que tout soit prêt lundi.",
 					"Die dritte Gruppe sind Gefühle, ganz gleich welche: être content, heureux, ravi, triste, désolé, surpris que; avoir peur que; regretter que; c'est dommage que; ça m'étonne que. Je suis désolé que tu sois malade. Die Tatsache kann völlig real sein (du bist krank), aber sie wird durch die Reaktion des Sprechers dargestellt, und das genügt. Nach avoir peur que und craindre que setzt sorgfältiges Schriftfranzösisch ein ne, das nichts verneint: j'ai peur qu'il ne pleuve. Du musst es nur erkennen; gesprochen fällt es weg.",
-					"Der subjonctif braucht zwei verschiedene Subjekte. Ist die Person, die will oder fühlt, dieselbe wie die, die handelt, nimmt das Französische den Infinitiv: je veux partir (nie je veux que je parte), je suis content d'être ici, j'ai peur de me tromper, je regrette de ne pas être venu. Ausdrücke des Gefühls haben de vor dem Infinitiv (content de, avoir peur de, regretter de), so wie das Deutsche zu hat (froh, hier zu sein); vouloir, aimer, préférer und souhaiter haben den bloßen Infinitiv, wie ich will gehen. Vorsicht bei espérer: Danach steht der Indikativ, meist das Futur: j'espère que tu viendras, j'espère qu'il fera beau.",
+					"Der subjonctif braucht zwei verschiedene Subjekte. Ist die Person, die will oder fühlt, dieselbe wie die, die handelt, nimmt das Französische den Infinitiv: je veux partir (nie je veux que je parte), je suis content d'être ici, j'ai peur de me tromper, je regrette de ne pas être venu. Ausdrücke des Gefühls haben de vor dem Infinitiv (content de, avoir peur de, regretter de), so wie das Deutsche zu hat (froh, hier zu sein); vouloir, aimer, préférer und souhaiter haben den bloßen Infinitiv, wie im Deutschen ich will gehen. Vorsicht bei espérer: Danach steht der Indikativ, meist das Futur: j'espère que tu viendras, j'espère qu'il fera beau.",
 					"Das Deutsche hat hier denselben Satzbau: ich will, dass du kommst, ich möchte, dass du mir hilfst. Der Nebensatz mit que ist also die richtige Idee, nur das Verb muss in den subjonctif: je veux que tu viennes, nicht je veux que tu viens. Deutschsprachige übertragen den Indikativ aus dem dass-Satz und schreiben je suis content que tu es là; richtig ist que tu sois là. Der umgekehrte Fehler kommt bei espérer: ich hoffe, dass klingt wie ein Wunsch, aber j'espère que verlangt den Indikativ. Der häufigste Fehler aller Lernenden ist, den subjonctif nach il faut que zu vergessen, das jeder Franzose viele Male am Tag benutzt."
 				],
 				"examples": [
@@ -2295,7 +2295,7 @@
 					{
 						"id": "b1-relative-lequel-5",
 						"text": "La conférence à laquelle j'ai assisté était passionnante.",
-						"translation": "Die Konferenz, die ich besucht habe, war spannend.",
+						"translation": "Der Vortrag, den ich gehört habe, war spannend.",
 						"focus": "à laquelle",
 						"distractors": [
 							"auquelle",
