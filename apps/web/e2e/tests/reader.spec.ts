@@ -102,6 +102,45 @@ test.describe('on a phone', () => {
 		await expect(bar).toBeHidden();
 	});
 
+	test('Explain this sentence: from the selection bar, then saved for the lookup', async ({ page, learner }) => {
+		// The server's fake AI provider answers with the learner's own (fake) key.
+		await learner.api.call('PUT', '/api/ai/keys/anthropic', { key: 'sk-fake-good-key-e2e02' });
+		const bookId = await addBook(learner, 'ja', '水の本', ['私は水を飲みます。学校に行きます。']);
+		await page.goto(`/reader/book/${bookId}/0`);
+		const paragraph = page.getByText('私は水を飲みます。学校に行きます。');
+		await expect(paragraph).toBeVisible();
+		await page.getByRole('heading', { name: 'Chapter 1' }).tap();
+		await paragraph.evaluate((el) => {
+			const node = document.createTreeWalker(el, NodeFilter.SHOW_TEXT).nextNode() as Text;
+			const range = document.createRange();
+			range.setStart(node, node.data.indexOf('水'));
+			range.setEnd(node, node.data.indexOf('を'));
+			window.getSelection()!.removeAllRanges();
+			window.getSelection()!.addRange(range);
+		});
+		const bar = page.getByRole('toolbar', { name: 'Selected text' });
+		await bar.getByRole('button', { name: 'Explain' }).tap();
+		const sheet = page.getByRole('dialog', { name: 'Explain this sentence' });
+		await expect(sheet).toBeVisible();
+		await expect(sheet.getByText('私は水を飲みます。', { exact: true })).toBeVisible();
+		await expect(sheet).toContainText('Fake translation (en)');
+		await expect(sheet).toContainText('Written by');
+		await expect(bar).toBeHidden();
+		await sheet.getByRole('button', { name: 'Close' }).tap();
+		await expect(sheet).toBeHidden();
+
+		// The lookup of a word of the same sentence offers it too: saved, nothing asked again.
+		const word = await centreOf(paragraph, '水');
+		const box = await paragraph.boundingBox();
+		expect(box, 'the paragraph is rendered').not.toBeNull();
+		await paragraph.tap({ position: { x: word.x - box!.x, y: word.y - box!.y } });
+		const lookup = page.getByRole('dialog', { name: /水/ });
+		await expect(lookup).toContainText('water');
+		await lookup.getByRole('button', { name: 'Explain this sentence' }).tap();
+		await expect(sheet).toContainText('Saved earlier');
+		await expect(lookup).toBeHidden();
+	});
+
 	test('tapping a word opens its entry in the bottom sheet, with the word above the sheet and nothing selected', async ({
 		page,
 		learner
