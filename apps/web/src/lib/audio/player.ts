@@ -1,3 +1,4 @@
+import { primaryLanguage } from '#lib/languages/primary.ts';
 import type { AudioClip } from '../api/audio';
 import { nativeSpeech, type NativeSpeech } from '../native/speech';
 import type { AiSpeech } from './aiVoice.svelte';
@@ -71,7 +72,7 @@ function regionOf(tag: string): string | undefined {
  * ja-JP, pt-PT and es-ES; null when the device has none.
  */
 export function deviceVoiceFor(lang: string, voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | null {
-	const code = lang.toLowerCase().split(/[-_]/)[0];
+	const code = primaryLanguage(lang);
 	const region = regionOf(lang);
 	const tags = (v: SpeechSynthesisVoice) => v.lang.toLowerCase().split(/[-_]/);
 	const matching = voices.filter((v) => tags(v)[0] === code);
@@ -83,7 +84,7 @@ export function deviceVoiceFor(lang: string, voices: SpeechSynthesisVoice[]): Sp
 
 /** taughtRegion: the region whose variety `lang` teaches (pt: Portugal), undefined for a language that names none. */
 export function taughtRegion(lang: string): string | undefined {
-	return TAUGHT_REGION[lang.toLowerCase().split(/[-_]/)[0]];
+	return TAUGHT_REGION[primaryLanguage(lang)];
 }
 
 /**

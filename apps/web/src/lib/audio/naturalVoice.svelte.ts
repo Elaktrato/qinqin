@@ -5,6 +5,7 @@
 // failure; `speak` turns a request into a playable object URL, kept in the session's clip slots like recordings. It
 // never rejects: anything that keeps the voice from sounding is null, and the caller uses its next voice (the device
 // voice). The text goes in the POST body only, never in a URL (api.json); nothing runs in the browser but playback.
+import { primaryLanguage } from '#lib/languages/primary.ts';
 import { ApiError, api as moduleApi } from '../api/client';
 import {
 	fetchSpeechClip,
@@ -74,7 +75,7 @@ export interface NaturalVoiceDeps {
 /** The status's language row of `lang` ("zh", "ja"; a region tag reads as its language), when the server speaks it. */
 function languageOf(status: SpeechStatus | null, lang: string): SpeechLanguage | null {
 	if (status === null || !status.enabled) return null;
-	const code = lang.toLowerCase().split(/[-_]/)[0];
+	const code = primaryLanguage(lang);
 	return status.languages.find((l) => l.lang === code) ?? null;
 }
 
@@ -255,7 +256,7 @@ export class NaturalVoice implements NaturalSpeech {
 
 	/** The POST body of a request: exactly one of text and entryId (api.json); null for a request that cannot be valid. */
 	#body(req: SpeakRequest, voice: SpeechVoice): SpeakBody | null {
-		const lang = req.lang.toLowerCase().split(/[-_]/)[0];
+		const lang = primaryLanguage(req.lang);
 		if (lang === '') return null;
 		const text = typeof req.text === 'string' ? req.text.normalize('NFC').trim().replace(/\s+/g, ' ') : '';
 		const hasEntry = req.entryId !== undefined;

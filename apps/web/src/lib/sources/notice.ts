@@ -4,6 +4,7 @@
 // renders with Svelte elements, so no notice is ever parsed as HTML.
 // Anything that is not a well-formed https link (http:, javascript:,
 // data:, relative paths, unbalanced brackets) stays plain text.
+import { primaryLanguage } from '#lib/languages/primary.ts';
 import { studyLang } from '#lib/i18n/lang.ts';
 
 export type NoticePart = { type: 'text'; text: string } | { type: 'link'; text: string; href: string };
@@ -117,7 +118,7 @@ const HANGUL = /[ᄀ-ᇿ㄰-㆏가-힯]/;
 export function cjkLang(text: string, language?: string): string {
 	if (KANA.test(text)) return 'ja';
 	const tag = (language ?? '').trim();
-	const primary = tag.toLowerCase().split(/[-_]/)[0];
+	const primary = primaryLanguage(tag);
 	if (primary === 'zh') return studyLang(tag) ?? tag;
 	if (primary === 'ja' || primary === 'ko') return tag;
 	return 'und';
