@@ -17,6 +17,7 @@ import (
 	"strings"
 
 	"qinqin/internal/dbx"
+	"qinqin/internal/lang"
 	"qinqin/internal/pack"
 )
 
@@ -95,7 +96,7 @@ func Import(ctx context.Context, sqlDB *sql.DB, p pack.Pack) (Result, error) {
 	defer tx.Rollback()
 	// The lookup asks by primary subtag (a zh-TW workspace asks for zh), so a
 	// pack's language is stored as its primary subtag: zh-tw -> zh.
-	language, _, _ := strings.Cut(m.Language, "-")
+	language := lang.Primary(m.Language)
 	stamp := pack.Now()
 	_, changed, err := pack.UpsertRegistry(ctx, tx, pack.Registry{Table: "component_packs", PackID: m.ID, Stamp: stamp,
 		Columns: pack.ManifestColumns(m, pack.Column{Name: "language", Value: language}, pack.Column{Name: "content_hash", Value: hash})})

@@ -56,7 +56,7 @@ func WordMode(language string, runes []rune, offset int) bool {
 	if offset < 0 || offset >= len(runes) || !alphabetic(runes[offset]) {
 		return false
 	}
-	primary, _, _ := strings.Cut(strings.ToLower(language), "-")
+	primary := lang.Primary(language)
 	return primary != "zh" && primary != "ja"
 }
 

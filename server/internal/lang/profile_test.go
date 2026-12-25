@@ -174,3 +174,11 @@ func TestHanjaProfile(t *testing.T) {
 		t.Error("ko: Hanja = false")
 	}
 }
+
+func TestPrimary(t *testing.T) {
+	for in, want := range map[string]string{"zh-TW": "zh", "pt_PT": "pt", " KO ": "ko", "ja": "ja", "": "", "-x": ""} {
+		if got := Primary(in); got != want {
+			t.Errorf("Primary(%q) = %q, want %q", in, got, want)
+		}
+	}
+}

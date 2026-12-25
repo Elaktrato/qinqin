@@ -11,6 +11,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
+	"qinqin/internal/lang"
 	"qinqin/internal/radicals"
 )
 
@@ -251,7 +252,7 @@ func (s Store) Characters(ctx context.Context, language, glossLanguage string) (
 	}
 	set.Stale = !current
 	query, _ := charactersQuery(language, set.Stale)
-	rows, err := s.DB.QueryContext(ctx, query, primaryLanguage(glossLanguage), language)
+	rows, err := s.DB.QueryContext(ctx, query, lang.Primary(glossLanguage), language)
 	if err != nil {
 		return CharacterSet{}, fmt.Errorf("characters %s: %w", language, err)
 	}

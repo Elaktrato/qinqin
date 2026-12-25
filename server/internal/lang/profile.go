@@ -206,11 +206,19 @@ var Profiles = []Profile{
 	{Code: "*", Script: ScriptOther, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: noFolding, Compounds: true, GrammarDrills: noDrills, Clitics: noClitics, SeparableParticles: noParticles},
 }
 
+// Primary is a language code's primary subtag, trimmed and lower case: zh of
+// zh-TW, pt of pt_PT, "" for "". Language checks compare it, so pt-PT, pt and
+// PT are one language.
+func Primary(code string) string {
+	p, _, _ := strings.Cut(strings.ToLower(strings.TrimSpace(code)), "-")
+	p, _, _ = strings.Cut(p, "_")
+	return p
+}
+
 // ProfileOf resolves a code by its primary subtag, case-insensitive
 // (zh-TW -> zh); any other code gets the fallback.
 func ProfileOf(code string) Profile {
-	primary, _, _ := strings.Cut(strings.ToLower(strings.TrimSpace(code)), "-")
-	primary, _, _ = strings.Cut(primary, "_")
+	primary := Primary(code)
 	for _, p := range Profiles[:len(Profiles)-1] {
 		if p.Code == primary {
 			return p

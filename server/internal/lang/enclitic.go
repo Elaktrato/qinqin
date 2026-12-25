@@ -56,7 +56,7 @@ type Enclitic struct {
 // háblase), and comérse no comer + se; so is a d before os (estados is no
 // estad + os). Nil in other languages, and when no reading fits.
 func EncliticReadings(language, word string) []Enclitic {
-	if primary, _, _ := strings.Cut(strings.ToLower(language), "-"); primary != "es" {
+	if Primary(language) != "es" {
 		return nil
 	}
 	w := strings.ToLower(norm.NFC.String(word))

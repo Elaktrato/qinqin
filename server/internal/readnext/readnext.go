@@ -9,9 +9,9 @@ import (
 	"encoding/json"
 	"errors"
 	"slices"
-	"strings"
 	"unicode"
 
+	"qinqin/internal/lang"
 	"qinqin/internal/segment"
 )
 
@@ -59,8 +59,8 @@ type Figures struct {
 
 // isWordRune: Han (and 々 〆); in Japanese also hiragana and katakana (the lone ー is neither); in any language but
 // Chinese and Japanese every letter — the reader's word characters (docs/contracts/reader/coverage.json).
-func isWordRune(r rune, lang string) bool {
-	primary, _, _ := strings.Cut(strings.ToLower(lang), "-")
+func isWordRune(r rune, language string) bool {
+	primary := lang.Primary(language)
 	if primary != "zh" && primary != "ja" {
 		return unicode.IsLetter(r)
 	}
