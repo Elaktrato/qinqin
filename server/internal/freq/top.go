@@ -60,9 +60,12 @@ func rowCap(size int) int { return 4 * size }
 // only) and pre1990 (a spelling from before the 1990 agreement), the
 // Portuguese dictionary's (Portuguese plan §4 and ruling 8.7; #737), and US
 // (an English word or spelling of North America only: English teaches
-// British English). The attr is generic: any language's dictionary may
+// British English), regional (the Romance packs' word of a region only,
+// such as Tuscan babbo; Italian teaches the Italian of Italy, French the
+// French of France) and old (a spelling or form no longer used, such as
+// giuoco for gioco). The attr is generic: any language's dictionary may
 // mark a word so.
-var untaughtVarieties = []string{"BR", "pre1990", "US"}
+var untaughtVarieties = []string{"BR", "pre1990", "US", "regional", "old"}
 
 const varietyQuery = `SELECT COALESCE(json_extract(attrs, '$.variety'), '') FROM entries WHERE id = ?`
 

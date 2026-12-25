@@ -17,10 +17,13 @@ import (
 // starterVariety is docs/contracts/frequency/starter-variety.json (#737).
 type starterVariety struct {
 	Language string `json:"language"`
-	Lexicon  []struct {
-		Key     string   `json:"key"`
-		Forms   []string `json:"forms"`
-		Variety string   `json:"variety"`
+	// PackLanguages names the language of a pack that is not Language.
+	PackLanguages map[string]string `json:"packLanguages"`
+	Lexicon       []struct {
+		Key      string   `json:"key"`
+		Language string   `json:"language"`
+		Forms    []string `json:"forms"`
+		Variety  string   `json:"variety"`
 	} `json:"lexicon"`
 	Packs map[string][]struct {
 		Term string `json:"term"`
@@ -56,7 +59,11 @@ func TestTopSkipsWordsOfAVarietyNotTaught(t *testing.T) {
 	lx := lexicon.Store{DB: sqlDB}
 	ids := map[string]int64{}
 	for _, e := range r.Lexicon {
-		entry := &lexicon.Entry{Language: r.Language, Kind: "word", Key: e.Key,
+		language := r.Language
+		if e.Language != "" {
+			language = e.Language
+		}
+		entry := &lexicon.Entry{Language: language, Kind: "word", Key: e.Key,
 			Senses: []lexicon.Sense{{Tags: []string{}, Glosses: []string{e.Key}}}}
 		if e.Variety != "" {
 			entry.Attrs = map[string]string{"variety": e.Variety}
@@ -71,12 +78,16 @@ func TestTopSkipsWordsOfAVarietyNotTaught(t *testing.T) {
 		ids[e.Key] = id
 	}
 	for name, rows := range r.Packs {
+		language := r.Language
+		if l, ok := r.PackLanguages[name]; ok {
+			language = l
+		}
 		var b strings.Builder
 		for _, row := range rows {
 			fmt.Fprintf(&b, "%s,,%d\n", row.Term, row.Rank)
 		}
 		p := loadPack(t, writeFiles(t, map[string]string{
-			"manifest.json": strings.Replace(manifest("toy-"+name, "freq-csv"), `"language":"ja"`, `"language":"`+r.Language+`"`, 1),
+			"manifest.json": strings.Replace(manifest("toy-"+name, "freq-csv"), `"language":"ja"`, `"language":"`+language+`"`, 1),
 			"freq.csv":      "term,reading,rank\n" + b.String(),
 		}))
 		mustImport(t, sqlDB, p)
