@@ -18,7 +18,9 @@
 // Portuguese explained in English; pt-de: plugins/data/pt-grammar-de, the same
 // lessons explained in German, built after pt-grammar; ko: plugins/data/ko-grammar, Korean explained in English;
 // ko-de: plugins/data/ko-grammar-de, the same lessons explained in German, built after ko-grammar; ms:
-// plugins/data/ms-grammar, Malay explained in English; lt: plugins/data/lt-grammar, Lithuanian explained in English). Defaults: --authored <pack dir>/authored and
+// plugins/data/ms-grammar, Malay explained in English; lt: plugins/data/lt-grammar, Lithuanian explained in English; it:
+// plugins/data/it-grammar, Italian explained in English; it-de: plugins/data/it-grammar-de, the same lessons
+// explained in German, built after it-grammar). Defaults: --authored <pack dir>/authored and
 // --out <pack dir>. --check validates and writes nothing; --complete
 // additionally requires every level's fragment, every row 1..level.rows to
 // appear at least once, and the pack's total lesson range.
@@ -548,10 +550,10 @@ const PT_IPA = new Set([...'aɐeɛɨiɔouəjwbdfɡklʎmnɲpɾʁrsʃtvzʒɫβðɣ
 // for the lleísmo they mention. A letter of the spelling (c, z, v, y, ñ, h) is refused.
 const ES_IPA = new Set([...'aeiouojwbdfɡklʎmnɲpɾrsθxʝʃtβðɣ\u0361ˈˌ‿. ']);
 
-// The IPA of the Italian packs: a broad transcription of standard Italian, as it-words' phonemic line writes it,
-// between slashes: the letters below (open ɛ and ɔ, ʎ, ɲ, the long consonants written double, ŋ and ɱ before velars
-// and labiodentals), the tie bar of t͡s, d͡z, t͡ʃ, d͡ʒ (U+0361), the length mark of a stressed open syllable's vowel, the
-// stress marks, the linking mark, the syllable dot and spaces. A letter of the spelling (c, h, q, x, y) is refused.
+// The IPA of the Italian packs: a broad transcription of standard Italian between slashes: the letters below (open
+// ɛ and ɔ, ʎ, ɲ, the long consonants written double, ŋ and ɱ before velars and labiodentals), the tie bar of t͡s, d͡z,
+// t͡ʃ, d͡ʒ (U+0361), the length mark ː (accepted, though it-grammar writes no vowel length), the stress marks, the
+// linking mark, the syllable dot and spaces. A letter of the spelling (c, h, q, x, y) is refused.
 const IT_IPA = new Set([...'aeɛioɔujwbdfɡklʎmnɲŋɱprsʃtvzʒ\u0361ːˈˌ‿. ']);
 export function checkItIpa(reading) {
 	if (!/^\/[^/]+\/$/.test(reading)) return 'want the IPA between slashes, like /ˈparlo itaˈljano/';

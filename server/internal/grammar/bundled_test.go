@@ -824,8 +824,9 @@ func TestBundledLithuanianGrammar(t *testing.T) {
 }
 
 // The committed it-grammar pack: Italian explained in English, the
-// sounds-and-spelling level first, every sounds example with its IPA, no badge
-// on any level, and it imports.
+// sounds-and-spelling level first, every sounds example with a reading between
+// slashes (the builder's checkItIpa checks its symbols), no badge on any level,
+// and it imports.
 func TestBundledItalianGrammar(t *testing.T) {
 	dir := filepath.Join("..", "..", "..", "plugins", "data", "it-grammar")
 	pk, err := pack.LoadPack(dir)
