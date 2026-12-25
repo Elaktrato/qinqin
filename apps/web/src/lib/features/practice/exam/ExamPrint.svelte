@@ -1,9 +1,11 @@
 <script lang="ts">
 	// "Print or save as PDF" (#659): the report on paper, every missed question opened, with a small header and the
-	// estimate's caveat. Print opens the browser's print dialog, where "Save as PDF" is one of the printers; on paper only
+	// estimate's caveat. Print opens the browser's print dialog, where "Save as PDF" is one of the printers (in the
+	// Android app, Android's print service: lib/native print.ts); on paper only
 	// the sheet shows, in dark text on white whatever the theme.
 	import { t } from '#lib/i18n/index.ts';
 	import { APP_NAME } from '#lib/frame/app.ts';
+	import { canPrint, printPage } from '#lib/native/print.ts';
 	import { Button } from '#lib/ui/index.ts';
 	import { practiceHref } from '../route';
 	import { reportDate } from './dates';
@@ -16,16 +18,26 @@
 		lang,
 		installed
 	}: { record: ExamRecord; lang: string; installed: ReadonlyMap<string, ExamQuestion> } = $props();
+
+	let problem = $state('');
+
+	async function print(): Promise<void> {
+		problem = '';
+		if (!canPrint()) problem = t('practice.exam.print.noPrint');
+		else if (!(await printPage(`${APP_NAME} – ${t('practice.exam.report.title')}`)))
+			problem = t('practice.exam.print.failed');
+	}
 </script>
 
 <div class="tools no-print">
 	<p>{t('practice.exam.print.hint')}</p>
 	<div class="buttons">
-		<Button variant="primary" icon="download" onclick={() => window.print()}>
+		<Button variant="primary" icon="download" onclick={() => void print()}>
 			{t('practice.exam.print.print')}
 		</Button>
 		<Button href={practiceHref({ view: 'examReport', id: record.id })}>{t('practice.exam.print.close')}</Button>
 	</div>
+	{#if problem}<p class="problem" role="alert">{problem}</p>{/if}
 </div>
 
 <div class="exam-print-sheet">
@@ -50,6 +62,10 @@
 	}
 	.tools p {
 		margin: 0;
+	}
+	.problem {
+		color: var(--readable-bad);
+		font-weight: var(--weight-strong);
 	}
 	.buttons {
 		display: flex;
@@ -99,7 +115,8 @@
 		}
 	}
 	@media print {
-		:global(body *) {
+		/* Not while a printable sheet's print view is open (it prints alone, flashcards/print). */
+		:global(html:not(.qq-print-sheet) body *) {
 			visibility: hidden;
 		}
 		.exam-print-sheet,

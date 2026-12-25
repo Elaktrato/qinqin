@@ -5,6 +5,13 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## The `print` bridge feature (contract 312)
+
+- **`version/version.json`**: the server's `bridge.features` gains **`print`**: the web app prints a page (the
+  printable sheets, the practice exam report) through the shell's `QinqinPrint` plugin, since the Android WebView
+  ignores `window.print()`. The level stays 1; a shell without it warns `shellOutdated` (missing `print`) on its
+  first-run screen, and the web app's Print says the app cannot print.
+
 ## Your year (contract 311)
 
 - **`stats/year.json`** (new): Progress → Your year counts one calendar year of a workspace from the local history,
