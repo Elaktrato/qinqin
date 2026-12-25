@@ -65,7 +65,7 @@ describe('study modes (Setup step 4)', () => {
 			'drill:affixes',
 			'drill:classifiers'
 		]);
-		expect(keys(['fr']).filter((k) => k.startsWith('drill:'))).toEqual([]);
+		expect(keys(['nl']).filter((k) => k.startsWith('drill:'))).toEqual([]);
 	});
 
 	it('starts with Words and Reading, and Stats on whatever is picked', () => {
@@ -148,7 +148,7 @@ describe('study modes (Setup step 4)', () => {
 		const zh = setupModes(['zh'], every);
 		expect(modeChoice(zh, ['writing'], { 'drill:look-alikes': false }).areas.practice).toBe(false);
 		// Sentence dictation applies to every profiled language: only an unprofiled one has no drill.
-		const fr = setupModes(['fr'], every);
+		const fr = setupModes(['nl'], every);
 		expect('practice' in modeChoice(fr, ['words'], {}).areas).toBe(false);
 	});
 });

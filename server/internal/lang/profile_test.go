@@ -165,7 +165,8 @@ func TestEnglishProfile(t *testing.T) {
 
 // The Italian profile: Latin script read word by word, accents folded
 // (perche finds perché), gender from the grammar attr, IPA, no compounds,
-// and elision (l'uomo is read as l' and uomo). Elision is Italian's alone.
+// and elision (l'uomo is read as l' and uomo). Elision is Italian's and
+// French's alone.
 func TestItalianProfile(t *testing.T) {
 	for _, code := range []string{"it", "it-CH", "IT_it"} {
 		it := ProfileOf(code)
@@ -176,9 +177,27 @@ func TestItalianProfile(t *testing.T) {
 			t.Errorf("%s folding = %v", code, it.Folding)
 		}
 	}
+	if !ProfileOf("fr").Elision {
+		t.Error("fr: Elision = false")
+	}
 	for _, code := range []string{"zh", "ja", "es", "de", "ko", "ru", "pt", "lt", "ms", "en", "xx"} {
 		if ProfileOf(code).Elision {
 			t.Errorf("%s: Elision = true", code)
+		}
+	}
+}
+
+// The French profile (the French of France): Latin script read word by
+// word, accents folded (ecole finds école), gender from the grammar attr,
+// IPA, no compounds, and elision (l'homme is read as l' and homme).
+func TestFrenchProfile(t *testing.T) {
+	for _, code := range []string{"fr", "fr-CA", "FR_fr"} {
+		fr := ProfileOf(code)
+		if fr.Code != "fr" || fr.Script != ScriptLatin || !fr.WordCounts || !fr.Translation || fr.Compounds || fr.GenderAid != GenderGrammar || !fr.IPA || !fr.Elision {
+			t.Errorf("%s: %+v", code, fr)
+		}
+		if !slices.Equal(fr.Folding, []string{FoldDiacritics}) {
+			t.Errorf("%s folding = %v", code, fr.Folding)
 		}
 	}
 }

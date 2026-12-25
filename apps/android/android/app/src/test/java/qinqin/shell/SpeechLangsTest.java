@@ -46,6 +46,9 @@ public class SpeechLangsTest {
         // Italian: Italy first, then any Italian voice; a region asked for comes before both.
         assertArrayEquals(new String[] {"it-IT", "it"}, SpeechLangs.candidates("it"));
         assertArrayEquals(new String[] {"it-CH", "it-IT", "it"}, SpeechLangs.candidates("it-CH"));
+        // French: France first, then any French voice.
+        assertArrayEquals(new String[] {"fr-FR", "fr"}, SpeechLangs.candidates("fr"));
+        assertArrayEquals(new String[] {"fr-CA", "fr-FR", "fr"}, SpeechLangs.candidates("fr-CA"));
     }
 
     @Test

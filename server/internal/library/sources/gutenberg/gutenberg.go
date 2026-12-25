@@ -128,8 +128,9 @@ func languageOf(field string) string {
 }
 
 // browseLanguages are the catalog languages the Gutenberg source serves. The sources list
-// (internal/api sourceInfo) shows those a workspace's Reader takes; Spanish is not one yet (#207).
-var browseLanguages = map[string]bool{"zh": true, "ja": true, "de": true, "ru": true, "pt": true, "es": true, "lt": true}
+// (internal/api sourceInfo) shows those a workspace's Reader takes. French texts use the spellings
+// the 1990 reform changed, which the French dictionary keeps as spellings of their headword.
+var browseLanguages = map[string]bool{"zh": true, "ja": true, "de": true, "ru": true, "pt": true, "es": true, "lt": true, "fr": true}
 
 // Serves reports whether the source serves works in language.
 func Serves(language string) bool { return browseLanguages[language] }
