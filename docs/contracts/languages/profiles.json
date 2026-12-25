@@ -92,7 +92,7 @@
    "wordCounts": true,
    "translation": true,
    "compounds": true,
-   "grammarDrills": [],
+   "grammarDrills": ["cases", "adjective-endings", "plurals", "separable-verbs", "word-order"],
    "clitics": {},
    "ipa": false,
    "hanja": false,

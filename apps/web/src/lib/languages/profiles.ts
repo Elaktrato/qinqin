@@ -38,7 +38,11 @@ export type GrammarDrill =
 	| 'classifiers'
 	| 'particles'
 	| 'polite-forms'
-	| 'number-readings';
+	| 'number-readings'
+	| 'cases'
+	| 'adjective-endings'
+	| 'separable-verbs'
+	| 'word-order';
 
 export interface LanguageProfile {
 	/** The primary subtag, or `*` for the fallback. */
@@ -353,7 +357,7 @@ export const PROFILES: readonly LanguageProfile[] = [
 		wordCounts: true,
 		translation: true,
 		compounds: true,
-		grammarDrills: [],
+		grammarDrills: ['cases', 'adjective-endings', 'plurals', 'separable-verbs', 'word-order'],
 		clitics: {},
 		ipa: false,
 		hanja: false,

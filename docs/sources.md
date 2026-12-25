@@ -735,6 +735,18 @@ and the number drill's counters with the system they take (native or Sino-Korean
 textbook: the frames, word lists and forms are written from the rules of Korean grammar. **Reviewed by agents acting as native-speaker teachers, not yet by a person** (two rounds by the authoring agent acting as a Seoul teacher, then an independent teacher agent and an independent code review) (notes: `grammarData/REVIEW-ko.md`); `humanReviewed` stays `false`. Credited on the Sources
 page under Practice.
 
+## Practice: the German drills
+
+`apps/web/src/lib/features/practice/grammarData/de.json` (bundled in the web app, loaded when a drill needs it) is the
+data of the German drills: the case drill's sentence frames and the nouns it leaves out or never asks in the plural,
+the adjective-ending drill's frames and phrases, the separable-verb drill's verbs with the parts of their sentences and
+their English and Croatian meanings, and the word-order drill's sentences in blocks with English and Croatian
+translations. The **project chose and wrote it** (CC BY-SA 4.0, credit "qinqin contributors, CC BY-SA 4.0"); it
+copies no dictionary or textbook. The case and plural drills read each noun's article line and table at run time from
+the installed dictionary, which keeps its own licence. **Reviewed by agents acting as native German teachers (one
+teaching English speakers, one Croatian speakers), not yet by a person** (notes: `grammarData/REVIEW-de.md`);
+`humanReviewed` stays `false`. Credited on the Sources page under Practice.
+
 ## Practice: the sound pairs
 
 `apps/web/src/lib/features/practice/soundPairs/{ko,de,ru,es,pt,ja}.json` (bundled in the web app, loaded when the

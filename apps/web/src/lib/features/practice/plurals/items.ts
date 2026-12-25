@@ -29,6 +29,7 @@ import {
 	type RomanceDrillData,
 	type RomanceGender
 } from '../grammarData/romance';
+import type { GermanGender } from '../grammarData/german';
 import type { DrillItem } from '../types';
 
 export const PLURALS_DRILL = 'plurals';
@@ -39,11 +40,12 @@ const MAX_CHOICES = 4;
 
 export interface PluralItemData {
 	written: string;
-	gender: RomanceGender;
-	/** The study language's primary subtag (pt, es): the question's lang. */
+	/** The noun's gender (German has a neuter too). */
+	gender: RomanceGender | GermanGender;
+	/** The study language's primary subtag (pt, es, de): the question's lang. */
 	language: string;
 	gloss: string;
-	/** The singular and plural article of the noun's gender (o, os; el, los). */
+	/** The singular and plural article of the noun's gender (o, os; el, los; der, die). */
 	article: string;
 	pluralArticle: string;
 	/** The right plural. */

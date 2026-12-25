@@ -5,6 +5,14 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## German drills: cases, adjective endings, separable verbs, word order (contract 307)
+
+- **`drills/drills.json`**: the registry gains `cases`, `adjective-endings`, `separable-verbs` and `word-order`
+  (German, `drills/README.md`, "Grammar drills"); **`events/activity.json`** a count rule for each, and
+  **`notebook/notebook.json`** puts them in the `grammar` group. **`languages/profiles.json`**: German's
+  `grammarDrills` are `cases`, `adjective-endings`, `plurals`, `separable-verbs` and `word-order` (German joins the
+  plural drill, by its article line). `word-order` answers are mode `order`.
+
 ## English entries: the US variety and the American IPA (contract 306)
 
 - **`inflection/README.md`**: the entry attr `variety` gains `US` (en-words: a word or spelling of North America only;

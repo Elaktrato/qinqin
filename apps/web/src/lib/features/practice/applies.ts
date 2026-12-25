@@ -49,7 +49,7 @@ export const DRILL_LANGUAGES: Readonly<Record<string, (language: string) => bool
 	'aspect-pairs': (language: string) => profileOf(language).grammarDrills.includes('aspect-pairs'),
 	'case-endings': (language: string) => profileOf(language).grammarDrills.includes('case-endings'),
 	// European Portuguese's plurals of -ão, -l and -m and its verb forms (#746); Spanish's plurals that change a letter
-	// or an accent and its verb forms with vosotros (#207).
+	// or an accent and its verb forms with vosotros (#207); German's plurals from the article line.
 	plurals: (language: string) => profileOf(language).grammarDrills.includes('plurals'),
 	'verb-forms': (language: string) => profileOf(language).grammarDrills.includes('verb-forms'),
 	// Malay's verb prefixes (meN-, di-, ber-) in a sentence and its counting words (orang, ekor, buah …).
@@ -59,6 +59,11 @@ export const DRILL_LANGUAGES: Readonly<Record<string, (language: string) => bool
 	particles: (language: string) => profileOf(language).grammarDrills.includes('particles'),
 	'polite-forms': (language: string) => profileOf(language).grammarDrills.includes('polite-forms'),
 	'number-readings': (language: string) => profileOf(language).grammarDrills.includes('number-readings'),
+	// German's cases, adjective endings, separable verbs and word order, from its own drill data (and plurals above).
+	cases: (language: string) => profileOf(language).grammarDrills.includes('cases'),
+	'adjective-endings': (language: string) => profileOf(language).grammarDrills.includes('adjective-endings'),
+	'separable-verbs': (language: string) => profileOf(language).grammarDrills.includes('separable-verbs'),
+	'word-order': (language: string) => profileOf(language).grammarDrills.includes('word-order'),
 	[SAMPLE_DRILL]: () => true
 });
 

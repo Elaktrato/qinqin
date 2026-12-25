@@ -191,6 +191,30 @@
    "rule": {
     "feature": "practice"
    }
+  },
+  {
+   "type": "drill.cases",
+   "rule": {
+    "feature": "practice"
+   }
+  },
+  {
+   "type": "drill.adjective-endings",
+   "rule": {
+    "feature": "practice"
+   }
+  },
+  {
+   "type": "drill.separable-verbs",
+   "rule": {
+    "feature": "practice"
+   }
+  },
+  {
+   "type": "drill.word-order",
+   "rule": {
+    "feature": "practice"
+   }
   }
  ],
  "cases": [
