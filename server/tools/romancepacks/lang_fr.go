@@ -35,11 +35,15 @@ var french = register(&language{
 
 	NounHead:  "fr-noun",
 	Masculine: "le", Feminine: "la",
-	// eux, elle, elles, moi, toi, soi: "disjunctive form of ils"; lui and leur: "indirect object of il".
-	PronounForms: regexp.MustCompile(`^(\([^()]*\) )?(disjunctive (form|pronoun) of|(direct|indirect) object (form |pronoun )?of|reflexive (form |pronoun )?of)`),
+	// eux, elle, elles, moi, toi, soi: "disjunctive form of ils"; lui and leur: "indirect object of il"; j': "clitic
+	// form of je" (the elided word the Reader's apostrophe lookup looks up as written).
+	PronounForms: regexp.MustCompile(`^(\([^()]*\) )?(disjunctive (form|pronoun) of|(direct|indirect) object (form |pronoun )?of|` +
+		`reflexive (form |pronoun )?of|(clitic|elided|prevocalic) form of)`),
 	// The spellings of the 1990 reform (ognon, abime, paraitre) and the traditional ones the reform changed: both are
 	// correct; the page's headword keeps the meanings.
-	SpellingOf:       regexp.MustCompile(`^(?i:post|pre)-1990 spelling of (\S+?)[.,;]?$`),
+	SpellingOf:       regexp.MustCompile(`^(?i:post|pre)-1990 spelling of ([^()"“]+?)(?: \(.*\))?[.,;]?$`),
 	ContractionParts: map[string][]string{"du": {"de", "le"}, "au": {"à", "le"}, "aux": {"à", "les"}, "des": {"de", "les"}},
 	HistoricPast:     true,
+	PronounPrefixes:  []string{"me ", "te ", "se ", "nous ", "vous ", "m'", "t'", "s'", "m’", "t’", "s’"},
+	FillOtherColumn:  "regional",
 })

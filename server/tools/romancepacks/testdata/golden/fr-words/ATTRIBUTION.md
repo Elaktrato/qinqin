@@ -4,7 +4,7 @@ French words with their part of speech, gender, plural and feminine forms, conju
 
 - Licence: CC BY-SA 4.0 (see LICENSE)
 - Credit: English Wiktionary contributors (https://en.wiktionary.org), via kaikki.org's wiktextract extract (https://kaikki.org); German Wiktionary contributors (https://de.wiktionary.org), via kaikki.org's wiktextract extract (https://kaikki.org)
-- English Wiktionary extract: https://kaikki.org/dictionary/French/ (72626 bytes, sha256 4d4d0ea8a7878be17d12a547ab24fa420fb5a177792700124c08e115ddde178c)
+- English Wiktionary extract: https://kaikki.org/dictionary/French/ (78795 bytes, sha256 ed99988f3c87f115c54a761ef85b67ce3bf58d7cdbb908acc36bb6d5889c4762)
 - German Wiktionary extract: https://kaikki.org/dewiktionary/Französisch/ (3819 bytes, sha256 adf50bce86094bc39c4cc2a797f41607241861dee568610d1dafe88d2ff114a7)
-- 37 entries (common 34, common (a spelling) 2, regional 1)
+- 38 entries (common 35, common (a spelling) 2, regional 1)
 - Built by server/tools/romancepacks (docs/wiki/Data-and-licences.md).

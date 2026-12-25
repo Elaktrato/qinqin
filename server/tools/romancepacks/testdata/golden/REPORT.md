@@ -2,33 +2,33 @@
 
 ## Read
 
-- English Wiktionary: https://kaikki.org/dictionary/French/ (72626 bytes, sha256 4d4d0ea8a7878be17d12a547ab24fa420fb5a177792700124c08e115ddde178c)
+- English Wiktionary: https://kaikki.org/dictionary/French/ (78795 bytes, sha256 ed99988f3c87f115c54a761ef85b67ce3bf58d7cdbb908acc36bb6d5889c4762)
 - German Wiktionary: https://kaikki.org/dewiktionary/Französisch/ (3819 bytes, sha256 adf50bce86094bc39c4cc2a797f41607241861dee568610d1dafe88d2ff114a7)
-- English extract: 44 lines (1 unreadable), 1 of other languages, 1 letters, affixes or symbols, 41 French entries read
-- first unreadable lines of the English extract: line 44 (): unexpected end of JSON input
+- English extract: 45 lines (1 unreadable), 1 of other languages, 1 letters, affixes or symbols, 42 French entries read
+- first unreadable lines of the English extract: line 45 (): unexpected end of JSON input
 - German extract: 11 lines (0 unreadable), 0 of other languages, 0 letters, affixes or symbols, 11 French entries read
-- form pages (the form index's): 6, of which entries too (pronoun forms, female nouns, comparatives): 1; English pages with meanings: 32
+- form pages (the form index's): 6, of which entries too (pronoun forms, female nouns, comparatives): 1; English pages with meanings: 33
 - other-spelling pages: 5 (alternative spelling 1, common 2, misspelling 1, post-1990 spelling 1)
 - other spellings linked to a headword: 2; to one the extract lacks (kept as entries with their line): 0; misspellings left out: 1
-- sense labels read: de common 18, en FR 1, en common 98, en regional 12
+- sense labels read: de common 18, en FR 1, en common 99, en regional 12
 - German pages: joined to an entry 9 (by gender among homographs 2, by IPA 0), new entries 2, without a meaning 0
 
 ## fr-words
 
-- entries: 37 (common 34, common (a spelling) 2, regional 1); keys over 100 characters left out: 0
-- IPA of France: 35 entries; only a regional pronunciation (none written): 0; none: 0
-- grammar: 35; conjugations: 6 (with their auxiliary: 6)
+- entries: 38 (common 35, common (a spelling) 2, regional 1); keys over 100 characters left out: 0
+- IPA of France: 36 entries; only a regional pronunciation (none written): 0; none: 0
+- grammar: 36; conjugations: 7 (with their auxiliary: 7)
 - tenses with fewer than six persons (kept, the cells empty): 7; regional forms left out of the tables: 0; verb forms with a space left out: 0; later tables read only for the form index: 1; one-word forms with pronouns indexed: 1
-- form tags read (the most common): verb|conditional,plural,third-person 6; verb|conditional,singular,third-person 6; verb|future,indicative,plural,third-person 6; verb|future,indicative,singular,third-person 6; verb|gerund,participle,present 6; verb|historic,indicative,past,plural,third-person 6; verb|historic,indicative,past,singular,third-person 6; verb|imperfect,indicative,plural,third-person 6; verb|imperfect,indicative,singular,third-person 6; verb|imperfect,plural,subjunctive,third-person 6; verb|imperfect,singular,subjunctive,third-person 6; verb|indicative,plural,present,third-person 6; verb|indicative,present,singular,third-person 6; verb|participle,past 6; verb|plural,present,subjunctive,third-person 6; verb|present,singular,subjunctive,third-person 6; verb|conditional,first-person,plural 5; verb|conditional,first-person,singular 5; verb|conditional,plural,second-person 5; verb|conditional,second-person,singular 5; verb|first-person,future,indicative,plural 5; verb|first-person,future,indicative,singular 5; verb|first-person,historic,indicative,past,plural 5; verb|first-person,historic,indicative,past,singular 5; verb|first-person,imperative,plural 5; verb|first-person,imperfect,indicative,plural 5; verb|first-person,imperfect,indicative,singular 5; verb|first-person,imperfect,plural,subjunctive 5; verb|first-person,imperfect,singular,subjunctive 5; verb|first-person,indicative,plural,present 5
+- form tags read (the most common): verb|conditional,plural,third-person 7; verb|conditional,singular,third-person 7; verb|future,indicative,plural,third-person 7; verb|future,indicative,singular,third-person 7; verb|gerund,participle,present 7; verb|historic,indicative,past,plural,third-person 7; verb|historic,indicative,past,singular,third-person 7; verb|imperfect,indicative,plural,third-person 7; verb|imperfect,indicative,singular,third-person 7; verb|imperfect,plural,subjunctive,third-person 7; verb|imperfect,singular,subjunctive,third-person 7; verb|indicative,plural,present,third-person 7; verb|indicative,present,singular,third-person 7; verb|participle,past 7; verb|plural,present,subjunctive,third-person 7; verb|present,singular,subjunctive,third-person 7; verb|conditional,first-person,plural 6; verb|conditional,first-person,singular 6; verb|conditional,plural,second-person 6; verb|conditional,second-person,singular 6; verb|first-person,future,indicative,plural 6; verb|first-person,future,indicative,singular 6; verb|first-person,historic,indicative,past,plural 6; verb|first-person,historic,indicative,past,singular 6; verb|first-person,imperative,plural 6; verb|first-person,imperfect,indicative,plural 6; verb|first-person,imperfect,indicative,singular 6; verb|first-person,imperfect,plural,subjunctive 6; verb|first-person,imperfect,singular,subjunctive 6; verb|first-person,indicative,plural,present 6
 
 ## enwiktionary-fr-en
 
-- words with meanings: 35 (111 senses); other spellings with their line: 2; entries without a meaning: 0
+- words with meanings: 36 (112 senses); other spellings with their line: 2; entries without a meaning: 0
 - senses left out: over 300 characters 0, past 32 0
 
 ## dewiktionary-fr-de
 
-- words with meanings: 11 (19 senses); other spellings with their line: 2; entries without a meaning: 24
+- words with meanings: 11 (19 senses); other spellings with their line: 2; entries without a meaning: 25
 - senses left out: over 300 characters 0, past 32 0
 
 ## enwiktionary-fr-en: the fill from English Wiktionary's English entries' translation tables
@@ -56,6 +56,6 @@
 
 ## fr-forms
 
-- 286 forms of 24 lemmas (55 grammeme lists): 6 verbs, 17 nouns and adjectives, 2 contractions
+- 336 forms of 27 lemmas (55 grammeme lists): 7 verbs, 19 nouns and adjectives, 2 contractions
 - from English Wiktionary's form pages: 0 forms, and 1 agreeing past participles led to their verb; links to no word of the page's part of speech: 2
-- forms that are no single word, left out: 9 (s'être, s'étant, t'es, s'est, m'étais, t'étais, s'était, s'étaient); contraction parts with no entry: 1
+- forms that are no single word, left out: 1 (sois-t'en); contraction parts with no entry: 1

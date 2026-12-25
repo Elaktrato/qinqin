@@ -415,6 +415,14 @@ func (lg *language) formSensesAre(e kEntry, v string) bool {
 func (lx *lexicon) finish() {
 	for _, l := range lx.lemmas {
 		if l.spelling != "" {
+			// A spelling as correct as its headword's (the 1990 reform's connaitre, an alternative spelling) keeps its
+			// own forms for the form index; its tables are its headword's.
+			if l.variety == "" && !l.fromGerman {
+				l.forms = nominalForms(l.pos, lx.lang.nominalGrammar(l.pos, l.entry, l.en))
+				if l.pos == "verb" {
+					l.forms = append(l.forms, lx.lang.verbForms(l.entry.Forms, &tableStats{formTags: map[string]int{}})...)
+				}
+			}
 			continue
 		}
 		if l.variety == "" {

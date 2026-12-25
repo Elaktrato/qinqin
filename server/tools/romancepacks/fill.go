@@ -16,7 +16,7 @@ func (l *language) fillLang() wiktfill.Lang {
 		Variety:   l.tagVariety,
 		Labels:    map[string]map[string]string{"en": l.EnLabels, "de": l.DeLabels},
 		Masculine: l.Masculine, Feminine: l.Feminine,
-		OtherColumn: "regional",
+		OtherColumn: l.FillOtherColumn,
 	}
 }
 

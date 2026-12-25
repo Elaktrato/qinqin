@@ -242,6 +242,18 @@ func TestWordsAndTables(t *testing.T) {
 			t.Errorf("parler %s = %s, want %s", slot, got, want)
 		}
 	}
+	// A pronominal verb's table writes its pronoun before the forms ("m'absente", "nous absentons", "s'être"): the cells
+	// and the auxiliary go without it.
+	absenter := conj("absenter|verb")
+	for slot, want := range map[string]string{
+		tensePresent:  `{"1p":["absentons"],"1s":["absente"],"2p":["absentez"],"2s":["absentes"],"3p":["absentent"],"3s":["absente"]}`,
+		slotGerund:    `["absentant"]`,
+		slotAuxiliary: `["être"]`,
+	} {
+		if got := string(absenter[slot]); got != want {
+			t.Errorf("absenter %s = %s, want %s", slot, got, want)
+		}
+	}
 	if got := string(conj("aller|verb")[slotAuxiliary]); got != `["être"]` {
 		t.Errorf("aller auxiliary = %s, want être", got)
 	}
@@ -386,6 +398,24 @@ func TestAgreeingParticiples(t *testing.T) {
 	for _, want := range []string{"rentrée\trentrer\tverb\tPCP,femn,sing\n", "parlé\tparler\tverb\tPCP,masc,sing\n"} {
 		if !strings.Contains(forms, want) {
 			t.Errorf("fr-forms lacks %q", want)
+		}
+	}
+}
+
+// TestTenseOf: a present participle that is no gerund (Italian parlante) has no slot; French's is the gerund.
+func TestTenseOf(t *testing.T) {
+	for _, c := range []struct {
+		tags []string
+		want string
+	}{
+		{[]string{"gerund", "participle", "present"}, slotGerund},
+		{[]string{"participle", "present"}, ""},
+		{[]string{"participle", "past"}, slotParticiple},
+		{[]string{"historic", "indicative", "past", "first-person", "singular"}, tensePreterite},
+		{[]string{"anterior", "indicative", "past"}, ""},
+	} {
+		if got := french.tenseOf(c.tags); got != c.want {
+			t.Errorf("tenseOf(%v) = %q, want %q", c.tags, got, c.want)
 		}
 	}
 }

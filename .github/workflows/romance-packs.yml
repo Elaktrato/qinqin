@@ -65,6 +65,11 @@ jobs:
             it) en=Italian de=Italienisch ;;
             *) echo "::error::unknown language '$lang' (label '$LABEL'): want fr or it"; exit 1 ;;
           esac
+          # Stop before gigabytes of downloads when the tool has no settings file for the language yet.
+          if ! grep -qs "Code: \"$lang\"" server/tools/romancepacks/lang_*.go; then
+            echo "::error::server/tools/romancepacks registers no language $lang (no lang_$lang.go)"
+            exit 1
+          fi
           {
             echo "LANGUAGE=$lang"
             echo "KAIKKI_EN=$en"
@@ -96,9 +101,11 @@ jobs:
             curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$out.html" "$base"
             text "$out.html" > "$RUNNER_TEMP/report/licence-$name-kaikki.txt"
             # The JSONL of all the language's entries, not one of its by-part-of-speech files, when the page names it.
-            file="$(grep -oE "href=\"[^\"]*kaikki\\.org-dictionary-$name\\.jsonl(\\.gz)?\"" "$out.html" | head -n 1 | sed -E 's/^href="//; s/"$//' || true)"
+            # The page links a name with letters outside ASCII percent-encoded (Franz%C3%B6sisch).
+            names="$name|$(jq -rn --arg s "$name" '$s|@uri')"
+            file="$(grep -oE "href=\"[^\"]*kaikki\\.org-dictionary-($names)\\.jsonl(\\.gz)?\"" "$out.html" | head -n 1 | sed -E 's/^href="//; s/"$//' || true)"
             if [ -z "$file" ]; then
-              file="$(grep -oE "href=\"[^\"]*kaikki\\.org-dictionary-$name[^\"]*\\.jsonl(\\.gz)?\"" "$out.html" | head -n 1 | sed -E 's/^href="//; s/"$//' || true)"
+              file="$(grep -oE "href=\"[^\"]*kaikki\\.org-dictionary-($names)[^\"]*\\.jsonl(\\.gz)?\"" "$out.html" | head -n 1 | sed -E 's/^href="//; s/"$//' || true)"
             fi
             if [ -z "$file" ]; then
               echo "No link to the $name JSONL on $base; its links:"

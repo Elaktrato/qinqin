@@ -126,7 +126,7 @@ func (lg *language) verbForms(forms []kForm, st *tableStats) []formRow {
 	main, rest = firstTable(forms, &tableStats{formTags: map[string]int{}})
 	var out []formRow
 	add := func(f kForm, pronominal bool) {
-		form := formOK(f)
+		form := lg.verbForm(f)
 		if form == "" || strings.Contains(form, " ") {
 			return
 		}
@@ -298,7 +298,7 @@ func formsFile(lx *lexicon, st *formsStats) []byte {
 	}
 	hasTable := map[string]bool{}
 	for _, l := range lx.lemmas {
-		if l.spelling != "" || !formWordOK(l.word) {
+		if l.spelling != "" && (l.variety != "" || len(l.forms) == 0) || !formWordOK(l.word) {
 			continue
 		}
 		if len(l.forms) > 0 {

@@ -37,10 +37,16 @@ func (l *language) taughtIPA(sounds []kSound, st *ipaStats) []string {
 			plain = append(plain, ipa)
 		}
 	}
-	phonemic := func(x string) bool { return strings.HasPrefix(x, "/") }
+	// A liaison form (tous: /tuz‿/) gives way to the word's own reading when there is one.
+	phonemic := func(x string) bool { return strings.HasPrefix(x, "/") && !strings.HasSuffix(x, "‿/") }
 	ipa := ""
 	for _, list := range [][]string{taught, plain} {
 		if i := slices.IndexFunc(list, phonemic); i >= 0 && ipa == "" {
+			ipa = list[i]
+		}
+	}
+	for _, list := range [][]string{taught, plain} {
+		if i := slices.IndexFunc(list, func(x string) bool { return strings.HasPrefix(x, "/") }); i >= 0 && ipa == "" {
 			ipa = list[i]
 		}
 	}

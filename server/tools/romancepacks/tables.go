@@ -81,6 +81,8 @@ func (lg *language) tenseOf(tags []string) string {
 		return slotImperative
 	case has("gerund"):
 		return slotGerund
+	case has("participle", "present"):
+		return "" // a present participle that is no gerund (Italian parlante) has no slot
 	case has("participle"):
 		return slotParticiple
 	case has("infinitive"):
@@ -121,10 +123,11 @@ type tableStats struct {
 }
 
 // formOK is a form's clean text, or "" when no table keeps it: also a transcription the source put among the forms
-// (parler's 1s "paʁl"), whose IPA letters no spelling has.
+// (parler's 1s "paʁl", asseoir's "/a.swa.je/"), by its IPA letters or its slash or bracket.
 func formOK(f kForm) string {
 	form := packkit.CleanText(f.Form)
-	if form == "" || form == "-" || form == "—" || len(form) > maxWordBytes || strings.ContainsFunc(form, isIPALetter) {
+	if form == "" || form == "-" || form == "—" || len(form) > maxWordBytes || strings.ContainsFunc(form, isIPALetter) ||
+		strings.HasPrefix(form, "/") || strings.HasPrefix(form, "[") {
 		return ""
 	}
 	for _, t := range f.Tags {
@@ -167,8 +170,34 @@ func (s *slotForms) add(slot, form string) {
 	}
 }
 
-// auxiliaryRe reads the auxiliary of a compound infinitive ("avoir + past participle", "être + past participle").
+// auxiliaryRe reads the auxiliary of a compound infinitive ("avoir + past participle", "être + past participle", a
+// pronominal verb's "s'être + past participle").
 var auxiliaryRe = regexp.MustCompile(`^(\S+) \+ past participle$`)
+
+// verbForm is a verb form as a table cell: its clean text without the object pronoun a pronominal verb's table puts
+// before it (French s'absenter: "m'absente", "nous absentons", "s'absentant"), "" when no table keeps it.
+func (lg *language) verbForm(f kForm) string {
+	form := formOK(f)
+	for _, p := range lg.PronounPrefixes {
+		if rest, ok := strings.CutPrefix(form, p); ok && rest != "" {
+			return rest
+		}
+	}
+	return form
+}
+
+// auxiliary is the auxiliary a compound infinitive row names, without a pronominal verb's pronoun; "" for another
+// form.
+func (lg *language) auxiliary(f kForm) string {
+	if !slices.Contains(f.Tags, "infinitive") || !slices.Contains(f.Tags, "multiword-construction") {
+		return ""
+	}
+	m := auxiliaryRe.FindStringSubmatch(packkit.CleanText(f.Form))
+	if m == nil {
+		return ""
+	}
+	return lg.verbForm(kForm{Form: m[1]})
+}
 
 // conjugation is a verb's conjugation attr: each tense with the persons the source gives, the imperatives, the gerund,
 // the masculine singular past participle(s) and the auxiliaries of the compound infinitive, without the other regions'
@@ -177,13 +206,11 @@ func (lg *language) conjugation(forms []kForm, st *tableStats) string {
 	forms, _ = firstTable(forms, st)
 	sf := newSlotForms()
 	for _, f := range forms {
-		if slices.Contains(f.Tags, "infinitive") && slices.Contains(f.Tags, "multiword-construction") && len(f.Tags) == 2 {
-			if m := auxiliaryRe.FindStringSubmatch(packkit.CleanText(f.Form)); m != nil {
-				sf.add(slotAuxiliary, m[1])
-			}
+		if aux := lg.auxiliary(f); aux != "" {
+			sf.add(slotAuxiliary, aux)
 			continue
 		}
-		form := formOK(f)
+		form := lg.verbForm(f)
 		if form == "" {
 			continue
 		}

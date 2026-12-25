@@ -52,6 +52,11 @@ type language struct {
 	SpellingOf *regexp.Regexp
 	// ContractionParts are the parts of contractions whose gloss names none.
 	ContractionParts map[string][]string
+	// PronounPrefixes are the object pronouns a pronominal verb's table writes before its forms ("m'", "nous "), taken
+	// off the cells.
+	PronounPrefixes []string
+	// FillOtherColumn is the column of fill-checks-<code>.tsv that lists the meanings to label as the other variety.
+	FillOtherColumn string
 	// HistoricPast reports that the past tagged "historic" (French passé simple) is the table's preterite.
 	HistoricPast bool
 }
