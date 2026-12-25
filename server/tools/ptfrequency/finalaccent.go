@@ -192,3 +192,16 @@ func (ix *index) shortFormOf(i int) []int {
 	}
 	return out
 }
+
+// capitalTwin: the word is written with a capital and a word in lower case of its part of speech is written alike
+// (Suo, the formal suo; Dottor beside dottor): the lower-case word takes the count (language.namesUncounted).
+func (ix *index) capitalTwin(i int) bool {
+	w := ix.words[i]
+	if w.isLower() {
+		return false
+	}
+	lower := strings.ToLower(w.written)
+	return slices.ContainsFunc(ix.forms[formKey(lower)], func(j int) bool {
+		return ix.words[j].isLower() && ix.words[j].pos == w.pos && ix.words[j].written == lower
+	})
+}

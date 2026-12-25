@@ -1,23 +1,24 @@
 name: romance-packs
 
 # Builds the Wiktionary packs of a Romance study language with `go run ./tools/romancepacks build --language <code>`
-# (French, the French of France taught; Italian next): <code>-words (the language-only words: headword, IPA of the taught
-# variety, grammar, conjugation tables with the auxiliary, variety and spelling labels; no meanings),
-# enwiktionary-<code>-en and dewiktionary-<code>-de (one meaning pack per language pair) and <code>-forms (the form index
-# of the words' tables and English Wiktionary's pages of inflected forms), from kaikki.org's extracts of English and
-# German Wiktionary. Words with no meaning in a pair take the German (English) words whose translation table lists them
-# (tools/internal/wiktfill: kaikki.org's extracts of German Wiktionary's German entries and English Wiktionary's English
-# entries). The teacher review's meaning fixes (tools/romancepacks/gloss-overrides-<code>.tsv) are applied to the meaning
-# packs. When server/tools/ptfrequency/<code>/pin.json pins the language's FrequencyWords list, it then builds
-# <code>-frequency and <code>-levels (tools/ptfrequency), and when tools/tatoeba has a command for the language (italian;
-# french to come), <code>-sentences-tatoeba-en and -de from Tatoeba's exports (CC BY 2.0 FR, read from the downloads page
-# at build time); each of those steps is skipped, and says so in the summary, otherwise.
-# It records each extract's URL, size and SHA-256, the Wiktionary edition's licence page (read at build time; the run
-# stops when it names no CC BY-SA licence) and kaikki.org's own text about the data, uploads the pack folders, the
-# report with the teachers' review sample and the release zips as workflow artifacts, with the report and the pin lines
-# in the job summary. Nothing is published or committed: a maintainer uploads the zips to the data release and commits
-# the pins (docs/wiki/Data-and-licences.md). A pull request runs it when labelled `romance-packs-fr` (French) or
-# `romance-packs-it` (Italian); a manual run names the language.
+# (French, the French of France taught, and Italian, the standard Italian of Italy): <code>-words (the language-only
+# words: headword, IPA of the taught variety, grammar, conjugation tables with the auxiliary, variety and spelling
+# labels; no meanings), enwiktionary-<code>-en and dewiktionary-<code>-de (one meaning pack per language pair) and
+# <code>-forms (the form index of the words' tables and English Wiktionary's pages of inflected forms), from
+# kaikki.org's extracts of English and German Wiktionary. Words with no meaning in a pair take the German (English)
+# words whose translation table lists them (tools/internal/wiktfill: kaikki.org's extracts of German Wiktionary's German
+# entries and English Wiktionary's English entries). The teacher review's meaning fixes
+# (tools/romancepacks/gloss-overrides-<code>.tsv) are applied to the meaning packs. When
+# server/tools/ptfrequency/<code>/pin.json pins the language's FrequencyWords list, it then builds <code>-frequency and
+# <code>-levels (tools/ptfrequency), and when tools/tatoeba has a command for the language (italian; french to come),
+# <code>-sentences-tatoeba-en and -de from Tatoeba's exports (CC BY 2.0 FR, read from the downloads page at build time);
+# each of those steps is skipped, and says so in the summary, otherwise. It records each extract's URL, size and
+# SHA-256, the Wiktionary edition's licence page (read at build time; the run stops when it names no CC BY-SA licence)
+# and kaikki.org's own text about the data, uploads the pack folders, the report with the teachers' review sample and
+# the release zips as workflow artifacts, with the report and the pin lines in the job summary. Nothing is published or
+# committed: a maintainer uploads the zips to the data release and commits the pins (docs/wiki/Data-and-licences.md). A
+# pull request runs it when labelled `romance-packs-fr` (French) or `romance-packs-it` (Italian); a manual run names the
+# language.
 on:
   pull_request:
     types: [labeled]

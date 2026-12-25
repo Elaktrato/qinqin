@@ -4,9 +4,7 @@ import (
 	"bufio"
 	"bytes"
 	"cmp"
-	"crypto/sha256"
 	"encoding/csv"
-	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -22,45 +20,6 @@ import (
 	"qinqin/internal/lemma"
 	"qinqin/tools/internal/packkit"
 )
-
-// listPin is pin.json: where the list comes from, its licence and its size
-// and SHA-256.
-type listPin struct {
-	Repository string `json:"repository"`
-	Commit     string `json:"commit"`
-	Path       string `json:"path"`
-	Bytes      int64  `json:"bytes"`
-	SHA256     string `json:"sha256"`
-	Licence    string `json:"licence"`
-}
-
-func checkListPin(path, list string) (listPin, error) {
-	var p listPin
-	b, err := os.ReadFile(path)
-	if err != nil {
-		return p, err
-	}
-	if err := json.Unmarshal(b, &p); err != nil {
-		return p, fmt.Errorf("%s: %w", path, err)
-	}
-	if p.Commit == "" || p.Path == "" || p.Bytes <= 0 || p.SHA256 == "" || p.Licence != "CC BY-SA 4.0" {
-		return p, fmt.Errorf("%s: needs the commit, the path, the size, the SHA-256 and the licence CC BY-SA 4.0", path)
-	}
-	f, err := os.Open(list)
-	if err != nil {
-		return p, err
-	}
-	defer f.Close()
-	h := sha256.New()
-	n, err := io.Copy(h, f)
-	if err != nil {
-		return p, err
-	}
-	if got := hex.EncodeToString(h.Sum(nil)); n != p.Bytes || got != p.SHA256 {
-		return p, fmt.Errorf("%s: %d bytes, sha256 %s; the pin says %d bytes, sha256 %s: download %s at %s", list, n, got, p.Bytes, p.SHA256, p.Path, p.Commit)
-	}
-	return p, nil
-}
 
 // word is one pt-words entry a count can go to. noCount says why it takes no count of its own (formentries.go): it is
 // a form of another word, whose count the form gives.
@@ -434,19 +393,6 @@ type freqStats struct {
 	words, rows                       int
 	brazilian, pre1990                []string // untaught words with a count, the most frequent first
 	brazilianUnmarked                 []string // brazilian.tsv words pt-words does not mark BR: no count
-}
-
-// capitalTwin: the word is written with a capital and a word in lower case of its part of speech is written alike
-// (Suo, the formal suo; Dottor beside dottor): the lower-case word takes the count (language.namesUncounted).
-func (ix *index) capitalTwin(i int) bool {
-	w := ix.words[i]
-	if w.isLower() {
-		return false
-	}
-	lower := strings.ToLower(w.written)
-	return slices.ContainsFunc(ix.forms[formKey(lower)], func(j int) bool {
-		return ix.words[j].isLower() && ix.words[j].pos == w.pos && ix.words[j].written == lower
-	})
 }
 
 // maxListLine bounds a line of the list (a word and a count).
