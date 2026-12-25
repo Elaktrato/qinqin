@@ -52,6 +52,10 @@ type Rules struct {
 	// Malay are the rules of the Malay pack (#210), built by the malay
 	// command the same way, from Tatoeba's Standard Malay (zsm) only.
 	Malay *FiledRules `json:"malay,omitempty"`
+	// English are the rules of the English packs (English plan), built by
+	// the english command as the Lithuanian ones, with German and Croatian
+	// translations.
+	English *FiledRules `json:"english,omitempty"`
 	// Lithuanian are the rules of the Lithuanian packs (#206), built by the
 	// lithuanian command as the Russian ones.
 	Lithuanian *FiledRules `json:"lithuanian,omitempty"`
@@ -531,6 +535,17 @@ func (r Rules) check() error {
 	if r.Spanish != nil {
 		if err := r.Spanish.checkSpanish(); err != nil {
 			return err
+		}
+	}
+	if r.English != nil {
+		if err := r.English.check("english"); err != nil {
+			return err
+		}
+		if r.English.Tatoeba != "eng" {
+			return fmt.Errorf("english: tatoeba must be eng")
+		}
+		if r.English.Variety != nil || r.English.Context != nil || len(r.English.HeldWords) > 0 {
+			return fmt.Errorf("english: the variety filter, the context rules and heldWords are Portuguese only")
 		}
 	}
 	if r.Malay != nil {

@@ -244,6 +244,11 @@ func splitWords(text string, l *filedLang) []wordToken {
 			j++
 		}
 		w := string(rs[i:j])
+		if l.contractions {
+			if read, end, ok := contraction(rs, i, j); ok {
+				w, j = read, end
+			}
+		}
 		t := wordToken{text: w, key: lemmaforms.Key(l.code, w), initial: len(out) == 0, capital: unicode.IsUpper(rs[i]), letters: true, pause: pause}
 		t.start = t.initial || boundary && t.capital
 		boundary, pause = false, false
