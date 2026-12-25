@@ -6,7 +6,7 @@
 //
 // Usage:
 //
-//   node scripts/build-grammar-pack.mjs [--pack zh|ja|de|de-en|ru|ru-de|pt|pt-de|es|es-de|ko|ko-de|ms|lt|en-de|en-hr|it|it-de] [--check] [--complete]
+//   node scripts/build-grammar-pack.mjs [--pack zh|ja|de|de-en|ru|ru-de|pt|pt-de|es|es-de|ko|ko-de|ms|lt|en-de|en-hr|it|it-de|fr|fr-de] [--check] [--complete]
 //       [--authored <dir>] [--out <dir>]
 //
 // --pack picks the pack (default zh: plugins/data/zh-grammar; ja:
@@ -22,7 +22,9 @@
 // plugins/data/en-grammar-de, British English explained in German, with a sounds level and
 // the British IPA; en-hr: plugins/data/en-grammar-hr, the same lessons explained in
 // Croatian, built after en-grammar-de; it: plugins/data/it-grammar, Italian explained in English; it-de:
-// plugins/data/it-grammar-de, the same lessons explained in German, built after it-grammar). Defaults: --authored <pack dir>/authored and
+// plugins/data/it-grammar-de, the same lessons explained in German, built after it-grammar; fr:
+// plugins/data/fr-grammar, French explained in English; fr-de: plugins/data/fr-grammar-de, the same lessons explained
+// in German, built after fr-grammar). Defaults: --authored <pack dir>/authored and
 // --out <pack dir>. --check validates and writes nothing; --complete
 // additionally requires every level's fragment, every row 1..level.rows to
 // appear at least once, and the pack's total lesson range.
@@ -150,6 +152,18 @@ export const IT_DE_LEVELS = [
 	{ id: 'a2', name: 'Stufe A2 · Italienisch im Alltag', schemeLevel: 'A2', rows: 30 },
 	{ id: 'b1', name: 'Stufe B1 · Zusammenhängend sprechen', schemeLevel: 'B1', rows: 28 }
 ];
+export const FR_LEVELS = [
+	{ id: 'sounds', name: 'Sounds and spelling', schemeLevel: '', rows: 10 },
+	{ id: 'a1', name: 'Level A1 · First sentences', schemeLevel: 'A1', rows: 33 },
+	{ id: 'a2', name: 'Level A2 · Everyday French', schemeLevel: 'A2', rows: 30 },
+	{ id: 'b1', name: 'Level B1 · Connected speech', schemeLevel: 'B1', rows: 28 }
+];
+export const FR_DE_LEVELS = [
+	{ id: 'sounds', name: 'Laute und Schreibung', schemeLevel: '', rows: 10 },
+	{ id: 'a1', name: 'Stufe A1 · Erste Sätze', schemeLevel: 'A1', rows: 33 },
+	{ id: 'a2', name: 'Stufe A2 · Französisch im Alltag', schemeLevel: 'A2', rows: 30 },
+	{ id: 'b1', name: 'Stufe B1 · Zusammenhängend sprechen', schemeLevel: 'B1', rows: 28 }
+];
 export const ES_DE_LEVELS = [
 	{ id: 'sounds', name: 'Laute und Schreibung', schemeLevel: '', rows: 11 },
 	{ id: 'a1', name: 'Stufe A1 · Erste Sätze', schemeLevel: 'A1', rows: 33 },
@@ -269,6 +283,16 @@ const IT_SOURCE_TAIL =
 	'native-speaker teachers, not yet by a person (REVIEW.md).';
 const IT_SOURCE = 'Italian grammar explained in English. ' + IT_SOURCE_TAIL;
 const IT_DE_SOURCE = 'Italian grammar explained in German, for German speakers. ' + IT_SOURCE_TAIL;
+const FR_SOURCE_TAIL =
+	'The French taught is the French of France (standard pronunciation, the spelling most French texts use, with the\n' +
+	'1990 corrections accepted but not required); Quebec, Belgian, Swiss and African forms are named as regional, never\n' +
+	'taught as the norm. The CEFR describes what a learner can do, not which grammar to teach, and no DELF, DALF or\n' +
+	'France Education International text is reproduced: the selection and order of grammar points per level are\n' +
+	'qinqin\u2019s own, and the levels are estimates. Explanations, examples, IPA, translations and exercises were\n' +
+	'written by an AI model (Claude, Anthropic) and reviewed by agents acting as native-speaker teachers, not yet by a\n' +
+	'person (REVIEW.md).';
+const FR_SOURCE = 'French grammar explained in English. ' + FR_SOURCE_TAIL;
+const FR_DE_SOURCE = 'French grammar explained in German, for German speakers. ' + FR_SOURCE_TAIL;
 const PT_DE_SOURCE = 'European Portuguese grammar explained in German, for German speakers. ' + PT_SOURCE_TAIL;
 
 const KO_SOURCE_TAIL =
@@ -521,6 +545,39 @@ export const PACKS = {
 		soundsLevel: 'sounds',
 		twin: 'it-grammar'
 	},
+	fr: {
+		dir: 'fr-grammar',
+		levels: FR_LEVELS,
+		scheme: null,
+		heading: '# French grammar — coverage',
+		source: FR_SOURCE,
+		rowColumn: 'Grammar point (qinqin\u2019s selection)',
+		minLessons: 80,
+		maxLessons: 130,
+		readings: false,
+		ipa: true,
+		ipaCheck: checkFrIpa,
+		latin: true,
+		statedOrder: true,
+		soundsLevel: 'sounds'
+	},
+	'fr-de': {
+		dir: 'fr-grammar-de',
+		levels: FR_DE_LEVELS,
+		scheme: null,
+		heading: '# French grammar explained in German — coverage',
+		source: FR_DE_SOURCE,
+		rowColumn: 'Grammar point (qinqin\u2019s selection)',
+		minLessons: 80,
+		maxLessons: 130,
+		readings: false,
+		ipa: true,
+		ipaCheck: checkFrIpa,
+		latin: true,
+		statedOrder: true,
+		soundsLevel: 'sounds',
+		twin: 'fr-grammar'
+	},
 	ms: {
 		dir: 'ms-grammar',
 		levels: MS_LEVELS,
@@ -625,6 +682,20 @@ export function checkItIpa(reading) {
 	if (!/^\/[^/]+\/$/.test(reading)) return 'want the IPA between slashes, like /ˈparlo itaˈljano/';
 	for (const ch of Array.from(reading.slice(1, -1).normalize('NFD'))) {
 		if (!IT_IPA.has(ch)) return `${JSON.stringify(ch)} is not a symbol of the Italian IPA (spelling letters, capitals and punctuation are refused)`;
+	}
+	return '';
+}
+
+// The IPA of the French packs: a broad transcription of the standard French of France between slashes, as fr-words'
+// IPA writes it: the oral vowels (with ɛ, ɔ, ø, œ, ə and the open a only), the nasal vowels written with the
+// combining tilde (U+0303: ɑ̃ ɛ̃ ɔ̃ œ̃), the glides j, w and ɥ, the uvular ʁ, the linking mark ‿ of a liaison, the
+// syllable dot and spaces. French has no lexical stress, so no stress mark is written; the length mark ː is refused
+// too. A letter of the spelling (c, h, q, x, y, r) is refused.
+const FR_IPA = new Set([...'aɑeɛiouyøœəɔjwɥbdfɡklmnɲŋpʁstvzʃʒ\u0303‿. ']);
+export function checkFrIpa(reading) {
+	if (!/^\/[^/]+\/$/.test(reading)) return 'want the IPA between slashes, like /ʒə paʁl fʁɑ̃sɛ/';
+	for (const ch of Array.from(reading.slice(1, -1).normalize('NFD'))) {
+		if (!FR_IPA.has(ch)) return `${JSON.stringify(ch)} is not a symbol of the French IPA (spelling letters, stress and length marks, capitals and punctuation are refused)`;
 	}
 	return '';
 }

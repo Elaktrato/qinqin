@@ -1,0 +1,2495 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 16,
+			"label": "Negation: jamais, rien, personne, plus",
+			"lesson": {
+				"id": "a2-negation-more",
+				"level": "a2",
+				"title": "More negation: ne... jamais, ne... rien, ne... personne, ne... plus",
+				"summary": "Ne... pas has relatives: ne... jamais (never), ne... rien (nothing), ne... personne (nobody), ne... plus (no longer). Ne goes before the verb, the second word after it; rien and personne can also open the sentence: Personne n'est venu.",
+				"pattern": [
+					"ne + verb + jamais / rien / plus: je ne fume plus, il ne mange rien",
+					"je n'ai jamais vu, je n'ai rien dit · but je n'ai vu personne",
+					"Rien ne marche. Personne n'est venu. · plus de, jamais de + noun"
+				],
+				"body": [
+					"Ne... pas is only one of a family of negations that work the same way: ne (n' before a vowel) goes before the verb and a second word comes after it. Ne... jamais means never: Il ne boit jamais d'alcool. Ne... rien means nothing, not anything: Je ne comprends rien. Ne... personne means nobody, not anyone: Je ne connais personne ici. Ne... plus means no longer, not any more: Elle n'habite plus à Lyon. The second word replaces pas; it never joins it, so je ne fume pas plus is wrong when you mean I don't smoke any more. Object pronouns stay between ne and the verb, as with pas: Je ne le vois jamais.",
+					"In the passé composé, jamais, rien and plus go between the auxiliary and the participle, exactly like pas: Je n'ai jamais mangé d'escargots; Il n'a rien dit; Nous ne sommes plus retournés là-bas. Personne is the exception: it comes after the participle, where a noun object would stand: Je n'ai vu personne; Elle n'a invité personne. After jamais and plus, as after pas, un, une, du, de la and des become de: Je n'ai plus de pain; Il ne mange jamais de viande.",
+					"Rien and personne can also be the subject. They then open the sentence, ne still comes before the verb, and there is no pas: Rien ne change; Personne n'a téléphoné. The words can combine, always without pas: Je ne vois plus rien (I can't see anything any more); On ne dit jamais rien (Nobody ever says anything). Standing alone they answer a question: Qui est là ? Personne. Qu'est-ce que tu veux ? Rien. In everyday speech ne is very often dropped (J'ai rien vu, Je fume plus); the second word carries the negation. Write it, though. Ne... que looks like these but means only; it has its own lesson in this level.",
+					"English uses one negation per clause: I didn't see anybody. French uses two words but only one negative idea, so personne and rien already mean anybody and anything after ne: Je n'ai vu personne, never je n'ai pas vu personne. Watch the position of personne in the passé composé (je n'ai vu personne, not je n'ai personne vu) and do not forget ne when rien or personne is the subject. German speakers can match nie, nichts, niemand and nicht mehr one by one, but must add ne and keep de after jamais and plus: Ich trinke keinen Kaffee mehr is Je ne bois plus de café."
+				],
+				"examples": [
+					{
+						"id": "a2-negation-more-1",
+						"text": "Je ne fume plus depuis deux ans.",
+						"translation": "I haven't smoked for two years.",
+						"focus": "plus",
+						"distractors": [
+							"personne",
+							"non",
+							"aucun"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-negation-more-2",
+						"text": "Il n'y a rien dans le frigo.",
+						"translation": "There's nothing in the fridge.",
+						"focus": "rien",
+						"distractors": [
+							"pas",
+							"aucun",
+							"nul"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-negation-more-3",
+						"text": "Je n'ai vu personne au bureau ce matin.",
+						"translation": "I didn't see anybody at the office this morning.",
+						"focus": "personne",
+						"distractors": [
+							"rien",
+							"pas",
+							"aucun"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-negation-more-4",
+						"text": "Nous n'avons jamais mangé d'escargots.",
+						"translation": "We've never eaten snails.",
+						"focus": "jamais",
+						"distractors": [
+							"personne",
+							"toujours",
+							"non"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-negation-more-5",
+						"text": "Personne n'a répondu à mon message.",
+						"translation": "Nobody answered my message.",
+						"focus": "Personne",
+						"distractors": [
+							"Personnes",
+							"Jamais",
+							"Pas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-negation-more-6",
+						"text": "Rien ne change dans ce village.",
+						"translation": "Nothing changes in this village.",
+						"focus": "Rien",
+						"distractors": [
+							"Jamais",
+							"Pas",
+							"Plus"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-negation-more-7",
+						"text": "Elle ne boit plus de café le soir.",
+						"translation": "She doesn't drink coffee in the evening any more.",
+						"focus": "de",
+						"distractors": [
+							"du",
+							"des",
+							"de la"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-negation-more-8",
+						"text": "Je ne vois plus rien sans mes lunettes.",
+						"translation": "I can't see anything any more without my glasses.",
+						"focus": "plus rien",
+						"distractors": [
+							"rien plus",
+							"plus pas",
+							"jamais pas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"jamais",
+					"rien",
+					"personne",
+					"plus",
+					"ne"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Depuis, il y a, pendant, dans",
+			"lesson": {
+				"id": "a2-time-expressions",
+				"level": "a2",
+				"title": "Time expressions: depuis, il y a, pendant, dans, en",
+				"summary": "English for and in each have two or three French equivalents. Depuis + present says how long something has been going on (j'habite ici depuis trois ans); il y a means ago; pendant gives a duration; dans means in from now, en the time something takes.",
+				"pattern": [
+					"depuis + present: J'habite ici depuis trois ans. (and I still do)",
+					"il y a + past: Je suis arrivé il y a trois ans. · pendant: J'ai dormi pendant dix heures.",
+					"dans + time to come: Le train part dans dix minutes. · en: J'ai lu le livre en deux jours."
+				],
+				"body": [
+					"Depuis means since or for when an action began in the past and is still going on. French then uses the present, because the action is still true now: J'habite à Paris depuis trois ans (I have been living in Paris for three years); Il pleut depuis lundi (It has been raining since Monday). Depuis takes both a length of time (depuis trois ans) and a starting point (depuis lundi, depuis 2020). To put the length first, say Ça fait trois ans que j'habite à Paris or Il y a trois ans que j'habite à Paris. The question is Depuis combien de temps... ? (for how long) or Depuis quand... ? (since when).",
+					"Il y a followed by a length of time means ago and goes with a past tense: Je suis arrivé il y a trois ans (I arrived three years ago); Elle a téléphoné il y a une heure. Pendant gives the length of an action that is finished, or that is planned, and looks at it as a whole: J'ai dormi pendant dix heures; Nous allons rester pendant une semaine. With a length of time pendant is often left out: J'ai attendu deux heures. With partir, venir and aller, a planned stay takes pour: Je pars pour deux semaines.",
+					"For the future, dans means in, from now: Le film commence dans dix minutes; Je reviens dans une heure. En says how long something takes to do: J'ai lu ce livre en deux jours; On peut aller à Lyon en deux heures. Compare Je fais le trajet en vingt minutes (it takes me twenty minutes) with Je pars dans vingt minutes (I'm leaving twenty minutes from now). En is also used with months, years and seasons (en mai, en 2025, en été), which a later lesson of this level covers.",
+					"The typical English slip is the present perfect with depuis: I have lived here for three years is J'habite ici depuis trois ans, not j'ai habité ici depuis trois ans, which says nothing that a French speaker would say. Do not translate for with pour except after partir, venir and aller, and do not use en for in ten minutes from now: dans dix minutes. German speakers have it easier, as German also uses the present with seit: seit drei Jahren is depuis trois ans, vor drei Jahren il y a trois ans, in zehn Minuten dans dix minutes and während or lang pendant."
+				],
+				"examples": [
+					{
+						"id": "a2-time-expressions-1",
+						"text": "J'apprends le français depuis six mois.",
+						"translation": "I've been learning French for six months.",
+						"focus": "depuis",
+						"distractors": [
+							"il y a",
+							"avant",
+							"vers"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-2",
+						"text": "Je suis arrivé à Paris il y a trois ans.",
+						"translation": "I arrived in Paris three years ago.",
+						"focus": "il y a",
+						"distractors": [
+							"dans",
+							"pendant",
+							"avant"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-3",
+						"text": "Nous avons attendu le bus pendant quarante minutes.",
+						"translation": "We waited for the bus for forty minutes.",
+						"focus": "pendant",
+						"distractors": [
+							"depuis",
+							"dans",
+							"pour"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-4",
+						"text": "Le film commence dans dix minutes.",
+						"translation": "The film starts in ten minutes.",
+						"focus": "dans",
+						"distractors": [
+							"en",
+							"depuis",
+							"il y a"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-5",
+						"text": "J'ai lu ce livre en deux jours.",
+						"translation": "I read this book in two days.",
+						"focus": "en",
+						"distractors": [
+							"dans",
+							"depuis",
+							"pour"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-6",
+						"text": "Il pleut depuis lundi.",
+						"translation": "It's been raining since Monday.",
+						"focus": "depuis",
+						"distractors": [
+							"pendant",
+							"il y a",
+							"dans"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-7",
+						"text": "Ça fait une heure que je t'attends !",
+						"translation": "I've been waiting for you for an hour!",
+						"focus": "fait",
+						"distractors": [
+							"est",
+							"a",
+							"y a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-8",
+						"text": "Je pars en vacances pour deux semaines.",
+						"translation": "I'm going on holiday for two weeks.",
+						"focus": "pour",
+						"distractors": [
+							"depuis",
+							"il y a",
+							"avant"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"depuis",
+					"pendant",
+					"dans",
+					"pour",
+					"en"
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "Venir de, être en train de",
+			"lesson": {
+				"id": "a2-venir-de",
+				"level": "a2",
+				"title": "Venir de + infinitive (the recent past) and être en train de",
+				"summary": "Venir de + infinitive says that something has just happened: Je viens de manger (I've just eaten). Être en train de + infinitive stresses that an action is in progress: Je suis en train de travailler (I'm busy working). Together with aller + infinitive they place an action close to now.",
+				"pattern": [
+					"venir (present) + de + infinitive: Je viens de manger. (I've just eaten.)",
+					"être en train de + infinitive: Il est en train de travailler. (He's busy working.)",
+					"past: je venais de... / j'étais en train de... quand... · aller + infinitive: soon"
+				],
+				"body": [
+					"The recent past is built with venir in the present, de (d' before a vowel) and an infinitive: je viens de finir, tu viens de partir, il vient d'arriver, nous venons de manger, vous venez de voir, ils viennent de rentrer. It means has just or have just: Le train vient de partir (The train has just left). Object pronouns go before the infinitive: Je viens de le voir; Elle vient de me l'expliquer. It is the mirror of aller + infinitive, the near future: je vais manger (I'm about to eat), je viens de manger (I've just eaten).",
+					"In a story in the past, venir goes into the imparfait: je venais de, nous venions de. It then means had just and often sets the scene for what happened next: Nous venions de nous coucher quand le téléphone a sonné. Without de, venir keeps its normal meaning, come: Il vient manger ce soir means He's coming to eat tonight, while Il vient de manger means He's just eaten. One small word changes the whole sentence, so listen for it.",
+					"Être en train de + infinitive says that an action is going on right now, at this very moment: Ne le dérange pas, il est en train de travailler. The French present already covers the English -ing form (je travaille is both I work and I'm working), so use en train de only when you want to stress that something is in progress, often to explain why someone cannot do something else. In the past it takes the imparfait and is often interrupted by a passé composé: J'étais en train de cuisiner quand tu as appelé.",
+					"English speakers often look for a word for just and say j'ai juste mangé, which means I only ate. Use venir de; in speech you will also hear je viens juste de, which adds emphasis. Do not build an -ing form with être: je suis travailler does not exist, and je suis en train de is not needed every time English uses -ing. German speakers can think of gerade: Ich habe gerade gegessen is Je viens de manger, and Ich bin gerade dabei zu arbeiten is Je suis en train de travailler."
+				],
+				"examples": [
+					{
+						"id": "a2-venir-de-1",
+						"text": "Je viens de finir mon travail.",
+						"translation": "I've just finished my work.",
+						"focus": "viens",
+						"distractors": [
+							"vais",
+							"suis",
+							"venu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-venir-de-2",
+						"text": "Le train vient de partir, on l'a raté.",
+						"translation": "The train has just left, we've missed it.",
+						"focus": "de",
+						"distractors": [
+							"que",
+							"en",
+							"du"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-venir-de-3",
+						"text": "Mes parents viennent d'arriver à la gare.",
+						"translation": "My parents have just arrived at the station.",
+						"focus": "viennent",
+						"distractors": [
+							"vient",
+							"venons",
+							"venez"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-venir-de-4",
+						"text": "Nous venions de nous coucher quand le téléphone a sonné.",
+						"translation": "We had just gone to bed when the phone rang.",
+						"focus": "venions",
+						"distractors": [
+							"sommes venus",
+							"venons",
+							"viendrons"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-venir-de-5",
+						"text": "Ne le dérange pas, il est en train de travailler.",
+						"translation": "Don't disturb him, he's busy working.",
+						"focus": "en train de",
+						"distractors": [
+							"en train à",
+							"au train de",
+							"dans le train de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-venir-de-6",
+						"text": "Nous étions en train de dîner quand tu as appelé.",
+						"translation": "We were in the middle of dinner when you called.",
+						"focus": "étions",
+						"distractors": [
+							"sommes",
+							"avons été",
+							"avions"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-venir-de-7",
+						"text": "Elle vient de me l'expliquer.",
+						"translation": "She's just explained it to me.",
+						"focus": "me",
+						"distractors": [
+							"moi",
+							"je",
+							"m'a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-venir-de-8",
+						"text": "Qu'est-ce que tu es en train de lire ?",
+						"translation": "What are you reading?",
+						"focus": "tu es",
+						"distractors": [
+							"tu as",
+							"tu est",
+							"tu sois"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"venir",
+					"être",
+					"train"
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Quel and lequel",
+			"lesson": {
+				"id": "a2-quel-lequel",
+				"level": "a2",
+				"title": "Which one? Quel, quelle and lequel, laquelle",
+				"summary": "Quel (which, what) goes with a noun and agrees with it: quel train, quelle heure, quels livres, quelles robes. It also stands before être (Quelle est ton adresse ?) and in exclamations (Quel dommage !). Lequel, laquelle, lesquels, lesquelles replace quel + noun: which one(s).",
+				"pattern": [
+					"quel, quelle, quels, quelles + noun: Quel train ? Quelle heure ? Quels livres ?",
+					"quel + être + noun: Quelle est ton adresse ? · exclamation: Quelle belle journée !",
+					"lequel, laquelle, lesquels, lesquelles: which one(s) · auquel, duquel"
+				],
+				"body": [
+					"Quel asks which or what about a noun and agrees with it in gender and number: quel train, quelle heure, quels films, quelles chaussures. All four forms sound the same, /kɛl/, except for the liaison before a vowel in the plural: quels amis /kɛlz‿ami/. Quel can come first (Quel film tu veux voir ?), stay after the verb in relaxed speech (Tu veux voir quel film ?) or go with inversion (Quel film veux-tu voir ?). With a preposition, the preposition comes first: À quelle heure ? De quel côté ? Dans quelle ville ?",
+					"Before être, quel stands alone and agrees with the noun that follows: Quel est ton numéro ? Quelle est la date aujourd'hui ? Quels sont tes horaires ? This is how French asks what is your address, your name, the problem: Quelle est ton adresse ? (never qu'est ton adresse). Quel also opens exclamations, without the article that English needs: Quel dommage ! (What a pity!), Quelle chance ! (How lucky!), Quelle belle journée ! (What a beautiful day!).",
+					"Lequel replaces quel + noun when the noun is already known: which one. It is le, la, les joined to quel, and both parts agree: lequel, laquelle, lesquels, lesquelles. J'ai deux vélos. Lequel veux-tu ? Parmi ces robes, laquelle préfères-tu ? After à and de the article contracts as usual: auquel, auxquels, auxquelles (but à laquelle), duquel, desquels, desquelles (but de laquelle): Il y a trois musées. Auquel veux-tu aller ?",
+					"English speakers say What is... with que: qu'est-ce que est ton nom is wrong; use Quel est ton nom ? or, more naturally, Comment tu t'appelles ? Do not use quel without a noun when you mean which one: Quel veux-tu ? must be Lequel veux-tu ? And leave out the article in exclamations: Quelle surprise !, not quelle une surprise. German speakers know this pair as welcher (+ noun) and welcher (alone); French splits it into quel and lequel, and exclamations use quel where German says was für ein."
+				],
+				"examples": [
+					{
+						"id": "a2-quel-lequel-1",
+						"text": "Quelle heure est-il ?",
+						"translation": "What time is it?",
+						"focus": "Quelle",
+						"distractors": [
+							"Quel",
+							"Quelles",
+							"Qu'elle"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quel-lequel-2",
+						"text": "Quel est ton numéro de téléphone ?",
+						"translation": "What's your phone number?",
+						"focus": "Quel",
+						"distractors": [
+							"Qu'est",
+							"Quelle",
+							"Que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quel-lequel-3",
+						"text": "Quels films est-ce que tu aimes ?",
+						"translation": "What films do you like?",
+						"focus": "Quels",
+						"distractors": [
+							"Quelles",
+							"Quel",
+							"Lesquels"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quel-lequel-4",
+						"text": "Tu préfères quelle robe, la bleue ou la rouge ?",
+						"translation": "Which dress do you prefer, the blue one or the red one?",
+						"focus": "quelle",
+						"distractors": [
+							"quel",
+							"laquelle",
+							"que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quel-lequel-5",
+						"text": "J'ai deux vélos. Lequel veux-tu ?",
+						"translation": "I have two bikes. Which one do you want?",
+						"focus": "Lequel",
+						"distractors": [
+							"Quel",
+							"Laquelle",
+							"Lesquels"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quel-lequel-6",
+						"text": "Parmi ces chaussures, lesquelles te plaisent ?",
+						"translation": "Of these shoes, which ones do you like?",
+						"focus": "lesquelles",
+						"distractors": [
+							"lesquels",
+							"quelles",
+							"laquelle"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quel-lequel-7",
+						"text": "Quelle belle journée !",
+						"translation": "What a beautiful day!",
+						"focus": "Quelle",
+						"distractors": [
+							"Quelle une",
+							"Quel",
+							"Comme"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quel-lequel-8",
+						"text": "Il y a trois musées ici. Auquel veux-tu aller ?",
+						"translation": "There are three museums here. Which one do you want to go to?",
+						"focus": "Auquel",
+						"distractors": [
+							"Lequel",
+							"À lequel",
+							"Duquel"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"quel",
+					"lequel"
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Quelque chose, quelqu'un, chaque, tout",
+			"lesson": {
+				"id": "a2-indefinites",
+				"level": "a2",
+				"title": "Indefinites: quelque chose, quelqu'un, chaque, chacun, tout, tous",
+				"summary": "Quelque chose (something) and quelqu'un (someone) take de before an adjective: quelque chose de bon. Chaque (each, every) goes with a singular noun, chacun stands alone. Tout agrees: tout le temps, toute la journée, tous les jours, toutes les semaines.",
+				"pattern": [
+					"quelque chose, quelqu'un · quelque chose de bon, quelqu'un d'intéressant",
+					"chaque + singular noun: chaque jour · chacun, chacune: each one (singular verb)",
+					"tout le, toute la, tous les, toutes les + noun · tout (everything) · tous /tus/ (all of them)"
+				],
+				"body": [
+					"Quelque chose means something or anything in a question: Tu veux quelque chose ? Quelqu'un means somebody or anybody in a question: Quelqu'un a appelé ? Both are masculine and singular, and an adjective after them is joined with de: quelque chose de bon, quelque chose d'important, quelqu'un de sympathique, quelqu'un d'intelligent. Their negative partners are the words of the negation lesson: ne... rien and ne... personne. Tu as vu quelqu'un ? Non, je n'ai vu personne.",
+					"Chaque means each or every. It goes before a singular noun and never changes: chaque jour, chaque semaine, chaque élève. It has no plural, so chaques does not exist. When the noun is left out, use the pronoun chacun, or chacune for a feminine noun: Chacun apporte quelque chose (Everyone brings something); Les chambres ont chacune une salle de bains. The verb after chacun is singular.",
+					"Tout agrees with its noun and is followed by the article: tout le temps, toute la journée, tous les jours, toutes les semaines. Tous les jours and chaque jour both mean every day; toute la journée means all day long. Tout le monde means everybody and takes a singular verb: Tout le monde est là. Alone, tout means everything: J'ai tout compris. Tous and toutes can also be pronouns meaning all of them: Mes amis sont tous venus. The pronoun tous is said /tus/, with the s, while tous before a noun is /tu/: tous les jours /tu le ʒuʁ/, ils sont tous là /il sɔ̃ tus la/.",
+					"English speakers forget de after quelque chose and quelqu'un: something interesting is quelque chose d'intéressant, not quelque chose intéressant. Everybody is tout le monde with a singular verb (tout le monde sont is wrong), and every day is tous les jours, with the plural noun, or chaque jour, with the singular. German speakers can match etwas and jemand, and jeder with both chaque and chacun; note that French adds de where German simply puts the adjective after (etwas Gutes, quelque chose de bon)."
+				],
+				"examples": [
+					{
+						"id": "a2-indefinites-1",
+						"text": "Tu veux boire quelque chose ?",
+						"translation": "Would you like something to drink?",
+						"focus": "quelque chose",
+						"distractors": [
+							"quelque choses",
+							"quelqu'un",
+							"chaque"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-2",
+						"text": "J'ai rencontré quelqu'un de très sympathique.",
+						"translation": "I met someone very nice.",
+						"focus": "de",
+						"distractors": [
+							"d'un",
+							"qui",
+							"du"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-3",
+						"text": "Chaque matin, je prends le bus à sept heures.",
+						"translation": "Every morning I take the bus at seven.",
+						"focus": "Chaque",
+						"distractors": [
+							"Chaques",
+							"Chacun",
+							"Tous"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-4",
+						"text": "Chacun apporte quelque chose à manger.",
+						"translation": "Everyone brings something to eat.",
+						"focus": "Chacun",
+						"distractors": [
+							"Chaque",
+							"Chacuns",
+							"Tous"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-5",
+						"text": "Il a plu toute la journée.",
+						"translation": "It rained all day.",
+						"focus": "toute",
+						"distractors": [
+							"tout",
+							"toutes",
+							"tous"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-6",
+						"text": "Je vais à la piscine tous les samedis.",
+						"translation": "I go to the swimming pool every Saturday.",
+						"focus": "tous",
+						"distractors": [
+							"tout",
+							"toutes",
+							"chaque"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-7",
+						"text": "Mes amis sont tous venus à ma fête.",
+						"translation": "My friends all came to my party.",
+						"focus": "tous",
+						"distractors": [
+							"tout",
+							"toutes",
+							"chaque"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-8",
+						"text": "Tout le monde est content.",
+						"translation": "Everybody is happy.",
+						"focus": "est",
+						"distractors": [
+							"sont",
+							"êtes",
+							"sommes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"quelque chose",
+					"quelqu'un",
+					"chaque",
+					"chacun",
+					"tout"
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "Possessive pronouns: le mien, le tien...",
+			"lesson": {
+				"id": "a2-possessive-pronouns",
+				"level": "a2",
+				"title": "Possessive pronouns: le mien, la tienne, les leurs",
+				"summary": "A possessive pronoun replaces a possessive and its noun: ta voiture becomes la tienne (yours). Article and pronoun agree with the thing owned, not with the owner: Paul cherche sa veste, c'est la sienne. Le nôtre and le vôtre carry a circumflex.",
+				"pattern": [
+					"le mien, la mienne, les miens, les miennes · le tien... · le sien...",
+					"le nôtre, la nôtre, les nôtres · le vôtre... · le leur, la leur, les leurs",
+					"agrees with the thing owned: ta voiture → la tienne · au mien, du tien, des leurs"
+				],
+				"body": [
+					"Possessive pronouns stand for a possessive determiner and its noun, so that the noun need not be repeated: Ce n'est pas mon vélo, c'est le tien (it's yours). Each is made of the article and a possessive word: le mien, la mienne, les miens, les miennes (mine); le tien, la tienne, les tiens, les tiennes (yours, for tu); le sien, la sienne, les siens, les siennes (his, hers, its). For several owners: le nôtre, la nôtre, les nôtres (ours); le vôtre, la vôtre, les vôtres (yours, for vous); le leur, la leur, les leurs (theirs).",
+					"As with mon, ma, mes, the form agrees with the thing owned, not with the owner. Paul cherche sa veste. C'est la sienne ? uses la sienne because veste is feminine, even though Paul is a man; Marie a perdu son sac, et Paul a perdu le sien uses le sien for both. So le sien and la sienne each mean his or hers, and only the context tells which. Le nôtre and le vôtre have a circumflex and a closed o, /lə notʁ/, while the determiners notre and votre have none and an open o, /nɔtʁ/.",
+					"The article contracts with à and de in the usual way: au mien, aux tiens, du sien, des leurs. Je pense à mes vacances, et toi, tu penses aux tiennes; Ils ont parlé des leurs. To say simply who something belongs to, French often prefers être à + stressed pronoun: Ce stylo est à moi (This pen is mine); C'est à qui ? C'est à elle. Le mien is used when you pick out one thing among several or compare: Ton jardin est plus grand que le mien.",
+					"English speakers choose his or hers by the owner and say la sien for Paul's jacket or le sienne for Marie's bag; let the noun decide instead. Do not forget the article (c'est mien is wrong in modern French) or the circumflex of nôtre and vôtre. German speakers know the pattern from meiner, meine, meins, which also agree with the thing owned; French adds the article and, unlike German seiner and ihrer, has one form for his and hers: le sien."
+				],
+				"examples": [
+					{
+						"id": "a2-possessive-pronouns-1",
+						"text": "Ce n'est pas ma clé, c'est la tienne.",
+						"translation": "It's not my key, it's yours.",
+						"focus": "la tienne",
+						"distractors": [
+							"le tien",
+							"la tien",
+							"les tiennes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-2",
+						"text": "Mon vélo est rouge, et le tien ?",
+						"translation": "My bike is red, what about yours?",
+						"focus": "le tien",
+						"distractors": [
+							"la tienne",
+							"le tienne",
+							"ton"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-3",
+						"text": "Marie a oublié son parapluie, alors je lui prête le mien.",
+						"translation": "Marie has forgotten her umbrella, so I'm lending her mine.",
+						"focus": "le mien",
+						"distractors": [
+							"la mienne",
+							"mon",
+							"les miens"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-4",
+						"text": "Paul cherche sa veste. C'est la sienne ?",
+						"translation": "Paul is looking for his jacket. Is this his?",
+						"focus": "la sienne",
+						"distractors": [
+							"le sien",
+							"la sien",
+							"sa"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-5",
+						"text": "Nos enfants jouent avec les vôtres.",
+						"translation": "Our children are playing with yours.",
+						"focus": "les vôtres",
+						"distractors": [
+							"les votres",
+							"vos",
+							"les vôtre"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-6",
+						"text": "Leur maison est plus grande que la nôtre.",
+						"translation": "Their house is bigger than ours.",
+						"focus": "la nôtre",
+						"distractors": [
+							"la notre",
+							"notre",
+							"le nôtre"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-7",
+						"text": "J'ai parlé de mes vacances, ils ont parlé des leurs.",
+						"translation": "I talked about my holidays, they talked about theirs.",
+						"focus": "des leurs",
+						"distractors": [
+							"de les leurs",
+							"de leurs",
+							"des leur"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-8",
+						"text": "Ce stylo est à moi, pas à toi.",
+						"translation": "This pen is mine, not yours.",
+						"focus": "à moi",
+						"distractors": [
+							"à me",
+							"à mien",
+							"de moi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"mien",
+					"tien",
+					"sien",
+					"nôtre",
+					"vôtre",
+					"leur"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "Celui, celle, ceux, celles",
+			"lesson": {
+				"id": "a2-demonstrative-pronouns",
+				"level": "a2",
+				"title": "Demonstrative pronouns: celui, celle, ceux, celles (-ci, -là)",
+				"summary": "Celui, celle, ceux, celles mean the one(s) and replace a noun already mentioned. They never stand alone: they are followed by -ci or -là (celle-ci, this one), by de (celui de Marc, Marc's) or by qui or que (ceux qui veulent). Ça stands for things with no name.",
+				"pattern": [
+					"celui (m.), celle (f.), ceux (m. pl.), celles (f. pl.)",
+					"+ -ci / -là: celui-ci, celle-là · + de: celui de Marc · + qui / que: celle que je préfère",
+					"ça, cela for an idea or a thing you don't name: Ça coûte combien ?"
+				],
+				"body": [
+					"Celui and its forms replace a noun that is already known, to avoid repeating it, and agree with it: celui for a masculine singular, celle for a feminine singular, ceux for a masculine plural, celles for a feminine plural. Ceux is said /sø/. Unlike English the one, they cannot stand alone at the end of a sentence: they always need something after them, -ci or -là, de, or a relative pronoun.",
+					"With -ci and -là they mean this one and that one: Quelle veste préfères-tu ? Celle-ci ou celle-là ? Strictly, -ci is closer and -là further away, but in everyday speech -là is used for both, and -ci appears mainly when two things are contrasted. With de they say whose something is, where English uses 's: Ce n'est pas mon livre, c'est celui de Marc (it's Marc's). They also say which: Je préfère le train de huit heures à celui de dix heures.",
+					"Before qui, que, où and dont, they mean the one who, the one that, those who: Ceux qui veulent venir peuvent s'inscrire; C'est celle que j'écoute tout le temps; Parmi les chambres, celle qui donne sur la mer est la plus chère. For a thing or an idea that has no noun, French uses ça in speech and cela in writing: Ça ne me plaît pas; Cela dépend. Ceci (this) is rare and mostly written. Ça never replaces a person or a named noun when you mean the one.",
+					"English speakers say c'est le de Marc or c'est Marc's: French needs celui de Marc. They also leave celui alone, as in je préfère celui, which needs -ci or -là. Do not use ça for a noun already mentioned when you mean this one: Tu veux quelle pomme ? Celle-ci (not ça). German speakers know the pattern from der hier, der da and der von Marc, or derjenige, der; ceux qui is diejenigen, die. As in German, the pronoun takes the gender of the noun it replaces."
+				],
+				"examples": [
+					{
+						"id": "a2-demonstrative-pronouns-1",
+						"text": "Quelle veste préfères-tu ? Celle-ci ou celle-là ?",
+						"translation": "Which jacket do you prefer? This one or that one?",
+						"focus": "celle-là",
+						"distractors": [
+							"celui-là",
+							"celles-là",
+							"cela"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-demonstrative-pronouns-2",
+						"text": "Ce n'est pas mon livre, c'est celui de Marc.",
+						"translation": "It's not my book, it's Marc's.",
+						"focus": "celui",
+						"distractors": [
+							"celle",
+							"ce",
+							"ceux"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-demonstrative-pronouns-3",
+						"text": "Ces gâteaux sont bons, mais je préfère ceux de ma grand-mère.",
+						"translation": "These cakes are good, but I prefer my grandmother's.",
+						"focus": "ceux",
+						"distractors": [
+							"celles",
+							"ceux-ci",
+							"cela"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-demonstrative-pronouns-4",
+						"text": "Parmi les chambres, celle qui donne sur la mer est la plus chère.",
+						"translation": "Of the rooms, the one that looks onto the sea is the most expensive.",
+						"focus": "celle",
+						"distractors": [
+							"celui",
+							"celles",
+							"ce"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-demonstrative-pronouns-5",
+						"text": "Tu connais cette chanson ? C'est celle que j'écoute tout le temps.",
+						"translation": "Do you know this song? It's the one I listen to all the time.",
+						"focus": "celle",
+						"distractors": [
+							"celui",
+							"ce",
+							"cette"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-demonstrative-pronouns-6",
+						"text": "Ceux qui veulent venir peuvent s'inscrire ici.",
+						"translation": "Those who want to come can sign up here.",
+						"focus": "Ceux",
+						"distractors": [
+							"Celui",
+							"Ces",
+							"Ce"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-demonstrative-pronouns-7",
+						"text": "Ça ne me plaît pas du tout.",
+						"translation": "I don't like that at all.",
+						"focus": "Ça",
+						"distractors": [
+							"Celui",
+							"Ce",
+							"Celle"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-demonstrative-pronouns-8",
+						"text": "Mes clés ? Ce sont celles-ci, sur la table.",
+						"translation": "My keys? They're these ones, on the table.",
+						"focus": "celles-ci",
+						"distractors": [
+							"ceux-ci",
+							"celle-ci",
+							"ces-ci"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"celui",
+					"ça",
+					"cela"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "Conditionnel: politeness and wishes",
+			"lesson": {
+				"id": "a2-conditionnel-politeness",
+				"level": "a2",
+				"title": "Conditionnel présent for politeness and wishes: je voudrais, tu pourrais",
+				"summary": "The conditionnel softens requests and expresses wishes and advice: Je voudrais un café; Pourriez-vous m'aider ? J'aimerais voyager; Tu devrais te reposer. It is the future stem with the imparfait endings: -ais, -ais, -ait, -ions, -iez, -aient.",
+				"pattern": [
+					"future stem + imparfait endings: -ais, -ais, -ait, -ions, -iez, -aient",
+					"je voudrais, j'aimerais, tu pourrais, vous pourriez, tu devrais, il faudrait",
+					"Je voudrais un café. Pourriez-vous m'aider ? Tu devrais te reposer."
+				],
+				"body": [
+					"The conditionnel présent combines two things you already know: the stem of the futur simple and the endings of the imparfait. Parler gives je parlerais, tu parlerais, il parlerait, nous parlerions, vous parleriez, ils parleraient; finir gives je finirais, prendre je prendrais. Every verb that is irregular in the future is irregular here in the same way: vouloir gives je voudrais, pouvoir je pourrais, devoir je devrais, avoir j'aurais, être je serais, faire je ferais, aller j'irais, venir je viendrais, falloir il faudrait.",
+					"Its most frequent use at this level is politeness. Je voudrais is the normal way to ask for something in a shop or a café, where je veux sounds blunt: Je voudrais deux croissants, s'il vous plaît. Pourriez-vous... ? and Tu pourrais... ? make a request softer: Pourriez-vous parler plus lentement ? Vous auriez... ? asks whether something is available: Vous auriez une table pour quatre ?",
+					"The conditionnel also expresses wishes and advice. J'aimerais and je voudrais say what you would like: J'aimerais visiter le Japon un jour; Ça me ferait plaisir. Tu devrais and vous devriez give advice (you should): Tu devrais te reposer. Il faudrait means one ought to, we'd need to. On pourrait makes a gentle suggestion: On pourrait aller au cinéma. Sentences with si (if I were rich, I would...) come at the next level.",
+					"Je voudrais /vudʁɛ/ and the future je voudrai /vudʁe/ are told apart by careful speakers, but many people in France say both the same way; in writing, the conditionnel of je ends in -s: je voudrais, j'aimerais. English speakers who think in would + verb sometimes add a separate word; there is none, the ending carries it. German speakers use the same strategy with ich möchte, könnten Sie, du solltest; French puts each of these into the conditionnel of vouloir, pouvoir and devoir."
+				],
+				"examples": [
+					{
+						"id": "a2-conditionnel-politeness-1",
+						"text": "Je voudrais deux croissants, s'il vous plaît.",
+						"translation": "I'd like two croissants, please.",
+						"focus": "voudrais",
+						"distractors": [
+							"vouldrais",
+							"vouderais",
+							"voudrai"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditionnel-politeness-2",
+						"text": "Pourriez-vous parler plus lentement ?",
+						"translation": "Could you speak more slowly?",
+						"focus": "Pourriez",
+						"distractors": [
+							"Pouvriez",
+							"Pourraient",
+							"Pourrais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditionnel-politeness-3",
+						"text": "J'aimerais visiter le Japon un jour.",
+						"translation": "I'd like to visit Japan one day.",
+						"focus": "aimerais",
+						"distractors": [
+							"aimrais",
+							"aimerait",
+							"aimeriez"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditionnel-politeness-4",
+						"text": "Tu devrais te reposer un peu.",
+						"translation": "You should rest a little.",
+						"focus": "devrais",
+						"distractors": [
+							"devrait",
+							"doivrais",
+							"deverais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditionnel-politeness-5",
+						"text": "Vous auriez une table pour quatre ?",
+						"translation": "Would you have a table for four?",
+						"focus": "auriez",
+						"distractors": [
+							"avriez",
+							"auraient",
+							"aurait"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditionnel-politeness-6",
+						"text": "On pourrait aller au cinéma ce soir.",
+						"translation": "We could go to the cinema tonight.",
+						"focus": "pourrait",
+						"distractors": [
+							"pourraient",
+							"pouvrait",
+							"pourrions"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditionnel-politeness-7",
+						"text": "Ça me ferait très plaisir de te revoir.",
+						"translation": "I'd be really happy to see you again.",
+						"focus": "ferait",
+						"distractors": [
+							"faisrait",
+							"faierait",
+							"ferais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditionnel-politeness-8",
+						"text": "Il faudrait réserver avant vendredi.",
+						"translation": "We ought to book before Friday.",
+						"focus": "faudrait",
+						"distractors": [
+							"faudrais",
+							"falloirait",
+							"faudraient"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"vouloir",
+					"pouvoir",
+					"aimer",
+					"devoir",
+					"falloir"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Il faut, devoir, avoir besoin de",
+			"lesson": {
+				"id": "a2-il-faut",
+				"level": "a2",
+				"title": "Obligation and need: il faut, devoir, avoir besoin de",
+				"summary": "Il faut + infinitive states a general obligation (Il faut réserver); devoir says that a person must (Je dois partir); avoir besoin de says what you need (J'ai besoin d'aide). Il ne faut pas means must not; don't have to is ne pas être obligé de.",
+				"pattern": [
+					"il faut + infinitive: Il faut réserver. · il faut + noun: Il faut quatre œufs.",
+					"devoir + infinitive: je dois, tu dois, il doit, nous devons, vous devez, ils doivent",
+					"avoir besoin de: J'ai besoin d'aide. · il ne faut pas = must not · pas obligé de = don't have to"
+				],
+				"body": [
+					"Falloir exists only with the impersonal il: il faut, il fallait, il a fallu, il faudra, il faudrait. Il faut + infinitive states what is necessary in general, without saying who must do it: Il faut réserver pour ce restaurant; Il faut parler plus fort. Followed by a noun, il faut means it takes or you need: Il faut quatre œufs pour cette recette; Il faut trois heures pour aller à Marseille. To name the person in a full clause, French uses il faut que with the subjonctif, which comes at the next level.",
+					"Devoir is personal and irregular: je dois, tu dois, il doit, nous devons, vous devez, ils doivent; passé composé j'ai dû. Followed by an infinitive it means must, have to: Je dois partir, mon train est à huit heures. It also expresses a strong guess, as English must does: Elle doit être fatiguée (She must be tired). With a noun, devoir means to owe: Je te dois dix euros.",
+					"Avoir besoin de says what you need, before a noun or an infinitive: J'ai besoin d'un nouveau téléphone; Nous avons besoin de dormir. Before a noun used in a general sense there is no article after de: J'ai besoin d'aide, d'argent, de temps. Take care with the negatives: il ne faut pas and tu ne dois pas mean must not, it is forbidden (Il ne faut pas toucher les tableaux). Don't have to is said tu n'es pas obligé de, ce n'est pas la peine de or pas besoin de: Tu n'es pas obligé de venir.",
+					"English speakers translate need with nécessiter, which is formal and rarely fits; use avoir besoin de or il faut. German speakers must watch the negative, because du musst nicht means you don't have to, but il ne faut pas and tu ne dois pas mean du darfst nicht. Remember that il faut never changes its subject: je faut and nous faut do not exist; say je dois or il faut que je (later). Il faut is also very common in speech where English would say you have to or we need to."
+				],
+				"examples": [
+					{
+						"id": "a2-il-faut-1",
+						"text": "Il faut réserver pour ce restaurant.",
+						"translation": "You have to book for this restaurant.",
+						"focus": "faut",
+						"distractors": [
+							"faux",
+							"fallu",
+							"faudre"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-il-faut-2",
+						"text": "Je dois partir, mon train est à huit heures.",
+						"translation": "I have to go, my train is at eight.",
+						"focus": "dois",
+						"distractors": [
+							"doit",
+							"devoir",
+							"faut"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-il-faut-3",
+						"text": "Nous devons finir ce projet avant lundi.",
+						"translation": "We have to finish this project before Monday.",
+						"focus": "devons",
+						"distractors": [
+							"doivons",
+							"devez",
+							"doivent"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-il-faut-4",
+						"text": "Il ne faut pas toucher les tableaux.",
+						"translation": "You mustn't touch the paintings.",
+						"focus": "faut",
+						"distractors": [
+							"faux",
+							"faudre",
+							"fallu"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-il-faut-5",
+						"text": "Tu n'es pas obligé de venir si tu es fatigué.",
+						"translation": "You don't have to come if you're tired.",
+						"focus": "obligé",
+						"distractors": [
+							"besoin",
+							"devoir",
+							"faut"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-il-faut-6",
+						"text": "J'ai besoin d'un nouveau téléphone.",
+						"translation": "I need a new phone.",
+						"focus": "besoin",
+						"distractors": [
+							"besoins",
+							"bésoin",
+							"nécessaire"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-il-faut-7",
+						"text": "Pour cette recette, il faut quatre œufs.",
+						"translation": "For this recipe you need four eggs.",
+						"focus": "il faut",
+						"distractors": [
+							"il faut des",
+							"il besoin",
+							"il est"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-il-faut-8",
+						"text": "Elle doit être fatiguée après ce voyage.",
+						"translation": "She must be tired after that trip.",
+						"focus": "doit",
+						"distractors": [
+							"faut",
+							"dois",
+							"devoit"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"falloir",
+					"devoir",
+					"besoin",
+					"obligé"
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "Il est + adjective + de; c'est or il est",
+			"lesson": {
+				"id": "a2-cest-il-est",
+				"level": "a2",
+				"title": "Impersonal expressions and c'est or il est",
+				"summary": "It is + adjective + to... is il est (or c'est in speech) + adjective + de + infinitive: Il est important de boire. Use c'est + adjective alone for an idea, and c'est with an article before a noun (c'est un médecin), il est without one (il est médecin).",
+				"pattern": [
+					"il est + adjective + de + infinitive: Il est important de dormir. (speech: c'est important de...)",
+					"c'est + adjective alone: C'est difficile. · noun + être + adjective + à: Ce texte est facile à lire.",
+					"c'est + article + noun: C'est un médecin. · il / elle est + bare noun: Il est médecin."
+				],
+				"body": [
+					"To say that something is important, difficult or possible to do, French uses il est + adjective + de + infinitive: Il est important de boire beaucoup d'eau; Il est difficile de trouver un appartement. Il here is impersonal, like it in English. In everyday speech c'est replaces il est, with the same de: C'est difficile de trouver un appartement à Paris. When the adjective stands alone and refers to something already said, use c'est: Trouver un appartement ? C'est difficile. The adjective after c'est is always masculine singular, whatever it refers to: La mer ? C'est beau !",
+					"When the thing that is easy or difficult is the subject, the infinitive takes à: Ce texte est facile à comprendre; C'est facile à faire (it, a thing already mentioned, is easy to do). Compare Il est facile de comprendre ce texte (de, the object follows) with Ce texte est facile à comprendre (à, the object is the subject). The usual adjectives are facile, difficile, important, possible, impossible, nécessaire, agréable, intéressant.",
+					"For people and things, the choice depends on what follows. Il est and elle est take an adjective or a bare noun of profession, nationality or religion, without article: Il est médecin; Elle est italienne. C'est (ce sont in the plural) takes a noun with any determiner, a name or a stressed pronoun: C'est un très bon médecin; C'est mon voisin; C'est Paul; C'est moi. As soon as the noun has an article or an adjective, you switch to c'est: Il est médecin, but C'est un médecin and C'est un bon médecin.",
+					"English speakers say il est un médecin, copying he is a doctor; French drops the article after il est, or keeps it with c'est. They also say c'est difficile à trouver un appartement: when the infinitive has its object after it, the preposition is de. German speakers already say Er ist Arzt with no article, which helps; but remember that es ist wichtig, ... zu becomes il est important de, and that c'est un, not il est un, introduces a noun with an article."
+				],
+				"examples": [
+					{
+						"id": "a2-cest-il-est-1",
+						"text": "Il est important de boire beaucoup d'eau.",
+						"translation": "It's important to drink a lot of water.",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"pour",
+							"que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cest-il-est-2",
+						"text": "Il est médecin dans un hôpital de Lyon.",
+						"translation": "He's a doctor in a hospital in Lyon.",
+						"focus": "Il est",
+						"distractors": [
+							"Il est un",
+							"C'est",
+							"Il c'est"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cest-il-est-3",
+						"text": "C'est un très bon médecin.",
+						"translation": "He's a very good doctor.",
+						"focus": "C'est",
+						"distractors": [
+							"Il est",
+							"Elle est",
+							"Ce est"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cest-il-est-4",
+						"text": "Ce texte est facile à comprendre.",
+						"translation": "This text is easy to understand.",
+						"focus": "à",
+						"distractors": [
+							"de",
+							"pour",
+							"en"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cest-il-est-5",
+						"text": "Tu as vu la mer ce matin ? C'est beau !",
+						"translation": "Did you see the sea this morning? It's beautiful!",
+						"focus": "beau",
+						"distractors": [
+							"belle",
+							"bel",
+							"beaux"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cest-il-est-6",
+						"text": "C'est difficile de trouver un appartement à Paris.",
+						"translation": "It's hard to find a flat in Paris.",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"pour",
+							"que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cest-il-est-7",
+						"text": "Elle est italienne, elle vient de Turin.",
+						"translation": "She's Italian, she comes from Turin.",
+						"focus": "Elle est",
+						"distractors": [
+							"C'est",
+							"Elle est une",
+							"Elle c'est"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cest-il-est-8",
+						"text": "Qui est-ce ? C'est mon voisin.",
+						"translation": "Who's that? It's my neighbour.",
+						"focus": "C'est",
+						"distractors": [
+							"Il est",
+							"Ce sont",
+							"Ce est"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"être",
+					"ce",
+					"important",
+					"difficile",
+					"facile"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "Verbs + à or de + infinitive",
+			"lesson": {
+				"id": "a2-verbs-preposition",
+				"level": "a2",
+				"title": "Verbs with à or de before an infinitive: commencer à, essayer de",
+				"summary": "When one verb follows another, the second is an infinitive. Some verbs take it directly (je veux partir), some with à (j'apprends à nager), some with de (j'essaie de dormir). The preposition belongs to the first verb: learn it with the verb.",
+				"pattern": [
+					"verb + infinitive: aimer, vouloir, pouvoir, devoir, aller, préférer, savoir, espérer",
+					"+ à: commencer à, apprendre à, continuer à, réussir à, aider quelqu'un à, hésiter à",
+					"+ de: essayer de, décider de, finir de, oublier de, arrêter de, accepter de, refuser de"
+				],
+				"body": [
+					"In French, the verb that follows another verb is in the infinitive, but the link between them depends on the first verb. A first group takes the infinitive directly: aimer, adorer, préférer, vouloir, pouvoir, devoir, savoir, aller, venir, espérer, détester. Elle préfère rester à la maison; Nous espérons venir. A second group adds à: commencer à, apprendre à, continuer à, réussir à, hésiter à, penser à, s'habituer à. Les enfants apprennent à nager. A third, larger group adds de: essayer de, décider de, finir de, oublier de, arrêter de, accepter de, refuser de, choisir de, avoir envie de.",
+					"De becomes d' before a vowel or a mute h (Il a décidé d'acheter, Elle a arrêté d'habiter là), while à never elides. Object pronouns go between the preposition and the infinitive: J'ai oublié de le faire; Il commence à la comprendre. In the negative of the infinitive, ne pas comes together before it: J'ai décidé de ne pas partir. A few verbs accept both: commencer à and commencer de, continuer à and continuer de, with à far more usual.",
+					"Many verbs that tell someone else to do something take à before the person and de before the infinitive: demander à quelqu'un de faire, dire à quelqu'un de faire, conseiller à quelqu'un de faire, permettre à quelqu'un de faire. J'ai demandé à Léa de m'aider; Le médecin m'a conseillé d'arrêter de fumer. Aider is the opposite: aider quelqu'un à faire, with the person as a direct object: J'aide ma mère à préparer le repas.",
+					"There is no rule that tells you the preposition, so learn each verb with it, as a dictionary gives it: essayer de, commencer à. English to does not help: try to is essayer de, start to is commencer à, and want to is vouloir with nothing at all, so je veux de partir is wrong. German zu does not help either, and verbs with no zu in German (ich möchte gehen) can still need a preposition in French: Ich versuche zu schlafen is J'essaie de dormir."
+				],
+				"examples": [
+					{
+						"id": "a2-verbs-preposition-1",
+						"text": "J'essaie de dormir un peu.",
+						"translation": "I'm trying to sleep a little.",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"pour",
+							"en"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-verbs-preposition-2",
+						"text": "Les enfants apprennent à nager cet été.",
+						"translation": "The children are learning to swim this summer.",
+						"focus": "à",
+						"distractors": [
+							"de",
+							"pour",
+							"en"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-verbs-preposition-3",
+						"text": "Nous avons décidé de vendre la voiture.",
+						"translation": "We've decided to sell the car.",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"pour",
+							"par"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-verbs-preposition-4",
+						"text": "Il a commencé à pleuvoir vers midi.",
+						"translation": "It started to rain around noon.",
+						"focus": "à",
+						"distractors": [
+							"pour",
+							"en",
+							"par"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-verbs-preposition-5",
+						"text": "N'oublie pas de fermer la porte à clé.",
+						"translation": "Don't forget to lock the door.",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"pour",
+							"en"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-verbs-preposition-6",
+						"text": "Ce soir, elle préfère rester à la maison.",
+						"translation": "Tonight she'd rather stay at home.",
+						"focus": "rester",
+						"distractors": [
+							"de rester",
+							"à rester",
+							"pour rester"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-verbs-preposition-7",
+						"text": "Mon père a arrêté de fumer il y a un an.",
+						"translation": "My father stopped smoking a year ago.",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"pour",
+							"en"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-verbs-preposition-8",
+						"text": "J'aide ma mère à préparer le repas.",
+						"translation": "I'm helping my mother make the meal.",
+						"focus": "à",
+						"distractors": [
+							"de",
+							"en",
+							"par"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"essayer",
+					"apprendre",
+					"décider",
+					"commencer",
+					"oublier",
+					"arrêter",
+					"aider",
+					"conseiller"
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "Prepositions of time and place",
+			"lesson": {
+				"id": "a2-prepositions-more",
+				"level": "a2",
+				"title": "Prepositions of time and place: avant, après, en, sur, sous, devant",
+				"summary": "Avant and après place things in time (avant le dîner, après le travail); before an infinitive say avant de partir and après avoir mangé. En goes with months, years and most seasons. Sur, sous, devant, derrière, entre and à côté de place things in space.",
+				"pattern": [
+					"time: avant (le dîner), après (le travail), pendant (les vacances), en (mai, 2025, été)",
+					"place: sur, sous, devant, derrière, dans, entre, à côté de, en face de, près de",
+					"avant de + infinitive: avant de partir · après + avoir / être + participle: après avoir mangé"
+				],
+				"body": [
+					"Avant (before) and après (after) take a noun or a time: avant midi, avant le dîner, après le travail, après les vacances. Before an infinitive, avant needs de: Lave-toi les mains avant de manger. Après is followed by the past infinitive, avoir or être and the participle: Après avoir mangé, nous sommes allés nous promener; Après être arrivée, elle a appelé sa mère. Both clauses must have the same subject. Pendant (during) takes a noun: pendant les vacances, pendant le film.",
+					"En goes with months, years and three seasons: en mai, en 2025, en été, en automne, en hiver. Spring is the exception: au printemps. With a month you can also say au mois de mai. Days take no preposition: Je viens lundi (this Monday); le lundi means on Mondays. En semaine means on weekdays, and le week-end at the weekend.",
+					"For place, sur means on and sous under: Le livre est sur la table; Le chat dort sous la table. Devant is in front of and derrière behind: devant la maison, derrière l'église. Entre is between: entre la banque et la poste. Several are built with de, which contracts as usual: à côté de (next to), en face de (opposite), près de (near), loin de (far from): La pharmacie est à côté de la boulangerie; Il habite près du parc. Dans means inside: dans la boîte, dans la cuisine.",
+					"Some uses do not match English: on the photo is sur la photo (not dans), in the street is dans la rue, on the train is dans le train, by car is en voiture but by bike and on foot are à vélo and à pied. English speakers say avant manger or après manger; French needs avant de manger and après avoir mangé. Devant is only for place: before noon is avant midi, never devant midi. German speakers will find vor split in two (vor dem Haus, devant; vor dem Essen, avant), and note that French also says sur la photo like auf dem Foto."
+				],
+				"examples": [
+					{
+						"id": "a2-prepositions-more-1",
+						"text": "Lave-toi les mains avant de manger.",
+						"translation": "Wash your hands before you eat.",
+						"focus": "avant de",
+						"distractors": [
+							"avant",
+							"avant que",
+							"après de"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-2",
+						"text": "Après avoir mangé, nous sommes allés nous promener.",
+						"translation": "After eating, we went for a walk.",
+						"focus": "avoir",
+						"distractors": [
+							"être",
+							"avons",
+							"a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-3",
+						"text": "Mes grands-parents partent en vacances en septembre.",
+						"translation": "My grandparents are going on holiday in September.",
+						"focus": "en septembre",
+						"distractors": [
+							"au septembre",
+							"dans septembre",
+							"à septembre"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-4",
+						"text": "Au printemps, le jardin est plein de fleurs.",
+						"translation": "In spring, the garden is full of flowers.",
+						"focus": "Au",
+						"distractors": [
+							"En",
+							"Dans",
+							"À le"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-5",
+						"text": "Le chat dort sous la table.",
+						"translation": "The cat is sleeping under the table.",
+						"focus": "sous",
+						"distractors": [
+							"sou",
+							"dessous",
+							"en dessous"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-6",
+						"text": "Il y a une voiture garée devant la maison.",
+						"translation": "There's a car parked in front of the house.",
+						"focus": "devant",
+						"distractors": [
+							"avant",
+							"devant de",
+							"au devant"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-7",
+						"text": "Tu es très beau sur cette photo.",
+						"translation": "You look very handsome in this photo.",
+						"focus": "sur",
+						"distractors": [
+							"dans",
+							"en",
+							"à"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-8",
+						"text": "La pharmacie est à côté de la boulangerie.",
+						"translation": "The chemist's is next to the bakery.",
+						"focus": "à côté de",
+						"distractors": [
+							"à côté",
+							"à côté du",
+							"au côté de"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"avant",
+					"après",
+					"pendant",
+					"sur",
+					"sous",
+					"devant",
+					"derrière",
+					"entre",
+					"côté"
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "Past participle agreement with avoir",
+			"lesson": {
+				"id": "a2-participle-agreement",
+				"level": "a2",
+				"title": "Past participle agreement with avoir: les fleurs que j'ai achetées",
+				"summary": "With avoir, the past participle does not agree with the subject. It agrees with the direct object when that object comes before the verb: as a pronoun (Ces fleurs, je les ai achetées) or through que (la robe que j'ai mise).",
+				"pattern": [
+					"avoir + participle, object after: no agreement: Elle a acheté des fleurs.",
+					"direct object pronoun before: Ces fleurs ? Je les ai achetées. · Ta lettre ? Je l'ai lue.",
+					"que + avoir: la robe que j'ai mise · Quelles villes as-tu visitées ? · not with lui, leur, en"
+				],
+				"body": [
+					"With être, you know that the participle agrees with the subject (elle est partie). With avoir, it never agrees with the subject: Elle a mangé; Elles ont acheté des chaussures. There is one case where it does agree: when the direct object of the verb comes before it. The participle then takes -e for a feminine, -s for a masculine plural and -es for a feminine plural object, like an adjective.",
+					"The direct object comes first in three common situations. First, when it is a pronoun, le, la, l', les, me, te, nous or vous: Ces fleurs, je les ai achetées au marché; Ta lettre ? Je l'ai lue hier soir; Paul nous a invités à dîner. Second, in a relative clause with que, where the participle agrees with the noun que stands for: La robe que j'ai mise hier; Les photos que tu as prises. Third, in a question with quel + noun: Quelles villes as-tu visitées ?",
+					"Only direct objects count. There is no agreement with the indirect pronouns lui and leur, or with en: Mes cousines ? Je leur ai téléphoné; Des pommes ? J'en ai mangé. If the object follows the verb, nothing agrees: Elle a acheté des chaussures rouges. Most of the time the agreement is only visible in writing, as achetée and acheté sound the same. You hear it with participles that end in a consonant: mis, mise /mi, miz/; pris, prise; fait, faite; écrit, écrite; ouvert, ouverte.",
+					"In everyday speech, many French speakers leave out the spoken agreement (la robe que j'ai mis), but careful speech and all written French keep it. English and German have nothing like this, so the main risk is agreeing with the subject: elle a achetée is wrong, because the subject never matters with avoir. Before you add an ending, ask two questions: Is there a direct object? Does it come before the verb? Only two yeses make the participle agree."
+				],
+				"examples": [
+					{
+						"id": "a2-participle-agreement-1",
+						"text": "Ces fleurs, je les ai achetées au marché.",
+						"translation": "These flowers, I bought them at the market.",
+						"focus": "achetées",
+						"distractors": [
+							"acheté",
+							"achetés",
+							"achetée"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participle-agreement-2",
+						"text": "La robe que j'ai mise hier était trop chaude.",
+						"translation": "The dress I wore yesterday was too warm.",
+						"focus": "mise",
+						"distractors": [
+							"mis",
+							"mises",
+							"mit"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participle-agreement-3",
+						"text": "Elle a acheté des chaussures rouges.",
+						"translation": "She bought some red shoes.",
+						"focus": "acheté",
+						"distractors": [
+							"achetée",
+							"achetées",
+							"achetés"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participle-agreement-4",
+						"text": "Ta lettre ? Je l'ai lue hier soir.",
+						"translation": "Your letter? I read it last night.",
+						"focus": "lue",
+						"distractors": [
+							"lu",
+							"lues",
+							"lus"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participle-agreement-5",
+						"text": "Quelles villes as-tu visitées en Espagne ?",
+						"translation": "Which towns did you visit in Spain?",
+						"focus": "visitées",
+						"distractors": [
+							"visité",
+							"visités",
+							"visitée"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participle-agreement-6",
+						"text": "Mes cousines ? Je leur ai téléphoné ce matin.",
+						"translation": "My cousins? I phoned them this morning.",
+						"focus": "téléphoné",
+						"distractors": [
+							"téléphonées",
+							"téléphonée",
+							"téléphonés"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participle-agreement-7",
+						"text": "Les photos que tu as prises sont superbes.",
+						"translation": "The photos you took are superb.",
+						"focus": "prises",
+						"distractors": [
+							"pris",
+							"prise",
+							"prit"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participle-agreement-8",
+						"text": "Paul nous a invités à dîner samedi.",
+						"translation": "Paul has invited us to dinner on Saturday.",
+						"focus": "invités",
+						"distractors": [
+							"invité",
+							"invitée",
+							"invitait"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"avoir",
+					"acheter",
+					"mettre",
+					"prendre",
+					"lire"
+				]
+			}
+		},
+		{
+			"row": 29,
+			"label": "Si + present: real conditions",
+			"lesson": {
+				"id": "a2-si-present",
+				"level": "a2",
+				"title": "Si + present: real conditions (si tu veux, on y va)",
+				"summary": "For a real or likely condition, si (if) takes the present, and the other clause is in the present, the future, aller + infinitive or the imperative: S'il pleut, nous resterons à la maison. Never the future after si. Si becomes s' only before il and ils.",
+				"pattern": [
+					"si + present, present: Si tu veux, on y va.",
+					"si + present, future: S'il pleut demain, nous resterons à la maison.",
+					"si + present, imperative: Si tu as le temps, appelle-moi. · s'il, s'ils, but si elle, si on"
+				],
+				"body": [
+					"A sentence with si (if) describes a condition and its result. When the condition is real or likely, the si clause is in the present: Si tu veux, on va au cinéma; Si vous avez des questions, écrivez-moi. The result can be in the present (a general or immediate result), the future or aller + infinitive (a result to come), or the imperative (an instruction): Si tu finis tes devoirs, tu pourras jouer; Si elle arrive en retard, elle va rater le début du film.",
+					"The one firm rule is that the future and the conditionnel never come directly after si in this kind of sentence: S'il pleut demain, nous resterons à la maison, not s'il pleuvra. English works the same way (if it rains, not if it will rain), so English speakers mostly get this right but should resist will in the si clause. Sentences about unreal situations (si j'étais riche, je voyagerais) use the imparfait and the conditionnel and come at the next level.",
+					"Si elides to s' before il and ils only: s'il, s'ils. Before any other vowel it stays whole: si elle, si on, si un ami, si Anne. The two clauses can come in either order. When the si clause comes first, a comma separates them: Si j'ai un problème, je t'appelle. When it comes second, there is usually no comma: Je t'appelle si j'ai un problème.",
+					"Do not mix this si with the si of indirect questions, which means whether and can take any tense: Je ne sais pas s'il viendra (I don't know whether he will come). Typical slips are si + future (si tu viendras), si ils for s'ils and s'elle for si elle. German speakers can map si onto wenn or falls, which also take the present; note that French puts no verb at the end of the clause and keeps the normal subject-verb order: Si tu veux, on y va."
+				],
+				"examples": [
+					{
+						"id": "a2-si-present-1",
+						"text": "Si tu veux, on va au cinéma ce soir.",
+						"translation": "If you want, we'll go to the cinema tonight.",
+						"focus": "veux",
+						"distractors": [
+							"voudras",
+							"voudrais",
+							"veut"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-present-2",
+						"text": "S'il pleut demain, nous resterons à la maison.",
+						"translation": "If it rains tomorrow, we'll stay at home.",
+						"focus": "pleut",
+						"distractors": [
+							"pleuvra",
+							"pleuvrait",
+							"pleuvait"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-present-3",
+						"text": "Si vous avez des questions, écrivez-moi.",
+						"translation": "If you have any questions, write to me.",
+						"focus": "écrivez",
+						"distractors": [
+							"écrivé",
+							"écrivons",
+							"écriviez"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-present-4",
+						"text": "Si elle arrive en retard, elle va rater le début du film.",
+						"translation": "If she arrives late, she'll miss the start of the film.",
+						"focus": "arrive",
+						"distractors": [
+							"arrivera",
+							"arriverait",
+							"arrivée"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-present-5",
+						"text": "S'ils ont faim, ils peuvent manger avant nous.",
+						"translation": "If they're hungry, they can eat before us.",
+						"focus": "S'ils",
+						"distractors": [
+							"Si ils",
+							"Si'ls",
+							"Ce ils"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-present-6",
+						"text": "Si on part maintenant, on arrivera avant midi.",
+						"translation": "If we leave now, we'll get there before noon.",
+						"focus": "part",
+						"distractors": [
+							"partira",
+							"partait",
+							"partirait"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-present-7",
+						"text": "Je t'appelle si j'ai un problème.",
+						"translation": "I'll call you if I have a problem.",
+						"focus": "si",
+						"distractors": [
+							"que",
+							"comme si",
+							"s'il"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-present-8",
+						"text": "Si tu finis tes devoirs, tu pourras jouer.",
+						"translation": "If you finish your homework, you'll be able to play.",
+						"focus": "pourras",
+						"distractors": [
+							"pourriez",
+							"pouvras",
+							"pourra"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"si",
+					"vouloir",
+					"pleuvoir",
+					"pouvoir"
+				]
+			}
+		},
+		{
+			"row": 30,
+			"label": "Ne... que: only",
+			"lesson": {
+				"id": "a2-ne-que",
+				"level": "a2",
+				"title": "Ne... que: saying only",
+				"summary": "Ne... que means only: Je n'ai que dix euros. It is not a real negation: ne goes before the verb and que right before the word it limits, and articles stay as they are (Je ne bois que de l'eau). Ne... pas que means not only.",
+				"pattern": [
+					"ne + verb + que + what is limited: Je n'ai que dix euros. (= seulement)",
+					"que goes right before the word it limits: Il ne travaille que le matin.",
+					"articles stay: Je ne bois que de l'eau. · ne... pas que = not only · ne... plus que"
+				],
+				"body": [
+					"Ne... que looks like a negation but means only: Je n'ai que dix euros (I only have ten euros); Il ne travaille que le matin (He only works in the mornings). Ne (n') goes before the verb, as in a negation, and que goes immediately before the word or phrase that is limited, which can be quite far from the verb: Je ne l'ai dit qu'à toi (I only told you); Nous n'avons visité qu'un musée à Rome. Que becomes qu' before a vowel.",
+					"Because the sentence is not really negative, the articles do not change to de: Il ne mange que des légumes; Je ne bois que de l'eau. Compare Je ne bois pas de vin (a real negation, de) with Je ne bois que du vin (only wine, du kept). In the passé composé que usually follows the participle, because the limited word comes after it: Je n'ai mangé qu'une pomme.",
+					"Ne... que combines with other words. Ne... plus que means only ... left, no more than: Il ne reste plus que deux places. Ne... pas que means not only: Ce n'est pas qu'une question d'argent. The adverb seulement has the same meaning and can be used instead, with no ne: J'ai seulement cinq minutes. In speech, as in other negations, ne is often dropped (J'ai que dix euros), so que alone after the verb then means only; write ne.",
+					"English speakers, who expect a negative after ne, sometimes add pas: je n'ai pas que dix euros means I have more than ten euros, not I only have ten. Do not mix ne with seulement (je n'ai seulement dix euros is wrong) and do not change des to de after que. German speakers can treat ne... que as a two-part nur and put que where nur would stand before the limited word: Ich habe nur zehn Euro, Je n'ai que dix euros."
+				],
+				"examples": [
+					{
+						"id": "a2-ne-que-1",
+						"text": "Je n'ai que dix euros sur moi.",
+						"translation": "I've only got ten euros on me.",
+						"focus": "que",
+						"distractors": [
+							"qui",
+							"rien",
+							"seulement"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ne-que-2",
+						"text": "Il ne travaille que le matin.",
+						"translation": "He only works in the mornings.",
+						"focus": "que",
+						"distractors": [
+							"qui",
+							"quoi",
+							"seul"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ne-que-3",
+						"text": "Je ne bois que de l'eau pendant les repas.",
+						"translation": "I only drink water with meals.",
+						"focus": "de l'eau",
+						"distractors": [
+							"d'eau",
+							"des eau",
+							"du eau"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ne-que-4",
+						"text": "Nous n'avons visité qu'un musée à Rome.",
+						"translation": "We only visited one museum in Rome.",
+						"focus": "qu'un",
+						"distractors": [
+							"que un",
+							"qu'une",
+							"seulement un"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ne-que-5",
+						"text": "Il ne reste plus que deux places.",
+						"translation": "There are only two seats left.",
+						"focus": "plus que",
+						"distractors": [
+							"plus pas",
+							"que plus",
+							"rien que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ne-que-6",
+						"text": "Ce n'est pas qu'une question d'argent.",
+						"translation": "It's not only a question of money.",
+						"focus": "pas qu'une",
+						"distractors": [
+							"que pas une",
+							"pas que une",
+							"qu'une pas"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ne-que-7",
+						"text": "Je ne l'ai dit qu'à toi.",
+						"translation": "I only told you.",
+						"focus": "qu'à",
+						"distractors": [
+							"que à",
+							"à que",
+							"qu'aux"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ne-que-8",
+						"text": "J'ai seulement cinq minutes, désolé.",
+						"translation": "I've only got five minutes, sorry.",
+						"focus": "seulement",
+						"distractors": [
+							"que",
+							"ne",
+							"rien"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ne",
+					"que",
+					"seulement",
+					"rester"
+				]
+			}
+		}
+	]
+}
