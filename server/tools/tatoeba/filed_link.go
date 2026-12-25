@@ -362,8 +362,11 @@ func (l *wordLinker) linkRows(t wordToken) ([]formRow, linkKind) {
 	proper := func(r formRow) bool { return unicode.IsUpper([]rune(r.lemma)[0]) }
 	if l.names.isName(t, l.rules.NameShare, l.rules.NameMinCount) {
 		// A name is filed only under a proper noun of the dictionary
-		// (Москве under Москва), never under the common word it spells.
-		if rows = slices.DeleteFunc(slices.Clone(rows), func(r formRow) bool { return !proper(r) }); len(rows) == 0 {
+		// (Москве under Москва), never under the common word it spells,
+		// nor under an abbreviation when it is not written in capitals
+		// (Meg is not MEG).
+		abbreviation := func(r formRow) bool { return allCaps(r.lemma) && !allCaps(t.text) }
+		if rows = slices.DeleteFunc(slices.Clone(rows), func(r formRow) bool { return !proper(r) || abbreviation(r) }); len(rows) == 0 {
 			return nil, linkName
 		}
 	} else if common := slices.DeleteFunc(slices.Clone(rows), proper); !t.capital && len(common) > 0 {

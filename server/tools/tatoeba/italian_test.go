@@ -95,15 +95,16 @@ func TestItalianFiling(t *testing.T) {
 	}
 }
 
-// TestItalianCapitalNotAbbreviation: a word with a capital at the start of a sentence (Ti, So, also after !) is the word it spells,
-// never an abbreviation in capitals spelled alike (TI, SO); a word written in capitals (OK, TV) is still filed under one.
+// TestItalianCapitalNotAbbreviation: a word with a capital at the start of a sentence (Ti, So, also after !) is the
+// word it spells, never an abbreviation in capitals spelled alike (TI, SO), and a name is no abbreviation either (Meg,
+// MEG); a word written in capitals (TV, TI) is still filed under one.
 func TestItalianCapitalNotAbbreviation(t *testing.T) {
 	r, err := loadRules("rules.json")
 	if err != nil {
 		t.Fatal(err)
 	}
 	words := &wordIndex{byLemma: map[string][]entryWord{}, headwords: map[string][]formRow{}, language: "it"}
-	for _, e := range [][2]string{{"tu", "pronoun"}, {"TI", "name"}, {"sapere", "verb"}, {"SO", "noun"}, {"TV", "noun"}, {"odiare", "verb"}, {"guardare", "verb"}} {
+	for _, e := range [][2]string{{"tu", "pronoun"}, {"TI", "name"}, {"sapere", "verb"}, {"SO", "noun"}, {"TV", "noun"}, {"odiare", "verb"}, {"MEG", "name"}, {"parlare", "verb"}, {"guardare", "verb"}} {
 		words.byLemma[e[0]+"\t"+e[1]] = []entryWord{{key: e[0] + "|" + e[1], written: e[0], pos: e[1]}}
 		words.headwords[strings.ToLower(e[0])] = append(words.headwords[strings.ToLower(e[0])], formRow{form: e[0], lemma: e[0], pos: e[1]})
 	}
@@ -125,5 +126,10 @@ func TestItalianCapitalNotAbbreviation(t *testing.T) {
 		if how != linkFiled || w.key != tc.want {
 			t.Errorf("%s (%s) = %q, %v; want %s", tc.text, tc.word, w.key, how, tc.want)
 		}
+	}
+	// A name not written in capitals (Meg, inside a sentence) is no abbreviation: filed nowhere, not under MEG.
+	toks := splitWords("Oggi Meg parla.", italianLang)
+	if w, how, _ := l.link(toks, 1); how != linkName {
+		t.Errorf("Oggi Meg parla. (Meg) = %q, %v; want a name filed nowhere", w.key, how)
 	}
 }
