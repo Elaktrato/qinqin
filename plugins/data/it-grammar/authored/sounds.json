@@ -1,0 +1,1461 @@
+{
+	"level": {
+		"id": "sounds"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "The seven vowels and the written accent",
+			"lesson": {
+				"id": "sounds-vowels",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "The seven vowels: open and closed e and o, and the written accent",
+				"summary": "Italian writes five vowel letters but says seven vowels: e and o can be closed (/e/, /o/) or open (/ɛ/, /ɔ/), as in pésca (fishing) and pèsca (peach). A written accent sits only on a stressed final vowel, grave or acute: città, caffè, perché.",
+				"pattern": [
+					"a /a/, i /i/, u /u/; e: closed /e/ (sera) or open /ɛ/ (bene); o: closed /o/ (sole) or open /ɔ/ (nove)",
+					"every vowel is pure and full, stressed or not: pomodoro /pomoˈdɔro/, no glide, no weak uh",
+					"accent on a stressed final vowel: à ì ò ù, è (open), é (closed): città, caffè, perché; è (is) ≠ e (and)"
+				],
+				"body": [
+					"Italian has five vowel letters and seven vowel sounds. The readings in this app give the standard pronunciation in IPA between slashes, and the mark ˈ comes just before the stressed syllable. /a/ is an open a, like the a of father but short: casa (house) /ˈkasa/. /i/ is like the ee of see, /u/ like the oo of food, both without a glide. The letter e has two sounds: closed /e/, close to German See said short, as in sera (evening) /ˈsera/, and open /ɛ/, like the e of bed or German Bett, as in bene (well) /ˈbɛne/. The letter o has two as well: closed /o/, close to German so without any glide, as in sole (sun) /ˈsole/, and open /ɔ/, like the o of British hot or German Sonne, as in nove (nine) /ˈnɔve/. The difference exists only in stressed syllables; an unstressed e or o is always closed. A few pairs are told apart by it alone: pésca (fishing) /ˈpeska/ and pèsca (peach) /ˈpɛska/, vénti (twenty) /ˈventi/ and vènti (winds) /ˈvɛnti/. Ordinary spelling does not show it; dictionaries mark it with é/è and ó/ò. A stressed vowel in an open syllable that is not the last of the word is also a little longer (casa); the readings do not mark this length.",
+					"The standard comes from Tuscany, and the centre of Italy keeps it best. In the north and the south many words have the other e or o (a Milanese often says perché with an open e and bene with a closed one), and many educated speakers do so too. This is regional, not wrong, and few misunderstandings come from it. Learn the standard vowel with each common word: open in è, bene, sette, bello, nove, otto, buono, closed in perché, sera, sole, nome, molto. A useful rule: in the stressed diphthongs ie and uo the vowel is nearly always open: piede (foot) /ˈpjɛde/, buono (good) /ˈbwɔno/.",
+					"English speakers have two habits to drop. The first is the glide: Italian me and no do not slide into another sound as English may and know do. The second is weakening: English turns unstressed vowels into a dull uh, but Italian keeps every vowel full, so pomodoro (tomato) /pomoˈdɔro/ has four clear vowels, and the final vowel matters for grammar: amico, amica, amici, amiche. German speakers know pure vowels, but they should not let a final e fade as in bitte: bene ends in a full /e/.",
+					"A written accent appears only on a stressed final vowel of a word of two or more syllables, and on one-syllable words ending in two vowel letters (può, già, più, giù), and on a few one-syllable words to tell them apart from their twins: è (is) and e (and), sì (yes) and si, là (there) and la, dà (gives) and da, né and ne, tè (tea) and te. On a, i, o and u it is always grave: città, lunedì, però, virtù. On e it shows the sound: grave on an open e (è, caffè, cioè), acute on a closed e (perché, poiché, benché, né, ventitré). Writing perchè or caffé is a common mistake, made by Italians too. The capital is È, not E with an apostrophe."
+				],
+				"examples": [
+					{
+						"id": "sounds-vowels-1",
+						"text": "Vado in città.",
+						"reading": "/ˈvado in t͡ʃitˈta/",
+						"translation": "I'm going into town.",
+						"focus": "città",
+						"distractors": [
+							"cittá",
+							"citta"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-2",
+						"text": "Perché no?",
+						"reading": "/perˈke nɔ/",
+						"translation": "Why not?",
+						"focus": "Perché",
+						"distractors": [
+							"Perchè",
+							"Perche"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-3",
+						"text": "Il caffè è pronto.",
+						"reading": "/il kafˈfɛ ɛ ˈpronto/",
+						"translation": "The coffee is ready.",
+						"focus": "caffè",
+						"distractors": [
+							"caffé",
+							"caffe"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-4",
+						"text": "Lei è italiana.",
+						"reading": "/lɛi ɛ itaˈljana/",
+						"translation": "She's Italian.",
+						"focus": "è",
+						"distractors": [
+							"e",
+							"é"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-5",
+						"text": "Marco e Anna sono qui.",
+						"reading": "/ˈmarko e ˈanna ˈsono kwi/",
+						"translation": "Marco and Anna are here.",
+						"focus": "e",
+						"distractors": [
+							"è",
+							"é"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-6",
+						"text": "Questa pesca è dolce.",
+						"reading": "/ˈkwesta ˈpɛska ɛ ˈdolt͡ʃe/",
+						"translation": "This peach is sweet.",
+						"focus": "pesca",
+						"distractors": [
+							"pescha",
+							"pessca"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-7",
+						"text": "Mio nonno ama la pesca.",
+						"reading": "/ˈmio ˈnɔnno ˈama la ˈpeska/",
+						"translation": "My grandfather loves fishing.",
+						"focus": "pesca",
+						"distractors": [
+							"pescha",
+							"peska"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-8",
+						"text": "Sono le nove.",
+						"reading": "/ˈsono le ˈnɔve/",
+						"translation": "It's nine o'clock.",
+						"focus": "nove",
+						"distractors": [
+							"nuve",
+							"novi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Where the stress falls",
+			"lesson": {
+				"id": "sounds-stress",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Where the stress falls: parole piane, sdrucciole and tronche",
+				"summary": "Most Italian words are stressed on the next-to-last syllable (parlo), many on the one before (tavolo, parlano), and some on the last, which then carries a written accent (città). Inside a word Italian writes no accent, so learn the stress with the word.",
+				"pattern": [
+					"piana, stress on the next-to-last syllable (most words): parlo, amico, ragazza",
+					"sdrucciola, on the third from last: tavolo, telefono, macchina; parla → parlano, abita → abitano",
+					"tronca, on the last, always with an accent: città, perché, lunedì; no accent inside a word: tavolo, not tàvolo"
+				],
+				"body": [
+					"Italian has no single stress rule, but it has a strong tendency. Most words are parole piane, stressed on the next-to-last syllable: parlo (I speak) /ˈparlo/, amico /aˈmiko/, ragazza /raˈɡatt͡sa/. Many common words are parole sdrucciole, stressed on the third syllable from the end: tavolo (table) /ˈtavolo/, telefono /teˈlɛfono/, macchina (car) /ˈmakkina/, piccolo /ˈpikkolo/. Parole tronche are stressed on the last syllable, and these always carry a written accent: città /t͡ʃitˈta/, perché, caffè, lunedì /luneˈdi/. In verbs, the form for loro keeps the stress of the singular, so it moves one syllable further from the end: parla /ˈparla/ but parlano /ˈparlano/, abita but abitano /ˈabitano/, and telefona but telefonano /teˈlɛfonano/, stressed four syllables from the end.",
+					"Unlike Spanish, Italian writes no accent inside a word: tavolo, telefono and macchina are written plain, and you learn where the stress falls with the word, as Italians do. Dictionaries show it, and a writer may add an accent to tell two words apart where the context does not: àncora (anchor) /ˈankora/ and ancora (again, still) /anˈkora/, prìncipi (princes) and princìpi (principles). Everyday writing leaves even these unmarked. The accent on a stressed final vowel, on the other hand, is part of the spelling and cannot be left out: citta is a mistake, città is the word.",
+					"English and German speakers tend to move the stress to where their own language puts it. Telefono is not stressed like English telephone: it is te-LE-fo-no. Milano is mi-LA-no, not MI-lan-o, and Napoli is NA-po-li. The most common error is the loro form of verbs: parlano, abitano, lavorano are stressed like parlo, abito, lavoro, never parLAno or abiTAno. Stress can change the word: papa (pope) /ˈpapa/ and papà (dad) /paˈpa/, parlo (I speak) and parlò (he spoke, a past tense used mostly in writing), ancora and àncora. Since unstressed vowels keep their full sound, the stress is made by a longer, louder and higher stressed vowel, not by swallowing the others."
+				],
+				"examples": [
+					{
+						"id": "sounds-stress-1",
+						"text": "Io parlo italiano.",
+						"reading": "/ˈio ˈparlo itaˈljano/",
+						"translation": "I speak Italian.",
+						"focus": "parlo",
+						"distractors": [
+							"parló",
+							"pàrlo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-2",
+						"text": "Il tavolo è libero.",
+						"reading": "/il ˈtavolo ɛ ˈlibero/",
+						"translation": "The table is free.",
+						"focus": "tavolo",
+						"distractors": [
+							"tàvolo",
+							"tavólo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-3",
+						"text": "Loro parlano inglese.",
+						"reading": "/ˈloro ˈparlano iŋˈɡlese/",
+						"translation": "They speak English.",
+						"focus": "parlano",
+						"distractors": [
+							"parlàno",
+							"parláno"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-4",
+						"text": "Vivo in una città piccola.",
+						"reading": "/ˈvivo in ˈuna t͡ʃitˈta ˈpikkola/",
+						"translation": "I live in a small town.",
+						"focus": "città",
+						"distractors": [
+							"citta",
+							"cittá"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-5",
+						"text": "Il telefono suona.",
+						"reading": "/il teˈlɛfono ˈswɔna/",
+						"translation": "The phone is ringing.",
+						"focus": "telefono",
+						"distractors": [
+							"telèfono",
+							"telefóno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-6",
+						"text": "Lunedì lavoro.",
+						"reading": "/luneˈdi laˈvoro/",
+						"translation": "I work on Monday.",
+						"focus": "Lunedì",
+						"distractors": [
+							"Lunedi",
+							"Lunédi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-7",
+						"text": "Vuoi ancora del pane?",
+						"reading": "/vwɔi anˈkora del ˈpane/",
+						"translation": "Do you want some more bread?",
+						"focus": "ancora",
+						"distractors": [
+							"àncora",
+							"ancorà"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-8",
+						"text": "Dove abitano?",
+						"reading": "/ˈdove ˈabitano/",
+						"translation": "Where do they live?",
+						"focus": "abitano",
+						"distractors": [
+							"abitàno",
+							"àbitano"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "c and g: hard and soft",
+			"lesson": {
+				"id": "sounds-c-g",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "c and g: hard and soft, ch and gh, and the silent i",
+				"summary": "c and g are hard (/k/, /ɡ/) before a, o, u and soft (/t͡ʃ/, /d͡ʒ/) before e and i: casa, cena, gatto, gelato. An h keeps them hard before e and i (chi, ghiaccio); an i that is not pronounced makes them soft before a, o, u (ciao, giallo).",
+				"pattern": [
+					"c, g + a, o, u or a consonant → hard /k/, /ɡ/: casa, cuore, classe; gatto, gola, grande",
+					"c, g + e, i → soft /t͡ʃ/, /d͡ʒ/: cena, cinema; gelato, giro",
+					"ch, gh + e, i → hard: chi, che, ghiaccio; ci, gi + a, o, u → soft, i silent: ciao, giallo, giorno"
+				],
+				"body": [
+					"The letters c and g each have two sounds, and the next letter decides. Before a, o, u and before a consonant they are hard: c is /k/ as in casa (house) /ˈkasa/, cosa, classe, and g is /ɡ/ as in gatto (cat) /ˈɡatto/, gola, grande. Before e and i they are soft: c is /t͡ʃ/, the ch of English church, as in cena (dinner) /ˈt͡ʃena/ and cinema /ˈt͡ʃinema/, and g is /d͡ʒ/, the j of English jam, as in gelato /d͡ʒeˈlato/ and giro /ˈd͡ʒiro/. The same letters can sound different in the forms of one word: amico /aˈmiko/ but amici /aˈmit͡ʃi/.",
+					"Two spelling tricks change the rule. To keep c and g hard before e or i, Italian writes an h after them: chi (who) /ki/, che /ke/, chiave (key) /ˈkjave/, ghiaccio (ice) /ˈɡjatt͡ʃo/, spaghetti /spaˈɡetti/. The h makes no sound of its own. To make c and g soft before a, o or u, Italian writes an i that is not pronounced: ciao /ˈt͡ʃao/, cioccolato /t͡ʃokkoˈlato/, giallo (yellow) /ˈd͡ʒallo/, giorno (day) /ˈd͡ʒorno/, giugno. Ciao has two syllables, not three, and giorno has two. As a rule the i is heard only when it is stressed: farmacia (pharmacy) /farmaˈt͡ʃia/, bugia (lie) /buˈd͡ʒia/.",
+					"English speakers must forget English ch: Italian ch is always /k/, so Chianti is /ˈkjanti/ and Michele /miˈkɛle/, while the sound of church is written c or ci. German speakers must forget German ch and German z for c: cena is never ts-ena, and Italian g before e and i is never hard as in German Geld, so gelato starts like English jelly. Doubled, the sounds are held longer: faccia (face) /ˈfatt͡ʃa/, oggi (today) /ˈɔdd͡ʒi/.",
+					"Two regional features are worth knowing, though not to copy. In Tuscany a c between vowels is often breathed, so la casa sounds almost like la hasa, and in Rome and much of central Italy a single soft c between vowels becomes sh: la cena sounds like la shena. Both are regional; the standard keeps /k/ and /t͡ʃ/."
+				],
+				"examples": [
+					{
+						"id": "sounds-c-g-1",
+						"text": "La casa è gialla.",
+						"reading": "/la ˈkasa ɛ ˈd͡ʒalla/",
+						"translation": "The house is yellow.",
+						"focus": "gialla",
+						"distractors": [
+							"ghialla",
+							"jalla"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-2",
+						"text": "La cena è pronta.",
+						"reading": "/la ˈt͡ʃena ɛ ˈpronta/",
+						"translation": "Dinner is ready.",
+						"focus": "cena",
+						"distractors": [
+							"ciena",
+							"chena"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-3",
+						"text": "Ciao, come stai?",
+						"reading": "/ˈt͡ʃao ˈkome stai/",
+						"translation": "Hi, how are you?",
+						"focus": "Ciao",
+						"distractors": [
+							"Cao",
+							"Chao"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-4",
+						"text": "Chi è?",
+						"reading": "/ki ɛ/",
+						"translation": "Who is it?",
+						"focus": "Chi",
+						"distractors": [
+							"Ki",
+							"Cchi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-5",
+						"text": "Il gatto dorme.",
+						"reading": "/il ˈɡatto ˈdɔrme/",
+						"translation": "The cat is sleeping.",
+						"focus": "gatto",
+						"distractors": [
+							"ghatto",
+							"giatto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-6",
+						"text": "Un gelato, per favore.",
+						"reading": "/un d͡ʒeˈlato per faˈvore/",
+						"translation": "An ice cream, please.",
+						"focus": "gelato",
+						"distractors": [
+							"ghelato",
+							"gielato"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-7",
+						"text": "Che giorno è oggi?",
+						"reading": "/ke ˈd͡ʒorno ɛ ˈɔdd͡ʒi/",
+						"translation": "What day is it today?",
+						"focus": "giorno",
+						"distractors": [
+							"gorno",
+							"ghiorno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-8",
+						"text": "Il ghiaccio è freddo.",
+						"reading": "/il ˈɡjatt͡ʃo ɛ ˈfreddo/",
+						"translation": "The ice is cold.",
+						"focus": "ghiaccio",
+						"distractors": [
+							"giaccio",
+							"ghiacio"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "gli, gn and sc",
+			"lesson": {
+				"id": "sounds-gl-gn-sc",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "gli, gn and sc: three sounds written with two letters",
+				"summary": "gli is one sound, /ʎ/ (figlio), gn is /ɲ/ like Spanish ñ (bagno), and sc before e or i is /ʃ/, English sh (pesce, sciarpa). Before a, o, u and h, sc stays /sk/ (scuola, schiena). Between vowels the three are always long.",
+				"pattern": [
+					"gli /ʎ/: gli, figlio, famiglia; gl + a, e, o, u is /ɡl/: gloria, inglese",
+					"gn /ɲ/: bagno, signora, gnocchi",
+					"sc + e, i → /ʃ/: pesce, sci; sci + a, o, u → /ʃ/, i silent: sciarpa; sc + a, o, u, h → /sk/: scuola, schiena"
+				],
+				"body": [
+					"gli stands for one sound, /ʎ/: the tongue lies flat against the hard palate while the air flows past its sides, close to the lli of English million said as one sound. You hear it in the article and pronoun gli /ʎi/, in figlio (son) /ˈfiʎʎo/, famiglia (family) /faˈmiʎʎa/ and aglio (garlic) /ˈaʎʎo/. Before another vowel the i is only spelling: figlio has two syllables, fi-glio. Without the i, gl is an ordinary g plus l: gloria /ˈɡlɔrja/, inglese /iŋˈɡlese/, and a few learned words keep /ɡl/ even before i, such as glicine (wisteria).",
+					"gn is /ɲ/, the ñ of Spanish and the gn of French champagne, close to the ny of English canyon but made with the middle of the tongue in one movement: bagno (bathroom) /ˈbaɲɲo/, signora /siɲˈɲora/, montagna (mountain) /monˈtaɲɲa/, gnocchi /ˈɲɔkki/. Never say a g and then an n, as in English signal or German Gnade. sc before e or i is /ʃ/, the sh of English shop or German sch: pesce (fish) /ˈpeʃʃe/, scena /ˈʃɛna/, uscire (to go out) /uʃˈʃire/. Before a, o, u the spelling adds a silent i: sciarpa (scarf) /ˈʃarpa/, lasciare /laʃˈʃare/. Elsewhere sc is s plus k: scuola /ˈskwɔla/, scala, and with h before e and i, schiena (back) /ˈskjɛna/, scherzo (joke) /ˈskert͡so/.",
+					"German speakers must not read Italian sch as German sch: schiena starts with sk. English speakers know bruschetta from menus, and it is /bruˈsketta/, with sk, not sh. Both should give gli and gn their single sound: famiglia is not fa-mig-lia, and lasagne ends in /ɲe/.",
+					"Between two vowels the three sounds are always long, held a moment longer than other single consonants, although they are written with a single letter group. The readings write them double: /ˈfiʎʎo/, /ˈbaɲɲo/, /ˈpeʃʃe/. In parts of the north they are said short; this is regional."
+				],
+				"examples": [
+					{
+						"id": "sounds-gl-gn-sc-1",
+						"text": "Mio figlio ha dieci anni.",
+						"reading": "/ˈmio ˈfiʎʎo a ˈdjɛt͡ʃi ˈanni/",
+						"translation": "My son is ten.",
+						"focus": "figlio",
+						"distractors": [
+							"filio",
+							"figlo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-2",
+						"text": "Gli amici arrivano.",
+						"reading": "/ʎi aˈmit͡ʃi arˈrivano/",
+						"translation": "The friends are arriving.",
+						"focus": "Gli",
+						"distractors": [
+							"Li",
+							"Ghli"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-3",
+						"text": "Il bagno è libero.",
+						"reading": "/il ˈbaɲɲo ɛ ˈlibero/",
+						"translation": "The bathroom is free.",
+						"focus": "bagno",
+						"distractors": [
+							"banio",
+							"bangno"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-4",
+						"text": "La montagna è alta.",
+						"reading": "/la monˈtaɲɲa ɛ ˈalta/",
+						"translation": "The mountain is high.",
+						"focus": "montagna",
+						"distractors": [
+							"montania",
+							"montanya"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-5",
+						"text": "Il pesce è fresco.",
+						"reading": "/il ˈpeʃʃe ɛ ˈfresko/",
+						"translation": "The fish is fresh.",
+						"focus": "pesce",
+						"distractors": [
+							"pesche",
+							"pessce"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-6",
+						"text": "Vado a scuola.",
+						"reading": "/ˈvado a ˈskwɔla/",
+						"translation": "I go to school.",
+						"focus": "scuola",
+						"distractors": [
+							"sciuola",
+							"shuola"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-7",
+						"text": "Ho una sciarpa rossa.",
+						"reading": "/ɔ ˈuna ˈʃarpa ˈrossa/",
+						"translation": "I've got a red scarf.",
+						"focus": "sciarpa",
+						"distractors": [
+							"sharpa",
+							"sciarppa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-8",
+						"text": "Ho mal di schiena.",
+						"reading": "/ɔ mal di ˈskjɛna/",
+						"translation": "I've got backache.",
+						"focus": "schiena",
+						"distractors": [
+							"sciena",
+							"skiena"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Double consonants",
+			"lesson": {
+				"id": "sounds-double-consonants",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Double consonants: held longer, and they change the word",
+				"summary": "A double consonant is pronounced long, and it changes the word: caro (dear) and carro (cart), sete (thirst) and sette (seven), nono (ninth) and nonno (grandfather). Hold the consonant a moment, and keep the vowel before it short.",
+				"pattern": [
+					"a double consonant is held longer: sette /ˈsɛtte/, palla /ˈpalla/, nonno /ˈnɔnno/",
+					"it changes the word: caro ≠ carro, sete ≠ sette, nono ≠ nonno, fato ≠ fatto, camino ≠ cammino",
+					"the vowel before a double consonant is short, before a single one longer: casa, cassa"
+				],
+				"body": [
+					"Most Italian consonants can be single or double, and the double one is really pronounced long. With p, t, k, b, d, g the closure is held a moment before it is released: sette (seven) /ˈsɛtte/, like the t t of English hot tea or German mit Tee. With l, m, n, r, s, f, v you hold the sound: palla (ball) /ˈpalla/, mamma, nonno (grandfather) /ˈnɔnno/, rosso, caffè. The vowel before a double consonant is short and the vowel before a single one is a little longer, so casa (house) and cassa (till) differ in two ways. The readings write a double consonant double: /ˈpalla/.",
+					"The length is not decoration: it tells words apart. Pala (shovel) and palla (ball), caro (dear, expensive) and carro (cart), sete (thirst) and sette (seven), nono (ninth) and nonno (grandfather), fato (fate) and fatto (done, fact), camino (fireplace) and cammino (I walk), papa (pope) and pappa (baby food). Some pairs are embarrassing: anno (year) said with a short n gives a word you do not want to say at the table, so ask for someone's age with a long n.",
+					"English and German speakers know double letters from spelling, but in their languages they are not pronounced long: in English they change nothing, and in German they only show that the vowel before them is short. In Italian the consonant itself lasts longer, so read a doubled letter as a held sound. Listen for it and exaggerate at first: tut-ta, pal-la, non-no. Some sounds are always long between vowels even though they are written once: gli, gn and sc (figlio, bagno, pesce) and z (azione). Speakers in parts of the north shorten double consonants somewhat; this is regional, and the difference between the pairs is kept."
+				],
+				"examples": [
+					{
+						"id": "sounds-double-consonants-1",
+						"text": "Mio nonno è simpatico.",
+						"reading": "/ˈmio ˈnɔnno ɛ simˈpatiko/",
+						"translation": "My grandfather is nice.",
+						"focus": "nonno",
+						"distractors": [
+							"nono",
+							"nonnno"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-2",
+						"text": "È il nono giorno.",
+						"reading": "/ɛ il ˈnɔno ˈd͡ʒorno/",
+						"translation": "It's the ninth day.",
+						"focus": "nono",
+						"distractors": [
+							"nonno",
+							"noono"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-3",
+						"text": "È molto caro.",
+						"reading": "/ɛ ˈmolto ˈkaro/",
+						"translation": "It's very expensive.",
+						"focus": "caro",
+						"distractors": [
+							"carro",
+							"karo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-4",
+						"text": "Abbiamo molta sete.",
+						"reading": "/abˈbjamo ˈmolta ˈsete/",
+						"translation": "We're very thirsty.",
+						"focus": "sete",
+						"distractors": [
+							"sette",
+							"seete"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-5",
+						"text": "La settimana ha sette giorni.",
+						"reading": "/la settiˈmana a ˈsɛtte ˈd͡ʒorni/",
+						"translation": "A week has seven days.",
+						"focus": "sette",
+						"distractors": [
+							"sete",
+							"sett"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-6",
+						"text": "Abbiamo fatto la spesa.",
+						"reading": "/abˈbjamo ˈfatto la ˈspesa/",
+						"translation": "We've done the shopping.",
+						"focus": "fatto",
+						"distractors": [
+							"fato",
+							"fatoo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-7",
+						"text": "Cammino ogni giorno.",
+						"reading": "/kamˈmino ˈoɲɲi ˈd͡ʒorno/",
+						"translation": "I walk every day.",
+						"focus": "Cammino",
+						"distractors": [
+							"Camino",
+							"Caminno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-8",
+						"text": "Abbiamo mangiato tutta la torta.",
+						"reading": "/abˈbjamo manˈd͡ʒato ˈtutta la ˈtorta/",
+						"translation": "We've eaten the whole cake.",
+						"focus": "tutta",
+						"distractors": [
+							"tuta",
+							"tutte"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "s and z: voiceless and voiced",
+			"lesson": {
+				"id": "sounds-s-z",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "s and z: voiceless and voiced, standard and regional",
+				"summary": "s is voiceless /s/ (sole, rosso, scuola) except before a voiced consonant, where it is /z/ (sbaglio); between vowels the norm varies across Italy (casa, rosa). z is /t͡s/ or /d͡z/ (zio, zero), and between vowels always long (pizza).",
+				"pattern": [
+					"s /s/: at the start before a vowel, double, before a voiceless consonant, after a consonant: sole, rosso, scuola, penso",
+					"s /z/ before b, d, g, l, m, n, r, v: sbaglio, smettere, sveglia; between vowels: casa /s/, rosa /z/, see the regions",
+					"z /t͡s/ (zio, grazie) or /d͡z/ (zero, mezzo); between vowels always long: pizza /ˈpitt͡sa/"
+				],
+				"body": [
+					"The letter s has two sounds, voiceless /s/ as in English see and voiced /z/ as in English zoo. It is voiceless at the start of a word before a vowel (sole /ˈsole/, sera), when double (rosso, passo), next to a voiceless consonant (scuola, spesa, studio) and after a consonant (penso /ˈpɛnso/, borsa /ˈborsa/). It is voiced before the voiced consonants b, d, g, l, m, n, r, v, at the start of a word too: sbaglio (mistake) /ˈzbaʎʎo/, smettere /ˈzmettere/, sveglia (alarm clock) /ˈzveʎʎa/. German speakers must keep an initial s voiceless: sole is not German Sonne. English speakers should note that a z sound in Italian is written s, never z.",
+					"A single s between vowels is where Italy disagrees. The traditional norm, from Tuscany, decides word by word: voiceless in casa /ˈkasa/, cosa, così, mese, naso and the endings -oso and -ese (famoso, inglese), voiced in rosa /ˈrɔza/, chiesa, viso, musica. In the north nearly every such s is voiced (casa sounds like caza), and in the centre and the south most are voiceless (rosa with /s/). Both are heard on national television and both are accepted; the readings follow the traditional norm. What matters is that s and ss differ: rosa (rose) has a short s, rossa (red) a long one.",
+					"The letter z also has two sounds: voiceless /t͡s/, the z of German Zeit and the ts of English cats, and voiced /d͡z/, the ds of English beds. No simple rule decides, so learn it with the word: /t͡s/ in zio (uncle) /ˈt͡sio/, zucca, grazie /ˈɡratt͡sje/, stazione, and all words in -zione; /d͡z/ in zero /ˈd͡zɛro/, zaino, zona, mezzo (half) /ˈmɛdd͡zo/. At the start of a word most speakers today say /d͡z/ except in a few words such as zio, zucca and zitto. Between vowels z is always long, written zz or not: pizza /ˈpitt͡sa/, ragazzo /raˈɡatt͡so/, azione /atˈt͡sjone/.",
+					"Two regional habits: in much of the centre and the south an s after n, l or r becomes ts (pentso for penso, intsalata for insalata), and in the north a z between vowels can be short. Both are regional; the standard keeps /s/ after a consonant and a long z."
+				],
+				"examples": [
+					{
+						"id": "sounds-s-z-1",
+						"text": "Il sole è caldo.",
+						"reading": "/il ˈsole ɛ ˈkaldo/",
+						"translation": "The sun is hot.",
+						"focus": "sole",
+						"distractors": [
+							"solle",
+							"zole"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-2",
+						"text": "Una rosa rossa.",
+						"reading": "/ˈuna ˈrɔza ˈrossa/",
+						"translation": "A red rose.",
+						"focus": "rosa",
+						"distractors": [
+							"roza",
+							"rossa"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-3",
+						"text": "Abbiamo fatto uno sbaglio.",
+						"reading": "/abˈbjamo ˈfatto ˈuno ˈzbaʎʎo/",
+						"translation": "We've made a mistake.",
+						"focus": "sbaglio",
+						"distractors": [
+							"zbaglio",
+							"sbalio"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-4",
+						"text": "La casa è nuova.",
+						"reading": "/la ˈkasa ɛ ˈnwɔva/",
+						"translation": "The house is new.",
+						"focus": "casa",
+						"distractors": [
+							"caza",
+							"kasa"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-5",
+						"text": "Mio zio abita a Roma.",
+						"reading": "/ˈmio ˈt͡sio ˈabita a ˈroma/",
+						"translation": "My uncle lives in Rome.",
+						"focus": "zio",
+						"distractors": [
+							"tsio",
+							"zzio"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-6",
+						"text": "Una pizza, per favore.",
+						"reading": "/ˈuna ˈpitt͡sa per faˈvore/",
+						"translation": "A pizza, please.",
+						"focus": "pizza",
+						"distractors": [
+							"piza",
+							"pitsa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-7",
+						"text": "Oggi ci sono zero gradi.",
+						"reading": "/ˈɔdd͡ʒi t͡ʃi ˈsono ˈd͡zɛro ˈɡradi/",
+						"translation": "It's zero degrees today.",
+						"focus": "zero",
+						"distractors": [
+							"sero",
+							"dzero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-8",
+						"text": "Il ragazzo è alto.",
+						"reading": "/il raˈɡatt͡so ɛ ˈalto/",
+						"translation": "The boy is tall.",
+						"focus": "ragazzo",
+						"distractors": [
+							"ragazo",
+							"ragasso"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "The rolled r",
+			"lesson": {
+				"id": "sounds-r",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "The rolled r: r between vowels, rr and r in clusters",
+				"summary": "The Italian r is made with the tip of the tongue: one or two quick taps for a single r (caro), a longer roll for rr (carro), a short tap in clusters (treno). It is always pronounced, before a consonant and at the end of a word too: porta, per.",
+				"pattern": [
+					"single r: one or two quick taps of the tongue tip: caro, mare, Roma",
+					"rr: a longer roll that changes the word: carro, ferro, terra; caro ≠ carro",
+					"r in clusters and before a consonant, always said: treno, tre, prendo, porta, per"
+				],
+				"body": [
+					"The Italian r is a trill made with the tip of the tongue, which taps against the ridge just behind the upper teeth. A single r is short, one or two quick taps: caro (dear) /ˈkaro/, mare (sea) /ˈmare/, Roma /ˈroma/. Between vowels it is close to the quick t of American better or water, and English speakers can start from there. A double rr is a longer roll of several taps: carro (cart) /ˈkarro/, ferro (iron) /ˈfɛrro/, terra (earth) /ˈtɛrra/. Since length changes the word, caro and carro must sound different. The readings write the single r as /r/ and the double as /rr/.",
+					"In clusters the r is a single quick tap, with no vowel slipped in: treno (train) /ˈtrɛno/, tre, prendo, grazie. Before a consonant and at the end of a word it is always pronounced: porta (door) /ˈpɔrta/, parlare, per. English speakers tend to use the English r, made without touching the roof of the mouth, and British speakers drop it before consonants, so porta comes out as poh-ta. German speakers tend to use the r at the back of the throat and to turn a final or preconsonantal r into a vowel, as in German Mutter or Tür: per must not end in a vague vowel, nor porta sound like poata. If the roll will not come, say a very quick d several times (dddd), or say tre and pre over and over: the tap that follows t and p is often the first one learners manage.",
+					"Some Italians say r at the back of the mouth, the erre moscia, heard in parts of Piedmont and around Parma and in some families everywhere. It is regional or personal, not standard; it is understood perfectly, but learners should aim for the tongue-tip r."
+				],
+				"examples": [
+					{
+						"id": "sounds-r-1",
+						"text": "Roma è bella.",
+						"reading": "/ˈroma ɛ ˈbɛlla/",
+						"translation": "Rome is beautiful.",
+						"focus": "Roma",
+						"distractors": [
+							"Rroma",
+							"Romma"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-2",
+						"text": "Il treno parte.",
+						"reading": "/il ˈtrɛno ˈparte/",
+						"translation": "The train is leaving.",
+						"focus": "treno",
+						"distractors": [
+							"trenno",
+							"treeno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-3",
+						"text": "Il mare è calmo.",
+						"reading": "/il ˈmare ɛ ˈkalmo/",
+						"translation": "The sea is calm.",
+						"focus": "mare",
+						"distractors": [
+							"marre",
+							"maree"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-4",
+						"text": "Questo vino è caro.",
+						"reading": "/ˈkwesto ˈvino ɛ ˈkaro/",
+						"translation": "This wine is expensive.",
+						"focus": "caro",
+						"distractors": [
+							"carro",
+							"karo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-5",
+						"text": "Un carro di fieno.",
+						"reading": "/un ˈkarro di ˈfjɛno/",
+						"translation": "A cartload of hay.",
+						"focus": "carro",
+						"distractors": [
+							"caro",
+							"karro"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-6",
+						"text": "Grazie per tutto.",
+						"reading": "/ˈɡratt͡sje per ˈtutto/",
+						"translation": "Thanks for everything.",
+						"focus": "per",
+						"distractors": [
+							"pe",
+							"perr"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-7",
+						"text": "La porta è aperta.",
+						"reading": "/la ˈpɔrta ɛ aˈpɛrta/",
+						"translation": "The door is open.",
+						"focus": "porta",
+						"distractors": [
+							"pora",
+							"porrta"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-8",
+						"text": "Il ferro è duro.",
+						"reading": "/il ˈfɛrro ɛ ˈduro/",
+						"translation": "Iron is hard.",
+						"focus": "ferro",
+						"distractors": [
+							"fero",
+							"ferrro"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "The silent h; qu and cu",
+			"lesson": {
+				"id": "sounds-h-qu",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "The silent h (ho, ha, hanno) and qu, cu for /kw/",
+				"summary": "h is never pronounced: in ho, hai, ha, hanno it only tells them apart from o, ai, a, anno. qu is /kw/ (quando, quattro); a few words write the same sound cu (cuore, scuola), and a long /kkw/ is written cqu (acqua).",
+				"pattern": [
+					"h is silent: ho /ɔ/, hai, ha /a/, hanno /ˈanno/; ha (has) ≠ a (to), hanno (they have) ≠ anno (year)",
+					"qu /kw/: quando, quattro, questo, qui; cu /kw/ in cuore, cuoco, scuola",
+					"long /kkw/ is written cqu: acqua, acquistare; qual è without an apostrophe"
+				],
+				"body": [
+					"The letter h is never pronounced in Italian. It has three jobs. In ch and gh it keeps c and g hard (chi, ghiaccio). In four forms of avere it tells words apart in writing: ho (I have) /ɔ/, hai /ai/, ha /a/ and hanno /ˈanno/ sound like o (or), ai (to the), a (to) and anno (year); the h adds no sound (in the standard ho has an open o and o (or) a closed one). And it appears in interjections (ah, oh, eh, ahi) and in loanwords such as hotel /oˈtɛl/ and hobby, where most Italians drop it as well. English and German speakers pronounce h, and an h in hanno or ho sounds foreign at once: ho is just an open o.",
+					"In writing, ha and a are a classic trap, for Italian schoolchildren too. Ha is the verb (Lei ha un cane, she has a dog), a is the preposition (Vado a Roma, I'm going to Rome). If you can replace the word with aveva, write ha; if not, write a. In the same way hanno (they have) and anno (year), ho (I have) and o (or).",
+					"q is always followed by u, and qu is /kw/, the qu of English quick: quando (when) /ˈkwando/, quattro /ˈkwattro/, questo, qui /kwi/. German speakers should round their lips for a w, not say a German v as in Quelle. Learners who know Spanish or French, where qu is often just /k/ (que, qui), should hear the u: qui is /kwi/, not /ki/. A few common words write the same /kw/ with cu, mostly before uo: cuore (heart) /ˈkwɔre/, cuoco (cook), scuola, cuocere. Quore and squola are classic mistakes. A long /kkw/ is written cqu: acqua (water) /ˈakkwa/, acquistare, nacque; only soqquadro has qq. English speakers should not write aqua, the Latin spelling.",
+					"Qual è is written without an apostrophe: qual is a shortened form that also stands before a consonant (qual buon vento), not an elision. Qual'è is one of the most frequent mistakes in Italian writing."
+				],
+				"examples": [
+					{
+						"id": "sounds-h-qu-1",
+						"text": "Ho fame.",
+						"reading": "/ɔ ˈfame/",
+						"translation": "I'm hungry.",
+						"focus": "Ho",
+						"distractors": [
+							"O",
+							"Hò"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-2",
+						"text": "Lei ha un cane.",
+						"reading": "/lɛi a un ˈkane/",
+						"translation": "She has a dog.",
+						"focus": "ha",
+						"distractors": [
+							"a",
+							"à"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-3",
+						"text": "Vado a Roma.",
+						"reading": "/ˈvado a ˈroma/",
+						"translation": "I'm going to Rome.",
+						"focus": "a Roma",
+						"distractors": [
+							"ha Roma",
+							"à Roma"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-4",
+						"text": "Hanno due figli.",
+						"reading": "/ˈanno ˈdue ˈfiʎʎi/",
+						"translation": "They have two children.",
+						"focus": "Hanno",
+						"distractors": [
+							"Anno",
+							"Ano"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-5",
+						"text": "Quando arrivi?",
+						"reading": "/ˈkwando arˈrivi/",
+						"translation": "When are you arriving?",
+						"focus": "Quando",
+						"distractors": [
+							"Cuando",
+							"Qando"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-6",
+						"text": "Il cuore batte.",
+						"reading": "/il ˈkwɔre ˈbatte/",
+						"translation": "The heart is beating.",
+						"focus": "cuore",
+						"distractors": [
+							"quore",
+							"cuorre"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-7",
+						"text": "Bevo molta acqua.",
+						"reading": "/ˈbevo ˈmolta ˈakkwa/",
+						"translation": "I drink a lot of water.",
+						"focus": "acqua",
+						"distractors": [
+							"aqua",
+							"acqa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-8",
+						"text": "Qual è il tuo nome?",
+						"reading": "/kwal ɛ il ˈtuo ˈnome/",
+						"translation": "What's your name?",
+						"focus": "Qual",
+						"distractors": [
+							"Qual'",
+							"Cual"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Linking, elision, raddoppiamento and intonation",
+			"lesson": {
+				"id": "sounds-linking-intonation",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Linking and elision, raddoppiamento sintattico and question intonation",
+				"summary": "In speech Italian joins words: an unstressed vowel drops before another vowel (l'amico, c'è), and after words like a, che, è the next consonant is doubled though written single (a casa /akˈkasa/). A yes/no question keeps the statement's words and rises at the end.",
+				"pattern": [
+					"elision: l'amico, un'amica, c'è, dov'è; truncation: un po' (apostrophe), qual è (none)",
+					"raddoppiamento: after a, da, e, è, che, chi, ma, o, tre, ho, ha, and stressed finals: a casa /akˈkasa/",
+					"yes/no question = statement + rising end: Parli italiano? / Parli italiano."
+				],
+				"body": [
+					"Italian is spoken in a flowing chain: a word ending in a vowel runs into the next with no break. Before a vowel, many short words drop their unstressed vowel, and writing shows it with an apostrophe: l'amico /laˈmiko/ (not lo amico), un'amica, c'è /t͡ʃɛ/, dov'è /doˈvɛ/, anch'io /aŋˈkio/. Speech elides even more than writing, but learn the written forms first. Un po' (a little) is different: it is short for poco, and the apostrophe marks the missing syllable, so write po', not pò. Qual è has no apostrophe at all.",
+					"In standard pronunciation, the first consonant of a word is doubled after certain words, though writing keeps it single: this is raddoppiamento sintattico. It follows a, da, e, è, che, chi, ma, o, tre, più, sì, tu, ho, ha, va, fa, come, dove, qualche and every word stressed on its last syllable (città, perché, caffè). So a casa is said /akˈkasa/, che cosa /kekˈkɔsa/, è vero /ɛvˈvero/, perché no with a long n. Some compounds show it in spelling: davvero (da vero), soprattutto, appena, chissà. It belongs to Tuscany, Rome and the south; most northern speakers do not make it, and that is accepted too. The readings of this lesson show it; elsewhere they show each word as said on its own.",
+					"A question that can be answered yes or no has the same words and the same order as the statement; only the melody changes. Parli italiano. falls at the end; Parli italiano? rises on the last stressed syllable. There is no do and no inversion: English speakers should not look for one, and German speakers need not move the verb, since Marco parla italiano? is a question as it stands. The voice does all the work. Questions with a question word (dove, quando, che cosa) usually start high and fall. Tags rise: Sei di Roma, vero? The melody of questions varies a lot by region (in Naples or Bari a question can fall at the end), and Italians recognise a region by it."
+				],
+				"examples": [
+					{
+						"id": "sounds-linking-intonation-1",
+						"text": "Conosci l'amico di Marco?",
+						"reading": "/koˈnoʃʃi laˈmiko di ˈmarko/",
+						"translation": "Do you know Marco's friend?",
+						"focus": "l'amico",
+						"distractors": [
+							"lo amico",
+							"la amico"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-2",
+						"text": "C'è un problema.",
+						"reading": "/t͡ʃɛ un proˈblɛma/",
+						"translation": "There's a problem.",
+						"focus": "C'è",
+						"distractors": [
+							"Cè",
+							"Ce"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-3",
+						"text": "Dov'è la stazione?",
+						"reading": "/doˈvɛlla statˈt͡sjone/",
+						"translation": "Where's the station?",
+						"focus": "Dov'è",
+						"distractors": [
+							"Dovè",
+							"Dov è"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-4",
+						"text": "Vado a casa.",
+						"reading": "/ˈvado akˈkasa/",
+						"translation": "I'm going home.",
+						"focus": "casa",
+						"distractors": [
+							"cassa",
+							"kasa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-5",
+						"text": "Che cosa fai?",
+						"reading": "/kekˈkɔsa fai/",
+						"translation": "What are you doing?",
+						"focus": "cosa",
+						"distractors": [
+							"cossa",
+							"coza"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-6",
+						"text": "È davvero buono.",
+						"reading": "/ɛddavˈvero ˈbwɔno/",
+						"translation": "It's really good.",
+						"focus": "davvero",
+						"distractors": [
+							"da vero",
+							"davero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-7",
+						"text": "Parli italiano?",
+						"reading": "/ˈparli itaˈljano/",
+						"translation": "Do you speak Italian?",
+						"focus": "italiano",
+						"distractors": [
+							"Italiano",
+							"italiana"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-8",
+						"text": "Parli italiano.",
+						"reading": "/ˈparli itaˈljano/",
+						"translation": "You speak Italian.",
+						"focus": "italiano",
+						"distractors": [
+							"Italiano",
+							"italiana"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}
