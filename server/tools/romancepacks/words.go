@@ -352,7 +352,7 @@ func (lx *lexicon) resolveSpellings() {
 		}
 		var target *lemma
 		for _, c := range lx.byWord[l.altTarget] {
-			if c.altKind != "" || c == l {
+			if c.altKind != "" || c.spelling != "" || c == l { // never another spelling: its headword holds the meanings
 				continue
 			}
 			if c.pos == l.pos {
@@ -440,7 +440,7 @@ func (lx *lexicon) finish() {
 		g := lx.lang.nominalGrammar(l.pos, l.entry, senses)
 		l.attrs = map[string]string{"grammar": encodeTable(g)}
 		lx.st.tables.grammars++
-		l.forms = nominalForms(l.pos, g)
+		l.forms = append(nominalForms(l.pos, g), beforeVowelForms(l.pos, l.entry)...)
 		if l.pos == "verb" && !l.fromGerman {
 			if c := lx.lang.conjugation(l.entry.Forms, &lx.st.tables); c != "" {
 				l.attrs["conjugation"] = c

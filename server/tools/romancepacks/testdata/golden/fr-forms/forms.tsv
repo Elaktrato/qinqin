@@ -79,6 +79,7 @@ au	le	article	CNTR
 beaux	beau	adjective	ADJ,plur
 belle	beau	adjective	ADJ,femn,sing
 belles	beau	adjective	ADJ,femn,plur
+bel	beau	adjective	ADJ,masc,sing
 actrices	actrice	noun	NOUN,plur
 clefs	clef	noun	NOUN,plur
 faciles	facile	adjective	ADJ,plur

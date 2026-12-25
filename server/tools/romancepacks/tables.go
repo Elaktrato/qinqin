@@ -172,15 +172,20 @@ func (s *slotForms) add(slot, form string) {
 
 // auxiliaryRe reads the auxiliary of a compound infinitive ("avoir + past participle", "être + past participle", a
 // pronominal verb's "s'être + past participle").
-var auxiliaryRe = regexp.MustCompile(`^(\S+) \+ past participle$`)
+var auxiliaryRe = regexp.MustCompile(`(\S+) \+ past participle$`) // the last word before the +: "s'en être", "y être"
 
-// verbForm is a verb form as a table cell: its clean text without the object pronoun a pronominal verb's table puts
-// before it (French s'absenter: "m'absente", "nous absentons", "s'absentant"), "" when no table keeps it.
+// verbForm is a verb form as a table cell: its clean text without the object pronouns a pronominal verb's table puts
+// before it (French s'absenter: "m'absente", "nous absentons", "s'absentant"; s'en aller: "m'en vais"; y aller: "y
+// vais"), "" when no table keeps it.
 func (lg *language) verbForm(f kForm) string {
 	form := formOK(f)
-	for _, p := range lg.PronounPrefixes {
-		if rest, ok := strings.CutPrefix(form, p); ok && rest != "" {
-			return rest
+	for cut := true; cut; {
+		cut = false
+		for _, p := range lg.PronounPrefixes {
+			if rest, ok := strings.CutPrefix(form, p); ok && rest != "" {
+				form, cut = rest, true // s'en vais: s', then en
+				break
+			}
 		}
 	}
 	return form

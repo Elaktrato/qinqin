@@ -51,7 +51,7 @@ var french = register(&language{
 	SpellingOf:       regexp.MustCompile(`^(?i:post|pre)-1990 spelling of ([^()"“]+?)(?: \(.*\))?[.,;]?$`),
 	ContractionParts: map[string][]string{"du": {"de", "le"}, "au": {"à", "le"}, "aux": {"à", "les"}, "des": {"de", "les"}},
 	HistoricPast:     true,
-	PronounPrefixes:  []string{"me ", "te ", "se ", "nous ", "vous ", "m'", "t'", "s'", "m’", "t’", "s’"},
+	PronounPrefixes:  []string{"me ", "te ", "se ", "nous ", "vous ", "m'", "t'", "s'", "m’", "t’", "s’", "en ", "y ", "la ", "le ", "les "},
 	FillOtherColumn:  "regional",
 	Elide:            frenchArticle,
 })

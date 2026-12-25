@@ -56,6 +56,6 @@
 
 ## fr-forms
 
-- 336 forms of 27 lemmas (55 grammeme lists): 7 verbs, 19 nouns and adjectives, 2 contractions
-- from English Wiktionary's form pages: 0 forms, and 1 agreeing past participles led to their verb; links to no word of the page's part of speech: 2
+- 337 forms of 27 lemmas (56 grammeme lists): 7 verbs, 19 nouns and adjectives, 2 contractions
+- from English Wiktionary's form pages: 0 forms, and 1 agreeing past participles led to their verb; links to no word of the page's part of speech: 1
 - forms that are no single word, left out: 1 (sois-t'en); contraction parts with no entry: 1

@@ -70,6 +70,9 @@ func (l *language) taughtIPA(sounds []kSound, st *ipaStats) []string {
 // regionalSound reports whether a pronunciation's tags give it to one region of the taught variety, or call it
 // dialectal, rather than to the variety as a whole.
 func (l *language) regionalSound(tags []string) bool {
+	if slices.Contains(tags, "standard") {
+		return false // baleine: "French, Paris, standard"
+	}
 	taught := slices.ContainsFunc(tags, func(t string) bool { return slices.Contains(l.TaughtTags, t) })
 	return slices.ContainsFunc(tags, func(t string) bool {
 		return t == "dialectal" || (slices.Contains(l.TaughtTags, t) && !slices.Contains(l.MainTags, t)) ||

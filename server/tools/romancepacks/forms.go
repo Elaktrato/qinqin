@@ -172,6 +172,21 @@ func nominalForms(pos string, g grammar) []formRow {
 	return out
 }
 
+// beforeVowelForms are an adjective's masculine forms before a vowel (French bel, nouvel, vieil), which its grammar
+// has no slot for: ADJ masc sing rows.
+func beforeVowelForms(pos string, e kEntry) []formRow {
+	if pos != "adjective" {
+		return nil
+	}
+	var out []formRow
+	for _, f := range e.Forms {
+		if form := formOK(f); form != "" && slices.Contains(f.Tags, "before-vowel") && !slices.Contains(f.Tags, "plural") {
+			out = append(out, formRow{form: form, tags: []string{gAdj, gMasc, gSing}})
+		}
+	}
+	return out
+}
+
 // formPage is an English Wiktionary page of an inflected form: the form, its part of speech, and per sense the word
 // it is a form of with the sense's tags and gloss.
 type formPage struct {
@@ -189,7 +204,9 @@ func newFormPage(e kEntry) formPage {
 	for _, s := range e.Senses {
 		if len(s.FormOf) > 0 {
 			// A form with pronouns may name its verb with the rest of its gloss ("decir combined with indirect object me").
+			// bel names its word with the rest of its gloss too ("beau used before a masculine noun …").
 			word, _, _ := strings.Cut(packkit.CleanText(s.FormOf[0].Word), " combined with")
+			word, _, _ = strings.Cut(word, " used before")
 			p.of = append(p.of, formOf{word: word, gloss: strings.Join(s.Glosses, " "), tags: s.Tags})
 		}
 	}
@@ -278,6 +295,7 @@ func formsFile(lx *lexicon, st *formsStats) []byte {
 	}
 	var rows []formRow
 	seen := map[string]bool{}
+	hasForm := map[string]bool{} // form, lemma and part of speech of the rows written
 	write := func(r formRow) {
 		r.form = norm.NFC.String(strings.TrimSpace(r.form))
 		if !formWordOK(r.form) {
@@ -289,6 +307,7 @@ func formsFile(lx *lexicon, st *formsStats) []byte {
 			return
 		}
 		seen[line] = true
+		hasForm[r.form+"\t"+r.lemma+"\t"+r.pos] = true
 		rows = append(rows, r)
 		st.rows++
 	}
@@ -369,9 +388,8 @@ func formsFile(lx *lexicon, st *formsStats) []byte {
 				continue
 			}
 			tags := lx.lang.pageTags(p.pos, of)
-			if hasTable[k] && !slices.Contains(tags, gInfinitive) && !slices.Contains(tags, gDiminutive) && !slices.Contains(tags, gAugmentative) &&
-				!combinedGlossRe.MatchString(of.gloss) {
-				continue
+			if hasForm[p.word+"\t"+of.word+"\t"+p.pos] {
+				continue // the word's own table gave the form already
 			}
 			before := st.rows
 			write(formRow{form: p.word, lemma: of.word, pos: p.pos, tags: tags})
