@@ -48,6 +48,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   `en-sentences-tatoeba-de` and `en-sentences-tatoeba-hr`. About 3,400 entries of frequent words (some 3,160 words) that
   Wiktionary gives no Croatian translation for get Croatian meanings written by an AI and checked once by teacher agents (`en-hr-ai`, labelled
   AI-written).
+- **English grammar.** 113 grammar lessons for British English, explained in German or in Croatian (the same lessons
+  and examples, so a workspace shows them in its explanation language): seven pronunciation lessons with British IPA,
+  then ≈ A1 to B2, with fill-the-gap and word-order exercises. Written by an AI model and reviewed by agents acting as
+  teachers of English and native German or Croatian speakers, not yet by a person.
 - **Word families on the entry page.** German, Russian, Spanish and Portuguese words show the words made from the
   same root (*Fahrer*: *fahren*, *Fahrt*, *Abfahrt*, *Fahrzeug*...), the most frequent first, each with its meaning
   and a link, so one word helps you learn several. The links come from English Wiktionary (CC BY-SA 4.0). Run
