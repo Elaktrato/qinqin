@@ -86,6 +86,7 @@
 		"November",
 		"Obst",
 		"Oktober",
+		"Ostern",
 		"Pech",
 		"Pfeffer",
 		"Polizei",
@@ -112,6 +113,7 @@
 		"Verkehr",
 		"Wasser",
 		"Wechselgeld",
+		"Weihnachten",
 		"Wetter",
 		"Zucker",
 		"Zukunft",
@@ -140,8 +142,10 @@
 			"März",
 			"November",
 			"Oktober",
+			"Ostern",
 			"September",
-			"Spanisch"
+			"Spanisch",
+			"Weihnachten"
 		],
 		"plurals": [
 			"Bogen",

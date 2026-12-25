@@ -223,10 +223,10 @@ the participle, the main clause before dass, an English and a Croatian meaning) 
 level A1, A2 or B1, a rule, the blocks in order written as inside a sentence with `,` where a comma goes, an optional
 `fixed` 0 or 1 (1 when left out), optional `accept` orders of the same blocks with the same fixed start, the end mark
 and an English and a Croatian translation). A file whose `language` is not `de` or with a problem is not used. Meanings
-and translations show in Croatian for a Croatian interface, else in English. A German noun is a noun whose entry has
-exactly one `article` line naming one article and the entry's written form, with at most one plural (`der Hund, die
-Hunde`), not an adjectival noun in its strong form (`der Erwachsener, die Erwachsene`) nor a `die` line whose
-plural is the word itself; its `declension` attr, where there is one, has cells with their article (`dem Hund`).
+and translations show in Croatian for a Croatian interface, else in English. A German noun is a noun written with a
+capital whose entry has exactly one `article` line naming one article and the entry's written form, with at most one
+plural (`der Hund, die Hunde`), not an adjectival noun in its strong form (`der Erwachsener, die Erwachsene`) nor a
+`die` line whose plural is the word itself; its `declension` attr, where there is one, has cells with their article (`dem Hund`).
 
 - **`cases`**: per noun (not in the case skip list) one item per case it is asked in, in passes as `case-endings`. The
   right article is the case's for the gender (accusative den, die, das; dative dem, der, dem; genitive des, der, des;

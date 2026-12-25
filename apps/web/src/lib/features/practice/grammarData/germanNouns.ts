@@ -66,6 +66,8 @@ function fitsLine(table: NounTable, singular: string, plural: string): boolean {
 
 /** germanNoun: the noun facts of a German entry, or null. */
 export function germanNoun(base: Pick<EntryBaseRow, 'written' | 'readings' | 'attrs'>): GermanNoun | null {
+	// A German noun is written with a capital (not the pronoun es, which a pack gives the line das es).
+	if (!/^\p{Lu}/u.test(base.written)) return null;
 	const lines = articleLines(base.readings);
 	if (lines.length !== 1) return null;
 	const line = lines[0];

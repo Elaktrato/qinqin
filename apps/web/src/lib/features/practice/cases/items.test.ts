@@ -44,6 +44,7 @@ const tagebuch = deBase(13, 'Tagebuch', 'das Tagebuch, die Tagebücher', {
 		{ nominative: ['die Tagebücher'], dative: ['den Tagebüchern'] }
 	)
 });
+const es = deBase(16, 'es', 'das es');
 const nachbar = deBase(15, 'Nachbar', 'der Nachbar, die Nachbarn', {
 	declension: table(
 		{ nominative: ['der Nachbar'], dative: ['dem Nachbarn', 'dem Nachbar'] },
@@ -59,9 +60,24 @@ const band = deBase(14, 'Band', 'die Band, die Bands', {
 });
 
 const bases = new Map(
-	[hund, haus, junge, jungeTable, milch, leute, auto, see, januar, reis, frau, glaube, tagebuch, band, nachbar].map(
-		(b) => [b.id, b]
-	)
+	[
+		hund,
+		haus,
+		junge,
+		jungeTable,
+		milch,
+		leute,
+		auto,
+		see,
+		januar,
+		reis,
+		frau,
+		glaube,
+		tagebuch,
+		band,
+		nachbar,
+		es
+	].map((b) => [b.id, b])
 );
 const items = (ids: number[]) => casesItems(ids, bases, data, []);
 const byKey = (ids: number[]) => new Map(items(ids).map((i) => [i.key, i.data as CasesItemData]));
@@ -87,6 +103,7 @@ describe('casesItems', () => {
 	it('prefers the bare form to the dated -e and never takes a homograph table', () => {
 		expect(byKey([13]).get('13:dative')).toMatchObject({ answer: 'dem', form: 'Tagebuch' });
 		expect(byKey([15]).get('15:dative')).toMatchObject({ answer: 'dem', form: 'Nachbarn' });
+		expect(items([16])).toEqual([]);
 		expect(byKey([14]).get('14:dative-plural')).toMatchObject({ answer: 'den', form: 'Bands' });
 		expect(byKey([14]).get('14:dative')).toMatchObject({ answer: 'der', form: 'Band' });
 	});
