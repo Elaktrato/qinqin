@@ -195,7 +195,7 @@
 	"reader.pdf.without": "Text button beside the read button: goes on to the check step with the pages that have text, leaving the scanned pages not read out.",
 	"reader.picked.copied": "Status shown under the selection bar after Copy worked.",
 	"reader.picked.copy": "Button on the selection bar: copies the selected text to the clipboard. Short.",
-	"reader.picked.copyFailed": "Status shown under the selection bar when copying failed; the phone's own text menu (long press) also has Copy.",
+	"reader.picked.copyFailed": "Status shown under the selection bar when copying failed; the device's own text menu (long press) also has Copy. Phone, tablet or pen device: say device.",
 	"reader.picked.highlight": "Button on the selection bar: highlights the selection in the last used colour. Short.",
 	"reader.picked.label": "The accessible name of the bar that appears at the bottom of the screen when the learner selects text with a finger in the reader.",
 	"reader.picked.listen": "Button on the selection bar: reads the selected text aloud. Short.",

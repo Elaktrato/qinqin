@@ -450,7 +450,7 @@
 	"reader.pdf.without": "Add without the pages not read",
 	"reader.picked.copied": "Copied.",
 	"reader.picked.copy": "Copy",
-	"reader.picked.copyFailed": "Could not copy. Use your phone's own Copy instead.",
+	"reader.picked.copyFailed": "Could not copy. Use your device's own Copy instead.",
 	"reader.picked.highlight": "Highlight",
 	"reader.picked.label": "Selected text",
 	"reader.picked.listen": "Listen",

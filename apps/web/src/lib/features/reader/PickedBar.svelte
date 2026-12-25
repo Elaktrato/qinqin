@@ -27,6 +27,8 @@
 		void spanKey;
 		status = '';
 		notice = '';
+		// A selection low on the screen scrolls up above the bar.
+		if (bar) lookup.keepWordAbove(bar.getBoundingClientRect().top);
 	});
 
 	$effect(() => {
@@ -36,6 +38,7 @@
 		const keep = (): void => {
 			const top = bar?.getBoundingClientRect().top ?? window.innerHeight;
 			root.style.setProperty('--lookup-sheet-space', `${Math.max(0, window.innerHeight - top)}px`);
+			lookup.keepWordAbove(top);
 		};
 		keep();
 		const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(keep) : null;
@@ -62,11 +65,11 @@
 
 	// A highlight made: the bar has done its job. One that could not be made (still loading, too long) says why.
 	async function highlight(marks: HighlightActions): Promise<void> {
-		const mine = lookup.picked;
+		const mine = spanKey;
 		const made = await marks.pick(marks.color);
 		if (!made) notice = marks.notice;
 		// A new selection made meanwhile keeps its bar.
-		else if (lookup.picked === mine) lookup.dismissPicked(false);
+		else if (spanKey === mine) lookup.dismissPicked(false);
 	}
 
 	type Action = { id: string; label: string; icon: IconName; onclick: () => void };
@@ -96,7 +99,15 @@
 	});
 </script>
 
-<div class="picked" data-lookup-popup data-picked-bar>
+<!-- A press anywhere on it (the status too) keeps the page's selection. -->
+<div
+	class="picked"
+	data-lookup-popup
+	data-picked-bar
+	role="presentation"
+	onpointerdown={(e) => e.preventDefault()}
+	onmousedown={(e) => e.preventDefault()}
+>
 	<ActionBar label={t('reader.picked.label')} {actions} floating bind:element={bar} />
 	<!-- Always there, so a status written into it is read out. -->
 	<p class="said" class:empty={!status && !notice} role="status">
@@ -111,7 +122,7 @@
 		left: var(--space-3);
 		right: var(--space-3);
 		bottom: calc(max(var(--lookup-sheet-space, 0px), var(--safe-bottom)) + var(--space-2));
-		z-index: 40;
+		z-index: calc(var(--layer-float) - 10);
 		margin: 0;
 		padding: var(--space-2) var(--space-3);
 		border-radius: var(--radius-large);

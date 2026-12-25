@@ -288,7 +288,8 @@ export class ReaderHighlights {
 	 * highlightSelection highlights a selection in `color`; with `withNote`
 	 * it also opens the editor on the note. A selection over an existing
 	 * highlight recolours it when it is the same span, otherwise opens it.
-	 * False when it refused (nothing selected, too long, the list not loaded: the notice says why).
+	 * False when it refused (nothing selected, too long, the list not loaded) or the new highlight was not saved:
+	 * the notice says why. A recolour counts as done at once (its result is told when it comes).
 	 */
 	highlightSelection = async (
 		span: ParagraphSpan | null,
@@ -353,7 +354,7 @@ export class ReaderHighlights {
 		if (!result.ok) await this.addRefused(result, waitingKey, withNote);
 		else if (!withNote)
 			this.tell(plan.clamped ? clampNotice() : t('reader.highlights.added', { text: snippetAt(body.text, 30) }));
-		return true;
+		return result.ok;
 	};
 
 	editFromText = (hid: number, mark: HTMLElement): void => {

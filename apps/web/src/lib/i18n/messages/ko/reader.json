@@ -450,7 +450,7 @@
 	"reader.pdf.without": "읽지 않은 페이지 없이 추가",
 	"reader.picked.copied": "복사했습니다.",
 	"reader.picked.copy": "복사",
-	"reader.picked.copyFailed": "복사하지 못했습니다. 휴대폰의 복사 기능을 사용하세요.",
+	"reader.picked.copyFailed": "복사하지 못했습니다. 기기의 복사 기능을 사용하세요.",
 	"reader.picked.highlight": "강조",
 	"reader.picked.label": "선택한 텍스트",
 	"reader.picked.listen": "듣기",

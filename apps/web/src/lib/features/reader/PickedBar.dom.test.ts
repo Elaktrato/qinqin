@@ -34,7 +34,8 @@ function fakeLookup() {
 	return {
 		picked,
 		lookUpPicked: vi.fn(async () => {}),
-		dismissPicked: vi.fn()
+		dismissPicked: vi.fn(),
+		keepWordAbove: vi.fn()
 	};
 }
 
@@ -71,7 +72,7 @@ describe('PickedBar', () => {
 		expect(lookup.lookUpPicked).toHaveBeenCalledOnce();
 	});
 
-	it('Copy copies the selection and says so, again on a second Copy; a failure says to use the phone', async () => {
+	it("Copy copies the selection and says so, again on a second Copy; a failure points to the device's own Copy", async () => {
 		show();
 		const status = screen.getByRole('status');
 		expect(status.textContent?.trim()).toBe('');

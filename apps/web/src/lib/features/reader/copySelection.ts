@@ -1,4 +1,4 @@
-// Copying what the reader selected (the phone's selection bar, the selection popup): the text as it reads, without
+// Copying what the reader selected (the selection bar, PickedBar): the text as it reads, without
 // the furigana or other ruby text that Range.toString() would put after each word, with a blank line between
 // paragraphs ([data-p]). Put on the clipboard with the Clipboard API where the page may use it; elsewhere (an http
 // page in the Android shell, an old WebView) with the selection still on the page, through the old copy command.

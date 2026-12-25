@@ -8,7 +8,7 @@
 	//   label    the toolbar's accessible name ("4 selected")
 	//   actions  { id, label, icon, onclick, danger?, disabled? }[]
 	//   floating fixed at the foot of the screen over the page (above the bottom bar), for a selection of page text
-	//            (the reader's PickedBar): a press on it takes neither the focus nor the page's selection
+	//            (the reader's PickedBar, which keeps a press on it from taking the page's selection)
 	//   element  the bar's element (bind:element), to measure it
 	import Icon from './Icon.svelte';
 	import type { IconName } from './icons/lucide';
@@ -27,22 +27,9 @@
 		floating = false,
 		element = $bindable(null)
 	}: { label: string; actions: Action[]; floating?: boolean; element?: HTMLElement | null } = $props();
-
-	// A floating bar: the press would move the focus and clear the page's selection before the click acts on it.
-	const keepSelection = (e: Event): void => {
-		if (floating) e.preventDefault();
-	};
 </script>
 
-<div
-	bind:this={element}
-	class="action-bar"
-	class:floating
-	role="toolbar"
-	aria-label={label}
-	onpointerdown={keepSelection}
-	onmousedown={keepSelection}
->
+<div bind:this={element} class="action-bar" class:floating role="toolbar" aria-label={label}>
 	{#each actions as action (action.id)}
 		<button
 			type="button"
@@ -73,7 +60,7 @@
 		position: fixed;
 		left: 0;
 		right: 0;
-		z-index: 40;
+		z-index: calc(var(--layer-float) - 10);
 		margin: 0;
 		box-shadow: var(--shadow-float);
 	}

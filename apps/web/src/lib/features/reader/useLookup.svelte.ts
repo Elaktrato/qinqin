@@ -170,6 +170,7 @@ export class LookupController implements PopupHost {
 	#touchSelecting = false;
 	/** When the last press on the selection bar went down: a selection it cleared keeps the bar a moment. */
 	#pickedPressAt = -Infinity;
+	#downOnBar = false;
 	/** A touch selection the selection bar acts on; null otherwise. */
 	picked = $state.raw<PickedSelection | null>(null);
 	/**
@@ -233,6 +234,7 @@ export class LookupController implements PopupHost {
 			const sample = this.#sample(e);
 			this.#tap.down(sample);
 			const onBar = inPicked(e.target);
+			this.#downOnBar = onBar;
 			if (onBar) this.#pickedPressAt = sample.at;
 			else if (this.picked && (window.getSelection()?.isCollapsed ?? true)) this.dismissPicked(false);
 			if (sample.primary && !onBar) this.#touchSelecting = sample.type === 'touch' || sample.type === 'pen';
@@ -597,8 +599,9 @@ export class LookupController implements PopupHost {
 	 * scroll closes.
 	 */
 	keepWordAbove(sheetTop: number): void {
-		if (this.info?.mode !== 'selection' || !this.#selectionSpan) return;
-		const range = this.#rangeOf(this.#selectionSpan);
+		// The selection bar's selection likewise stays above the bar.
+		const span = this.info?.mode === 'selection' ? this.#selectionSpan : (this.picked?.span ?? null);
+		const range = span && this.#rangeOf(span);
 		if (!range) return;
 		const scroller = this.#word?.isConnected ? scrollParent(this.#word) : null;
 		const top = scroller ? scroller.getBoundingClientRect().top : 0;
@@ -647,7 +650,8 @@ export class LookupController implements PopupHost {
 		const selection = typeof window === 'undefined' ? null : window.getSelection();
 		if (!container || !selection || selection.rangeCount === 0 || selection.isCollapsed) {
 			// The selection is gone (a tap elsewhere, the phone's own Copy): so is the bar.
-			if (this.picked && this.#now() - this.#pickedPressAt > PICKED_PRESS_MS) this.dismissPicked(false);
+			const tookIt = this.#downOnBar && this.#now() - this.#pickedPressAt <= PICKED_PRESS_MS;
+			if (this.picked && !tookIt) this.dismissPicked(false);
 			return;
 		}
 		const found = selectionSpan(container, selection.getRangeAt(0), this.#opts.runsOf);
