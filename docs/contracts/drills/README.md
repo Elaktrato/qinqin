@@ -253,7 +253,7 @@ plural is the word itself; its `declension` attr, where there is one, has cells 
   -er, -er, -s; another neuter -e, umlaut + -er, -er, -s, -en, umlaut + -e (the umlaut on the last vowel before a
   consonant once -e, -er, -el or -en is set aside; none where that vowel is no a, o, u, au or aa). Never one of the
   table's nominative plurals, nor without a table -s after a noun in -a, -i, -o or -u, or a form in -e beside an -s
-  plural (nouns with other common double plurals, such as Wort or Onkel, are in the plural skip list); at most four, at
+  plural (nouns with other common double plurals, such as Wort, Onkel or Wagen, are in the plural skip list); at most four, at
   least three, in an order fixed by the item.
 - **`separable-verbs`**: per verb three items, `present`, `subordinate`, `perfect`, the verbs the learner studies first
   (by written form, in the order of first review), then the file's order, in passes. The choices are the right
