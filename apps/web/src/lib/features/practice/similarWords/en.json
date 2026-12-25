@@ -1,0 +1,568 @@
+{
+	"version": 1,
+	"license": "CC-BY-SA-4.0",
+	"attribution": "Groups of words with a similar meaning: the groups, glosses, notes and example sentences, written for this project and reviewed by agents acting as native teachers, not yet by a person (REVIEW.md). Credit: qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin).",
+	"humanReviewed": false,
+	"language": "en",
+	"groups": [
+		{
+			"id": "say-tell",
+			"words": [
+				{
+					"text": "say",
+					"gloss": {
+						"en": "to say (words)"
+					}
+				},
+				{
+					"text": "tell",
+					"gloss": {
+						"en": "to tell (someone something); to tell (a story, a joke)"
+					}
+				}
+			],
+			"note": {
+				"en": "tell takes the person straight after it: tell me, tell her. say does not: say something, or say something to someone. Stories, jokes, lies and the time go with tell."
+			},
+			"examples": [
+				{
+					"text": "She ___ me a funny story.",
+					"word": "tell",
+					"fill": "told",
+					"meaning": {
+						"de": "Sie hat mir eine lustige Geschichte erzählt.",
+						"hr": "Ispričala mi je smiješnu priču."
+					}
+				},
+				{
+					"text": "What did he ___?",
+					"word": "say",
+					"meaning": {
+						"de": "Was hat er gesagt?",
+						"hr": "Što je rekao?"
+					}
+				},
+				{
+					"text": "Can you ___ me the time?",
+					"word": "tell",
+					"meaning": {
+						"de": "Kannst du mir sagen, wie spät es ist?",
+						"hr": "Možeš li mi reći koliko je sati?"
+					}
+				},
+				{
+					"text": "He ___ that he was tired.",
+					"word": "say",
+					"fill": "said",
+					"meaning": {
+						"de": "Er sagte, dass er müde sei.",
+						"hr": "Rekao je da je umoran."
+					}
+				}
+			]
+		},
+		{
+			"id": "borrow-lend",
+			"words": [
+				{
+					"text": "borrow",
+					"gloss": {
+						"en": "to borrow (take for a while)"
+					}
+				},
+				{
+					"text": "lend",
+					"gloss": {
+						"en": "to lend (give for a while)"
+					}
+				}
+			],
+			"note": {
+				"en": "You borrow something from someone: it comes to you. You lend something to someone: it goes from you."
+			},
+			"examples": [
+				{
+					"text": "Can I ___ your pen?",
+					"word": "borrow",
+					"meaning": {
+						"de": "Kann ich mir deinen Stift leihen?",
+						"hr": "Mogu li posuditi tvoju olovku?"
+					}
+				},
+				{
+					"text": "Could you ___ me ten pounds?",
+					"word": "lend",
+					"meaning": {
+						"de": "Könntest du mir zehn Pfund leihen?",
+						"hr": "Možeš li mi posuditi deset funti?"
+					}
+				},
+				{
+					"text": "I ___ a book from the library.",
+					"word": "borrow",
+					"fill": "borrowed",
+					"meaning": {
+						"de": "Ich habe mir ein Buch aus der Bibliothek ausgeliehen.",
+						"hr": "Posudio sam knjigu iz knjižnice."
+					}
+				},
+				{
+					"text": "She ___ me her car for the weekend.",
+					"word": "lend",
+					"fill": "lent",
+					"meaning": {
+						"de": "Sie hat mir ihr Auto fürs Wochenende geliehen.",
+						"hr": "Posudila mi je auto za vikend."
+					}
+				}
+			]
+		},
+		{
+			"id": "make-do",
+			"words": [
+				{
+					"text": "make",
+					"gloss": {
+						"en": "to make, to create, to produce"
+					}
+				},
+				{
+					"text": "do",
+					"gloss": {
+						"en": "to do (an activity, a task, work)"
+					}
+				}
+			],
+			"note": {
+				"en": "make is creating or producing something: a cake, a mistake, a noise, a decision. do is carrying out an activity or task: homework, the washing-up, a favour, your best. Many are fixed phrases that simply need learning."
+			},
+			"examples": [
+				{
+					"text": "I need to ___ my homework.",
+					"word": "do",
+					"meaning": {
+						"de": "Ich muss meine Hausaufgaben machen.",
+						"hr": "Moram napisati zadaću."
+					}
+				},
+				{
+					"text": "Let's ___ a cake for her birthday.",
+					"word": "make",
+					"meaning": {
+						"de": "Lass uns einen Kuchen für ihren Geburtstag backen.",
+						"hr": "Ispecimo joj tortu za rođendan."
+					}
+				},
+				{
+					"text": "Don't ___ so much noise!",
+					"word": "make",
+					"meaning": {
+						"de": "Mach nicht so viel Lärm!",
+						"hr": "Nemoj toliko bučiti!"
+					}
+				},
+				{
+					"text": "Could you ___ me a favour?",
+					"word": "do",
+					"meaning": {
+						"de": "Könntest du mir einen Gefallen tun?",
+						"hr": "Možeš li mi učiniti uslugu?"
+					}
+				}
+			]
+		},
+		{
+			"id": "fun-funny",
+			"words": [
+				{
+					"text": "fun",
+					"gloss": {
+						"en": "fun, enjoyable"
+					}
+				},
+				{
+					"text": "funny",
+					"gloss": {
+						"en": "funny, making you laugh; strange"
+					}
+				}
+			],
+			"note": {
+				"en": "fun is something you enjoy doing: a party, skiing. funny is something that makes you laugh (a joke, a film), and also strange (a funny smell)."
+			},
+			"examples": [
+				{
+					"text": "The party was great ___.",
+					"word": "fun",
+					"meaning": {
+						"de": "Die Party hat großen Spaß gemacht.",
+						"hr": "Na zabavi je bilo jako zabavno."
+					}
+				},
+				{
+					"text": "That joke was really ___.",
+					"word": "funny",
+					"meaning": {
+						"de": "Der Witz war wirklich lustig.",
+						"hr": "Ta šala je bila stvarno smiješna."
+					}
+				},
+				{
+					"text": "Skiing is ___, but it's tiring.",
+					"word": "fun",
+					"meaning": {
+						"de": "Skifahren macht Spaß, ist aber anstrengend.",
+						"hr": "Skijanje je zabavno, ali zamorno."
+					}
+				},
+				{
+					"text": "He told a ___ story and we all laughed.",
+					"word": "funny",
+					"meaning": {
+						"de": "Er hat eine lustige Geschichte erzählt und wir haben alle gelacht.",
+						"hr": "Ispričao je smiješnu priču i svi smo se smijali."
+					}
+				}
+			]
+		},
+		{
+			"id": "remember-remind",
+			"words": [
+				{
+					"text": "remember",
+					"gloss": {
+						"en": "to remember"
+					}
+				},
+				{
+					"text": "remind",
+					"gloss": {
+						"en": "to remind (someone of or to do something)"
+					}
+				}
+			],
+			"note": {
+				"en": "You remember something yourself. Someone or something reminds you: remind me to call, it reminds me of home."
+			},
+			"examples": [
+				{
+					"text": "Please ___ me to call my mum.",
+					"word": "remind",
+					"meaning": {
+						"de": "Erinnere mich bitte daran, meine Mutter anzurufen.",
+						"hr": "Molim te, podsjeti me da nazovem mamu."
+					}
+				},
+				{
+					"text": "I can't ___ his name.",
+					"word": "remember",
+					"meaning": {
+						"de": "Ich kann mich nicht an seinen Namen erinnern.",
+						"hr": "Ne mogu se sjetiti njegova imena."
+					}
+				},
+				{
+					"text": "This song ___ me of my childhood.",
+					"word": "remind",
+					"fill": "reminds",
+					"meaning": {
+						"de": "Dieses Lied erinnert mich an meine Kindheit.",
+						"hr": "Ova me pjesma podsjeća na djetinjstvo."
+					}
+				},
+				{
+					"text": "Did you ___ to lock the door?",
+					"word": "remember",
+					"meaning": {
+						"de": "Hast du daran gedacht, die Tür abzuschließen?",
+						"hr": "Jesi li se sjetio zaključati vrata?"
+					}
+				}
+			]
+		},
+		{
+			"id": "look-see-watch",
+			"words": [
+				{
+					"text": "look",
+					"gloss": {
+						"en": "to look (at)"
+					}
+				},
+				{
+					"text": "see",
+					"gloss": {
+						"en": "to see"
+					}
+				},
+				{
+					"text": "watch",
+					"gloss": {
+						"en": "to watch"
+					}
+				}
+			],
+			"note": {
+				"en": "see is what your eyes take in, with or without trying. look (at) is turning your eyes towards something on purpose. watch is looking at something that moves or changes for a while: a film, a match, the children."
+			},
+			"examples": [
+				{
+					"text": "We ___ TV every evening.",
+					"word": "watch",
+					"meaning": {
+						"de": "Wir sehen jeden Abend fern.",
+						"hr": "Svaku večer gledamo televiziju."
+					}
+				},
+				{
+					"text": "___ at this photo!",
+					"word": "look",
+					"fill": "Look",
+					"meaning": {
+						"de": "Schau dir dieses Foto an!",
+						"hr": "Pogledaj ovu fotografiju!"
+					}
+				},
+				{
+					"text": "I can't ___ anything without my glasses.",
+					"word": "see",
+					"meaning": {
+						"de": "Ohne Brille sehe ich nichts.",
+						"hr": "Bez naočala ništa ne vidim."
+					}
+				},
+				{
+					"text": "I love ___ football on TV.",
+					"word": "watch",
+					"fill": "watching",
+					"meaning": {
+						"de": "Ich schaue gern Fußball im Fernsehen.",
+						"hr": "Volim gledati nogomet na televiziji."
+					}
+				}
+			]
+		},
+		{
+			"id": "job-work",
+			"words": [
+				{
+					"text": "job",
+					"gloss": {
+						"en": "a job, a position (countable)"
+					}
+				},
+				{
+					"text": "work",
+					"gloss": {
+						"en": "work (uncountable); the place you work"
+					}
+				}
+			],
+			"note": {
+				"en": "A job is a position you have: a new job, two jobs. work is the activity or the place, and has no plural in this sense: a lot of work, go to work."
+			},
+			"examples": [
+				{
+					"text": "I've got a new ___ at a bank.",
+					"word": "job",
+					"meaning": {
+						"de": "Ich habe eine neue Stelle bei einer Bank.",
+						"hr": "Imam novi posao u banci."
+					}
+				},
+				{
+					"text": "I have a lot of ___ to do today.",
+					"word": "work",
+					"meaning": {
+						"de": "Ich habe heute viel Arbeit.",
+						"hr": "Danas imam puno posla."
+					}
+				},
+				{
+					"text": "She's looking for a part-time ___.",
+					"word": "job",
+					"meaning": {
+						"de": "Sie sucht eine Teilzeitstelle.",
+						"hr": "Traži posao s pola radnog vremena."
+					}
+				},
+				{
+					"text": "I go to ___ by train.",
+					"word": "work",
+					"meaning": {
+						"de": "Ich fahre mit dem Zug zur Arbeit.",
+						"hr": "Na posao idem vlakom."
+					}
+				}
+			]
+		},
+		{
+			"id": "rise-raise",
+			"words": [
+				{
+					"text": "rise",
+					"gloss": {
+						"en": "to rise, to go up (by itself)"
+					}
+				},
+				{
+					"text": "raise",
+					"gloss": {
+						"en": "to raise, to lift, to put up (something)"
+					}
+				}
+			],
+			"note": {
+				"en": "rise has no object: the sun rises, prices rise. raise needs one: raise your hand, raise prices, raise money."
+			},
+			"examples": [
+				{
+					"text": "The sun ___ in the east.",
+					"word": "rise",
+					"fill": "rises",
+					"meaning": {
+						"de": "Die Sonne geht im Osten auf.",
+						"hr": "Sunce izlazi na istoku."
+					}
+				},
+				{
+					"text": "___ your hand if you know the answer.",
+					"word": "raise",
+					"fill": "Raise",
+					"meaning": {
+						"de": "Hebt die Hand, wenn ihr die Antwort wisst.",
+						"hr": "Dignite ruku ako znate odgovor."
+					}
+				},
+				{
+					"text": "Prices have ___ again.",
+					"word": "rise",
+					"fill": "risen",
+					"meaning": {
+						"de": "Die Preise sind wieder gestiegen.",
+						"hr": "Cijene su opet porasle."
+					}
+				},
+				{
+					"text": "They want to ___ money for the hospital.",
+					"word": "raise",
+					"meaning": {
+						"de": "Sie wollen Geld für das Krankenhaus sammeln.",
+						"hr": "Žele prikupiti novac za bolnicu."
+					}
+				}
+			]
+		},
+		{
+			"id": "bring-take",
+			"words": [
+				{
+					"text": "bring",
+					"gloss": {
+						"en": "to bring (here, to where the speaker is)"
+					}
+				},
+				{
+					"text": "take",
+					"gloss": {
+						"en": "to take (away, to somewhere else)"
+					}
+				}
+			],
+			"note": {
+				"en": "bring is moving something towards the speaker or listener, to here. take is moving it away, to somewhere else."
+			},
+			"examples": [
+				{
+					"text": "___ an umbrella when you go out.",
+					"word": "take",
+					"fill": "Take",
+					"meaning": {
+						"de": "Nimm einen Regenschirm mit, wenn du rausgehst.",
+						"hr": "Ponesi kišobran kad izađeš."
+					}
+				},
+				{
+					"text": "Can you ___ me a glass of water?",
+					"word": "bring",
+					"meaning": {
+						"de": "Kannst du mir ein Glas Wasser bringen?",
+						"hr": "Možeš li mi donijeti čašu vode?"
+					}
+				},
+				{
+					"text": "I'll ___ the children to school.",
+					"word": "take",
+					"meaning": {
+						"de": "Ich bringe die Kinder zur Schule.",
+						"hr": "Ja ću odvesti djecu u školu."
+					}
+				},
+				{
+					"text": "___ your photos when you come round tonight.",
+					"word": "bring",
+					"fill": "Bring",
+					"meaning": {
+						"de": "Bring deine Fotos mit, wenn du heute Abend vorbeikommst.",
+						"hr": "Donesi svoje fotografije kad večeras navratiš."
+					}
+				}
+			]
+		},
+		{
+			"id": "affect-effect",
+			"words": [
+				{
+					"text": "affect",
+					"gloss": {
+						"en": "to affect (a verb)"
+					}
+				},
+				{
+					"text": "effect",
+					"gloss": {
+						"en": "an effect, a result (a noun)"
+					}
+				}
+			],
+			"note": {
+				"en": "affect is the verb: the weather affects your mood. effect is the noun: it had an effect. They sound almost the same."
+			},
+			"examples": [
+				{
+					"text": "The weather can ___ your mood.",
+					"word": "affect",
+					"meaning": {
+						"de": "Das Wetter kann deine Stimmung beeinflussen.",
+						"hr": "Vrijeme može utjecati na raspoloženje."
+					}
+				},
+				{
+					"text": "The medicine had no ___.",
+					"word": "effect",
+					"meaning": {
+						"de": "Das Medikament hatte keine Wirkung.",
+						"hr": "Lijek nije imao učinka."
+					}
+				},
+				{
+					"text": "Did the strike ___ your journey?",
+					"word": "affect",
+					"meaning": {
+						"de": "Hat der Streik deine Reise beeinträchtigt?",
+						"hr": "Je li štrajk utjecao na tvoje putovanje?"
+					}
+				},
+				{
+					"text": "The film's special ___ were amazing.",
+					"word": "effect",
+					"fill": "effects",
+					"meaning": {
+						"de": "Die Spezialeffekte des Films waren großartig.",
+						"hr": "Specijalni efekti u filmu bili su nevjerojatni."
+					}
+				}
+			]
+		}
+	]
+}

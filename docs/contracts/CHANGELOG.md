@@ -5,13 +5,55 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## German practice exams: CEFR scoring and notices to match (contract 308)
+## German practice exams: CEFR scoring and notices to match (contract 313)
 
 - **`exam-packs/README.md`**: a paper's `scoring` may be **`cefr`** (vocabulary, grammar and reading, each section
   out of 100, a pass at 60% of the sections taken; no writing section; choices marked a, b, c), and an exam event
   writes it like `hsk`. The new bank type **`match-texts`** (reading: short notices or ads, and situations that each
   fit one of them). A gap `（　　）` is drawn as a blank line outside Japanese, Chinese and Korean stems.
   **`exam-packs/items.json`**: a valid `match-texts` case and two refused ones. The first such pack is `de-exam-a1`.
+
+## The `print` bridge feature (contract 312)
+
+- **`version/version.json`**: the server's `bridge.features` gains **`print`**: the web app prints a page (the
+  printable sheets, the practice exam report) through the shell's `QinqinPrint` plugin, since the Android WebView
+  ignores `window.print()`. The level stays 1; a shell without it warns `shellOutdated` (missing `print`) on its
+  first-run screen, and the web app's Print says the app cannot print.
+
+## Your year (contract 311)
+
+- **`stats/year.json`** (new): Progress → Your year counts one calendar year of a workspace from the local history,
+  the reader's `read` events and the activity cells: the active days, the totals, reviews by grade and card kind,
+  study moments by hour, the longest streak inside the year, the hardest words, the most read books, points by
+  activity type, the records, and the chart series (a measure by day, week or month, its weekday average, the default
+  grain). `stats/README.md` "Your year" has the rule. In-app only; no route changes.
+
+## Graded readers: questions about each chapter (contract 310)
+
+- **`graded/README.md`**: a short text or a story chapter may carry `questions`: none or 2–5 multiple-choice
+  questions `{question, meaning, options: [{text, meaning}], answer}` in the text's language and script with short
+  English meanings, graded on the device. **`graded/format.json`**: cases for valid questions and every refusal.
+  **`graded/catalogue.json`**: each entry gains **`questions`**, a list per chapter (empty where a chapter has none).
+  The Reader shows them under the chapter and offers **Listen first** (the chapter read aloud with its text hidden).
+
+## Similar-words drill (contract 309)
+
+- **`drills/drills.json`** `registry` gains **`similar-words`** (Go `drills.IDs`, web `DRILL_IDS`): a sentence with a
+  gap and two to four words of a similar meaning (知道 · 认识, wissen · kennen); only one fits. Its item is a group id
+  of the language's similar-word data (`zhidao-renshi`), its mode `choose`, with `asked` and `given` (`drills/README.md`,
+  "Similar words"). **`events/activity.json`** gains the rule `drill.similar-words` (feature `practice`);
+  **`notebook/notebook.json`** puts it in the `words` group.
+
+## Italian, and elided words in a lookup (contract 308)
+
+- **`languages/profiles.json`**: an **`it`** profile (Standard Italian: Latin script, read word by word, folding
+  `diacritics`, gender from the grammar attr, IPA, no compounds) and a new member **`elision`** on every profile, true
+  for Italian: the language writes a word cut short before a vowel with an apostrophe joined to the next word (l'uomo,
+  dell'acqua, c'è) or ends a word with one (po'). Resolve cases `it`, `it-CH`, `IT_it`.
+- **`lemma/README.md`** "Elided words": in such a language an apostrophe (`'` or `’`) after a letter belongs to the
+  word a lookup sends (the web's `lookupWindow`, the server's `WordSpan`), and a word no entry matches whole is read as
+  its pieces up to each apostrophe, the apostrophe kept with the piece before it as the dictionary writes it (`l'` +
+  `uomo`); segmentation gives each piece as a token. Elsewhere an apostrophe still ends a word.
 
 ## Starter decks skip English words of North America (contract 307)
 

@@ -296,3 +296,15 @@ texts rather than Malay quotation marks.
 Findings for others: `lt-forms` lacks many prefixed and reflexive forms (išsinuomojo, atsirado, džiaugėsi);
 `ms-levels` splits hyphenated reduplications into two words; Korean name + particle
 and -다고/-라고 quotes still split badly.
+
+## Questions (stories read aloud)
+
+The `questions` of the Chinese and German texts (three per text or chapter, `docs/contracts/graded/README.md`) were
+written by the builder from each chapter's own words and reviewed by agents acting as teachers in three rounds, a
+fresh pair each round, until a round found nothing to fix (Chinese) or only two clear fixes (German, applied):
+round one a Beijing teacher of HSK 1–4 and a Volkshochschule teacher of A1–B1, round two a Shanghai university
+teacher and a Munich Goethe-exam author, round three a Beijing head of curriculum and a Berlin head of studies.
+Each checked that exactly one option is right by the text, that the question can be answered by listening, that the
+wording stays at the text's level, the English meanings, and that no option gives the answer away by its form. The
+fixes were mostly distractors that were arguably right, words above the level, and right answers longer than the
+others. The drafts and the rounds' findings are kept with the project's files, not in git.

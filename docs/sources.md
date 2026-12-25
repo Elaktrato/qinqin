@@ -765,6 +765,18 @@ dictionary or textbook. **Reviewed by agents acting as native-speaker teachers, 
 voice, the server's natural voice, the device voice); nothing is recorded for the drill. Credited on the Sources
 page under Practice.
 
+## Practice: the similar words
+
+`apps/web/src/lib/features/practice/similarWords/{zh,ja,de,es,pt,ru,ko,en,lt,ms}.json` (bundled in the web app, loaded
+when the drill or an entry page needs it) is the data of the similar-words drill and the entry page's Similar words
+section: per study language groups of two to four words with a similar meaning that learners mix up (知道 · 认识,
+wissen · kennen, ser · estar …), each word's gloss, a note on when to use which and example sentences with a gap that
+one word fills, with their translations (German also explained in Croatian). The **project chose and wrote it** (CC
+BY-SA 4.0, credit "qinqin contributors, CC BY-SA 4.0"); it copies no dictionary or textbook. The traditional Chinese
+forms were converted with OpenCC (Apache-2.0, a tool used once, nothing of it is shipped). **Reviewed by agents acting
+as native-speaker teachers, not yet by a person** (notes: `similarWords/REVIEW.md`); `humanReviewed` stays `false`.
+Credited on the Sources page under Practice.
+
 ## Topic labels (courses, #220)
 
 `server/internal/topics/labels/zh.json`, `ja.json`, `ru.json`, `de.json`, `pt.json`, `es.json`, `ms.json`, `ko.json` and `lt.json` (embedded in the server) give words their **topics** (49

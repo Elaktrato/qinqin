@@ -9,7 +9,8 @@ Japanese, with conjugation, counters, counter readings, hear the pitch and look-
 [noun gender, aspect pairs and case endings](#russian-grammar-drills), conjugation and translation, Portuguese, with [noun gender, plurals and verb forms](#portuguese-grammar-drills), conjugation and translation, Spanish, with
 [noun gender, plurals and verb forms](#spanish-grammar-drills), conjugation and translation, Lithuanian with conjugation and translation, Malay, with [verb prefixes and counting words](#malay-grammar-drills) and translation, Korean, with [particles, polite forms and numbers](#korean-drills), [conjugation](#conjugation-in-korean) and translation, and Chinese, Japanese, German, Spanish, Korean, Russian, Portuguese, Lithuanian and Malay
 with [sentence dictation](#sentence-dictation), and Korean, German, Russian, Spanish, Portuguese and Japanese with
-[sound pairs](#sound-pairs)); until then `/practice` says "No drills for this language yet".
+[sound pairs](#sound-pairs), and Chinese, Japanese, German, Spanish, Portuguese, Russian, Korean, English,
+Lithuanian and Malay with [similar words](#similar-words)); until then `/practice` says "No drills for this language yet".
 
 ## How it works
 
@@ -87,6 +88,23 @@ hear a contrast depends on that voice: a device voice that reads by spelling rul
 is asked only of Spain's Spanish (a Latin American workspace, es-419, leaves it out), and it
 needs a voice from Spain and the Portuguese sets a European one: a Latin American or Brazilian voice blurs them.
 Lithuanian and Malay have no sound pairs yet.
+
+## Similar words
+
+**Similar words** is for words with a similar meaning that are easy to mix up: Chinese 知道 · 认识, Japanese
+知る · 分かる, German *wissen · kennen*, Spanish *ser · estar*, Russian *знать · уметь · мочь*, English *say · tell* and
+about a hundred more groups in Chinese, Japanese, German, Spanish, Portuguese, Russian, Korean, English, Lithuanian and
+Malay. A sentence shows with a gap and its translation, and you pick the word that fits among the group's two to four
+words. Then the sentence is filled in (with a play button) and the group is shown side by side: each word's meaning, a
+short note on when to use which and one example sentence per word. Each group has its own schedule, so a pair you get
+wrong comes back sooner, and every answer asks the group's next sentence.
+
+The groups are the project's own lists, not your decks, so the drill is there from your first day. The notes and
+translations are in English; German is also explained in Croatian, and the English sentences are translated into
+German and Croatian. A traditional Chinese workspace reads the words and sentences in traditional characters.
+
+A word's page shows the same comparison under **Similar words** when the word is in a group, with its other words
+linked and a button to the drill.
 
 ## The conjugation drill
 

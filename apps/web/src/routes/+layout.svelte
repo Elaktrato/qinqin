@@ -196,7 +196,11 @@
 	function onShortcutKey(e: KeyboardEvent): void {
 		app.shortcuts.noteKey(e);
 		if (!signedIn || restricted || !app.shortcuts.matches('global.help', e)) return;
-		if (!app.shortcuts.overlayOpen && document.querySelector('dialog[open]') !== null) return;
+		if (
+			!app.shortcuts.overlayOpen &&
+			document.querySelector('dialog[open], [role="dialog"][aria-modal="true"]') !== null
+		)
+			return;
 		e.preventDefault();
 		app.shortcuts.overlayOpen = !app.shortcuts.overlayOpen;
 	}
