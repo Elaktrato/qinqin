@@ -1,0 +1,12 @@
+{"entries":[
+{"word":"I","reading":"","key":"I|pronoun","sentences":[{"id":9000001,"hanzi":"I am reading a book.","translation":"Čitam knjigu.","by":"anya","tid":9200001,"tby":"marko"}]},
+{"word":"a","reading":"","key":"a|article","sentences":[{"id":9000001,"hanzi":"I am reading a book.","translation":"Čitam knjigu.","by":"anya","tid":9200001,"tby":"marko"},{"id":9000005,"hanzi":"The cat is in a big house.","translation":"Mačka je u velikoj kući.","by":"boris","tid":9200005,"tby":"marko"}]},
+{"word":"be","reading":"","key":"be|verb","sentences":[{"id":9000001,"hanzi":"I am reading a book.","translation":"Čitam knjigu.","by":"anya","tid":9200001,"tby":"marko"},{"id":9000005,"hanzi":"The cat is in a big house.","translation":"Mačka je u velikoj kući.","by":"boris","tid":9200005,"tby":"marko"}]},
+{"word":"big","reading":"","key":"big|adjective","sentences":[{"id":9000005,"hanzi":"The cat is in a big house.","translation":"Mačka je u velikoj kući.","by":"boris","tid":9200005,"tby":"marko"}]},
+{"word":"book","reading":"","key":"book|noun","sentences":[{"id":9000001,"hanzi":"I am reading a book.","translation":"Čitam knjigu.","by":"anya","tid":9200001,"tby":"marko"}]},
+{"word":"cat","reading":"","key":"cat|noun","sentences":[{"id":9000005,"hanzi":"The cat is in a big house.","translation":"Mačka je u velikoj kući.","by":"boris","tid":9200005,"tby":"marko"}]},
+{"word":"house","reading":"","key":"house|noun","sentences":[{"id":9000005,"hanzi":"The cat is in a big house.","translation":"Mačka je u velikoj kući.","by":"boris","tid":9200005,"tby":"marko"}]},
+{"word":"in","reading":"","key":"in|preposition","sentences":[{"id":9000005,"hanzi":"The cat is in a big house.","translation":"Mačka je u velikoj kući.","by":"boris","tid":9200005,"tby":"marko"}]},
+{"word":"read","reading":"","key":"read|verb","sentences":[{"id":9000001,"hanzi":"I am reading a book.","translation":"Čitam knjigu.","by":"anya","tid":9200001,"tby":"marko"}]},
+{"word":"the","reading":"","key":"the|article","sentences":[{"id":9000005,"hanzi":"The cat is in a big house.","translation":"Mačka je u velikoj kući.","by":"boris","tid":9200005,"tby":"marko"}]}
+]}

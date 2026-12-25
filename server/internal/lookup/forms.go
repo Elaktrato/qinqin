@@ -37,6 +37,9 @@ import (
 // part probe: it ranks after the word's own entries.
 func formProbes(language string, probes []probe, window []rune, lemmas []lemmaforms.Lemma, budget *Budget) []probe {
 	written := string(window)
+	if lang.ProfileOf(language).Elision {
+		written = plainApostrophes(written) // as the pack writes it (dev’ is dev')
+	}
 	plain := lang.StripReading(language, norm.NFC.String(written))
 	variants := caseVariants(written)
 	// The parts in the order the pack's file names them for this form (lho: lhe, then o), after the other lemmas.
