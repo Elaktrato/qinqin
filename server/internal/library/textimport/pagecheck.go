@@ -97,211 +97,284 @@ const maxAttrValue = 2048
 // PageMaxAttrs attributes, the page has more than PageMaxElements tags,
 // or the written page would grow past twice the page.
 func cleanPage(r io.Reader) ([]byte, error) {
-	z := html.NewTokenizer(r)
-	z.SetMaxBuf(PageMaxToken)
-	var out bytes.Buffer
-	out.WriteString("<!DOCTYPE html>")
-	read, tags, kept := 0, 0, 0
-	// open holds, per inline formatting name, whether each one open is
-	// hidden; while hidden ones are open their text is left out.
-	open, hiddenOpen := map[string][]bool{}, 0
-	// frames are the integration points (HTML content) and the svg or math
-	// in them (foreign content again) open in a skipped svg or math.
-	type frame struct {
-		name string
-		html bool
-	}
-	var frames []frame
-	skip, skipDepth := "", 0
+	c := pageCleaner{z: html.NewTokenizer(r), open: map[string][]bool{}}
+	c.z.SetMaxBuf(PageMaxToken)
+	c.out.WriteString("<!DOCTYPE html>")
 	for {
-		tt := z.Next()
-		read += len(z.Raw())
-		if out.Len() > 2*read+4096 {
+		tt := c.z.Next()
+		c.read += len(c.z.Raw())
+		if c.tooLarge() {
 			return nil, ErrTooLarge
 		}
 		switch tt {
 		case html.ErrorToken:
-			if err := z.Err(); err != io.EOF {
+			if err := c.z.Err(); err != io.EOF {
 				if errors.Is(err, html.ErrBufferExceeded) {
 					return nil, ErrTooLarge
 				}
 				return nil, err
 			}
-			if out.Len() > 2*read+4096 {
+			if c.tooLarge() {
 				return nil, ErrTooLarge
 			}
-			return out.Bytes(), nil
+			return c.out.Bytes(), nil
 		case html.TextToken:
-			if skip == "" && hiddenOpen == 0 {
-				// As in the page (its character references intact); a < is
-				// escaped so it cannot join the next tag written.
-				out.Write(bytes.ReplaceAll(z.Raw(), []byte("<"), []byte("&lt;")))
-			}
+			c.text()
 		case html.StartTagToken, html.SelfClosingTagToken:
-			if tags++; tags > PageMaxElements {
-				return nil, ErrTooLarge
-			}
-			raw, more := z.TagName()
-			name := string(raw)
-			fontBreakout, hidden, htmlAnnotation := false, false, false
-			var attrs strings.Builder
-			for n := 0; more; n++ {
-				if n == PageMaxAttrs {
-					return nil, ErrTooLarge
-				}
-				var k, v []byte
-				k, v, more = z.TagAttr()
-				if keptAttrs[string(k)] {
-					if kept++; kept > PageMaxElements {
-						return nil, ErrTooLarge
-					}
-					writeAttr(&attrs, string(k), v)
-				}
-				switch string(k) {
-				case "hidden":
-					hidden = true
-				case "aria-hidden":
-					hidden = hidden || string(v) == "true"
-				case "role":
-					hidden = hidden || droppedRoles[string(v)]
-				}
-				if name == "annotation-xml" && string(k) == "encoding" {
-					enc := strings.ToLower(string(v))
-					htmlAnnotation = enc == "text/html" || enc == "application/xhtml+xml"
-				}
-				if name == "font" && (string(k) == "color" || string(k) == "face" || string(k) == "size") {
-					fontBreakout = true
-				}
-			}
-			if skip == "svg" || skip == "math" {
-				// In foreign content the parser reads no raw text (a <style>
-				// or <title> there holds tags) and leaves at a breakout tag;
-				// in an integration point it reads HTML.
-				top, ns := len(frames)-1, skip
-				foreign := top < 0 || !frames[top].html
-				if top >= 0 && foreign {
-					ns = frames[top].name
-				}
-				if foreign {
-					z.NextIsNotRawText()
-				}
-				start := tt == html.StartTagToken
-				switch {
-				case foreign && (breakout[name] || fontBreakout):
-					for len(frames) > 0 && !frames[len(frames)-1].html {
-						frames = frames[:len(frames)-1]
-					}
-					if len(frames) > 0 {
-						continue
-					}
-					skip, skipDepth = "", 0 // the parser leaves foreign content here
-				case start && foreign && integrationPoints[ns][name] && (name != "annotation-xml" || htmlAnnotation):
-					frames = append(frames, frame{name, true})
-					continue
-				case start && !foreign && (name == "svg" || name == "math"):
-					frames = append(frames, frame{name, false})
-					continue
-				case start && name == skip && top < 0:
-					skipDepth++
-					continue
-				default:
-					continue
-				}
-			} else if skip != "" {
-				if name == skip && tt == html.StartTagToken {
-					skipDepth++
-				}
-				continue
-			}
-			switch {
-			case skipped[name]:
-				// embed is void: its end tag never comes. The parser opens
-				// every other one also when written self-closing, but svg and
-				// math (foreign elements, which may close themselves).
-				if name != "embed" && (tt == html.StartTagToken || (name != "svg" && name != "math")) {
-					skip, skipDepth = name, 1
-				}
-			case name == "frameset" || name == "frame":
-				// Left out: a frameset the parser met in the cleaned page but
-				// not in the page (whose dropped text came first) would
-				// replace its body.
-			case unwrapped[name]:
-				if name == "a" || name == "nobr" {
-					// The parser closes an open one here.
-					for _, h := range open[name] {
-						if h {
-							hiddenOpen--
-						}
-					}
-					open[name] = open[name][:0]
-				}
-				// prune drops a hidden one with its text, also where the
-				// parser copies it into the following blocks: its text is left
-				// out up to its end tag. The slash of a self-closing one is
-				// ignored.
-				open[name] = append(open[name], hidden)
-				if hidden {
-					hiddenOpen++
-				}
-			default:
-				if cellStarts[name] {
-					// A new cell or row closes an open cell, and the parser
-					// forgets the formatting elements opened in it.
-					clear(open)
-					hiddenOpen = 0
-				}
-				// The parser ignores the slash of a self-closing tag that is
-				// not void, so every tag is written as a start tag.
-				out.WriteString("<" + name + attrs.String() + ">")
+			if err := c.startTag(tt); err != nil {
+				return nil, err
 			}
 		case html.EndTagToken:
-			raw, _ := z.TagName()
-			name := string(raw)
-			if skip == "svg" || skip == "math" {
-				// As the parser does, an end tag closes the nearest open frame
-				// of its name with all above it; the svg or math skipped ends
-				// at its own.
-				i := len(frames) - 1
-				for i >= 0 && frames[i].name != name {
-					i--
+			if err := c.endTag(); err != nil {
+				return nil, err
+			}
+		}
+	}
+}
+
+// pageFrame is an integration point (HTML content) or an svg or math in one (foreign content again), open in a
+// skipped svg or math.
+type pageFrame struct {
+	name string
+	html bool
+}
+
+// pageCleaner is cleanPage's state while it reads the page's tokens.
+type pageCleaner struct {
+	z                *html.Tokenizer
+	out              bytes.Buffer
+	read, tags, kept int
+	// open holds, per inline formatting name, whether each one open is
+	// hidden; while hidden ones are open their text is left out.
+	open       map[string][]bool
+	hiddenOpen int
+	frames     []pageFrame
+	// skip is the element being left out with everything in it, skipDepth
+	// how many of its name are open.
+	skip      string
+	skipDepth int
+}
+
+// pageTag is a start tag as read: its name, the attributes kept (written
+// out) and what its attributes say.
+type pageTag struct {
+	name           string
+	attrs          string
+	hidden         bool
+	fontBreakout   bool
+	htmlAnnotation bool
+}
+
+// tooLarge reports whether the written page grew past twice the page.
+func (c *pageCleaner) tooLarge() bool { return c.out.Len() > 2*c.read+4096 }
+
+func (c *pageCleaner) text() {
+	if c.skip == "" && c.hiddenOpen == 0 {
+		// As in the page (its character references intact); a < is
+		// escaped so it cannot join the next tag written.
+		c.out.Write(bytes.ReplaceAll(c.z.Raw(), []byte("<"), []byte("&lt;")))
+	}
+}
+
+// readTag reads the start tag's name and attributes.
+func (c *pageCleaner) readTag() (pageTag, error) {
+	raw, more := c.z.TagName()
+	tag := pageTag{name: string(raw)}
+	var attrs strings.Builder
+	for n := 0; more; n++ {
+		if n == PageMaxAttrs {
+			return tag, ErrTooLarge
+		}
+		var k, v []byte
+		k, v, more = c.z.TagAttr()
+		if keptAttrs[string(k)] {
+			if c.kept++; c.kept > PageMaxElements {
+				return tag, ErrTooLarge
+			}
+			writeAttr(&attrs, string(k), v)
+		}
+		switch string(k) {
+		case "hidden":
+			tag.hidden = true
+		case "aria-hidden":
+			tag.hidden = tag.hidden || string(v) == "true"
+		case "role":
+			tag.hidden = tag.hidden || droppedRoles[string(v)]
+		}
+		if tag.name == "annotation-xml" && string(k) == "encoding" {
+			enc := strings.ToLower(string(v))
+			tag.htmlAnnotation = enc == "text/html" || enc == "application/xhtml+xml"
+		}
+		if tag.name == "font" && (string(k) == "color" || string(k) == "face" || string(k) == "size") {
+			tag.fontBreakout = true
+		}
+	}
+	tag.attrs = attrs.String()
+	return tag, nil
+}
+
+func (c *pageCleaner) startTag(tt html.TokenType) error {
+	if c.tags++; c.tags > PageMaxElements {
+		return ErrTooLarge
+	}
+	tag, err := c.readTag()
+	if err != nil {
+		return err
+	}
+	if c.skip == "svg" || c.skip == "math" {
+		if c.foreignStart(tt, tag) {
+			return nil
+		}
+	} else if c.skip != "" {
+		if tag.name == c.skip && tt == html.StartTagToken {
+			c.skipDepth++
+		}
+		return nil
+	}
+	c.writeStart(tt, tag)
+	return nil
+}
+
+// foreignStart follows a start tag inside a skipped svg or math, and
+// reports whether it stays left out (false: the parser leaves foreign
+// content at it, so it is read as HTML).
+func (c *pageCleaner) foreignStart(tt html.TokenType, tag pageTag) bool {
+	// In foreign content the parser reads no raw text (a <style> or <title>
+	// there holds tags) and leaves at a breakout tag; in an integration
+	// point it reads HTML.
+	name := tag.name
+	top, ns := len(c.frames)-1, c.skip
+	foreign := top < 0 || !c.frames[top].html
+	if top >= 0 && foreign {
+		ns = c.frames[top].name
+	}
+	if foreign {
+		c.z.NextIsNotRawText()
+	}
+	start := tt == html.StartTagToken
+	switch {
+	case foreign && (breakout[name] || tag.fontBreakout):
+		for len(c.frames) > 0 && !c.frames[len(c.frames)-1].html {
+			c.frames = c.frames[:len(c.frames)-1]
+		}
+		if len(c.frames) > 0 {
+			return true
+		}
+		c.skip, c.skipDepth = "", 0 // the parser leaves foreign content here
+		return false
+	case start && foreign && integrationPoints[ns][name] && (name != "annotation-xml" || tag.htmlAnnotation):
+		c.frames = append(c.frames, pageFrame{name, true})
+	case start && !foreign && (name == "svg" || name == "math"):
+		c.frames = append(c.frames, pageFrame{name, false})
+	case start && name == c.skip && top < 0:
+		c.skipDepth++
+	}
+	return true
+}
+
+// writeStart writes a start tag read outside any skipped element, or
+// starts skipping or tracks it.
+func (c *pageCleaner) writeStart(tt html.TokenType, tag pageTag) {
+	name := tag.name
+	switch {
+	case skipped[name]:
+		// embed is void: its end tag never comes. The parser opens
+		// every other one also when written self-closing, but svg and
+		// math (foreign elements, which may close themselves).
+		if name != "embed" && (tt == html.StartTagToken || (name != "svg" && name != "math")) {
+			c.skip, c.skipDepth = name, 1
+		}
+	case name == "frameset" || name == "frame":
+		// Left out: a frameset the parser met in the cleaned page but
+		// not in the page (whose dropped text came first) would
+		// replace its body.
+	case unwrapped[name]:
+		if name == "a" || name == "nobr" {
+			// The parser closes an open one here.
+			for _, h := range c.open[name] {
+				if h {
+					c.hiddenOpen--
 				}
-				switch {
-				case i >= 0:
-					frames = frames[:i]
-				case name == skip:
-					frames = nil
-					if skipDepth--; skipDepth == 0 {
-						skip = ""
-					}
-				}
-				continue
 			}
-			if skip != "" {
-				if name == skip {
-					if skipDepth--; skipDepth == 0 {
-						skip = ""
-					}
-				}
-				continue
+			c.open[name] = c.open[name][:0]
+		}
+		// prune drops a hidden one with its text, also where the
+		// parser copies it into the following blocks: its text is left
+		// out up to its end tag. The slash of a self-closing one is
+		// ignored.
+		c.open[name] = append(c.open[name], tag.hidden)
+		if tag.hidden {
+			c.hiddenOpen++
+		}
+	default:
+		if cellStarts[name] {
+			// A new cell or row closes an open cell, and the parser
+			// forgets the formatting elements opened in it.
+			c.forgetFormatting()
+		}
+		// The parser ignores the slash of a self-closing tag that is
+		// not void, so every tag is written as a start tag.
+		c.out.WriteString("<" + name + tag.attrs + ">")
+	}
+}
+
+// forgetFormatting closes every open formatting element, as the parser
+// does at a cell or a scope marker.
+func (c *pageCleaner) forgetFormatting() {
+	clear(c.open)
+	c.hiddenOpen = 0
+}
+
+func (c *pageCleaner) endTag() error {
+	raw, _ := c.z.TagName()
+	name := string(raw)
+	if c.skip == "svg" || c.skip == "math" {
+		c.foreignEnd(name)
+		return nil
+	}
+	if c.skip != "" {
+		if name == c.skip {
+			if c.skipDepth--; c.skipDepth == 0 {
+				c.skip = ""
 			}
-			if unwrapped[name] {
-				if st := open[name]; len(st) > 0 {
-					if st[len(st)-1] {
-						hiddenOpen--
-					}
-					open[name] = st[:len(st)-1]
-				}
-				continue
+		}
+		return nil
+	}
+	if unwrapped[name] {
+		if st := c.open[name]; len(st) > 0 {
+			if st[len(st)-1] {
+				c.hiddenOpen--
 			}
-			if scopeMarkers[name] {
-				// The parser forgets the formatting elements opened inside.
-				clear(open)
-				hiddenOpen = 0
-			}
-			if tags++; tags > PageMaxElements {
-				return nil, ErrTooLarge
-			}
-			out.WriteString("</" + name + ">")
+			c.open[name] = st[:len(st)-1]
+		}
+		return nil
+	}
+	if scopeMarkers[name] {
+		// The parser forgets the formatting elements opened inside.
+		c.forgetFormatting()
+	}
+	if c.tags++; c.tags > PageMaxElements {
+		return ErrTooLarge
+	}
+	c.out.WriteString("</" + name + ">")
+	return nil
+}
+
+// foreignEnd follows an end tag inside a skipped svg or math: as the
+// parser does, it closes the nearest open frame of its name with all above
+// it; the svg or math skipped ends at its own.
+func (c *pageCleaner) foreignEnd(name string) {
+	i := len(c.frames) - 1
+	for i >= 0 && c.frames[i].name != name {
+		i--
+	}
+	switch {
+	case i >= 0:
+		c.frames = c.frames[:i]
+	case name == c.skip:
+		c.frames = nil
+		if c.skipDepth--; c.skipDepth == 0 {
+			c.skip = ""
 		}
 	}
 }
