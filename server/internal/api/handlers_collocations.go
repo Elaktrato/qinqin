@@ -139,7 +139,7 @@ func (s *dictAPI) handleCollocationDrillWords(w http.ResponseWriter, r *http.Req
 		}
 		pool, have := pools[found.Pack.PackID]
 		if !have {
-			if pool, err = collocations.DrillPool(ctx, s.db, found.Pack.PackID, collocations.DrillPoolSize); err != nil {
+			if pool, err = collocations.CachedDrillPool(ctx, s.db, found.Pack); err != nil {
 				writeInternal(w, r, err)
 				return
 			}

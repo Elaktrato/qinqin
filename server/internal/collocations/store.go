@@ -11,6 +11,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"sync"
 
 	"qinqin/internal/dbx"
 	"qinqin/internal/lang"
@@ -32,6 +33,8 @@ type Result struct{ Rows int }
 // PackInfo is an installed collocation pack with its credits.
 type PackInfo struct {
 	PackID, Name, Version, Language, License, Attribution, Notice, UpdatedAt string
+	// ContentHash fingerprints the pack's rows (a changed re-import changes it).
+	ContentHash string
 }
 
 // open returns the pack's data file: collocations.tsv.gz (gunzipped) when present, else collocations.tsv.
@@ -147,7 +150,7 @@ func Uninstall(ctx context.Context, sqlDB *sql.DB, packID string) error {
 // List returns the installed packs by pack id.
 func List(ctx context.Context, sqlDB *sql.DB) ([]PackInfo, error) {
 	rows, err := sqlDB.QueryContext(ctx, `
-		SELECT pack_id, name, version, language, license, attribution, notice, updated_at
+		SELECT pack_id, name, version, language, license, attribution, notice, updated_at, content_hash
 		FROM collocation_packs WHERE deleted_at IS NULL ORDER BY pack_id`)
 	if err != nil {
 		return nil, fmt.Errorf("collocations: list: %w", err)
@@ -156,7 +159,7 @@ func List(ctx context.Context, sqlDB *sql.DB) ([]PackInfo, error) {
 	out := []PackInfo{}
 	for rows.Next() {
 		var p PackInfo
-		if err := rows.Scan(&p.PackID, &p.Name, &p.Version, &p.Language, &p.License, &p.Attribution, &p.Notice, &p.UpdatedAt); err != nil {
+		if err := rows.Scan(&p.PackID, &p.Name, &p.Version, &p.Language, &p.License, &p.Attribution, &p.Notice, &p.UpdatedAt, &p.ContentHash); err != nil {
 			return nil, fmt.Errorf("collocations: list: %w", err)
 		}
 		out = append(out, p)
@@ -231,6 +234,37 @@ func rowsWhere(ctx context.Context, sqlDB *sql.DB, packID, col, val string) ([]R
 // DrillPoolSize is how many partners DrillPool keeps: enough for alike wrong choices, small enough that a drill
 // request stays cheap on a pack of a million rows.
 const DrillPoolSize = 3000
+
+// poolCache keeps each pack's drill pool by its content hash: the pool query reads every row of the pack, and a
+// Practice load asks for it once per 500 words.
+var poolCache = struct {
+	sync.Mutex
+	byPack map[string]cachedPool
+}{byPack: map[string]cachedPool{}}
+
+type cachedPool struct {
+	hash string
+	rows []Row
+}
+
+// CachedDrillPool is DrillPool(p, DrillPoolSize), read once per content of the pack and kept in memory (a few
+// hundred kilobytes a pack). The rows are shared: callers must not change them.
+func CachedDrillPool(ctx context.Context, sqlDB *sql.DB, p PackInfo) ([]Row, error) {
+	poolCache.Lock()
+	c, ok := poolCache.byPack[p.PackID]
+	poolCache.Unlock()
+	if ok && c.hash == p.ContentHash {
+		return c.rows, nil
+	}
+	rows, err := DrillPool(ctx, sqlDB, p.PackID, DrillPoolSize)
+	if err != nil {
+		return nil, err
+	}
+	poolCache.Lock()
+	poolCache.byPack[p.PackID] = cachedPool{hash: p.ContentHash, rows: rows}
+	poolCache.Unlock()
+	return rows, nil
+}
 
 // DrillPool is the pool a drill's wrong choices come from: one row per distinct partner of the pack (its first row,
 // which fixes the side of its word it stands on), the partners most phrases share first, at most limit of them.

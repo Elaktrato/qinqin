@@ -55,11 +55,11 @@ describe('parseDrillWords', () => {
 });
 
 describe('collocationItems', () => {
-	it('one item per phrase, keyed by the entry and the phrase index, the frame around the partner', () => {
+	it('one item per phrase, keyed by the entry and the phrase (white space as _), the frame around the partner', () => {
 		const items = collocationItems([...parseDrillWords(answer), ...parseDrillWords(answer)]);
 		expect(items.map((i) => [i.key, i.data?.frame, i.data?.choices])).toEqual([
-			['7:0', ['eine Entscheidung ', ''], ['stellen', 'treffen', 'trinken', 'kochen']],
-			['9:0', ['', '电话'], ['做', '打', '开', '看']]
+			['7:eine_Entscheidung_treffen', ['eine Entscheidung ', ''], ['stellen', 'treffen', 'trinken', 'kochen']],
+			['9:打电话', ['', '电话'], ['做', '打', '开', '看']]
 		]);
 	});
 });

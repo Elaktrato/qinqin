@@ -66,7 +66,7 @@ partner and 3 **wrong choices**, in an order fixed by the phrase. A phrase with 
 an entry with no phrase left too.
 
 The wrong choices come from the pack's 3,000 partners that most phrases share (each with the side of its first
-phrase), so a request stays cheap on a large pack. They are partners of other words of the same pack that stand on the same side of their word as the
+phrase), worked out once per pack content and kept by the server. They are partners of other words of the same pack that stand on the same side of their word as the
 partner does of this one (before it: *falsche* Entscheidung; after it: Entscheidung *treffen*; a phrase that does not
 write the word as the pack spells it counts the partner as after the word unless the phrase starts with it). Never one
 of the word's own partners, nor a text the phrase holds. The most alike come first: the same last two characters, the
@@ -74,4 +74,6 @@ same last one, the same capitalisation and the same length each count one; ties 
 candidate.
 
 The drill (`collocations`, mode `choose`) hides the partner in the phrase and asks for it among the choices; right is
-Good, wrong Again.
+Good, wrong Again. Its item key is `<entryId>:<phrase>` with `_` for each run of white space (`7:eine_Entscheidung_treffen`; a
+phrase too long for a 200-code-point key is not asked), so a phrase keeps its
+schedule when a pack update adds, drops or reorders phrases.

@@ -1,13 +1,15 @@
 // The items of the collocation drill (drill id `collocations`; docs/contracts/collocations/README.md, "The drill's
 // words"): the typical phrases of the learner's studied words, from POST /api/drills/collocations/words (500 ids a
 // request), in the order of the words' first review and the pack's order of their phrases. The item is
-// `<entryId>:<n>`, the n-th phrase the server gives for the entry (0 to 2). A question hides the partner in the phrase
+// `<entryId>:<phrase>` with `_` for each run of white space (`7:eine_Entscheidung_treffen`), so a phrase keeps its
+// schedule when a pack update adds, drops or reorders phrases; a phrase too long for a key is left out. A question hides the partner in the phrase
 // and offers the server's four choices in their order. The answer is read defensively: a word or phrase that breaks
 // the shape is dropped.
 
 import type { api as apiFn } from '#lib/api/client.ts';
 import { decodeCollocation, splitAtPartner, type Collocation } from '#lib/entry/collocations.ts';
 import type { DrillItem } from '../types';
+import { validItemKey } from '#lib/studycore/drills.ts';
 
 type Api = typeof apiFn;
 
@@ -89,13 +91,15 @@ export function collocationItems(words: readonly DrillWord[]): DrillItem<Colloca
 	for (const w of words) {
 		if (seen.has(w.id)) continue;
 		seen.add(w.id);
-		w.phrases.forEach((p, n) => {
+		for (const p of w.phrases) {
+			const key = `${w.id}:${p.phrase.trim().replace(/\s+/g, '_')}`;
+			if (!validItemKey(key)) continue;
 			const [before, , after] = splitAtPartner(p);
 			out.push({
-				key: `${w.id}:${n}`,
+				key,
 				data: { ...p, word: w.word, language: w.language, frame: [before, after] }
 			});
-		});
+		}
 	}
 	return out;
 }

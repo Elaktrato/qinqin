@@ -554,7 +554,7 @@ Created by [`151_collocation_packs`](https://github.com/Elaktrato/qinqin/blob/de
 
 Indexes:
 
-- `idx_collocations_partner_key`: (pack_id, partner_key)
+- `idx_collocations_partner`: (pack_id, partner)
 - `idx_collocations_word`: (pack_id, word)
 - `idx_collocations_word_key`: (pack_id, word_key)
 

@@ -32,4 +32,4 @@ CREATE TABLE collocations (
 
 CREATE INDEX idx_collocations_word ON collocations (pack_id, word);
 CREATE INDEX idx_collocations_word_key ON collocations (pack_id, word_key);
-CREATE INDEX idx_collocations_partner_key ON collocations (pack_id, partner_key);
+CREATE INDEX idx_collocations_partner ON collocations (pack_id, partner);
