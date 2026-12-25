@@ -7,6 +7,7 @@
 	import { useSession } from '#lib/context/context.ts';
 	import { aiOn } from '#lib/features/index.ts';
 	import { addCard } from '#lib/features/flashcards/commands/cards.ts';
+	import { getStudyData } from '#lib/studycore/data.ts';
 	import { listGrammar } from '#lib/features/grammar/api.ts';
 	import { grammarHref } from '#lib/features/grammar/route.ts';
 	import { getLanguage, t } from '#lib/i18n/index.ts';
@@ -156,7 +157,30 @@
 			addError = errorText(err, t('practice.exam.report.addFailed'));
 		}
 	}
-	const addable = $derived((entries ?? []).filter((e): e is ExamWordEntry => e !== null).map((e) => e.id));
+	// Words the learner marked known are left out; a word with a card already shows as added.
+	let known = $state.raw<ReadonlySet<number>>(new Set());
+	let carded = $state.raw<ReadonlySet<number>>(new Set());
+	$effect(() => {
+		const ws = session.workspaces.current;
+		if (paper || ws === null) return;
+		getStudyData(session.study, ws.id).then(
+			(data) => {
+				known = new Set(data.known ?? []);
+				carded = new Set(data.cards.flatMap((c) => (c.kind === 'vocab' ? [c.entryId] : [])));
+			},
+			() => {}
+		);
+	});
+	const shownWords = $derived(
+		words.flatMap((w, i) => {
+			const entry = entries?.[i] ?? null;
+			return entry !== null && known.has(entry.id) ? [] : [{ w, entry }];
+		})
+	);
+	const isAdded = (id: number) => added[id] === true || carded.has(id);
+	const addable = $derived(
+		shownWords.flatMap(({ entry }) => (entry === null || carded.has(entry.id) ? [] : [entry.id]))
+	);
 
 	// The tutor: with AI set up and switched on, one call writes the note; it is kept as an `exam.note` event.
 	let aiAvailable = $state(false);
@@ -339,7 +363,7 @@
 		</Section>
 	{/if}
 
-	{#if words.length > 0}
+	{#if shownWords.length > 0}
 		<Section title={t('practice.exam.report.words')}>
 			{#snippet actions()}
 				{#if !paper && addable.length > 0}
@@ -353,8 +377,7 @@
 				{/if}
 			{/snippet}
 			<ul class="rows">
-				{#each words as w, i (`${w.form}|${w.reading ?? ''}`)}
-					{@const entry = entries?.[i] ?? null}
+				{#each shownWords as { w, entry } (`${w.form}|${w.reading ?? ''}`)}
 					<li class="word">
 						<div class="grow">
 							<WordRow
@@ -369,12 +392,12 @@
 						{#if !paper && entry !== null}
 							<span class="no-print">
 								<IconButton
-									icon={added[entry.id] ? 'check' : 'add'}
-									label={added[entry.id]
+									icon={isAdded(entry.id) ? 'check' : 'add'}
+									label={isAdded(entry.id)
 										? t('practice.exam.report.added', { word: w.form })
 										: t('practice.exam.report.add', { word: w.form })}
 									tone="accent"
-									disabled={added[entry.id]}
+									disabled={isAdded(entry.id)}
 									onclick={() => void add([entry.id])}
 								/>
 							</span>

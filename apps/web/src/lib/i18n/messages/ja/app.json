@@ -88,6 +88,8 @@
 	"app.home.start.known": "すでに少し知っている",
 	"app.home.start.knownSub": "知っている級を既知として登録します。",
 	"app.home.start.later": "あとで",
+	"app.home.start.next": "次は{level}を学ぶ",
+	"app.home.start.nextSub": "{scheme} {level}の単語。知っているレベルの次です。",
 	"app.home.start.starter": "よく使う単語から始める",
 	"app.home.start.starterSub": "スターターモードの小さなデッキから始めます。",
 	"app.home.start.title": "どのように始めますか？",

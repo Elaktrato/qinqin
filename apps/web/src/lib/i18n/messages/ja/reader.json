@@ -95,7 +95,7 @@
 	"reader.book.highlightsLoading": "ハイライトはまだ読み込み中です。",
 	"reader.book.loading": "本を読み込み中…",
 	"reader.book.loadingChapter": "章を読み込み中…",
-	"reader.book.nextChapter": "次の章",
+	"reader.book.nextChapterOf": "次の章（{n}／{count}）",
 	"reader.book.original": "原文",
 	"reader.book.photo.alt": "このテキストの読み取り元の写真",
 	"reader.book.photo.hide": "写真を隠す",

@@ -51,3 +51,15 @@ export function lengthKey(language: string): 'reader.graded.length' | 'reader.gr
 export function withWordOf(reading: string, word: string): boolean {
 	return reading !== word && word !== '' && reading.split(/\s+/u).includes(word);
 }
+
+/**
+ * chapterGlosses: the words above the level a chapter of a graded text uses: the text's glosses (every chapter's,
+ * as the catalogue lists them) whose word or article line appears in the chapter's paragraphs.
+ */
+export function chapterGlosses(
+	glosses: readonly GradedText['glosses'][number][],
+	paragraphs: readonly string[]
+): GradedText['glosses'][number][] {
+	const text = paragraphs.join('\n');
+	return glosses.filter((g) => g.word !== '' && text.includes(g.word));
+}

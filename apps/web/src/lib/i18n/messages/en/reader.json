@@ -95,7 +95,7 @@
 	"reader.book.highlightsLoading": "Highlights are still loading.",
 	"reader.book.loading": "Loading book…",
 	"reader.book.loadingChapter": "Loading chapter…",
-	"reader.book.nextChapter": "Next chapter",
+	"reader.book.nextChapterOf": "Next chapter ({n} of {count})",
 	"reader.book.original": "Original",
 	"reader.book.photo.alt": "The photo this text was read from",
 	"reader.book.photo.hide": "Hide the photo",

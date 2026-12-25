@@ -91,7 +91,8 @@ Lithuanian and Malay have no sound pairs yet.
 ## The conjugation drill
 
 In a Japanese workspace, **Conjugation** drills the verbs and adjectives of the words you study (a word counts once
-you have reviewed one of its cards). Each word has an item per **form family**: polite (〜ます, 〜ません, 〜ましょう),
+you have reviewed one of its cards), then up to 500 words you marked known without a card (Setup's "I know up to
+N4"). Each word has an item per **form family**: polite (〜ます, 〜ません, 〜ましょう),
 polite past, plain negative, plain past, て-form, and, when you switch them on in Settings → Study → More study options → Conjugation,
 potential, volitional, the conditionals (〜ば, 〜たら), passive and causative. Within a family the questions take turns
 through its forms.
@@ -112,7 +113,7 @@ through its forms.
 ### Conjugation in German, Spanish, Portuguese, Russian and Lithuanian
 
 In these workspaces **Conjugation** drills the verbs you study, read from their conjugation tables (the ones the word
-page shows; a verb without a table is not asked). Each verb has an item per **tense** you switch on in Settings →
+page shows; a verb without a table is not asked), then up to 500 verbs you marked known without a card. Each verb has an item per **tense** you switch on in Settings →
 Study → More study options → Conjugation; at the start these are on:
 
 | Language | On at the start | Off until you switch them on |

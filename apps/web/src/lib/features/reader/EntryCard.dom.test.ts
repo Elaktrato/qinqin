@@ -298,3 +298,38 @@ describe('EntryCard of a Russian word (#719)', () => {
 		expect([...(line?.querySelectorAll('.stress-mark') ?? [])].map((m) => m.textContent)).toEqual(['а', 'о']);
 	});
 });
+
+describe('EntryCard German nouns (usability run 2026-12-24)', () => {
+	const noun = (readings: { type: string; value: string }[]) =>
+		({
+			...result,
+			term: 'Abteil',
+			matched: 'Abteil',
+			readings,
+			senses: [sense(1, 'compartment')]
+		}) as unknown as LookupResult;
+
+	it('shows the article before the noun', () => {
+		render(EntryCard, {
+			result: noun([{ type: 'article', value: 'das Abteil, die Abteile' }]),
+			lang: 'de',
+			textLang: 'de'
+		});
+		expect(document.querySelector('.term')?.textContent?.replace(/\s+/gu, ' ').trim()).toBe('das Abteil');
+	});
+
+	it('names both articles of a noun of two genders, and none without an article line', () => {
+		render(EntryCard, {
+			result: noun([
+				{ type: 'article', value: 'der Gehalt, die Gehalte' },
+				{ type: 'article', value: 'das Gehalt, die Gehälter' }
+			]),
+			lang: 'de',
+			textLang: 'de'
+		});
+		expect(document.querySelector('.lead-article')?.textContent).toBe('der/das');
+		cleanup();
+		render(EntryCard, { result: noun([]), lang: 'de', textLang: 'de' });
+		expect(document.querySelector('.lead-article')).toBeNull();
+	});
+});

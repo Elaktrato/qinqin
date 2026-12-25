@@ -44,6 +44,26 @@ describe('course progress (#222)', () => {
 		expect(courseState(course, { courseEvents: events, known: [102] }).known).toEqual(['你好', '学习']);
 	});
 
+	it('a specialised course opens every unit; the base course keeps its path', () => {
+		const base = courseState(course, { courseEvents: [], known: [] });
+		const later = base.sections.flatMap((s) => s.units).filter((u) => u.status === 'locked');
+		expect(later.length).toBeGreaterThan(0);
+		const special = courseState(
+			{ ...course, source: { kind: 'listed', pack: null } },
+			{ courseEvents: [], known: [] }
+		);
+		expect(special.current).toEqual(base.current);
+		const units = special.sections.flatMap((s) => s.units);
+		expect(units.some((u) => u.status === 'locked')).toBe(false);
+		for (const u of units.filter((x) => later.some((l) => l.id === x.id))) {
+			expect(u.status).toBe('unlocked');
+			expect(u.lessons[0].status).toBe('next');
+			expect(u.next).toBe(u.lessons[0].id);
+			expect(u.lessons.slice(1).every((l) => l.status === 'locked')).toBe(true);
+		}
+		expect(special.sections.every((s) => s.status !== 'locked')).toBe(true);
+	});
+
 	it('courseEvent builds the event in the contract order, stamped now', () => {
 		const event = courseEvent(
 			7,
