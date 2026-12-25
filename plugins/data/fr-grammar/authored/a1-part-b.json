@@ -1509,7 +1509,7 @@
 		},
 		{
 			"row": 27,
-			"label": "Days, months, dates (le 3 mai, en 2025, le lundi)",
+			"label": "Days, months, dates (le 3 mai, en 2027, le lundi)",
 			"lesson": {
 				"id": "a1-days-dates",
 				"level": "a1",

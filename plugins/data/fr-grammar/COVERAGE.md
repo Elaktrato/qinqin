@@ -53,7 +53,7 @@ person (REVIEW.md).
 | 24 | Demonstratives: ce, cet, cette, ces | a1-demonstratives |
 | 25 | Partitive articles: du, de la, de l', des; quantities (beaucoup de) | a1-partitive |
 | 26 | Telling the time (quelle heure est-il ? il est trois heures et quart) | a1-time |
-| 27 | Days, months, dates (le 3 mai, en 2025, le lundi) | a1-days-dates |
+| 27 | Days, months, dates (le 3 mai, en 2027, le lundi) | a1-days-dates |
 | 28 | Aimer, adorer, préférer + article or infinitive (j'aime le café, j'aime nager) | a1-likes |
 | 29 | Reflexive verbs and the daily routine (se lever, s'appeler) | a1-reflexive-verbs |
 | 30 | Imperative: tu, nous, vous forms (Viens ! Allons-y ! Asseyez-vous) | a1-imperative |
