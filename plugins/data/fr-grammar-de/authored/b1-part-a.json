@@ -1547,7 +1547,7 @@
 					"Das Partizip Präsens hat die Form, die du beim gérondif kennengelernt hast (parlant, finissant, étant, ayant, sachant), aber ohne en. Es gehört vor allem zur geschriebenen und förmlichen Sprache. Es kann einen Relativsatz mit qui ersetzen: nous cherchons un vendeur parlant anglais (qui parle anglais), les voyageurs ayant un billet électronique peuvent monter directement. Stellenanzeigen, Aushänge und Anleitungen sind voll davon. Es kann auch einen Grund oder einen Hintergrund angeben: étant malade, Sophie n'est pas venue; ne sachant pas quoi répondre, je me suis tu. Gesprochen sagst du comme elle était malade, parce que je ne savais pas quoi répondre.",
 					"Die zusammengesetzte Form, ayant oder étant + Partizip Perfekt, bedeutet nachdem man etwas getan hat: ayant fini son travail, il est rentré chez lui; étant arrivés en avance, nous avons pris un café. Mit étant wird das Partizip Perfekt angeglichen wie im passé composé (étant arrivée, elle...). Das Partizip Präsens selbst wird nie angeglichen: des enfants jouant dans la rue, une femme parlant trois langues.",
 					"Das Verbaladjektiv sieht aus wie das Partizip, ist aber ein gewöhnliches Adjektiv: Es beschreibt eine dauerhafte Eigenschaft und richtet sich nach seinem Substantiv. Une soirée amusante, des enfants obéissants, une couleur brillante. Der Test: Ein Partizip hat die Rolle eines Verbs, oft mit einem Objekt oder einer Ergänzung (des enfants obéissant à leurs parents), während das Adjektiv beschreibt. Einige wenige Verbaladjektive werden anders geschrieben als das Partizip: fatigant (Partizip fatiguant), convaincant (convainquant), provocant (provoquant), communicant (communiquant), négligent (négligeant), différent (différant), précédent (précédant), excellent (excellant). Ce voyage était fatigant, aber en fatiguant ses élèves.",
-					"Das Deutsche hat im Partizip I eine nahe Entsprechung: Die lachenden Kinder könnte man des enfants riants nennen, aber das Französische sagt meist des enfants qui rient. Verwende das Partizip nie für eine Handlung, die gerade abläuft (ich lese gerade, je lis), auch wenn du aus dem Englischen das -ing kennst. Das Verbaladjektiv kannst du dir wie die deutschen Adjektive auf -end vorstellen: spannend ist passionnant. Anders als das deutsche Adjektiv wird das französische aber auch nach être angeglichen: der Abend war spannend, aber la soirée était passionnante."
+					"Das Deutsche hat im Partizip I eine nahe Entsprechung: Die lachenden Kinder heißt im Französischen aber nicht mit einem Partizip, sondern mit einem Relativsatz: des enfants qui rient. Verwende das Partizip nie für eine Handlung, die gerade abläuft (ich lese gerade, je lis), auch wenn du aus dem Englischen das -ing kennst. Das Verbaladjektiv kannst du dir wie die deutschen Adjektive auf -end vorstellen: spannend ist passionnant. Anders als das deutsche Adjektiv wird das französische aber auch nach être angeglichen: der Abend war spannend, aber la soirée était passionnante."
 				],
 				"examples": [
 					{
@@ -1587,7 +1587,7 @@
 					{
 						"id": "b1-participe-present-3",
 						"text": "Ayant fini son travail, il est rentré chez lui.",
-						"translation": "Nachdem er seine Arbeit beendet hatte, ist er nach Hause gegangen.",
+						"translation": "Nachdem er seine Arbeit beendet hatte, ging er nach Hause.",
 						"focus": "Ayant",
 						"distractors": [
 							"Étant",

@@ -342,7 +342,7 @@
 				"id": "a2-venir-de",
 				"level": "a2",
 				"title": "Venir de + Infinitiv (die jüngste Vergangenheit) und être en train de",
-				"summary": "Venir de + Infinitiv sagt, dass etwas gerade passiert ist: Je viens de manger (Ich habe gerade gegessen). Être en train de + Infinitiv betont, dass etwas im Gang ist: Je suis en train de travailler (Ich bin gerade am Arbeiten). Mit aller + Infinitiv rücken sie eine Handlung nah ans Jetzt.",
+				"summary": "Venir de + Infinitiv sagt, dass etwas gerade passiert ist: Je viens de manger (Ich habe gerade gegessen). Être en train de + Infinitiv betont, dass etwas im Gang ist: Je suis en train de travailler (Ich bin gerade am Arbeiten). Zusammen mit aller + Infinitiv rücken sie eine Handlung nah ans Jetzt.",
 				"pattern": [
 					"venir (Präsens) + de + Infinitiv: Je viens de manger. (Ich habe gerade gegessen.)",
 					"être en train de + Infinitiv: Il est en train de travailler. (Er ist gerade am Arbeiten.)",
@@ -506,7 +506,7 @@
 				"id": "a2-quel-lequel",
 				"level": "a2",
 				"title": "Welcher? Quel, quelle und lequel, laquelle",
-				"summary": "Quel (welcher, was für ein) steht mit einem Nomen und richtet sich nach ihm: quel train, quelle heure, quels livres, quelles robes. Es steht auch vor être (Quelle est ton adresse ?) und in Ausrufen (Quel dommage !). Lequel, laquelle, lesquels, lesquelles ersetzen quel + Nomen.",
+				"summary": "Quel (welcher, was für ein) steht mit einem Nomen und richtet sich nach ihm: quel train, quelle heure, quels livres, quelles robes. Es steht auch vor être (Quelle est ton adresse ?) und in Ausrufen (Quel dommage !). Lequel, laquelle, lesquels, lesquelles ersetzen quel + Nomen: welcher davon.",
 				"pattern": [
 					"quel, quelle, quels, quelles + Nomen: Quel train ? Quelle heure ? Quels livres ?",
 					"quel + être + Nomen: Quelle est ton adresse ? · Ausruf: Quelle belle journée !",
@@ -1012,7 +1012,7 @@
 					"Celui und seine Formen ersetzen ein bereits bekanntes Nomen, damit du es nicht wiederholen musst, und richten sich nach ihm: celui für ein männliches Nomen im Singular, celle für ein weibliches im Singular, ceux für ein männliches im Plural, celles für ein weibliches im Plural. Ceux sprichst du /sø/. Anders als das deutsche der oder die können sie nicht allein am Satzende stehen: Sie brauchen immer etwas danach, -ci oder -là, de oder ein Relativpronomen.",
 					"Mit -ci und -là heißen sie der hier und der da: Quelle veste préfères-tu ? Celle-ci ou celle-là ? Genau genommen ist -ci näher und -là weiter weg, aber im Alltag nimmt man für beides -là, und -ci erscheint vor allem, wenn zwei Dinge gegenübergestellt werden. Mit de sagen sie, wem etwas gehört, wo das Deutsche den Genitiv oder von nimmt: Ce n'est pas mon livre, c'est celui de Marc (das ist Marcs, das ist das von Marc). Sie sagen auch, welches gemeint ist: Je préfère le train de huit heures à celui de dix heures.",
 					"Vor qui, que, où und dont heißen sie derjenige, der; diejenige, die; diejenigen, die: Ceux qui veulent venir peuvent s'inscrire; C'est celle que j'écoute tout le temps; Parmi les chambres, celle qui donne sur la mer est la plus chère. Für eine Sache oder einen Gedanken ohne Nomen nimmt das Französische in der gesprochenen Sprache ça und in der geschriebenen cela: Ça ne me plaît pas; Cela dépend. Ceci (dies) ist selten und meist geschrieben. Ça ersetzt nie eine Person oder ein genanntes Nomen, wenn du der hier meinst.",
-					"Du kennst das Muster von der hier, der da und der von Marc oder von derjenige, der; ceux qui ist diejenigen, die. Wie im Deutschen richtet sich das Pronomen nach dem Geschlecht des Nomens, das es ersetzt, aber nach dem französischen: der Schuh, aber la chaussure, also celle-ci. Weil das deutsche der auch allein stehen kann (Ich nehme den), lassen Deutschsprachige celui gern allein, etwa in je préfère celui; hier fehlt -ci oder -là. Marcs Buch ist nicht c'est le de Marc, sondern c'est celui de Marc. Und das deutsche das da verleitet zu ça; für ein schon genanntes Nomen brauchst du aber die passende Form: Tu veux quelle pomme ? Celle-ci (nicht ça)."
+					"Du kennst das Muster von der hier, der da und der von Marc oder von derjenige, der; ceux qui ist diejenigen, die. Wie im Deutschen richtet sich das Pronomen nach dem Geschlecht des Nomens, das es ersetzt, aber nach dem französischen: der Schuh, aber la chaussure, also celle-ci. Weil das deutsche der auch allein stehen kann (Ich nehme den), lassen Deutschsprachige celui gern allein, etwa in je préfère celui; hier fehlt -ci oder -là. Das ist das von Marc heißt nicht c'est le de Marc, sondern c'est celui de Marc. Und das deutsche das da verleitet zu ça; für ein schon genanntes Nomen brauchst du aber die passende Form: Tu veux quelle pomme ? Celle-ci (nicht ça)."
 				],
 				"examples": [
 					{
@@ -2303,7 +2303,7 @@
 					{
 						"id": "a2-si-present-8",
 						"text": "Si tu finis tes devoirs, tu pourras jouer.",
-						"translation": "Wenn du deine Hausaufgaben machst, kannst du danach spielen.",
+						"translation": "Wenn du mit deinen Hausaufgaben fertig bist, kannst du spielen.",
 						"focus": "pourras",
 						"distractors": [
 							"pourriez",

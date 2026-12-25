@@ -149,7 +149,7 @@
 						"id": "sounds-vowels-8",
 						"text": "Il a peur du noir.",
 						"reading": "/il a pœʁ dy nwaʁ/",
-						"translation": "Er hat Angst im Dunkeln.",
+						"translation": "Er hat Angst vor der Dunkelheit.",
 						"focus": "peur",
 						"distractors": [
 							"pœur",
@@ -1401,7 +1401,7 @@
 					"pronunciation"
 				],
 				"title": "Enchaînement, das stumme e, das beim Sprechen wegfällt, und Rhythmus",
-				"summary": "Französisch wird in Gruppen gesprochen, nicht in Wörtern: Ein Endkonsonant verbindet sich mit dem nächsten Vokal (elle arrive klingt wie e-la-rive), das stumme e fällt oft weg (samedi /samdi/), und es gibt keine Wortbetonung. Die Silben sind gleichmäßig, nur die letzte jeder Gruppe ist länger.",
+				"summary": "Französisch wird in Gruppen gesprochen, nicht in Wörtern: Ein Endkonsonant verbindet sich mit dem nächsten Vokal (elle arrive klingt wie e-la-rive), das stumme e fällt oft weg (samedi /samdi/), und es gibt keine Wortbetonung. Die Silben sind gleichmäßig, nur die letzte jeder Gruppe ist etwas länger.",
 				"pattern": [
 					"enchaînement: ein gesprochener Endkonsonant beginnt die nächste Silbe: elle arrive /ɛ.la.ʁiv/",
 					"das stumme e fällt oft weg: samedi /samdi/, je ne sais pas /ʒən sɛ pa/; nie zwei hintereinander",
