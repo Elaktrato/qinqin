@@ -19,6 +19,33 @@
 	let notice = $state('');
 	let bar = $state<HTMLElement | null>(null);
 
+	// From the bar's top edge to the foot of the screen (the bar and the bottom bar under it): the page's room under
+	// its end while the bar shows.
+	function keepSpace(): void {
+		const top = bar?.getBoundingClientRect().top ?? window.innerHeight;
+		document.documentElement.style.setProperty(
+			'--lookup-sheet-space',
+			`${Math.max(0, window.innerHeight - top)}px`
+		);
+	}
+
+	$effect(() => {
+		if (!bar) return;
+		keepSpace();
+		const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(keepSpace) : null;
+		observer?.observe(bar);
+		// The phone's toolbars come and go, the screen turns: the space from the bar down changes with them.
+		const visual = window.visualViewport;
+		window.addEventListener('resize', keepSpace);
+		visual?.addEventListener('resize', keepSpace);
+		return () => {
+			observer?.disconnect();
+			window.removeEventListener('resize', keepSpace);
+			visual?.removeEventListener('resize', keepSpace);
+			document.documentElement.style.removeProperty('--lookup-sheet-space');
+		};
+	});
+
 	// A new selection starts without the last one's status.
 	const spanKey = $derived(
 		lookup.picked ? `${lookup.picked.span.p}:${lookup.picked.span.start}:${lookup.picked.span.end}` : ''
@@ -27,32 +54,19 @@
 		void spanKey;
 		status = '';
 		notice = '';
-		// A new selection low on the screen scrolls up above the bar, once: the page stays free to scroll on.
-		const el = bar;
-		if (el) untrack(() => lookup.keepWordAbove(el.getBoundingClientRect().top));
 	});
 
+	// A selection low on the screen scrolls up above the bar when it starts somewhere new (not while its end handle
+	// moves): the page stays free to scroll on. The room under the page's end comes first, for the last line.
+	const startKey = $derived(lookup.picked ? `${lookup.picked.span.p}:${lookup.picked.span.start}` : '');
 	$effect(() => {
-		if (!bar) return;
-		const root = document.documentElement;
-		// From the bar's top edge to the foot of the screen: the bar and the bottom bar under it.
-		const keep = (): void => {
-			const top = bar?.getBoundingClientRect().top ?? window.innerHeight;
-			root.style.setProperty('--lookup-sheet-space', `${Math.max(0, window.innerHeight - top)}px`);
-		};
-		keep();
-		const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(keep) : null;
-		observer?.observe(bar);
-		// The phone's toolbars come and go, the screen turns: the space from the bar down changes with them.
-		const visual = window.visualViewport;
-		window.addEventListener('resize', keep);
-		visual?.addEventListener('resize', keep);
-		return () => {
-			observer?.disconnect();
-			window.removeEventListener('resize', keep);
-			visual?.removeEventListener('resize', keep);
-			root.style.removeProperty('--lookup-sheet-space');
-		};
+		void startKey;
+		const el = bar;
+		if (!el) return;
+		untrack(() => {
+			keepSpace();
+			lookup.keepWordAbove(el.getBoundingClientRect().top);
+		});
 	});
 
 	async function copy(): Promise<void> {
