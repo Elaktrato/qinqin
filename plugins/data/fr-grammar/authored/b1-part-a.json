@@ -606,7 +606,7 @@
 					{
 						"id": "b1-conditionnel-5",
 						"text": "Selon la presse, le ministre serait sur le point de démissionner.",
-						"translation": "According to the press, the minister is about to resign.",
+						"translation": "According to the press, the minister is reportedly about to resign.",
 						"focus": "serait",
 						"distractors": [
 							"serais",
@@ -1084,7 +1084,7 @@
 						"translation": "I should have taken an umbrella.",
 						"focus": "aurais dû",
 						"distractors": [
-							"devrais",
+							"aurais devoir",
 							"aurais devu",
 							"serais dû"
 						],
@@ -1132,7 +1132,7 @@
 					{
 						"id": "b1-conditionnel-passe-6",
 						"text": "Selon les témoins, l'incendie aurait commencé vers minuit.",
-						"translation": "According to witnesses, the fire started around midnight.",
+						"translation": "According to witnesses, the fire reportedly started around midnight.",
 						"focus": "aurait commencé",
 						"distractors": [
 							"serait commencé",
@@ -1306,7 +1306,7 @@
 						"distractors": [
 							"auront partis",
 							"seront parti",
-							"sont partis"
+							"étaient partis"
 						],
 						"noOrder": true,
 						"contrast": false,
@@ -1338,7 +1338,7 @@
 						"translation": "You'll see, in ten years everything will have changed.",
 						"focus": "aura changé",
 						"distractors": [
-							"sera changé",
+							"aurait changé",
 							"aura changer",
 							"aurai changé"
 						],
@@ -1378,7 +1378,7 @@
 				"body": [
 					"The present participle is built on the nous form of the present: drop -ons and add -ant. Parler: nous parlons, parlant; finir: nous finissons, finissant; faire: nous faisons, faisant; prendre: nous prenons, prenant; voir: nous voyons, voyant. Spelling changes are kept: nous mangeons, mangeant; nous commençons, commençant. Only three verbs are irregular: être étant, avoir ayant, savoir sachant. The gérondif is en + this participle, and it never changes: en parlant, en faisant, en étant.",
 					"The gérondif describes an action of the subject of the main verb that goes with the main action. It can mean while, for two things at once (je chante souvent en cuisinant; ne téléphone pas en conduisant), by, for the means or the manner (il a appris l'anglais en regardant des séries; c'est en forgeant qu'on devient forgeron, practice makes perfect), if, for a condition (en prenant le métro, tu arriveras plus vite), or the cause of something that happened (elle s'est fait mal en tombant). Tout en adds an idea of simultaneity or of contrast: tout en étant fatigué, il a terminé son travail, although he was tired.",
-					"The subject of the gérondif must be the subject of the main verb. En sortant du cinéma, il pleuvait is wrong in careful French, because the rain did not leave the cinema; say quand nous sommes sortis du cinéma, il pleuvait. The gérondif can come before or after the main clause, and it can be negated: en ne disant rien, tu as tout compris. After sans French uses the infinitive, never a participle: il est parti sans dire au revoir.",
+					"The subject of the gérondif must be the subject of the main verb. En sortant du cinéma, il pleuvait is wrong in careful French, because the rain did not leave the cinema; say quand nous sommes sortis du cinéma, il pleuvait. The gérondif can come before or after the main clause, and it can be negated: en ne disant rien, tu as évité une dispute. After sans French uses the infinitive, never a participle: il est parti sans dire au revoir.",
 					"English -ing covers far more than the gérondif. After verbs, French uses the infinitive: I like reading, j'aime lire; I'm thinking of leaving, je pense partir; and for an action in progress the present or être en train de: I'm reading, je lis. Keep en + -ant for while, by and if. German expresses these ideas with clauses or nouns: beim Kochen singe ich (en cuisinant), indem er Serien sah (en regardant des séries), so German speakers mainly need to notice how compact the French form is."
 				],
 				"examples": [

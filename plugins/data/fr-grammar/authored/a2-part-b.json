@@ -1090,7 +1090,7 @@
 						"focus": "celle",
 						"distractors": [
 							"celui",
-							"ce",
+							"celles",
 							"cette"
 						],
 						"noOrder": false,
@@ -1671,9 +1671,9 @@
 				],
 				"body": [
 					"In French, the verb that follows another verb is in the infinitive, but the link between them depends on the first verb. A first group takes the infinitive directly: aimer, adorer, préférer, vouloir, pouvoir, devoir, savoir, aller, venir, espérer, détester. Elle préfère rester à la maison; Nous espérons venir. A second group adds à: commencer à, apprendre à, continuer à, réussir à, hésiter à, penser à, s'habituer à. Les enfants apprennent à nager. A third, larger group adds de: essayer de, décider de, finir de, oublier de, arrêter de, accepter de, refuser de, choisir de, avoir envie de.",
-					"De becomes d' before a vowel or a mute h (Il a décidé d'acheter, Elle a arrêté d'habiter là), while à never elides. Object pronouns go between the preposition and the infinitive: J'ai oublié de le faire; Il commence à la comprendre. In the negative of the infinitive, ne pas comes together before it: J'ai décidé de ne pas partir. A few verbs accept both: commencer à and commencer de, continuer à and continuer de, with à far more usual.",
+					"De becomes d' before a vowel or a mute h (Il a décidé d'acheter, Elle a refusé d'habiter là), while à never elides. Object pronouns go between the preposition and the infinitive: J'ai oublié de le faire; Il commence à la comprendre. In the negative of the infinitive, ne pas comes together before it: J'ai décidé de ne pas partir. A few verbs accept both: continuer à and continuer de are both common, while commencer de is rare and literary beside the usual commencer à.",
 					"Many verbs that tell someone else to do something take à before the person and de before the infinitive: demander à quelqu'un de faire, dire à quelqu'un de faire, conseiller à quelqu'un de faire, permettre à quelqu'un de faire. J'ai demandé à Léa de m'aider; Le médecin m'a conseillé d'arrêter de fumer. Aider is the opposite: aider quelqu'un à faire, with the person as a direct object: J'aide ma mère à préparer le repas.",
-					"There is no rule that tells you the preposition, so learn each verb with it, as a dictionary gives it: essayer de, commencer à. English to does not help: try to is essayer de, start to is commencer à, and want to is vouloir with nothing at all, so je veux de partir is wrong. German zu does not help either, and verbs with no zu in German (ich möchte gehen) can still need a preposition in French: Ich versuche zu schlafen is J'essaie de dormir."
+					"There is no rule that tells you the preposition, so learn each verb with it, as a dictionary gives it: essayer de, commencer à. English to does not help: try to is essayer de, start to is commencer à, and want to is vouloir with nothing at all, so je veux de partir is wrong. German zu does not help either, and verbs with no zu in German can still need a preposition in French: ich lerne schwimmen is j'apprends à nager, and Ich versuche zu schlafen is J'essaie de dormir."
 				],
 				"examples": [
 					{
@@ -2471,7 +2471,7 @@
 						"translation": "I've only got five minutes, sorry.",
 						"focus": "seulement",
 						"distractors": [
-							"que",
+							"seul",
 							"ne",
 							"rien"
 						],

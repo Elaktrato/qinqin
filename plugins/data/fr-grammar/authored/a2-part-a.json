@@ -109,7 +109,7 @@
           "reflexive: je me suis levé(e), elle s'est assise, nous nous sommes promenés"
         ],
         "body": [
-          "A small group of verbs takes être instead of avoir. Most of them describe a movement from one place to another or a change of state, and they come in pairs: aller / venir, arriver / partir, entrer / sortir, monter / descendre, naître / mourir, plus rester, tomber, passer, retourner, and the compounds devenir, revenir and rentrer. French schoolchildren learn them with the house of être or the name Dr Mrs Vandertramp; use whichever trick helps you. Their participles are regular except venir → venu, naître → né and mourir → mort.",
+          "A small group of verbs takes être instead of avoir. Most of them describe a movement from one place to another or a change of state, and they come in pairs: aller / venir, arriver / partir, entrer / sortir, monter / descendre, naître / mourir, plus rester, tomber, passer, retourner, and the compounds devenir, revenir and rentrer. Learners of French often memorise them with the house of être or, in English, the name Dr Mrs Vandertramp; use whichever trick helps you. Their participles are regular except venir → venu, naître → né and mourir → mort.",
           "The second group is every reflexive verb: se lever, s'appeler, se promener, s'asseoir. The reflexive pronoun stays in front of the auxiliary: je me suis levé, tu t'es trompé, elle s'est assise, nous nous sommes promenés, ils se sont couchés. In the negative ne... pas surrounds pronoun and auxiliary together: je ne me suis pas réveillé.",
           "With être the participle agrees with the subject in gender and number, like an adjective: Paul est arrivé, Julie est arrivée, les garçons sont arrivés, les filles sont arrivées. A mixed group takes the masculine plural. A woman writes je suis allée, and with vous for one person the ending follows that person: Madame, vous êtes arrivée hier ? In speech you usually hear nothing, because arrivé, arrivée and arrivés all sound /aʁive/; only participles ending in a consonant change sound: il est mort /mɔʁ/, elle est morte /mɔʁt/, elle s'est assise /asiz/. With reflexives the agreement has one exception you will meet later: elle s'est lavé les mains, without -e, because les mains is the direct object.",
           "German speakers have a head start, since most of these verbs take sein in German too: ich bin gegangen, gekommen, geblieben, gestorben. But reflexive verbs take haben in German (ich habe mich gewaschen) and être in French (je me suis lavé). English speakers have to unlearn have: I went is je suis allé, never j'ai allé. One more detail: sortir, monter, descendre, rentrer, passer and retourner take avoir when they have a direct object. Elle est montée means she went up, but elle a monté les valises means she carried the suitcases up."
@@ -338,7 +338,7 @@
             "text": "Mon grand-père avait les yeux bleus et une voix très douce.",
             "translation": "My grandfather had blue eyes and a very soft voice.",
             "focus": "avait",
-            "distractors": ["a eu", "est eu", "aura"],
+            "distractors": ["a eu", "est eu", "avais"],
             "noOrder": false,
             "contrast": false,
             "kinds": ["similar", "clearly-wrong"]
@@ -453,7 +453,7 @@
             "translation": "Have you read this letter?",
             "focus": "l'as",
             "distractors": ["la as", "lui as", "le as"],
-            "noOrder": false,
+            "noOrder": true,
             "contrast": false,
             "kinds": ["similar", "clearly-wrong"]
           },
@@ -685,7 +685,7 @@
             "translation": "Do you often go to the swimming pool? Yes, I go on Saturdays.",
             "focus": "j'y vais",
             "distractors": ["je vais y", "j'en vais", "y je vais"],
-            "noOrder": false,
+            "noOrder": true,
             "contrast": false,
             "kinds": ["similar", "clearly-wrong"]
           },
@@ -778,7 +778,7 @@
             "text": "Du café ? Oui, j'en veux bien, merci.",
             "translation": "Some coffee? Yes, I'd love some, thank you.",
             "focus": "j'en veux",
-            "distractors": ["je le veux", "j'y veux", "je veux en"],
+            "distractors": ["je les veux", "j'y veux", "je veux en"],
             "noOrder": false,
             "contrast": false,
             "kinds": ["similar", "clearly-wrong"]
@@ -874,7 +874,7 @@
           "The futur simple is built on the infinitive, which makes it easy: parler → je parlerai, finir → je finirai, dormir → je dormirai. Verbs in -re drop their final e: prendre → je prendrai, écrire → j'écrirai, boire → je boirai. The endings are the present of avoir without its av-: -ai, -as, -a, -ons, -ez, -ont. So every future form has an r before its ending, and you can recognise the tense by that r.",
           "The irregular verbs keep the endings but change the stem, and they are the verbs you use most: être → je serai, avoir → j'aurai, aller → j'irai, faire → je ferai, venir → je viendrai, voir → je verrai, pouvoir → je pourrai, vouloir → je voudrai, devoir → je devrai, savoir → je saurai, envoyer → j'enverrai, recevoir → je recevrai, and il faut → il faudra, il pleut → il pleuvra. Verbs like acheter and appeler keep the spelling change of their je form: j'achèterai, j'appellerai.",
           "In speech the e before the r is often swallowed: je parlerai /ʒə paʁləʁe/ is usually /ʒə paʁlʁe/. The je form ends in /e/ (je serai), which is the main difference from the conditional je serais /ɛ/; many speakers no longer make that difference, so the context decides. The futur simple is used for predictions (demain, il fera beau), promises (je t'aiderai), plans that are further away or less certain (un jour, j'habiterai à la campagne) and instructions (vous prendrez la deuxième rue à gauche). For something about to happen, the futur proche of A1 is more common in speech: je vais partir.",
-          "One rule differs from English and German. After quand, lorsque, dès que and aussitôt que, when the action is in the future, French uses the future: je t'appellerai quand j'arriverai à la gare. English says when I arrive and German wenn ich ankomme, in the present, and learners copy it: quand j'arrive is wrong when the main verb is in the future. After si (if), on the other hand, French uses the present, never the future: s'il pleut, je resterai à la maison, as a later lesson shows."
+          "One rule differs from English and German. After quand, lorsque, dès que and aussitôt que, when the action is in the future, French uses the future: je t'appellerai quand j'arriverai à la gare. English says when I arrive and German wenn ich ankomme, in the present, and learners copy it: quand j'arrive is often heard in casual speech, but standard French uses the future when the main verb is in the future. After si (if), on the other hand, French uses the present, never the future: s'il pleut, je resterai à la maison, as a later lesson shows."
         ],
         "examples": [
           {
@@ -892,7 +892,7 @@
             "text": "Je t'appellerai quand j'arriverai à la gare.",
             "translation": "I'll call you when I get to the station.",
             "focus": "arriverai",
-            "distractors": ["arrive", "arriverais", "arrivé"],
+            "distractors": ["arrivais", "arriverais", "arrivé"],
             "noOrder": true,
             "contrast": true,
             "kinds": ["similar", "clearly-wrong"]
@@ -986,7 +986,7 @@
             "text": "Ce restaurant est meilleur que l'autre.",
             "translation": "This restaurant is better than the other one.",
             "focus": "meilleur",
-            "distractors": ["plus bon", "mieux", "plus meilleur"],
+            "distractors": ["plus bon", "meilleure", "plus meilleur"],
             "noOrder": false,
             "contrast": true,
             "kinds": ["similar", "clearly-wrong"]
@@ -1059,7 +1059,7 @@
           "le meilleur, la meilleure, les meilleurs; verb + le mieux, le plus, le moins"
         ],
         "body": [
-          "The superlative uses the comparative words plus and moins with the definite article: le plus grand, la moins chère, les plus beaux. The article and the adjective agree with the noun: la plus grande, les plus grands. The group you compare with is introduced by de, never by dans or en: le plus jeune de la famille, la plus haute montagne d'Europe, le meilleur restaurant du quartier. German im and English in both tempt learners into dans, which is wrong here.",
+          "The superlative uses the comparative words plus and moins with the definite article: le plus grand, la moins chère, les plus beaux. The article and the adjective agree with the noun: la plus grande, les plus grands. The group you compare with is introduced by de, not by en: le plus jeune de la famille, la plus haute montagne d'Europe, le meilleur restaurant du quartier. German im and English in both tempt learners into dans, which is at best colloquial here: use de.",
           "The adjective keeps its usual place. If it normally goes before the noun, so does the superlative: le plus beau jour, la plus petite chambre. If it normally follows, the superlative follows too, and the article appears twice: la ville la plus touristique, les chaussures les moins chères, l'exercice le plus difficile. Forgetting the second article (la ville plus touristique) is the commonest mistake, and it changes the meaning to a comparative.",
           "Bon and bien are irregular, as in the comparative. Bon gives le meilleur, la meilleure, les meilleurs, les meilleures: c'est la meilleure pizza de la ville. Bien gives le mieux, which never changes: c'est elle qui danse le mieux. With a verb, le plus and le moins are invariable too: c'est Marc qui travaille le plus. With a noun, use le plus de: c'est lui qui a le plus d'amis.",
           "English most, best and German am meisten, am besten match le plus and le mieux after a verb, but before an adjective French needs the article: the most expensive is le plus cher, la plus chère. Note also le pire (the worst) and le moindre (the slightest), which you will meet in fixed phrases such as le pire, c'est que... and je n'en ai pas la moindre idée."
@@ -1080,7 +1080,7 @@
             "text": "Paul est le plus jeune de la famille.",
             "translation": "Paul is the youngest in the family.",
             "focus": "de",
-            "distractors": ["dans", "en", "que"],
+            "distractors": ["à", "en", "que"],
             "noOrder": false,
             "contrast": false,
             "kinds": ["similar", "clearly-wrong"]
@@ -1110,7 +1110,7 @@
             "text": "Je prends les chaussures les moins chères.",
             "translation": "I'll take the cheapest shoes.",
             "focus": "les moins chères",
-            "distractors": ["les moins chers", "moins chères", "les moins cher"],
+            "distractors": ["les moins chers", "la moins chère", "les moins cher"],
             "noOrder": false,
             "contrast": false,
             "kinds": ["similar", "clearly-wrong"]
@@ -1195,7 +1195,7 @@
             "translation": "He answered the customer very politely.",
             "focus": "poliment",
             "distractors": ["poli", "polie", "poliement"],
-            "noOrder": false,
+            "noOrder": true,
             "contrast": false,
             "kinds": ["similar", "clearly-wrong"]
           },
@@ -1360,7 +1360,7 @@
           {
             "id": "a2-relative-ou-dont-2",
             "text": "Je me souviens bien du jour où nous nous sommes rencontrés.",
-            "translation": "I remember well the day we met.",
+            "translation": "I clearly remember the day we met.",
             "focus": "où",
             "distractors": ["quand", "dont", "lequel"],
             "noOrder": false,

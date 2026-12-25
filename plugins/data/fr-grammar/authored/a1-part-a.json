@@ -984,7 +984,7 @@
 				],
 				"body": [
 					"An adjective takes the gender and number of its noun, whether it stands next to it or after être: un petit garçon, une petite fille; la maison est grande; elles sont fatiguées. The basic rule is -e for the feminine and -s for the plural, -es for the feminine plural. The -s is silent, but the -e often changes what you hear, because it makes the consonant before it sound: petit /pəti/, petite /pətit/; grand /ɡʁɑ̃/, grande /ɡʁɑ̃d/; français /fʁɑ̃sɛ/, française /fʁɑ̃sɛz/. After a vowel or a pronounced consonant nothing changes in sound: vrai, vraie; noir, noire.",
-					"Adjectives that already end in -e do not add another: un garçon jeune, une fille jeune; rouge, facile, calme. Adjectives in -s or -x do not add -s in the masculine plural: un homme heureux, des hommes heureux; des vins français. Other regular changes in the feminine: -eux → -euse (heureux, heureuse), -if → -ive (sportif, sportive), -el → -elle (naturel, naturelle), -il → -ille (gentil, gentille /ʒɑ̃tij/), -en → -enne (italien, italienne), -on → -onne (bon, bonne), -er → -ère (cher, chère). Most adjectives in -al become -aux in the masculine plural: un problème national, des problèmes nationaux (but nationales).",
+					"Adjectives that already end in -e do not add another: un jeune garçon, une jeune fille; un vélo rouge, une voiture rouge; facile, calme. Adjectives in -s or -x do not add -s in the masculine plural: un homme heureux, des hommes heureux; des vins français. Other regular changes in the feminine: -eux → -euse (heureux, heureuse), -if → -ive (sportif, sportive), -el → -elle (naturel, naturelle), -il → -ille (gentil, gentille /ʒɑ̃tij/), -en → -enne (italien, italienne), -on → -onne (bon, bonne), -er → -ère (cher, chère). Most adjectives in -al become -aux in the masculine plural: un problème national, des problèmes nationaux (but nationales).",
 					"Some feminines are irregular and simply have to be learnt: blanc, blanche; long, longue; frais, fraîche; doux, douce; beau, belle; nouveau, nouvelle; vieux, vieille (see the lesson on adjective position). A few colour words that come from nouns never change: des chaussures orange, des yeux marron.",
 					"When an adjective describes a mixed group, it takes the masculine plural, even if only one member is masculine: Paul et Marie sont contents. With vous said to one person, the adjective is singular and agrees with that person: Vous êtes prête, madame? English adjectives never change; German adjectives change before the noun but not after sein (die Frau ist groß), so German speakers often forget the agreement after être."
 				],
@@ -1144,7 +1144,7 @@
 					"beau / bel / belle, nouveau / nouvel / nouvelle, vieux / vieil / vieille"
 				],
 				"body": [
-					"In French the adjective normally follows the noun: une voiture rouge, une table ronde, un homme fatigué, la cuisine française, un film intéressant. Colours, shapes, nationalities, long adjectives and past participles always go after. English and German put adjectives in front (a red car, ein rotes Auto), so learners tend to say une rouge voiture: that is wrong.",
+					"In French the adjective normally follows the noun: une voiture rouge, une table ronde, un homme fatigué, la cuisine française, un film intéressant. Colours, shapes, nationalities and past participles always go after, and so do most long adjectives. English and German put adjectives in front (a red car, ein rotes Auto), so learners tend to say une rouge voiture: that is wrong.",
 					"A short list of very common adjectives come before the noun. A handy way to remember them is beauty, age, goodness and size: beau and joli; jeune, vieux and nouveau; bon and mauvais; grand, petit and gros. So: une jolie maison, un vieux monsieur, un bon restaurant, une grande ville, un petit appartement. In front of a vowel they link to the noun: un petit‿appartement /pətit‿apaʁtəmɑ̃/, un grand‿homme /ɡʁɑ̃t‿ɔm/. A noun can have one adjective on each side: une belle voiture rouge, une jolie petite maison.",
 					"Beau, nouveau and vieux have a second masculine singular form, used before a vowel or a mute h, so that the words run together: un bel appartement, un nouvel ami, un vieil homme. Bel, nouvel and vieil sound like the feminines belle, nouvelle and vieille. The plurals are regular: de beaux appartements, de nouveaux amis, de vieux amis. In careful written French des becomes de before an adjective in front of the noun: de beaux jardins; in speech you will hear des beaux jardins too.",
 					"A few adjectives change meaning with their place. Un grand homme is a great man, un homme grand a tall man; mon ancien professeur is my former teacher, une maison ancienne an old house; un pauvre homme is a man you pity, un homme pauvre a man with no money. At this level, keep to the rule and learn these as pairs."
@@ -1834,7 +1834,7 @@
 							"Parlez-tu",
 							"Vous-parlez"
 						],
-						"noOrder": true,
+						"noOrder": false,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -1850,7 +1850,7 @@
 							"Parle-elle",
 							"Parlet-elle"
 						],
-						"noOrder": true,
+						"noOrder": false,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -1882,7 +1882,7 @@
 							"est-il",
 							"est-Marie"
 						],
-						"noOrder": true,
+						"noOrder": false,
 						"contrast": true,
 						"kinds": [
 							"similar",
@@ -2374,7 +2374,7 @@
 						"translation": "The film started ten minutes ago.",
 						"focus": "il y a",
 						"distractors": [
-							"depuis",
+							"pendant",
 							"dans"
 						],
 						"noOrder": true,

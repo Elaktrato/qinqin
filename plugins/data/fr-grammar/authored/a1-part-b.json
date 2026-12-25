@@ -18,7 +18,7 @@
 				],
 				"body": [
 					"The second big family of French verbs ends in -ir and conjugates like finir (to finish). Take off -ir and add -is, -is, -it in the singular: je finis, tu finis, il finit. In the plural, -iss- comes in before the endings -ons, -ez, -ent: nous finissons, vous finissez, ils finissent. Choisir (to choose), réussir (to succeed, to manage), réfléchir (to think, to reflect), grandir (to grow up), maigrir (to lose weight), remplir (to fill) and obéir à (to obey) all work the same way: je choisis, nous choisissons; ils réussissent.",
-					"Listen to the forms as well as reading them. The three singular forms sound the same, /fini/, because the final -s and -t are silent. The plural is where you hear the difference: ils finit and ils finissent are spelled differently, but only ils finissent /il finis/ has the /s/ sound at the end. This is a useful clue when you hear French: il choisit /il ʃwazi/ is one person, ils choisissent /il ʃwazis/ are several. The -iss- is never dropped: ils finent or nous choisons do not exist.",
+					"Listen to the forms as well as reading them. The three singular forms sound the same, /fini/, because the final -s and -t are silent. The plural is where you hear the difference: il finit and ils finissent are spelled differently, but only ils finissent /il finis/ has the /s/ sound at the end. This is a useful clue when you hear French: il choisit /il ʃwazi/ is one person, ils choisissent /il ʃwazis/ are several. The -iss- is never dropped: ils finent or nous choisons do not exist.",
 					"Be careful: not every verb in -ir belongs to this family. Dormir (to sleep), partir (to leave), sortir (to go out) and servir (to serve) lose the last consonant of the stem in the singular and have no -iss-: je dors, tu dors, il dort, nous dormons, vous dormez, ils dorment. They come in the next lesson. When you meet a new -ir verb, check the nous form in the dictionary: nous finissons tells you it follows finir.",
 					"English uses the progressive for actions in progress (we are thinking), but French has one present for both: Nous réfléchissons means we think or we are thinking. German speakers can rely on the same habit as in German, where wir denken covers both. Note obéir à, which takes à before the person: Les enfants obéissent à leurs parents. The contrast examples show the plural with -iss- (Les cours finissent à midi) and a verb that does not take it (Je ne dors pas bien)."
 				],
@@ -455,7 +455,7 @@
 							"voudrait",
 							"veux de"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": true,
 						"kinds": [
 							"similar",
@@ -489,7 +489,7 @@
 							"doit",
 							"devons"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -551,7 +551,7 @@
 						"distractors": [
 							"à les",
 							"au",
-							"à des"
+							"à le"
 						],
 						"noOrder": false,
 						"contrast": false,
@@ -567,7 +567,7 @@
 						"focus": "du",
 						"distractors": [
 							"de le",
-							"de la",
+							"de les",
 							"des"
 						],
 						"noOrder": false,
@@ -690,7 +690,7 @@
 					"French does not distinguish between in and to with places: one preposition covers both. J'habite à Paris (I live in Paris) and Je vais à Paris (I'm going to Paris) both use à. With cities, the rule is simple: à + the name, with no article: à Lyon, à Londres, à Berlin. With countries, the gender of the country decides. Most countries ending in -e are feminine and take en: en France, en Italie, en Espagne, en Allemagne, en Chine. Countries that start with a vowel take en whatever their gender: en Iran, en Irak.",
 					"Masculine countries take au: au Japon, au Canada, au Brésil, au Portugal, au Maroc. A few countries end in -e but are masculine and therefore take au: le Mexique, le Cambodge, le Mozambique: Ma cousine habite au Mexique. Plural countries take aux: aux États-Unis, aux Pays-Bas. For from, use de with cities and feminine countries (de Paris, de France, d'Italie), du with masculine countries (du Japon, du Canada) and des with plural ones (des États-Unis). Je viens d'Italie, il revient du Brésil.",
 					"Chez means at the home or the shop of a person: chez Paul (at Paul's), chez moi (at my place, at home), chez mes parents, chez le médecin (at the doctor's), chez le boulanger. It is used both for where you are and where you go: Ce soir, on dîne chez Paul; Je vais chez le coiffeur. German speakers can think of bei and zu together: bei mir, zu mir are both chez moi. Chez is followed by a person, never by a place: chez la boulangerie is wrong, say à la boulangerie.",
-					"English speakers often reach for dans (in) with towns and countries: dans Paris, dans France. Dans is used with a noun that has an article (dans la cuisine, dans le train), not with the name of a town or country. The contrast examples show the masculine countries: au Japon, and au Mexique in spite of its final -e."
+					"English speakers often reach for dans (in) with towns and countries: dans Paris, dans France. Dans is used with a noun that has an article (dans la cuisine, dans le train), not to say in or to a town or country; dans Paris means only inside the city, as in se promener dans Paris. The contrast examples show the masculine countries: au Japon, and au Mexique in spite of its final -e."
 				],
 				"examples": [
 					{
@@ -1471,7 +1471,7 @@
 							"au matin",
 							"en matin"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -1554,7 +1554,7 @@
 							"au samedi",
 							"à samedi"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -1588,7 +1588,7 @@
 							"une",
 							"première"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": true,
 						"kinds": [
 							"similar",
@@ -1974,7 +1974,7 @@
 							"reposez",
 							"vous reposer"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -2038,9 +2038,9 @@
 						"distractors": [
 							"Parles",
 							"Parlé",
-							"Parlons"
+							"Parlez"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": true,
 						"kinds": [
 							"similar",
@@ -2091,7 +2091,7 @@
 							"Vous asseyez-vous",
 							"Asseyez-se"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -2108,7 +2108,7 @@
 							"Te lève",
 							"Lèves-toi"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": true,
 						"kinds": [
 							"similar",
@@ -2142,7 +2142,7 @@
 							"Soyiez",
 							"Sois"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -2159,7 +2159,7 @@
 							"Vais-y",
 							"Va-s-y"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -2259,7 +2259,7 @@
 							"te",
 							"ton"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -2286,7 +2286,7 @@
 					{
 						"id": "a1-stressed-pronouns-6",
 						"text": "Lui, il est médecin.",
-						"translation": "He's a doctor.",
+						"translation": "As for him, he's a doctor.",
 						"focus": "Lui",
 						"distractors": [
 							"Il",
@@ -2409,7 +2409,7 @@
 						"distractors": [
 							"mes",
 							"met",
-							"parce que"
+							"mai"
 						],
 						"noOrder": false,
 						"contrast": false,
@@ -2442,7 +2442,7 @@
 						"focus": "donc",
 						"distractors": [
 							"dont",
-							"parce que",
+							"donne",
 							"donque"
 						],
 						"noOrder": false,
@@ -2475,7 +2475,7 @@
 						"translation": "Why are you learning French? Because I love France.",
 						"focus": "Parce que",
 						"distractors": [
-							"Pour que",
+							"Parce",
 							"Car",
 							"Donc"
 						],
@@ -2494,7 +2494,7 @@
 						"distractors": [
 							"lors",
 							"alor",
-							"parce que"
+							"donque"
 						],
 						"noOrder": false,
 						"contrast": false,

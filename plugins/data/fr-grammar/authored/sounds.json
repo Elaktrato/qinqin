@@ -13,7 +13,7 @@
 					"pronunciation"
 				],
 				"title": "The oral vowels: u and ou, closed é and open è, o and eu, and the mute e",
-				"summary": "French has more vowels than its five letters show: u /y/ is not ou /u/, é /e/ is not è /ɛ/, and o and eu each have a closed and an open sound. Every vowel is pure, with no glide, and the plain e is either a short /ə/ or not said at all.",
+				"summary": "French has more vowels than its five letters show: u /y/ is not ou /u/, é /e/ is not è /ɛ/, and o and eu each have a closed and an open sound. Every vowel is pure, with no glide, and the plain e at the end of a syllable is either a short /ə/ or not said at all.",
 				"pattern": [
 					"i /i/ lit, u /y/ tu, ou /u/ tout; é /e/ été; è, ê, ai /ɛ/ mère, tête, lait",
 					"o: closed /o/ (mot, eau, au, ô) or open /ɔ/ (porte); eu, œu: /ø/ (deux) or /œ/ (peur, sœur)",
@@ -21,8 +21,8 @@
 				],
 				"body": [
 					"French spelling uses groups of letters for single vowels, and the readings in this app give the standard pronunciation in IPA between slashes. /i/ is the ee of see, short and tense: lit (bed) /li/. /u/, written ou, is the oo of food: tout (all) /tu/. /y/, written u, has no English equivalent: say /i/ and round your lips as for /u/ without moving the tongue. It is the German ü of über, so German speakers have it already. Tu (you) /ty/ and tout /tu/, rue (street) /ʁy/ and roue (wheel) /ʁu/, dessus (on top) and dessous (underneath) are told apart by it alone, so it is worth the effort.",
-					"The e family is where spelling helps most. é is always closed /e/, close to German See said short: été (summer) /ete/, café /kafe/. è and ê are open /ɛ/, like the e of bed or German Bett: mère (mother) /mɛʁ/, tête (head) /tɛt/; so are ai and ei (lait /lɛ/, neige /nɛʒ/) and an e before a pronounced consonant in the same syllable (mer /mɛʁ/, sept /sɛt/). The endings -er and -ez are /e/ (parler, nez). In the south of France and among many younger speakers the two e sounds are mixed up at the end of words (j'ai and j'aimais); the readings keep the standard.",
-					"o is closed /o/, as in German so without any glide, when it ends a word or is written au, eau or ô: mot (word) /mo/, beau (beautiful) /bo/, chaud (hot) /ʃo/, côte /kot/. Before a pronounced consonant it is usually open /ɔ/, like British hot or German Sonne: porte (door) /pɔʁt/, robe /ʁɔb/. eu and œu work the same way: closed /ø/, the German ö of schön, at the end of a syllable (deux /dø/, bleu /blø/), open /œ/, as in German können, before a pronounced consonant (peur /pœʁ/, sœur /sœʁ/). The a of patte /pat/ is the front a of German Mann; dictionaries still write a back /ɑ/ in a few words such as pâte /pɑt/, but most speakers in France now say /a/ there too.",
+					"The e family is where spelling helps most. é is always closed /e/, close to German See said short: été (summer) /ete/, café /kafe/. è and ê are open /ɛ/, like the e of bed or German Bett: mère (mother) /mɛʁ/, tête (head) /tɛt/; so are ai and ei (lait /lɛ/, neige /nɛʒ/) and an e before a pronounced consonant in the same syllable (mer /mɛʁ/, sept /sɛt/). The infinitive ending -er and the ending -ez are /e/ (parler, nez). In the south of France and among many younger speakers the two e sounds are mixed up at the end of words (j'ai and j'aimais); the readings keep the standard.",
+					"o is closed /o/, as in German so without any glide, when it ends a word or is written au, eau or ô: mot (word) /mo/, beau (beautiful) /bo/, chaud (hot) /ʃo/, côte /kot/. Before a pronounced consonant it is usually open /ɔ/, like British hot or German Sonne: porte (door) /pɔʁt/, robe /ʁɔb/; before a /z/ sound it stays closed: rose /ʁoz/. eu and œu work the same way: closed /ø/, the German ö of schön, at the end of a syllable (deux /dø/, bleu /blø/), open /œ/, as in German können, before a pronounced consonant (peur /pœʁ/, sœur /sœʁ/), except before /z/: heureuse /œʁøz/. The a of patte /pat/ is the front a of German Mann; dictionaries still write a back /ɑ/ in a few words such as pâte /pɑt/, but most speakers in France now say /a/ there too.",
 					"The plain e without an accent is the mute e (e muet or e caduc). At the end of a word it is silent: table /tabl/, porte /pɔʁt/. Inside a word or in short words like le, je, de, ce it is a short, rounded /ə/, close to the /œ/ of peur: petit (small) /pəti/, le /lə/; in speech it often drops (the rhythm lesson shows when). English speakers have two habits to drop: the glide (beau is /bo/, not bow; café ends in a pure /e/, not in a y) and the weak uh in unstressed syllables, which French does not have: every vowel except the mute e stays clear."
 				],
 				"examples": [
@@ -87,7 +87,7 @@
 							"èté",
 							"ete"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -187,9 +187,9 @@
 					"pronunciation"
 				],
 				"title": "The four nasal vowels: an/en, in/ain/un, on",
-				"summary": "A vowel followed by n or m in the same syllable becomes nasal: the air goes through the nose and the n is not said. an and en are /ɑ̃/, on is /ɔ̃/, in, ain, ein and un are /ɛ̃/. Before a vowel or a second n or m there is no nasal: bon /bɔ̃/ but bonne /bɔn/.",
+				"summary": "A vowel followed by n or m in the same syllable becomes nasal: the air goes through the nose and the n is not said. an and en are /ɑ̃/, on is /ɔ̃/, in, ain and ein are /ɛ̃/, and un is /œ̃/ (now /ɛ̃/ for most). Before a vowel or a second n or m there is no nasal: bon /bɔ̃/ but bonne /bɔn/.",
 				"pattern": [
-					"an, am, en, em /ɑ̃/ (enfant); on, om /ɔ̃/ (bon); in, im, ain, ein, un /ɛ̃/ (vin, pain, plein, brun)",
+					"an, am, en, em /ɑ̃/ (enfant); on, om /ɔ̃/ (bon); in, im, ain, ein /ɛ̃/ (vin, pain, plein); un /œ̃/ (brun)",
 					"nasal only before a consonant or at the end: bon /bɔ̃/, but bonne /bɔn/, une /yn/, fine /fin/",
 					"m, not n, before p and b: chambre, impossible, nombre; un /œ̃/ is /ɛ̃/ for most speakers"
 				],
@@ -367,7 +367,7 @@
 				],
 				"body": [
 					"French writes many letters it does not say. A consonant at the end of a word is usually silent: petit (small) /pəti/, grand /ɡʁɑ̃/, trois (three) /tʁwa/, chez /ʃe/, nez /ne/, Paris /paʁi/, beaucoup /boku/. The plural -s and -x are silent, so in speech le livre and les livres differ only in the article: /lə livʁ/, /le livʁ/. The ending -ent of verbs in the third person plural is silent as well: ils parlent (they speak) sounds exactly like il parle, /il paʁl/. Learners who say the -ent are understood but sound foreign at once; the -ent of nouns and adverbs (le vent, souvent) is a nasal /ɑ̃/ and is not affected.",
-					"The main exceptions are the four letters of the English word careful: c, r, f and l are usually said at the end of a word. Sac (bag) /sak/, avec /avɛk/, mer (sea) /mɛʁ/, pour /puʁ/, neuf (nine, new) /nœf/, chef /ʃɛf/, sel (salt) /sɛl/, il /il/. The r rule has one big exception: the infinitive ending -er and nouns and adjectives in -er and -ier are /e/: parler (to speak) /paʁle/, premier /pʁəmje/, boulanger. A few words keep a silent CaReFuL letter (blanc /blɑ̃/, clef /kle/, gentil /ʒɑ̃ti/), and a few others say a consonant that should be silent (bus /bys/, ouest, sept /sɛt/, os). Learn those with the word.",
+					"The main exceptions are the four letters of the English word careful: c, r, f and l are usually said at the end of a word. Sac (bag) /sak/, avec /avɛk/, mer (sea) /mɛʁ/, pour /puʁ/, neuf (nine, new) /nœf/, chef /ʃɛf/, sel (salt) /sɛl/, il /il/. The r rule has one big exception: the infinitive ending -er and most nouns and adjectives in -ier and -er are /e/: parler (to speak) /paʁle/, premier /pʁəmje/, boulanger; a few short words keep /ɛʁ/: mer, fer, hiver, cher, fier. A few words keep a silent CaReFuL letter (blanc /blɑ̃/, clef /kle/, gentil /ʒɑ̃ti/), and a few others say a consonant that should be silent (bus /bys/, ouest, sept /sɛt/, os). Learn those with the word.",
 					"A final e without an accent is not said either, but it changes what comes before: the consonant in front of it is now heard. Petit /pəti/ becomes petite /pətit/, grand /ɡʁɑ̃/ becomes grande /ɡʁɑ̃d/, vert /vɛʁ/ becomes verte /vɛʁt/. This is how most adjectives show the feminine in speech, and it is how you hear the difference between il sort /il sɔʁ/ and ils sortent /il sɔʁt/. German speakers should not add a final schwa as in Tante: petite ends on the /t/. Two silent letters are worth noting at the start: h is never said (l'homme /lɔm/), and the p of sept and the g of vingt are silent (/sɛt/, /vɛ̃/). A silent final consonant may come back in a liaison before a vowel; that is another lesson."
 				],
 				"examples": [
@@ -779,7 +779,7 @@
 							"commencons",
 							"commenssons"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -889,7 +889,7 @@
 					"French has five marks, and none of them shows stress. The acute accent appears only on e, and é is always closed /e/: été (summer) /ete/, café, répéter. The grave accent on e gives open /ɛ/: mère /mɛʁ/, père /pɛʁ/, très /tʁɛ/; it is the accent of an e before a consonant plus mute e (mère, achète). The circumflex on e also gives /ɛ/: fête /fɛt/, tête, forêt. An e with no accent follows the vowel lesson: mute /ə/ or silent at the end of a syllable, /ɛ/ or /e/ before a consonant in the same syllable.",
 					"On a, i, o and u the marks change little or nothing in sound, but they are not optional: a word without its accent is misspelt, and some pairs differ only by it. a (has) and à (to, at), ou (or) and où (where), la (the) and là (there), du (some) and dû (owed), sur (on) and sûr (sure) sound the same and are told apart in writing alone. The grave accent appears on a and u only in such words (à, là, déjà, où). The circumflex often marks an s that has disappeared, still seen in English and German: fête (feast, Fest), forêt (forest, Forst), hôpital, île (isle). It makes ô a closed /o/ (côte /kot/, hôtel) and, in the dictionary, â a back /ɑ/ (pâte /pɑt/), a difference most speakers no longer make.",
 					"The diaeresis, written over the second of two vowels, says that they are pronounced separately: Noël /nɔɛl/, maïs (maize) /mais/ against mais (but) /mɛ/, naïf. The cedilla on c (ç) keeps it /s/ before a, o and u: ça, français, leçon. Accents are kept on capitals in careful writing: À bientôt, État, Égypte; leaving them off is common on old keyboards but is not the standard. German speakers who know the umlaut should remember that ë and ï never change the vowel itself, only split it from the one before.",
-					"When you learn a word, learn its accents with it, as French children do. The most useful rule of thumb: an e at the end of a word that you hear as /e/ is written é (or -er, -ez), and an e you hear as /ɛ/ before a final silent e is written è (mère, problème). Words with ê are best learned one by one."
+					"When you learn a word, learn its accents with it, as French children do. The most useful rule of thumb: an e at the end of a word that you hear as /e/ is written é (or -er, -ez), and an e you hear as /ɛ/ before a final silent e is written è (mère, problème), unless the consonant is doubled (belle, terre). Words with ê are best learned one by one."
 				],
 				"examples": [
 					{
@@ -1062,7 +1062,7 @@
 				"body": [
 					"A silent final consonant can come back to life before a vowel. In liaison it is said and joined to the next word, as if it began that word: les amis (the friends) is /lez‿ami/, said le-za-mi. The readings mark it with ‿. The letters s, x and z are said /z/ (deux‿enfants /døz‿ɑ̃fɑ̃/), t and d are said /t/ (petit‿hôtel /pətit‿otɛl/, grand‿homme /ɡʁɑ̃t‿ɔm/), n is said /n/ with the vowel still nasal (un‿ami /œ̃n‿ami/, mon‿enfant), and f is /v/ in neuf‿ans /nœv‿ɑ̃/ and neuf‿heures. A liaison also works as grammar: ils‿ont (they have) /ilz‿ɔ̃/ is told apart from ils sont (they are) /il sɔ̃/ by the /z/ alone.",
 					"Liaison is required inside tight groups: after a determiner (les, des, un, mon, ces, deux, trois: les‿enfants, mes‿amis), between a pronoun and its verb and the other way round (nous‿avons, vous‿êtes, ils‿arrivent, ont-ils, allez-y), after an adjective before its noun (petit‿enfant, grand‿arbre), after short adverbs and prepositions (très‿utile, chez‿elle, dans‿un, en‿été), and in set phrases (tout‿à fait, de temps‿en temps, les États-Unis). Missing one of these sounds wrong to a French ear.",
-					"Liaison is forbidden after et (grand et intelligent, never with t), after a singular noun (un enfant intelligent has no liaison between enfant and intelligent), after a proper name, and before the so-called aspirate h of words such as héros, haricot, huit and hors: les haricots /le aʁiko/, les héros /le eʁo/. That h is not said either, but it blocks liaison and elision, and dictionaries mark it. Before oui, onze and words with an initial y glide there is no liaison: les onze joueurs.",
+					"Liaison is forbidden after et (grand et intelligent, never with t), after a singular noun (un enfant intelligent has no liaison between enfant and intelligent), after a proper name, and before the so-called aspirate h of words such as héros, haricot, huit and hors: les haricots /le aʁiko/, les héros /le eʁo/. That h is not said either, but it blocks liaison and elision, and dictionaries mark it. Before oui, onze and a few words starting with y there is no liaison: les onze joueurs, les yaourts; but les‿yeux /lez‿jø/.",
 					"Everything else is optional, and here register decides. After est, sont, avoir and être forms, after pas, plural nouns and longer words, careful speech and reading aloud make more liaisons (ils sont‿arrivés, pas‿encore), everyday speech fewer. A learner who makes all the required ones and few of the optional ones sounds natural. German speakers, who start a vowel with a small catch in the throat (der Abend), should drop it in French and let the consonant run straight into the vowel."
 				],
 				"examples": [
@@ -1236,7 +1236,7 @@
 				"body": [
 					"French avoids two vowels meeting across a short word. The words le, la, je, me, te, se, de, ne, que and ce lose their vowel before a word beginning with a vowel or a mute h, and the apostrophe shows it: l'ami /lami/, l'école /lekɔl/, l'homme, j'aime /ʒɛm/, j'habite, il m'appelle, d'eau, je n'ai pas, qu'il, c'est. Unlike English contractions, this is not optional or informal: la école or je aime are simply wrong, in speech and in writing. The two words are said as one, with no break: l'ami is two syllables, la-mi.",
 					"The same goes for lorsque, puisque (lorsqu'il, puisqu'on) and jusque (jusqu'à). Si (if) is special: it elides only before il and ils, so s'il vous plaît, s'ils viennent, but si elle vient, si on part. Presque and quelque elide only in a few fixed words (presqu'île, quelqu'un). The pronoun tu is written in full (tu as, tu es), though in relaxed speech it is often said t'as, t'es; that spelling belongs to informal texts only.",
-					"Two kinds of word block elision. Words with an aspirate h, which is silent but behaves like a consonant, keep the full article: le héros /lə eʁo/, la Hollande, le haricot, le huit. Dictionaries mark them, often with an asterisk or an apostrophe before the h; the common ones are worth learning as you meet them. Words starting with a glide or with oui and onze keep it too: le yaourt, le oui, le onze. Note that the pronouns le and la after a verb in the imperative do not elide (prends-le avec toi).",
+					"Two kinds of word block elision. Words with an aspirate h, which is silent but behaves like a consonant, keep the full article: le héros /lə eʁo/, la Hollande, le haricot, le huit. Dictionaries mark them, often with an asterisk or an apostrophe before the h; the common ones are worth learning as you meet them. A few words starting with y, and oui and onze, keep it too: le yaourt, le oui, le onze. Note that the pronouns le and la after a verb in the imperative do not elide (fais-le entrer).",
 					"German speakers know elision only from casual speech (hab ich, gibt's); in French it is grammar, so the checks are easy: whenever le, la, je, de, ne or que stands before a vowel, it must be l', j', d', n', qu'. One more point for English speakers: the apostrophe never marks a possessive in French, the friend's house is la maison de l'ami."
 				],
 				"examples": [
@@ -1301,7 +1301,7 @@
 							"si il",
 							"sil"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": true,
 						"kinds": [
 							"similar",
@@ -1423,7 +1423,7 @@
 							"arive",
 							"arrivent"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -1440,7 +1440,7 @@
 							"samdi",
 							"samedie"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": true,
 						"kinds": [
 							"similar",
