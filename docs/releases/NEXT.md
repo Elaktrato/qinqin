@@ -457,6 +457,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Fixes
 
+- **AI features show only when you have an AI key.** The AI buttons, panels and drills (journal review, ideas and
+  *Talk it through*, follow-up questions, AI examples and sentence translations, the comprehension check, stories from
+  your words, the translation drill, the exam tutor, the weekly coach's note, AI photo and PDF reading, automatic
+  subtitles, the AI voice and **Check if it was understood**) are left out until you have a key: your own, or one
+  your administrator provides. They no longer show with a "set up a key in Settings → AI" hint; Settings → AI, where a
+  key is added, is always there, and what the AI made before stays.
+
 - **Copy text in the Reader on a phone.** Selecting text with a finger opened the lookup straight away, which took
   the selection away, so nothing could be copied. A finger selection now stays selected, with a bar at the foot of the
   screen: **Look up**, **Copy**, and in a book **Highlight** and **Listen**. Tapping a word still looks it up at once.

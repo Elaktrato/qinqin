@@ -4,7 +4,7 @@ The **Journal** (`/journal`, the journal icon in the top bar or the phone menu) 
 
 The AI features (a review with corrections in the margin, topic ideas, a [conversation partner](#conversation-partner), turning a photo of a page into an entry, the **Was it understood?** check of a speaking take, [AI example sentences](Searching-and-entries#ai-examples) on a dictionary entry, and the translation of a sentence you saved, **Translate with AI**, #184) are optional. They use **your own API key** for a provider you choose, or the key your administrator provides ([AI from your server](#ai-from-your-server)); qinqin ships no key and sends nothing to any provider on its own. Reading a photo **offline** needs no AI at all.
 
-If you would rather not use AI at all, switch off **AI features** in [Settings → Features](Settings-tour#features) (Setup asks too, as **Use AI features**). Every AI button and page is then hidden and photos and scanned PDFs are read offline; corrections and sentences the AI made before stay.
+If you would rather not use AI at all, switch off **AI features** in [Settings → Features](Settings-tour#features) (Setup asks too, as **Use AI features**). Every AI button and page is then hidden and photos and scanned PDFs are read offline; corrections and sentences the AI made before stay. The same happens while you have no AI key (your own, or one your server provides): the AI features show once a key is added in [Settings → AI](#setting-up-a-provider), with no hint pointing there before.
 
 > **Status.** The AI provider integrations are covered by tests against fake providers. They have **not yet been tested with real keys** by the project owner. Some provider details are marked unverified in the code (see "Provider notes" below). Expect rough edges until a real key has been tried.
 
@@ -22,7 +22,7 @@ Journal entries count for the [heatmap](Stats-and-heatmap), [daily goals](Daily-
 
 ## Review
 
-**Review** sends the entry to your active provider and comes back with corrections and an overall review ("Reviewing… (this can take a minute)"). The button explains when it cannot run: "Write something first", "Add an API key in Settings → AI", or "Shorten the entry to 5,000 characters to review it".
+**Review** sends the entry to your active provider and comes back with corrections and an overall review ("Reviewing… (this can take a minute)"). The button explains when it cannot run: "Write something first" or "Shorten the entry to 5,000 characters to review it". Without an AI key there is no Review button (nor ideas or *Talk it through*); a conversation started before stays readable and can be saved, with no message field.
 
 A correction is a **mistake** (something wrong) or a **suggestion** (correct, but it could be more natural), in a category: Grammar, Spelling, Word choice, Style or Other. Mistakes get a wavy underline in the theme's mistake colour, suggestions a dotted one in the suggestion colour; the open correction is tinted and expands in the margin with the category, what you wrote struck through, the fix in green and why. The margin counts them ("3 mistakes", "2 suggestions"); a correction the AI gave for words it could not find in your text is listed under "Not placed in the text". Reviews made before the mistake/suggestion distinction existed show every correction as a mistake. On a phone, tapping a correction opens it in the same bottom sheet as the reader's lookup; swipe or use the arrow keys for the next one.
 
@@ -115,7 +115,7 @@ Only when you press an AI button, and only to the active provider: the entry tex
 ## AI voices
 
 An optional voice for words and sentences that have no recording, made by your own provider with your own key, or with your server's key ([AI from your server](#ai-from-your-server)) (**off
-by default**). Switch it on per workspace in Settings → Sound and speaking → **AI voice**, choose the provider (OpenAI
+by default**). Switch it on per workspace in Settings → Sound and speaking → **AI voice** (shown when you have an AI key and one of your providers has voices), choose the provider (OpenAI
 or Google Gemini, when you hold a working key for one; the active provider of the journal can be another), the voice,
 the model and the speed, and **Listen** to a sample. It then speaks every play button without a recording, listening
 and dictation cards, course lessons and read aloud in the reader; a recording from an audio pack always plays first,

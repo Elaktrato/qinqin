@@ -228,7 +228,8 @@ Japanese teachers, not yet by a person.
 ## Translation (Chinese, Japanese, German, Russian and Portuguese)
 
 **Translation** (#307) asks you to translate a sentence into the language you study and has your own AI check it
-(Settings → AI; the [journal's](Journal-and-AI) explanation language and guidance apply). The **Translation** row on the Practice page opens
+(Settings → AI; the [journal's](Journal-and-AI) explanation language and guidance apply). Without an AI key the drill is
+left out of Practice, the drill settings, the mistake notebook and the study page; the exercises made before stay readable. The **Translation** row on the Practice page opens
 the exercise page, **Translate a sentence**:
 
 - Under **Sentences from**, choose a sentence from three sources: **Tatoeba sentences** (English translations of the Tatoeba example
