@@ -1,0 +1,72 @@
+{
+	"doc": "Which installed sayings a list and an entry page get (README 'The list', 'An entry's sayings'). packs are installed in order; each case names the texts expected, in order, and for a list the total and the per-kind counts. Go: server/internal/sayings/store_test.go.",
+	"packs": [
+		{
+			"id": "zh-sayings",
+			"language": "zh",
+			"sayings": [
+				{ "text": "画蛇添足", "variants": ["畫蛇添足"], "reading": "huàshétiānzú", "kind": "chengyu", "meanings": ["to gild the lily"] },
+				{ "text": "画龙点睛", "reading": "huàlóngdiǎnjīng", "kind": "chengyu", "meanings": ["to add the finishing touch"] },
+				{ "text": "百闻不如一见", "kind": "proverb", "meanings": ["seeing is believing"] }
+			]
+		},
+		{
+			"id": "de-sayings",
+			"language": "de",
+			"sayings": [
+				{ "text": "jemanden am Arsch lecken", "kind": "idiom", "meanings": ["to go to hell"], "rude": true },
+				{ "text": "das Kind mit dem Bade ausschütten", "kind": "idiom", "literal": "to pour out the child with the bath", "meanings": ["to throw the baby out with the bathwater"] },
+				{ "text": "Ende gut, alles gut", "kind": "proverb", "meanings": ["all's well that ends well"] },
+				{ "text": "nicht die Bohne", "kind": "idiom", "meanings": ["not at all"] }
+			]
+		},
+		{
+			"id": "ja-sayings",
+			"language": "ja",
+			"sayings": [
+				{ "text": "猿も木から落ちる", "reading": "さるもきからおちる", "kind": "proverb", "meanings": ["even experts make mistakes"] },
+				{ "text": "一石二鳥", "reading": "いっせきにちょう", "kind": "yojijukugo", "meanings": ["killing two birds with one stone"] }
+			]
+		},
+		{
+			"id": "ko-sayings",
+			"language": "ko",
+			"sayings": [
+				{ "text": "말이 씨가 된다", "kind": "proverb", "meanings": ["words can come true"] },
+				{ "text": "가는 말이 고와야 오는 말이 곱다", "kind": "proverb", "meanings": ["what goes around comes around"] }
+			]
+		}
+	],
+	"lists": [
+		{ "name": "a language's sayings, the rude last", "language": "de", "texts": ["das Kind mit dem Bade ausschütten", "Ende gut, alles gut", "nicht die Bohne", "jemanden am Arsch lecken"], "total": 4, "kinds": { "idiom": 3, "proverb": 1 } },
+		{ "name": "a region subtag is the language", "language": "zh-Hans", "texts": ["画蛇添足", "画龙点睛", "百闻不如一见"], "total": 3, "kinds": { "chengyu": 2, "proverb": 1 } },
+		{ "name": "one kind; the counts are of every kind", "language": "zh", "kind": "proverb", "texts": ["百闻不如一见"], "total": 1, "kinds": { "chengyu": 2, "proverb": 1 } },
+		{ "name": "a search in the meanings, case folded", "language": "de", "q": "BABY", "texts": ["das Kind mit dem Bade ausschütten"], "total": 1, "kinds": { "idiom": 1 } },
+		{ "name": "a search in the literal meaning", "language": "de", "q": "child", "texts": ["das Kind mit dem Bade ausschütten"], "total": 1, "kinds": { "idiom": 1 } },
+		{ "name": "a search in the reading", "language": "zh", "q": "huàlóng", "texts": ["画龙点睛"], "total": 1, "kinds": { "chengyu": 1 } },
+		{ "name": "a reading typed without tone marks", "language": "zh", "q": "hualong", "texts": ["画龙点睛"], "total": 1, "kinds": { "chengyu": 1 } },
+		{ "name": "a reading typed in syllables, without tone marks", "language": "zh", "q": "Hua She", "texts": ["画蛇添足"], "total": 1, "kinds": { "chengyu": 1 } },
+		{ "name": "only a reading matches without its spaces", "language": "de", "q": "Ki nd", "texts": [], "total": 0, "kinds": {} },
+		{ "name": "a word typed without its umlaut", "language": "de", "q": "ausschutten", "texts": ["das Kind mit dem Bade ausschütten"], "total": 1, "kinds": { "idiom": 1 } },
+		{ "name": "kana keep their voicing marks (ぎ is not き)", "language": "ja", "q": "ぎから", "texts": [], "total": 0, "kinds": {} },
+		{ "name": "a search in a variant", "language": "zh", "q": "畫蛇", "texts": ["画蛇添足"], "total": 1, "kinds": { "chengyu": 1 } },
+		{ "name": "a page", "language": "de", "offset": 1, "limit": 2, "texts": ["Ende gut, alles gut", "nicht die Bohne"], "total": 4, "kinds": { "idiom": 3, "proverb": 1 } },
+		{ "name": "no pack of the language", "language": "lt", "texts": [], "total": 0, "kinds": {} }
+	],
+	"containing": [
+		{ "name": "a character of a Chinese saying", "language": "zh", "word": "画", "texts": ["画蛇添足", "画龙点睛"] },
+		{ "name": "a word of Chinese characters", "language": "zh", "word": "不如", "texts": ["百闻不如一见"] },
+		{ "name": "a traditional spelling finds the variant", "language": "zh", "word": "畫", "texts": ["画蛇添足"] },
+		{ "name": "the saying itself is left out", "language": "zh", "word": "画蛇添足", "texts": [] },
+		{ "name": "a whole word, case folded", "language": "de", "word": "Kind", "texts": ["das Kind mit dem Bade ausschütten"] },
+		{ "name": "not part of a word", "language": "de", "word": "Kin", "texts": [] },
+		{ "name": "a word before a comma", "language": "de", "word": "gut", "texts": ["Ende gut, alles gut"] },
+		{ "name": "the rude last", "language": "de", "word": "am", "texts": ["jemanden am Arsch lecken"] },
+		{ "name": "another language's word", "language": "de", "word": "画", "texts": [] },
+		{ "name": "a kanji of a Japanese saying", "language": "ja", "word": "猿", "texts": ["猿も木から落ちる"] },
+		{ "name": "a Japanese word with kanji and kana", "language": "ja", "word": "落ちる", "texts": ["猿も木から落ちる"] },
+		{ "name": "a kana-only Japanese word finds none", "language": "ja", "word": "も", "texts": [] },
+		{ "name": "a Korean word with a particle on it", "language": "ko", "word": "말", "texts": ["말이 씨가 된다", "가는 말이 고와야 오는 말이 곱다"] },
+		{ "name": "a Korean word starts a word, it is not inside one", "language": "ko", "word": "이", "texts": [] }
+	]
+}

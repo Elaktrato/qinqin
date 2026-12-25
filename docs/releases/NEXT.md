@@ -70,6 +70,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   with the American IPA beside the British one, English definitions, German and Croatian meanings, and a form index
   that leads *went* to *go*. Built from English and German Wiktionary (CC BY-SA 4.0); install them under Server admin →
   Packs.
+- **Sayings and idioms.** A new page under the dictionary search lists the sayings of the language you study: Chinese
+  chengyu, Japanese yojijukugo, proverbs and idioms (about 7,000 Chinese and English ones, 3,400 Spanish, 1,200 German,
+  Japanese and Portuguese, fewer for Russian, Korean, Malay and Lithuanian), each with its reading, what it says word
+  for word, what it means, examples and where it comes from, searchable and ready to add to a deck. Entry pages show
+  the sayings that use the word. From English Wiktionary (CC BY-SA 4.0); run `qinqin seed` once after the update to
+  install the saying packs.
 - **English word frequency and example sentences.** The pack `en-frequency` (from FrequencyWords, CC BY-SA 4.0) ranks
   English words for the new-card order and the Top 500/1000/2000 starter decks, which leave out words of North
   America only; Tatoeba's English sentences with German or Croatian translations (CC BY 2.0 FR) come as

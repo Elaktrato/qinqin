@@ -102,6 +102,12 @@ func familiesPack(t *testing.T) pack.Pack {
 		map[string]string{"families.tsv": "panadero\tpan\npanadería\tpan\n"})
 }
 
+func sayingsPack(t *testing.T) pack.Pack {
+	return buildPack(t, "sayings", "es-sayings", "Sayings", "CC BY-SA 4.0", "sayings-jsonl",
+		map[string]string{"sayings.jsonl": `{"text":"meter la pata","kind":"idiom","meanings":["to mess up"]}` + "\n" +
+			`{"text":"no hay mal que por bien no venga","kind":"proverb","meanings":["every cloud has a silver lining"]}` + "\n"})
+}
+
 func dictPack(t *testing.T) pack.Pack {
 	return buildPack(t, "dictionary", "es-test", "Zeta dictionary", "CC0-1.0", "json", map[string]string{"dictionary.json": esDict})
 }

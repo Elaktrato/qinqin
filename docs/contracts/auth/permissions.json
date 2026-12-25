@@ -1120,6 +1120,12 @@
 			"owner": "server"
 		},
 		{
+			"pattern": "GET /api/entries/{id}/sayings",
+			"access": "user",
+			"token": null,
+			"owner": "server"
+		},
+		{
 			"pattern": "GET /api/entries/{id}/shared-notes",
 			"access": "user",
 			"token": null,
@@ -1781,6 +1787,18 @@
 			"access": "user",
 			"token": null,
 			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/saying-packs",
+			"access": "public",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/sayings",
+			"access": "user",
+			"token": null,
+			"owner": "server"
 		},
 		{
 			"pattern": "GET /api/schemes",

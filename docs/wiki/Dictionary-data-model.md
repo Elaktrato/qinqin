@@ -58,7 +58,11 @@ dictionary rebuild:
   is made from, with their match keys (lower case, ё as е). The server walks them per entry
   (`docs/contracts/families/`).
 
-Origins, historical forms and word families build no data package: the server answers their routes.
+- **Sayings** (`saying_packs`, `sayings`, migration 153): one row per saying of a pack with its spellings, reading,
+  kind, literal meaning, meanings and examples, and the words and text a search matches. The server lists and searches
+  them (`docs/contracts/sayings/`).
+
+Origins, historical forms, word families and sayings build no data package: the server answers their routes.
 
 ## Importers
 

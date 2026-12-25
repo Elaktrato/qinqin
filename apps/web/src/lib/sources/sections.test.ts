@@ -43,6 +43,7 @@ import {
 	glyphFormsSection,
 	pitchSection,
 	familiesSection,
+	sayingsSection,
 	packTable,
 	featureCredits,
 	sentencePackSources,
@@ -756,6 +757,29 @@ describe('familiesSection', () => {
 			['German word families (Wiktionary)', 'de', '2026-12-24', 'CC BY-SA 4.0', 'English Wiktionary contributors']
 		]);
 		expect(s.table.notes[0].id).toBe('note-families-0');
+	});
+});
+
+describe('sayingsSection', () => {
+	const pack = {
+		packId: 'zh-sayings',
+		name: 'Chinese sayings and idioms (Wiktionary)',
+		version: '2026-12-25',
+		language: 'zh',
+		license: 'CC BY-SA 4.0',
+		attribution: 'English Wiktionary contributors',
+		notice: 'Chengyu and proverbs from [English Wiktionary](https://en.wiktionary.org).'
+	};
+	it('is hidden without packs and without an error, and shown on an error', () => {
+		expect(sayingsSection([], '').show).toBe(false);
+		expect(sayingsSection([], 'Could not load.').show).toBe(true);
+	});
+	it("shows each pack's credits and its notice", () => {
+		const s = sayingsSection([pack], '');
+		expect(s.table.rows.map((r) => [r.name, r.language, r.license])).toEqual([
+			['Chinese sayings and idioms (Wiktionary)', 'zh', 'CC BY-SA 4.0']
+		]);
+		expect(s.table.notes[0].id).toBe('note-sayings-0');
 	});
 });
 

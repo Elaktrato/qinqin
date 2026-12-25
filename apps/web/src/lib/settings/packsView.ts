@@ -49,7 +49,8 @@ export const PACK_TYPE_LABELS: Readonly<Record<PackType, string>> = labelRecord(
 	decks: 'packs.type.decks',
 	exam: 'packs.type.exam',
 	families: 'packs.type.families',
-	phrasebook: 'packs.type.phrasebook'
+	phrasebook: 'packs.type.phrasebook',
+	sayings: 'packs.type.sayings'
 });
 
 // The server's list order (docs/contracts/packages/pack-types.json).
@@ -75,7 +76,8 @@ const TYPE_ORDER: PackType[] = [
 	'decks',
 	'exam',
 	'families',
-	'phrasebook'
+	'phrasebook',
+	'sayings'
 ];
 
 /** packLanguages is the languages a listed pack covers: a strokes pack's list, else its one language. */
@@ -195,7 +197,8 @@ const UNINSTALL: Record<PackType, MessageKey> = {
 	decks: 'packs.uninstall.decks',
 	exam: 'packs.uninstall.exam',
 	families: 'packs.uninstall.families',
-	phrasebook: 'packs.uninstall.phrasebook'
+	phrasebook: 'packs.uninstall.phrasebook',
+	sayings: 'packs.uninstall.sayings'
 };
 
 /** uninstallWarning says what an uninstall removes and what stays. */

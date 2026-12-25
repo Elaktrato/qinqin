@@ -81,6 +81,11 @@ const (
 	// (phrasebook.json, docs/contracts/phrasebooks/). It builds no data
 	// package: the app reads the whole phrasebook and keeps it offline.
 	TypePhrasebook = "phrasebook"
+
+	// TypeSayings is a saying pack: a language's sayings and idioms with
+	// their meanings (sayings.jsonl, docs/contracts/sayings/). It builds no
+	// data package: the server lists them when they are asked for.
+	TypeSayings = "sayings"
 )
 
 // LexiconPackage is the data package type built from the dictionaries: one
@@ -180,6 +185,7 @@ var All = []Descriptor{
 	{Type: TypeExam, Registry: "exam_packs", Languages: One, Uploadable: true, Format: FormatExamJSON},
 	{Type: TypeFamilies, Registry: "family_packs", Languages: One, Uploadable: true, Format: FormatFamiliesTSV},
 	{Type: TypePhrasebook, Registry: "phrasebook_packs", Languages: One, Uploadable: true, Format: FormatPhrasebookJSON},
+	{Type: TypeSayings, Registry: "saying_packs", Languages: One, Uploadable: true, Format: FormatSayingsJSONL},
 }
 
 // NotLocal is the condition, after a WHERE, that leaves the type's local

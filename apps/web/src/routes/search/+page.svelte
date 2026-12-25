@@ -642,6 +642,7 @@
 				<nav class="more-ways" aria-label={t('search.moreWays')}>
 					{#if usesHan(lang)}<a href="/search/parts">{t('search.byParts')}</a>{/if}
 					<a href="/lookups">{t('search.lookupsLink')}</a>
+					<a href="/sayings">{t('search.sayingsLink')}</a>
 					<a href={filterHrefOf({ ...filters, kind: 'notes' })}>{t('search.ownLink')}</a>
 				</nav>
 			{/if}
