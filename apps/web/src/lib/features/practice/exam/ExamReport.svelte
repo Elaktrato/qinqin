@@ -460,7 +460,7 @@
 						{#if openQ[m.q.id] || paper}
 							{@const why = explanationOf(m.q, installed.get(m.q.id), getLanguage())}
 							<div class="detail">
-								{#if m.item.texts.length > 0 && (m.item.type === 'text-grammar' || m.item.type === 'cloze' || m.item.type === 'passage-sentences' || m.q.stem.trim() === '')}
+								{#if m.item.texts.length > 0 && (m.item.type === 'text-grammar' || m.item.type === 'cloze' || m.item.type === 'cloze-long' || m.item.type === 'passage-sentences' || m.q.stem.trim() === '')}
 									<ExamPassage texts={m.item.texts} {lang} />
 								{/if}
 								{#if m.q.stem.trim()}<ExamStem

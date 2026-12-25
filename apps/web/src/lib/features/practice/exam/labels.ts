@@ -4,6 +4,7 @@
 import { t, type MessageKey } from '#lib/i18n/index.ts';
 import type { Scoring, Section } from './pack';
 import type { ExamMode } from './exam';
+import type { ExamScore } from './report';
 
 const SECTION_KEYS: Readonly<Record<Section, MessageKey>> = {
 	vocab: 'practice.exam.section.vocab',
@@ -69,6 +70,14 @@ export function choiceMark(i: number, style: MarkStyle): string {
 	// ① is U+2460; the circled numbers run on to ⑳.
 	if (style === 'circled' && i < 20) return String.fromCharCode(0x2460 + i);
 	return String(i + 1);
+}
+
+/** A report's score in a list: "52 / 120 · likely pass", or for TOPIK "75 / 100 · level 2". */
+export function scoreValue(s: ExamScore): string {
+	const score = { score: s.total, max: s.max };
+	if (s.scoring === 'topik' && s.topikLevel !== null)
+		return t('practice.exam.score.valueLevel', { ...score, level: s.topikLevel });
+	return t(s.passed && s.scoring !== 'topik' ? 'practice.exam.score.valuePass' : 'practice.exam.score.value', score);
 }
 
 /** "N1 full exam", "N1 short exam", "N1 reading". */

@@ -322,7 +322,8 @@ paper weights its questions 2 to 4 points). The level marks are the real ones sc
 up: TOPIK I (listening and reading, 200 points) level 1 from 80 → 40, level 2 from 140 → 70; TOPIK II (listening,
 writing and reading, 300 points) level 3 from 120 → 40, 4 from 150 → 50, 5 from 190 → 64, 6 from 230 → 77. A pack of
 level `topik1` uses the TOPIK I marks, any other level the TOPIK II ones. Under the lowest mark the exam reaches no
-level. A TOPIK paper marks its choices ①–④, as the real one does. The score is an estimate.
+level, and every exam counts as whole (its one section taken alone is the full exam again). A TOPIK paper marks its
+choices ①–④, as the real one does. The score is an estimate.
 
 ## The tutor's note
 
