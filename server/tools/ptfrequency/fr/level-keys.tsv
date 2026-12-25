@@ -1,2 +1,36 @@
 # The word a level list means by a written form several words of fr-words share (#: form, entry key, reason;
 # tab-separated). Without a line the server takes the dictionary's first word of the form, which can be a rare sense.
+la	la|determiner	the article, not the pronoun or the note
+pas	pas|adverb	the negation, not the step
+mal	mal|adverb	badly, the A1 adverb
+son	son|determiner	the possessive, not the sound
+devoir	devoir|verb	the verb (must), not the duty
+toucher	toucher|verb	the verb, not the sense of touch
+devenir	devenir|verb	the verb, not the future
+conseiller	conseiller|verb	placed with the verbs
+chocolat	chocolat|noun	the food, not the colour
+menu	menu|noun	the menu, not the adjective (slender)
+journal	journal|noun	the newspaper, not the adjective
+roman	roman|noun	the novel, not the adjective (Romance)
+vidéo	vidéo|noun	the video
+chanteur	chanteur|noun	the singer
+vendeur	vendeur|noun	the shop assistant
+chemisier	chemisier|noun	the blouse
+cerise	cerise|noun	the cherry, not the colour
+sujet	sujet|noun	the subject, not the adjective
+fiancé	fiancé|noun	the fiancé
+voisin	voisin|noun	the neighbour
+policier	policier|noun	the police officer
+vert	vert|adjective	the colour adjective
+marron	marron|adjective	the colour adjective (brown)
+orange	orange|adjective	placed with the colours
+rose	rose|adjective	placed with the colours (pink)
+violet	violet|adjective	the colour adjective
+bête	bête|adjective	placed with the adjectives (stupid)
+est	est|noun	the east
+facteur	facteur|noun|2	the postman, not the factor
+plante	plante|noun|2	the plant, not the sole of the foot
+mail	mail|noun|2	the email, not the maul
+crêpe	crêpe|noun|2	the pancake, not the fabric
+chef	chef|noun|2	the boss or chef, not the literary head
+tour	tour|noun|2	the turn or trip, placed with leisure

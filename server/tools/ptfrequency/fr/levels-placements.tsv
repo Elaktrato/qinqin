@@ -589,6 +589,18 @@ tennis	A1	leisure
 répéter	A1	school
 épeler	A1	school
 devoirs	A1	school
+du	A1	function-words
+des	A1	function-words
+au	A1	function-words
+aux	A1	function-words
+excusez-moi	A1	greetings
+excuse-moi	A1	greetings
+à pied	A1	transport
+en haut	A1	function-words
+en bas	A1	function-words
+à droite	A1	function-words
+à gauche	A1	function-words
+pain au chocolat	A1	food
 # A2
 vie	A2	nouns-basic
 partie	A2	nouns-basic
@@ -1468,6 +1480,35 @@ brouillard	A2	weather
 ressembler	A2	verbs
 emprunter	A2	verbs
 poser	A2	verbs
+non plus	A2	function-words
+rarement	A2	function-words
+quelquefois	A2	function-words
+croque-monsieur	A2	food
+bol	A2	food
+eau gazeuse	A2	food
+brosse à dents	A2	house
+dentifrice	A2	house
+casserole	A2	house
+étagère	A2	house
+tapis	A2	house
+baignoire	A2	house
+pharmacien	A2	health
+grand magasin	A2	shopping
+bon marché	A2	shopping
+quai	A2	travel
+aller simple	A2	travel
+bonnet	A2	clothes
+office de tourisme	A2	city
+chiffre	A2	numbers
+dizaine	A2	numbers
+trousse	A2	school
+cartable	A2	school
+ciseaux	A2	school
+cantine	A2	school
+belge	A2	introductions
+suisse	A2	introductions
+canadien	A2	introductions
+portugais	A2	introductions
 # B2: words the subtitle counts put too low (genre and police shows, informal speech)
 dollar	B2	genre
 capitaine	B2	genre
@@ -1500,18 +1541,14 @@ taré	B2	informal
 # Kept out of every level: elided pieces, contractions, forms whose word is the card, phrases, spellings, names, English, regional and vulgar words, in the order of fr-frequency
 j'	-	elided form; je is the card
 n'	-	elided form; ne is the card
-des	-	contraction of de + les (and the plural of un); de, le and un are the cards
-du	-	contraction of de + le (and the partitive); de and le are the cards
 t'	-	elided form; te (and tu) is the card
 m'	-	elided form; me is the card
-au	-	contraction of à + le; à and le are the cards
 s'	-	elided form; se (and si) is the card
 sa	-	feminine form; son is the card
 tous	-	plural form; tout is the card
 ta	-	feminine form; ton is the card
 mes	-	plural form; mon is the card
 parce	-	only in parce que; parce que is the card
-aux	-	contraction of à + les; à and le are the cards
 ses	-	plural form; son is the card
 vos	-	plural form; votre is the card
 bonne	-	feminine form; bon is the card (the noun "maid" is rare)
@@ -1521,7 +1558,6 @@ hé	-	interjection, subtitle noise
 première	-	feminine form; premier is the card
 belle	-	feminine form; beau is the card
 vas-y	-	phrase of aller + y; aller and y are the cards
-excusez-moi	-	phrase of excuser + moi; excuser is the card
 abord	-	mostly in d'abord; d'abord is the card
 allons-y	-	phrase of aller + y; aller and y are the cards
 meilleure	-	feminine form; meilleur is the card
@@ -1551,7 +1587,6 @@ bill	-	a name in subtitles
 histoires	-	plural form; histoire is the card
 richard	-	a name in subtitles
 to	-	regional (West Africa); its count is the English to
-excuse-moi	-	phrase of excuser + moi; excuser is the card
 robert	-	a name in subtitles
 ci	-	only in compounds (celui-ci, ci-dessous); ici is the card
 mark	-	a name in subtitles

@@ -109,3 +109,91 @@ sachant	savoir	sachant is savoir's participle; le sachant, a pundit, is rare
 coté	côté	côté without its accent; coté of coter is rare
 cotés	côté	côtés without its accent; cotés of coter is rare
 parait	paraître	parait, the 1990 spelling of paraît, is paraître's, not parer's
+j'	je|pronoun	the piece FrequencyWords cuts from j'ai, j'suis: je before a vowel (like c', l', qu', which count for their word)
+n'	ne|particle	the piece FrequencyWords cuts from n'est, n'ai: ne before a vowel
+m'	me|pronoun	the piece FrequencyWords cuts from m'appelle, m'a: me before a vowel
+t'	te|pronoun	the piece FrequencyWords cuts from t'aime, t'as: te (colloquially tu) before a vowel
+s'	se|pronoun	the piece FrequencyWords cuts from s'est, s'il: se before a vowel (s'il, si, is rank 41 anyway)
+parce	parce que	parce is only in parce que, which FrequencyWords cuts in two
+abord	d'abord	abord is d'abord cut at the apostrophe; abord, the literary noun, is rare
+accord	d'accord	accord is mostly d'accord cut at the apostrophe; accord, agreement or chord, keeps accords
+sa	son|determiner	sa is son's feminine (his, her); the forms of a word take no row of their own (une, quelle)
+ses	son|determiner	ses is son's plural
+ta	ton|determiner	ta is ton's feminine
+tes	ton|determiner	tes is ton's plural
+mes	mon|determiner	mes is mon's plural
+vos	votre|determiner	vos is votre's plural
+tous	tout|determiner	tous is tout's plural
+cet	ce|determiner	cet is ce before a vowel
+bonne	bon|adjective	bonne is bon's feminine; bonne, the maid, is rare
+belle	beau|adjective	belle is beau's feminine; the noun (a beauty) is rarer
+première	premier|adjective	première is premier's feminine; the noun (a premiere) is rarer
+meilleure	meilleur|adjective	meilleure is meilleur's feminine
+grosse	gros|adjective	grosse is gros's feminine; grosse, twelve dozen, is rare
+folle	fou|adjective	folle is fou's feminine
+chère	cher|adjective	chère is cher's feminine; chère, fare, is archaic
+blanche	blanc|adjective	blanche is blanc's feminine; blanche, the half note, is rare
+noire	noir|adjective	noire is noir's feminine; noire, the quarter note, is rare
+humaine	humain|adjective	humaine is humain's feminine
+haute	haut|adjective	haute is haut's feminine; the noun (high society) is rare
+américaine	américain|adjective	américaine is américain's feminine
+vivante	vivant|adjective	vivante is vivant's feminine
+normale	normal	normale is normal's feminine; the geometry noun is rare
+nationale	national	nationale is national's feminine
+centrale	central	centrale is central's feminine; centrale, a power plant, is rarer
+suivante	suivant|adjective	suivante is suivant's feminine; the lady-in-waiting is archaic
+blonde	blond|adjective	blonde is blond's feminine
+sainte	saint|adjective	sainte is saint's feminine
+sure	sûr	sure is sûre written without its accent
+anciens	ancien|adjective	anciens is ancien's plural
+fiancée	fiancé|noun	fiancée is fiancé's feminine; fiancée, the moth, is rare
+nouvelles	nouvelle	nouvelles is nouvelle's plural (des nouvelles, news) and nouveau's feminine plural
+armes	arme	armes is arme's plural; armes, a coat of arms, is rarer
+histoires	histoire	histoires is histoire's plural
+lettres	lettre	lettres is lettre's plural; lettres, the humanities, is rarer
+paroles	parole|noun	paroles is parole's plural (the lyrics are a use of it)
+murs	mur	murs is mur's plural; murs, the 1990 spelling of mûrs, is rare
+parties	partie	parties is partie's plural; the slang genitals are rarer
+dames	dame|noun	dames is dame's plural
+urgences	urgence	urgences is urgence's plural (les urgences, the emergency room, is taught with it)
+noël	Noël	noël is Noël written in lower case (Christmas); noël, a carol, is rare
+1er	premier|adjective	the abbreviation of premier
+1ère	premier|adjective	the abbreviation of première
+allo	allô	allô written without its accent (the 1990 spelling)
+connaitre	connaître	connaître written without its accent (the 1990 spelling)
+boite	boîte	boîte written without its accent (the 1990 spelling)
+diner	dîner	dîner written without its accent (the 1990 spelling)
+cassé	casser	cassé is casser's participle
+couché	coucher|verb	couché is coucher's participle
+rempli	remplir	rempli is remplir's participle
+vendu	vendre	vendu is vendre's participle
+caché	cacher|verb	caché is cacher's participle
+brisé	briser	brisé is briser's participle
+forcé	forcer	forcé is forcer's participle
+réfléchi	réfléchir	réfléchi is réfléchir's participle
+autorisé	autoriser	autorisé is autoriser's participle
+échappé	échapper	échappé is échapper's participle
+rompu	rompre	rompu is rompre's participle
+saisi	saisir	saisi is saisir's participle
+éteint	éteindre	éteint is éteindre's participle
+bloqué	bloquer	bloqué is bloquer's participle
+brûlé	brûler	brûlé is brûler's participle
+poussé	pousser	poussé is pousser's participle
+sauté	sauter	sauté is sauter's participle; sauté, the dish, is rarer
+conclu	conclure	conclu is conclure's participle
+abattu	abattre	abattu is abattre's participle
+quitte	quitter	quitte is quitter's (leave!, ne me quitte pas); quitte, even, is rarer
+fiche	ficher	fiche is ficher's (je m'en fiche); la fiche, a form or card, is rarer
+touche	toucher|verb	touche is toucher's (touch!, ne touche pas); la touche, a key, is rarer
+tombe	tomber	tombe is tomber's (falls); la tombe, the grave, is rarer
+joue	jouer	joue is jouer's (plays); la joue, the cheek, keeps joues and its level by hand
+sort	sortir|verb	sort is sortir's (goes out, sors/sort); le sort, fate, is rarer
+conduit	conduire	conduit is conduire's participle and present; le conduit, a duct, is rare
+file	filer	file is filer's (file!, go); la file, a queue, is rarer
+marche	marcher	marche is marcher's (ça marche); la marche, walking, keeps marches and its level by hand
+fausse	faux|adjective	fausse is faux's feminine (fausser's present is rare)
+nue	nu|adjective	nue is nu's feminine; nue, a cloud, is archaic
+professionnelle	professionnel|adjective	professionnelle is professionnel's feminine; the euphemistic noun is rare
+assistante	assistant	assistante is assistant's feminine
+2e	deuxième	the abbreviation of deuxième
+3e	troisième	the abbreviation of troisième
