@@ -164,6 +164,8 @@ var userTables = []UserTable{
 		PreviewKey: "aiKeys", Count: `SELECT COUNT(*) FROM ai_keys WHERE user_id = ?1`, Export: ExportSkip, ExportReason: skipSecurity, Restore: RestoreKeep},
 	{Name: "ai_selection", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM ai_selection WHERE user_id = ?1`}, Export: ExportSkip, ExportReason: skipSecurity, Restore: RestoreKeep},
 	{Name: "ai_calls", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM ai_calls WHERE user_id = ?1`}, Export: ExportSkip, ExportReason: skipSecurity, Restore: RestoreKeep},
+	{Name: "sentence_explanations", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM sentence_explanations WHERE user_id = ?1`},
+		Export: ExportSkip, ExportReason: "saved AI explanations of sentences: a cache, asked again when needed", Restore: RestoreKeep},
 	// AI voices (#301, migration 064): a cache of the clips an AI voice made, the
 	// audio in <data>/ai-speech/<id> (UserDirs). Made again on demand, so never
 	// exported; a restore keeps this server's cache.

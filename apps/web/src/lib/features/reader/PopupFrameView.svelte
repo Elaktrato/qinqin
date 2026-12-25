@@ -9,6 +9,7 @@
 	import SayIt from '#lib/speaking/SayIt.svelte';
 	import type { HighlightActions } from './highlightUi';
 	import { moreLabel } from './entryDisplay';
+	import { sentenceAround } from './sentence';
 	import { placePopup } from './placement';
 	import { MAX_DEPTH, type PopupFrame } from './popupStackCore';
 	import { ENTRIES_VISIBLE, visibleCount } from './showMore';
@@ -31,6 +32,7 @@
 		studyWorkspaceId,
 		highlighter = null,
 		stateLine = null,
+		explain = null,
 		sheet = false
 	}: {
 		frame: PopupFrame;
@@ -40,6 +42,8 @@
 		highlighter?: HighlightActions | null;
 		/** The word-state line per entry (word highlighting on). */
 		stateLine?: ((entryId: number) => string) | null;
+		/** Opens Explain this sentence (the Reader, AI on); the root popup offers it for the word's sentence. */
+		explain?: ((sentence: string) => void) | null;
 		/** Inside the phone's LookupSheet: no placement, no close button (the sheet has one), no pointer scanning. */
 		sheet?: boolean;
 	} = $props();
@@ -75,6 +79,12 @@
 					hold,
 					stateLine
 				}
+	);
+	// The sentence the root popup's word is in (the first result's offsets in the paragraph); '' offers nothing.
+	const sentence = $derived(
+		explain && isRoot && info.paragraph && results.length > 0
+			? sentenceAround(info.paragraph, results[0].start, results[0].end)
+			: ''
 	);
 	const position = $derived(
 		placePopup(
@@ -155,6 +165,12 @@
 				{#if hidden > 0}
 					<button type="button" class="more" onclick={() => (shown = visibleCount(results.length, shown))}>
 						{moreLabel(hidden, 'entry')}
+					</button>
+				{/if}
+				{#if sentence && explain}
+					{@const ask = explain}
+					<button type="button" class="more explain" onclick={() => ask(sentence)}>
+						{t('reader.explain.open')}
 					</button>
 				{/if}
 			{/if}

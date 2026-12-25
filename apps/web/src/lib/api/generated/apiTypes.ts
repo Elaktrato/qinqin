@@ -1251,6 +1251,7 @@ export interface ApiAnswers {
 	};
 	'POST /api/reader/comprehension': ComprehensionAnswer;
 	'POST /api/reader/comprehension/judge': Verdict;
+	'POST /api/reader/explain': ExplainAnswer;
 	'POST /api/reader/story': StoryAnswer;
 	'GET /api/recognize': {
 		ai: Status;
@@ -2168,6 +2169,12 @@ export interface ApiBodies {
 		quote: string;
 		answer: string;
 		explanationLanguage?: string;
+	};
+	'POST /api/reader/explain': {
+		language: string;
+		sentence: string;
+		explanationLanguage?: string;
+		again?: boolean;
 	};
 	'POST /api/reader/story': {
 		workspaceId: number;
@@ -3814,6 +3821,23 @@ export interface Expansion {
 	reading: SearchReading | null;
 }
 
+export interface ExplainAnswer {
+	translation: string;
+	words: ExplainWord[];
+	grammar: GrammarPoint[];
+	provider: string;
+	model: string;
+	createdAt: string;
+	saved: boolean;
+}
+
+export interface ExplainWord {
+	text: string;
+	reading: string;
+	meaning: string;
+	role: string;
+}
+
 export interface ExportDictionary {
 	packId: string;
 	name: string;
@@ -4182,6 +4206,14 @@ export interface GrammarMistake {
 	annotationId: string;
 	quote: string;
 	correction: string;
+}
+
+export interface GrammarPoint {
+	point: string;
+	note: string;
+	pack: string;
+	lesson: string;
+	title: string;
 }
 
 export interface GroupDashboardAnswer {

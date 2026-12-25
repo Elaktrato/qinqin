@@ -167,13 +167,14 @@ test('shadowing leaves a turn after each sentence and goes on into the next chap
 	await expect(page.getByRole('status').filter({ hasText: 'End of the book' })).toBeAttached();
 });
 
-test('a selection is read exactly, from the selection sheet', async ({ page, learner }) => {
+test('a finger selection is read exactly, from the selection bar', async ({ page, learner }) => {
 	await fakeVoice(page, true);
 	const bookId = await addBookChapters(learner, 'ja', '天気の本', [['今日は晴れ。明日は雨。', '三つ目。']]);
 	await page.goto(`/reader/book/${bookId}/0`);
 	const paragraph = page.getByText('今日は晴れ。明日は雨。');
 	await expect(paragraph).toBeVisible();
-	// Select 晴れ。明日は (a long press selects the same way).
+	// Select 晴れ。明日は with a finger: a touch, then the selection a long press makes.
+	await page.getByRole('heading', { name: 'Chapter 1' }).tap();
 	await paragraph.evaluate((el) => {
 		const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
 		const node = walker.nextNode() as Text;
@@ -184,8 +185,7 @@ test('a selection is read exactly, from the selection sheet', async ({ page, lea
 		selection.removeAllRanges();
 		selection.addRange(range);
 	});
-	const sheet = page.getByRole('dialog').filter({ has: page.getByRole('button', { name: 'Read aloud' }) });
-	await sheet.getByRole('button', { name: 'Read aloud' }).click();
+	await page.getByRole('toolbar', { name: 'Selected text' }).getByRole('button', { name: 'Listen' }).tap();
 	await expect.poll(() => said(page)).toEqual(['晴れ。']);
 	await endSpeech(page);
 	await expect.poll(() => said(page)).toEqual(['晴れ。', '明日は']);

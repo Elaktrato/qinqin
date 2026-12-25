@@ -3,7 +3,7 @@
 A study language's sayings: Chinese **chengyu** (*画蛇添足*), Japanese **yojijukugo** (*一石二鳥*), **proverbs**
 (*Ende gut, alles gut*) and **idioms** (*nicht die Bohne*), each with its reading, what it says word for word, what it
 means, examples and, where known, where it comes from. The Sayings page lists and searches them; an entry page shows
-the sayings that use its word. Contract 318 (the number is develop's at merge plus one; see `CHANGELOG.md`).
+the sayings that use its word. Contract 320 (the number is develop's at merge plus one; see `CHANGELOG.md`).
 
 | Fixture | Rule | Go | Web |
 |---|---|---|---|
