@@ -6,7 +6,7 @@
 //
 // Usage:
 //
-//   node scripts/build-grammar-pack.mjs [--pack zh|ja|de|de-en|ru|ru-de|pt|pt-de|es|es-de|ko|ko-de|ms|lt|en-de|en-hr] [--check] [--complete]
+//   node scripts/build-grammar-pack.mjs [--pack zh|ja|de|de-en|ru|ru-de|pt|pt-de|es|es-de|ko|ko-de|ms|lt|en-de|en-hr|it|it-de] [--check] [--complete]
 //       [--authored <dir>] [--out <dir>]
 //
 // --pack picks the pack (default zh: plugins/data/zh-grammar; ja:
@@ -21,7 +21,8 @@
 // plugins/data/ms-grammar, Malay explained in English; lt: plugins/data/lt-grammar, Lithuanian explained in English; en-de:
 // plugins/data/en-grammar-de, British English explained in German, with a sounds level and
 // the British IPA; en-hr: plugins/data/en-grammar-hr, the same lessons explained in
-// Croatian, built after en-grammar-de). Defaults: --authored <pack dir>/authored and
+// Croatian, built after en-grammar-de; it: plugins/data/it-grammar, Italian explained in English; it-de:
+// plugins/data/it-grammar-de, the same lessons explained in German, built after it-grammar). Defaults: --authored <pack dir>/authored and
 // --out <pack dir>. --check validates and writes nothing; --complete
 // additionally requires every level's fragment, every row 1..level.rows to
 // appear at least once, and the pack's total lesson range.
@@ -137,6 +138,18 @@ export const ES_LEVELS = [
 	{ id: 'a2', name: 'Level A2 · Everyday Spanish', schemeLevel: 'A2', rows: 30 },
 	{ id: 'b1', name: 'Level B1 · Connected speech', schemeLevel: 'B1', rows: 28 }
 ];
+export const IT_LEVELS = [
+	{ id: 'sounds', name: 'Sounds and spelling', schemeLevel: '', rows: 9 },
+	{ id: 'a1', name: 'Level A1 · First sentences', schemeLevel: 'A1', rows: 33 },
+	{ id: 'a2', name: 'Level A2 · Everyday Italian', schemeLevel: 'A2', rows: 30 },
+	{ id: 'b1', name: 'Level B1 · Connected speech', schemeLevel: 'B1', rows: 28 }
+];
+export const IT_DE_LEVELS = [
+	{ id: 'sounds', name: 'Laute und Schreibung', schemeLevel: '', rows: 9 },
+	{ id: 'a1', name: 'Stufe A1 · Erste Sätze', schemeLevel: 'A1', rows: 33 },
+	{ id: 'a2', name: 'Stufe A2 · Italienisch im Alltag', schemeLevel: 'A2', rows: 30 },
+	{ id: 'b1', name: 'Stufe B1 · Zusammenhängend sprechen', schemeLevel: 'B1', rows: 28 }
+];
 export const ES_DE_LEVELS = [
 	{ id: 'sounds', name: 'Laute und Schreibung', schemeLevel: '', rows: 11 },
 	{ id: 'a1', name: 'Stufe A1 · Erste Sätze', schemeLevel: 'A1', rows: 33 },
@@ -247,6 +260,15 @@ const ES_SOURCE_TAIL =
 	'acting as native-speaker teachers, not yet by a person (REVIEW.md).';
 const ES_SOURCE = 'Spanish grammar (Spain) explained in English. ' + ES_SOURCE_TAIL;
 const ES_DE_SOURCE = 'Spanish grammar (Spain) explained in German, for German speakers. ' + ES_SOURCE_TAIL;
+const IT_SOURCE_TAIL =
+	'The Italian taught is standard Italian (italiano standard, the pronunciation of the neo-standard with open and\n' +
+	'closed e and o); regional forms are named as regional, never taught as the norm. The CEFR describes what a learner\n' +
+	'can do, not which grammar to teach, and no CILS, CELI or PLIDA text is reproduced: the selection and order of\n' +
+	'grammar points per level are qinqin\u2019s own, and the levels are estimates. Explanations, examples, IPA,\n' +
+	'translations and exercises were written by an AI model (Claude, Anthropic) and reviewed by agents acting as\n' +
+	'native-speaker teachers, not yet by a person (REVIEW.md).';
+const IT_SOURCE = 'Italian grammar explained in English. ' + IT_SOURCE_TAIL;
+const IT_DE_SOURCE = 'Italian grammar explained in German, for German speakers. ' + IT_SOURCE_TAIL;
 const PT_DE_SOURCE = 'European Portuguese grammar explained in German, for German speakers. ' + PT_SOURCE_TAIL;
 
 const KO_SOURCE_TAIL =
@@ -466,6 +488,39 @@ export const PACKS = {
 		soundsLevel: 'sounds',
 		twin: 'es-grammar'
 	},
+	it: {
+		dir: 'it-grammar',
+		levels: IT_LEVELS,
+		scheme: null,
+		heading: '# Italian grammar — coverage',
+		source: IT_SOURCE,
+		rowColumn: 'Grammar point (qinqin\u2019s selection)',
+		minLessons: 80,
+		maxLessons: 130,
+		readings: false,
+		ipa: true,
+		ipaCheck: checkItIpa,
+		latin: true,
+		statedOrder: true,
+		soundsLevel: 'sounds'
+	},
+	'it-de': {
+		dir: 'it-grammar-de',
+		levels: IT_DE_LEVELS,
+		scheme: null,
+		heading: '# Italian grammar explained in German — coverage',
+		source: IT_DE_SOURCE,
+		rowColumn: 'Grammar point (qinqin\u2019s selection)',
+		minLessons: 80,
+		maxLessons: 130,
+		readings: false,
+		ipa: true,
+		ipaCheck: checkItIpa,
+		latin: true,
+		statedOrder: true,
+		soundsLevel: 'sounds',
+		twin: 'it-grammar'
+	},
 	ms: {
 		dir: 'ms-grammar',
 		levels: MS_LEVELS,
@@ -560,6 +615,19 @@ const PT_IPA = new Set([...'aɐeɛɨiɔouəjwbdfɡklʎmnɲpɾʁrsʃtvzʒɫβðɣ
 // stress marks, the linking mark, the syllable dot and spaces; β ð ɣ for the sounds lessons' softened b, d, g, and ʎ
 // for the lleísmo they mention. A letter of the spelling (c, z, v, y, ñ, h) is refused.
 const ES_IPA = new Set([...'aeiouojwbdfɡklʎmnɲpɾrsθxʝʃtβðɣ\u0361ˈˌ‿. ']);
+
+// The IPA of the Italian packs: a broad transcription of standard Italian between slashes: the letters below (open
+// ɛ and ɔ, ʎ, ɲ, the long consonants written double, ŋ and ɱ before velars and labiodentals), the tie bar of t͡s, d͡z,
+// t͡ʃ, d͡ʒ (U+0361), the length mark ː (accepted, though it-grammar writes no vowel length), the stress marks, the
+// linking mark, the syllable dot and spaces. A letter of the spelling (c, h, q, x, y) is refused.
+const IT_IPA = new Set([...'aeɛioɔujwbdfɡklʎmnɲŋɱprsʃtvzʒ\u0361ːˈˌ‿. ']);
+export function checkItIpa(reading) {
+	if (!/^\/[^/]+\/$/.test(reading)) return 'want the IPA between slashes, like /ˈparlo itaˈljano/';
+	for (const ch of Array.from(reading.slice(1, -1).normalize('NFD'))) {
+		if (!IT_IPA.has(ch)) return `${JSON.stringify(ch)} is not a symbol of the Italian IPA (spelling letters, capitals and punctuation are refused)`;
+	}
+	return '';
+}
 
 // checkIpa returns '' when reading is an IPA transcription of the language (pt by default; es) by the rules above,
 // else the first problem.
@@ -1114,7 +1182,7 @@ async function main(argv) {
 	const complete = args.includes('--complete');
 	if (args.some((a) => a !== '--check' && a !== '--complete')) {
 		fail(
-			'usage: node scripts/build-grammar-pack.mjs [--pack zh|ja|de|de-en|ru|ru-de|pt|pt-de|es|es-de|ko|ko-de|ms|lt|en-de|en-hr] [--check] [--complete] [--authored <dir>] [--out <dir>]'
+			'usage: node scripts/build-grammar-pack.mjs [--pack zh|ja|de|de-en|ru|ru-de|pt|pt-de|es|es-de|ko|ko-de|ms|lt|en-de|en-hr|it|it-de] [--check] [--complete] [--authored <dir>] [--out <dir>]'
 		);
 	}
 	const root = fileURLToPath(new URL('..', import.meta.url));

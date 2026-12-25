@@ -1,0 +1,2398 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 16,
+			"label": "Futuro semplice: Formen",
+			"lesson": {
+				"id": "a2-future",
+				"level": "a2",
+				"title": "Futuro semplice: regelmäßige und unregelmäßige Formen",
+				"summary": "Der futuro semplice (Futur I) sagt, was geschehen wird: domani partirò, l'anno prossimo andremo in Sicilia. Regelmäßige Verben hängen -ò, -ai, -à, -emo, -ete, -anno an den Infinitiv ohne das End-e (das a von -are wird zu e); häufige Verben verkürzen den Stamm: andrò, sarò, avrò, verrò.",
+				"pattern": [
+					"parlare: parlerò, parlerai, parlerà, parleremo, parlerete, parleranno",
+					"prendere: prenderò; dormire: dormirò; pagare: pagherò; cominciare: comincerò",
+					"sarò, avrò, andrò, potrò, dovrò, vedrò, saprò · verrò, vorrò, berrò, rimarrò, terrò"
+				],
+				"body": [
+					"Das Futur wird vom Infinitiv aus gebildet. Du nimmst das End-e weg und hängst die Endungen an, die für alle Verben gleich sind: -ò, -ai, -à, -emo, -ete, -anno. Aus prendere wird also prenderò, prenderai, prenderà, prenderemo, prenderete, prenderanno, aus dormire dormirò, dormirai, dormirà. Bei den Verben auf -are wird das a des Infinitivs zu e: parlare ergibt parlerò, nicht parlarò, und das gilt für jedes regelmäßige -are-Verb (lavorerò, comprerò, arriverò). Die Formen für io und lui/lei sind auf dem letzten Vokal betont und tragen in der Schrift immer einen Gravis: parlerò, parlerà. Zwei Schreibregeln erhalten den Klang des Stammes: Verben auf -care und -gare fügen ein h ein (cercherò, pagherò, giocherò), und Verben auf -ciare und -giare verlieren das i, das nicht mehr gebraucht wird (comincerò, mangerò, viaggerò). Die kurzen Verben fare, dare und stare behalten ihr a: farò, darò, starò.",
+					"Viele Alltagsverben verkürzen den Stamm, die Endungen bleiben aber immer gleich. In einer Gruppe fällt einfach der Vokal vor dem r weg: andare ergibt andrò, avere avrò, dovere dovrò, potere potrò, sapere saprò, vedere vedrò, vivere vivrò, cadere cadrò. In einer zweiten Gruppe wird das r verdoppelt: venire ergibt verrò, volere vorrò, bere berrò, tenere terrò, rimanere rimarrò. Essere hat einen eigenen Stamm: sarò, sarai, sarà, saremo, sarete, saranno. Wenn du die io-Form kennst, kennst du die ganze Zeitform: verrò, verrai, verrà, verremo, verrete, verranno.",
+					"Das Futur verwendest du für das, was geschehen wird, für Pläne, die noch etwas weiter weg sind, für Vorhersagen und für Versprechen: Domani pioverà; L'anno prossimo andremo in Sicilia. Nach quando und appena steht, wenn sie sich auf die Zukunft beziehen, im Italienischen normalerweise in beiden Satzhälften das Futur, wo das Deutsche nach wenn meist das Präsens nimmt: Quando arriverò a Roma, ti chiamerò (Wenn ich in Rom ankomme, rufe ich dich an). In der lockeren Umgangssprache hörst du auch in beiden Hälften das Präsens (quando arrivo, ti chiamo), was ebenfalls richtig ist. Die nächste Lektion zeigt, wann Italiener für die Zukunft lieber das Präsens nehmen und wie das Futur eine Vermutung ausdrückt.",
+					"Ein Hilfsverb wie werden gibt es nicht: Die Endung trägt die Zukunft allein. Andare a + Infinitiv ist auch kein Futur: Vado a mangiare heißt ich gehe essen. Typische Fehler sind -arò statt -erò (parlarò), regelmäßige statt verkürzter Stämme (andarò, vederò, venirò) und ein vergessener Akzent (parlero). Weil im Deutschen nach wenn das Präsens steht, sagen Deutschsprachige gern quando arrivo, ti chiamerò; diese Mischung ist verbreitet und in der gesprochenen Sprache akzeptiert, sorgfältiger ist aber das Futur in beiden Hälften. Und: parleremo (wir werden sprechen) hat ein m, parleremmo mit zwei m ist der Konditional (wir würden sprechen)."
+				],
+				"examples": [
+					{
+						"id": "a2-future-1",
+						"text": "Domani mattina partirò presto per Milano.",
+						"reading": "/doˈmani matˈtina partiˈrɔ ˈprɛsto per miˈlano/",
+						"translation": "Morgen früh werde ich zeitig nach Mailand aufbrechen.",
+						"focus": "partirò",
+						"distractors": [
+							"partirè",
+							"partirrò",
+							"partarò"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-2",
+						"text": "L'anno prossimo parleremo meglio l'italiano.",
+						"translation": "Nächstes Jahr werden wir besser Italienisch sprechen.",
+						"focus": "parleremo",
+						"distractors": [
+							"parlaremo",
+							"parliremo",
+							"parlerammo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-3",
+						"text": "La prossima volta ti pagherò io il caffè.",
+						"translation": "Das nächste Mal spendiere ich dir den Kaffee.",
+						"focus": "pagherò",
+						"distractors": [
+							"pagerò",
+							"pagarò",
+							"pagherrò"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-4",
+						"text": "Stasera saremo a casa dopo le otto.",
+						"translation": "Heute Abend werden wir nach acht zu Hause sein.",
+						"focus": "saremo",
+						"distractors": [
+							"esseremo",
+							"sarremo",
+							"saramo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-5",
+						"text": "Quando andrai in Italia, vedrai tanti posti bellissimi.",
+						"translation": "Wenn du nach Italien fährst, wirst du viele wunderschöne Orte sehen.",
+						"focus": "andrai",
+						"distractors": [
+							"andarai",
+							"anderai",
+							"andrari"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-6",
+						"text": "I miei genitori verranno a trovarci a Natale.",
+						"translation": "Meine Eltern werden uns an Weihnachten besuchen.",
+						"focus": "verranno",
+						"distractors": [
+							"veniranno",
+							"venirano",
+							"verrano"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-7",
+						"text": "Non so ancora se potrò venire alla tua festa.",
+						"translation": "Ich weiß noch nicht, ob ich zu deiner Party kommen kann.",
+						"focus": "potrò",
+						"distractors": [
+							"poterò",
+							"potrerò",
+							"puoterò"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-8",
+						"text": "Comincerete il corso a settembre?",
+						"translation": "Werdet ihr den Kurs im September anfangen?",
+						"focus": "Comincerete",
+						"distractors": [
+							"Cominciarete",
+							"Comincierete",
+							"Comincerette"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Futur für Pläne und Vermutungen",
+			"lesson": {
+				"id": "a2-future-uses",
+				"level": "a2",
+				"title": "Futur für Pläne und Vermutungen; das Präsens für die nahe Zukunft",
+				"summary": "Für die nahe Zukunft nimmt das Italienische oft das Präsens, genau wie das Deutsche: domani vado al mare. Der futuro ist für fernere Pläne, Vorhersagen und Versprechen da und für Vermutungen über die Gegenwart: sarà vero? (ob das wohl stimmt?), saranno le dieci (es wird wohl zehn sein).",
+				"pattern": [
+					"nah und feststehend: Präsens + Zeitangabe (stasera esco, domani lavoro, il treno parte alle otto)",
+					"fernere Pläne, Vorhersagen, Versprechen: futuro (un giorno vivrò al mare, domani pioverà)",
+					"Vermutung über jetzt: futuro (sarà a casa, avrà trent'anni, che ore saranno?)"
+				],
+				"body": [
+					"Im gesprochenen Italienisch ist das Präsens der normale Weg, über die nahe Zukunft zu sprechen, solange eine Zeitangabe oder die Situation das klarmacht: Stasera esco con Marco; Domani lavoro fino alle sei; Il treno parte alle otto e mezza; Sabato andiamo al mare? Das funktioniert wie im Deutschen (Morgen fahre ich nach Berlin), hier kannst du dich also auf dein Sprachgefühl verlassen. Das Futur ist an dieser Stelle nicht falsch, klingt aber distanzierter oder förmlicher als die Art, wie Italiener gewöhnlich über ihre eigenen Pläne sprechen.",
+					"Der futuro ist die natürliche Wahl für Pläne, die weiter weg oder weniger sicher sind (Un giorno comprerò una casa al mare; Dopo la laurea lavorerò all'estero), für Vorhersagen und Prognosen (Domani pioverà al nord; Vedrai che andrà tutto bene), für Versprechen und Vorsätze (Te lo prometto: non lo farò più) und, wie in der vorigen Lektion, nach quando und appena. Durchsagen, Fahrpläne im förmlichen Stil und Wetterberichte verwenden ihn häufig.",
+					"Das Futur drückt auch eine Vermutung über die Gegenwart aus, und dieser Gebrauch ist im Alltag sehr häufig. Dov'è Luca? – Sarà ancora in ufficio (Er ist wohl noch im Büro). Che ore sono? – Saranno le dieci (Es wird so gegen zehn sein). Quanti anni ha? – Avrà trent'anni (Er wird um die dreißig sein). Als Frage bedeutet es ob wohl: Sarà vero? (Ob das wohl stimmt?); Chi sarà a quest'ora? (Wer kann das um diese Zeit sein?). Es kann auch etwas einräumen, bevor ein aber folgt: Sarà anche simpatico, ma non mi fido (Er mag ja nett sein, aber ich traue ihm nicht). Das Deutsche kennt das auch (Er wird wohl noch im Büro sein), braucht dafür aber meist ein wohl oder wahrscheinlich; im Italienischen genügt die Endung.",
+					"Deutschsprachige verwenden das Präsens für die nahe Zukunft von selbst richtig, nutzen aber das Futur der Vermutung selten und sagen Forse è a casa; das ist korrekt, aber weniger idiomatisch als Sarà a casa. Andare a + Infinitiv ist kein Futur: Vado a studiare medicina heißt, dass du irgendwohin gehst, um Medizin zu studieren; für einen Plan sag Studierò medicina oder Ho intenzione di studiare medicina. Wenn du Sarà a casa hörst, sagt dir der Zusammenhang, ob es um die Zukunft geht (er wird zu Hause sein) oder um eine Vermutung (er ist wohl gerade zu Hause)."
+				],
+				"examples": [
+					{
+						"id": "a2-future-uses-1",
+						"text": "Stasera esco con i colleghi.",
+						"translation": "Heute Abend gehe ich mit meinen Kollegen aus.",
+						"focus": "esco",
+						"distractors": [
+							"escio",
+							"usco",
+							"uscirrò"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-uses-2",
+						"text": "Domani lavoro fino alle sei.",
+						"translation": "Morgen arbeite ich bis sechs.",
+						"focus": "lavoro",
+						"distractors": [
+							"lavorò",
+							"lavorai",
+							"lavorato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-uses-3",
+						"text": "Un giorno vivrò in una casa vicino al mare.",
+						"translation": "Eines Tages werde ich in einem Haus am Meer wohnen.",
+						"focus": "vivrò",
+						"distractors": [
+							"viverò",
+							"vivarò",
+							"vivrrò"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-uses-4",
+						"text": "Non preoccuparti: vedrai che andrà tutto bene.",
+						"translation": "Mach dir keine Sorgen: Du wirst sehen, alles wird gut gehen.",
+						"focus": "andrà",
+						"distractors": [
+							"anderà",
+							"andarà",
+							"vadrà"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-uses-5",
+						"text": "Dov'è Luca? Sarà ancora in ufficio.",
+						"translation": "Wo ist Luca? Er ist wohl noch im Büro.",
+						"focus": "Sarà",
+						"distractors": [
+							"Esserà",
+							"Sarrà",
+							"Serà"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-uses-6",
+						"text": "Che ore sono? Saranno le dieci.",
+						"reading": "/ke ˈore ˈsono saˈranno le ˈdjɛt͡ʃi/",
+						"translation": "Wie spät ist es? Es wird so gegen zehn sein.",
+						"focus": "Saranno",
+						"distractors": [
+							"Sarano",
+							"Esseranno",
+							"Sarranno"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-uses-7",
+						"text": "Non lo conosco bene, ma avrà più o meno trent'anni.",
+						"translation": "Ich kenne ihn nicht gut, aber er wird ungefähr dreißig sein.",
+						"focus": "avrà",
+						"distractors": [
+							"averà",
+							"avrrà",
+							"averrà"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-uses-8",
+						"text": "Te lo prometto: non lo farò più.",
+						"translation": "Ich verspreche es dir: Ich werde es nicht wieder tun.",
+						"focus": "farò",
+						"distractors": [
+							"farrò",
+							"facerò",
+							"fairò"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "Konditional: Bitten, Wünsche, Ratschläge",
+			"lesson": {
+				"id": "a2-conditional",
+				"level": "a2",
+				"title": "Condizionale presente: höfliche Bitten, Wünsche und Ratschläge",
+				"summary": "Der condizionale presente (Konditional, wie der deutsche Konjunktiv II) macht Aussagen weicher: höfliche Bitten (vorrei un caffè, potrebbe aiutarmi?), Wünsche (mi piacerebbe vedere Napoli) und Ratschläge (dovresti dormire di più). Stamm des Futurs, Endungen -ei, -esti, -ebbe, -emmo, -este, -ebbero.",
+				"pattern": [
+					"parlare: parlerei, parleresti, parlerebbe, parleremmo, parlereste, parlerebbero",
+					"derselbe Stamm wie im Futur: sarei, avrei, farei, andrei, potrei, dovrei, vorrei, verrei",
+					"vorrei + Nomen oder Infinitiv · potresti/potrebbe + Infinitiv? · dovresti + Infinitiv"
+				],
+				"body": [
+					"Der Konditional wird genau wie das Futur gebildet, auf demselben Stamm, aber mit eigenen Endungen: -ei, -esti, -ebbe, -emmo, -este, -ebbero. Parlare ergibt parlerei, parleresti, parlerebbe, parleremmo, parlereste, parlerebbero; prendere ergibt prenderei, dormire dormirei. Alles, was im Futur unregelmäßig ist, ist es hier auf dieselbe Weise: andrò und andrei, sarò und sarei, verrò und verrei, vorrò und vorrei, potrò und potrei. Auch die Schreibregeln sind dieselben: pagherei, cercherei, comincerei, mangerei. Achte auf die noi-Form: parleremmo (wir würden sprechen) hat ein langes mm, das man deutlich hört, parleremo mit einem m ist dagegen das Futur (wir werden sprechen).",
+					"Seine erste Aufgabe im Alltag ist die Höflichkeit. Vorrei un caffè, per favore ist die übliche Art, etwas zu bestellen oder zu erbitten, genau wie ich möchte oder ich hätte gern; voglio (ich will) klingt außerhalb der Familie fordernd. Bitten werden mit potresti (tu) oder potrebbe (Lei) weicher: Potresti chiudere la finestra? Scusi, potrebbe ripetere? Mi daresti una mano? Avrei bisogno di un'informazione. Wünsche drückst du mit vorrei oder mi piacerebbe und einem Infinitiv ohne Präposition aus: Vorrei imparare il giapponese; Mi piacerebbe vivere a Firenze. Ratschläge gibst du mit dovresti und ähnlichen Formen oder mit al posto tuo (an deiner Stelle): Dovresti dormire di più; Al posto tuo non lo farei; Sarebbe meglio partire presto.",
+					"Der Konditional erscheint auch in den Nachrichten, um etwas Unbestätigtes wiederzugeben (secondo i giornali, il ministro sarebbe malato: der Minister soll krank sein), und in Sätzen mit se (wenn, falls), die den congiuntivo brauchen und auf B1 drankommen. Verwende ihn vorerst in Hauptsätzen, damit Bitten, Wünsche und Ratschläge so höflich klingen wie im Deutschen mit würde, könnte, sollte und möchte.",
+					"Deutschsprachige kennen möchte (vorrei) und könnten Sie (potrebbe), wollen aber jeden Konditional mit einem Hilfsverb wie würde bilden: Das Italienische hat keins, die Endung leistet die Arbeit. Vergangene Gewohnheiten stehen nie im Konditional: Was du früher immer gemacht hast, steht im imperfetto (Präteritum/Imperfekt), giocavo, nicht giocherei. Auch konnte (ohne Umlaut, Vergangenheit) ist kein Konditional: Ich konnte gestern nicht kommen heißt Ieri non sono potuto venire. Setze nach mi piacerebbe oder vorrei kein di. Und verwechsle beim Schreiben nicht -emo und -emmo."
+				],
+				"examples": [
+					{
+						"id": "a2-conditional-1",
+						"text": "Vorrei un cappuccino e un cornetto, per favore.",
+						"reading": "/vorˈrɛi uŋ kapputˈt͡ʃino e uŋ korˈnetto per faˈvore/",
+						"translation": "Ich hätte gern einen Cappuccino und ein Hörnchen, bitte.",
+						"focus": "Vorrei",
+						"distractors": [
+							"Volerei",
+							"Vorrebbi",
+							"Vorei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-2",
+						"text": "Scusi, potrebbe ripetere più lentamente?",
+						"translation": "Entschuldigung, könnten Sie das langsamer wiederholen?",
+						"focus": "potrebbe",
+						"distractors": [
+							"poterebbe",
+							"potrebbi",
+							"potrebe"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-3",
+						"text": "Mi piacerebbe vivere qualche anno a Firenze.",
+						"translation": "Ich würde gern ein paar Jahre in Florenz leben.",
+						"focus": "piacerebbe",
+						"distractors": [
+							"piacerei",
+							"piacerebbi",
+							"piacrebbe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-4",
+						"text": "Sei stanco: dovresti dormire di più.",
+						"translation": "Du bist müde: Du solltest mehr schlafen.",
+						"focus": "dovresti",
+						"distractors": [
+							"doveresti",
+							"dovressi",
+							"dovrebbi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-5",
+						"text": "Potresti chiudere la finestra? Fa freddo.",
+						"translation": "Könntest du das Fenster zumachen? Es ist kalt.",
+						"focus": "Potresti",
+						"distractors": [
+							"Poteresti",
+							"Potrestu",
+							"Potressi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-6",
+						"text": "Al posto tuo, non lo farei.",
+						"translation": "An deiner Stelle würde ich es nicht tun.",
+						"focus": "farei",
+						"distractors": [
+							"facerei",
+							"farrei",
+							"farebbi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-7",
+						"text": "Noi verremmo volentieri, ma abbiamo già un impegno.",
+						"translation": "Wir würden gern kommen, aber wir haben schon etwas vor.",
+						"focus": "verremmo",
+						"distractors": [
+							"veniremmo",
+							"verremo",
+							"verebbemo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-8",
+						"text": "Da bambino giocavo sempre in cortile.",
+						"translation": "Als Kind spielte ich immer im Hof.",
+						"focus": "giocavo",
+						"distractors": [
+							"giocherei",
+							"giocerei",
+							"giocarei"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Imperativ: tu, noi, voi",
+			"lesson": {
+				"id": "a2-imperative-tu-voi",
+				"level": "a2",
+				"title": "Imperativ: tu, noi und voi (parla, prendi, finite; non parlare)",
+				"summary": "Mit dem Imperativ gibst du Befehle, Anweisungen und Ratschläge. Für tu enden -are-Verben auf -a (parla!), die anderen auf -i (prendi!, dormi!, finisci!); noi und voi lauten wie im Präsens (andiamo!, finite!). Die Verneinung für tu ist non + Infinitiv: non parlare!",
+				"pattern": [
+					"tu: parla, prendi, dormi, finisci · noi: parliamo, prendiamo · voi: parlate, prendete, finite",
+					"unregelmäßig bei tu: va'/vai, fa'/fai, da'/dai, sta'/stai, di' · essere: sii, siate · avere: abbi, abbiate",
+					"Verneinung: tu non + Infinitiv (non parlare!) · noi, voi: non + die Form (non parlate!)"
+				],
+				"body": [
+					"Für tu enden Verben auf -are auf -a: parla, guarda, aspetta, mangia. Verben auf -ere und -ire enden auf -i: prendi, scrivi, dormi, senti, apri; die -isc-Verben behalten ihr -isc-: finisci, pulisci, capisci. Verben, die im Präsens unregelmäßig sind, behalten diesen Stamm: vieni, esci, tieni, bevi, scegli. Die Formen für noi und voi lauten wie im Präsens (außer bei essere, avere und sapere: siate, abbiate, sappiate): parliamo!, andiamo!, parlate!, prendete!, finite!, venite! Die noi-Form entspricht dem deutschen lass uns oder gehen wir: Andiamo! (Gehen wir!); Mangiamo fuori stasera (Lass uns heute Abend auswärts essen).",
+					"Fünf häufige Verben haben eine kurze tu-Form mit Apostroph: andare va', fare fa', dare da', stare sta', dire di'. Neben den ersten vier siehst und hörst du ebenso oft vai, fai, dai und stai, und beides ist richtig; dire hat nur di'. Essere und avere haben eigene Formen: sii, siate (Sii gentile!, Siate puntuali!) und abbi, abbiate (Abbi pazienza!, Abbiate fiducia!). Dai allein ist außerdem das alltägliche komm schon!",
+					"Der verneinte Imperativ für tu ist non + Infinitiv: Non parlare!, Non toccare!, Non correre! Non parla! ist gar kein Befehl, sondern eine Feststellung (er oder sie spricht nicht). Bei noi und voi setzt du einfach non davor: Non parliamo di lavoro; Non correte nel corridoio! Unter Freunden und in der Familie ist der Imperativ nicht unhöflich; Italiener machen ihn mit pure (Entra pure!, Komm ruhig rein!), dai oder un po' weicher (Senti un po'..., Hör mal...).",
+					"Der häufigste Fehler überhaupt ist non parla für sprich nicht: Für tu muss es non parlare heißen. Das Deutsche hat dafür kein Vorbild, also lerne es bewusst. Oft wird die tu-Form auch aus dem Präsens (parli!) oder aus der Lei-Form (prenda!) genommen, die zur nächsten Lektion gehört; merk dir den Tausch: tu parla, prendi. Bei Verben auf -ere und -ire rutscht man leicht in die lui/lei-Form (prende!, viene! statt prendi!, vieni!), und sii und abbi werden gern vergessen. Beachte auch: va' und fa' mit Apostroph sind Imperativ, va und fa ohne Apostroph sind Präsens (er geht, er macht; fa heißt auch vor, wie in due anni fa)."
+				],
+				"examples": [
+					{
+						"id": "a2-imperative-tu-voi-1",
+						"text": "Marco, parla più piano: il bambino dorme!",
+						"translation": "Marco, sprich leiser: Das Baby schläft!",
+						"focus": "parla",
+						"distractors": [
+							"parle",
+							"parlare",
+							"parlà"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-voi-2",
+						"text": "Giulia, prendi l'ombrello: sta per piovere.",
+						"translation": "Giulia, nimm den Regenschirm: Es fängt gleich an zu regnen.",
+						"focus": "prendi",
+						"distractors": [
+							"prende",
+							"prendere",
+							"prendà"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-voi-3",
+						"text": "Ragazzi, finite i compiti prima di uscire!",
+						"translation": "Kinder, macht eure Hausaufgaben fertig, bevor ihr rausgeht!",
+						"focus": "finite",
+						"distractors": [
+							"finiscete",
+							"finisceti",
+							"finita"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-voi-4",
+						"text": "Dai, andiamo a mangiare una pizza!",
+						"translation": "Komm schon, lass uns eine Pizza essen gehen!",
+						"focus": "andiamo",
+						"distractors": [
+							"andamo",
+							"vadiamo",
+							"andiammo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-voi-5",
+						"text": "Luca, non parlare con la bocca piena!",
+						"translation": "Luca, sprich nicht mit vollem Mund!",
+						"focus": "parlare",
+						"distractors": [
+							"parla",
+							"parlate",
+							"parlando"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-voi-6",
+						"text": "Ragazzi, non correte nel corridoio!",
+						"translation": "Kinder, rennt nicht im Flur!",
+						"focus": "correte",
+						"distractors": [
+							"corrite",
+							"corrette",
+							"corra"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-voi-7",
+						"text": "Sii gentile con tua sorella!",
+						"translation": "Sei nett zu deiner Schwester!",
+						"focus": "Sii",
+						"distractors": [
+							"Essi",
+							"Siate",
+							"Essere"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-voi-8",
+						"text": "Vai sempre dritto e poi gira a destra.",
+						"translation": "Geh immer geradeaus und bieg dann rechts ab.",
+						"focus": "gira",
+						"distractors": [
+							"girate",
+							"gire",
+							"girare"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Imperativ mit Lei",
+			"lesson": {
+				"id": "a2-imperative-lei",
+				"level": "a2",
+				"title": "Imperativ mit Lei: scusi, prenda, venga",
+				"summary": "Für höfliche Anweisungen an jemanden, den du mit Lei (Sie) anredest, dient der congiuntivo presente (Konjunktiv Präsens): -are-Verben enden auf -i (scusi, guardi), -ere/-ire-Verben auf -a (prenda, senta). Unregelmäßige Verben gehen von der io-Form aus: vengo > venga, faccio > faccia.",
+				"pattern": [
+					"-are: scusi, parli, guardi, aspetti · -ere/-ire: prenda, scriva, senta, finisca",
+					"von der io-Form aus: vengo > venga, faccio > faccia, dico > dica, esco > esca, vado > vada",
+					"sia, abbia, dia, stia, sappia · Pronomen davor: si accomodi, mi dica · Verneinung: non + Form"
+				],
+				"body": [
+					"Wenn du jemanden mit Lei ansprichst, etwa einen Unbekannten, einen Kunden, einen älteren Menschen oder einen Kollegen, den du nicht gut kennst, nimmt der Imperativ die Formen des congiuntivo presente an (des Konjunktivs, der auf B1 genauer behandelt wird). Die Vokale sind gegenüber der tu-Form vertauscht: Verben auf -are enden auf -i (parli, scusi, guardi, aspetti), Verben auf -ere und -ire auf -a (prenda, scriva, senta, apra, finisca). Für die Verneinung setzt du einfach non davor: non si preoccupi, non tocchi, non parli. Verben auf -care und -gare fügen ein h ein: cerchi, paghi.",
+					"Unregelmäßige Verben sind leicht, wenn du von der io-Form des Präsens ausgehst: -o weg, -a dran. Vengo ergibt venga, faccio faccia, dico dica, esco esca, vado vada, bevo beva, tengo tenga, rimango rimanga, scelgo scelga. Fünf Verben musst du einzeln lernen: essere sia, avere abbia, dare dia, stare stia, sapere sappia. Pronomen stehen bei Lei vor dem Verb: Si accomodi, Mi dica, Lo prenda pure, Non si preoccupi.",
+					"Viele dieser Formen sind feste Wendungen des Alltags: Scusi! (Entschuldigung!), Senta! (um jemanden anzusprechen, etwa Entschuldigen Sie!), Prego, si accomodi (Bitte, nehmen Sie Platz), Mi dica (Was darf es sein? am Schalter oder im Geschäft), Guardi, ... (Schauen Sie, ... vor einer Erklärung), Venga pure (Kommen Sie ruhig herein), Abbia pazienza (Haben Sie bitte Geduld). Für mehrere Personen verwendet das moderne Italienisch auch in höflichen Situationen voi: Accomodatevi! Die Loro-Form (si accomodino) lebt nur noch im sehr förmlichen Service fort; du solltest sie erkennen, aber nicht selbst verwenden.",
+					"Vom deutschen Nehmen Sie! her möchte man das Pronomen mitnehmen: Prenda Lei wird nur zur Betonung oder für einen Gegensatz gebraucht; normalerweise steht das Verb allein. Ebenso neigen Deutschsprachige dazu, das Pronomen hinter das Verb zu stellen (dicami): Bei Lei steht es immer davor. Der Vokaltausch fühlt sich verkehrt an, und prendi oder parla zu einem Kunden ist ein häufiger Ausrutscher; auch tu- und Lei-Formen im selben Satz kommen oft vor. Zu Unbekannten sagst du scusi, nicht scusa. Venghi und dichi, die man manchmal hört, sind regional und kein Standard: Sag venga und dica."
+				],
+				"examples": [
+					{
+						"id": "a2-imperative-lei-1",
+						"text": "Scusi, sa dov'è la stazione?",
+						"translation": "Entschuldigen Sie, wissen Sie, wo der Bahnhof ist?",
+						"focus": "Scusi",
+						"distractors": [
+							"Scusa",
+							"Scuse",
+							"Scusate"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-lei-2",
+						"text": "Signora, prenda la seconda a sinistra e poi vada sempre dritto.",
+						"translation": "Nehmen Sie die zweite Straße links und gehen Sie dann immer geradeaus.",
+						"focus": "prenda",
+						"distractors": [
+							"prendi",
+							"prendete",
+							"prendà"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-lei-3",
+						"text": "Prego, si accomodi: il dottore arriva subito.",
+						"translation": "Bitte nehmen Sie Platz: Der Arzt kommt gleich.",
+						"focus": "accomodi",
+						"distractors": [
+							"accomoda",
+							"accomodo",
+							"accomodate"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-lei-4",
+						"text": "Buongiorno, mi dica: che cosa desidera?",
+						"translation": "Guten Tag, was kann ich für Sie tun? Was hätten Sie gern?",
+						"focus": "dica",
+						"distractors": [
+							"dici",
+							"dire",
+							"dichi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-lei-5",
+						"text": "Signor Rossi, venga pure avanti!",
+						"translation": "Herr Rossi, kommen Sie ruhig herein!",
+						"focus": "venga",
+						"distractors": [
+							"venghi",
+							"vena",
+							"venisca"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-lei-6",
+						"text": "Non si preoccupi, è tutto a posto.",
+						"translation": "Machen Sie sich keine Sorgen, alles ist in Ordnung.",
+						"focus": "preoccupi",
+						"distractors": [
+							"preoccupo",
+							"preoccupare",
+							"preoccupe"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-lei-7",
+						"text": "Signora, abbia pazienza ancora un momento.",
+						"translation": "Haben Sie bitte noch einen Moment Geduld.",
+						"focus": "abbia",
+						"distractors": [
+							"abbie",
+							"avi",
+							"abbiasse"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-lei-8",
+						"text": "Signore, faccia attenzione: il pavimento è bagnato.",
+						"translation": "Passen Sie auf: Der Boden ist nass.",
+						"focus": "faccia",
+						"distractors": [
+							"faci",
+							"facca",
+							"facia"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "Imperativ mit Pronomen",
+			"lesson": {
+				"id": "a2-imperative-pronouns",
+				"level": "a2",
+				"title": "Imperativ mit Pronomen: dimmi, fammi, dallo; non dirlo / non lo dire",
+				"summary": "Beim Imperativ für tu, noi und voi werden die Pronomen ans Verb angehängt: guardalo, prendetene, andiamoci. Nach va', fa', da', sta', di' verdoppelt sich der Konsonant: dimmi, fammi, dallo (aber dagli). Bei Lei stehen sie davor: me lo dia, si sieda.",
+				"pattern": [
+					"tu, noi, voi: Verb + Pronomen in einem Wort: scrivimi, mangiatelo, parliamone",
+					"va', fa', da', sta', di' + Pronomen: Doppelkonsonant: vacci, fammi, dallo, dimmi (aber dagli)",
+					"verneint bei tu: non dirlo oder non lo dire · Lei: Pronomen davor: mi dica, lo prenda"
+				],
+				"body": [
+					"Beim bejahten Imperativ von tu, noi und voi werden die unbetonten Pronomen (mi, ti, lo, la, ci, vi, li, le, gli, ne und die Verbindungen me lo, te la, glielo...) an das Verbende angehängt und zusammengeschrieben: Aspettami! (Warte auf mich!); Chiamala stasera; Prendine due; Diteglielo; Mettiamoci qui. Die Betonung verschiebt sich nicht, das Wort wächst einfach nach rechts: aspetta, aspettami; racconta, raccontamelo.",
+					"Die fünf kurzen tu-Formen va', fa', da', sta' und di' verlieren den Apostroph und verdoppeln den ersten Konsonanten des Pronomens: di' + mi ergibt dimmi (sag mir), fa' + mi fammi (lass mich, mach mir), da' + lo dallo (gib es), da' + me + lo dammelo, va' + ci vacci (geh hin), sta' + mi stammi bene (mach's gut). Die einzige Ausnahme ist gli, das sich nie verdoppelt: digli, dagli, fagli. Bei diesen Verben nimmst du die kurze Form, nicht vai, fai, dai: dammi, niemals daimi.",
+					"Beim verneinten Imperativ für tu (non + Infinitiv) kann das Pronomen an den Infinitiv angehängt werden, der dann sein End-e verliert, oder davor stehen; beides ist Standard: Non dirlo! oder Non lo dire!; Non preoccuparti oder Non ti preoccupare. Bei noi und voi gibt es dieselbe Wahl: Non ditelo oder Non lo dite. Bei Lei steht das Pronomen immer vor dem Verb, auch im bejahten Satz: Me lo dia, Si sieda, Mi scusi, Non lo tocchi.",
+					"Deutschsprachige lassen das Pronomen gern vorn stehen, wie im Präsens: Mi dici la verità? ist eine Frage (Sagst du mir die Wahrheit?), kein Befehl; der Befehl heißt Dimmi la verità. Nur einen Konsonanten zu schreiben (dimi, fami, dalo) ist der häufigste Rechtschreibfehler, und man hört ihn auch, weil der Doppelkonsonant lang ausgesprochen wird. Nach dem Muster gib es mir bauen Deutschsprachige manchmal da lo a me: Sag dallo a me. Bei Lei sind dicami und siedasi falsch oder sehr altmodisch: Sag mi dica, si sieda."
+				],
+				"examples": [
+					{
+						"id": "a2-imperative-pronouns-1",
+						"text": "Dimmi la verità, per favore.",
+						"translation": "Sag mir bitte die Wahrheit.",
+						"focus": "Dimmi",
+						"distractors": [
+							"Dimi",
+							"Dicimi",
+							"Dirmi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-2",
+						"text": "Fammi vedere le foto delle vacanze!",
+						"translation": "Lass mich die Urlaubsfotos sehen!",
+						"focus": "Fammi",
+						"distractors": [
+							"Fami",
+							"Faimi",
+							"Facimi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-3",
+						"text": "Se ti piace questo libro, prendilo pure.",
+						"translation": "Wenn dir das Buch gefällt, nimm es ruhig.",
+						"focus": "prendilo",
+						"distractors": [
+							"prendelo",
+							"prendila",
+							"prendigli"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-4",
+						"text": "Il libro è mio: dallo a me, non a lui!",
+						"translation": "Das Buch gehört mir: Gib es mir, nicht ihm!",
+						"focus": "dallo",
+						"distractors": [
+							"dalo",
+							"dailo",
+							"dalla"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-5",
+						"text": "Non dirlo a nessuno, è un segreto.",
+						"translation": "Erzähl es niemandem, es ist ein Geheimnis.",
+						"focus": "dirlo",
+						"distractors": [
+							"dillo",
+							"dirlò",
+							"dicerlo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-6",
+						"text": "Ragazzi, scriveteci quando arrivate a Roma!",
+						"translation": "Leute, schreibt uns, wenn ihr in Rom ankommt!",
+						"focus": "scriveteci",
+						"distractors": [
+							"scrivetici",
+							"scrivteci",
+							"scrivetecci"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-7",
+						"text": "Signora, si sieda qui, prego.",
+						"translation": "Setzen Sie sich bitte hierher.",
+						"focus": "si sieda",
+						"distractors": [
+							"siedasi",
+							"si siedi",
+							"si siede"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-8",
+						"text": "Non ti preoccupare, ci penso io.",
+						"translation": "Mach dir keine Sorgen, ich kümmere mich darum.",
+						"focus": "preoccupare",
+						"distractors": [
+							"preoccupi",
+							"preoccupa",
+							"preoccuparti"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "Ci und ne: weitere Verwendungen",
+			"lesson": {
+				"id": "a2-ci-ne-more",
+				"level": "a2",
+				"title": "Ci und ne in weiteren Verwendungen: ci penso, ne parliamo, ce l'ho, non ne posso più",
+				"summary": "Ci ersetzt a + Sache oder Gedanke (pensare a, credere a, riuscire a): ci penso io. Ne ersetzt di + Sache (parlare di, avere bisogno di): ne parliamo domani. Ce l'ho (ich hab's) und non ne posso più (ich kann nicht mehr) sind Alltagsitalienisch.",
+				"pattern": [
+					"ci = a (in, su) + Sache oder Gedanke: penso al lavoro > ci penso · credi ai fantasmi? > ci credi?",
+					"ne = di + Sache: parliamo del viaggio > ne parliamo · ho bisogno di aiuto > ne ho bisogno",
+					"ce l'ho, ce le ho, ce la faccio, non ne posso più, che ne pensi?, ci vuole un'ora"
+				],
+				"body": [
+					"Ci für Orte (ci vado) und ne für Mengen (ne voglio due) kennst du schon. Ci ersetzt außerdem a + Sache oder Gedanke nach Verben wie pensare a, credere a, riuscire a, provare a und tenere a: Pensi alle vacanze? Sì, ci penso spesso. Ci credi? (Glaubst du das?) Ho provato ad aprire la porta, ma non ci riesco. Für Personen nimmt das Standarditalienische stattdessen a lui oder a lei: Penso a Maria wird zu Penso a lei (ci für eine Person hört man in der lockeren Umgangssprache, vermeide es aber). Ci steckt auch in einigen sehr häufigen Verben: Ci vuole un'ora, ci vogliono due ore (Man braucht eine Stunde, zwei Stunden); Ci metto dieci minuti (Ich brauche zehn Minuten); Che c'entra? (Was hat das damit zu tun?).",
+					"Ne ersetzt auch di + Sache nach Verben und Wendungen wie parlare di, avere bisogno di, avere voglia di, avere paura di, essere sicuro di sowie pensare di, wenn nach einer Meinung gefragt wird: Ne parliamo domani (Wir reden morgen darüber); Hai bisogno della macchina? No, non ne ho bisogno; Sei sicuro? Sì, ne sono sicuro; Che ne pensi? (Was hältst du davon?). Wie ci steht es vor einem konjugierten Verb und wird an einen Infinitiv oder Imperativ angehängt: Vorrei parlarne con te; Parliamone!",
+					"In der gesprochenen Sprache nimmt avere mit lo, la, li, le fast immer ci zu sich, das vor dem Pronomen zu ce wird: Hai la patente? Sì, ce l'ho. Hai le chiavi? No, non ce le ho. Lo und la werden vor ho, hai, ha, hanno apostrophiert (ce l'ho, ce l'hai), li und le nicht (ce li ho, ce le ho). Einige Wendungen sind fest und lohnen sich als Ganzes: Ce la faccio (Ich schaffe es), Non ce la faccio più (Ich kann nicht mehr), Non ne posso più (Ich halte es nicht mehr aus, ich habe die Nase voll), Ne vale la pena (Es lohnt sich).",
+					"Deutschsprachige haben einen nützlichen Schlüssel: Die da-Wörter passen oft. Daran denken ist pensarci, davon sprechen parlarne, damit rechnen contarci. Aber das Deutsche kann das es weglassen (Hast du den Schlüssel? Ja, hab ich), während das Italienische ce l'ho braucht; ho allein ist keine Antwort. Ebenso ist Sì, penso keine vollständige Antwort: Ja, ich denke daran heißt Sì, ci penso, ich glaube schon heißt Penso di sì. Typische Fehler sind außerdem ci für Personen (ci penso über einen Menschen, wo sorgfältiges Italienisch penso a lui oder a lei sagt) und die Schreibungen c'e l'ho oder ce lo ho: Die Standardschreibung ist ce l'ho."
+				],
+				"examples": [
+					{
+						"id": "a2-ci-ne-more-1",
+						"text": "Non preoccuparti per la cena, ci penso io.",
+						"translation": "Mach dir wegen des Abendessens keine Sorgen, ich kümmere mich darum.",
+						"focus": "ci",
+						"distractors": [
+							"ne",
+							"gli",
+							"si"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ci-ne-more-2",
+						"text": "Hai bisogno della macchina? No, non ne ho bisogno.",
+						"translation": "Brauchst du das Auto? Nein, ich brauche es nicht.",
+						"focus": "ne",
+						"distractors": [
+							"ci",
+							"lo",
+							"la"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ci-ne-more-3",
+						"text": "È una storia lunga: ne parliamo domani.",
+						"translation": "Das ist eine lange Geschichte: Wir reden morgen darüber.",
+						"focus": "ne",
+						"distractors": [
+							"la",
+							"lo",
+							"li"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ci-ne-more-4",
+						"text": "Hai le chiavi di casa? Sì, ce le ho.",
+						"translation": "Hast du die Hausschlüssel? Ja, ich habe sie.",
+						"focus": "ce",
+						"distractors": [
+							"ci",
+							"se",
+							"ne"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ci-ne-more-5",
+						"text": "Hai la patente? Sì, ce l'ho da due anni.",
+						"translation": "Hast du einen Führerschein? Ja, ich habe ihn seit zwei Jahren.",
+						"focus": "l'ho",
+						"distractors": [
+							"la ho",
+							"lo ho",
+							"l'hai"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ci-ne-more-6",
+						"text": "Ho provato ad aprire la finestra, ma non ci riesco.",
+						"translation": "Ich habe versucht, das Fenster zu öffnen, aber ich schaffe es nicht.",
+						"focus": "ci",
+						"distractors": [
+							"ne",
+							"lo",
+							"gli"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ci-ne-more-7",
+						"text": "Che ne pensi del nuovo ristorante in piazza?",
+						"translation": "Was hältst du von dem neuen Restaurant auf dem Platz?",
+						"focus": "ne",
+						"distractors": [
+							"ci",
+							"lo",
+							"la"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ci-ne-more-8",
+						"text": "Basta, sono stanchissimo: non ne posso più!",
+						"reading": "/ˈbasta ˈsono staŋkisˈsimo non ne ˈpɔsso ˈpju/",
+						"translation": "Schluss, ich bin todmüde: Ich kann nicht mehr!",
+						"focus": "ne",
+						"distractors": [
+							"ci",
+							"lo",
+							"mi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "Relativpronomen: che und cui",
+			"lesson": {
+				"id": "a2-relative-che-cui",
+				"level": "a2",
+				"title": "Relativpronomen: che und cui (la città in cui vivo)",
+				"summary": "Che leitet einen Nebensatz über eine Person oder Sache ein, wenn es Subjekt oder direktes Objekt ist: il ragazzo che parla, il libro che leggo. Nach einer Präposition steht cui: la città in cui vivo, l'amico con cui esco. Beide sind unveränderlich, und keines darf je wegfallen.",
+				"pattern": [
+					"Subjekt oder Objekt: che (la donna che lavora qui; il film che abbiamo visto)",
+					"nach einer Präposition: cui (la casa in cui abito, la persona a cui ho scritto, di cui ti ho parlato)",
+					"Ort: in cui oder dove (la città dove vivo) · Zeit: il giorno in cui (gesprochen auch che)"
+				],
+				"body": [
+					"Che ist das Relativpronomen für Personen und Sachen, egal ob es Subjekt oder direktes Objekt seines Satzes ist: Il ragazzo che parla con Anna è mio fratello (Subjekt: der); Il libro che sto leggendo è bellissimo (Objekt: das). Es verändert sich nie nach Geschlecht oder Zahl: la ragazza che, i libri che, le case che. Wo das Deutsche der, die, das, den nach Geschlecht, Zahl und Fall unterscheidet, genügt im Italienischen che. In dieser Verwendung ist es kein Fragewort und niemals chi: chi bedeutet wer? in Fragen oder wer auch immer (Chi trova un amico trova un tesoro).",
+					"Nach einer Präposition steht cui, das ebenfalls unveränderlich ist: la città in cui vivo, l'amica con cui vado in palestra, il motivo per cui ti chiamo, il collega a cui ho mandato la mail, il libro di cui ti ho parlato, il negozio da cui compro il pane. Die Präposition ist die, die das Verb verlangt (vivere in, parlare di, scrivere a), und sie steht immer vor cui, genau wie im Deutschen (die Stadt, in der ich lebe), nie am Ende des Satzes. Für Orte ist dove eine häufige Alternative zu in cui: la città dove vivo (die Stadt, wo ich lebe). In der Schriftsprache begegnet dir cui auch allein für a cui (la persona cui ho scritto) und das längere il quale, la quale, ein Thema für B1.",
+					"Für die Zeit sagt das Italienische il giorno in cui ci siamo conosciuti; in der lockeren Umgangssprache ist il giorno che ci siamo conosciuti ebenfalls verbreitet und akzeptiert. Vergleiche: la casa che ho comprato (che ist Objekt von comprare) und la casa in cui abito (abitare in). Wenn du den Satz mit dem Nomen nach einer Präposition sagen kannst (abito in una casa), brauchst du Präposition + cui.",
+					"Ein sehr häufiger Fehler ist la città che vivo oder la ragazza che ho parlato: Die Präposition fehlt. Wer viel Englisch spricht, lässt außerdem gern das Relativpronomen weg (the book I'm reading) oder stellt die Präposition ans Ende (the friend I go out with); das Italienische kann beides nicht: il libro che sto leggendo, l'amico con cui esco. Deutschsprachige sind an der, die, das und dem, den, dessen gewöhnt und suchen nach veränderlichen Formen; das Italienische hat nur che und cui. Manchmal verwenden sie quale allein (il libro quale leggo), was falsch ist: Relatives quale hat immer seinen Artikel, und als direktes Objekt ist nur che möglich (il libro che leggo)."
+				],
+				"examples": [
+					{
+						"id": "a2-relative-che-cui-1",
+						"text": "Il ragazzo che parla con Anna è mio fratello.",
+						"translation": "Der Junge, der mit Anna spricht, ist mein Bruder.",
+						"focus": "che",
+						"distractors": [
+							"chi",
+							"cui",
+							"quale"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-che-cui-2",
+						"text": "Il libro che sto leggendo è molto divertente.",
+						"translation": "Das Buch, das ich gerade lese, ist sehr lustig.",
+						"focus": "che",
+						"distractors": [
+							"cui",
+							"chi",
+							"quale"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-che-cui-3",
+						"text": "Questa è la città in cui sono nato.",
+						"translation": "Das ist die Stadt, in der ich geboren bin.",
+						"focus": "cui",
+						"distractors": [
+							"che",
+							"quale",
+							"dove"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-che-cui-4",
+						"text": "Ti presento l'amica con cui vado in palestra.",
+						"translation": "Ich stelle dir die Freundin vor, mit der ich ins Fitnessstudio gehe.",
+						"focus": "cui",
+						"distractors": [
+							"che",
+							"chi",
+							"quale"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-che-cui-5",
+						"text": "È il film di cui ti ho parlato ieri.",
+						"translation": "Das ist der Film, von dem ich dir gestern erzählt habe.",
+						"focus": "di",
+						"distractors": [
+							"a",
+							"in",
+							"con"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-che-cui-6",
+						"text": "Non capisco il motivo per cui è arrabbiato.",
+						"translation": "Ich verstehe nicht, warum er wütend ist.",
+						"focus": "per",
+						"distractors": [
+							"di",
+							"a",
+							"da"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-che-cui-7",
+						"text": "La signora a cui ho scritto non mi ha ancora risposto.",
+						"translation": "Die Dame, der ich geschrieben habe, hat mir noch nicht geantwortet.",
+						"focus": "cui",
+						"distractors": [
+							"che",
+							"chi",
+							"quale"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-che-cui-8",
+						"text": "Ricordi il giorno in cui ci siamo conosciuti?",
+						"translation": "Erinnerst du dich an den Tag, an dem wir uns kennengelernt haben?",
+						"focus": "cui",
+						"distractors": [
+							"quale",
+							"chi",
+							"quando"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Unpersönliches si",
+			"lesson": {
+				"id": "a2-si-impersonale",
+				"level": "a2",
+				"title": "Unpersönliches si: in Italia si mangia bene, si parla italiano",
+				"summary": "Si + die lui/lei-Form des Verbs sagt, was man allgemein tut: in Italia si mangia bene. Mit einem Nomen im Plural steht das Verb im Plural: si vendono case. Reflexive Verben bilden ci si: ci si alza presto. Im Deutschen entspricht das meist man oder einem Passiv.",
+				"pattern": [
+					"si + 3. Person Singular: si mangia, si dorme, come si dice...?, qui non si fuma",
+					"si + 3. Person Plural bei einem Nomen im Plural: si vendono biciclette, si parlano tre lingue",
+					"reflexive Verben: ci si (ci si diverte) · si è + Adjektiv im Plural (quando si è stanchi)"
+				],
+				"body": [
+					"Um zu sagen, was man allgemein tut, verwendet das Italienische si mit der 3. Person Singular des Verbs: In Italia si mangia bene (In Italien isst man gut); Come si dice Gabel in italiano? (Wie sagt man Gabel auf Italienisch?); Qui non si fuma (Hier wird nicht geraucht); Come si arriva alla stazione? Si hat kein eigenes Subjekt: Es steht wie das deutsche man für die Leute im Allgemeinen. Modalverben funktionieren genauso: Qui non si può parcheggiare; Si deve prenotare.",
+					"Wenn das Verb ein Nomen als Objekt hat, richtet sich das Verb nach diesem Nomen: si parla italiano, aber si parlano molte lingue; si vende una casa, aber si vendono case; In questo ristorante si mangiano ottime lasagne. Die Grammatiken nennen das si passivante, weil das Nomen eigentlich das Subjekt ist, wie im deutschen Passiv: Hier werden Lasagne gegessen. In der lockeren Umgangssprache hörst du si vende case, aber das Standarditalienische braucht das Verb im Plural, wie auf Ladenschildern: Si vendono biciclette usate.",
+					"Ein reflexives Verb hat schon ein si, und zwei si hintereinander sind unmöglich, deshalb wird das erste zu ci: Ci si alza presto in campagna (Auf dem Land steht man früh auf); Ci si diverte molto qui. Nach essere, diventare und ähnlichen Verben steht ein Adjektiv im maskulinen Plural, weil si die Leute bedeutet: Quando si è stanchi, si lavora male; Si diventa vecchi senza accorgersene. Im passato prossimo (Perfekt) nimmt das unpersönliche si essere (si è mangiato bene, wir haben gut gegessen); das übst du später.",
+					"Das deutsche man spricht passt gut zu si parla, aber Deutschsprachige schreiben dann bei reflexiven Verben si si alza (nach man steht auf, man wäscht sich) oder setzen das Adjektiv in den Singular (quando si è stanco): Sag ci si alza, quando si è stanchi. Ebenso vergessen sie gern das Verb im Plural bei einem Nomen im Plural (si vende biglietti statt si vendono biglietti). Das allgemeine du der Umgangssprache wörtlich zu übersetzen (In Italia tu mangi bene) klingt, als meintest du dein Gegenüber persönlich. Uno gibt es in der lockeren Sprache (Uno non sa mai cosa dire), aber si ist die normale Wahl."
+				],
+				"examples": [
+					{
+						"id": "a2-si-impersonale-1",
+						"text": "In Italia si mangia molto bene.",
+						"reading": "/in iˈtalja si ˈmand͡ʒa ˈmolto ˈbɛne/",
+						"translation": "In Italien isst man sehr gut.",
+						"focus": "si",
+						"distractors": [
+							"ce",
+							"se",
+							"gli"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-impersonale-2",
+						"text": "Scusi, come si arriva alla stazione?",
+						"translation": "Entschuldigung, wie kommt man zum Bahnhof?",
+						"focus": "arriva",
+						"distractors": [
+							"arrivano",
+							"arrivi",
+							"arrivare"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-impersonale-3",
+						"text": "In questo negozio si vendono biciclette usate.",
+						"translation": "In diesem Laden werden gebrauchte Fahrräder verkauft.",
+						"focus": "vendono",
+						"distractors": [
+							"vende",
+							"vendano",
+							"vendiamo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-impersonale-4",
+						"text": "In Svizzera si parlano quattro lingue.",
+						"translation": "In der Schweiz werden vier Sprachen gesprochen.",
+						"focus": "parlano",
+						"distractors": [
+							"parla",
+							"parlino",
+							"parlate"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-impersonale-5",
+						"text": "In campagna ci si alza presto.",
+						"translation": "Auf dem Land steht man früh auf.",
+						"focus": "ci",
+						"distractors": [
+							"si",
+							"se",
+							"ne"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-impersonale-6",
+						"text": "Quando si è stanchi, si lavora male.",
+						"translation": "Wenn man müde ist, arbeitet man schlecht.",
+						"focus": "stanchi",
+						"distractors": [
+							"stanco",
+							"stanca",
+							"stanchezza"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-impersonale-7",
+						"text": "Qui non si può parcheggiare.",
+						"translation": "Hier kann man nicht parken.",
+						"focus": "può",
+						"distractors": [
+							"possono",
+							"puoi",
+							"potere"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-impersonale-8",
+						"text": "In quella trattoria si spende poco e si mangia bene.",
+						"translation": "In dieser Trattoria gibt man wenig aus und isst gut.",
+						"focus": "spende",
+						"distractors": [
+							"spendono",
+							"spenda",
+							"spendi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "Reflexive Verben im Perfekt und reziproke Verben",
+			"lesson": {
+				"id": "a2-reflexive-reciprocal",
+				"level": "a2",
+				"title": "Reflexive Verben im passato prossimo; reziproke Verben (ci siamo conosciuti)",
+				"summary": "Reflexive Verben bilden den passato prossimo (Perfekt) immer mit essere, und das Partizip richtet sich nach dem Subjekt: mi sono alzato, Anna si è alzata. Pluralformen können auch einander bedeuten: ci siamo conosciuti a Roma (wir haben uns in Rom kennengelernt), si scrivono ogni giorno.",
+				"pattern": [
+					"Pronomen + essere + angeglichenes Partizip: mi sono svegliato/a, si è vestita, ci siamo divertiti",
+					"einander: ci, vi, si + Verb im Plural (si amano, vi conoscete?, ci siamo visti ieri)",
+					"mit Modalverb: mi sono dovuto alzare oder ho dovuto alzarmi"
+				],
+				"body": [
+					"Jedes reflexive Verb bildet den passato prossimo (Perfekt) mit essere, und das Pronomen steht vor dem Hilfsverb: mi sono alzato, ti sei lavato, si è seduto, ci siamo riposati, vi siete divertiti, si sono addormentati. Das Partizip richtet sich wie bei allen Verben mit essere nach dem Subjekt: Giulia si è svegliata tardi; Le ragazze si sono divertite; Marco e Sara si sono seduti. In der Verneinung steht non vor dem Pronomen: Non mi sono alzato presto.",
+					"Bei einem Subjekt im Plural können ci, vi und si einander bedeuten, wie im Deutschen uns, euch, sich: Marco e Sara si amano (lieben sich); Ci vediamo domani (Bis morgen, wörtlich wir sehen uns morgen); Vi conoscete? (Kennt ihr euch?). Häufige reziproke Verben sind conoscersi, incontrarsi, vedersi, sentirsi (in Kontakt sein: Ci sentiamo! = Wir hören voneinander!), salutarsi, abbracciarsi, baciarsi, sposarsi und lasciarsi (sich trennen). Im passato prossimo verhalten sie sich wie reflexive Verben: Ci siamo conosciuti all'università (Wir haben uns an der Uni kennengelernt); Si sono sposati nel 2010; Le due amiche si sono salutate. Conoscersi in der Vergangenheit bedeutet, sich zum ersten Mal zu begegnen.",
+					"Mit dovere, potere und volere hast du zwei Standardmöglichkeiten. Hängt das Pronomen am Infinitiv, ist das Hilfsverb avere: Ho dovuto alzarmi presto. Steht es vor dem Modalverb, ist das Hilfsverb essere, und das Partizip wird angeglichen: Mi sono dovuto alzare presto; Laura si è dovuta alzare presto. Beides bedeutet dasselbe.",
+					"Deutschsprachige übertragen haben aus ich habe mich gewaschen (mi ho lavato): Das Italienische sagt mi sono lavato. Hier hilft das Deutsche nicht, also merk dir: reflexiv heißt immer essere. Achte auch auf Verben, bei denen sich die Sprachen unterscheiden: heiraten ohne Objekt ist sposarsi (ci siamo sposati), während sposare ein Objekt braucht (ho sposato Maria). Wir haben uns getroffen ist ci siamo incontrati, wir haben uns kennengelernt ci siamo conosciuti, nie abbiamo incontrato allein, das ein Objekt braucht. Häufig vergessen wird auch die Angleichung bei einem weiblichen Subjekt oder einem im Plural (Anna si è alzato)."
+				],
+				"examples": [
+					{
+						"id": "a2-reflexive-reciprocal-1",
+						"text": "Stamattina mi sono svegliato alle sei.",
+						"translation": "Heute Morgen bin ich um sechs aufgewacht.",
+						"focus": "sono",
+						"distractors": [
+							"ho",
+							"è",
+							"sei"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-reciprocal-2",
+						"text": "Giulia si è alzata tardi perché era stanca.",
+						"translation": "Giulia ist spät aufgestanden, weil sie müde war.",
+						"focus": "alzata",
+						"distractors": [
+							"alzato",
+							"alzate",
+							"alzati"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-reciprocal-3",
+						"text": "Ieri sera ci siamo divertiti moltissimo alla festa.",
+						"translation": "Gestern Abend haben wir uns auf der Party prächtig amüsiert.",
+						"focus": "divertiti",
+						"distractors": [
+							"divertito",
+							"divertuti",
+							"divertiamo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-reciprocal-4",
+						"text": "Marco e Sara si sono conosciuti in vacanza.",
+						"translation": "Marco und Sara haben sich im Urlaub kennengelernt.",
+						"focus": "conosciuti",
+						"distractors": [
+							"conosciuto",
+							"conosciute",
+							"conoscuti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-reciprocal-5",
+						"text": "Ci vediamo domani davanti alla scuola?",
+						"translation": "Sehen wir uns morgen vor der Schule?",
+						"focus": "Ci",
+						"distractors": [
+							"Si",
+							"Se",
+							"Ne"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-reciprocal-6",
+						"text": "I miei genitori si sono sposati nel 1985.",
+						"translation": "Meine Eltern haben 1985 geheiratet.",
+						"focus": "sono",
+						"distractors": [
+							"hanno",
+							"è",
+							"siamo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-reciprocal-7",
+						"text": "Le due sorelle si scrivono ogni settimana.",
+						"translation": "Die beiden Schwestern schreiben sich jede Woche.",
+						"focus": "scrivono",
+						"distractors": [
+							"scrive",
+							"scriviamo",
+							"scrivete"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-reciprocal-8",
+						"text": "Laura si è dovuta alzare presto per prendere il treno.",
+						"translation": "Laura musste früh aufstehen, um den Zug zu erwischen.",
+						"focus": "dovuta",
+						"distractors": [
+							"dovuto",
+							"dovute",
+							"doputa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "Präpositionen und Verben mit a/di",
+			"lesson": {
+				"id": "a2-prepositions-more",
+				"level": "a2",
+				"title": "Präpositionen: di, a, da, in, con, su, per, tra/fra; Verben mit a oder di + Infinitiv",
+				"summary": "Die häufigen Verwendungen der einfachen Präpositionen (di für Besitzer und Material, da für bei jemandem, seit und Zweck, per für eine Dauer, tra/fra für zwischen und für in + Zeitangabe) und die Verben mit a oder di vor einem Infinitiv: comincio a capire, ho deciso di partire.",
+				"pattern": [
+					"di: di Marco, di legno, di sera · da: da Luca, da due anni, da Roma, occhiali da sole",
+					"con: con gli amici · su: sul tavolo, un libro su Roma · per: per te, per tre anni · tra/fra: tra un'ora",
+					"a + Inf.: cominciare, imparare, aiutare, riuscire · di + Inf.: decidere, finire, cercare, sperare"
+				],
+				"body": [
+					"Di bezeichnet den Besitzer (la macchina di Paolo), das Material (un tavolo di legno), die Herkunft mit essere (sono di Firenze) und Tageszeiten (di mattina, di sera). Da bedeutet bei oder zu jemandem, auch zu einem Geschäft oder einer Praxis (vado da Luca, dal medico: zu Luca, zum Arzt), von, aus (arrivo da Roma), seit mit dem Präsens (abito qui da tre anni), wofür eine Sache da ist (occhiali da sole, scarpe da ginnastica) und als Kind (da bambino). A steht bei Städten (a Milano), Uhrzeiten (alle otto) und der Art und Weise (a piedi, fatto a mano). In steht bei Ländern, Regionen und großen Inseln (in Italia, in Toscana, in Sicilia), bei Verkehrsmitteln (in treno, in macchina) und bei vielen Räumen und Geschäften (in cucina, in farmacia).",
+					"Con bedeutet mit (con gli amici) und steht mit Artikel auch für Verkehrsmittel (con il treno, wie in treno). Su bedeutet auf (sul tavolo), über (un libro su Leonardo) und bei Zahlen etwa, ungefähr (sui trent'anni). Per bedeutet für und um zu (per te, per lavoro, per imparare), eine Zeitdauer, die nicht bis jetzt reicht (ho vissuto a Londra per due anni, resto qui per una settimana), und das Ziel eines Zuges oder Busses (il treno per Napoli). Tra und fra bedeuten genau dasselbe; man wählt nach dem Klang (lieber fra tre giorni als tra tre giorni, lieber tra fratelli als fra fratelli). Sie bedeuten zwischen oder unter (tra la banca e il bar) und in + Zeitangabe ab jetzt: tra dieci minuti (in zehn Minuten).",
+					"Vor einem Infinitiv verlangen manche Verben a und andere di, und es gibt keine verlässliche Regel: Lerne das Verb mit seiner Präposition. Mit a: cominciare a, iniziare a, continuare a, imparare a, insegnare a, aiutare a, riuscire a, provare a sowie andare oder venire a für einen Zweck (vado a dormire). Mit di: decidere di, finire di, smettere di, cercare di (versuchen), sperare di, pensare di (vorhaben), dimenticare di, ricordarsi di, avere paura di, avere voglia di. Modalverben und Verben wie preferire, sapere, desiderare und piacere nehmen den Infinitiv direkt: voglio partire, preferisco restare, so nuotare, mi piace ballare.",
+					"Das deutsche in zehn Minuten verleitet zu in dieci minuti: Das heißt innerhalb von zehn Minuten; ab jetzt gerechnet ist es tra dieci minuti. Seit ist da, mit dem Präsens wie im Deutschen: Ich wohne seit drei Jahren hier heißt abito qui da tre anni, nicht per. Bei Luca ist da Luca (nicht a Luca), versuchen zu ist cercare di. Wo das Deutsche immer zu hat, wechselt im Italienischen die Präposition: anfangen zu ist cominciare a, nicht cominciare di, und beschließen zu ist decidere di, nicht decidere a."
+				],
+				"examples": [
+					{
+						"id": "a2-prepositions-more-1",
+						"text": "Stasera ceniamo da Luca: porta tu il vino.",
+						"translation": "Heute Abend essen wir bei Luca: Bring du den Wein mit.",
+						"focus": "da",
+						"distractors": [
+							"a",
+							"in",
+							"di"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-2",
+						"text": "Abito a Bologna da cinque anni.",
+						"translation": "Ich wohne seit fünf Jahren in Bologna.",
+						"focus": "da",
+						"distractors": [
+							"per",
+							"in",
+							"di"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-3",
+						"text": "Il treno parte tra dieci minuti.",
+						"translation": "Der Zug fährt in zehn Minuten ab.",
+						"focus": "tra",
+						"distractors": [
+							"in",
+							"per",
+							"da"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-4",
+						"text": "Mi sono comprato degli occhiali da sole nuovi.",
+						"translation": "Ich habe mir eine neue Sonnenbrille gekauft.",
+						"focus": "da",
+						"distractors": [
+							"di",
+							"per",
+							"a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-5",
+						"text": "Ho vissuto a Londra per due anni, poi sono tornata in Italia.",
+						"translation": "Ich habe zwei Jahre lang in London gelebt, dann bin ich nach Italien zurückgekehrt.",
+						"focus": "per",
+						"distractors": [
+							"da",
+							"tra",
+							"in"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-6",
+						"text": "Abbiamo deciso di passare l'estate in Sardegna.",
+						"translation": "Wir haben beschlossen, den Sommer auf Sardinien zu verbringen.",
+						"focus": "di",
+						"distractors": [
+							"a",
+							"da",
+							"per"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-7",
+						"text": "Mio figlio sta imparando a nuotare.",
+						"translation": "Mein Sohn lernt gerade schwimmen.",
+						"focus": "a nuotare",
+						"distractors": [
+							"di nuotare",
+							"nuotare",
+							"da nuotare"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-8",
+						"text": "Cerca di arrivare in orario, per favore.",
+						"translation": "Versuch bitte, pünktlich zu kommen.",
+						"focus": "di",
+						"distractors": [
+							"a",
+							"da",
+							"in"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "Verbalperiphrasen: anfangen, weitermachen, aufhören",
+			"lesson": {
+				"id": "a2-periphrases",
+				"level": "a2",
+				"title": "Verbalperiphrasen: cominciare a, finire di, smettere di, continuare a, stare per",
+				"summary": "Einige Verben + Infinitiv zeigen die Phase einer Handlung: Sie beginnt (cominciare a, mettersi a), dauert an (continuare a), endet (finire di, smettere di) oder steht kurz bevor (stare per). Die Präposition gehört zum Verb, und das zweite Verb steht immer im Infinitiv.",
+				"pattern": [
+					"anfangen: cominciare a, iniziare a, mettersi a + Infinitiv (ha cominciato a piovere)",
+					"weitermachen: continuare a · enden: finire di (beenden), smettere di (aufhören, aufgeben)",
+					"gleich, kurz davor: stare per + Infinitiv (sto per uscire, stavo per chiamarti)"
+				],
+				"body": [
+					"Dass etwas anfängt, sagst du mit cominciare a oder iniziare a + Infinitiv: Ho cominciato a studiare l'italiano due anni fa; Inizia a fare freddo. Mettersi a bedeutet plötzlich anfangen oder sich an etwas machen: Si è messo a ridere (Er brach in Lachen aus); Mi metto a lavorare dopo pranzo. Wenn eine Person etwas anfängt, nimmt cominciare im passato prossimo (Perfekt) avere (ho cominciato a lavorare); beim Wetter hört man sowohl ha cominciato a piovere als auch è cominciato a piovere, und avere ist die sicherere Wahl.",
+					"Continuare a bedeutet weiter etwas tun: Continua a piovere; Perché continui a ridere? Finire di bedeutet beenden, mit etwas fertig werden: Quando finisci di mangiare, lava i piatti. Smettere di bedeutet aufhören oder aufgeben: Ho smesso di fumare (Ich habe mit dem Rauchen aufgehört); Smetti di lamentarti! Smettila! (Hör auf damit!). Sein Partizip ist unregelmäßig: smesso. Ricominciare a oder tornare a bedeuten wieder anfangen: È tornato a piovere.",
+					"Stare per + Infinitiv bedeutet im Begriff sein, gleich etwas tun: Sto per uscire, ti richiamo dopo (Ich gehe gleich aus dem Haus, ich rufe dich später zurück); Il film sta per cominciare. In der Vergangenheit steht es im imperfetto (Präteritum/Imperfekt), nie im passato prossimo: Stavo per chiamarti quando mi hai scritto. Vergleiche die drei Wendungen mit stare und appena: sto per mangiare (ich esse gleich), sto mangiando (ich esse gerade), ho appena mangiato (ich habe gerade gegessen). In Mittelitalien hörst du sta a piovere für sta piovendo: Das ist regional, das Standarditalienische verwendet stare + Gerundium.",
+					"Deutschsprachige kommen mit aufhören zu (smettere di) gut zurecht, übertragen das zu aber auf anfangen zu und sagen cominciare di: Es heißt cominciare a. Für gleich wie in ich gehe gleich nimmst du stare per: sto per uscire. Finire di und smettere di sind nicht dasselbe: Ho finito di fumare heißt, dass du deine Zigarette zu Ende geraucht hast, Ho smesso di fumare, dass du das Rauchen aufgegeben hast. Wer an englisches stop smoking oder keep studying denkt, sagt leicht ho smesso fumando oder continuo studiando: Das Italienische verwendet immer den Infinitiv mit seiner Präposition, ho smesso di fumare, continuo a studiare."
+				],
+				"examples": [
+					{
+						"id": "a2-periphrases-1",
+						"text": "Ha cominciato a piovere proprio quando siamo usciti.",
+						"translation": "Es hat genau in dem Moment angefangen zu regnen, als wir rausgegangen sind.",
+						"focus": "a piovere",
+						"distractors": [
+							"di piovere",
+							"piovere",
+							"per piovere"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-2",
+						"text": "Mio padre ha smesso di fumare dieci anni fa.",
+						"translation": "Mein Vater hat vor zehn Jahren mit dem Rauchen aufgehört.",
+						"focus": "smesso",
+						"distractors": [
+							"smettuto",
+							"smettito",
+							"smise"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-3",
+						"text": "Quando finisci di mangiare, lava i piatti, per favore.",
+						"translation": "Wenn du mit dem Essen fertig bist, spül bitte das Geschirr.",
+						"focus": "di",
+						"distractors": [
+							"a",
+							"da",
+							"con"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-4",
+						"text": "Nonostante la pioggia, i bambini continuano a giocare in giardino.",
+						"translation": "Trotz des Regens spielen die Kinder weiter im Garten.",
+						"focus": "a giocare",
+						"distractors": [
+							"di giocare",
+							"giocare",
+							"da giocare"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-5",
+						"text": "Sbrigati, il film sta per cominciare!",
+						"translation": "Beeil dich, der Film fängt gleich an!",
+						"focus": "per",
+						"distractors": [
+							"di",
+							"da",
+							"con"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-6",
+						"text": "Quando Anna ha sentito la notizia, si è messa a piangere.",
+						"translation": "Als Anna die Nachricht hörte, brach sie in Tränen aus.",
+						"focus": "messa",
+						"distractors": [
+							"messo",
+							"mettuta",
+							"mesa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-7",
+						"text": "Ho appena finito di lavorare: ci vediamo tra mezz'ora?",
+						"translation": "Ich bin gerade mit der Arbeit fertig geworden: Sehen wir uns in einer halben Stunde?",
+						"focus": "finito",
+						"distractors": [
+							"finuto",
+							"finisciuto",
+							"finisco"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-8",
+						"text": "Stavo per chiamarti quando mi hai scritto.",
+						"translation": "Ich war kurz davor, dich anzurufen, als du mir geschrieben hast.",
+						"focus": "Stavo",
+						"distractors": [
+							"Sono stato",
+							"Stato",
+							"Stando"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "Sapere oder conoscere; potere oder riuscire",
+			"lesson": {
+				"id": "a2-sapere-conoscere",
+				"level": "a2",
+				"title": "Sapere oder conoscere; potere oder riuscire",
+				"summary": "Sapere ist das Wissen von Tatsachen und das Können einer gelernten Fähigkeit (so dove abita, so nuotare); conoscere ist das Kennen von Personen, Orten und Dingen aus Erfahrung (conosco Marco, conosci Roma?). Potere heißt dürfen oder können; riuscire a heißt etwas schaffen.",
+				"pattern": [
+					"sapere + che, dove, come, se... oder + Infinitiv für eine Fähigkeit: so che è vero, sai guidare?",
+					"conoscere + Person, Ort, Sache; im passato prossimo = kennenlernen: l'ho conosciuta ieri",
+					"potere = dürfen, können (Erlaubnis, Möglichkeit) · riuscire a = schaffen (non riesco a dormire)"
+				],
+				"body": [
+					"Sapere (so, sai, sa, sappiamo, sapete, sanno) ist das Wissen von Tatsachen und Informationen, wie das deutsche wissen. Es steht mit che, dove, come, quando, se und anderen Fragewörtern (So che hai ragione; Sai dove abita Paolo?), mit einem Nomen, das eine Information ist (Sai il numero di Anna? So la risposta), oder mit lo: Non lo so (Ich weiß es nicht). Mit einem Infinitiv bedeutet es etwas können, eine gelernte Fähigkeit: So nuotare; Sai guidare? (Kannst du Auto fahren?); Mia figlia sa già leggere.",
+					"Conoscere ist das Kennen von Personen, Orten und Dingen aus Erfahrung, wie das deutsche kennen: Conosci Marco?; Conosco bene Napoli; Conosci un buon ristorante qui vicino?; Conosce la cucina giapponese? Im passato prossimo (Perfekt) bedeutet es jemanden kennenlernen: Ho conosciuto Giulia a una festa. Sapere im passato prossimo bedeutet erfahren, hören: Ho saputo che ti sposi! Im imperfetto bedeuten beide einfach wusste oder kannte: sapevo, conoscevo.",
+					"Potere betrifft Erlaubnis und Möglichkeit: Posso entrare?; Qui non si può fumare; Domani posso venire, sono libero. Riuscire a (riesco, riesci, riesce, riusciamo, riuscite, riescono; passato prossimo mit essere: sono riuscito) bedeutet, etwas zu schaffen, oft mit etwas Mühe: Non riesco ad aprire la porta; Sei riuscito a trovare casa? Für eine gelernte Fähigkeit nimmt das Italienische sapere, nicht potere: So suonare la chitarra (Ich kann Gitarre spielen). Non posso suonare bedeutet, dass dich etwas daran hindert: Oggi non posso suonare, mi fa male la mano.",
+					"Wissen und kennen entsprechen sapere und conoscere gut, also sag nicht so Marco (sondern conosco Marco) und nicht conosco che... (sondern so che...). Der Stolperstein ist können: Für Fähigkeiten führt es zu posso nuotare (sag so nuotare), und Ich kann Italienisch heißt So l'italiano oder Parlo italiano. Wenn du es versuchst und es nicht klappt, ist ich kann nicht schlafen non riesco a dormire, nicht non posso dormire. In der Vergangenheit gilt: ich habe kennengelernt ist ho conosciuto, und riuscire nimmt essere: sono riuscito, nicht ho riuscito."
+				],
+				"examples": [
+					{
+						"id": "a2-sapere-conoscere-1",
+						"text": "Sai dove abita Paolo?",
+						"reading": "/ˈsai ˈdove ˈabita ˈpaolo/",
+						"translation": "Weißt du, wo Paolo wohnt?",
+						"focus": "Sai",
+						"distractors": [
+							"Conosci",
+							"Puoi",
+							"Sapi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-sapere-conoscere-2",
+						"text": "Conosci mia sorella Chiara?",
+						"translation": "Kennst du meine Schwester Chiara?",
+						"focus": "Conosci",
+						"distractors": [
+							"Sai",
+							"Sapi",
+							"Conoschi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-sapere-conoscere-3",
+						"text": "Mia figlia ha sei anni e sa già nuotare.",
+						"translation": "Meine Tochter ist sechs und kann schon schwimmen.",
+						"focus": "sa",
+						"distractors": [
+							"conosce",
+							"sape",
+							"sai"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-sapere-conoscere-4",
+						"text": "Ho conosciuto Giulia a una festa l'anno scorso.",
+						"translation": "Ich habe Giulia letztes Jahr auf einer Party kennengelernt.",
+						"focus": "conosciuto",
+						"distractors": [
+							"saputo",
+							"conosco",
+							"conoscito"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-sapere-conoscere-5",
+						"text": "So che hai ragione, ma sono ancora arrabbiato.",
+						"translation": "Ich weiß, dass du recht hast, aber ich bin immer noch wütend.",
+						"focus": "So",
+						"distractors": [
+							"Conosco",
+							"Posso",
+							"Sapo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-sapere-conoscere-6",
+						"text": "C'è troppo rumore, non riesco a dormire.",
+						"translation": "Es ist zu laut, ich kann nicht einschlafen.",
+						"focus": "riesco",
+						"distractors": [
+							"riusco",
+							"riuscio",
+							"risco"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-sapere-conoscere-7",
+						"text": "Scusi, posso aprire la finestra?",
+						"translation": "Entschuldigung, darf ich das Fenster öffnen?",
+						"focus": "posso",
+						"distractors": [
+							"riesco",
+							"poto",
+							"possi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-sapere-conoscere-8",
+						"text": "Finalmente siamo riusciti a trovare un appartamento.",
+						"translation": "Endlich haben wir es geschafft, eine Wohnung zu finden.",
+						"focus": "siamo",
+						"distractors": [
+							"abbiamo",
+							"avete",
+							"hanno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 29,
+			"label": "Adverbien auf -mente und ihre Stellung",
+			"lesson": {
+				"id": "a2-adverbs-mente",
+				"level": "a2",
+				"title": "Adverbien auf -mente und wo Adverbien stehen (bene, già, sempre)",
+				"summary": "Viele Adverbien hängen -mente an die weibliche Form des Adjektivs: lento > lentamente, facile > facilmente. Kurze Adverbien stehen nach dem Verb (parla bene, mangio sempre a casa), und in zusammengesetzten Zeiten stehen già, sempre, mai, ancora zwischen Hilfsverb und Partizip: ho già mangiato.",
+				"pattern": [
+					"Adjektive auf -o: weibliche Form + mente: lenta > lentamente, sicura > sicuramente",
+					"Adjektive auf -e: + mente (veloce > velocemente); -le, -re verlieren das e: facile > facilmente",
+					"Verb + Adverb (parla bene) · Hilfsverb + già, sempre, mai, ancora + Partizip (ho già visto)"
+				],
+				"body": [
+					"Adverbien der Art und Weise bildest du, indem du -mente an die weibliche Singularform des Adjektivs hängst: lenta ergibt lentamente, vera veramente, tranquilla tranquillamente, sicura sicuramente. Adjektive auf -e hängen es einfach an: veloce ergibt velocemente, forte fortemente. Adjektive, die nach einem Vokal auf -le oder -re enden, verlieren das -e: facile ergibt facilmente, gentile gentilmente, probabile probabilmente, regolare regolarmente, particolare particolarmente. Einige sind besonders: buono ergibt bene, cattivo male, und leggero ergibt leggermente. Die Betonung eines Adverbs auf -mente liegt auf men: lentaMENte.",
+					"Viele häufige Adverbien enden nicht auf -mente: bene, male, presto, tardi, già, ancora, sempre, mai, spesso, subito, piano, forte, molto, poco. Einige Adjektive werden im Alltagsitalienischen auch unverändert als Adverbien verwendet: parla piano (sprich leise), va' forte (fahr schnell), lavora sodo (arbeite hart), vedere chiaro (klar sehen).",
+					"Ein Adverb steht normalerweise direkt nach dem Verb: Parli molto bene l'italiano; Mangio sempre a casa; Vado spesso al cinema. In zusammengesetzten Zeiten stehen die kurzen Adverbien già, sempre, mai, ancora, appena, più und anche meist zwischen Hilfsverb und Partizip: Ho già mangiato; Non sono mai stato a Venezia; Hai sempre lavorato qui? Bene, male, presto, tardi und Adverbien auf -mente stehen meist nach dem Partizip: Ho dormito bene; Ha risposto gentilmente. Adverbien, die den ganzen Satz kommentieren, wie probabilmente, sicuramente, fortunatamente und purtroppo, können ihn eröffnen: Probabilmente arriva domani; Fortunatamente nessuno si è fatto male.",
+					"Im Deutschen hat das Adverb meist dieselbe Form wie das Adjektiv (er fährt langsam), deshalb lassen Deutschsprachige das Adjektiv oft unverändert, wo das Italienische -mente oder ein eigenes Wort verlangt: guida lentamente, parla bene, nicht parla buono. Bei der Stellung hilft dir das Deutsche bei già (ich habe schon gegessen: ho già mangiato), aber nicht bei bene und den Adverbien auf -mente: Ich habe gut geschlafen heißt ho dormito bene, mit bene nach dem Partizip. Stell das Adverb auch nicht vor das Verb (io sempre mangio a casa): Es heißt mangio sempre a casa. Achte schließlich auf die Schreibung der Adjektive auf -le: facilmente, nicht facilemente."
+				],
+				"examples": [
+					{
+						"id": "a2-adverbs-mente-1",
+						"text": "Guida lentamente, la strada è bagnata.",
+						"translation": "Fahr langsam, die Straße ist nass.",
+						"focus": "lentamente",
+						"distractors": [
+							"lentomente",
+							"lentemente",
+							"lentammente"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-mente-2",
+						"text": "Ho trovato la casa facilmente.",
+						"translation": "Ich habe das Haus leicht gefunden.",
+						"focus": "facilmente",
+						"distractors": [
+							"facilemente",
+							"facilmento",
+							"facilimente"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-mente-3",
+						"text": "Parli molto bene l'italiano!",
+						"translation": "Du sprichst sehr gut Italienisch!",
+						"focus": "bene",
+						"distractors": [
+							"buono",
+							"bena",
+							"buonamente"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-mente-4",
+						"text": "Ho già mangiato, grazie.",
+						"translation": "Ich habe schon gegessen, danke.",
+						"focus": "già",
+						"distractors": [
+							"giù",
+							"mai",
+							"dopo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-mente-5",
+						"text": "Non sono mai stato a Venezia.",
+						"translation": "Ich war noch nie in Venedig.",
+						"focus": "mai",
+						"distractors": [
+							"già",
+							"nessuno",
+							"niente"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-mente-6",
+						"text": "Probabilmente Marta arriva domani sera.",
+						"translation": "Marta kommt wahrscheinlich morgen Abend an.",
+						"focus": "Probabilmente",
+						"distractors": [
+							"Probabilemente",
+							"Probabilmento",
+							"Probabile"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-mente-7",
+						"text": "Mio nonno va sempre a letto presto.",
+						"translation": "Mein Großvater geht immer früh ins Bett.",
+						"focus": "sempre",
+						"distractors": [
+							"mai",
+							"sempremente",
+							"semprè"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-mente-8",
+						"text": "Fortunatamente nessuno si è fatto male.",
+						"translation": "Zum Glück hat sich niemand verletzt.",
+						"focus": "Fortunatamente",
+						"distractors": [
+							"Fortunatemente",
+							"Fortunatomente",
+							"Fortunamente"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 30,
+			"label": "Konnektoren zum Erzählen",
+			"lesson": {
+				"id": "a2-narrative-connectors",
+				"level": "a2",
+				"title": "Konnektoren zum Erzählen: prima, poi, dopo, alla fine, mentre, quando, allora",
+				"summary": "Um eine Geschichte der Reihe nach zu erzählen, verknüpft das Italienische die Ereignisse mit prima, poi, dopo, a un certo punto und alla fine; mentre und quando verbinden zwei Handlungen zeitlich (mentre cucinavo, è arrivato Luca), und allora, così oder quindi leiten die Folge ein.",
+				"pattern": [
+					"Reihenfolge: prima, poi, dopo, a un certo punto, all'improvviso, alla fine",
+					"Zeit: quando + passato prossimo oder imperfetto · mentre + imperfetto · prima di + Infinitiv",
+					"Folge: allora, così, quindi · nachdem: dopo aver mangiato, dopo essere arrivato"
+				],
+				"body": [
+					"Um Ereignisse der Reihe nach zu erzählen, beginnst du mit prima (zuerst), fährst mit poi oder dopo fort (dann, danach) und schließt mit alla fine (am Ende, schließlich): Prima siamo andati al museo, poi abbiamo pranzato in trattoria e alla fine siamo tornati in albergo. Poi ist das übliche Wort innerhalb einer Abfolge, und e poi ist in der gesprochenen Sprache sehr häufig; dopo betont, dass etwas später kam. A un certo punto (irgendwann, an einem bestimmten Punkt) und all'improvviso (plötzlich) leiten das Ereignis ein, das die Geschichte wendet. Finalmente bedeutet endlich, nach langem Warten, und ist nicht das Wort für den letzten Schritt einer Aufzählung: Das ist alla fine oder, gehobener, infine.",
+					"Quando (als, wenn) steht mit dem passato prossimo (Perfekt) für ein einmaliges Ereignis (Quando ho aperto la porta, ho visto il gatto) und mit dem imperfetto (Präteritum/Imperfekt) für einen Hintergrund oder eine Gewohnheit (Quando ero piccolo, vivevo a Bari). Mentre (während) steht fast immer mit dem imperfetto, für die Handlung, die gerade im Gang war: Mentre cucinavo, è arrivato Luca; Mentre leggevo, ha suonato il telefono. Prima di + Infinitiv bedeutet bevor: Prima di uscire, ho chiuso le finestre. Nachdem heißt dopo + aver oder essere + Partizip: Dopo aver mangiato, abbiamo fatto una passeggiata; Dopo essere arrivati, ci siamo riposati.",
+					"Eine Folge leitest du mit allora (also, da: in der gesprochenen Sprache sehr häufig, auch als Füllwort, Allora, ...), così (also, und so) oder quindi (deshalb, etwas förmlicher) ein: Era tardi, così abbiamo preso un taxi; Pioveva, allora siamo rimasti a casa; Il museo era chiuso, quindi siamo andati al parco. Allora kann auch damals bedeuten: allora non c'erano i cellulari.",
+					"Deutschsprachige können dann mit poi (oder für eine Folge mit allora), als mit quando und während mit mentre wiedergeben, setzen aber nach mentre oft den passato prossimo (mentre ho letto): Für die Handlung im Verlauf braucht das Italienische den imperfetto, mentre leggevo. Bevor ist bei gleichem Subjekt prima di + Infinitiv: prima di uscire, nicht prima che esco. Das deutsche endlich entspricht finalmente, schließlich oder am Ende entspricht alla fine; beende eine Aufzählung also nicht mit finalmente, sonst klingt es, als hättest du ungeduldig gewartet. Und nachdem wir gegessen hatten heißt dopo aver mangiato, nicht dopo mangiando."
+				],
+				"examples": [
+					{
+						"id": "a2-narrative-connectors-1",
+						"text": "Prima siamo andati al museo, poi abbiamo pranzato in trattoria.",
+						"translation": "Zuerst sind wir ins Museum gegangen, dann haben wir in einer Trattoria zu Mittag gegessen.",
+						"focus": "poi",
+						"distractors": [
+							"mentre",
+							"durante",
+							"quando"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-2",
+						"text": "Mentre cucinavo, è arrivato Luca con i suoi amici.",
+						"translation": "Während ich kochte, kam Luca mit seinen Freunden.",
+						"focus": "Mentre",
+						"distractors": [
+							"Durante",
+							"Poi",
+							"Dopo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-3",
+						"text": "Mentre leggevo, ha suonato il telefono.",
+						"translation": "Während ich las, klingelte das Telefon.",
+						"focus": "leggevo",
+						"distractors": [
+							"ho letto",
+							"leggendo",
+							"leggerei"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-4",
+						"text": "A un certo punto è andata via la luce.",
+						"translation": "Irgendwann ist der Strom ausgefallen.",
+						"focus": "certo",
+						"distractors": [
+							"sicuro",
+							"giusto",
+							"corto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-5",
+						"text": "Abbiamo aspettato due ore e alla fine il treno è partito.",
+						"translation": "Wir haben zwei Stunden gewartet, und am Ende ist der Zug abgefahren.",
+						"focus": "fine",
+						"distractors": [
+							"finale",
+							"finalmente",
+							"ultimo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-6",
+						"text": "Finalmente sei arrivato! Ti aspettavo da un'ora.",
+						"translation": "Endlich bist du da! Ich warte seit einer Stunde auf dich.",
+						"focus": "Finalmente",
+						"distractors": [
+							"Finale",
+							"Finamente",
+							"Finalemente"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-7",
+						"text": "Prima di uscire, ho chiuso tutte le finestre.",
+						"translation": "Bevor ich aus dem Haus ging, habe ich alle Fenster geschlossen.",
+						"focus": "uscire",
+						"distractors": [
+							"uscendo",
+							"esco",
+							"uscito"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-8",
+						"text": "Pioveva molto, così siamo rimasti a casa.",
+						"translation": "Es regnete stark, also sind wir zu Hause geblieben.",
+						"focus": "così",
+						"distractors": [
+							"durante",
+							"senza",
+							"prima di"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}
