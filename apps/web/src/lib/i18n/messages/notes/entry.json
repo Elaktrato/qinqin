@@ -169,6 +169,8 @@
 	"entry.origin.title": "Heading of the entry page section that explains how a Chinese character (hanzi/kanji) got its shape (its glyph origin, from Wiktionary).",
 	"entry.page.scopeGroup": "A label under a dictionary's heading on the entry page: this dictionary was added for a group the reader is in (#318).",
 	"entry.page.scopePersonal": "A label under a dictionary's heading on the entry page: this dictionary is the reader's own, seen by nobody else (#318).",
+	"entry.page.similarPractise": "Button under the Similar words section of an entry page; opens the similar-words drill in Practice.",
+	"entry.page.similarWords": "Heading of the entry page section that compares the word with words of a similar meaning (when to use which).",
 	"entry.parts.label": "Accessible name of the parts tree. {char} is the character.",
 	"entry.parts.title": "Section heading on a character entry: the parts tree.",
 	"entry.reading.kun": "Japanese kun'yomi reading label.",

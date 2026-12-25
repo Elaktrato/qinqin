@@ -1,0 +1,386 @@
+{
+	"version": 1,
+	"license": "CC-BY-SA-4.0",
+	"attribution": "Groups of words with a similar meaning: the groups, glosses, notes and example sentences, written for this project and reviewed by agents acting as native teachers, not yet by a person (REVIEW.md). Credit: qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin).",
+	"humanReviewed": false,
+	"language": "lt",
+	"groups": [
+		{
+			"id": "zinoti-pazinti",
+			"words": [
+				{
+					"text": "žinoti",
+					"gloss": {
+						"en": "to know (a fact, information)"
+					}
+				},
+				{
+					"text": "pažinti",
+					"gloss": {
+						"en": "to know (a person, a place), be familiar with"
+					}
+				}
+			],
+			"note": {
+				"en": "žinoti is for facts and information, often followed by kad, kur or kiek. pažinti is knowing people and places you are familiar with."
+			},
+			"examples": [
+				{
+					"text": "Aš ___, kur jis gyvena.",
+					"word": "žinoti",
+					"fill": "žinau",
+					"meaning": {
+						"en": "I know where he lives."
+					}
+				},
+				{
+					"text": "Ar tu ___ mano brolį?",
+					"word": "pažinti",
+					"fill": "pažįsti",
+					"meaning": {
+						"en": "Do you know my brother?"
+					}
+				},
+				{
+					"text": "Ji ___ visus kaimynus.",
+					"word": "pažinti",
+					"fill": "pažįsta",
+					"meaning": {
+						"en": "She knows all the neighbours."
+					}
+				},
+				{
+					"text": "Ar ___, kiek dabar valandų?",
+					"word": "žinoti",
+					"fill": "žinai",
+					"meaning": {
+						"en": "Do you know what time it is?"
+					}
+				}
+			]
+		},
+		{
+			"id": "mokytis-mokyti-studijuoti",
+			"words": [
+				{
+					"text": "mokytis",
+					"gloss": {
+						"en": "to learn, to study (at school)"
+					}
+				},
+				{
+					"text": "mokyti",
+					"gloss": {
+						"en": "to teach"
+					}
+				},
+				{
+					"text": "studijuoti",
+					"gloss": {
+						"en": "to study (at university)"
+					}
+				}
+			],
+			"note": {
+				"en": "mokytis is learning; what you learn is in the genitive (mokytis lietuvių kalbos). mokyti is teaching someone. studijuoti is studying a subject at a university."
+			},
+			"examples": [
+				{
+					"text": "Aš ___ lietuvių kalbos.",
+					"word": "mokytis",
+					"fill": "mokausi",
+					"meaning": {
+						"en": "I'm learning Lithuanian."
+					}
+				},
+				{
+					"text": "Mama ___ vaikus mokykloje.",
+					"word": "mokyti",
+					"fill": "moko",
+					"meaning": {
+						"en": "Mum teaches children at school."
+					}
+				},
+				{
+					"text": "Mano sesuo ___ mediciną Vilniuje.",
+					"word": "studijuoti",
+					"fill": "studijuoja",
+					"meaning": {
+						"en": "My sister studies medicine in Vilnius."
+					}
+				},
+				{
+					"text": "Kiek laiko tu ___ anglų kalbos?",
+					"word": "mokytis",
+					"fill": "mokaisi",
+					"meaning": {
+						"en": "How long have you been learning English?"
+					}
+				}
+			]
+		},
+		{
+			"id": "eiti-vaziuoti",
+			"words": [
+				{
+					"text": "eiti",
+					"gloss": {
+						"en": "to go (on foot)"
+					}
+				},
+				{
+					"text": "važiuoti",
+					"gloss": {
+						"en": "to go (by vehicle)"
+					}
+				}
+			],
+			"note": {
+				"en": "eiti is going on foot. važiuoti is going by car, bus, train or bike."
+			},
+			"examples": [
+				{
+					"text": "Aš ___ į parduotuvę pėsčiomis.",
+					"word": "eiti",
+					"fill": "einu",
+					"meaning": {
+						"en": "I'm walking to the shop."
+					}
+				},
+				{
+					"text": "Rytoj mes ___ į Kauną traukiniu.",
+					"word": "važiuoti",
+					"fill": "važiuojame",
+					"meaning": {
+						"en": "Tomorrow we're going to Kaunas by train."
+					}
+				},
+				{
+					"text": "Vaikai ___ į mokyklą per parką.",
+					"word": "eiti",
+					"fill": "eina",
+					"meaning": {
+						"en": "The children walk to school through the park."
+					}
+				},
+				{
+					"text": "Kur tu ___ mašina?",
+					"word": "važiuoti",
+					"fill": "važiuoji",
+					"meaning": {
+						"en": "Where are you driving to?"
+					}
+				}
+			]
+		},
+		{
+			"id": "klausti-prasyti",
+			"words": [
+				{
+					"text": "klausti",
+					"gloss": {
+						"en": "to ask (a question)"
+					}
+				},
+				{
+					"text": "prašyti",
+					"gloss": {
+						"en": "to ask (for something), to request"
+					}
+				}
+			],
+			"note": {
+				"en": "klausti is asking a question; the person asked is in the genitive (klausti mokytojo). prašyti is asking someone to do or give something."
+			},
+			"examples": [
+				{
+					"text": "Jis manęs ___, kaip nueiti į stotį.",
+					"word": "klausti",
+					"fill": "klausia",
+					"meaning": {
+						"en": "He's asking me how to get to the station."
+					}
+				},
+				{
+					"text": "Aš ___ tavęs pagalbos.",
+					"word": "prašyti",
+					"fill": "prašau",
+					"meaning": {
+						"en": "I'm asking you for help."
+					}
+				},
+				{
+					"text": "Mokinys ___ mokytojo apie egzaminą.",
+					"word": "klausti",
+					"fill": "klausia",
+					"meaning": {
+						"en": "The pupil asks the teacher about the exam."
+					}
+				},
+				{
+					"text": "Mama visada ___ mūsų nevėluoti.",
+					"word": "prašyti",
+					"fill": "prašo",
+					"meaning": {
+						"en": "Mum always asks us not to be late."
+					}
+				}
+			]
+		},
+		{
+			"id": "laikas-kartas",
+			"words": [
+				{
+					"text": "laikas",
+					"gloss": {
+						"en": "time (an amount of time)"
+					}
+				},
+				{
+					"text": "kartas",
+					"gloss": {
+						"en": "time (one occasion)"
+					}
+				}
+			],
+			"note": {
+				"en": "laikas is time as an amount: neturiu laiko. kartas is one occasion: du kartus, kitą kartą."
+			},
+			"examples": [
+				{
+					"text": "Neturiu ___.",
+					"word": "laikas",
+					"fill": "laiko",
+					"meaning": {
+						"en": "I don't have time."
+					}
+				},
+				{
+					"text": "Buvau Paryžiuje du ___.",
+					"word": "kartas",
+					"fill": "kartus",
+					"meaning": {
+						"en": "I've been to Paris twice."
+					}
+				},
+				{
+					"text": "Kitą ___ ateik anksčiau.",
+					"word": "kartas",
+					"fill": "kartą",
+					"meaning": {
+						"en": "Next time come earlier."
+					}
+				},
+				{
+					"text": "Kiek ___ tu čia gyveni?",
+					"word": "laikas",
+					"fill": "laiko",
+					"meaning": {
+						"en": "How long have you lived here?"
+					}
+				}
+			]
+		},
+		{
+			"id": "nes-todel",
+			"words": [
+				{
+					"text": "nes",
+					"gloss": {
+						"en": "because (gives the reason)"
+					}
+				},
+				{
+					"text": "todėl",
+					"gloss": {
+						"en": "so, that's why (gives the result)"
+					}
+				}
+			],
+			"note": {
+				"en": "nes comes before the reason: …, nes sirgau. todėl comes before the result: Sirgau, todėl neatėjau."
+			},
+			"examples": [
+				{
+					"text": "Neatėjau, ___ sirgau.",
+					"word": "nes",
+					"meaning": {
+						"en": "I didn't come because I was ill."
+					}
+				},
+				{
+					"text": "Sirgau, ___ neatėjau.",
+					"word": "todėl",
+					"meaning": {
+						"en": "I was ill, so I didn't come."
+					}
+				},
+				{
+					"text": "Likome namie, ___ lijo.",
+					"word": "nes",
+					"meaning": {
+						"en": "We stayed at home because it was raining."
+					}
+				},
+				{
+					"text": "Lijo, ___ likome namie.",
+					"word": "todėl",
+					"meaning": {
+						"en": "It was raining, so we stayed at home."
+					}
+				}
+			]
+		},
+		{
+			"id": "dar-jau",
+			"words": [
+				{
+					"text": "dar",
+					"gloss": {
+						"en": "still; yet (with ne-)"
+					}
+				},
+				{
+					"text": "jau",
+					"gloss": {
+						"en": "already"
+					}
+				}
+			],
+			"note": {
+				"en": "dar is something still going on, or (dar ne-) not yet happened. jau is something that has already happened."
+			},
+			"examples": [
+				{
+					"text": "Traukinys ___ išvažiavo.",
+					"word": "jau",
+					"meaning": {
+						"en": "The train has already left."
+					}
+				},
+				{
+					"text": "Aš ___ nevalgiau pietų.",
+					"word": "dar",
+					"meaning": {
+						"en": "I haven't had lunch yet."
+					}
+				},
+				{
+					"text": "___ vėlu, laikas namo.",
+					"word": "jau",
+					"fill": "Jau",
+					"meaning": {
+						"en": "It's late already, time to go home."
+					}
+				},
+				{
+					"text": "Ar tu ___ čia? Maniau, kad išėjai.",
+					"word": "dar",
+					"meaning": {
+						"en": "Are you still here? I thought you'd left."
+					}
+				}
+			]
+		}
+	]
+}

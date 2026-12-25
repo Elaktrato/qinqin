@@ -1,0 +1,755 @@
+{
+	"version": 1,
+	"license": "CC-BY-SA-4.0",
+	"attribution": "Groups of words with a similar meaning: the groups, glosses, notes and example sentences, written for this project and reviewed by agents acting as native teachers, not yet by a person (REVIEW.md). Credit: qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin).",
+	"humanReviewed": false,
+	"language": "ja",
+	"groups": [
+		{
+			"id": "shiru-wakaru",
+			"words": [
+				{
+					"text": "知る",
+					"reading": "しる",
+					"gloss": {
+						"en": "to know (have heard of a fact, a person)"
+					}
+				},
+				{
+					"text": "分かる",
+					"reading": "わかる",
+					"gloss": {
+						"en": "to understand, to be able to tell"
+					}
+				}
+			],
+			"note": {
+				"en": "知っている is having the information: a fact, a name, a person. 分かる is understanding or being able to work something out. \"I don't know\" about a fact you never heard is 知らない; when you cannot follow or work it out, it is 分からない."
+			},
+			"examples": [
+				{
+					"text": "彼の電話番号を___ていますか。",
+					"word": "知る",
+					"fill": "知っ",
+					"meaning": {
+						"en": "Do you know his phone number?"
+					}
+				},
+				{
+					"text": "この漢字の意味が___ません。",
+					"word": "分かる",
+					"fill": "分かり",
+					"meaning": {
+						"en": "I don't understand the meaning of this kanji."
+					}
+				},
+				{
+					"text": "田中さんを___ていますか。",
+					"word": "知る",
+					"fill": "知っ",
+					"meaning": {
+						"en": "Do you know Mr Tanaka?"
+					}
+				},
+				{
+					"text": "日本語が少し___ます。",
+					"word": "分かる",
+					"fill": "分かり",
+					"meaning": {
+						"en": "I understand a little Japanese."
+					}
+				}
+			]
+		},
+		{
+			"id": "ageru-kureru-morau",
+			"words": [
+				{
+					"text": "あげる",
+					"gloss": {
+						"en": "to give (to someone else)"
+					}
+				},
+				{
+					"text": "くれる",
+					"gloss": {
+						"en": "to give (to me or my side)"
+					}
+				},
+				{
+					"text": "もらう",
+					"gloss": {
+						"en": "to receive, to get"
+					}
+				}
+			],
+			"note": {
+				"en": "あげる is giving away from you to others. くれる is someone giving to you or your family. もらう is receiving: the receiver is the subject, and the giver takes に or から. After a て-form they say who does a favour for whom."
+			},
+			"examples": [
+				{
+					"text": "使わなくなった自転車を弟に___ました。",
+					"word": "あげる",
+					"fill": "あげ",
+					"meaning": {
+						"en": "I gave my younger brother the bike I no longer use."
+					}
+				},
+				{
+					"text": "友達が私に本を___ました。",
+					"word": "くれる",
+					"fill": "くれ",
+					"meaning": {
+						"en": "My friend gave me a book."
+					}
+				},
+				{
+					"text": "私は友達から本を___ました。",
+					"word": "もらう",
+					"fill": "もらい",
+					"meaning": {
+						"en": "I got a book from my friend."
+					}
+				},
+				{
+					"text": "母が私に誕生日のケーキを作って___ました。",
+					"word": "くれる",
+					"fill": "くれ",
+					"meaning": {
+						"en": "My mother made me a cake for my birthday."
+					}
+				},
+				{
+					"text": "先生に褒めて___ました。",
+					"word": "もらう",
+					"fill": "もらい",
+					"meaning": {
+						"en": "My teacher praised me."
+					}
+				}
+			]
+		},
+		{
+			"id": "au-miru",
+			"words": [
+				{
+					"text": "会う",
+					"reading": "あう",
+					"gloss": {
+						"en": "to meet, to see (a person)"
+					}
+				},
+				{
+					"text": "見る",
+					"reading": "みる",
+					"gloss": {
+						"en": "to look at, to watch"
+					}
+				}
+			],
+			"note": {
+				"en": "会う is meeting a person, and takes に: 友達に会う. 見る is looking at or watching something: a film, TV, the sky. \"I saw my friend yesterday\" in the sense of meeting is 会った, not 見た."
+			},
+			"examples": [
+				{
+					"text": "駅で友達に___ました。",
+					"word": "会う",
+					"fill": "会い",
+					"meaning": {
+						"en": "I met a friend at the station."
+					}
+				},
+				{
+					"text": "昨日テレビを___ました。",
+					"word": "見る",
+					"fill": "見",
+					"meaning": {
+						"en": "I watched TV yesterday."
+					}
+				},
+				{
+					"text": "明日、田中さんに___予定です。",
+					"word": "会う",
+					"fill": "会う",
+					"meaning": {
+						"en": "I'm meeting Mr Tanaka tomorrow."
+					}
+				},
+				{
+					"text": "夜、空の星を___ました。",
+					"word": "見る",
+					"fill": "見",
+					"meaning": {
+						"en": "At night I looked at the stars in the sky."
+					}
+				}
+			]
+		},
+		{
+			"id": "kiru-haku-kaburu",
+			"words": [
+				{
+					"text": "着る",
+					"reading": "きる",
+					"gloss": {
+						"en": "to wear, to put on (on the upper body or whole body)"
+					}
+				},
+				{
+					"text": "はく",
+					"gloss": {
+						"en": "to wear, to put on (on the legs and feet)"
+					}
+				},
+				{
+					"text": "かぶる",
+					"gloss": {
+						"en": "to wear, to put on (on the head)"
+					}
+				}
+			],
+			"note": {
+				"en": "Japanese chooses the verb by where it goes. 着る: shirts, coats, dresses. はく: trousers, skirts, socks, shoes. かぶる: hats, caps, helmets. (Glasses take かける.)"
+			},
+			"examples": [
+				{
+					"text": "寒いので、コートを___て出かけました。",
+					"word": "着る",
+					"fill": "着",
+					"meaning": {
+						"en": "It was cold, so I put on a coat and went out."
+					}
+				},
+				{
+					"text": "玄関で靴を___ます。",
+					"word": "はく",
+					"fill": "はき",
+					"meaning": {
+						"en": "I put on my shoes at the entrance."
+					}
+				},
+				{
+					"text": "日差しが強いから、帽子を___てください。",
+					"word": "かぶる",
+					"fill": "かぶっ",
+					"meaning": {
+						"en": "The sun is strong, so please wear a hat."
+					}
+				},
+				{
+					"text": "今日はジーンズを___ています。",
+					"word": "はく",
+					"fill": "はい",
+					"meaning": {
+						"en": "I'm wearing jeans today."
+					}
+				},
+				{
+					"text": "新しいシャツを___てみました。",
+					"word": "着る",
+					"fill": "着",
+					"meaning": {
+						"en": "I tried on a new shirt."
+					}
+				}
+			]
+		},
+		{
+			"id": "aru-iru",
+			"words": [
+				{
+					"text": "ある",
+					"gloss": {
+						"en": "to be, to exist (things, plants, events)"
+					}
+				},
+				{
+					"text": "いる",
+					"gloss": {
+						"en": "to be, to exist (people and animals)"
+					}
+				}
+			],
+			"note": {
+				"en": "いる is for living things that move: people and animals. ある is for objects, plants, places and events."
+			},
+			"examples": [
+				{
+					"text": "机の上に本が___ます。",
+					"word": "ある",
+					"fill": "あり",
+					"meaning": {
+						"en": "There's a book on the desk."
+					}
+				},
+				{
+					"text": "公園に子どもが___ます。",
+					"word": "いる",
+					"fill": "い",
+					"meaning": {
+						"en": "There are children in the park."
+					}
+				},
+				{
+					"text": "うちには猫が二匹___ます。",
+					"word": "いる",
+					"fill": "い",
+					"meaning": {
+						"en": "We have two cats at home."
+					}
+				},
+				{
+					"text": "駅の近くに銀行が___ます。",
+					"word": "ある",
+					"fill": "あり",
+					"meaning": {
+						"en": "There's a bank near the station."
+					}
+				}
+			]
+		},
+		{
+			"id": "omou-kangaeru",
+			"words": [
+				{
+					"text": "思う",
+					"reading": "おもう",
+					"gloss": {
+						"en": "to think, to feel (an opinion, an impression)"
+					}
+				},
+				{
+					"text": "考える",
+					"reading": "かんがえる",
+					"gloss": {
+						"en": "to think about, to consider (reasoning)"
+					}
+				}
+			],
+			"note": {
+				"en": "思う is what you think or feel, an opinion or impression: 〜と思う \"I think that …\". 考える is the work of thinking something through: a problem, a plan, the future."
+			},
+			"examples": [
+				{
+					"text": "国の家族に早く会いたいと___ています。",
+					"word": "思う",
+					"fill": "思っ",
+					"meaning": {
+						"en": "I'm longing to see my family back home soon."
+					}
+				},
+				{
+					"text": "この問題をよく___てください。",
+					"word": "考える",
+					"fill": "考え",
+					"meaning": {
+						"en": "Please think this problem over carefully."
+					}
+				},
+				{
+					"text": "卒業したら何をするか、まだ___ています。",
+					"word": "考える",
+					"fill": "考え",
+					"meaning": {
+						"en": "I'm still thinking about what to do after I graduate."
+					}
+				},
+				{
+					"text": "この映画はおもしろいと___ます。",
+					"word": "思う",
+					"fill": "思い",
+					"meaning": {
+						"en": "I think this film is interesting."
+					}
+				}
+			]
+		},
+		{
+			"id": "oshieru-narau",
+			"words": [
+				{
+					"text": "教える",
+					"reading": "おしえる",
+					"gloss": {
+						"en": "to teach; to tell (directions, a number)"
+					}
+				},
+				{
+					"text": "習う",
+					"reading": "ならう",
+					"gloss": {
+						"en": "to learn (from a teacher, by lessons)"
+					}
+				}
+			],
+			"note": {
+				"en": "教える is giving knowledge: teaching, and also telling someone the way or your phone number. 習う is learning from a teacher, a skill in lessons. (勉強する is studying on your own.)"
+			},
+			"examples": [
+				{
+					"text": "私は山田先生からピアノを___ています。",
+					"word": "習う",
+					"fill": "習っ",
+					"meaning": {
+						"en": "I take piano lessons from Ms Yamada."
+					}
+				},
+				{
+					"text": "駅までの道を___てください。",
+					"word": "教える",
+					"fill": "教え",
+					"meaning": {
+						"en": "Please tell me the way to the station."
+					}
+				},
+				{
+					"text": "電話番号を___てもらえますか。",
+					"word": "教える",
+					"fill": "教え",
+					"meaning": {
+						"en": "Could you tell me your phone number?"
+					}
+				},
+				{
+					"text": "子どものころ、水泳を___ました。",
+					"word": "習う",
+					"fill": "習い",
+					"meaning": {
+						"en": "I took swimming lessons as a child."
+					}
+				}
+			]
+		},
+		{
+			"id": "samui-tsumetai",
+			"words": [
+				{
+					"text": "寒い",
+					"reading": "さむい",
+					"gloss": {
+						"en": "cold (the weather, the air around you)"
+					}
+				},
+				{
+					"text": "冷たい",
+					"reading": "つめたい",
+					"gloss": {
+						"en": "cold (to the touch: water, a drink, hands)"
+					}
+				}
+			],
+			"note": {
+				"en": "寒い is the cold you feel all over: weather, a room. 冷たい is the cold of something you touch or drink, and also a cold, unfriendly person."
+			},
+			"examples": [
+				{
+					"text": "今日はとても___です。",
+					"word": "寒い",
+					"meaning": {
+						"en": "It's very cold today."
+					}
+				},
+				{
+					"text": "___水を一杯ください。",
+					"word": "冷たい",
+					"meaning": {
+						"en": "A glass of cold water, please."
+					}
+				},
+				{
+					"text": "冬の北海道は___です。",
+					"word": "寒い",
+					"meaning": {
+						"en": "Hokkaido is cold in winter."
+					}
+				},
+				{
+					"text": "外にいたので、手が___なりました。",
+					"word": "冷たい",
+					"fill": "冷たく",
+					"meaning": {
+						"en": "I was outside, so my hands got cold."
+					}
+				}
+			]
+		},
+		{
+			"id": "atsui-hot",
+			"words": [
+				{
+					"text": "暑い",
+					"reading": "あつい",
+					"gloss": {
+						"en": "hot (the weather, the air around you)"
+					}
+				},
+				{
+					"text": "熱い",
+					"reading": "あつい",
+					"gloss": {
+						"en": "hot (to the touch: tea, a bath, a stove)"
+					}
+				}
+			],
+			"note": {
+				"en": "They sound the same. 暑い is hot weather or a hot room; 熱い is something hot to touch or drink. (The opposites: 寒い and 冷たい.)"
+			},
+			"examples": [
+				{
+					"text": "夏の東京は___です。",
+					"word": "暑い",
+					"meaning": {
+						"en": "Tokyo is hot in summer."
+					}
+				},
+				{
+					"text": "このお茶は___から気をつけて。",
+					"word": "熱い",
+					"meaning": {
+						"en": "This tea is hot, so be careful."
+					}
+				},
+				{
+					"text": "___お風呂が好きです。",
+					"word": "熱い",
+					"meaning": {
+						"en": "I like a hot bath."
+					}
+				},
+				{
+					"text": "今日は___ですね。",
+					"word": "暑い",
+					"meaning": {
+						"en": "It's hot today, isn't it?"
+					}
+				}
+			]
+		},
+		{
+			"id": "hayai",
+			"words": [
+				{
+					"text": "早い",
+					"reading": "はやい",
+					"gloss": {
+						"en": "early; soon"
+					}
+				},
+				{
+					"text": "速い",
+					"reading": "はやい",
+					"gloss": {
+						"en": "fast, quick (speed)"
+					}
+				}
+			],
+			"note": {
+				"en": "They sound the same. 早い is about time: early, too soon. 速い is about speed: a fast train, a fast runner."
+			},
+			"examples": [
+				{
+					"text": "明日は朝___起きます。",
+					"word": "早い",
+					"fill": "早く",
+					"meaning": {
+						"en": "I'll get up early tomorrow morning."
+					}
+				},
+				{
+					"text": "新幹線はとても___です。",
+					"word": "速い",
+					"meaning": {
+						"en": "The Shinkansen is very fast."
+					}
+				},
+				{
+					"text": "彼は走るのが___です。",
+					"word": "速い",
+					"meaning": {
+						"en": "He's a fast runner."
+					}
+				},
+				{
+					"text": "まだ九時だよ。寝るには___よ。",
+					"word": "早い",
+					"meaning": {
+						"en": "It's only nine o'clock. It's too early for bed."
+					}
+				}
+			]
+		},
+		{
+			"id": "sumu-tomaru-ikiru",
+			"words": [
+				{
+					"text": "住む",
+					"reading": "すむ",
+					"gloss": {
+						"en": "to live (in a place), to reside"
+					}
+				},
+				{
+					"text": "泊まる",
+					"reading": "とまる",
+					"gloss": {
+						"en": "to stay (overnight: a hotel, a friend's house)"
+					}
+				},
+				{
+					"text": "生きる",
+					"reading": "いきる",
+					"gloss": {
+						"en": "to live, to be alive"
+					}
+				}
+			],
+			"note": {
+				"en": "住む is where your home is: 東京に住んでいる. 泊まる is staying the night somewhere that is not your home. 生きる is being alive."
+			},
+			"examples": [
+				{
+					"text": "生まれてからずっと東京に___でいます。",
+					"word": "住む",
+					"fill": "住ん",
+					"meaning": {
+						"en": "I've lived in Tokyo ever since I was born."
+					}
+				},
+				{
+					"text": "今夜はホテルに___ます。",
+					"word": "泊まる",
+					"fill": "泊まり",
+					"meaning": {
+						"en": "I'm staying at a hotel tonight."
+					}
+				},
+				{
+					"text": "祖母は百歳まで___ました。",
+					"word": "生きる",
+					"fill": "生き",
+					"meaning": {
+						"en": "My grandmother lived to a hundred."
+					}
+				},
+				{
+					"text": "友達の家に二晩___ました。",
+					"word": "泊まる",
+					"fill": "泊まり",
+					"meaning": {
+						"en": "I stayed two nights at a friend's house."
+					}
+				}
+			]
+		},
+		{
+			"id": "kiku-kikoeru",
+			"words": [
+				{
+					"text": "聞く",
+					"reading": "きく",
+					"gloss": {
+						"en": "to listen (on purpose); to ask"
+					}
+				},
+				{
+					"text": "聞こえる",
+					"reading": "きこえる",
+					"gloss": {
+						"en": "to be heard, can hear"
+					}
+				}
+			],
+			"note": {
+				"en": "聞く is listening on purpose, and also asking someone. 聞こえる is a sound reaching your ears, whether you want it or not: the sound takes が."
+			},
+			"examples": [
+				{
+					"text": "毎朝ラジオを___ます。",
+					"word": "聞く",
+					"fill": "聞き",
+					"meaning": {
+						"en": "I listen to the radio every morning."
+					}
+				},
+				{
+					"text": "隣の部屋から音楽が___ます。",
+					"word": "聞こえる",
+					"fill": "聞こえ",
+					"meaning": {
+						"en": "I can hear music from the next room."
+					}
+				},
+				{
+					"text": "分からないことは先生に___てください。",
+					"word": "聞く",
+					"fill": "聞い",
+					"meaning": {
+						"en": "Ask the teacher about anything you don't understand."
+					}
+				},
+				{
+					"text": "声が小さくて、よく___ません。",
+					"word": "聞こえる",
+					"fill": "聞こえ",
+					"meaning": {
+						"en": "Your voice is quiet, I can't hear you well."
+					}
+				}
+			]
+		},
+		{
+			"id": "tanoshii-ureshii",
+			"words": [
+				{
+					"text": "楽しい",
+					"reading": "たのしい",
+					"gloss": {
+						"en": "fun, enjoyable (an activity, a time)"
+					}
+				},
+				{
+					"text": "嬉しい",
+					"reading": "うれしい",
+					"gloss": {
+						"en": "glad, happy (a feeling about something that happened)"
+					}
+				}
+			],
+			"note": {
+				"en": "楽しい describes an activity or a time you enjoy: a trip, a party. 嬉しい is the gladness you feel when something good happens to you: a present, good news."
+			},
+			"examples": [
+				{
+					"text": "旅行はとても___です。",
+					"word": "楽しい",
+					"fill": "楽しかった",
+					"meaning": {
+						"en": "The trip was a lot of fun."
+					}
+				},
+				{
+					"text": "試験に合格して、とても___です。",
+					"word": "嬉しい",
+					"meaning": {
+						"en": "I passed the exam, I'm so happy."
+					}
+				},
+				{
+					"text": "プレゼントをもらって___です。",
+					"word": "嬉しい",
+					"meaning": {
+						"en": "I'm glad I got a present."
+					}
+				},
+				{
+					"text": "昨日のパーティーは___です。",
+					"word": "楽しい",
+					"fill": "楽しかった",
+					"meaning": {
+						"en": "Yesterday's party was fun."
+					}
+				}
+			]
+		}
+	]
+}

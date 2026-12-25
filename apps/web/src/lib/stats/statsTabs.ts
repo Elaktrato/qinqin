@@ -5,8 +5,8 @@ import { hasCharacterMap } from '#lib/languages/profiles.ts';
 import { t, type MessageKey } from '#lib/i18n/index.ts';
 import { normalizePath } from '#lib/routing/routeAccess.ts';
 
-/** The views of Progress; `week` (your week) and `milestones` are pages of their own under the place, not tabs. */
-export type StatsTabId = 'overview' | 'characters' | 'forecast' | 'goals' | 'week' | 'milestones';
+/** The views of Progress; `week` (your week), `year` (your year) and `milestones` are pages of their own under the place, not tabs. */
+export type StatsTabId = 'overview' | 'characters' | 'forecast' | 'goals' | 'week' | 'year' | 'milestones';
 
 export interface StatsTab {
 	id: StatsTabId;
@@ -29,8 +29,9 @@ const CHARACTERS: StatsTab = tab('characters', 'stats.tabs.characters', '/stats/
 const FORECAST: StatsTab = tab('forecast', 'stats.tabs.forecast', '/stats/forecast');
 const GOALS: StatsTab = tab('goals', 'stats.tabs.goals', '/stats/goals');
 const WEEK: StatsTab = tab('week', 'stats.week.title', '/stats/week');
+const YEAR: StatsTab = tab('year', 'stats.year.title', '/stats/year');
 const MILESTONES: StatsTab = tab('milestones', 'milestones.section', '/stats/milestones');
-const VIEWS = [OVERVIEW, CHARACTERS, FORECAST, GOALS, WEEK, MILESTONES];
+const VIEWS = [OVERVIEW, CHARACTERS, FORECAST, GOALS, WEEK, YEAR, MILESTONES];
 
 /**
  * statsTabs lists the views of Progress for the workspace language (#363): Overview always; Characters (the
@@ -50,9 +51,9 @@ export function activeStatsTab(path: string): StatsTabId | null {
 	return null;
 }
 
-/** isStatsTab: the view is one of the tabs (your week and milestones are pages with their own head). */
+/** isStatsTab: the view is one of the tabs (your week, your year and milestones are pages with their own head). */
 export function isStatsTab(id: StatsTabId | null): boolean {
-	return id !== null && id !== 'week' && id !== 'milestones';
+	return id !== null && id !== 'week' && id !== 'year' && id !== 'milestones';
 }
 
 /** statsPanelLabel names the panel (and the page title) of a view. */

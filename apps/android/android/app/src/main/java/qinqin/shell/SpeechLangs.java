@@ -20,7 +20,8 @@ final class SpeechLangs {
      * Portuguese is taught; a Brazilian voice speaks only when there is no voice of Portugal, and the web app says
      * so from the tag the check answers). "es" tries Spain, then the United States and Mexico, then any Spanish voice
      * (#207: the Spanish of Spain is taught, the same way); "ms" tries Malaysia, then any Malay voice (#210); "en" tries the United Kingdom, then the United States, then any
-     * English voice (British English is taught; an American voice is fine where there is no British one). Anything
+     * English voice (British English is taught; an American voice is fine where there is no British one); "it" tries
+     * Italy, then any Italian voice (Standard Italian is taught; a Swiss Italian voice speaks it too). Anything
      * that is not a language tag has no candidates.
      */
     static String[] candidates(String lang) {
@@ -51,6 +52,10 @@ final class SpeechLangs {
                 if (!out.contains("en-" + r)) out.add("en-" + r);
             }
             out.add("en");
+        } else if (code.equals("it")) {
+            if (region != null) out.add("it-" + region);
+            if (!out.contains("it-IT")) out.add("it-IT");
+            out.add("it");
         } else if (code.equals("ms")) {
             if (region != null) out.add("ms-" + region);
             if (!out.contains("ms-MY")) out.add("ms-MY");

@@ -7,7 +7,8 @@
 	import { problemText } from './readAloudText';
 
 	// The read-aloud controls (#232), stuck to the bottom of the reading column while read aloud is not idle:
-	// previous, pause/resume, next and stop as icon buttons, then speed and the shadowing switch. A problem (no voice,
+	// previous, pause/resume, next and stop as icon buttons, then speed, the shadowing switch and the switch that hides
+	// the text (listen first). A problem (no voice,
 	// no speech, a failed voice, nothing to read) replaces the controls with what happened and what to do. What
 	// changes is announced by the reader's own live region, never here: this bar only shows (a screen reader must
 	// not talk over the voice or over the learner's turn).
@@ -16,6 +17,8 @@
 		language,
 		onrate,
 		onshadowing,
+		hideText = false,
+		onhidetext,
 		pauseButton = $bindable(undefined),
 		element = $bindable(undefined)
 	}: {
@@ -24,6 +27,9 @@
 		language: string;
 		onrate: (rate: number) => void;
 		onshadowing: (on: boolean) => void;
+		/** Listen first: whether the chapter's text is hidden, and the switch that hides or shows it. */
+		hideText?: boolean;
+		onhidetext?: (on: boolean) => void;
 		/** The pause/resume button: focus goes there when reading starts. */
 		pauseButton?: HTMLElement;
 		/** The bar itself (focus moves into it when a problem replaces the controls). */
@@ -121,6 +127,12 @@
 			</label>
 			<!-- Visible under the switch: on a phone there is no tooltip to explain the term. -->
 			<p class="hint" id="aloud-shadowing-hint">{t('reader.aloud.shadowingHint')}</p>
+			{#if onhidetext}
+				<label class="hide-text">
+					<input type="checkbox" checked={hideText} onchange={(e) => onhidetext(e.currentTarget.checked)} />
+					<span>{t('reader.listen.hideText')}</span>
+				</label>
+			{/if}
 		</div>
 		{#if stateText}
 			<p class="state">{stateText}</p>
@@ -179,7 +191,8 @@
 	}
 
 	.speed,
-	.shadowing {
+	.shadowing,
+	.hide-text {
 		display: inline-flex;
 		align-items: center;
 		gap: var(--space-1);
@@ -195,7 +208,8 @@
 		padding: var(--space-1) 0;
 	}
 
-	.shadowing input {
+	.shadowing input,
+	.hide-text input {
 		width: 1.1rem;
 		height: 1.1rem;
 		accent-color: var(--accent);

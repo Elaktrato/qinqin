@@ -25,6 +25,8 @@
 	"activity.source.drill.politeForms.label": "Activity source name: answers of the Korean polite-form drill.",
 	"activity.source.drill.sentenceDictation.count": "{n} is a number or \"32 of 50\"; the plural follows the count (a goal's target). One answer of the sentence dictation drill.",
 	"activity.source.drill.sentenceDictation.label": "Activity source (heatmap tip, goals, weekly summary): answers of the sentence dictation drill.",
+	"activity.source.drill.similarWords.count": "{n} is a number or \"32 of 50\"; the plural follows the count (a goal's target). One answer of the similar-words drill.",
+	"activity.source.drill.similarWords.label": "The similar-words drill as an activity source (goals, weekly summary).",
 	"activity.source.drill.soundPairs.count": "{n} is a number or \"32 of 50\"; the plural follows the count (a goal's target). One answer of the sound-pair drill.",
 	"activity.source.drill.soundPairs.label": "Activity source (heatmap tip, goals, weekly summary): the sound-pair drill, the same name as its title on the Practice list.",
 	"activity.source.drill.translation.count": "{n} is a number or \"32 of 50\"; the plural follows the count (a goal's target). One translation exercise or one answer of the translation drill.",

@@ -106,21 +106,23 @@ func (Source) Fetch(_ context.Context, id string) (sources.Imported, error) {
 }
 
 // Entry is one text of the catalogue (GET /api/library/graded): everything but the paragraphs; chapters is 1 for a
-// short text, glosses are every chapter's.
+// short text, glosses are every chapter's, questions a list per chapter.
 type Entry struct {
-	ID            string   `json:"id"`
-	Language      string   `json:"language"`
-	Scheme        string   `json:"scheme"`
-	Level         int      `json:"level"`
-	LevelName     string   `json:"levelName"`
-	Levels        int      `json:"levels"`
-	Kind          string   `json:"kind"`
-	Title         string   `json:"title"`
-	Length        int      `json:"length"`
-	Chapters      int      `json:"chapters"`
-	Names         []string `json:"names"`
-	Glosses       []Gloss  `json:"glosses"`
-	HumanReviewed bool     `json:"humanReviewed"`
+	ID        string   `json:"id"`
+	Language  string   `json:"language"`
+	Scheme    string   `json:"scheme"`
+	Level     int      `json:"level"`
+	LevelName string   `json:"levelName"`
+	Levels    int      `json:"levels"`
+	Kind      string   `json:"kind"`
+	Title     string   `json:"title"`
+	Length    int      `json:"length"`
+	Chapters  int      `json:"chapters"`
+	Names     []string `json:"names"`
+	Glosses   []Gloss  `json:"glosses"`
+	// Questions are the questions of each chapter, a list per chapter (empty where a chapter has none).
+	Questions     [][]Question `json:"questions"`
+	HumanReviewed bool         `json:"humanReviewed"`
 }
 
 // Catalogue lists the texts of language ("" for every language) in file order; never nil.
@@ -138,7 +140,7 @@ func Catalogue(language string) []Entry {
 			out = append(out, Entry{
 				ID: t.ID, Language: f.Language, Scheme: f.Scheme, Level: t.Level, LevelName: f.Levels[t.Level],
 				Levels: len(f.Levels), Kind: t.Kind, Title: t.Title, Length: Length(f.Language, t),
-				Chapters: len(t.Parts()), Names: t.Names, Glosses: t.AllGlosses(), HumanReviewed: f.HumanReviewed,
+				Chapters: len(t.Parts()), Names: t.Names, Glosses: t.AllGlosses(), Questions: t.AllQuestions(), HumanReviewed: f.HumanReviewed,
 			})
 		}
 	}

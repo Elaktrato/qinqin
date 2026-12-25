@@ -1,6 +1,6 @@
 <script lang="ts">
 	// The reader's top row (#418, from BookView): back to Read, the book's title, then the bookmark of the place at
-	// the top of the screen, read aloud, and on a phone the contents (bookmarks, highlights, words) and display sheets.
+	// the top of the screen, read aloud, listen first, and on a phone the contents (bookmarks, highlights, words) and display sheets.
 	import { t } from '#lib/i18n/index.ts';
 	import { IconButton } from '#lib/ui/index.ts';
 	import { LIBRARY_HREF } from './route';
@@ -56,6 +56,13 @@
 				placement="below-end"
 				bind:element={reader.aloud.button}
 				onclick={() => reader.aloud.start(reader.aloud.selectionNow())}
+			/>
+			<!-- Listen first (stories read aloud): the chapter read from its start with its text hidden. -->
+			<IconButton
+				label={t('reader.listen.start')}
+				icon="eye-off"
+				placement="below-end"
+				onclick={() => reader.aloud.listen()}
 			/>
 		{/if}
 		<span class="page-rail-button">{@render railButton((el) => (reader.rail.pageButton = el))}</span>

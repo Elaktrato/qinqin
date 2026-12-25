@@ -98,7 +98,7 @@ UI in native code.
 - **Bridge level and features** (`docs/contracts/version/`): the shell knows what it implements (SHELL_BRIDGE in
   `apps/android/src/firstrun/verify.ts`: level 1, features `files`, `haptics`, `keep-awake`, `local-notifications`,
   `print`, `share`, `status-bar`, `tts`; the server lists the features its web app uses when present, the same eight,
-  contract 3; `print` since contract 308) and warns on its first-run screen when
+  contract 3; `print` since contract 312) and warns on its first-run screen when
   `bridgeCompatibility` against the server's `/api/version` says `shellOutdated` or `serverOutdated`. A server
   never refuses a shell, and the shell never refuses a server. The web app raises the level when it starts to
   rely on a shell behaviour an older shell lacks.

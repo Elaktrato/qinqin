@@ -20,6 +20,23 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   writing sheet with each character's stroke order and practice boxes to trace and fill. The Android app prints
   through Android's print screen (also for the practice exam report), so it needs the new app version; an older app
   warns on its first screen that the server uses a feature it lacks.
+- **Your year in review.** Progress → **Your 2026 in review** looks back at a calendar year: days studied, time,
+  reviews, new cards, words known and the longest streak, a chart of time, reviews, new cards, reading or points by
+  day, week or month (tap a column to read it), your weekly rhythm, every day of the year shaded, when in the day you
+  study, how you answered, your hardest words, records and most read books. It fits a few weeks of data too.
+- **Listen first in the Reader.** The new eye button beside **Read aloud** reads a chapter to you with the text
+  blurred, then you show the text when you are ready, so any book or graded story becomes listening practice. Graded
+  readers in Chinese and German now end each chapter with three questions about it, in the text's language with an
+  English translation on tap, checked on your device without an AI key (more languages to follow).
+- **Similar words.** Words with a similar meaning that are easy to mix up, side by side: 知道 · 认识, 知る · 分かる,
+  wissen · kennen, ser · estar, say · tell and about a hundred more pairs in Chinese, Japanese, German (explained in
+  Croatian too), Spanish, Portuguese, Russian, Korean, English, Lithuanian and Malay. A new Practice drill asks which
+  word fits a sentence and then shows when to use which; pairs you get wrong come back sooner. A word's page shows its
+  comparison under Similar words. It needs no cards.
+- **Italian as a study language (first step).** An Italian workspace reads its texts word by word, and a lookup of an
+  elided word reads each piece: *l'uomo* gives *l'* (the) and *uomo* (man), *dell'acqua* gives *dell'* and *acqua*,
+  with the typographic apostrophe (l’uomo) too, while *po'* stays one word. The Italian dictionaries follow as data
+  packs.
 - **English dictionary packs.** English can be installed as a study language with about 90,000 words: British spelling
   and Received Pronunciation IPA, American words and spellings labelled ("American spelling · in Britain: colour")
   with the American IPA beside the British one, English definitions, German and Croatian meanings, and a form index
