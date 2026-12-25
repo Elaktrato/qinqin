@@ -160,6 +160,24 @@ describe('the print view', () => {
 		expect(document.querySelectorAll('.print-root')).toHaveLength(1);
 	});
 
+	it('asks for the stroke order of characters whose word arrives after the writing sheet opened', async () => {
+		ctx = testContext();
+		const ws = { id: 1, language: 'zh', name: 'zh', settings: {}, updatedAt: 't' } as Workspace;
+		ctx.session.workspaces.set({ list: [ws], current: ws });
+		const early = [row(1, '学', null, []), { ...row(2, '', null, []), based: false }];
+		const props = { open: true, workspaceId: 1, generalDeck: 'General' };
+		const { rerender } = render(ExportDialog, { props: { ...props, rows: early }, context: ctx.context });
+		await fireEvent.click(screen.getByRole('radio', { name: /Print or save as PDF/ }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Open the print view' }));
+		const view = screen.getByRole('dialog', { name: 'Print a sheet' });
+		await fireEvent.click(within(view).getByRole('tab', { name: 'Writing sheet' }));
+		expect(within(view).getByText(/1 word is still waiting/)).toBeTruthy();
+		await waitFor(() => expect(within(view).getByText('No stroke order for this character')).toBeTruthy());
+		await rerender({ ...props, rows: [early[0], row(2, '大', 'dà', ['big'])] });
+		await waitFor(() => expect(within(view).getByText('3 strokes')).toBeTruthy());
+		expect(within(view).getByRole('region', { name: '大' }).querySelectorAll('.steps svg')).toHaveLength(3);
+	});
+
 	it('has no writing sheet for a language written in letters', async () => {
 		const view = await open('de');
 		expect(within(view).queryByRole('tab', { name: 'Writing sheet' })).toBeNull();
