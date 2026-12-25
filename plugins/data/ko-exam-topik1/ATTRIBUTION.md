@@ -24,9 +24,10 @@ app draws an exam from them in the layout of `paper.json` and shows a report aft
 
 ## State
 
-Version 0.1 holds 200 questions (15 topic texts, 30 gap sentences, 15 notices, 15 short texts, 15 main-idea texts, 20
-mid-length texts, 10 sentence-order sets, 5 texts to place a sentence in and 25 long texts), about five full exams
-with no question repeated. AI agents acting as strict native-speaker teachers reviewed every text and question in
-four rounds, and blind solvers who did not see the answers matched the key on every question in every round; the
+Version 1.0 holds 640 questions (48 topic texts, 96 gap sentences, 48 notices, 48 short texts, 48 main-idea texts,
+64 mid-length texts, 32 sentence-order sets, 16 texts to place a sentence in and 80 long texts), about sixteen full
+exams with no question repeated. AI agents acting as strict native-speaker teachers reviewed every text and question
+(the first 200 in four rounds, the 440 added in version 1.0 in five more), and blind solvers who did not see the
+answers matched the key on every question in every round; the
 questions they flagged were rewritten and solved again. The wording was checked against the app's beginner word list
 (`ko-levels`). Not reviewed by a native speaker.
