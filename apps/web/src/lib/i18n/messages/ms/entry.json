@@ -375,6 +375,7 @@
 	"entry.word.partner.perfective": "perfektif:",
 	"entry.word.pluralOnly": "jamak sahaja",
 	"entry.word.singularOnly": "tunggal sahaja",
+	"entry.word.spelling.for": "bagi <word>{word}</word>",
 	"entry.word.spelling.inBritain": "di Britain: <word>{word}</word>",
 	"entry.word.spelling.inPortugal": "di Portugal: <word>{word}</word>",
 	"entry.word.spelling.inSpain": "di Sepanyol: <word>{word}</word>",
@@ -390,6 +391,8 @@
 	"entry.word.variety.oldSpelling": "ejaan lama",
 	"entry.word.variety.otherSpelling": "ejaan lain",
 	"entry.word.variety.pre1990": "ejaan sebelum perjanjian 1990",
+	"entry.word.variety.regional": "daerah",
+	"entry.word.variety.regionalSpelling": "bentuk daerah",
 	"entry.wordsWith.label": "Perkataan yang bermula dengan {char}",
 	"entry.wordsWith.title": "Perkataan"
 }

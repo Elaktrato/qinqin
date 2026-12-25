@@ -420,6 +420,21 @@ SHA-256) in `ATTRIBUTION.md`, and are remote packs pinned from the `data-2026-12
 are served by the running server and never compiled into the binary, the web build or the APK. They replace the
 hand-written CC0 demo dictionary `es-demo`, which is retired.
 
+### French data: CC BY-SA 4.0
+
+The packs for the French of France are recorded, with every source, in `docs/sources.md`, "French", and follow the
+Spanish rules above: one language pair per dictionary pack (fr→en or fr→de), the shared data in language-only packs
+with no meanings.
+
+| Packs | Licence | From |
+|---|---|---|
+| `fr-words`, `enwiktionary-fr-en`, `dewiktionary-fr-de`, `fr-forms` | CC BY-SA 4.0 | English and German Wiktionary, via kaikki.org |
+
+The four packs are built by the `romance-packs` workflow (`server/tools/romancepacks --language fr`), each with its
+licence as `LICENSE` and its credits and inputs (URL, size, SHA-256) in `ATTRIBUTION.md`, and are remote packs pinned
+from the `data-2026-12-25` release. Like every BY-SA pack they are served by the running server and never compiled into
+the binary, the web build or the APK.
+
 ### Malay data (#210): CC BY-SA 4.0, Tatoeba's CC BY 2.0 FR, and CC BY-SA 4.0 for what qinqin writes
 
 The Malay packs teach the Malay of Malaysia and are recorded, with every source, in `docs/sources.md`, "Malay". The

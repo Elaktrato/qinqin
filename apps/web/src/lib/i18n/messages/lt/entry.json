@@ -392,6 +392,7 @@
 	"entry.word.partner.perfective": "įvykio veikslas:",
 	"entry.word.pluralOnly": "tik daugiskaita",
 	"entry.word.singularOnly": "tik vienaskaita",
+	"entry.word.spelling.for": "vietoj <word>{word}</word>",
 	"entry.word.spelling.inBritain": "Didžiojoje Britanijoje: <word>{word}</word>",
 	"entry.word.spelling.inPortugal": "Portugalijoje: <word>{word}</word>",
 	"entry.word.spelling.inSpain": "Ispanijoje: <word>{word}</word>",
@@ -407,6 +408,8 @@
 	"entry.word.variety.oldSpelling": "senoji rašyba",
 	"entry.word.variety.otherSpelling": "kita rašyba",
 	"entry.word.variety.pre1990": "rašyba iki 1990 m. susitarimo",
+	"entry.word.variety.regional": "regioninis",
+	"entry.word.variety.regionalSpelling": "regioninė forma",
 	"entry.wordsWith.hanjaLabel": "Žodžiai, kurių hanja užraše yra rašmuo {char}",
 	"entry.wordsWith.label": "Žodžiai, prasidedantys rašmeniu {char}",
 	"entry.wordsWith.title": "Žodžiai"

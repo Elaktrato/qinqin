@@ -354,6 +354,7 @@
 	"entry.translation.saveFailed": "无法保存翻译。",
 	"entry.translation.tooLong": "翻译最多 {max} 个字符。",
 	"entry.word.ipaUS": "美式发音：<word>{ipa}</word>",
+	"entry.word.spelling.for": "对应：<word>{word}</word>",
 	"entry.word.spelling.inBritain": "在英国：<word>{word}</word>",
 	"entry.word.spelling.inSpain": "在西班牙：<word>{word}</word>",
 	"entry.word.variety.americanSpelling": "美式拼写",
@@ -361,6 +362,8 @@
 	"entry.word.variety.latinAmericanSpelling": "拉丁美洲拼写",
 	"entry.word.variety.northAmerica": "北美",
 	"entry.word.variety.oldSpelling": "旧拼写",
+	"entry.word.variety.regional": "地区用语",
+	"entry.word.variety.regionalSpelling": "地区形式",
 	"entry.wordsWith.hanjaLabel": "汉字写法中含{char}的词",
 	"entry.wordsWith.label": "以{char}开头的词",
 	"entry.wordsWith.title": "词语"
