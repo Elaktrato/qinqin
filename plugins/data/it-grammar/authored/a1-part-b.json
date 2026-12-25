@@ -336,7 +336,7 @@
 				"summary": "Italian uses one preposition for both where you are and where you go: a for towns (a Roma), in for countries and regions (in Italia), da for a person's place (da Maria), and di for where you come from (sono di Napoli). A casa, a scuola, in banca, in centro are fixed.",
 				"pattern": [
 					"a + town or city: vivo a Torino, vado a Parigi; in + country, region, big island: in Spagna, in Toscana",
-					"da + person or shop: vado da Maria, dal medico; di + home town: sono di Napoli (but vengo da Napoli)",
+					"da + a person's place: vado da Maria, dal medico; di + home town: sono di Napoli (but vengo da Napoli)",
 					"a casa, a scuola, a teatro, a letto; in banca, in centro, in ufficio, in montagna, in macchina"
 				],
 				"body": [
@@ -513,7 +513,7 @@
 							"il mio",
 							"la mio"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -688,7 +688,7 @@
 							"Quell'",
 							"Quei"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": true,
 						"kinds": [
 							"similar",
@@ -1021,7 +1021,7 @@
 							"tre del maggio",
 							"il tre Maggio"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -1072,7 +1072,7 @@
 							"Lo otto marzo",
 							"L'ottavo marzo"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -1427,7 +1427,7 @@
 						"focus": "Non bevo mai",
 						"distractors": [
 							"Bevo mai",
-							"Mai bevo",
+							"No bevo mai",
 							"Non mai bevo"
 						],
 						"noOrder": false,
@@ -2045,7 +2045,7 @@
 							"quindi che",
 							"cuindi"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",

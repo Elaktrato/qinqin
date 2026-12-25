@@ -177,7 +177,7 @@
 					"a guess about now: futuro (sarà a casa, avrà trent'anni, che ore saranno?)"
 				],
 				"body": [
-					"In spoken Italian the present tense is the normal way to talk about the near future, as long as a time word or the situation makes it clear: Stasera esco con Marco; Domani lavoro fino alle sei; Il treno parte alle otto e mezza; Sabato andiamo al mare? This works like German (Morgen fahre ich nach Berlin) and unlike English, which needs will, going to or the -ing form. Using the future here is not wrong, but it sounds more distant or more formal than Italians usually are about their own plans.",
+					"In spoken Italian the present tense is the normal way to talk about the near future, as long as a time word or the situation makes it clear: Stasera esco con Marco; Domani lavoro fino alle sei; Il treno parte alle otto e mezza; Sabato andiamo al mare? This works like German (Morgen fahre ich nach Berlin) and mostly unlike English, which needs will, going to or the -ing form (only timetables use the plain present: the train leaves at eight). Using the future here is not wrong, but it sounds more distant or more formal than Italians usually are about their own plans.",
 					"The futuro is the natural choice for plans that are further away or less certain (Un giorno comprerò una casa al mare; Dopo la laurea lavorerò all'estero), for predictions and forecasts (Domani pioverà al nord; Vedrai che andrà tutto bene), for promises and resolutions (Te lo prometto: non lo farò più) and, as you saw in the previous lesson, after quando and appena. Announcements, timetables in formal style and weather forecasts use it a lot.",
 					"The future also expresses a guess about the present, and this use is very common in everyday conversation. Dov'è Luca? — Sarà ancora in ufficio (He's probably still at the office). Che ore sono? — Saranno le dieci (It must be about ten). Quanti anni ha? — Avrà trent'anni (He must be about thirty). As a question it means I wonder: Sarà vero? (Can it really be true?); Chi sarà a quest'ora? (Who can that be at this hour?). It can also concede a point before a but: Sarà anche simpatico, ma non mi fido (He may well be nice, but I don't trust him). English needs must, probably, I suppose or I wonder for all of this; Italian needs only the ending.",
 					"English speakers translate going to with andare a, but Vado a studiare medicina means I'm going (somewhere) to study medicine; for a plan say Studierò medicina or Ho intenzione di studiare medicina. They also tend to use the future for tonight's or tomorrow's plans, where Italians prefer the present. German speakers already use the present for the near future, but they rarely use the future of probability and say Forse è a casa, which is correct but less idiomatic than Sarà a casa. When you hear Sarà a casa, the context tells you whether it means he will be at home or he's probably at home now."
@@ -497,10 +497,10 @@
 					"negative: tu non + infinitive (non parlare!) · noi, voi: non + the form (non parlate!)"
 				],
 				"body": [
-					"For tu, verbs in -are end in -a: parla, guarda, aspetta, mangia. Verbs in -ere and -ire end in -i: prendi, scrivi, dormi, senti, apri; the -isc- verbs keep their -isc-: finisci, pulisci, capisci. Verbs that are irregular in the present keep that stem: vieni, esci, tieni, bevi, scegli. The noi and voi forms are exactly the same as the present: parliamo!, andiamo!, parlate!, prendete!, finite!, venite! The noi form means let's: Andiamo! (Let's go!); Mangiamo fuori stasera (Let's eat out tonight).",
+					"For tu, verbs in -are end in -a: parla, guarda, aspetta, mangia. Verbs in -ere and -ire end in -i: prendi, scrivi, dormi, senti, apri; the -isc- verbs keep their -isc-: finisci, pulisci, capisci. Verbs that are irregular in the present keep that stem: vieni, esci, tieni, bevi, scegli. The noi and voi forms are the same as the present (except for essere, avere and sapere: siate, abbiate, sappiate): parliamo!, andiamo!, parlate!, prendete!, finite!, venite! The noi form means let's: Andiamo! (Let's go!); Mangiamo fuori stasera (Let's eat out tonight).",
 					"Five common verbs have a short tu form written with an apostrophe: andare va', fare fa', dare da', stare sta', dire di'. Beside the first four you will see and hear vai, fai, dai and stai just as often, and both are correct; dire has only di'. Essere and avere have their own forms: sii, siate (Sii gentile!, Siate puntuali!) and abbi, abbiate (Abbi pazienza!, Abbiate fiducia!). Dai on its own is also the everyday come on!",
 					"The negative tu imperative is non + infinitive: Non parlare!, Non toccare!, Non correre! Non parla! is not an order at all but a statement (he or she doesn't speak). For noi and voi, simply put non in front: Non parliamo di lavoro; Non correte nel corridoio! Among friends and family the imperative is not rude; Italians soften it with pure (Entra pure!, Do come in!), dai, or un po' (Senti un po'..., Listen a moment...).",
-					"English speakers often take the tu form from the present (parli!) or from the Lei form (prenda!), which belongs to the next lesson; keep the swap in mind: tu parla, prendi. The most frequent mistake of all is non parla for don't speak: for tu it must be non parlare. German speakers tend to add an -e, as in the German imperative komme! (prende!, vene!), and both groups forget the forms sii and abbi. Note too that va' and fa', with the apostrophe, are verbs, while va and fa without it are the present (he goes, he does; fa also means ago)."
+					"English speakers often take the tu form from the present (parli!) or from the Lei form (prenda!), which belongs to the next lesson; keep the swap in mind: tu parla, prendi. The most frequent mistake of all is non parla for don't speak: for tu it must be non parlare. Both groups also slip into the lui/lei form of -ere and -ire verbs (prende!, viene! for prendi!, vieni!) and forget the forms sii and abbi. Note too that va' and fa', with the apostrophe, are the imperative, while va and fa without it are the present (he goes, he does; fa also means ago)."
 				],
 				"examples": [
 					{
@@ -686,7 +686,7 @@
 						"focus": "prenda",
 						"distractors": [
 							"prendi",
-							"prende",
+							"prendete",
 							"prendà"
 						],
 						"noOrder": false,
@@ -720,7 +720,7 @@
 						"focus": "dica",
 						"distractors": [
 							"dici",
-							"dice",
+							"dire",
 							"dichi"
 						],
 						"noOrder": false,
@@ -753,7 +753,7 @@
 						"translation": "Don't worry, everything's fine.",
 						"focus": "preoccupi",
 						"distractors": [
-							"preoccupa",
+							"preoccupo",
 							"preoccupare",
 							"preoccupe"
 						],
@@ -788,7 +788,7 @@
 						"focus": "faccia",
 						"distractors": [
 							"faci",
-							"facci",
+							"facca",
 							"facia"
 						],
 						"noOrder": false,
@@ -974,10 +974,10 @@
 					"ce l'ho, ce le ho, ce la faccio, non ne posso più, che ne pensi?, ci vuole un'ora"
 				],
 				"body": [
-					"You already use ci for places (ci vado) and ne for quantities (ne voglio due). Ci also replaces a + a thing or an idea after verbs such as pensare a, credere a, riuscire a, provare a and tenere a: Pensi alle vacanze? Sì, ci penso spesso. Ci credi? (Do you believe it?) Ho provato ad aprire la porta, ma non ci riesco. For people, use a lui or a lei instead: Penso a Maria becomes Penso a lei, not ci penso. Ci is also part of some very common verbs: Ci vuole un'ora, ci vogliono due ore (It takes an hour, two hours); Ci metto dieci minuti (It takes me ten minutes); Che c'entra? (What's that got to do with it?).",
+					"You already use ci for places (ci vado) and ne for quantities (ne voglio due). Ci also replaces a + a thing or an idea after verbs such as pensare a, credere a, riuscire a, provare a and tenere a: Pensi alle vacanze? Sì, ci penso spesso. Ci credi? (Do you believe it?) Ho provato ad aprire la porta, ma non ci riesco. For people, standard Italian uses a lui or a lei instead: Penso a Maria becomes Penso a lei (ci for a person is heard in casual speech, but avoid it). Ci is also part of some very common verbs: Ci vuole un'ora, ci vogliono due ore (It takes an hour, two hours); Ci metto dieci minuti (It takes me ten minutes); Che c'entra? (What's that got to do with it?).",
 					"Ne also replaces di + a thing after verbs and phrases such as parlare di, avere bisogno di, avere voglia di, avere paura di, essere sicuro di and pensare di when it asks for an opinion: Ne parliamo domani (We'll talk about it tomorrow); Hai bisogno della macchina? No, non ne ho bisogno; Sei sicuro? Sì, ne sono sicuro; Che ne pensi? (What do you think of it?). Like ci, it goes before a conjugated verb and is joined to an infinitive or an imperative: Vorrei parlarne con te; Parliamone!",
 					"In speech, avere with lo, la, li, le almost always takes ci, which becomes ce before the pronoun: Hai la patente? Sì, ce l'ho. Hai le chiavi? No, non ce le ho. Lo and la are elided before ho, hai, ha, hanno (ce l'ho, ce l'hai), while li and le are not (ce li ho, ce le ho). Some phrases are fixed and worth learning whole: Ce la faccio (I can manage), Non ce la faccio più (I can't go on), Non ne posso più (I can't take any more, I'm fed up), Ne vale la pena (It's worth it).",
-					"English speakers leave ci and ne out: Sì, penso means Yes, I think so, not Yes, I think about it; Ho alone cannot answer Have you got it? (say Ce l'ho). German speakers have a useful key: da- words often match. Daran denken is pensarci, davon sprechen is parlarne, damit rechnen contarci. But German can drop es (Hast du den Schlüssel? Ja, hab ich), while Italian needs ce l'ho. Both groups use ci for people (ci penso about a person) and write c'e l'ho or ce lo ho: the standard spelling is ce l'ho."
+					"English speakers leave ci and ne out: Sì, penso is not a complete answer (Yes, I think about it is Sì, ci penso; I think so is Penso di sì); Ho alone cannot answer Have you got it? (say Ce l'ho). German speakers have a useful key: da- words often match. Daran denken is pensarci, davon sprechen is parlarne, damit rechnen contarci. But German can drop es (Hast du den Schlüssel? Ja, hab ich), while Italian needs ce l'ho. Both groups overuse ci for people (ci penso about a person, where careful Italian says penso a lui or a lei) and write c'e l'ho or ce lo ho: the standard spelling is ce l'ho."
 				],
 				"examples": [
 					{
@@ -1127,7 +1127,7 @@
 				"id": "a2-relative-che-cui",
 				"level": "a2",
 				"title": "Relative pronouns: che and cui (la città in cui vivo)",
-				"summary": "Che introduces a clause about a person or thing when it is the subject or the direct object: il ragazzo che parla, il libro che leggo. After a preposition use cui: la città in cui vivo, l'amico con cui esco. Both never change, and they can never be left out.",
+				"summary": "Che introduces a clause about a person or thing when it is the subject or the direct object: il ragazzo che parla, il libro che leggo. After a preposition use cui: la città in cui vivo, l'amico con cui esco. Neither changes, and neither can ever be left out.",
 				"pattern": [
 					"subject or object: che (la donna che lavora qui; il film che abbiamo visto)",
 					"after a preposition: cui (la casa in cui abito, la persona a cui ho scritto, di cui ti ho parlato)",
@@ -1137,7 +1137,7 @@
 					"Che is the relative pronoun for people and things, whether it is the subject or the direct object of its clause: Il ragazzo che parla con Anna è mio fratello (subject); Il libro che sto leggendo è bellissimo (object). It never changes for gender or number: la ragazza che, i libri che, le case che. It is not a question word in this use, and it is never chi: chi means who? in questions or whoever (Chi trova un amico trova un tesoro).",
 					"After a preposition, use cui, which is also invariable: la città in cui vivo, l'amica con cui vado in palestra, il motivo per cui ti chiamo, il collega a cui ho mandato la mail, il libro di cui ti ho parlato, il negozio da cui compro il pane. The preposition is the one the verb needs (vivere in, parlare di, scrivere a), and it always comes before cui, never at the end of the clause. For places, dove is a common alternative to in cui: la città dove vivo. In formal writing you will also meet cui on its own for a cui (la persona cui ho scritto) and the longer il quale, la quale, which is a B1 topic.",
 					"For time, Italian says il giorno in cui ci siamo conosciuti; in relaxed speech il giorno che ci siamo conosciuti is also common and accepted. Compare: la casa che ho comprato (che is the object of comprare) and la casa in cui abito (abitare in). If you can say the sentence with the noun after a preposition (abito in una casa), you need preposition + cui.",
-					"English often drops the relative (the book I'm reading, the man you saw) and puts the preposition at the end (the friend I go out with). Italian can do neither: il libro che sto leggendo, l'amico con cui esco. A very common mistake is la città che vivo or la ragazza che ho parlato: the preposition is missing. German speakers are used to der, die, das and dem, den, dessen, and look for forms that change; Italian has only che and cui. They sometimes use quale on its own (il libro quale leggo), which is wrong: il quale always has its article."
+					"English often drops the relative (the book I'm reading, the man you saw) and puts the preposition at the end (the friend I go out with). Italian can do neither: il libro che sto leggendo, l'amico con cui esco. A very common mistake is la città che vivo or la ragazza che ho parlato: the preposition is missing. German speakers are used to der, die, das and dem, den, dessen, and look for forms that change; Italian has only che and cui. They sometimes use quale on its own (il libro quale leggo), which is wrong: relative quale always has its article, and as a direct object only che is possible (il libro che leggo)."
 				],
 				"examples": [
 					{
@@ -1613,7 +1613,7 @@
 				],
 				"body": [
 					"Di marks the owner (la macchina di Paolo), the material (un tavolo di legno), where you are from with essere (sono di Firenze) and parts of the day (di mattina, di sera). Da means at someone's place or business (vado da Luca, dal medico), from (arrivo da Roma), since or for with the present (abito qui da tre anni), what a thing is for (occhiali da sole, scarpe da ginnastica) and as a child (da bambino). A is used for cities (a Milano), clock times (alle otto) and manner (a piedi, fatto a mano). In is used for countries, regions and large islands (in Italia, in Toscana, in Sicilia), for transport (in treno, in macchina) and for many rooms and shops (in cucina, in farmacia).",
-					"Con means with (con gli amici) and also by for transport, with the article (con il treno, like in treno). Su means on (sul tavolo), about (un libro su Leonardo) and, with numbers, about or roughly (sui trent'anni). Per means for and in order to (per te, per lavoro, per imparare), for a length of time that is over (ho vissuto a Londra per due anni) and the destination of a train or bus (il treno per Napoli). Tra and fra mean exactly the same; choose by sound (fra tre giorni rather than tra tre giorni, tra fratelli rather than fra fratelli). They mean between or among (tra la banca e il bar) and in + time from now: tra dieci minuti (in ten minutes' time).",
+					"Con means with (con gli amici) and also by for transport, with the article (con il treno, like in treno). Su means on (sul tavolo), about (un libro su Leonardo) and, with numbers, about or roughly (sui trent'anni). Per means for and in order to (per te, per lavoro, per imparare), for a length of time that does not reach up to now (ho vissuto a Londra per due anni, resto qui per una settimana) and the destination of a train or bus (il treno per Napoli). Tra and fra mean exactly the same; choose by sound (fra tre giorni rather than tra tre giorni, tra fratelli rather than fra fratelli). They mean between or among (tra la banca e il bar) and in + time from now: tra dieci minuti (in ten minutes' time).",
 					"Before an infinitive, some verbs need a and others di, and there is no rule you can rely on: learn the verb with its preposition. With a: cominciare a, iniziare a, continuare a, imparare a, insegnare a, aiutare a, riuscire a, provare a, and andare or venire a for a purpose (vado a dormire). With di: decidere di, finire di, smettere di, cercare di (to try), sperare di, pensare di (to plan), dimenticare di, ricordarsi di, avere paura di, avere voglia di. Modal verbs and verbs like preferire, sapere, desiderare and piacere take the infinitive directly: voglio partire, preferisco restare, so nuotare, mi piace ballare.",
 					"English speakers say in dieci minuti for in ten minutes' time: that means within ten minutes; from now is tra dieci minuti. For something still going on, I've lived here for three years is abito qui da tre anni, with the present and da, not per. English to before every infinitive leads to ho deciso a partire: it is decidere di. German speakers can use a few matches: bei Luca is da Luca (not a Luca), seit is da, in zehn Minuten is tra dieci minuti, versuchen zu is cercare di. Anfangen zu is cominciare a, not cominciare di."
 				],
@@ -2208,7 +2208,7 @@
 							"sempremente",
 							"semprè"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",

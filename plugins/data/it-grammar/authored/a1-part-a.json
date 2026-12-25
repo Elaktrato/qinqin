@@ -449,7 +449,7 @@
 							"bello",
 							"belli"
 						],
-						"noOrder": true,
+						"noOrder": false,
 						"contrast": false,
 						"kinds": [
 							"similar",

@@ -93,7 +93,7 @@
 					{
 						"id": "b1-subjunctive-imperfect-forms-5",
 						"text": "Pensavano che noi facessimo tardi.",
-						"translation": "They thought we'd be late.",
+						"translation": "They thought we were running late.",
 						"focus": "facessimo",
 						"distractors": [
 							"fassimo",
@@ -334,7 +334,7 @@
 				],
 				"body": [
 					"The periodo ipotetico della realtà talks about conditions that may well be true or come true. The verb after se is in the indicative. For general truths and for the near future, use the present in both parts: Se piove, resto a casa. Se hai fame, c'è della pasta in frigo. The second part can also be an imperative: Se finisci presto, chiamami. The se-clause can come first or second: Resto a casa se piove. For something in the past that may be true, use a past tense after se: Se avete già mangiato, possiamo partire. Se hai finito, puoi andare. For habits in the past, use the imperfetto in both parts: Quando ero piccolo, se pioveva restavamo a casa.",
-					"Unlike English, Italian can put the future after se when both parts are about the future: Se domani farà bel tempo, andremo al mare (literally: if tomorrow it will be fine, we will go). This is correct and quite usual, especially in writing; in speech the present is more common in both parts (Se domani fa bel tempo, andiamo al mare). Keep the two parts in step: future with future, present with present. To say otherwise (or else), use altrimenti or se no: Sbrigati, altrimenti perdi il treno. Mangia qualcosa, se no ti viene fame.",
+					"Unlike English, Italian can put the future after se when both parts are about the future: Se domani farà bel tempo, andremo al mare (literally: if tomorrow it will be fine, we will go). This is correct and quite usual, especially in writing; in speech the present is more common in both parts (Se domani fa bel tempo, andiamo al mare). If the se-part is in the future, the other part is in the future too; after a present, the other part can be present or future (Se domani piove, resto a casa or resterò a casa). To say otherwise (or else), use altrimenti or se no: Sbrigati, altrimenti perdi il treno. Mangia qualcosa, se no ti viene fame.",
 					"The most frequent mistake of both English and German speakers is to put a conditional or a subjunctive into a real condition (se pioverebbe, se piova). In a real condition, se is always followed by the indicative. German speakers have another trap: German wenn means both if and when. For something that will certainly happen, Italian uses quando, not se: Quando arrivo a casa, ti scrivo (I will get home), but Se arrivo in tempo, ti chiamo (I may not). Unlikely or impossible conditions (se avessi tempo, se avessi saputo) are the next lesson."
 				],
 				"examples": [
@@ -484,7 +484,7 @@
 				"id": "b1-if-clauses-hypothetical",
 				"level": "b1",
 				"title": "Hypothetical conditions: se avessi tempo, verrei; se avessi saputo, sarei venuto",
-				"summary": "Unlikely or unreal now: se + congiuntivo imperfetto, then condizionale presente (se avessi tempo, verrei). Unreal in the past: se + congiuntivo trapassato, then condizionale passato (se avessi saputo, sarei venuto). Never a conditional after se.",
+				"summary": "Unlikely or unreal now: se + congiuntivo imperfetto, then condizionale presente (se avessi tempo, verrei). Unreal in the past: se + congiuntivo trapassato, then condizionale passato (se avessi saputo, sarei venuto). Never a conditional after se in a condition.",
 				"pattern": [
 					"now or future, unlikely: se + cong. imperfetto → condizionale: Se avessi tempo, verrei.",
 					"past, unreal: se + cong. trapassato → cond. passato: Se avessi saputo, sarei venuto.",
@@ -1061,7 +1061,7 @@
 						"focus": "avesse parcheggiato",
 						"distractors": [
 							"abbia parcheggiato",
-							"parcheggerà",
+							"avrà parcheggiato",
 							"parcheggiato"
 						],
 						"noOrder": false,
@@ -1755,7 +1755,7 @@
 				],
 				"body": [
 					"A group of very common verbs are made of a verb and one or two fixed pronouns, and the pronouns change the meaning. Andarsene means to leave, to go away: me ne vado, te ne vai, se ne va, ce ne andiamo, ve ne andate, se ne vanno. The reflexive pronoun becomes me, te, se, ce, ve before ne. In compound tenses it takes essere: me ne sono andato, Marco se n'è andato a mezzanotte. In the imperative the pronouns are attached: vattene! andiamocene! Farcela means to manage, to make it: ce la faccio, ce la fai, ce la fa; Non ce la faccio più (I can't take it any more); Alla fine ce l'abbiamo fatta. Since la comes before the participle, the participle agrees with it: fatta.",
-					"Cavarsela means to get by, to cope: Con l'inglese me la cavo abbastanza bene; Te la sei cavata bene all'esame. Prendersela means to take something badly, to get offended: Non prendertela, scherzavo!; Paola se l'è presa per una battuta. Avercela con qualcuno means to be angry with someone: Perché ce l'hai con me? Others you will hear every day are smetterla (Smettila! Stop it!), sentirsela (Non me la sento, I don't feel up to it) and, in informal speech, fregarsene (to not care at all), which is rude in some contexts. In compound tenses with la, the participle ends in -a: me la sono cavata, se l'è presa, ce l'ho fatta.",
+					"Cavarsela means to get by, to cope: Con l'inglese me la cavo abbastanza bene; Te la sei cavata bene all'esame. Prendersela means to take something badly, to get offended: Non prendertela, scherzavo!; Paola se l'è presa per una battuta. Avercela con qualcuno means to be angry with someone: Perché ce l'hai con me? Others you will hear every day are smetterla (Smettila! Stop it!), sentirsela (Non me la sento, I don't feel up to it) and, in informal speech, fregarsene (to not care at all), which is too blunt for formal situations. In compound tenses with la, the participle ends in -a: me la sono cavata, se l'è presa, ce l'ho fatta.",
 					"Learners say mi ne vado or ci la faccio; before ne, lo, la, li and le, mi, ti, si, ci, vi become me, te, se, ce, ve. Do not drop the pronouns: vado means I go, me ne vado means I'm leaving; faccio is I do, ce la faccio is I can manage. In the negative imperative of tu, use the infinitive with the pronouns attached: non prendertela (or non te la prendere), not non prenditela. English speakers like to translate I made it with l'ho fatto; that means I did it. German speakers can think of es schaffen for farcela and etwas übel nehmen for prendersela."
 				],
 				"examples": [
@@ -1914,7 +1914,7 @@
 				"body": [
 					"Italian can add a suffix to a noun to say that the thing is small, big, dear or bad. The noun keeps its gender and number, and the ending agrees as usual: -ino, -ina, -ini, -ine. Small or affectionate: -ino (gatto → gattino, ragazzo → ragazzino, sorella → sorellina), -etto (casa → casetta, libro → libretto) and -ello (paese → paesello). Big: -one (libro → librone, naso → nasone). Bad or ugly: -accio (tempo → tempaccio, parola → parolaccia, a swear word). Nouns ending in -co and -go keep the hard sound with an h: amico → amichetto, lago → laghetto. The plural of -accia is -acce, without i: le parolacce, le ragazzacce.",
 					"With -one, many feminine nouns become masculine: la porta → il portone (the main door of a building), la donna → il donnone, la palla → il pallone (football). Some altered nouns have become words of their own with a new meaning: il tavolino (coffee table), il libretto (booklet, also the opera libretto), il telefonino (mobile phone). Others only look altered and have nothing to do with the base word: il postino (postman) is not a small posto, and il bottone, il mattone, il burrone, la focaccia and il tacchino are simply words. You cannot add any suffix to any noun: use the ones you have heard, and check the dictionary.",
-					"English has few suffixes like these (booklet, kitchenette), so English speakers tend to use piccolo and grande for everything; that is correct, but altered nouns sound much more natural in everyday speech, especially -ino and -etto. German speakers know -chen and -lein, which always make a noun neuter; in Italian the gender stays (la casa → la casetta), apart from the -one switch. Which suffix is preferred is partly regional: -ino is very common in Tuscany and the north, -etto is everywhere, and -uccio (casuccia) is typical of central and southern Italy."
+					"English has few suffixes like these (booklet, kitchenette), so English speakers tend to use piccolo and grande for everything; that is correct, but altered nouns sound much more natural in everyday speech, especially -ino and -etto. German speakers know -chen and -lein, which always make a noun neuter; in Italian the gender stays (la casa → la casetta), apart from the -one switch. Which suffix sounds most natural is partly regional: -ino and -etto are used everywhere, while -uccio (casuccia, tender or slightly pitying) is more typical of central and southern Italy."
 				],
 				"examples": [
 					{
@@ -2150,7 +2150,7 @@
 							"infatti",
 							"inoltre"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
