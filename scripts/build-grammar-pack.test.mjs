@@ -9,6 +9,8 @@ import {
 	DE_LEVELS,
 	EN_DE_LEVELS,
 	EN_HR_LEVELS,
+	FR_DE_LEVELS,
+	FR_LEVELS,
 	IT_DE_LEVELS,
 	IT_LEVELS,
 	JA_LEVELS,
@@ -25,6 +27,7 @@ import {
 	RU_LEVELS,
 	buildGrammarPack,
 	checkEnIpa,
+	checkFrIpa,
 	checkIpa,
 	checkItIpa,
 	checkPron,
@@ -977,3 +980,46 @@ for (const [name, mutate, message] of [
 		assert.match(error, message);
 	});
 }
+
+// The French packs: fr-grammar explained in English and its German twin fr-grammar-de, the IPA of France.
+test('the fr packs are fr-grammar and its twin fr-grammar-de with a sounds level and the French IPA', () => {
+	assert.equal(PACKS.fr.dir, 'fr-grammar');
+	assert.equal(PACKS['fr-de'].dir, 'fr-grammar-de');
+	assert.equal(PACKS['fr-de'].twin, 'fr-grammar');
+	assert.deepEqual(
+		FR_LEVELS.map((l) => l.id),
+		['sounds', 'a1', 'a2', 'b1']
+	);
+	assert.deepEqual(
+		FR_DE_LEVELS.map((l) => [l.id, l.rows]),
+		FR_LEVELS.map((l) => [l.id, l.rows])
+	);
+	assert.equal(PACKS.fr.soundsLevel, 'sounds');
+	assert.equal(PACKS.fr.ipaCheck, checkFrIpa);
+	assert.equal(checkFrIpa('/ʒə paʁl fʁɑ̃sɛ/'), '');
+	assert.equal(checkFrIpa('/lez‿ɑ̃fɑ̃ sɔ̃ ɑ̃ vakɑ̃s/'), '');
+	assert.equal(checkFrIpa('/ty ɛ ɥit/'), '');
+	assert.match(checkFrIpa('/cat/'), /"c" is not a symbol/);
+	assert.match(checkFrIpa('/ˈpaʁl/'), /"ˈ" is not a symbol/);
+	assert.match(checkFrIpa('/paʁːl/'), /"ː" is not a symbol/);
+	assert.match(checkFrIpa('/paʀl/'), /"ʀ" is not a symbol/);
+	assert.match(checkFrIpa('paʁl'), /between slashes/);
+});
+
+const frExample = (id, contrast = false) => ({
+	...itExample(id, contrast),
+	text: contrast ? "Je n'ai pas de frère." : "J'ai un frère.",
+	focus: contrast ? 'pas de' : "J'ai",
+	distractors: contrast ? ['pas un', 'pas du'] : ['Je ai', "J'as"]
+});
+
+test('the fr pack builds an example with a French IPA reading', async () => {
+	const fragment = itFragment((e) => ({ ...frExample(e.id, e.contrast), reading: '/ʒe ɛ̃ fʁɛʁ/' }));
+	const { error } = await ruBuild(fragment, PACKS.fr);
+	assert.equal(error, '');
+});
+
+test('the fr pack rejects a spelling letter in a reading', async () => {
+	const fragment = itFragment((e) => ({ ...frExample(e.id, e.contrast), reading: '/ʒe ɛ̃ fʁɛr/' }));
+	assert.match((await ruBuild(fragment, PACKS.fr)).error, /"r" is not a symbol of the French IPA/);
+});

@@ -358,6 +358,20 @@ unverified facts marked unverified) must stay the same in both places.
   points are qinqin's own and the levels are estimates. Every lesson was **reviewed by agents acting as native
   teachers of Italian** in three rounds, the last with no findings (and the German pack in three more rounds by
   agents acting as native German speakers); **not yet by a person**; errors are possible.
+- **French grammar (≈ A1–B1)** (`fr-grammar`, type `grammar`; bundled) and **Französische Grammatik auf Deutsch
+  (≈ A1–B1)** (`fr-grammar-de`, type `grammar`; bundled): 10 sounds-and-spelling lessons (tagged `pronunciation`: the
+  sounds of the French of France, how they are written, liaison and elision, and the IPA symbols the app uses) and 91
+  grammar points in three levels (≈ A1 33, A2 30, B1 28), explained in English and in German (one explanation
+  language per pack, lesson for lesson the same), each taught with example sentences, translations and exercise
+  answers, and a broad IPA transcription where the sound teaches something, **written for qinqin by an AI model
+  (Claude, Anthropic) and released under CC BY-SA 4.0** (credit: "qinqin contributors, CC BY-SA 4.0",
+  https://github.com/Elaktrato/qinqin; `plugins/data/fr-grammar` and `plugins/data/fr-grammar-de`, each with
+  `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). The French is that of France; Quebec, Belgian, Swiss and African forms
+  appear only in the explanations, labelled. The CEFR publishes no grammar list and no DELF, DALF or France Education
+  International material was used: the choice and order of points are qinqin's own and the levels are estimates.
+  Every lesson was **reviewed by agents acting as native teachers of French** in rounds until one had no findings
+  (and the German pack in more rounds by agents acting as native German speakers); **not yet by a person**; errors
+  are possible.
 - **Japanese grammar points (OpenJLPT)** (`ja-grammar-openjlpt`, type `grammar`; bundled): the 526 grammar points of
   [OpenJLPT](https://github.com/evanclan/OpenJLPT) (N5 81, N4 98, N3 101, N2 123, N1 123), release 0.3.0, commit
   `0d1d3410bec90bd4098a7c72de820543cb4f707c`, `data/json/grammar/n5.json` … `n1.json` (SHA-256 pinned in

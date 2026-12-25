@@ -836,7 +836,21 @@ func TestBundledLithuanianGrammar(t *testing.T) {
 // standard Italian, which writes no c, h, q, x or y.
 func TestBundledItalianGrammarPacks(t *testing.T) {
 	checkBundledGrammarPair(t, "it", "it-grammar", "it-grammar-de", "sounds,a1,a2,b1", 9, "chqxy")
-	// The translation changes only the explanations: the examples and their exercises are the same.
+	checkSameExamples(t, "it-grammar", "it-grammar-de")
+}
+
+// TestBundledFrenchGrammarPacks checks the committed French packs: fr-grammar (explained in English) and
+// fr-grammar-de (explained in German), by the rules of checkBundledGrammarPair; ten sounds lessons, and the IPA of
+// the French of France, which writes no c, h, q or x (y is the vowel of tu).
+func TestBundledFrenchGrammarPacks(t *testing.T) {
+	checkBundledGrammarPair(t, "fr", "fr-grammar", "fr-grammar-de", "sounds,a1,a2,b1", 10, "chqx")
+	checkSameExamples(t, "fr-grammar", "fr-grammar-de")
+}
+
+// checkSameExamples fails unless the translation twinID changes only the explanations of srcID: the examples and
+// their exercises are the same.
+func checkSameExamples(t *testing.T, srcID, twinID string) {
+	t.Helper()
 	read := func(id string) grammar.Data {
 		data, err := grammar.ReadData(filepath.Join("..", "..", "..", "plugins", "data", id))
 		if err != nil {
@@ -844,16 +858,16 @@ func TestBundledItalianGrammarPacks(t *testing.T) {
 		}
 		return data
 	}
-	en, de := read("it-grammar"), read("it-grammar-de")
-	for i, l := range de.Lessons {
-		if len(l.Examples) != len(en.Lessons[i].Examples) {
-			t.Errorf("%s: %d examples in it-grammar-de, %d in it-grammar", l.ID, len(l.Examples), len(en.Lessons[i].Examples))
+	src, twin := read(srcID), read(twinID)
+	for i, l := range twin.Lessons {
+		if len(l.Examples) != len(src.Lessons[i].Examples) {
+			t.Errorf("%s: %d examples in %s, %d in %s", l.ID, len(l.Examples), twinID, len(src.Lessons[i].Examples), srcID)
 			continue
 		}
 		for j, e := range l.Examples {
-			o := en.Lessons[i].Examples[j]
+			o := src.Lessons[i].Examples[j]
 			if e.ID != o.ID || e.Text != o.Text || e.Reading != o.Reading || e.Focus != o.Focus || e.NoOrder != o.NoOrder || !slices.Equal(e.Distractors, o.Distractors) {
-				t.Errorf("%s: example %s differs from it-grammar's", l.ID, e.ID)
+				t.Errorf("%s: example %s differs from %s's", l.ID, e.ID, srcID)
 			}
 		}
 	}

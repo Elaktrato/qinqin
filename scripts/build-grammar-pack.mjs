@@ -690,7 +690,7 @@ export function checkItIpa(reading) {
 // IPA writes it: the oral vowels (with ɛ, ɔ, ø, œ, ə and the open a only), the nasal vowels written with the
 // combining tilde (U+0303: ɑ̃ ɛ̃ ɔ̃ œ̃), the glides j, w and ɥ, the uvular ʁ, the linking mark ‿ of a liaison, the
 // syllable dot and spaces. French has no lexical stress, so no stress mark is written; the length mark ː is refused
-// too. A letter of the spelling (c, h, q, x, y, r) is refused.
+// too. A letter of the spelling (c, h, q, x, r) is refused; y is the vowel of tu.
 const FR_IPA = new Set([...'aɑeɛiouyøœəɔjwɥbdfɡklmnɲŋpʁstvzʃʒ\u0303‿. ']);
 export function checkFrIpa(reading) {
 	if (!/^\/[^/]+\/$/.test(reading)) return 'want the IPA between slashes, like /ʒə paʁl fʁɑ̃sɛ/';

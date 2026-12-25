@@ -61,6 +61,8 @@ which the image downloads and checks when it is built):
 | Malay course (≈ A1–B1) (`ms-course`) | A beginner course for the Malay of Malaysia: a sounds-and-spelling start, then ≈ A1–B1 units with reading texts and English translations; the units' words come from `ms-levels` on your server; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 |
 | Lithuanian grammar (≈ A1–B1) (`lt-grammar`) | Grammar lessons for Standard Lithuanian explained in English, a sounds-and-spelling level (letters, stress), then ≈ A1 to B1, written for qinqin by an AI model; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 |
 | Italian grammar (≈ A1–B1) (`it-grammar`) | Grammar lessons for standard Italian ≈ A1 to B1 explained in English, with nine sounds-and-spelling lessons in IPA, written for qinqin by an AI model; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 |
+| French grammar (≈ A1–B1) (`fr-grammar`) | Grammar lessons for the French of France ≈ A1 to B1 explained in English, with ten sounds-and-spelling lessons in IPA, written for qinqin by an AI model; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 |
+| Französische Grammatik auf Deutsch (≈ A1–B1) (`fr-grammar-de`) | The same French grammar points explained in German, for German speakers; reviewed by agents acting as native-speaker teachers and native German speakers, not yet by a person | CC BY-SA 4.0 |
 | Italienische Grammatik auf Deutsch (≈ A1–B1) (`it-grammar-de`) | The same Italian grammar points explained in German, for German speakers; reviewed by agents acting as native-speaker teachers and native German speakers, not yet by a person | CC BY-SA 4.0 |
 | Lithuanian theme decks (`lt-decks`) | Seven ready-made decks (survival words and phrases, numbers and time, family and people, food and drink, home and town, everyday verbs, describing words in pairs), chosen for qinqin from the Lithuanian dictionaries; their accents and meanings come from the installed Lithuanian packs; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 |
 | Lithuanian course (≈ A1–B1) (`lt-course`) | A beginner course for Standard Lithuanian: a sounds-and-spelling start, then ≈ A1–B1 units with reading texts and English translations; the units' words come from `lt-levels` on your server; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 |
@@ -821,7 +823,7 @@ counts for the words of its pieces, the verb's first, and the *t* of *mange-t-il
 `fr-sentences-tatoeba-en` and `fr-sentences-tatoeba-de` from Tatoeba (CC BY 2.0 FR), filed under the `fr-words`
 entries by `server/tools/tatoeba french` (an elided word keeps its apostrophe; *aujourd'hui*, *quelqu'un* and the
 forms of hyphenated words such as *grands-mères* stay whole; *dit-il* is filed under *dit* and *il*). These four
-follow on a later data release. Sources: `docs/sources.md`, "French".
+follow on a later data release. Grammar: `fr-grammar` and `fr-grammar-de` ([Grammar lessons](Grammar-lessons)). Sources: `docs/sources.md`, "French".
 
 **Building them** (maintainers): label a pull request `romance-packs-fr` (or run the `romance-packs` workflow by hand
 with the language `fr` once it is on the default branch). It downloads the extracts named on
