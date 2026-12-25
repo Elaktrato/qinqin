@@ -63,6 +63,7 @@ function open(language: string, written: string[], answers: StudyEvent[] = [], s
 		routes: {
 			// The other drills of the languages: nothing to practise there.
 			'POST /api/drills/measure-words/words': { words: [], pools: {} },
+			'POST /api/drills/collocations/words': { words: [] },
 			'GET /api/drills/counters': { counters: [] },
 			'POST /api/drills/conjugation/words': { words: [] }
 		}

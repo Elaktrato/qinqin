@@ -626,6 +626,10 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/collocation-packs",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/component-packs",
 			"class": "read"
 		},
@@ -678,6 +682,10 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/entries/{id}/collocations",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/entries/{id}/compounds",
 			"class": "read"
 		},
@@ -703,6 +711,10 @@
 		},
 		{
 			"pattern": "GET /api/entries/{id}/pitch",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/entries/{id}/sayings",
 			"class": "read"
 		},
 		{
@@ -1107,6 +1119,14 @@
 		},
 		{
 			"pattern": "GET /api/safety/warnings",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/saying-packs",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/sayings",
 			"class": "read"
 		},
 		{
@@ -1670,6 +1690,10 @@
 			"class": "allow"
 		},
 		{
+			"pattern": "POST /api/drills/collocations/words",
+			"class": "read"
+		},
+		{
 			"pattern": "POST /api/drills/conjugation/words",
 			"class": "read"
 		},
@@ -1927,6 +1951,10 @@
 		},
 		{
 			"pattern": "POST /api/reader/comprehension/judge",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/reader/explain",
 			"class": "write"
 		},
 		{

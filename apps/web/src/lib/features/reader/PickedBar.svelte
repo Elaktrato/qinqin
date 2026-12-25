@@ -3,15 +3,25 @@
 	import { t } from '#lib/i18n/index.ts';
 	import { ActionBar, type IconName } from '#lib/ui/index.ts';
 	import { copyText } from './copySelection';
+	import { sentenceAround } from './sentence';
 	import type { HighlightActions } from './highlightUi';
 	import type { LookupController } from './useLookup.svelte';
 
 	// The selection bar (touch screens): a finger or pen selection in the text keeps the page selected (so the
 	// phone's own Copy menu and selection handles keep working) and brings this bar up at the foot of the screen
 	// instead of the lookup: Look up opens the lookup of the selection, Copy puts it on the clipboard, and in a book
-	// Highlight (the last used colour) and Listen. A tap elsewhere, or Escape, closes it. While it shows, the page
+	// Highlight (the last used colour) and Listen; with `explain`, Explain opens the explanation of the sentence the
+	// selection is in. A tap elsewhere, or Escape, closes it. While it shows, the page
 	// gets its height of room under its end (--lookup-sheet-space), so a selection on the last line stays above it.
-	let { lookup, highlighter = null }: { lookup: LookupController; highlighter?: HighlightActions | null } = $props();
+	let {
+		lookup,
+		highlighter = null,
+		explain = null
+	}: {
+		lookup: LookupController;
+		highlighter?: HighlightActions | null;
+		explain?: ((sentence: string) => void) | null;
+	} = $props();
 
 	/** The copy result, read out (the status region), for STATUS_MS. */
 	let status = $state('');
@@ -104,6 +114,17 @@
 			},
 			{ id: 'copy', label: t('reader.picked.copy'), icon: 'copy', onclick: () => void copy() }
 		];
+		const ask = explain;
+		if (ask)
+			list.push({
+				id: 'explain',
+				label: t('reader.picked.explain'),
+				icon: 'ai',
+				onclick: () => {
+					const at = lookup.picked;
+					if (at) ask(sentenceAround(at.paragraph, at.span.start, at.span.end));
+				}
+			});
 		const marks = highlighter;
 		if (marks) {
 			list.push({

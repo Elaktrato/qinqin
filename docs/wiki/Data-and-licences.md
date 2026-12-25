@@ -811,7 +811,8 @@ go run ./tools/spanishpacks decks --words /tmp/es-packs/es-words --out ../plugin
 French is being added as a study language, the French of France taught (Quebec, Belgian, Swiss and African words and
 senses shown and labelled). Its Wiktionary packs (`fr-words`, `fr-forms`, `enwiktionary-fr-en`, `dewiktionary-fr-de`)
 are built by `server/tools/romancepacks`, the tool shared by the Romance languages (each language's settings are a
-`lang_<code>.go` file); none is pinned yet. Sources: `docs/sources.md`, "French".
+`lang_<code>.go` file); they are pinned on the `data-2026-12-25` release, and `make data` fetches them. A word used
+only in some regions is labelled "regional" on its word page, and a regional form names the word it stands for, linked to its entry (Quebec *y*: *il*). Sources: `docs/sources.md`, "French".
 
 **Building them** (maintainers): label a pull request `romance-packs-fr` (or run the `romance-packs` workflow by hand
 with the language `fr` once it is on the default branch). It downloads the extracts named on
@@ -825,6 +826,30 @@ from `server/`:
 ```sh
 go run ./tools/romancepacks build --language fr --enwikt kaikki.org-dictionary-French.jsonl --dewikt kaikki.org-dictionary-Französisch.jsonl --version kaikki-YYYY-MM-DD --out /tmp/fr-packs \
   --dewikt-de kaikki.org-dictionary-Deutsch.jsonl --enwikt-en kaikki.org-dictionary-English.jsonl   # the fill-in; optional
+```
+
+## Italian
+
+Italian is a study language, standard Italian taught (regional words and senses shown and labelled),
+with English or German meanings. Its Wiktionary packs (`it-words`, `it-forms`, `enwiktionary-it-en`,
+`dewiktionary-it-de`) are built by `server/tools/romancepacks` with `--language it` (settings in `lang_it.go`: table
+cells keep a written stress mark only on the last letter, as Italian spelling does, plus è, dà, sé and the other
+accented one-syllable words; verb tables name their auxiliary, avere or essere; the articulated prepositions such as
+dell' and nella are contractions); all eight Italian remote packs are pinned on the `data-2026-12-25` release. The frequency list `it-frequency` and the estimated levels
+`it-levels` come from `server/tools/ptfrequency --language it` (FrequencyWords, with the accents subtitles drop put
+back: perche is perché). Example sentences: `it-sentences-tatoeba-en` and `it-sentences-tatoeba-de` from Tatoeba (CC BY
+2.0 FR), filed under the `it-words` entries by `server/tools/tatoeba italian` (an elided word keeps its apostrophe:
+dell'acqua is dell' + acqua, ’ read as '; po' and the other truncated words keep theirs). Grammar: `it-grammar` and `it-grammar-de` ([Grammar lessons](Grammar-lessons)). Sources:
+`docs/sources.md`, "Italian".
+
+**Building them** (maintainers): label a pull request `romance-packs-it` (or run the `romance-packs` workflow by hand
+with the language `it`). It works as for French (above), with the extracts named on
+`https://kaikki.org/dictionary/Italian/` and `https://kaikki.org/dewiktionary/Italienisch/`; the same run then builds
+`it-frequency` and `it-levels` (FrequencyWords at the pin of `server/tools/ptfrequency/it/pin.json`) and the two
+Tatoeba packs, and its zips and pins cover all eight. Locally, from `server/`:
+
+```sh
+go run ./tools/romancepacks build --language it --enwikt kaikki.org-dictionary-Italian.jsonl --dewikt kaikki.org-dictionary-Italienisch.jsonl --version kaikki-YYYY-MM-DD --out /tmp/it-packs
 ```
 
 ## Lithuanian
@@ -1066,6 +1091,52 @@ To refresh them: run the workflow (Actions, or label a pull request `family-pack
 of `family-packs-release` to the data release it names and commit its pin lines ([Refreshing a remote
 pack](#refreshing-a-remote-pack)).
 
+
+## Sayings and idioms (Wiktionary)
+
+The Sayings page and the sayings on the entry page (*画蛇添足*, *一石二鳥*, *nicht die Bohne*;
+`docs/contracts/sayings/`) come from the saying packs `zh-sayings`, `ja-sayings`, `ko-sayings`, `de-sayings`,
+`es-sayings`, `pt-sayings`, `ru-sayings`, `lt-sayings`, `ms-sayings` and `en-sayings` (remote packs, CC BY-SA 4.0). The
+`saying-packs` workflow builds them with `go run ./tools/sayingpacks build --language <code>` from kaikki.org's
+extract of English Wiktionary's entries of each language: the entries Wiktionary files as Chinese chengyu (Mandarin
+senses) or Japanese yojijukugo, the proverbs, and the phrases of several words with a meaning tagged idiomatic (in
+English, no phrasal verbs, and verbs and nouns of three words or more). Each keeps its reading, its literal meaning
+(the etymology's "Literally, “…”"), its meanings in English, up to three examples with a translation and, where the
+etymology tells it, its origin (a Chinese chengyu adds its story). The build of 2026-12-25 kept about 7,400 English
+sayings, 7,000 Chinese, 3,400 Spanish, 1,200 Portuguese, 1,200 Japanese, 1,200 German, 320 Russian, 100 Korean, 80
+Malay and 24 Lithuanian. Few chengyu have a literal meaning in Wiktionary; the page shows their characters' meanings
+instead. Vulgar and offensive sayings are labelled Rude and listed last.
+
+To refresh them: run the workflow (Actions, or label a pull request `saying-packs`), read the reports, upload the zips
+of `saying-packs-release` to the data release it names and commit its pin lines ([Refreshing a remote
+pack](#refreshing-a-remote-pack)).
+
+## Words that go together (Wiktionary, JMdict)
+
+The phrases under **Words that go together** on the entry page and in the collocation drill (*eine Entscheidung
+treffen*, 打电话, 電話を切る; `docs/contracts/collocations/`) come from the collocation packs `zh-collocations`,
+`ja-collocations` and `de-collocations` (remote packs, CC BY-SA 4.0). The `collocation-packs` workflow builds them with
+`go run ./tools/collocationpacks build --language <code> --input <file>`:
+
+- **Chinese** from kaikki.org's extract of English Wiktionary's Chinese entries (https://kaikki.org/dictionary/Chinese/):
+  a short usage example of a word (at most 8 characters, two pinyin words, the word at its start or end) is a phrase,
+  the rest of it the partner (解决问题 under 问题 and under 解决). Sentences, dialect examples, idioms written as one
+  word and names (capitalised pinyin) are left out.
+- **Japanese** from JMdict: an expression made of a noun, を, が or に and a verb that are both JMdict words (電話を切る,
+  気が合う), under the noun and under the verb, with its reading and its first two English meanings. Some of them are idioms.
+- **German** from German Wiktionary's "Charakteristische Wortkombinationen" sections, read from the pages-articles dump
+  (https://dumps.wikimedia.org/dewiktionary/; kaikki.org's German extract does not carry them): each combination that
+  holds the word (*eine Entscheidung treffen*, *Kaffee trinken*), under the word and, when the partner has a German
+  entry, under the partner. Names, places and lists of function words are left out.
+
+The build of 2026-12-25 kept about 9,600 Chinese, 9,000 Japanese and 193,000 German rows (a phrase counts once under
+its word and once more under its partner when that is a word of the source).
+Each pack's report (in the workflow's log) counts what was kept and dropped and why, with a sample. Russian, Spanish
+and Portuguese have no pack yet: English Wiktionary's short examples of them are too few and too noisy.
+
+To refresh them: run the workflow (Actions, or label a pull request `collocation-packs`), read the reports and samples,
+upload the zips of `collocation-packs-release` to the data release it names and commit its pin lines ([Refreshing a
+remote pack](#refreshing-a-remote-pack)).
 ## Historical character forms (Wikimedia Commons)
 
 The oracle bone, bronze, seal and clerical script drawings under a character's origin (#312) come from Wikimedia Commons' [Ancient Chinese characters project](https://commons.wikimedia.org/wiki/Commons:Ancient_Chinese_characters_project). The licence of each Commons file is its own, so it is read from the file's own page when a snapshot is taken: only public domain, CC0, CC BY and CC BY-SA 2.0-4.0 files are kept, each with its author, licence and file page in `forms.tsv`, and the app shows that credit with the drawing. The pack `glyph-forms` is a remote pack, versioned by the snapshot date; its `ATTRIBUTION.md` counts the drawings by licence and lists what was left out and why, and `REPORT.md` gives the coverage of HSK 1-4 and JLPT N5-N3. Format and route: `docs/contracts/glyph-forms/`. Details: `docs/sources.md`, "Historical character forms".

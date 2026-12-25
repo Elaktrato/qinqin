@@ -82,6 +82,14 @@ const (
 	// FormatPhrasebookJSON is a phrasebook pack: phrasebook.json, the
 	// phrases of one language by situation (docs/contracts/phrasebooks/).
 	FormatPhrasebookJSON = "phrasebook-json"
+	// FormatSayingsJSONL is a saying pack: sayings.jsonl or
+	// sayings.jsonl.gz, one saying or idiom per line with its meanings
+	// (docs/contracts/sayings/).
+	FormatSayingsJSONL = "sayings-jsonl"
+	// FormatCollocationsTSV is a collocation pack: collocations.tsv or
+	// collocations.tsv.gz, a word, a phrase of it and the phrase's partner
+	// per line (docs/contracts/collocations/).
+	FormatCollocationsTSV = "collocations-tsv"
 )
 
 // Formats is every valid manifest format, in the order the validation
@@ -89,5 +97,5 @@ const (
 var Formats = []string{
 	FormatJSON, FormatCedict, FormatUnihan, FormatJMdict, FormatKanjidic2, FormatYomitan, FormatGlossesJSON,
 	FormatYomitanFreq, FormatFreqCSV,
-	FormatAudioIndex, FormatComponentsTSV, FormatStrokesJSONLGz, FormatThemesJSON, FormatFontSlices, FormatRulesJSON, FormatImagesSVG, FormatCourseJSON, FormatOriginsJSONL, FormatGlyphFormsSVG, FormatPitchTSV, FormatKokoroONNX, FormatPiperONNX, FormatFormsTSV, FormatDecksJSON, FormatExamJSON, FormatFamiliesTSV, FormatPhrasebookJSON,
+	FormatAudioIndex, FormatComponentsTSV, FormatStrokesJSONLGz, FormatThemesJSON, FormatFontSlices, FormatRulesJSON, FormatImagesSVG, FormatCourseJSON, FormatOriginsJSONL, FormatGlyphFormsSVG, FormatPitchTSV, FormatKokoroONNX, FormatPiperONNX, FormatFormsTSV, FormatDecksJSON, FormatExamJSON, FormatFamiliesTSV, FormatPhrasebookJSON, FormatSayingsJSONL, FormatCollocationsTSV,
 }

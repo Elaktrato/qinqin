@@ -15,6 +15,19 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **Top decks leave out regional and old words.** The Top 500/1000/2000 starter decks now skip a word the dictionary
+  marks as regional (Tuscan *babbo* beside *papà*; French words of Quebec or Belgium) or as an old spelling (*giuoco*
+  for *gioco*, Spanish spellings no longer used), and take the common word written the same way when there is one,
+  as they already did for Brazilian Portuguese and American English words.
+- **Explain this sentence in the Reader.** The lookup of a word in a book, and the selection bar on a phone, can ask
+  your AI key to explain the sentence: a translation, every word with its reading, meaning and role, and the grammar
+  points, each linked to the installed grammar lesson that teaches it. The answer is saved, so the same sentence costs
+  only once.
+- **French as a study language (first step).** A French workspace reads its texts word by word with the French flag
+  and a voice of France, and a lookup of an elided word reads each piece: *l'homme* gives *l'* (the) and *homme* (man),
+  *qu'il* gives *qu'* and *il*, while *aujourd'hui* stays one word. The Reader's free libraries list Project Gutenberg's French books. The French dictionaries (about 107,000 words with
+  France's pronunciation, verb tables, English and German meanings, and a form index that leads *allait* to *aller*)
+  install under Server admin → Packs; a word used only in Quebec, Canada, Louisiana, Belgium, Switzerland or Africa is labelled regional.
 - **Phrasebook.** Courses has a **Phrasebook** for each study language: about 300 travel sentences in 14 situations
   (from the pharmacy and the train station to allergies and emergencies), each with its reading, its meaning, audio
   and a **Show this** button that fills the screen in large type for the person you talk to. It works offline once
@@ -41,8 +54,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   comparison under Similar words. It needs no cards.
 - **Italian as a study language (first step).** An Italian workspace reads its texts word by word, and a lookup of an
   elided word reads each piece: *l'uomo* gives *l'* (the) and *uomo* (man), *dell'acqua* gives *dell'* and *acqua*,
-  with the typographic apostrophe (l’uomo) too, while *po'* stays one word. The Italian dictionaries follow as data
-  packs.
+  with the typographic apostrophe (l’uomo) too, while *po'* stays one word.
+- **Italian dictionaries.** Italian words with the IPA of Italy, gender, plurals and full conjugation tables (with
+  avere or essere), meanings in English or in German (words of a region labelled, never taught as the norm), example
+  sentences from Tatoeba, a frequency list behind the Top decks and estimated A1–B2 levels (not official CILS, CELI or
+  PLIDA levels). Conjugated forms, plurals and elided words lead to their word in the Reader and in search.
 - **Italian grammar lessons.** An Italian workspace gets 100 grammar lessons explained in English or in German: nine
   on sounds and spelling (with IPA: open and closed e and o, double consonants), then ≈ A1 to B1, from articles and
   the present tense to the passato prossimo, pronouns, the congiuntivo and if clauses, each with fill-the-gap practice
@@ -54,6 +70,16 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   with the American IPA beside the British one, English definitions, German and Croatian meanings, and a form index
   that leads *went* to *go*. Built from English and German Wiktionary (CC BY-SA 4.0); install them under Server admin →
   Packs.
+- **Sayings and idioms.** A new page under the dictionary search lists the sayings of the language you study: Chinese
+  chengyu, Japanese yojijukugo, proverbs and idioms (about 7,000 Chinese and English ones, 3,400 Spanish, 1,200 German,
+  Japanese and Portuguese, fewer for Russian, Korean, Malay and Lithuanian), each with its reading, what it says word
+  for word, what it means, examples and where it comes from, searchable and ready to add to a deck. Entry pages show
+  the sayings that use the word. From English Wiktionary (CC BY-SA 4.0); run `qinqin seed` once after the update to
+  install the saying packs.
+- **Words that go together.** Chinese, Japanese and German entries show the word's typical phrases (打电话,
+  電話を切る, *eine Entscheidung treffen*) with the partner in bold, and Practice gets a drill that hides one part of
+  a phrase and asks for it. The phrases come from Wiktionary and JMdict (CC BY-SA 4.0). Run `qinqin seed` once after
+  the update (Docker: `docker compose exec qinqin qinqin seed`) to install the collocation packs.
 - **English word frequency and example sentences.** The pack `en-frequency` (from FrequencyWords, CC BY-SA 4.0) ranks
   English words for the new-card order and the Top 500/1000/2000 starter decks, which leave out words of North
   America only; Tatoeba's English sentences with German or Croatian translations (CC BY 2.0 FR) come as

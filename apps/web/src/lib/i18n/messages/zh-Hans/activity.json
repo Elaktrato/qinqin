@@ -11,6 +11,8 @@
 	"activity.source.drill.cases.label": "德语格",
 	"activity.source.drill.classifiers.count": "{count, plural, other {{n} 个量词答案}}",
 	"activity.source.drill.classifiers.label": "量词",
+	"activity.source.drill.collocations.count": "{count, plural, other {{n} 个搭配答案}}",
+	"activity.source.drill.collocations.label": "常用搭配",
 	"activity.source.drill.conjugation.count": "{count, plural, other {{n} 道活用题}}",
 	"activity.source.drill.conjugation.label": "活用专项练习",
 	"activity.source.drill.counterReadings.count": "{count, plural, other {{n} 道助数词读音题}}",

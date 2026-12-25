@@ -5,13 +5,61 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## English Starter words (contract 317)
+## English Starter words (contract 322)
 
 - **`starter/stages.json`**: `thresholds`, `finalStage` and `stages` gain `en` (English) with Russian's three stages;
   the reading is the word as it is written, as Malay's (an English front never shows IPA). Two new histories cover
   it.
 - The server's Starter sets gain `starter-en` (163 words of British English, each naming its `en-words` key, with a
   German and a Croatian review gloss).
+## Words that go together (contract 321)
+
+- **`collocations/`** (new): the `collocations` pack type (format `collocations-tsv`: word, phrase, partner, reading,
+  meaning per line), how a word's phrases are found, `GET /api/entries/{id}/collocations` (up to 40 phrases, total,
+  credit), `POST /api/drills/collocations/words` (up to 3 phrases per word, each with its partner and 3 wrong choices)
+  and `GET /api/collocation-packs`; the drill `collocations` (mode `choose`). **`packages/pack-types.json`**: the
+  type `collocations` (registry `collocation_packs`, no package). Fixtures: `pack.json`, `choices.json`,
+  `answer.json`.
+
+## Sayings and idioms (contract 320)
+
+- **New `docs/contracts/sayings/`**: the `sayings` pack type (format `sayings-jsonl`: `sayings.jsonl` or
+  `sayings.jsonl.gz`, one saying per line with `text`, `variants`, `reading`, `kind` chengyu/yojijukugo/proverb/idiom,
+  `literal`, `meanings`, `examples`, `origin`, `rude`; `pack.json`), which sayings a list and an entry page get
+  (`search.json`: kind, a search folded for case, accents and tone marks, a reading also matched without its spaces,
+  the rude last; a whole word, in Korean a word's start, or in Chinese and Japanese any run of characters with a
+  kanji) and `GET /api/sayings` / `GET /api/entries/{id}/sayings` (`answer.json`: the saying's entry, a chengyu's
+  characters with their first meaning, the source; 400 on a bad kind, limit or offset, or a `q` over 100 characters).
+  `GET /api/saying-packs` lists the packs' credits (public).
+- **`packages/pack-types.json`**: the `sayings` row (registry `saying_packs`, one language, uploadable, no package).
+## Starter decks skip regional words and old spellings (contract 319)
+
+- **`frequency/starter-variety.json`** (`frequency/README.md`, "Variety"): the attr `variety` values `regional` (a word
+  of a region only, in the Romance packs: Italian teaches the Italian of Italy, French the French of France) and `old`
+  (a spelling or form no longer used; also the Spanish packs' value) join `BR`, `pre1990` and `US` as varieties not
+  taught: their rows take no place in a Top 500/1000/2000 deck. The fixture's lexicon entries and packs may name their
+  own `language` (`packLanguages`); new case: the Italian pack `italian` (Tuscan *babbo*, the old spelling *giuoco*).
+
+## Explain this sentence (contract 318)
+
+- **`explain/README.md`** (new): `POST /api/reader/explain {language, sentence, explanationLanguage?, again?}` answers
+  a sentence's translation, its words (reading, meaning, role) and grammar points linked to installed lessons, written
+  by the learner's AI key and saved per user, language, explanation language and sentence; a saved answer comes back
+  with `saved: true` and no provider call, `again: true` asks anew.
+
+## French (contract 317)
+
+- **`languages/profiles.json`**: an **`fr`** profile (the French of France: Latin script, read word by word, folding
+  `diacritics`, gender from the grammar attr, IPA, no compounds, translation exercises) with **`elision`** true:
+  *l'homme* is read as *l'* and *homme*, *qu'il* as *qu'* and *il*, while *aujourd'hui* stays whole. Resolve cases
+  `fr`, `fr-CA`, `FR_fr`.
+- **`offline/search.json`**: the `fr` case (*maison*) now has the capitalised spelling and prefixes of a profiled Latin
+  language (*Maison*), as Go's `lang.WrittenSpellings` and `lang.WrittenPrefixes` give them.
+- **`library/import.json`**: a text's chapter heading may be French *Chapitre* with a number (*Chapitre 1*, *CHAPITRE
+  IV*, *Chapitre 5 : La fin*, the colon after a space, a no-break space or a narrow no-break space as French writes
+  it; the other languages' headings keep their rule). New case.
+- `GET /api/sources`: Project Gutenberg lists `fr` among its languages (the French books of its catalogue).
+
 ## Phrasebooks (contract 316)
 
 - **New `docs/contracts/phrasebooks/`**: the `phrasebook` pack type (format `phrasebook-json`, registry

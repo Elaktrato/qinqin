@@ -50,7 +50,8 @@ export const DRILL_IDS: readonly string[] = Object.freeze<string[]>([
 	'cases', // a German noun's definite article in a case frame
 	'adjective-endings', // a German adjective's ending after der, ein or no article
 	'separable-verbs', // the right sentence with a German separable or inseparable verb
-	'word-order' // a German sentence's blocks put in order
+	'word-order', // a German sentence's blocks put in order
+	'collocations' // the partner of a word in a typical phrase (eine Entscheidung ___, ___电话)
 ]);
 
 export const MAX_DRILL_ID_LENGTH = 32;

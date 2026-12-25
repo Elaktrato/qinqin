@@ -813,6 +813,7 @@ export interface ApiAnswers {
 	'PUT /api/challenges/{id}/me': void;
 	'POST /api/challenges/{id}/seen': void;
 	'POST /api/client-errors': void;
+	'GET /api/collocation-packs': CollocationPackBody[];
 	'GET /api/component-packs': ComponentPackBody[];
 	'GET /api/corrections/mine': {
 		corrections: CorrectionsItem[];
@@ -830,6 +831,7 @@ export interface ApiAnswers {
 		sentences: DictationSentence[];
 	};
 	'GET /api/dictionaries': DictionaryBody[];
+	'POST /api/drills/collocations/words': CollocationDrillAnswer;
 	'POST /api/drills/conjugation/words': {
 		words: DrillWord[];
 	};
@@ -845,6 +847,7 @@ export interface ApiAnswers {
 	'GET /api/entries/{id}': EntryResponse;
 	'PUT /api/entries/{id}': EntryResponse;
 	'GET /api/entries/{id}/chars': EntryBase[];
+	'GET /api/entries/{id}/collocations': CollocationsAnswer;
 	'GET /api/entries/{id}/compounds': {
 		compounds: CompoundGroup[];
 	};
@@ -861,6 +864,7 @@ export interface ApiAnswers {
 	'POST /api/entries/{id}/mnemonic': MnemonicAnswer;
 	'GET /api/entries/{id}/origin': OriginAnswer;
 	'GET /api/entries/{id}/pitch': PitchAnswer;
+	'GET /api/entries/{id}/sayings': EntrySayingsAnswer;
 	'POST /api/entries/{id}/sentences': Sentence;
 	'DELETE /api/entries/{id}/sentences/{sentenceId}': void;
 	'PUT /api/entries/{id}/sentences/{sentenceId}/translation': Sentence;
@@ -1250,6 +1254,7 @@ export interface ApiAnswers {
 	};
 	'POST /api/reader/comprehension': ComprehensionAnswer;
 	'POST /api/reader/comprehension/judge': Verdict;
+	'POST /api/reader/explain': ExplainAnswer;
 	'POST /api/reader/story': StoryAnswer;
 	'GET /api/recognize': {
 		ai: Status;
@@ -1278,6 +1283,8 @@ export interface ApiAnswers {
 		warnings: Warning[];
 	};
 	'POST /api/safety/warnings/{id}/seen': void;
+	'GET /api/saying-packs': SayingPackBody[];
+	'GET /api/sayings': SayingsPage;
 	'GET /api/schemes': Scheme[];
 	'GET /api/schemes/{id}/entries': EntryBase[];
 	'GET /api/search': SearchHit[];
@@ -1870,6 +1877,9 @@ export interface ApiBodies {
 		notice: string;
 	};
 	'POST /api/client-errors': ClienterrorReport;
+	'POST /api/drills/collocations/words': {
+		ids: number[];
+	};
 	'POST /api/drills/conjugation/words': {
 		ids: number[];
 	};
@@ -2165,6 +2175,12 @@ export interface ApiBodies {
 		quote: string;
 		answer: string;
 		explanationLanguage?: string;
+	};
+	'POST /api/reader/explain': {
+		language: string;
+		sentence: string;
+		explanationLanguage?: string;
+		again?: boolean;
 	};
 	'POST /api/reader/story': {
 		workspaceId: number;
@@ -3063,6 +3079,48 @@ export interface CoachAnswer {
 	text: string;
 }
 
+export interface CollocationBody {
+	phrase: string;
+	partner: string;
+	reading: string;
+	meaning: string;
+}
+
+export interface CollocationDrillAnswer {
+	words: CollocationDrillWord[];
+}
+
+export interface CollocationDrillPhrase {
+	phrase: string;
+	partner: string;
+	reading: string;
+	meaning: string;
+	choices: string[];
+}
+
+export interface CollocationDrillWord {
+	id: number;
+	word: string;
+	language: string;
+	collocations: CollocationDrillPhrase[];
+}
+
+export interface CollocationPackBody {
+	packId: string;
+	name: string;
+	version: string;
+	language: string;
+	license: string;
+	attribution: string;
+	notice: string;
+}
+
+export interface CollocationsAnswer {
+	collocations: CollocationBody[];
+	total: number;
+	source: PackCredit | null;
+}
+
 export interface Colors {
 	chrome: string;
 	panel: string;
@@ -3663,6 +3721,10 @@ export interface EntryResponse {
 	grammar: WordLesson[];
 }
 
+export interface EntrySayingsAnswer {
+	sayings: SayingBody[];
+}
+
 export interface EventBatch {
 	events: StudyEvent[];
 }
@@ -3805,6 +3867,23 @@ export interface Expansion {
 	entryId: number;
 	written: string;
 	reading: SearchReading | null;
+}
+
+export interface ExplainAnswer {
+	translation: string;
+	words: ExplainWord[];
+	grammar: GrammarPoint[];
+	provider: string;
+	model: string;
+	createdAt: string;
+	saved: boolean;
+}
+
+export interface ExplainWord {
+	text: string;
+	reading: string;
+	meaning: string;
+	role: string;
 }
 
 export interface ExportDictionary {
@@ -4175,6 +4254,14 @@ export interface GrammarMistake {
 	annotationId: string;
 	quote: string;
 	correction: string;
+}
+
+export interface GrammarPoint {
+	point: string;
+	note: string;
+	pack: string;
+	lesson: string;
+	title: string;
 }
 
 export interface GroupDashboardAnswer {
@@ -5174,6 +5261,12 @@ export interface OwnThemesBody {
 	limit: number;
 }
 
+export interface PackCredit {
+	packId: string;
+	name: string;
+	license: string;
+}
+
 export interface PackInfo {
 	packId: string;
 	name: string;
@@ -5791,6 +5884,60 @@ export interface S3Settings {
 export interface SafetyTarget {
 	kind: string;
 	id: number;
+}
+
+export interface SayingBody {
+	id: string;
+	text: string;
+	variants: string[];
+	reading: string;
+	kind: string;
+	literal: string;
+	meanings: string[];
+	examples: SayingsExample[];
+	origin: string;
+	rude: boolean;
+	entryId: number | null;
+	characters: SayingChar[];
+	source: SayingSource;
+}
+
+export interface SayingChar {
+	char: string;
+	entryId: number | null;
+	gloss: string;
+}
+
+export interface SayingKind {
+	kind: string;
+	count: number;
+}
+
+export interface SayingPackBody {
+	packId: string;
+	name: string;
+	version: string;
+	language: string;
+	license: string;
+	attribution: string;
+	notice: string;
+}
+
+export interface SayingSource {
+	packId: string;
+	name: string;
+	license: string;
+}
+
+export interface SayingsExample {
+	text: string;
+	translation?: string;
+}
+
+export interface SayingsPage {
+	total: number;
+	kinds: SayingKind[];
+	sayings: SayingBody[];
 }
 
 export interface Scheme {

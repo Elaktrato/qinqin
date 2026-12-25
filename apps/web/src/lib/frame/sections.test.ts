@@ -173,12 +173,12 @@ describe('frameSections', () => {
 		expect(ids('ja')).toContain('practice');
 		expect(ids('zh')).toContain('practice');
 		expect(ids('ko')).toContain('practice');
-		expect(ids('fr')).not.toContain('practice');
+		expect(ids('nl')).not.toContain('practice');
 		const store = memoryStorage();
 		store.setItem(DEV_DRILLS_KEY, 'sample');
 		vi.stubGlobal('localStorage', store);
 		try {
-			expect(ids('fr')).toContain('practice');
+			expect(ids('nl')).toContain('practice');
 			expect(frameSections(all, 'zh').find((s) => s.id === 'practice')).toMatchObject({
 				label: 'Practice',
 				href: '/practice',

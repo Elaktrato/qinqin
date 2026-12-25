@@ -41,7 +41,8 @@ beforeEach(() => {
 	vi.setSystemTime(NOW);
 	ctx = testContext({
 		routes: {
-			'POST /api/drills/measure-words/words': { words: [], pools: {} }
+			'POST /api/drills/measure-words/words': { words: [], pools: {} },
+			'POST /api/drills/collocations/words': { words: [] }
 		}
 	});
 	vi.mocked(listDictationSentences).mockResolvedValue([

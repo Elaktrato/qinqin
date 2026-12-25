@@ -1,0 +1,144 @@
+{
+	"doc": "GET /api/sayings and GET /api/entries/{id}/sayings (README 'The answer'). The packs are installed, the entries stored in a dictionary (kind word or character); each case is a request and its whole answer, with entryId written as the entry's text (the test maps it to the stored id, null when none). Go: server/internal/api/handlers_sayings_test.go; web: apps/web/src/lib/sayings/sayings.test.ts decodes every answer.",
+	"packs": [
+		{
+			"id": "zh-sayings",
+			"name": "Chinese sayings (Wiktionary)",
+			"language": "zh",
+			"lines": [
+				"{\"text\":\"画蛇添足\",\"variants\":[\"畫蛇添足\"],\"reading\":\"huàshétiānzú\",\"kind\":\"chengyu\",\"meanings\":[\"to gild the lily\"],\"examples\":[{\"text\":\"你这样做是画蛇添足。\",\"translation\":\"Doing it this way is gilding the lily.\"}],\"origin\":\"From the Annals of the Warring States.\"}",
+				"{\"text\":\"百闻不如一见\",\"reading\":\"bǎi wén bùrú yī jiàn\",\"kind\":\"proverb\",\"literal\":\"hearing a hundred times is not as good as seeing once\",\"meanings\":[\"seeing is believing\"]}"
+			]
+		}
+	],
+	"entries": [
+		{ "written": "画蛇添足", "kind": "word", "gloss": "to gild the lily" },
+		{ "written": "画", "kind": "character", "gloss": "to draw" },
+		{ "written": "蛇", "kind": "character", "gloss": "snake" },
+		{ "written": "足", "kind": "word", "gloss": "foot" }
+	],
+	"cases": [
+		{
+			"name": "a list: the chengyu with its entry and characters, the proverb without",
+			"path": "/api/sayings?language=zh",
+			"answer": {
+				"total": 2,
+				"kinds": [
+					{ "kind": "chengyu", "count": 1 },
+					{ "kind": "proverb", "count": 1 }
+				],
+				"sayings": [
+					{
+						"id": "zh-sayings:0",
+						"text": "画蛇添足",
+						"variants": ["畫蛇添足"],
+						"reading": "huàshétiānzú",
+						"kind": "chengyu",
+						"literal": "",
+						"meanings": ["to gild the lily"],
+						"examples": [{ "text": "你这样做是画蛇添足。", "translation": "Doing it this way is gilding the lily." }],
+						"origin": "From the Annals of the Warring States.",
+						"rude": false,
+						"entryId": "画蛇添足",
+						"characters": [
+							{ "char": "画", "entryId": "画", "gloss": "to draw" },
+							{ "char": "蛇", "entryId": "蛇", "gloss": "snake" },
+							{ "char": "添", "entryId": null, "gloss": "" },
+							{ "char": "足", "entryId": "足", "gloss": "foot" }
+						],
+						"source": { "packId": "zh-sayings", "name": "Chinese sayings (Wiktionary)", "license": "CC BY-SA 4.0" }
+					},
+					{
+						"id": "zh-sayings:1",
+						"text": "百闻不如一见",
+						"variants": [],
+						"reading": "bǎi wén bùrú yī jiàn",
+						"kind": "proverb",
+						"literal": "hearing a hundred times is not as good as seeing once",
+						"meanings": ["seeing is believing"],
+						"examples": [],
+						"origin": "",
+						"rude": false,
+						"entryId": null,
+						"characters": [],
+						"source": { "packId": "zh-sayings", "name": "Chinese sayings (Wiktionary)", "license": "CC BY-SA 4.0" }
+					}
+				]
+			}
+		},
+		{
+			"name": "one kind",
+			"path": "/api/sayings?language=zh&kind=proverb&limit=1",
+			"answer": {
+				"total": 1,
+				"kinds": [
+					{ "kind": "chengyu", "count": 1 },
+					{ "kind": "proverb", "count": 1 }
+				],
+				"sayings": [
+					{
+						"id": "zh-sayings:1",
+						"text": "百闻不如一见",
+						"variants": [],
+						"reading": "bǎi wén bùrú yī jiàn",
+						"kind": "proverb",
+						"literal": "hearing a hundred times is not as good as seeing once",
+						"meanings": ["seeing is believing"],
+						"examples": [],
+						"origin": "",
+						"rude": false,
+						"entryId": null,
+						"characters": [],
+						"source": { "packId": "zh-sayings", "name": "Chinese sayings (Wiktionary)", "license": "CC BY-SA 4.0" }
+					}
+				]
+			}
+		},
+		{
+			"name": "nothing matches",
+			"path": "/api/sayings?language=zh&q=elephant",
+			"answer": { "total": 0, "kinds": [], "sayings": [] }
+		},
+		{
+			"name": "an entry's sayings: the character 蛇",
+			"path": "/api/entries/{蛇}/sayings",
+			"answer": {
+				"sayings": [
+					{
+						"id": "zh-sayings:0",
+						"text": "画蛇添足",
+						"variants": ["畫蛇添足"],
+						"reading": "huàshétiānzú",
+						"kind": "chengyu",
+						"literal": "",
+						"meanings": ["to gild the lily"],
+						"examples": [{ "text": "你这样做是画蛇添足。", "translation": "Doing it this way is gilding the lily." }],
+						"origin": "From the Annals of the Warring States.",
+						"rude": false,
+						"entryId": "画蛇添足",
+						"characters": [
+							{ "char": "画", "entryId": "画", "gloss": "to draw" },
+							{ "char": "蛇", "entryId": "蛇", "gloss": "snake" },
+							{ "char": "添", "entryId": null, "gloss": "" },
+							{ "char": "足", "entryId": "足", "gloss": "foot" }
+						],
+						"source": { "packId": "zh-sayings", "name": "Chinese sayings (Wiktionary)", "license": "CC BY-SA 4.0" }
+					}
+				]
+			}
+		},
+		{
+			"name": "the saying's own entry is left out of its sayings",
+			"path": "/api/entries/{画蛇添足}/sayings",
+			"answer": { "sayings": [] }
+		}
+	],
+	"errors": [
+		{ "name": "no language", "path": "/api/sayings", "status": 400 },
+		{ "name": "unknown kind", "path": "/api/sayings?language=zh&kind=riddle", "status": 400 },
+		{ "name": "limit 0", "path": "/api/sayings?language=zh&limit=0", "status": 400 },
+		{ "name": "limit above 100", "path": "/api/sayings?language=zh&limit=101", "status": 400 },
+		{ "name": "negative offset", "path": "/api/sayings?language=zh&offset=-1", "status": 400 },
+		{ "name": "a search over 100 characters", "path": "/api/sayings?language=zh&q=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "status": 400 }
+	]
+}

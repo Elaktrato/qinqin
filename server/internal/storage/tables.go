@@ -54,6 +54,8 @@ var packTables = []packTable{
 	{pack.TypeGlyphForms, "glyph_form_svgs", `SELECT pack_id, COUNT(*) FROM glyph_form_svgs GROUP BY 1`, false},
 	{pack.TypePitch, "pitch_accents", `SELECT pack_id, COUNT(*) FROM pitch_accents GROUP BY 1`, false},
 	{pack.TypeFamilies, "family_links", `SELECT pack_id, COUNT(*) FROM family_links GROUP BY 1`, false},
+	{pack.TypeSayings, "sayings", `SELECT pack_id, COUNT(*) FROM sayings GROUP BY 1`, false},
+	{pack.TypeCollocations, "collocations", `SELECT pack_id, COUNT(*) FROM collocations GROUP BY 1`, false},
 	{pack.TypeLemmaForms, "lemma_form_lemmas", `SELECT pack_id, COUNT(*) FROM lemma_form_lemmas GROUP BY 1`, false},
 	{pack.TypeLemmaForms, "lemma_form_tags", `SELECT pack_id, COUNT(*) FROM lemma_form_tags GROUP BY 1`, false},
 	{pack.TypeLemmaForms, "lemma_forms", `SELECT l.pack_id, COUNT(*) FROM lemma_forms f JOIN lemma_form_lemmas l ON l.id = f.lemma_id GROUP BY 1`, false},

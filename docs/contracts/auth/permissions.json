@@ -982,6 +982,12 @@
 			"owner": "server"
 		},
 		{
+			"pattern": "GET /api/collocation-packs",
+			"access": "public",
+			"token": null,
+			"owner": "server"
+		},
+		{
 			"pattern": "GET /api/component-packs",
 			"access": "public",
 			"token": {
@@ -1075,6 +1081,12 @@
 			"owner": "server"
 		},
 		{
+			"pattern": "GET /api/entries/{id}/collocations",
+			"access": "user",
+			"token": null,
+			"owner": "server"
+		},
+		{
 			"pattern": "GET /api/entries/{id}/compounds",
 			"access": "user",
 			"token": null,
@@ -1117,6 +1129,12 @@
 				"scope": "read",
 				"workspace": "any"
 			},
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/entries/{id}/sayings",
+			"access": "user",
+			"token": null,
 			"owner": "server"
 		},
 		{
@@ -1781,6 +1799,18 @@
 			"access": "user",
 			"token": null,
 			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/saying-packs",
+			"access": "public",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/sayings",
+			"access": "user",
+			"token": null,
+			"owner": "server"
 		},
 		{
 			"pattern": "GET /api/schemes",
@@ -2708,6 +2738,12 @@
 			"owner": "server"
 		},
 		{
+			"pattern": "POST /api/drills/collocations/words",
+			"access": "user",
+			"token": null,
+			"owner": "server"
+		},
+		{
 			"pattern": "POST /api/drills/conjugation/words",
 			"access": "user",
 			"token": null,
@@ -3111,6 +3147,12 @@
 		},
 		{
 			"pattern": "POST /api/reader/comprehension/judge",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/reader/explain",
 			"access": "user",
 			"token": null,
 			"owner": "self"

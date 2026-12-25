@@ -343,7 +343,7 @@ describe('BookView in another language', () => {
 		vi.mocked(getBook).mockResolvedValue({
 			id: 1,
 			workspaceId: 7,
-			language: 'fr',
+			language: 'nl',
 			title: 'T',
 			author: '',
 			source: '',

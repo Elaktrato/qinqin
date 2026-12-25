@@ -156,11 +156,26 @@ func TestCommittedPackNotices(t *testing.T) {
 		"de-sentences-tatoeba-en": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR"},
 		"de-hr-ai":                {"AI model", "nobody has checked them", "CC BY-SA 4.0"},
 		"enwiktionary-de-en":      {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org/dictionary/German/)", "CC BY-SA 4.0", "may contain errors"},
+		// Built by server/tools/collocationpacks: typical partners of a word.
+		"zh-collocations": {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org/dictionary/Chinese/)", "CC BY-SA 4.0", "may contain errors"},
+		"ja-collocations": {"[JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project)", "[licence](https://www.edrdg.org/edrdg/licence.html)", "CC BY-SA 4.0", "may contain errors"},
+		"de-collocations": {"[German Wiktionary](https://de.wiktionary.org)", "[dump](https://dumps.wikimedia.org/dewiktionary/)", "CC BY-SA 4.0", "may contain errors"},
 		// Built by server/tools/familypacks from English Wiktionary via kaikki.org: which word is made from which.
 		"de-families": {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org/dictionary/German/)", "CC BY-SA 4.0", "may contain errors"},
 		"ru-families": {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org/dictionary/Russian/)", "CC BY-SA 4.0", "may contain errors"},
 		"es-families": {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org/dictionary/Spanish/)", "CC BY-SA 4.0", "may contain errors"},
 		"pt-families": {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org/dictionary/Portuguese/)", "CC BY-SA 4.0", "may contain errors"},
+		// Built by server/tools/sayingpacks from English Wiktionary via kaikki.org: sayings and idioms.
+		"zh-sayings": {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org/dictionary/Chinese/)", "CC BY-SA 4.0", "may contain errors"},
+		"ja-sayings": {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org/dictionary/Japanese/)", "CC BY-SA 4.0", "may contain errors"},
+		"ko-sayings": {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org/dictionary/Korean/)", "CC BY-SA 4.0", "may contain errors"},
+		"de-sayings": {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org/dictionary/German/)", "CC BY-SA 4.0", "may contain errors"},
+		"es-sayings": {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org/dictionary/Spanish/)", "CC BY-SA 4.0", "may contain errors"},
+		"pt-sayings": {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org/dictionary/Portuguese/)", "CC BY-SA 4.0", "may contain errors"},
+		"ru-sayings": {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org/dictionary/Russian/)", "CC BY-SA 4.0", "may contain errors"},
+		"lt-sayings": {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org/dictionary/Lithuanian/)", "CC BY-SA 4.0", "may contain errors"},
+		"ms-sayings": {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org/dictionary/Malay/)", "CC BY-SA 4.0", "may contain errors"},
+		"en-sayings": {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org/dictionary/English/)", "CC BY-SA 4.0", "may contain errors"},
 		// Built by server/tools/russianpacks (#705): OpenRussian's export, Wiktionary via kaikki.org, FrequencyWords, Tatoeba.
 		"ru-words":                {"[OpenRussian](https://en.openrussian.org)", "CC BY-SA 4.0", "may contain errors"},
 		"ru-words-wiktionary":     {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0", "may contain errors"},
@@ -182,6 +197,11 @@ func TestCommittedPackNotices(t *testing.T) {
 		"pt-levels":               {"not the official Camões", "[FrequencyWords](https://github.com/hermitdave/FrequencyWords)", "CC BY-SA 4.0"},
 		"pt-sentences-tatoeba-en": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "credits.tsv", "Brazilian"},
 		"pt-sentences-tatoeba-de": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "credits.tsv", "Brazilian"},
+		// Built by server/tools/romancepacks --language fr: English and German Wiktionary via kaikki.org.
+		"fr-words":           {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0", "IPA of France"},
+		"enwiktionary-fr-en": {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0", "regional ones last"},
+		"dewiktionary-fr-de": {"[German Wiktionary](https://de.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0", "regional ones last"},
+		"fr-forms":           {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0", "contraction"},
 		// Built by server/tools/spanishpacks (#207): Wiktionary via kaikki.org, FrequencyWords, Tatoeba.
 		"es-words":                {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0", "IPA of Spain"},
 		"enwiktionary-es-en":      {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0", "Latin American"},
@@ -191,6 +211,15 @@ func TestCommittedPackNotices(t *testing.T) {
 		"es-levels":               {"not the official levels of the Instituto Cervantes", "[FrequencyWords](https://github.com/hermitdave/FrequencyWords)", "CC BY-SA 4.0"},
 		"es-sentences-tatoeba-en": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "credits.tsv", "Latin American"},
 		"es-sentences-tatoeba-de": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "credits.tsv", "Latin American"},
+		// Built by server/tools/romancepacks, ptfrequency and tatoeba (romance-packs workflow): standard Italian taught.
+		"it-words":                {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0", "IPA of Italy"},
+		"enwiktionary-it-en":      {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0", "regional ones last"},
+		"dewiktionary-it-de":      {"[German Wiktionary](https://de.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0", "regional ones last"},
+		"it-forms":                {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0", "contraction"},
+		"it-frequency":            {"[FrequencyWords](https://github.com/hermitdave/FrequencyWords)", "CC BY-SA 4.0", "counts of every form"},
+		"it-levels":               {"not official CEFR levels", "[FrequencyWords](https://github.com/hermitdave/FrequencyWords)", "CC BY-SA 4.0"},
+		"it-sentences-tatoeba-en": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "credits.tsv"},
+		"it-sentences-tatoeba-de": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "credits.tsv"},
 		// Built by server/tools/lithuanianpacks (#206): Wiktionary via kaikki.org, AI-written packs kept apart,
 		// FrequencyWords, Tatoeba; lt-levels is committed.
 		"lt-words":                {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0", "accent marks"},

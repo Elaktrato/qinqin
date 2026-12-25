@@ -35,6 +35,12 @@ type filedLang struct {
 	// contractions: English clitics after an apostrophe (english.go,
 	// contraction): don't is read as do, I'm and Tom's as I and Tom.
 	contractions bool
+	// elision: a word before an apostrophe keeps it, as the words packs
+	// write an elided word (Italian dell'acqua: dell' and acqua; l'uomo:
+	// l' and uomo; the typographic ’ read as '), and a word in finals keeps
+	// an apostrophe that ends it (po', mo'). nil: an apostrophe splits words
+	// and is dropped.
+	elision *elision
 	// variety: the sentences go through the variety filter (variety.go),
 	// with these names; nil: no filter.
 	variety *varietyNames
@@ -43,6 +49,15 @@ type filedLang struct {
 	notice               func(p FiledPack, date string, perWord int) string
 	licenceText          func(translation string) string
 	attributionTemplate  *template.Template
+}
+
+// elision is a language's rule for words written with an apostrophe
+// (filedLang.elision).
+type elision struct {
+	// finals are the words (lower case, without the apostrophe) that keep an
+	// apostrophe after them when no letter follows: the truncated words
+	// (Italian po', mo', be'), never a quotation mark after any word.
+	finals map[string]bool
 }
 
 // languageName names a pack's translation language in its texts.

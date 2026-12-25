@@ -249,6 +249,11 @@ func splitWords(text string, l *filedLang) []wordToken {
 				w, j = read, end
 			}
 		}
+		if l.elision != nil && j < len(rs) && (rs[j] == '\'' || rs[j] == '’') {
+			if j+1 < len(rs) && isWord(rs[j+1]) || l.elision.finals[strings.ToLower(w)] {
+				w, j = w+"'", j+1
+			}
+		}
 		t := wordToken{text: w, key: lemmaforms.Key(l.code, w), initial: len(out) == 0, capital: unicode.IsUpper(rs[i]), letters: true, pause: pause}
 		t.start = t.initial || boundary && t.capital
 		boundary, pause = false, false
@@ -264,7 +269,8 @@ func splitWords(text string, l *filedLang) []wordToken {
 }
 
 // nameCounts counts, for each folded word, how often it is written with a
-// capital inside a sentence (never the first word), to tell names (Том,
+// capital inside a sentence (never the first word of a sentence, nor a
+// capital after . ! ? … :, where any word has one), to tell names (Том,
 // Мэри) from common words.
 type nameCounts struct {
 	capital, all map[string]int
@@ -276,8 +282,8 @@ func newNameCounts() *nameCounts {
 
 func (n *nameCounts) add(tokens []wordToken) {
 	for _, t := range tokens {
-		if t.initial {
-			continue
+		if t.start {
+			continue // the first word, or a capital after . ! ? (Ti odio after Vattene!)
 		}
 		n.all[t.key]++
 		if t.capital {
@@ -288,11 +294,11 @@ func (n *nameCounts) add(tokens []wordToken) {
 
 // isName reports a word that is a name. Inside a sentence a capital says
 // it (Russian writes only names with one there); the first word of a
-// sentence is a name when, inside sentences, its form is written with a
+// sentence (or a capital after . ! ? … :) is a name when, inside sentences, its form is written with a
 // capital at least share of the time, seen there at least minCount times
 // (Том читает: Том is Tom wherever else it occurs).
 func (n *nameCounts) isName(t wordToken, share float64, minCount int) bool {
-	if !t.initial {
+	if !t.start {
 		return t.capital
 	}
 	all := n.all[t.key]
@@ -356,12 +362,22 @@ func (l *wordLinker) linkRows(t wordToken) ([]formRow, linkKind) {
 	proper := func(r formRow) bool { return unicode.IsUpper([]rune(r.lemma)[0]) }
 	if l.names.isName(t, l.rules.NameShare, l.rules.NameMinCount) {
 		// A name is filed only under a proper noun of the dictionary
-		// (Москве under Москва), never under the common word it spells.
-		if rows = slices.DeleteFunc(slices.Clone(rows), func(r formRow) bool { return !proper(r) }); len(rows) == 0 {
+		// (Москве under Москва), never under the common word it spells,
+		// nor under an abbreviation when it is not written in capitals
+		// (Meg is not MEG).
+		abbreviation := func(r formRow) bool { return allCaps(r.lemma) && !allCaps(t.text) }
+		if rows = slices.DeleteFunc(slices.Clone(rows), func(r formRow) bool { return !proper(r) || abbreviation(r) }); len(rows) == 0 {
 			return nil, linkName
 		}
 	} else if common := slices.DeleteFunc(slices.Clone(rows), proper); !t.capital && len(common) > 0 {
 		rows = common // вера written small is the word, not the name Вера
+	}
+	if !allCaps(t.text) {
+		// Ti, Se, So at the start of a sentence are ti, se, so, never the
+		// abbreviations TI, SE, SO, which only a word in capitals spells.
+		if spelled := slices.DeleteFunc(slices.Clone(rows), func(r formRow) bool { return allCaps(r.lemma) }); len(spelled) > 0 {
+			rows = spelled
+		}
 	}
 	if len(rows) == 0 {
 		return nil, linkUnknown
@@ -374,6 +390,21 @@ func (l *wordLinker) linkRows(t wordToken) ([]formRow, linkKind) {
 		rows = exact
 	}
 	return rows, linkFiled
+}
+
+// allCaps reports a word of two letters or more written only in capitals
+// (TI, CD-ROM).
+func allCaps(s string) bool {
+	upper := 0
+	for _, r := range s {
+		if unicode.IsLower(r) || unicode.IsLetter(r) && !unicode.IsUpper(r) {
+			return false // 한국: a script without capitals has none
+		}
+		if unicode.IsUpper(r) {
+			upper++
+		}
+	}
+	return upper > 1
 }
 
 // plain is a word as written without its stress or accent marks (Russian
