@@ -257,8 +257,8 @@ func aiManifest(version string) packkit.Manifest {
 		GlossLanguage: "hr", License: "CC BY-SA 4.0", Format: "glosses-json",
 		Attribution: "Croatian meanings written by an AI model (Claude, Anthropic) for qinqin from English Wiktionary's definitions (" +
 			enWiktURL + ", via kaikki.org); qinqin contributors",
-		Notice: "Croatian meanings for frequent English words that [English Wiktionary](" + enWiktURL + ")'s translation tables give " +
-			"no Croatian line for. An AI model (Claude, by Anthropic) wrote them for qinqin from Wiktionary's English definitions, and " +
+		Notice: "Croatian meanings for the entries of frequent English words (a part of speech of a word) that [English Wiktionary](" +
+			enWiktURL + ")'s translation tables give no Croatian line for. An AI model (Claude, by Anthropic) wrote them for qinqin from Wiktionary's English definitions, and " +
 			"agents acting as teachers checked them once for wrong meanings and non-standard Croatian; nobody has checked them one by " +
 			"one, so a meaning can be wrong or too narrow. Because they were made from Wiktionary's text, they are shared under the same " +
 			"licence, [CC BY-SA 4.0](" + packkit.BySA4URI + "). They attach to the words of en-words (install it first). Report a wrong " +
