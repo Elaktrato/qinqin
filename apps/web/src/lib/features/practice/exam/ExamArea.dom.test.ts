@@ -342,7 +342,7 @@ describe('the practice exam area', () => {
 			const { startedAt: _s, flagged: _f, translated: _t, instructions: _i, ...rest } = exam(NOW);
 			const q = (id: string, form: string) => ({
 				id,
-				stem: `${form}（　　）`,
+				stem: `${form}（\u3000\u3000）`,
 				choices: ['a', 'b', 'c', 'd'],
 				answer: 0,
 				explanation: { en: 'Kept.' },
