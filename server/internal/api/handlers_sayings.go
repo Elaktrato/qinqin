@@ -79,8 +79,10 @@ type sayingSource struct {
 // and then the most notable, each with its dictionary entry and, for a
 // chengyu or yojijukugo, its characters' meanings. kind keeps one kind; q
 // keeps those whose spelling, reading, literal meaning or meanings contain
-// it (case folded). limit is 1 to 100 (default 30). language is required;
-// an unknown kind or a bad number is a 400. Signed-in only; of the caller
+// it (folded for case, accents and tone marks; a reading also matches it
+// without its spaces). limit is 1 to 100 (default 30). language is
+// required; an unknown kind, a bad number or a q over 100 characters is a
+// 400. Signed-in only; of the caller
 // only the interface language is read (the characters' meanings prefer it).
 func (s *dictAPI) handleListSayings(w http.ResponseWriter, r *http.Request) {
 	params := r.URL.Query()
@@ -134,8 +136,9 @@ func (s *dictAPI) handleListSayings(w http.ResponseWriter, r *http.Request) {
 
 // handleEntrySayings serves GET /api/entries/{id}/sayings: up to 12
 // sayings of the entry's language that use its word (sayings.Containing: a
-// Chinese or Japanese saying holding its characters, elsewhere a saying
-// with it as a whole word), the not rude first, the saying that is the
+// Chinese or Japanese saying holding its characters, a Japanese word only
+// with a kanji; in Korean a saying with a word that starts with it;
+// elsewhere a saying with it as a whole word), the not rude first, the saying that is the
 // entry itself left out. Signed-in only, like the word families. None is
 // {"sayings":[]}.
 func (s *dictAPI) handleEntrySayings(w http.ResponseWriter, r *http.Request) {

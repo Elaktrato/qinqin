@@ -5022,7 +5022,7 @@ Answer 200: [PitchAnswer](API-Types#pitchanswer)
 
 ### GET /api/entries/{id}/sayings
 
-Serves GET /api/entries/{id}/sayings: up to 12 sayings of the entry's language that use its word (sayings.Containing: a Chinese or Japanese saying holding its characters, elsewhere a saying with it as a whole word), the not rude first, the saying that is the entry itself left out. Signed-in only, like the word families. None is {"sayings":[]}.
+Serves GET /api/entries/{id}/sayings: up to 12 sayings of the entry's language that use its word (sayings.Containing: a Chinese or Japanese saying holding its characters, a Japanese word only with a kanji; in Korean a saying with a word that starts with it; elsewhere a saying with it as a whole word), the not rude first, the saying that is the entry itself left out. Signed-in only, like the word families. None is {"sayings":[]}.
 
 Who: Signed-in user · Token: — · Owner: server
 
@@ -8577,7 +8577,7 @@ Uses [SayingPackBody](API-Types#sayingpackbody).
 
 ### GET /api/sayings
 
-Serves GET /api/sayings?language=&kind=&q=&offset=&limit=: a page of the sayings and idioms of a study language from its installed saying packs (chengyu, yojijukugo, proverbs, idioms), the not rude first and then the most notable, each with its dictionary entry and, for a chengyu or yojijukugo, its characters' meanings. kind keeps one kind; q keeps those whose spelling, reading, literal meaning or meanings contain it (case folded). limit is 1 to 100 (default 30). language is required; an unknown kind or a bad number is a 400. Signed-in only; of the caller only the interface language is read (the characters' meanings prefer it).
+Serves GET /api/sayings?language=&kind=&q=&offset=&limit=: a page of the sayings and idioms of a study language from its installed saying packs (chengyu, yojijukugo, proverbs, idioms), the not rude first and then the most notable, each with its dictionary entry and, for a chengyu or yojijukugo, its characters' meanings. kind keeps one kind; q keeps those whose spelling, reading, literal meaning or meanings contain it (folded for case, accents and tone marks; a reading also matches it without its spaces). limit is 1 to 100 (default 30). language is required; an unknown kind, a bad number or a q over 100 characters is a 400. Signed-in only; of the caller only the interface language is read (the characters' meanings prefer it).
 
 Who: Signed-in user · Token: — · Owner: server
 
