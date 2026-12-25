@@ -217,8 +217,8 @@ word in a window of 12 code points, every prefix deinflected by the `ko-lemma` t
 
 ## Elided words
 
-A language whose profile has **`elision`** (`languages/profiles.json`; Italian) writes a word cut short before a vowel
-with an apostrophe joined to the next word (*l'uomo*, *dell'acqua*, *c'è*, *un'amica*) or ends a word with one (*po'*,
+A language whose profile has **`elision`** (`languages/profiles.json`; Italian and French) writes a word cut short before a
+vowel with an apostrophe joined to the next word (*l'uomo*, *dell'acqua*, *c'è*, *un'amica*; French *l'homme*, *qu'il*, *j'ai*) or ends a word with one (*po'*,
 *di'*). The dictionaries write such a word with its apostrophe, as its own headword (*l'*, *dell'*, *po'*:
 `server/internal/lookup/words.go`, `elidedParts`).
 

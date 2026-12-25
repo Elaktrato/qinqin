@@ -404,7 +404,7 @@
 	"reader.library.retry": "Reintentar",
 	"reader.library.switch": "Cambiar a este espacio de trabajo",
 	"reader.library.unknownAuthor": "Autoría desconocida",
-	"reader.library.unsupported": "El Lector admite libros en chino, japonés, coreano, alemán, ruso, portugués, español, lituano, malayo, inglés e italiano. Cambia a un espacio de trabajo en uno de estos idiomas para añadir libros.",
+	"reader.library.unsupported": "El Lector admite libros en chino, japonés, coreano, alemán, ruso, portugués, español, lituano, malayo, inglés, italiano y francés. Cambia a un espacio de trabajo en uno de estos idiomas para añadir libros.",
 	"reader.library.videoSub": "Archivo de video · {name}",
 	"reader.listen.end": "Se terminó de leer el capítulo",
 	"reader.listen.hidden": "El texto está oculto mientras escuchas.",
@@ -705,7 +705,7 @@
 	"reader.words.undo": "Deshacer",
 	"reader.words.undone": "Deshecho: las palabras ya no están marcadas como conocidas",
 	"reader.words.unmatched": "{count, plural, one {# fragmento no está en el diccionario} many {# de fragmentos no están en el diccionario} other {# fragmentos no están en el diccionario}}",
-	"reader.words.unsupported": "El recuento de palabras está disponible para libros en chino, japonés, coreano, alemán, ruso, portugués, español, lituano, malayo, inglés e italiano",
+	"reader.words.unsupported": "El recuento de palabras está disponible para libros en chino, japonés, coreano, alemán, ruso, portugués, español, lituano, malayo, inglés, italiano y francés",
 	"reader.words.wholeBook": "Todo el libro",
 	"reader.words.wordsOf": "Palabras de"
 }

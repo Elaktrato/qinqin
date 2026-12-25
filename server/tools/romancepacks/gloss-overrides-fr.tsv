@@ -1,0 +1,6 @@
+# The teacher review's meaning fixes for the French meaning packs, read by `romancepacks build --language fr`
+# (--gloss-overrides); the extracts are never edited. One line per gloss: the meaning language (en or de), the word's
+# key as the packs write it, the gloss exactly as the build writes it, its replacement (+ / +last adds, - removes), and
+# the reason. The rules are spanishpacks/gloss-overrides.tsv's (tools/internal/packkit). A line that finds no gloss is
+# listed in REPORT.md.
+lang	key	gloss	new	reason
