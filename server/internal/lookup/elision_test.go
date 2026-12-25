@@ -242,16 +242,18 @@ const enWords = `{"entries": [
  {"written": "re", "kind": "word", "glosses": ["about"]},
  {"written": "d", "kind": "word", "glosses": ["the letter d"]},
  {"written": "n", "kind": "word", "glosses": ["the letter n"]},
- {"written": "cause", "kind": "word", "glosses": ["a reason"]}
+ {"written": "cause", "kind": "word", "glosses": ["a reason"]},
+ {"written": "o", "kind": "word", "glosses": ["oh"]},
+ {"written": "ma", "kind": "word", "glosses": ["mother"]}
 ]}`
 
 // TestContractionParts: English cuts a contraction before its apostrophe, the
 // apostrophe kept with the clitic (it + 's, we + 'll), n't before its n (did,
 // and no part for n't, which en-words lacks); a contraction en-words has whole
 // stays one (don't, never don + t), and a closing apostrophe is dropped
-// (students'); n't comes off a verb only (no ai of ain't), a piece after an
-// apostrophe that is no clitic is read without it (roll of rock'n'roll), and
-// a hyphen cuts nothing. A lookup at the apostrophe of it's answers 's.
+// (students'); n't comes off a verb only (no ai of ain't), an apostrophe
+// before no clitic cuts nothing (O'Brien, ma'am, rock'n'roll), and a hyphen
+// cuts nothing. A lookup at the apostrophe of it's answers 's.
 func TestContractionParts(t *testing.T) {
 	sqlDB := dbtest.Open(t)
 	importPack(t, sqlDB, pack.Manifest{
@@ -276,11 +278,13 @@ func TestContractionParts(t *testing.T) {
 		{"students'", []part{{0, 8, "students"}}},
 		// n't comes off a verb only: ain't is no ai + n't
 		{"ain't", nil},
-		// a piece after an apostrophe that is no clitic is read without it
-		{"rock'n'roll", []part{{0, 4, "rock"}, {7, 11, "roll"}}},
+		// an apostrophe before no clitic cuts nothing: no rock, o or ma
+		{"rock'n'roll", nil},
+		{"O'Brien", nil},
+		{"ma'am", nil},
 		// English cuts at no hyphen
 		{"well-known", nil},
-		// a clitic en-words lacks is no word without its apostrophe ('re is never re, 'd never the letter d)
+		// a clitic en-words lacks gives no part ('re is never re, 'd never the letter d)
 		{"you're", []part{{0, 3, "you"}}},
 		{"I'd", nil},
 	} {
@@ -304,12 +308,10 @@ func TestContractionParts(t *testing.T) {
 	if rs := run(t, s, "en", "I think it's late.", 8); len(rs) == 0 || rs[0].Term != "it" {
 		t.Errorf("it of it's = %+v", rs)
 	}
-	// At an apostrophe that starts no part: the part right after it.
-	if rs := run(t, s, "en", "rock'n'roll", 6); len(rs) == 0 || rs[0].Term != "roll" {
-		t.Errorf("at the apostrophe before roll = %+v", rs)
-	}
-	// An opening quotation mark is no clitic, whatever window it starts.
-	if rs, err := s.LookupIn(context.Background(), lookup.LangOf("en"), "'cause I said", 0, nil); err != nil || len(rs) != 0 {
-		t.Errorf("'cause at the start of a window = %+v, %v", rs, err)
+	// An apostrophe that opens a word is no clitic, wherever the window ends.
+	for _, text := range []string{"'cause I said", "'cause"} {
+		if rs, err := s.LookupIn(context.Background(), lookup.LangOf("en"), text, 0, nil); err != nil || len(rs) != 0 {
+			t.Errorf("%q at the start of a window = %+v, %v", text, rs, err)
+		}
 	}
 }

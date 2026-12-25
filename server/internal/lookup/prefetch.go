@@ -37,17 +37,13 @@ func hintsOf(rules *lemma.Table) lemma.Hints {
 // lookup), remembered probes are taken out of c once used, so a long
 // text's probes do not stay alive for the whole request; a window met
 // again builds its probes anew, which are the same.
-func windowProbes(l Lang, runes []rune, offset int, budget *Budget, c *Cache, remember bool) ([]rune, []probe, bool) {
+func windowProbes(l Lang, runes []rune, offset int, budget *Budget, c *Cache, remember, piece bool) ([]rune, []probe, bool) {
 	// An English clitic starts at its apostrophe ('s, 'll of it's, we'll:
-	// pieceBounds) and is read as a word: after a letter of the text, or a
-	// piece on its own.
-	clitic := offset >= 0 && offset+1 < len(runes) && contracts(l.Code) && apostrophe(runes[offset]) && wordRune(runes[offset+1])
-	if clitic && (offset == 0 || !wordRune(runes[offset-1])) {
-		// at the start of a window only a piece itself (the clitic and nothing after it), never an opening
-		// quotation mark before a word of the text ('cause, 'til)
-		_, end := WordSpan(l.Code, runes, offset+1)
-		clitic = offset == 0 && end == len(runes)
-	}
+	// pieceBounds) and is read as a word: after a letter of the text, or as a
+	// piece of a word (elidedParts, Prefetch); never at an apostrophe that
+	// opens a word ('cause).
+	clitic := offset >= 0 && offset+1 < len(runes) && contracts(l.Code) && apostrophe(runes[offset]) && wordRune(runes[offset+1]) &&
+		(piece && offset == 0 || offset > 0 && wordRune(runes[offset-1]))
 	if !clitic && (offset < 0 || offset >= len(runes) || !wordStart(l.Code, runes[offset])) {
 		return nil, nil, false
 	}
@@ -192,7 +188,7 @@ func (s Service) Prefetch(ctx context.Context, l Lang, text string) error {
 		if WordMode(l.Code, runes, i) && inWord(runes, i-1, elision) {
 			continue
 		}
-		window, probes, ok := windowProbes(l, runes, i, budget, c, true)
+		window, probes, ok := windowProbes(l, runes, i, budget, c, true, false)
 		if !ok {
 			continue
 		}
@@ -202,7 +198,7 @@ func (s Service) Prefetch(ctx context.Context, l Lang, text string) error {
 		// windows (no word mode offset of the text).
 		if elision && WordMode(l.Code, runes, i) {
 			for _, piece := range elidedPieces(l.Code, window) {
-				if w, ps, ok := windowProbes(l, piece, 0, budget, c, true); ok {
+				if w, ps, ok := windowProbes(l, piece, 0, budget, c, true, true); ok {
 					wins, windows = append(wins, w), append(windows, ps)
 				}
 			}

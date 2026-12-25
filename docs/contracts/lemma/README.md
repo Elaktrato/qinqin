@@ -243,16 +243,17 @@ vowel with an apostrophe joined to the next word (*l'uomo*, *dell'acqua*, *c'è*
   **6** pieces is read whole only. A lookup answers the part under its offset; segmentation (`/api/segment`) gives
   each part as a token. Its prefetch reads each single piece (and a last one without its apostrophe) with the word;
   a run of several pieces (*aujourd'hui* of *qu'aujourd'hui*) is read when the lookup asks for it.
-- **English contractions** (`elision` on the English profile too): English cuts the other way. The pieces start at
-  each apostrophe between two letters, the apostrophe kept with the piece after it, as en-words writes the clitics
-  (*it* | *'s*, *we* | *'ll*, *they* | *'ve*), and *n't* is cut before its *n* when a verb that takes it is left
-  (*did* | *n't*; en-words has no *n't*, so *didn't* gives *did* alone; *ain't* and *shan't* are not cut). A piece of
-  at least 3 letters after an apostrophe that is no clitic is also read without it (*roll* of *rock'n'roll*, *Brien*
-  of *O'Brien*); a shorter one is not (*you're* gives *you* alone, never *re*).
-  English cuts at no hyphen: a hyphenated word no entry has stays unmatched, as before. A contraction en-words has whole is found whole first (*don't*, *can't*,
-  *o'clock*), and a closing apostrophe is dropped as above (*students'*). A lookup at such an apostrophe answers the
-  piece it starts (*'s*, or *roll* read without it), so the web sends the offset of the apostrophe itself; at a closing
-  apostrophe it answers the piece it ends. An apostrophe that opens a word (*'cause*) is never a clitic.
+- **English contractions** (`elision` on the English profile too): English cuts the other way, and only before its
+  clitics. The pieces start at an apostrophe between two letters that is followed by *s*, *ll*, *ve*, *m*, *re* or
+  *d*, the apostrophe kept with the piece after it, as en-words writes the clitics (*it* | *'s*, *we* | *'ll*, *they* |
+  *'ve*; en-words has no *'re* or *'d*, so *you're* gives *you* alone), and *n't* is cut before its *n* when a verb
+  that takes it is left (*did* | *n't*; en-words has no *n't*, so *didn't* gives *did* alone; *ain't* and *shan't*
+  are not cut). Any other apostrophe cuts nothing: *O'Brien*, *ma'am* and *rock'n'roll* are read whole or not at all.
+  A contraction en-words has whole is found whole first (*don't*, *can't*, *o'clock*), a closing apostrophe is
+  dropped as above (*students'*), and English cuts at no hyphen (a hyphenated word no entry has stays unmatched, as
+  before). A lookup at a clitic's apostrophe answers the clitic (*'s*), so the web sends the offset of the apostrophe
+  itself; at a closing apostrophe it answers the piece it ends. An apostrophe that opens a word (*'cause*) is never a
+  clitic.
 
 ## Separable verbs
 
