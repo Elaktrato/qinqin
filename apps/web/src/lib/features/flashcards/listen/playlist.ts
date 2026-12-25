@@ -36,6 +36,8 @@ export interface NewWord {
 	written: string;
 	/** The reading the course or set names, the new card's pin. */
 	pin?: string;
+	/** A Starter set's character entry: its card gets no sentence or tone companions. */
+	entryKind?: 'character';
 	deck: { id: string; name: string; source: 'course' | 'starter' };
 }
 

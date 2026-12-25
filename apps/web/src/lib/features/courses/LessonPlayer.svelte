@@ -18,7 +18,7 @@
 	import { grammarHref } from '#lib/features/grammar/route.ts';
 	import type { CourseLesson, CourseUnit } from '#lib/api/courses.ts';
 	import { readHanScript } from '#lib/languages/hanScript.ts';
-	import { addCourseCards, courseDeckId, recordFirstReviews } from './cards';
+	import { addCourseCards, courseDeckId, loadUnreviewedWordCards, recordFirstReviews } from './cards';
 	import BuildQuestion from './BuildQuestion.svelte';
 	import ChoiceQuestion from './ChoiceQuestion.svelte';
 	import ChooseStep from './ChooseStep.svelte';
@@ -338,16 +338,16 @@
 				);
 				if (cards && words.length > 0) {
 					try {
-						const created = await addCourseCards(
-							session.study,
-							view.workspaceId,
-							course,
-							words.map((k) => stored.get(k)).filter((w): w is WordInfo => w !== undefined)
-						);
+						const lessonWords = words
+							.map((k) => stored.get(k))
+							.filter((w): w is WordInfo => w !== undefined);
+						// Cards the words already have but never reviewed get their first review from this check too.
+						const waiting = await loadUnreviewedWordCards(session.study, view.workspaceId, lessonWords);
+						const created = await addCourseCards(session.study, view.workspaceId, course, lessonWords);
 						added = created.length;
 						const grades = wordGrades(words, results);
 						const byEntry = new Map([...grades].map(([k, g]) => [info.get(k)?.entryId ?? -1, g]));
-						await recordFirstReviews(session, view.workspaceId, created, byEntry);
+						await recordFirstReviews(session, view.workspaceId, [...created, ...waiting], byEntry);
 					} catch (err) {
 						error = errorText(err, t('courses.summary.cardsFailed'));
 					}

@@ -13,7 +13,8 @@ import {
 	markCourseKnown,
 	planCourseCards,
 	recordFirstReviews,
-	uncardedMetWords
+	uncardedMetWords,
+	unreviewedWordCards
 } from './cards';
 import { testCourse } from './testing/course';
 
@@ -137,5 +138,18 @@ describe('course cards (#222, Rulings 16–18)', () => {
 			build.card({ id: 'c-reverse-102', kind: 'reverse', entryId: 102 } as never)
 		];
 		expect(uncardedMetWords(course, ['你好', '谢谢', 'gone'], cards).map((w) => w.key)).toEqual(['谢谢']);
+	});
+});
+
+describe('unreviewedWordCards', () => {
+	const card = (id: string, entryId: number, kind: 'vocab' | 'sentence' = 'vocab') =>
+		({ id, kind, entryId, deckIds: [], createdAt: '' }) as never;
+
+	it("answers the words' vocab cards never reviewed", () => {
+		const history = {
+			cards: [card('a', 1), card('b', 2), card('s', 1, 'sentence'), card('c', 3)],
+			reviews: [{ payload: { cardId: 'b' } }]
+		};
+		expect(unreviewedWordCards(history, [{ entryId: 1 }, { entryId: 2 }]).map((c) => c.id)).toEqual(['a']);
 	});
 });

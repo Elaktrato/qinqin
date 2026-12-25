@@ -17,11 +17,11 @@
 	import WorkspaceLabel from '#lib/workspace/WorkspaceLabel.svelte';
 	import { voiceReady } from '../cards/listening';
 	import { flashcardsHref } from '../route';
-	import { loadListenItems, prepareListenWord, sayWith, type ListenWords } from './loadPlaylist';
-	import { addNewWordCard } from './newWords';
+	import { loadListenItems, prepareListenWord, sayWith } from './loadPlaylist';
+	import { addNewWordCard, loadNewWords } from './newWords';
 	import { listenStorage, loadListenPrefs, saveListenPrefs, type ListenPrefs } from './listenPrefs';
 	import { bindMediaControls } from './mediaControls';
-	import { LISTEN_LENGTHS, NEW_WORD_COUNTS, sessionPlaylist } from './playlist';
+	import { LISTEN_LENGTHS, NEW_WORD_COUNTS, sessionPlaylist, type ListenItem, type NewWord } from './playlist';
 	import { ANSWER_PAUSES, ListenRunner, type ListenPhase } from './runner.svelte';
 
 	const app = useApp();
@@ -34,14 +34,18 @@
 	let prefs = $state<ListenPrefs>(loadListenPrefs(storage));
 	$effect(() => saveListenPrefs(storage, $state.snapshot(prefs)));
 
-	/** null while the cards are read. */
-	let words = $state<ListenWords | null>(null);
+	/** The reviewed words; null while the cards are read. */
+	let reviewed = $state.raw<ListenItem[] | null>(null);
+	/** The new words a session may introduce: read apart, so the reviewed words never wait for them. */
+	let fresh = $state.raw<NewWord[]>([]);
+	/** The new words of this page whose card was written: each is written once, whatever sessions play it again. */
+	let written = new Set<number>();
 	/** The session the setup would start: its playlist, and how many words and new words it has. */
 	const planned = $derived.by(() => {
-		if (words === null) return null;
-		const list = sessionPlaylist(words, prefs.length, prefs.newWords);
-		const fresh = list.filter((item) => item.fresh?.step === 'intro').length;
-		return { list, count: list.length - fresh, fresh };
+		if (reviewed === null) return null;
+		const list = sessionPlaylist({ reviewed, fresh }, prefs.length, prefs.newWords);
+		const intros = list.filter((item) => item.fresh?.step === 'intro').length;
+		return { list, count: list.length - intros, fresh: intros };
 	});
 	let loadError = $state('');
 	let runner = $state<ListenRunner | null>(null);
@@ -53,23 +57,27 @@
 		const language = untrack(() => session.workspaces.current?.language);
 		if (id === undefined || language === undefined) return;
 		let live = true;
-		words = null;
+		reviewed = null;
+		fresh = [];
+		written = new Set();
 		loadError = '';
 		// A workspace switch ends the session that was open (untracked: starting one must not reload the words).
 		untrack(() => runner?.stop());
 		runner = null;
-		loadListenItems(
-			session,
-			{ id, language },
-			LISTEN_LENGTHS[LISTEN_LENGTHS.length - 1],
-			NEW_WORD_COUNTS[NEW_WORD_COUNTS.length - 1]
-		).then(
+		loadListenItems(session, id, LISTEN_LENGTHS[LISTEN_LENGTHS.length - 1]).then(
 			(got) => {
-				if (live) words = got;
+				if (live) reviewed = got;
 			},
 			(err) => {
 				if (live) loadError = errorText(err, t('flashcards.listen.loadFailed'));
 			}
+		);
+		// Read even when the learner chose none, so the choice still shows: new words only add to the session.
+		loadNewWords(session, { id, language }, NEW_WORD_COUNTS[NEW_WORD_COUNTS.length - 1]).then(
+			(got) => {
+				if (live) fresh = got;
+			},
+			() => {}
 		);
 		return () => {
 			live = false;
@@ -128,11 +136,13 @@
 						}, ms);
 						signal.addEventListener('abort', onAbort, { once: true });
 					}),
-				// A new word heard to the end of its introduction stays as a new card (a failed write is not retried:
-				// the word comes up again in a later session).
+				// A new word heard to the end of its introduction stays as a new card, once; offline the write waits in
+				// the outbox. A failed write is not retried: the word comes up again in a later session.
 				heard: (item) => {
-					if (item.fresh?.step === 'intro')
-						void addNewWordCard(session, ws.id, item.fresh.word).catch(() => {});
+					const word = item.fresh?.step === 'intro' ? item.fresh.word : null;
+					if (word === null || written.has(word.entryId)) return;
+					written.add(word.entryId);
+					void addNewWordCard(session, ws.id, word).catch(() => {});
 				}
 			},
 			() => prefs
@@ -203,10 +213,11 @@
 		<p class="error" role="alert">{loadError}</p>
 	{:else if planned === null}
 		<p class="hint" role="status">{t('flashcards.listen.loading')}</p>
-	{:else if words !== null && words.reviewed.length === 0 && words.fresh.length === 0}
+	{:else if reviewed !== null && reviewed.length === 0 && fresh.length === 0}
 		<p class="hint">{t('flashcards.listen.empty')}</p>
 	{:else if runner === null}
-		<p class="hint">{t('flashcards.listen.intro')}</p>
+		<!-- No reviewed word yet and new words switched off: say so, the choice that turns them on stays. -->
+		<p class="hint">{t(planned.list.length === 0 ? 'flashcards.listen.empty' : 'flashcards.listen.intro')}</p>
 		<div class="choices">
 			<Select
 				label={t('flashcards.listen.pause')}
@@ -226,7 +237,7 @@
 					label: t('flashcards.listen.words', { count: n })
 				}))}
 			/>
-			{#if words !== null && words.fresh.length > 0}
+			{#if fresh.length > 0}
 				<Select
 					label={t('flashcards.listen.newWords')}
 					value={String(prefs.newWords)}

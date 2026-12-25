@@ -7,14 +7,15 @@
 import type { Course } from '#lib/api/courses.ts';
 import { starterSet, starterSets, type StarterSetEntry } from '#lib/api/starter.ts';
 import type { Session } from '#lib/context/session.svelte.ts';
-import { pushStudy } from '#lib/studycore/commands/write.ts';
-import { getStudyData, loadRawStudyData } from '#lib/studycore/data.ts';
+import { pushStudy, replanned } from '#lib/studycore/commands/write.ts';
+import { loadRawStudyData, loadStudyHistory } from '#lib/studycore/data.ts';
 import { courseDeckId } from '#lib/features/courses/cards.ts';
 import { workspaceCourse } from '#lib/features/courses/courseData.ts';
 import { courseState } from '#lib/features/courses/progress.ts';
 import { titleText } from '#lib/features/courses/roadmap.ts';
-import type { StudyCard, StudyHistory } from '#lib/studycore/types.ts';
-import { addPlanRows, planAddToDeck } from '../decks/addToDeck';
+import type { DeckSettings } from '#lib/studycore/deckSettings.ts';
+import type { Deck, StudyCard } from '#lib/studycore/types.ts';
+import { addPlanRows, planAddToDeck, type AddPlan } from '../decks/addToDeck';
 import { starterSetTarget } from '../decks/starterSet';
 import type { NewWord } from './playlist';
 
@@ -71,22 +72,30 @@ export function starterNewWords(
 		if (seen.has(entry.id) || taken.carded.has(entry.id) || taken.known.has(entry.id)) continue;
 		seen.add(entry.id);
 		const pin = entry.reading?.trim();
-		out.push({ entryId: entry.id, written: entry.written, ...(pin ? { pin } : {}), deck });
+		out.push({
+			entryId: entry.id,
+			written: entry.written,
+			...(pin ? { pin } : {}),
+			// A character entry gets no sentence or tone companions, as when the whole set is added.
+			...(entry.kind === 'character' ? { entryKind: 'character' as const } : {}),
+			deck
+		});
 	}
 	return out;
 }
 
 /**
  * loadNewWords: up to max new words for the workspace, from its course, else from its language's Starter set; none
- * when neither has a word left or neither can be read (offline, say): listening then plays the reviewed words alone.
+ * when neither has a word left or neither can be read: listening then plays the reviewed words alone. Read apart from
+ * the reviewed words, so a slow course or set never holds the page.
  */
 export async function loadNewWords(
 	session: Session,
 	workspace: { id: number; language: string },
-	history: Pick<StudyHistory, 'cards' | 'known' | 'courseEvents'>,
 	max: number
 ): Promise<NewWord[]> {
 	if (max <= 0) return [];
+	const history = await loadStudyHistory(session.study, workspace.id, {});
 	const taken = takenOf(history.cards, history.known);
 	const course = await workspaceCourse(session, workspace);
 	if (course !== null) {
@@ -105,23 +114,38 @@ export async function loadNewWords(
 }
 
 /**
- * addNewWordCard leaves a heard new word as a new card in its deck (made when missing), pinned to its reading. A word
- * that has a card by now joins the deck; one marked known meanwhile is left out.
+ * planNewWordCard: the rows that leave a heard new word as a new card in its deck (the deck made when missing),
+ * pinned to its reading. A word that has a card by now joins the deck; one marked known meanwhile is left out. A
+ * Starter deck made here studies its new cards in the set's order, as when the whole set is added; a course deck
+ * keeps the default, as when a lesson makes it.
  */
-export async function addNewWordCard(session: Session, workspaceId: number, word: NewWord): Promise<void> {
-	const data = await getStudyData(session.study, workspaceId, { force: true });
-	const raw = await loadRawStudyData(session.study, workspaceId);
+export function planNewWordCard(
+	raw: {
+		decks: readonly Deck[];
+		cards: readonly StudyCard[];
+		unreadable?: ReadonlySet<string>;
+		deckSettings?: Record<string, DeckSettings>;
+	},
+	known: readonly number[] | undefined,
+	word: NewWord,
+	now: Date
+): AddPlan {
 	const existingDeck = raw.decks.find((d) => d.id === word.deck.id) ?? null;
-	const plan = planAddToDeck({
-		items: [{ entryId: word.entryId, written: word.written, ...(word.pin ? { reading: word.pin } : {}) }],
+	return planAddToDeck({
+		items: [
+			{
+				entryId: word.entryId,
+				written: word.written,
+				...(word.pin ? { reading: word.pin } : {}),
+				...(word.entryKind ? { entryKind: word.entryKind } : {})
+			}
+		],
 		target: { id: word.deck.id, name: existingDeck?.name ?? word.deck.name },
 		existingDeck,
 		rawCards: raw.cards,
-		unreadable: raw.unreadable,
-		now: new Date(),
-		exclude: new Set(data.known ?? []),
-		// The Starter deck studies its new cards in the set's order, as when the whole set is added; a course deck
-		// keeps the default, as when a lesson makes it.
+		...(raw.unreadable ? { unreadable: raw.unreadable } : {}),
+		now,
+		exclude: new Set(known ?? []),
 		...(word.deck.source === 'starter'
 			? {
 					settings: {
@@ -131,6 +155,14 @@ export async function addNewWordCard(session: Session, workspaceId: number, word
 				}
 			: {})
 	});
-	const rows = addPlanRows(plan, raw);
-	if (rows.length > 0) await pushStudy(session.study, workspaceId, rows);
+}
+
+/** addNewWordCard writes planNewWordCard's rows; offline they wait in the outbox, like a word added from its page. */
+export async function addNewWordCard(session: Session, workspaceId: number, word: NewWord): Promise<void> {
+	await replanned(session.study, workspaceId, async ({ data }) => {
+		const raw = await loadRawStudyData(session.study, workspaceId);
+		const plan = planNewWordCard(raw, data.known, word, new Date());
+		const rows = addPlanRows(plan, raw);
+		if (rows.length > 0) await pushStudy(session.study, workspaceId, rows, { offline: 'add' });
+	});
 }
