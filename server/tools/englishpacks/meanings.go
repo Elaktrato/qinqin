@@ -376,7 +376,8 @@ func (lx *lexicon) readGerman(e kEntry) {
 // meaning does not come first: son's "a male person in relation to his parents" (matched to the adopted son's sense),
 // star's "celestial body", green's "having green as its colour". Measured on the 3,000 most frequent words, this
 // gives the everyday meaning more often than leaving a label at the sense its match chose. The tables of the senses
-// before the first one (dated senses, forms) come right after the first sense's.
+// before the first one (the senses firstPlainSense skips: dated ones, forms, alternative spellings) come right
+// after the first sense's.
 func senseOrder(e kEntry) []kTranslation {
 	type placed struct{ i, score int }
 	at := make([][]kTranslation, len(e.Senses)+1)
@@ -424,7 +425,7 @@ func senseOrder(e kEntry) []kTranslation {
 	for _, ts := range at {
 		slices.SortStableFunc(ts, func(a, b kTranslation) int { return best[b.Sense].score - best[a.Sense].score })
 	}
-	// The senses before the first one (dated, or forms) come after it: their tables are no everyday meaning.
+	// The senses before the first one (those firstPlainSense skips) come after it: their tables are no everyday meaning.
 	order := make([]int, 0, len(e.Senses))
 	for i := range e.Senses {
 		if i >= f || f == len(e.Senses) {
