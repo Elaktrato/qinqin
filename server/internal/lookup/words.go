@@ -368,9 +368,10 @@ func (s Service) elidedParts(ctx context.Context, l Lang, runes []rune, start, e
 					i, found = j+1, true
 					break
 				}
-				// An English piece after an apostrophe that is no clitic (roll of rock'n'roll, am of ma'am,
-				// Brien of O'Brien) is also read without it.
-				if contracts(l.Code) && i == j && apostrophe(runes[from]) && e-from > 1 {
+				// An English piece after an apostrophe that is no clitic (roll of rock'n'roll, Brien of
+				// O'Brien) is also read without it, when it is long enough to be no clitic en-words lacks
+				// ('re, 'd: never re or the letter d).
+				if contracts(l.Code) && i == j && apostrophe(runes[from]) && e-from-1 >= MinPartRunes {
 					if got, err = s.LookupIn(ctx, l, string(runes[from+1:e]), 0, kinds); err != nil {
 						return nil, err
 					}
@@ -406,6 +407,9 @@ func elidedPieces(code string, word []rune) [][]rune {
 	var out [][]rune
 	for k := range starts {
 		out = append(out, word[starts[k]:ends[k]])
+		if contracts(code) && apostrophe(word[starts[k]]) && ends[k]-starts[k]-1 >= MinPartRunes {
+			out = append(out, word[starts[k]+1:ends[k]]) // read without its apostrophe too (elidedParts)
+		}
 		if k == len(starts)-1 && apostrophe(word[ends[k]-1]) && ends[k]-1 > starts[k] {
 			out = append(out, word[starts[k]:ends[k]-1])
 		}
@@ -450,15 +454,32 @@ func (s Service) lookupWord(ctx context.Context, l Lang, runes []rune, offset in
 	if err != nil {
 		return nil, err
 	}
-	for _, p := range parts {
-		if offset >= p.Start && offset < p.End {
-			if len(parts) > 1 {
-				return p.Results, nil
-			}
-			return s.withSeparable(ctx, l, runes, start, end, p.Results, kinds)
+	if p, ok := PartAt(parts, runes, offset); ok {
+		if len(parts) > 1 {
+			return p.Results, nil
 		}
+		return s.withSeparable(ctx, l, runes, start, end, p.Results, kinds)
 	}
 	return []Result{}, nil
+}
+
+// PartAt is the part holding offset (PieceOffset's); at an apostrophe no part
+// holds (English roll of rock'n'roll, read without its apostrophe) the part
+// that starts right after it.
+func PartAt(parts []Part, runes []rune, offset int) (Part, bool) {
+	for _, p := range parts {
+		if offset >= p.Start && offset < p.End {
+			return p, true
+		}
+	}
+	if offset >= 0 && offset < len(runes) && apostrophe(runes[offset]) {
+		for _, p := range parts {
+			if p.Start == offset+1 {
+				return p, true
+			}
+		}
+	}
+	return Part{}, false
 }
 
 // withSeparable puts the separable verbs the word's clause makes of it

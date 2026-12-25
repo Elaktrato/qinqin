@@ -246,12 +246,13 @@ vowel with an apostrophe joined to the next word (*l'uomo*, *dell'acqua*, *c'è*
 - **English contractions** (`elision` on the English profile too): English cuts the other way. The pieces start at
   each apostrophe between two letters, the apostrophe kept with the piece after it, as en-words writes the clitics
   (*it* | *'s*, *we* | *'ll*, *they* | *'ve*), and *n't* is cut before its *n* when a verb that takes it is left
-  (*did* | *n't*; en-words has no *n't*, so *didn't* gives *did* alone; *ain't* and *shan't* are not cut). A piece
-  after an apostrophe that is no clitic is also read without it (*roll* of *rock'n'roll*, *Brien* of *O'Brien*).
+  (*did* | *n't*; en-words has no *n't*, so *didn't* gives *did* alone; *ain't* and *shan't* are not cut). A piece of
+  at least 3 letters after an apostrophe that is no clitic is also read without it (*roll* of *rock'n'roll*, *Brien*
+  of *O'Brien*); a shorter one is not (*you're* gives *you* alone, never *re*).
   English cuts at no hyphen: a hyphenated word no entry has stays unmatched, as before. A contraction en-words has whole is found whole first (*don't*, *can't*,
   *o'clock*), and a closing apostrophe is dropped as above (*students'*). A lookup at such an apostrophe answers the
-  piece it starts (*'s*), so the web sends the offset of the apostrophe itself; at a closing apostrophe it answers
-  the piece it ends.
+  piece it starts (*'s*, or *roll* read without it), so the web sends the offset of the apostrophe itself; at a closing
+  apostrophe it answers the piece it ends. An apostrophe that opens a word (*'cause*) is never a clitic.
 
 ## Separable verbs
 

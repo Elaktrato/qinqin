@@ -99,10 +99,8 @@ func (s Service) MatchAt(ctx context.Context, language, text string, offset int)
 		if err != nil {
 			return nil, fmt.Errorf("segment: %w", err)
 		}
-		for _, p := range parts {
-			if offset >= p.Start && offset < p.End {
-				return s.matchOf(language, p.Results, p.Results[0].Matched, 0), nil
-			}
+		if p, ok := lookup.PartAt(parts, runes, offset); ok {
+			return s.matchOf(language, p.Results, p.Results[0].Matched, 0), nil
 		}
 		return nil, nil
 	}

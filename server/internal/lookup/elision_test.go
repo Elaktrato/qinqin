@@ -237,7 +237,12 @@ const enWords = `{"entries": [
  {"written": "rock", "kind": "word", "glosses": ["a stone"]},
  {"written": "roll", "kind": "word", "glosses": ["to turn over"]},
  {"written": "well", "kind": "word", "glosses": ["in a good way"]},
- {"written": "known", "kind": "word", "glosses": ["past participle of know"]}
+ {"written": "known", "kind": "word", "glosses": ["past participle of know"]},
+ {"written": "you", "kind": "word", "glosses": ["you"]},
+ {"written": "re", "kind": "word", "glosses": ["about"]},
+ {"written": "d", "kind": "word", "glosses": ["the letter d"]},
+ {"written": "n", "kind": "word", "glosses": ["the letter n"]},
+ {"written": "cause", "kind": "word", "glosses": ["a reason"]}
 ]}`
 
 // TestContractionParts: English cuts a contraction before its apostrophe, the
@@ -275,6 +280,9 @@ func TestContractionParts(t *testing.T) {
 		{"rock'n'roll", []part{{0, 4, "rock"}, {7, 11, "roll"}}},
 		// English cuts at no hyphen
 		{"well-known", nil},
+		// a clitic en-words lacks is no word without its apostrophe ('re is never re, 'd never the letter d)
+		{"you're", []part{{0, 3, "you"}}},
+		{"I'd", nil},
 	} {
 		runes := []rune(c.text)
 		start, end := lookup.WordSpan("en", runes, 0)
@@ -295,5 +303,13 @@ func TestContractionParts(t *testing.T) {
 	}
 	if rs := run(t, s, "en", "I think it's late.", 8); len(rs) == 0 || rs[0].Term != "it" {
 		t.Errorf("it of it's = %+v", rs)
+	}
+	// At an apostrophe that starts no part: the part right after it.
+	if rs := run(t, s, "en", "rock'n'roll", 6); len(rs) == 0 || rs[0].Term != "roll" {
+		t.Errorf("at the apostrophe before roll = %+v", rs)
+	}
+	// An opening quotation mark is no clitic, whatever window it starts.
+	if rs, err := s.LookupIn(context.Background(), lookup.LangOf("en"), "'cause I said", 0, nil); err != nil || len(rs) != 0 {
+		t.Errorf("'cause at the start of a window = %+v, %v", rs, err)
 	}
 }

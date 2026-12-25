@@ -39,10 +39,15 @@ func hintsOf(rules *lemma.Table) lemma.Hints {
 // again builds its probes anew, which are the same.
 func windowProbes(l Lang, runes []rune, offset int, budget *Budget, c *Cache, remember bool) ([]rune, []probe, bool) {
 	// An English clitic starts at its apostrophe ('s, 'll of it's, we'll:
-	// pieceBounds) and is read as a word: a piece on its own (offset 0) or
-	// after a letter of the text, never at an opening quotation mark.
-	clitic := offset >= 0 && offset+1 < len(runes) && contracts(l.Code) && apostrophe(runes[offset]) && wordRune(runes[offset+1]) &&
-		(offset == 0 || wordRune(runes[offset-1]))
+	// pieceBounds) and is read as a word: after a letter of the text, or a
+	// piece on its own.
+	clitic := offset >= 0 && offset+1 < len(runes) && contracts(l.Code) && apostrophe(runes[offset]) && wordRune(runes[offset+1])
+	if clitic && (offset == 0 || !wordRune(runes[offset-1])) {
+		// at the start of a window only a piece itself (the clitic and nothing after it), never an opening
+		// quotation mark before a word of the text ('cause, 'til)
+		_, end := WordSpan(l.Code, runes, offset+1)
+		clitic = offset == 0 && end == len(runes)
+	}
 	if !clitic && (offset < 0 || offset >= len(runes) || !wordStart(l.Code, runes[offset])) {
 		return nil, nil, false
 	}
