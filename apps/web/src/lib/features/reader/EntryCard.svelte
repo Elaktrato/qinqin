@@ -1,7 +1,8 @@
 <script lang="ts">
 	import GenderWord from '#lib/aids/GenderWord.svelte';
 	import ToneText from '#lib/aids/ToneText.svelte';
-	import { genderOf } from '#lib/aids/genders.ts';
+	import { articlesOf, genderOf, nounArticles } from '#lib/aids/genders.ts';
+	import { profileOf } from '#lib/languages/profiles.ts';
 	import { getLanguage, t } from '#lib/i18n/index.ts';
 	import { languageName } from '#lib/i18n/format.ts';
 	import { readingLang } from '#lib/i18n/lang.ts';
@@ -80,6 +81,13 @@
 	} = $props();
 
 	const ruby = $derived(rubyReading(result, lang));
+	// A German noun is shown with its article (das Abteil), from its article lines; a noun of two genders names both
+	// (der/das Gehalt), each meaning keeping its own line below.
+	const leadArticle = $derived(
+		profileOf(lang).genderAid === 'article' && articlesOf(result.term).length === 0
+			? nounArticles(result.readings).join('/')
+			: ''
+	);
 	// Russian (#719): the headword with its stress, an inflected form's stressed spellings with their forms.
 	const stress = $derived(popupStress(result, lang));
 	// Hidden romanisation (#284): the popup and the phone sheet show no hidden reading.
@@ -178,7 +186,7 @@
 	<header>
 		<span class="word">
 			<span class="term" lang={textLang}>
-				{#if ruby}<ruby>{result.term}<rt>{ruby}</rt></ruby>{:else if stress}<StressedText
+				{#if leadArticle}<span class="lead-article">{leadArticle}</span>{' '}{/if}{#if ruby}<ruby>{result.term}<rt>{ruby}</rt></ruby>{:else if stress}<StressedText
 						text={result.term}
 						stressed={stress.head}
 					/>{:else}<GenderWord text={result.term} gender={genderOf(lang, result.readings)} />{/if}
@@ -366,6 +374,10 @@
 		font-size: var(--font-size-m);
 	}
 
+	.lead-article {
+		font-weight: 400;
+		color: var(--readable-muted);
+	}
 	/* A meaning's own article line, set apart from the chips: it is part of the word, not a tag. */
 	.article {
 		margin-inline-end: var(--space-2);
