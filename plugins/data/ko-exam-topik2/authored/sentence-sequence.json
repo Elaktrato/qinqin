@@ -1,0 +1,422 @@
+[
+ {
+  "id": "topik2-sentence-sequence-0001",
+  "section": "reading",
+  "type": "sentence-sequence",
+  "passage": {
+   "texts": [
+    {
+     "text": "(가) 예를 들어 소방관을 빌리면 화재 현장에서 겪은 일을 직접 들을 수 있다.\n(나) 이 행사에서는 책 대신 사람을 빌려 30분 동안 대화를 나눌 수 있다.\n(다) 참가자들은 평소 만나기 어려운 사람들의 이야기를 들을 수 있어서 좋다고 말한다.\n(라) 우리 동네 도서관에서는 한 달에 한 번 '사람 책' 행사가 열린다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-sentence-sequence-0001-1",
+    "stem": "순서대로 맞게 나열한 것은 무엇입니까?",
+    "choices": [
+     "(다)-(라)-(나)-(가)",
+     "(다)-(나)-(라)-(가)",
+     "(라)-(나)-(가)-(다)",
+     "(라)-(가)-(나)-(다)"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "Order (라)-(나)-(가)-(다). The event is introduced, 이 행사 explains how it works, 예를 들어 gives an example of borrowing a person, and the participants' reaction closes."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-sentence-sequence-0002",
+  "section": "reading",
+  "type": "sentence-sequence",
+  "passage": {
+   "texts": [
+    {
+     "text": "(가) 그 일이 있은 뒤로 나는 밤 11시만 되면 무조건 집으로 출발한다.\n(나) 어제 친구들과 늦게까지 놀다가 지하철 막차를 놓쳤다.\n(다) 택시를 타려고 했지만 한 시간을 기다려도 빈 택시가 오지 않았다.\n(라) 결국 근처에 사는 친구에게 전화해서 하룻밤 재워 달라고 부탁했다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-sentence-sequence-0002-1",
+    "stem": "순서대로 맞게 나열한 것은 무엇입니까?",
+    "choices": [
+     "(나)-(다)-(라)-(가)",
+     "(나)-(라)-(다)-(가)",
+     "(다)-(나)-(라)-(가)",
+     "(다)-(라)-(나)-(가)"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Order (나)-(다)-(라)-(가). Missing the last train comes first, then the failed attempt to get a taxi, 결국 the call to a friend, and 그 일이 있은 뒤로 the lesson learned."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-sentence-sequence-0003",
+  "section": "reading",
+  "type": "sentence-sequence",
+  "passage": {
+   "texts": [
+    {
+     "text": "(가) 그 결과 응답자의 절반 이상이 일주일에 한 번도 부모님께 연락하지 못한다고 답했다.\n(나) 한 조사에서 부모님과 떨어져 사는 직장인들에게 부모님께 얼마나 자주 연락하는지 물었다.\n(다) 전문가들은 부모님과 길게 통화하지 못하더라도 짧은 안부 문자를 자주 보내라고 조언한다.\n(라) 연락이 뜸한 이유로는 바쁜 생활과 막상 전화를 하면 할 말이 없다는 점이 꼽혔다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-sentence-sequence-0003-1",
+    "stem": "순서대로 맞게 나열한 것은 무엇입니까?",
+    "choices": [
+     "(다)-(가)-(나)-(라)",
+     "(다)-(가)-(라)-(나)",
+     "(나)-(라)-(가)-(다)",
+     "(나)-(가)-(라)-(다)"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "Order (나)-(가)-(라)-(다). The survey question comes first, 그 결과 gives its finding, then the reasons for rare contact, and the expert advice answers them. Both orders opening with (다) put 그 결과 right after the advice, before any survey, and (나)-(라)-(가)-(다) gives reasons for rare contact before the finding that contact is rare."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-sentence-sequence-0004",
+  "section": "reading",
+  "type": "sentence-sequence",
+  "passage": {
+   "texts": [
+    {
+     "text": "(가) 그중에서 가장 인기가 많았던 경기는 온 가족이 함께 뛰는 이어달리기였다.\n(나) 경기가 모두 끝난 뒤에는 참가자들이 함께 점심을 먹으며 이웃과 가까워졌다.\n(다) 동마다 주민들이 팀을 이루어 줄다리기와 이어달리기 등으로 실력을 겨루었다.\n(라) 지난 주말 우리 구에서 주민 체육 대회가 열렸다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-sentence-sequence-0004-1",
+    "stem": "순서대로 맞게 나열한 것은 무엇입니까?",
+    "choices": [
+     "(라)-(가)-(다)-(나)",
+     "(라)-(다)-(가)-(나)",
+     "(다)-(라)-(가)-(나)",
+     "(다)-(가)-(라)-(나)"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "Order (라)-(다)-(가)-(나). The event is introduced, then the games, 그중에서 picks one of those games, and 경기가 모두 끝난 뒤에는 the lunch afterwards."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-sentence-sequence-0005",
+  "section": "reading",
+  "type": "sentence-sequence",
+  "passage": {
+   "texts": [
+    {
+     "text": "(가) 혼자 먹으면 다른 사람과 시간을 맞추거나 메뉴를 고르며 눈치를 볼 필요가 없기 때문이다.\n(나) 이런 장점 때문에 혼자 오는 손님이 많아지자 1인 좌석을 갖춘 식당도 점점 늘고 있다.\n(다) 요즘 혼자 식당에서 밥을 먹는 사람이 늘고 있다.\n(라) 혼자 식사를 할 때는 휴대폰을 보며 급하게 먹기 쉬우므로 주의해야 한다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-sentence-sequence-0005-1",
+    "stem": "순서대로 맞게 나열한 것은 무엇입니까?",
+    "choices": [
+     "(다)-(나)-(가)-(라)",
+     "(다)-(가)-(나)-(라)",
+     "(라)-(다)-(나)-(가)",
+     "(라)-(나)-(다)-(가)"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "Order (다)-(가)-(나)-(라). The trend comes first, -기 때문이다 gives its reason, 이런 장점 refers back to those advantages and leads to the restaurants' 1인 좌석, and the caution closes. Every other offered order puts (나) before (가), so 이런 장점 has nothing to refer to."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-sentence-sequence-0006",
+  "section": "reading",
+  "type": "sentence-sequence",
+  "passage": {
+   "texts": [
+    {
+     "text": "(가) 이렇게 처음 치러진 투표에서 가장 많은 표를 받은 것은 낡은 놀이터를 고치자는 제안이었다.\n(나) 우리 동네 낡은 놀이터는 올해 안에 새 모습으로 바뀌게 된다.\n(다) 우리 시는 올해 처음으로 주민들이 직접 예산의 쓰임새를 정하는 제도를 도입했다.\n(라) 주민들이 제안한 사업 가운데 투표에서 많은 표를 얻은 사업에 돈을 쓰는 방식이다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-sentence-sequence-0006-1",
+    "stem": "순서대로 맞게 나열한 것은 무엇입니까?",
+    "choices": [
+     "(나)-(다)-(가)-(라)",
+     "(나)-(가)-(다)-(라)",
+     "(다)-(가)-(라)-(나)",
+     "(다)-(라)-(가)-(나)"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "Order (다)-(라)-(가)-(나). The new system is introduced, (라) explains how it works, 이렇게 처음 치러진 투표 in (가) needs that voting method already described, and the playground work follows from the result. Both orders starting with (나) put (가)'s 이렇게 before (라)."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-sentence-sequence-0007",
+  "section": "reading",
+  "type": "sentence-sequence",
+  "passage": {
+   "texts": [
+    {
+     "text": "(가) 가족들은 버스 회사에 감사 편지를 보내 기사에게 고마운 마음을 전했다.\n(나) 지난 18일 오후, 한 시내버스 기사가 종점에서 혼자 앉아 있는 할머니를 발견했다.\n(다) 이상하다고 느낀 기사는 곧바로 경찰에 신고했고, 할머니는 1시간 만에 가족을 만날 수 있었다.\n(라) 할머니는 집 주소를 기억하지 못한 채 같은 말만 되풀이하고 있었다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-sentence-sequence-0007-1",
+    "stem": "순서대로 맞게 나열한 것은 무엇입니까?",
+    "choices": [
+     "(나)-(라)-(다)-(가)",
+     "(나)-(다)-(라)-(가)",
+     "(가)-(나)-(라)-(다)",
+     "(가)-(라)-(나)-(다)"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Order (나)-(라)-(다)-(가). The driver finds the woman, her confused state is described, which is why he 'felt something was wrong' and called the police, and the family's thanks come last."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-sentence-sequence-0008",
+  "section": "reading",
+  "type": "sentence-sequence",
+  "passage": {
+   "texts": [
+    {
+     "text": "(가) 숙소를 따로 구하지 않아도 되어 비용을 아낄 수 있다는 점이 가장 큰 장점이다.\n(나) 그래서 일부 지역에서는 차박을 할 수 있는 장소를 정해 관리하기 시작했다.\n(다) 그런데 차박을 하는 사람이 늘면서 쓰레기를 버리고 가는 문제도 함께 늘고 있다.\n(라) 최근 자동차 안에서 잠을 자며 여행하는 '차박'이 인기를 끌고 있다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-sentence-sequence-0008-1",
+    "stem": "순서대로 맞게 나열한 것은 무엇입니까?",
+    "choices": [
+     "(가)-(라)-(다)-(나)",
+     "(가)-(다)-(라)-(나)",
+     "(라)-(가)-(다)-(나)",
+     "(라)-(나)-(가)-(다)"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "Order (라)-(가)-(다)-(나). The trend is introduced, its advantage follows, 그런데 turns to the litter problem, and 그래서 gives the response to that problem."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-sentence-sequence-0009",
+  "section": "reading",
+  "type": "sentence-sequence",
+  "passage": {
+   "texts": [
+    {
+     "text": "(가) 이 소식을 들은 주민들은 한 달에 한 권씩 이 서점에서 책을 사자는 운동을 시작했다.\n(나) 20년 동안 한자리를 지켜 온 동네 서점이 문을 닫을 위기에 놓였다.\n(다) 인터넷으로 책을 사는 사람이 많아지면서 손님이 크게 줄었기 때문이다.\n(라) 작은 동네 서점을 지키는 힘은 이웃들의 꾸준한 관심에서 나온다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-sentence-sequence-0009-1",
+    "stem": "순서대로 맞게 나열한 것은 무엇입니까?",
+    "choices": [
+     "(라)-(다)-(나)-(가)",
+     "(라)-(가)-(나)-(다)",
+     "(나)-(라)-(다)-(가)",
+     "(나)-(다)-(가)-(라)"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "Order (나)-(다)-(가)-(라). The crisis comes first, 때문이다 explains it, 이 소식 refers to the crisis, and the general lesson closes. The 때문이다 sentence needs the crisis right before it, and 이 소식 needs news already told."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-sentence-sequence-0010",
+  "section": "reading",
+  "type": "sentence-sequence",
+  "passage": {
+   "texts": [
+    {
+     "text": "(가) 그러나 안전모를 쓰지 않거나 두 사람이 함께 타는 경우가 많아 사고도 자주 일어난다.\n(나) 이에 따라 ○○시는 안전모를 쓰지 않으면 킥보드가 움직이지 않는 장치를 도입하기로 했다.\n(다) ○○시는 1년 안에 킥보드 사고를 절반 가까이 줄이는 것을 목표로 하고 있다.\n(라) 공유 전동 킥보드는 앱으로 쉽게 빌릴 수 있어 짧은 거리를 이동할 때 많이 이용된다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-sentence-sequence-0010-1",
+    "stem": "순서대로 맞게 나열한 것은 무엇입니까?",
+    "choices": [
+     "(다)-(가)-(라)-(나)",
+     "(다)-(라)-(나)-(가)",
+     "(라)-(가)-(나)-(다)",
+     "(라)-(나)-(가)-(다)"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "Order (라)-(가)-(나)-(다). The scooters' popularity comes first, 그러나 brings in the accidents, 이에 따라 the city's device, and the city's goal for it last. 이에 따라 must follow the accidents, not the popularity."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-sentence-sequence-0011",
+  "section": "reading",
+  "type": "sentence-sequence",
+  "passage": {
+   "texts": [
+    {
+     "text": "(가) 이 대학은 앞으로 학생들을 위해 전자레인지도 더 설치할 계획이다.\n(나) 이처럼 밥값 부담이 커지자 도시락을 싸 오는 대학생이 늘고 있다.\n(다) 한 대학에서는 도시락을 먹는 학생이 작년보다 두 배로 늘어 휴게실을 넓혔다.\n(라) 한 조사에 따르면 대학 구내식당의 한 끼 가격이 1년 사이에 15% 가까이 올랐다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-sentence-sequence-0011-1",
+    "stem": "순서대로 맞게 나열한 것은 무엇입니까?",
+    "choices": [
+     "(라)-(나)-(다)-(가)",
+     "(라)-(가)-(나)-(다)",
+     "(다)-(나)-(라)-(가)",
+     "(다)-(나)-(가)-(라)"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Order (라)-(나)-(다)-(가). The price rise comes first, 이처럼 밥값 부담 sums it up and gives the trend of packed lunches, one university is the example, and 이 대학 refers back to it. 이처럼 밥값 부담 cannot come before the price rise is mentioned."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-sentence-sequence-0012",
+  "section": "reading",
+  "type": "sentence-sequence",
+  "passage": {
+   "texts": [
+    {
+     "text": "(가) 하지만 매주 두 번씩 꾸준히 연습한 끝에 올봄에는 시 합창 대회에서 상까지 받았다.\n(나) 단원들은 다음 목표로 지역 어린이들과 함께하는 공연을 준비하고 있다.\n(다) 처음에는 악보를 읽을 줄 모르는 단원이 대부분이어서 노래 한 곡을 익히는 데 몇 달이 걸렸다.\n(라) 우리 아파트에는 70대 이상 노인들로 이루어진 합창단이 있다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-sentence-sequence-0012-1",
+    "stem": "순서대로 맞게 나열한 것은 무엇입니까?",
+    "choices": [
+     "(라)-(가)-(다)-(나)",
+     "(라)-(다)-(가)-(나)",
+     "(나)-(라)-(다)-(가)",
+     "(나)-(다)-(라)-(가)"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "Order (라)-(다)-(가)-(나). The choir is introduced, 처음에는 describes the early difficulties, 하지만 contrasts them with the prize, and the next goal closes."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-sentence-sequence-0013",
+  "section": "reading",
+  "type": "sentence-sequence",
+  "passage": {
+   "texts": [
+    {
+     "text": "(가) 우산도 없이 당황하고 있을 때 역 앞 가게 주인이 낡은 우산 하나를 건네주었다.\n(나) 지난여름 나는 친구와 함께 기차를 타고 바닷가 마을로 여행을 떠났다.\n(다) 그 우산 덕분에 무사히 숙소에 도착할 수 있었고, 그때의 따뜻한 기억은 지금도 잊히지 않는다.\n(라) 그런데 기차역에 내리자마자 갑자기 비가 쏟아지기 시작했다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-sentence-sequence-0013-1",
+    "stem": "순서대로 맞게 나열한 것은 무엇입니까?",
+    "choices": [
+     "(가)-(나)-(라)-(다)",
+     "(가)-(라)-(나)-(다)",
+     "(나)-(라)-(가)-(다)",
+     "(나)-(가)-(라)-(다)"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "Order (나)-(라)-(가)-(다). The trip starts, 그런데 the rain begins, so they had no umbrella when the shop owner gave one, and 그 우산 덕분에 closes the story."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-sentence-sequence-0014",
+  "section": "reading",
+  "type": "sentence-sequence",
+  "passage": {
+   "texts": [
+    {
+     "text": "(가) 이처럼 이용자가 많아지자 시는 쉼터 운영 시간을 밤 9시까지 늘리기로 했다.\n(나) 여름철 폭염이 이어지자 시는 주민센터와 경로당 등 120곳을 '무더위 쉼터'로 지정했다.\n(다) 특히 에어컨이 없는 집에 사는 노인들의 발길이 날마다 늘고 있다.\n(라) 무더위 쉼터에서는 누구나 시원한 곳에서 쉬면서 물을 마실 수 있어 찾는 사람이 많다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-sentence-sequence-0014-1",
+    "stem": "순서대로 맞게 나열한 것은 무엇입니까?",
+    "choices": [
+     "(라)-(가)-(나)-(다)",
+     "(라)-(다)-(나)-(가)",
+     "(나)-(가)-(라)-(다)",
+     "(나)-(라)-(다)-(가)"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "Order (나)-(라)-(다)-(가). The shelters are designated first, then what one can do there and that many people come, 특히 names the visitors who keep growing in number, and 이처럼 이용자가 많아지자 sums up that growth. The shelters cannot be used before the city designates them."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-sentence-sequence-0015",
+  "section": "reading",
+  "type": "sentence-sequence",
+  "passage": {
+   "texts": [
+    {
+     "text": "(가) 구립 배드민턴장은 그동안 먼저 오는 사람이 자리를 차지하는 방식으로 운영되었다.\n(나) 그래서 구는 다음 달부터 인터넷으로 미리 예약한 사람만 이용할 수 있도록 바꾸기로 했다.\n(다) 한 사람이 일주일에 예약할 수 있는 시간은 최대 4시간으로 제한된다.\n(라) 그러다 보니 새벽부터 줄을 서야 해서 직장인들은 이용하기가 어려웠다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-sentence-sequence-0015-1",
+    "stem": "순서대로 맞게 나열한 것은 무엇입니까?",
+    "choices": [
+     "(가)-(라)-(나)-(다)",
+     "(가)-(나)-(라)-(다)",
+     "(다)-(가)-(라)-(나)",
+     "(다)-(가)-(나)-(라)"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Order (가)-(라)-(나)-(다). The old first-come system comes first, 그러다 보니 its problem, 그래서 the switch to booking, and the booking limit last."
+    }
+   }
+  ]
+ }
+]

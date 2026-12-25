@@ -463,8 +463,8 @@ The sentences, verbs with their classes and forms, and counters are in
 
 **Practice → Practice exams** offers an exam in the style of the JLPT, the HSK, a common German CEFR exam or the TOPIK
 when the server has an exam pack for the workspace's language (bundled: JLPT N1 to N5, `ja-exam-n1` to `ja-exam-n5`;
-HSK 1 to 6, `zh-exam-hsk1` to `zh-exam-hsk6`; German A1 and A2, `de-exam-a1` and `de-exam-a2`; the reading part of
-TOPIK I, `ko-exam-topik1`). For Japanese: Pick a **full exam** (vocabulary, grammar and reading; 110 minutes at N1, 105 at N2, 100 at N3, 80 at N4, 60 at N5),
+HSK 1 to 6, `zh-exam-hsk1` to `zh-exam-hsk6`; German A1 and A2, `de-exam-a1` and `de-exam-a2`; the reading parts of
+TOPIK I and II, `ko-exam-topik1` and `ko-exam-topik2`). For Japanese: Pick a **full exam** (vocabulary, grammar and reading; 110 minutes at N1, 105 at N2, 100 at N3, 80 at N4, 60 at N5),
 a **short exam** (the same parts, fewer questions, 30 minutes) or **one part only**. There is no listening part.
 
 - Every exam is drawn at random from the pack's questions, type by type; questions you have not had come first. A
@@ -504,11 +504,15 @@ a longer text), three choices each, marked a, b, c. Gaps are drawn as a blank li
 speaking. The **report** scores each part taken out of 100 and estimates a pass at 60% of their total; the grammar to
 repeat links the lessons of the German grammar pack you have installed (English or Croatian).
 
-For Korean, the exam follows the reading part of TOPIK I (levels 1 and 2), 60 minutes for 40 questions with four
-choices marked ①–④: what a text is about, a word or form for the gap, a notice to check, a text to match, the
-writer's main idea, sentences to put in order, a sentence to place in a text, and texts with two questions. There is
-no listening. TOPIK has no pass mark but levels set by the score, so the **report** scores reading out of 100 and
-shows the level it reaches: level 1 from 40 and level 2 from 70, the real marks scaled to the reading points.
+For Korean, the exams follow the reading parts of TOPIK I and TOPIK II, with four choices marked ①–④. **TOPIK I**
+(levels 1 and 2) is 60 minutes for 40 questions: what a text is about, a word or form for the gap, a notice to check,
+a text to match, the writer's main idea, sentences to put in order, a sentence to place in a text, and texts with two
+questions. **TOPIK II** (levels 3 to 6) is 70 minutes for 50 questions: grammar gaps and expressions of the same
+meaning, ads and notices, graphs and news items, sentences to put in order, texts with a blank, newspaper headlines,
+the main point of a text, a sentence to place, and longer texts (essays, explanations, editorials and fiction) with
+two questions. There is no listening or writing. TOPIK has no pass mark but levels set by the score, so the
+**report** scores reading out of 100 and shows the level it reaches, the real marks scaled to the reading points:
+level 1 from 40 and level 2 from 70 on TOPIK I; level 3 from 40, 4 from 50, 5 from 64 and 6 from 77 on TOPIK II.
 
 A handed-in exam is a study event (`exam`) that keeps a copy of its questions, so its report stays the same when the
 pack changes; it counts one point on the heatmap. For developers: `docs/contracts/exam-packs/README.md`.

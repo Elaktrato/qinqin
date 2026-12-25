@@ -1,0 +1,422 @@
+[
+ {
+  "id": "topik2-short-text-0001",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "한 식품 회사가 올해부터 직원들의 동아리 활동비를 지원하기 시작했다. 같은 취미를 가진 직원이 다섯 명 이상 모이면 동아리를 만들 수 있으며, 한 사람당 한 달에 3만 원까지 활동비가 나온다. 현재 등산, 사진, 보드게임 등 12개의 동아리가 운영되고 있다. 회사 측은 부서가 다른 직원들이 자연스럽게 어울리면서 업무 협조도 원활해졌다고 밝혔다. 다만 동아리 활동은 근무 시간이 끝난 뒤에만 할 수 있다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-short-text-0001-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "동아리는 세 명만 모여도 만들 수 있다.",
+     "동아리 활동은 근무 시간 중에도 할 수 있다.",
+     "이 회사는 몇 년 전부터 활동비를 지원해 왔다.",
+     "부서가 달라도 같은 동아리에서 활동할 수 있다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "Staff from different departments mix in the clubs. Five members are needed, activities are after work only, and the support began this year."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-short-text-0002",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "○○시의 한 중소기업이 지난 3월부터 6개월 동안 주 4일 근무를 시범적으로 운영했다. 직원들은 월요일부터 목요일까지 일하고 금요일에는 쉬었으며 월급은 그대로 받았다. 시범 기간 동안 회사의 매출은 이전과 비슷한 수준을 유지했지만 직원들의 지각과 병가는 크게 줄었다. 직원 대부분이 새 근무 방식에 만족한다고 답함에 따라 회사는 내년부터 이 제도를 정식으로 도입할 계획이다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-short-text-0002-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "시범 기간에 회사의 매출이 크게 늘었다.",
+     "직원들은 금요일 대신 월요일에 쉬었다.",
+     "시범 기간에 직원들의 월급은 줄지 않았다.",
+     "이 회사는 올해부터 이 제도를 정식으로 시행하고 있다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "Pay stayed the same (월급은 그대로). Sales stayed level, Friday was the day off, and the official start is next year."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-short-text-0003",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "한 취업 정보 업체가 최근 회사를 옮긴 직장인 1,000명에게 이직한 이유를 물었다. 그 결과 '연봉이 낮아서'라는 응답보다 '배울 것이 없어서'라는 응답이 더 많았다. 특히 20대와 30대에서는 자신의 성장 가능성을 이직의 가장 중요한 이유로 꼽은 사람이 절반을 넘었다. 반면에 40대 이상은 근무 환경과 출퇴근 거리를 더 중요하게 생각했다. 업체 관계자는 젊은 직원을 붙잡으려면 교육 기회를 늘려야 한다고 말했다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-short-text-0003-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "이직한 이유로 낮은 연봉을 꼽은 사람이 가장 많았다.",
+     "젊은 직장인은 성장 가능성을 보고 이직하는 경우가 많다.",
+     "40대 이상은 출퇴근 거리를 별로 중요하게 생각하지 않았다.",
+     "이 조사는 이직을 준비 중인 직장인을 대상으로 했다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "Over half of those in their 20s and 30s named growth as the main reason. Low pay came after 'nothing to learn', people over 40 rated the commute as more important, and the respondents had already changed jobs."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-short-text-0004",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "맞벌이 가정이 늘면서 할머니나 할아버지가 손주를 돌보는 경우가 많아지고 있다. 한 조사에 따르면 손주를 돌보는 조부모는 하루 평균 9시간 가까이 아이와 함께 지내는 것으로 나타났다. 아이를 믿고 맡길 수 있다는 점에서 부모들의 만족도는 높은 편이다. 그러나 조부모의 상당수는 허리나 무릎 통증을 겪고 있으며, 자기 시간을 갖지 못해 우울감을 느끼기도 한다. 이에 일부 지역에서는 손주를 돌보는 조부모에게 돌봄 수당을 주고 있다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-short-text-0004-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "부모들은 조부모에게 아이를 맡기는 것을 불안해한다.",
+     "조부모들은 하루에 서너 시간 정도 손주를 돌본다.",
+     "모든 지역에서 조부모에게 돌봄 수당을 준다.",
+     "손주를 돌보느라 몸이 아픈 조부모가 적지 않다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "Many grandparents have back or knee pain. Parents trust them, the average is almost nine hours a day, and only some areas pay an allowance."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-short-text-0005",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "○○시가 이달부터 초등학교와 중학교 10곳의 운동장을 주말에 주민들에게 개방한다. 그동안 학교 운동장은 안전 문제로 수업이 없는 날에는 문이 잠겨 있는 경우가 많았다. 앞으로는 토요일과 일요일 오전 8시부터 오후 6시까지 누구나 운동장에서 걷기나 공놀이를 할 수 있다. 다만 시설 관리를 위해 음식 조리와 반려동물 동반은 금지된다. 시는 학교마다 관리 인력을 한 명씩 두고 이용 상황을 지켜본 뒤 개방하는 학교를 늘릴 계획이다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-short-text-0005-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "운동장은 평일 저녁에도 주민에게 개방된다.",
+     "운동장에 반려동물을 데리고 들어갈 수 있다.",
+     "앞으로 문을 여는 학교가 더 많아질 수 있다.",
+     "학교 운동장은 전부터 주말에 자유롭게 쓸 수 있었다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "The city plans to open more schools after watching how the grounds are used. Opening is at weekends only, pets are banned, and the grounds used to be locked on days without classes."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-short-text-0006",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "한 기관이 10대부터 60대까지 1,500명을 대상으로 신조어를 얼마나 이해하는지 조사했다. 10대와 20대는 제시된 신조어의 80% 이상을 알고 있었지만 50대 이상은 30%도 이해하지 못했다. 신조어를 모르는 세대는 대화에서 소외감을 느낀다고 답했고, 젊은 세대의 상당수도 윗사람과 이야기할 때는 신조어를 일부러 피한다고 했다. 이 기관은 세대 간 소통을 돕기 위해 자주 쓰이는 신조어의 뜻을 정리한 자료를 누리집에 올릴 예정이다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-short-text-0006-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "많은 젊은이가 어른과 대화할 때는 신조어를 삼간다.",
+     "50대 이상도 신조어의 절반 이상을 이해했다.",
+     "이 조사는 10대와 20대만을 대상으로 했다.",
+     "이 기관은 신조어 사용을 줄이자는 캠페인을 벌일 계획이다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Many young people avoid new words with elders. People over 50 understood under 30%, all ages from teens to 60s took part, and the institute plans a glossary, not a campaign."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-short-text-0007",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "○○도가 사라져 가는 지역 사투리를 모아 사전으로 펴냈다. 연구진은 3년 동안 도내 마을을 돌며 70세 이상 주민 200여 명의 말을 녹음하고 기록했다. 사전에는 단어 1만여 개와 함께 실제 쓰임을 보여 주는 예문이 실렸다. 연구진은 젊은 세대가 주로 표준어를 쓰면서 사투리를 아는 사람이 빠르게 줄고 있다고 설명했다. 도는 누구나 사전 내용을 볼 수 있도록 내년에 인터넷에도 공개할 계획이다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-short-text-0007-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "연구진은 1년 만에 사전 작업을 마쳤다.",
+     "사전에는 단어만 있고 예문은 실리지 않았다.",
+     "사전 내용은 이미 인터넷에 공개되어 있다.",
+     "연구진은 나이 많은 주민들의 말을 녹음했다."
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "Researchers recorded residents aged 70 and over. The work took three years, example sentences are included, and the online release is planned for next year."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-short-text-0008",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "○○시립극장이 이달부터 모든 연극 공연에 수어 통역사를 배치하기로 했다. 통역사는 무대 한쪽에 서서 배우들의 대사를 수어로 전달한다. 극장 측은 청각 장애인 관객이 미리 신청하지 않아도 공연을 즐길 수 있도록 하기 위해서라고 밝혔다. 시범 공연에 참여한 한 관객은 그동안 자막만으로는 배우의 감정을 느끼기 어려웠는데 수어 덕분에 훨씬 생생했다고 말했다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-short-text-0008-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "수어 통역은 일부 연극 공연에만 제공된다.",
+     "통역사는 객석 맨 뒤에서 수어를 한다.",
+     "관객은 신청 없이도 수어 통역을 볼 수 있다.",
+     "이 관객은 자막이 수어보다 감정을 더 잘 전한다고 했다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "Interpreters are at every play so no advance request is needed. They stand at the side of the stage, and the viewer found subtitles weaker than sign language."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-short-text-0009",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "많은 손님을 초대하는 대신 가족과 가까운 친구만 모여 결혼식을 올리는 '작은 결혼식'이 늘고 있다. 한 결혼 정보 업체의 조사에 따르면 지난해 결혼한 부부 10쌍 중 3쌍이 하객을 50명 이하로 초대했다. 이들은 비용을 아끼는 것보다 손님 한 사람 한 사람과 의미 있는 시간을 보낼 수 있다는 점을 장점으로 꼽았다. 이에 따라 공원이나 도서관 같은 공공시설을 결혼식 장소로 빌려주는 지방 자치 단체도 늘고 있다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-short-text-0009-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "작은 결혼식을 하는 가장 큰 이유는 비용을 줄이기 위해서이다.",
+     "부부들은 하객과 의미 있는 시간을 보내는 것을 중시했다.",
+     "지난해 결혼한 부부의 대부분이 하객을 50명 이하로 초대했다.",
+     "공공시설은 결혼식 장소로 빌릴 수 없다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "Couples valued meaningful time with each guest more than saving money. Three in ten (not most) invited 50 or fewer, and councils now lend public facilities."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-short-text-0010",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "명절이나 특별한 날에만 입던 한복을 평소에도 입는 사람이 늘고 있다. 최근 나온 '생활 한복'은 전통 한복의 선과 색을 살리면서도 활동하기 편하도록 길이와 소매를 줄인 것이 특징이다. 세탁기로 빨 수 있는 옷감을 쓴 제품도 많아 관리하기도 쉽다. 특히 20~30대 사이에서는 한복을 입고 고궁이나 전시회를 찾는 것이 하나의 문화로 자리 잡았다. 업계에서는 외국인 관광객의 관심도 높아 생활 한복 시장이 계속 커질 것으로 보고 있다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-short-text-0010-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "생활 한복에는 전통 한복의 색이 쓰이지 않는다.",
+     "생활 한복은 활동하기 편하게 만들어졌다.",
+     "생활 한복은 세탁기를 쓰지 말고 손으로 빨아야 한다.",
+     "외국인 관광객은 생활 한복에 관심이 없다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "Length and sleeves were shortened for ease of movement. The traditional colours are kept, many can go in a washing machine, and tourists are interested."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-short-text-0011",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "영화관이 한 곳도 없던 ○○군에 군이 운영하는 작은 영화관이 문을 열었다. 상영관은 두 개, 좌석은 모두 합쳐 100석 남짓이지만 개봉한 지 얼마 되지 않은 영화를 도시와 거의 같은 날 볼 수 있다. 관람료도 7천 원으로 부담이 적다. 그동안 주민들은 영화 한 편을 보려면 버스를 타고 한 시간 넘게 이웃 도시까지 나가야 했다. 개관 후 석 달 동안 관객이 2만 명을 넘자 군은 평일 낮에 노인들을 위한 상영 시간을 따로 마련하기로 했다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-short-text-0011-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "이 영화관에서는 최근 개봉한 영화도 볼 수 있다.",
+     "이 영화관은 상영관 하나에 좌석이 100석이 넘는다.",
+     "주민들은 그동안 걸어서 이웃 도시 영화관에 다녔다.",
+     "노인을 위한 상영 시간은 주말 저녁에 운영된다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "New films can be seen almost on the same day as in cities. The two halls have just over 100 seats together, residents used to go by bus, and the screenings for older people are on weekday afternoons."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-short-text-0012",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "책을 읽고 생각을 나누는 독서 모임에 참여하는 직장인이 늘고 있다. 최근에는 회비를 내고 가입하는 독서 모임도 생겼는데, 한 달에 한 번 모여 미리 정한 책에 대해 이야기를 나누는 방식이다. 참가자들은 혼자서는 끝까지 읽기 어려운 책도 모임 날짜가 정해져 있으니 다 읽게 된다고 말한다. 또 직업과 나이가 다른 사람들의 생각을 들으면서 시야가 넓어졌다는 반응도 많다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-short-text-0012-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "유료 독서 모임은 일주일에 한 번씩 모여 책을 읽는다.",
+     "독서 모임 덕분에 책을 끝까지 읽게 된다고 한다.",
+     "독서 모임에는 같은 직업을 가진 사람들만 모인다.",
+     "독서 모임에서는 각자 원하는 책을 골라 읽는다."
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "A fixed meeting date helps members finish hard books. Paid clubs meet monthly, members differ in job and age, and the book is chosen in advance."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-short-text-0013",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "하루 동안 도자기 만드는 과정을 체험할 수 있는 공방이 인기를 끌고 있다. 참가자들은 두세 시간 동안 흙으로 그릇이나 컵의 모양을 만들고 색을 칠한다. 완성된 작품은 공방에서 높은 온도의 가마에 구운 뒤 2~3주 후에 집으로 보내 준다. 공방 운영자들은 손으로 흙을 만지는 동안 잡생각이 사라져 스트레스를 푸는 데 좋다며 직장인 손님이 특히 많다고 말한다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-short-text-0013-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "완성된 작품은 나중에 집에서 받는다.",
+     "참가자들이 직접 가마에 작품을 굽는다.",
+     "도자기 체험은 일주일 동안 진행된다.",
+     "공방을 찾는 손님은 대부분 학생이다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "The workshop fires the pieces and sends them two to three weeks later. The workshop does the firing, the class takes a few hours, and office workers are the main customers."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-short-text-0014",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "○○시가 빗물을 모아 공원 화장실 물로 쓰는 시설을 시내 공원 다섯 곳에 설치했다. 공원 지하에 큰 물탱크를 묻고, 주변 건물 지붕과 바닥에 떨어진 빗물을 모아 간단히 거른 뒤 변기 물로 사용하는 방식이다. 시는 이를 통해 공원에서 쓰는 수돗물을 크게 줄일 수 있을 것으로 기대하고 있다. 비가 오랫동안 오지 않아 물탱크가 비면 자동으로 수돗물이 공급되기 때문에 화장실 이용에는 문제가 없다. 다만 걸러 낸 빗물은 마시는 물로는 쓸 수 없다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-short-text-0014-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "물탱크가 비어도 화장실은 쓸 수 있다.",
+     "모은 빗물은 걸러서 마시는 물로도 사용한다.",
+     "이 시설은 시내의 모든 공원에 설치되었다.",
+     "물탱크는 공원 화장실 지붕 위에 놓여 있다."
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "When the tank is empty, tap water is supplied automatically, so the toilets keep working. The water cannot be drunk, only five parks have the system, and the tank is buried underground."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-short-text-0015",
+  "section": "reading",
+  "type": "short-text",
+  "passage": {
+   "texts": [
+    {
+     "text": "퇴근 후에도 업무용 메신저로 연락을 받는 직장인이 많다. 한 조사에 따르면 직장인의 70%가 퇴근 후 업무 연락을 받은 적이 있다고 답했고, 그중 절반은 바로 답하지 않으면 불이익이 있을까 봐 걱정된다고 했다. 이에 일부 회사는 오후 7시 이후에는 메신저 알림이 가지 않도록 하는 제도를 도입했다. 다만 급한 일이 생겼을 때는 팀장의 허락을 받아 연락할 수 있도록 예외를 두었다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-short-text-0015-1",
+    "stem": "내용과 같은 것은 무엇입니까?",
+    "choices": [
+     "퇴근 후 업무 연락을 받아 본 직장인은 절반이 되지 않는다.",
+     "이 제도를 도입한 회사에서는 어떤 경우에도 퇴근 후 연락할 수 없다.",
+     "일부 회사는 저녁 일정 시간 이후에 업무 메신저 알림을 막고 있다.",
+     "퇴근 후 연락을 받은 직장인은 대부분 바로 답하지 않는다."
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "Some firms block alerts after 7 p.m. Seventy percent have been contacted, urgent cases are allowed with the team leader's consent, and half worry about not replying at once."
+    }
+   }
+  ]
+ }
+]

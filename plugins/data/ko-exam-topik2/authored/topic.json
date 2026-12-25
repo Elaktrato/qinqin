@@ -1,0 +1,562 @@
+[
+ {
+  "id": "topik2-topic-0001",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "물 사러 마트에 갈 필요 없어요.\n수도에 연결만 하면 언제든지 깨끗하고 시원하게!"
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0001-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "정수기",
+     "전기 주전자",
+     "가습기",
+     "식기세척기"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Connecting to the tap to get clean, cool water any time describes a water purifier. An electric kettle boils water but is not connected to the tap and does not cool it."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0002",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "늦은 밤 발소리, 아랫집에는 천둥처럼 들립니다.\n집 안에서는 조용히 걸어 주세요."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0002-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "전기 절약",
+     "화재 예방",
+     "층간 소음",
+     "주차 질서"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "Footsteps that sound like thunder to the flat below are noise between floors; the notice asks residents to walk quietly."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0003",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "저녁 먹고 설거지는 이제 그만!\n버튼 하나로 그릇은 반짝반짝, 가족과 보내는 시간은 두 배로."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0003-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "전자레인지",
+     "식기세척기",
+     "청소기",
+     "세탁기"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "No more washing up after dinner and shining dishes at the push of a button point to a dishwasher. A washing machine cleans clothes, not dishes."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0004",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "페트병은 라벨을 떼고, 내용물은 비우고,\n납작하게 눌러서 정해진 곳에 내놓아 주세요."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0004-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "음식물 쓰레기",
+     "물 절약",
+     "포장 줄이기",
+     "분리배출"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "Removing labels, emptying and flattening plastic bottles before putting them out is how recycling is sorted. Food waste is a different kind of rubbish."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0005",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "줄이고, 늘리고, 바꾸고!\n작아진 바지도 유행 지난 치마도 새 옷처럼."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0005-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "옷 가게",
+     "중고 매장",
+     "재활용 센터",
+     "수선집"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "Shortening, lengthening and altering old trousers and skirts so they look new is what a clothing alteration shop does. A clothes shop or a second-hand shop sells clothes; it does not resize yours."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0006",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "30분의 나눔이 한 사람의 생명을 살립니다.\n팔을 걷고 가까운 센터를 찾아 주세요."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0006-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "헌혈 참여",
+     "건강 검진",
+     "예방 접종",
+     "응급 처치 교육"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Rolling up a sleeve to give something for 30 minutes that saves a life is a call to donate blood. A vaccination also needs a bare arm, but nothing is given away (나눔) to save someone else."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0007",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "아침마다 허리가 뻐근하신가요?\n누운 몸을 꼭 맞게 받쳐 주는 편안함, 밤새 뒤척임 없이."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0007-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "베개",
+     "소파",
+     "매트리스",
+     "안마 의자"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "Supporting the lying body and the lower back all night without tossing describes a mattress. A pillow supports the head and neck, not the back, and a sofa or massage chair is not where one sleeps all night."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0008",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "손잡이를 꼭 잡고, 걷거나 뛰지 마세요.\n발판의 노란 선 안쪽에 서 주세요."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0008-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "엘리베이터 이용",
+     "에스컬레이터 안전",
+     "등산 안전",
+     "수영장 이용"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "Holding the handrail, not walking or running, and standing inside the yellow lines on the steps are escalator safety rules. In a lift nobody walks or runs, and there are no steps with yellow lines."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0009",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "동전 넣고 직접 돌리세요. 24시간 언제든지!\n두꺼운 이불도 건조까지 한 시간이면 끝."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0009-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "빨래방",
+     "목욕탕",
+     "가구점",
+     "청소 업체"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Putting in coins and running the machines yourself at any hour, even drying thick duvets, describes a self-service laundromat. A public bath may be open late, but you wash yourself there, not your bedding."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0010",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "버스 안 전화는 짧고 조용하게.\n작은 목소리도 모이면 큰 소리가 됩니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0010-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "좌석 양보",
+     "버스 노선 안내",
+     "휴대폰 요금",
+     "대중교통 예절"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "Asking passengers to keep phone calls short and quiet on the bus is a message about manners on public transport, not about phone bills or routes."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0011",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "밤 11시까지 주문하면 내일 아침 문 앞에!\n신선한 채소와 과일을 집에서 편하게 받으세요."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0011-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "농장 체험",
+     "채소 가게",
+     "식품 배달",
+     "요리 교실"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "Ordering by 11 p.m. and receiving fresh vegetables and fruit at the door the next morning describes a grocery delivery service. A vegetable shop has to be visited."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0012",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "양치할 때는 컵 하나면 충분합니다.\n수도꼭지를 잠그는 습관이 요금을 줄입니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0012-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "치아 건강",
+     "물 절약",
+     "전기 절약",
+     "가스 요금"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "Using a cup when brushing teeth and turning off the tap are about saving water. Teeth are mentioned, but the message is not about dental health."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0013",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "창문을 꼭 닫아도 답답하지 않게.\n미세먼지 걱정 없는 우리 집, 아이 방에도 한 대씩."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0013-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "공기청정기",
+     "에어컨",
+     "가습기",
+     "선풍기"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Keeping the air fresh with windows shut and removing fine dust describe an air purifier. An air conditioner cools the air but does not remove fine dust."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0014",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "택배가 왔다는 문자 속 주소, 함부로 누르지 마세요.\n모르는 링크 하나가 통장을 비웁니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0014-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "금융 사기 예방",
+     "택배 이용 안내",
+     "휴대폰 요금",
+     "은행 업무 시간"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Warning not to tap unknown links in fake delivery texts because they can empty a bank account is about preventing fraud. Deliveries are only the bait, so 택배 이용 안내 is wrong."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0015",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "고장 난 냉장고, 멈춘 세탁기…\n전화 한 통이면 오늘 바로 찾아가 고쳐 드립니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0015-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "중고 가전 판매",
+     "이사 서비스",
+     "전자 제품 매장",
+     "가전제품 수리"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "Coming the same day to fix a broken fridge or washing machine is an appliance repair service; nothing is sold."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0016",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "콘센트 하나에 플러그 여러 개,\n작은 불씨가 큰불이 됩니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0016-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "전기 요금",
+     "에너지 절약",
+     "화재 예방",
+     "가전제품 판매"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "Plugging many plugs into one socket can turn a small spark into a big fire, so the message is about fire prevention, not about electricity costs."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0017",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "바쁜 저녁, 밥만 지으세요.\n매일 새로 만든 나물과 국, 엄마 손맛 그대로."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0017-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "식당",
+     "반찬 가게",
+     "정육점",
+     "요리 학원"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "'Just cook the rice' and freshly made side dishes and soup to take home describe a side-dish shop. At a restaurant you would not cook rice yourself."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0018",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "산책할 때는 목줄을 짧게 잡아 주세요.\n배변 봉투도 꼭 챙겨 주세요."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0018-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "공원 이용 시간",
+     "동물 병원",
+     "등산로 안내",
+     "반려동물 예절"
+    ],
+    "answer": 3,
+    "explanation": {
+     "en": "A short leash and bringing waste bags on walks are manners for people walking their dogs. The message gives no opening hours or directions."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0019",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "오늘 몇 걸음 걸으셨나요?\n심장 박동부터 수면 시간까지 손목 위에서 한눈에."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0019-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "체중계",
+     "만보기",
+     "스마트 시계",
+     "혈압계"
+    ],
+    "answer": 2,
+    "explanation": {
+     "en": "Showing steps, heart rate and sleep time on the wrist describes a smartwatch. A pedometer counts steps but does not track heart rate or sleep."
+    }
+   }
+  ]
+ },
+ {
+  "id": "topik2-topic-0020",
+  "section": "reading",
+  "type": "topic",
+  "passage": {
+   "texts": [
+    {
+     "text": "매장 정리를 위해 3월 2일부터 9일까지 2층 매장은 오후 6시에 문을 닫습니다.\n그 밖의 매장은 평소대로 밤 10시까지 운영합니다."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "topik2-topic-0020-1",
+    "stem": "무엇에 대한 글입니까?",
+    "choices": [
+     "할인 행사",
+     "영업 안내",
+     "직원 모집",
+     "교환 및 환불"
+    ],
+    "answer": 1,
+    "explanation": {
+     "en": "The notice tells customers that the 2nd-floor shop closes early for a week while the other shops keep their usual hours, which is information about business hours. Nothing is on sale, exchanged or advertised as a job."
+    }
+   }
+  ]
+ }
+]
