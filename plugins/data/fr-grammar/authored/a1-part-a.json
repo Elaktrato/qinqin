@@ -2169,7 +2169,7 @@
 							"trente et un",
 							"trente-une"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -2329,7 +2329,7 @@
 							"il y est",
 							"il y ont"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -2345,7 +2345,7 @@
 							"Y a-il",
 							"Il y a-t"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -2422,7 +2422,7 @@
 				],
 				"body": [
 					"Aller is the one truly irregular -er verb, and a very common one: je vais, tu vas, il va, nous allons, vous allez, ils vont. Nous allons and vous allez have a liaison: /nuz‿alɔ̃/, /vuz‿ale/. Ils vont is never ils allent. It is also the verb of greetings: Comment allez-vous? Ça va? Ça va bien, merci.",
-					"Aller needs a destination: French does not say je vais on its own. With a place it takes à (je vais à Paris, à la plage, à l'école) and à + le becomes au (au cinéma, au marché); with a person or a shop named after a person it takes chez (je vais chez Julie, chez le médecin). Feminine countries take en: je vais en France (see the lessons on contractions and on places). When the place has just been mentioned, y replaces it: On y va? (Shall we go?) Allons-y! The means of transport: à pied, à vélo, en voiture, en train.",
+					"Aller needs a destination: French does not say je vais on its own. With a place it takes à (je vais à Paris, à la plage, à l'école) and à + le becomes au (au cinéma, au marché); with a person, their home, shop or surgery it takes chez (je vais chez Julie, chez le médecin). Feminine countries take en: je vais en France (see the lessons on contractions and on places). When the place has just been mentioned, y replaces it: On y va? (Shall we go?) Allons-y! The means of transport: à pied, à vélo, en voiture, en train.",
 					"Aller in the present + an infinitive is the near future, the everyday way to talk about what is going to happen: Je vais partir demain. Ce soir, nous allons regarder un film. Attention, tu vas tomber! It is used far more in speech than the futur simple. In the negative, ne... pas goes around aller, not the infinitive: Je ne vais pas sortir. Je vais aller (I'm going to go) is perfectly correct French.",
 					"English has the same construction (I'm going to work). German has none, and uses the present or werden: Ich gehe heute Abend ins Kino or Ich werde arbeiten. The infinitive after aller ends in -er, -ir, -oir or -re (pleuvoir, faire); do not write the conjugated form: je vais regarder, not je vais regarde."
 				],

@@ -873,7 +873,7 @@
         "body": [
           "The futur simple is built on the infinitive, which makes it easy: parler → je parlerai, finir → je finirai, dormir → je dormirai. Verbs in -re drop their final e: prendre → je prendrai, écrire → j'écrirai, boire → je boirai. The endings are the present of avoir without its av-: -ai, -as, -a, -ons, -ez, -ont. So every future form has an r before its ending, and you can recognise the tense by that r.",
           "The irregular verbs keep the endings but change the stem, and they are the verbs you use most: être → je serai, avoir → j'aurai, aller → j'irai, faire → je ferai, venir → je viendrai, voir → je verrai, pouvoir → je pourrai, vouloir → je voudrai, devoir → je devrai, savoir → je saurai, envoyer → j'enverrai, recevoir → je recevrai, and il faut → il faudra, il pleut → il pleuvra. Verbs like acheter and appeler keep the spelling change of their je form: j'achèterai, j'appellerai.",
-          "In speech the e before the r is often swallowed: je parlerai /ʒə paʁləʁe/ is usually /ʒə paʁlʁe/. The je form ends in /e/ (je serai), which is the main difference from the conditional je serais /ɛ/; many speakers no longer make that difference, so the context decides. The futur simple is used for predictions (demain, il fera beau), promises (je t'aiderai), plans that are further away or less certain (un jour, j'habiterai à la campagne) and instructions (vous prendrez la deuxième rue à gauche). For something about to happen, the futur proche of A1 is more common in speech: je vais partir.",
+          "In speech the e before the r is often swallowed: je donnerai /ʒə dɔnəʁe/ is usually /ʒə dɔnʁe/. The je form ends in /e/ (je serai), which is the main difference from the conditional je serais /ɛ/; many speakers no longer make that difference, so the context decides. The futur simple is used for predictions (demain, il fera beau), promises (je t'aiderai), plans that are further away or less certain (un jour, j'habiterai à la campagne) and instructions (vous prendrez la deuxième rue à gauche). For something about to happen, the futur proche of A1 is more common in speech: je vais partir.",
           "One rule differs from English and German. After quand, lorsque, dès que and aussitôt que, when the action is in the future, French uses the future: je t'appellerai quand j'arriverai à la gare. English says when I arrive and German wenn ich ankomme, in the present, and learners copy it: quand j'arrive is often heard in casual speech, but standard French uses the future when the main verb is in the future. After si (if), on the other hand, French uses the present, never the future: s'il pleut, je resterai à la maison, as a later lesson shows."
         ],
         "examples": [
@@ -913,7 +913,7 @@
             "translation": "Don't worry, you'll see, it will be easy.",
             "focus": "verras",
             "distractors": ["voiras", "voirras", "voyeras"],
-            "noOrder": false,
+            "noOrder": true,
             "contrast": false,
             "kinds": ["similar", "clearly-wrong"]
           },
@@ -1131,7 +1131,7 @@
             "translation": "Who works the most in your team?",
             "focus": "le plus",
             "distractors": ["la plus", "plus le", "le plus de"],
-            "noOrder": false,
+            "noOrder": true,
             "contrast": false,
             "kinds": ["similar", "clearly-wrong"]
           }
@@ -1165,7 +1165,7 @@
             "translation": "Please speak more slowly.",
             "focus": "lentement",
             "distractors": ["lent", "lente", "lentment"],
-            "noOrder": false,
+            "noOrder": true,
             "contrast": false,
             "kinds": ["similar", "clearly-wrong"]
           },

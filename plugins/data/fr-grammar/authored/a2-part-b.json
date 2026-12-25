@@ -1076,7 +1076,7 @@
 							"celles",
 							"ce"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -1240,7 +1240,7 @@
 							"doivrais",
 							"deverais"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -1605,7 +1605,7 @@
 							"pour",
 							"que"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -1686,7 +1686,7 @@
 							"pour",
 							"en"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -1735,7 +1735,7 @@
 						"distractors": [
 							"pour",
 							"en",
-							"par"
+							"dans"
 						],
 						"noOrder": true,
 						"contrast": false,
@@ -1936,7 +1936,7 @@
 						"translation": "There's a car parked in front of the house.",
 						"focus": "devant",
 						"distractors": [
-							"avant",
+							"dedans",
 							"devant de",
 							"au devant"
 						],
@@ -1957,7 +1957,7 @@
 							"en",
 							"à"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -2076,7 +2076,7 @@
 							"lues",
 							"lus"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -2093,7 +2093,7 @@
 							"visités",
 							"visitée"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -2110,7 +2110,7 @@
 							"téléphonée",
 							"téléphonés"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": true,
 						"kinds": [
 							"similar",
@@ -2144,7 +2144,7 @@
 							"invitée",
 							"invitait"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -2356,7 +2356,7 @@
 							"rien",
 							"seulement"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",

@@ -562,7 +562,7 @@
 						"focus": "pourtant",
 						"distractors": [
 							"malgré",
-							"car",
+							"à cause",
 							"bien que"
 						],
 						"noOrder": false,
@@ -579,7 +579,7 @@
 						"focus": "cependant",
 						"distractors": [
 							"malgré",
-							"car",
+							"bien que",
 							"puisque"
 						],
 						"noOrder": false,
@@ -1342,7 +1342,7 @@
 				],
 				"body": [
 					"Open a French novel or a history book and the events are told in the passé simple, with the imparfait for the background: Il faisait nuit. Elle ouvrit la porte et sortit. In conversation and in letters the same event would be in the passé composé (elle a ouvert la porte). At B1 the aim is to recognise the forms and know which verb they come from; you will rarely need to write them. Because narration is mostly about he, she and they, the third person forms matter most: il, elle -a / -it / -ut / -int and ils, elles -èrent / -irent / -urent / -inrent. The nous and vous forms (nous eûmes, vous fûtes) are rare and sound literary or comic today.",
-					"There are three main types. -er verbs, including aller, take -a in the singular and -èrent in the plural: il parla, il alla, ils arrivèrent. Most -ir and -re verbs take -it, -irent: il finit, il sortit, il prit, il fit, il vit, il dit, ils prirent. Many verbs whose participle ends in -u take -ut, -urent: il eut (avoir), il fut (être), il put, il voulut, il lut, il mourut. Venir and tenir and their compounds have their own type: il vint, ils vinrent, il tint, il devint. Note that fut is être and eut is avoir, which learners often mix up because the two forms look alike while their participles été and eu do not.",
+					"There are three main types. -er verbs, including aller, take -a in the singular and -èrent in the plural: il parla, il alla, ils arrivèrent. Most -ir and -re verbs take -it, -irent: il finit, il sortit, il prit, il fit, il vit, il dit, ils prirent. Many verbs whose participle ends in -u take -ut, -urent: il eut (avoir), il put, il voulut, il lut; être and mourir join this group too: il fut, il mourut. Venir and tenir and their compounds have their own type: il vint, ils vinrent, il tint, il devint. Note that fut is être and eut is avoir, which learners often mix up because the two forms look alike while their participles été and eu do not.",
 					"Some passé simple forms look like other tenses. Il finit and il dit are also the present; the context of a past narrative tells you which. With a circumflex accent, fût, eût, vînt, fît are imperfect subjunctive, a literary form after que: before he came is avant qu'il vînt in classic texts. Without the accent they are passé simple. German speakers have an easier time than English speakers here: the Präteritum (er kam, er nahm) plays a similar role in written narration, while the Perfekt is used in speech, much as French uses the passé composé."
 				],
 				"examples": [
@@ -1503,7 +1503,7 @@
 				"title": "Irregular forms: gentille, blanche, vieil, journaux, yeux",
 				"summary": "Beyond adding -e and -s, many feminines and plurals follow patterns: gentil → gentille, blanc → blanche, actif → active, acteur → actrice; journal → journaux but festival → festivals; œil → yeux. Beau, nouveau and vieux have a special form before a vowel: un vieil ami.",
 				"pattern": [
-					"fem.: -el → -elle, -il → -ille, -f → -ve, -c → -che, -teur → -trice, -eux → -euse",
+					"fem.: -el → -elle, gentil → gentille, -f → -ve, -c → -che, -teur → -trice, -eux → -euse",
 					"plural: -al → -aux (but festivals, bals, carnavals), -eau → -eaux, œil → yeux",
 					"before a vowel: un bel homme, un nouvel ami, un vieil ami"
 				],
@@ -1748,7 +1748,7 @@
 						"translation": "Don't talk to just anyone.",
 						"focus": "n'importe qui",
 						"distractors": [
-							"n'importe quoi",
+							"n'importe où",
 							"n'importe quand"
 						],
 						"noOrder": false,
