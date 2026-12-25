@@ -212,7 +212,11 @@ describe('the start offer on Home (#225, #358 StartOffer board)', () => {
 		render(StartOffer, { context: ctx.context });
 		const offer = await screen.findByTestId('start-offer');
 		const group = within(offer).getByRole('radiogroup');
-		expect(within(group).getAllByRole('radio').map((r) => r.textContent?.replace(/\s+/g, ' ').trim())).toEqual([
+		expect(
+			within(group)
+				.getAllByRole('radio')
+				.map((r) => r.textContent?.replace(/\s+/g, ' ').trim())
+		).toEqual([
 			'Study 3 next The HSK 3 words, the level after the ones you know.',
 			'Find my level first A few short exams find your place in the course.'
 		]);
