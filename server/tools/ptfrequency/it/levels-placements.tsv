@@ -569,6 +569,7 @@ spaghetti	A1	food
 spesso	A1	function-words
 stagione	A1	seasons
 TV	A1	house
+un po'	A1	function-words
 # A2
 vita	A2	nouns-basic
 problema	A2	nouns-basic
@@ -1388,6 +1389,13 @@ attento	A2	adjectives
 fortunato	A2	adjectives
 aula	A2	school
 dopodomani	A2	time
+riccio	A2	adjectives
+liscio	A2	adjectives
+barba	A2	body
+sveglia	A2	house
+salotto	A2	house
+trasferirsi	A2	verbs
+spettacolo	A2	leisure
 
 # Kept out of every level: forms whose word is the card, in the order of it-frequency
 sono	-	verb form; the infinitive is the card (essere)
@@ -1657,7 +1665,6 @@ glielo	-	pronoun cluster
 gliene	-	pronoun cluster
 tratta	-	si tratta: trattare is the card
 deciso	-	participle; decidere is the card
-dato	-	mostly the participle of dare
 sia	-	mostly the subjunctive of essere
 starsene	-	stare is the card
 labbra	-	plural of labbro
@@ -1694,3 +1701,6 @@ fidare	-	fidarsi is the card
 arrabbiare	-	arrabbiarsi is the card
 ammalare	-	ammalarsi is the card
 natale	-	its count is Christmas (Natale is placed)
+dato	B1	nouns (data, a fact); its count went to dare
+zoè	-	alternative spelling of cioè
+cristo	-	exclamations in dubbed films

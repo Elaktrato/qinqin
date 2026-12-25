@@ -1,2 +1,45 @@
 # The word a level list means by a written form several words of it-words share (#: form, entry key, reason;
 # tab-separated). Without a line the server takes the dictionary's first word of the form, which can be a rare sense.
+a	a|preposition	the preposition, not the letter
+e	e|conjunction	the conjunction, not the letter
+o	o|conjunction	the conjunction, not the letter
+ci	ci|pronoun	the pronoun, not the letter
+ti	ti|pronoun	the pronoun, not the note
+ne	ne|pronoun	the pronoun, not the archaic adverb
+prego	prego|interjection	you are welcome
+presto	presto|adverb	soon, early
+metro	metro|noun|2	the underground, not the metre
+testo	testo|noun	the text
+morire	morire|verb	the verb
+forte	forte|adjective	strong
+salutare	salutare|verb	to greet, not healthy
+gente	gente|noun	the noun
+minuto	minuto|noun	the noun
+medico	medico|noun	the noun
+insegnante	insegnante|noun	the noun
+cellulare	cellulare|noun	the noun
+aereo	aereo|noun	the noun
+vestito	vestito|noun	the noun
+gelato	gelato|noun	the noun
+piatto	piatto|noun	the noun
+parco	parco|noun	the noun
+frigorifero	frigorifero|noun	the noun
+fine	fine|noun	the noun
+mobile	mobile|noun	the noun
+quadro	quadro|noun	the noun
+temporale	temporale|noun	the noun
+compito	compito|noun	the noun
+romanzo	romanzo|noun	the noun
+orario	orario|noun	the noun
+incidente	incidente|noun	the noun
+contratto	contratto|noun	the noun
+binario	binario|noun	the noun
+patente	patente|noun	the noun
+animale	animale|noun	the noun
+francobollo	francobollo|noun	the noun
+passeggero	passeggero|noun	the noun
+ospite	ospite|noun	the noun
+autista	autista|noun	the noun
+meccanico	meccanico|noun	the noun
+operaio	operaio|noun	the noun
+lavoratore	lavoratore|noun	the noun

@@ -37,7 +37,7 @@ var italian = register(&language{
 	Masculine: "il", Feminine: "la",
 	// mi, ti, ci, vi: "clitic accusative of io"; me, te: "disjunctive form"; the elided words the Reader's apostrophe
 	// lookup looks up as written (l', m', t', s', c', v', n', quest', un'): "apocopic form of lo".
-	PronounForms: regexp.MustCompile(`^(\([^()]*\) )?(disjunctive (form|pronoun) of|clitic (accusative|dative|form|pronoun) of|` +
+	PronounForms: regexp.MustCompile(`^(\([^()]*\) )?(disjunctive (form|pronoun) of|(clitic )?(accusative|dative|accusative/dative) (form |pronoun )?of|clitic (form|pronoun) of|` +
 		`(direct|indirect) object (form |pronoun )?of|reflexive (form |pronoun )?of|(apocopic|elided|prevocalic) form of)`),
 	ContractionParts: italianContractions(),
 	HistoricPast:     true,
