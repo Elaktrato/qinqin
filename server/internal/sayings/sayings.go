@@ -130,7 +130,9 @@ func Parse(r io.Reader) ([]Saying, error) {
 		total int
 	)
 	sc := bufio.NewScanner(r)
-	sc.Buffer(make([]byte, 64*1024), MaxLineBytes)
+	// The scanner takes the larger of the buffer and the max as its limit: the buffer starts below MaxLineBytes, and
+	// the max leaves room for the newline.
+	sc.Buffer(make([]byte, 0, 4<<10), MaxLineBytes+1)
 	line := 0
 	for sc.Scan() {
 		line++
@@ -138,6 +140,9 @@ func Parse(r io.Reader) ([]Saying, error) {
 		total += len(b) + 1
 		if total > MaxFileBytes {
 			return nil, fmt.Errorf("more than %d bytes of text", MaxFileBytes)
+		}
+		if len(b) > MaxLineBytes {
+			return nil, fmt.Errorf("line %d: line longer than %d bytes", line, MaxLineBytes)
 		}
 		if line == 1 {
 			b = bytes.TrimPrefix(b, []byte("\uFEFF"))
@@ -235,13 +240,22 @@ func validText(s string, max int, optional bool) bool {
 // Write writes sayings as a sayings-jsonl file, in the order given.
 func Write(w io.Writer, list []Saying) error {
 	bw := bufio.NewWriter(w)
-	enc := json.NewEncoder(bw)
+	var line bytes.Buffer
+	enc := json.NewEncoder(&line)
 	enc.SetEscapeHTML(false)
 	for _, s := range list {
 		if err := s.Validate(); err != nil {
 			return fmt.Errorf("sayings: %w", err)
 		}
+		line.Reset()
 		if err := enc.Encode(s); err != nil {
+			return err
+		}
+		// Parse refuses a longer line (the newline not counted).
+		if line.Len()-1 > MaxLineBytes {
+			return fmt.Errorf("sayings: %q: a line of more than %d bytes", s.Text, MaxLineBytes)
+		}
+		if _, err := bw.Write(line.Bytes()); err != nil {
 			return err
 		}
 	}
