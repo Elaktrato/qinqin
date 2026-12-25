@@ -4,6 +4,7 @@ import (
 	"io"
 	"path/filepath"
 	"slices"
+	"strings"
 	"testing"
 )
 
@@ -91,5 +92,37 @@ func TestItalianFiling(t *testing.T) {
 	de := ruGroups(t, filepath.Join(c.OutDir, "it-sentences-tatoeba-de"))
 	if !slices.Contains(de["casa|noun"], 9600003) || slices.Contains(de["amico|noun"], 9600005) {
 		t.Errorf("German pack: casa %v, amico %v; want only the sentences with a German translation", de["casa|noun"], de["amico|noun"])
+	}
+}
+
+// TestItalianCapitalNotAbbreviation: a word with a capital at the start of a sentence (Ti, So) is the word it spells,
+// never an abbreviation in capitals spelled alike (TI, SO); a word written in capitals (OK, TV) is still filed under one.
+func TestItalianCapitalNotAbbreviation(t *testing.T) {
+	r, err := loadRules("rules.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	words := &wordIndex{byLemma: map[string][]entryWord{}, headwords: map[string][]formRow{}, language: "it"}
+	for _, e := range [][2]string{{"tu", "pronoun"}, {"TI", "name"}, {"sapere", "verb"}, {"SO", "noun"}, {"TV", "noun"}, {"odiare", "verb"}, {"guardare", "verb"}} {
+		words.byLemma[e[0]+"\t"+e[1]] = []entryWord{{key: e[0] + "|" + e[1], written: e[0], pos: e[1]}}
+		words.headwords[strings.ToLower(e[0])] = append(words.headwords[strings.ToLower(e[0])], formRow{form: e[0], lemma: e[0], pos: e[1]})
+	}
+	forms := &formIndex{byKey: map[string][]formRow{
+		"ti": {{form: "ti", lemma: "tu", pos: "pronoun"}},
+		"so": {{form: "so", lemma: "sapere", pos: "verb"}},
+	}}
+	l := &wordLinker{forms: forms, words: words, names: newNameCounts(), rules: r.Italian, headwords: true}
+	for _, tc := range []struct{ text, word, want string }{
+		{"Ti odio.", "Ti", "tu|pronoun"},
+		{"So tutto.", "So", "sapere|verb"},
+		{"Guardo la TV.", "TV", "TV|noun"},
+		{"Vedi TI?", "TI", "TI|name"},
+	} {
+		toks := splitWords(tc.text, italianLang)
+		i := slices.IndexFunc(toks, func(w wordToken) bool { return w.text == tc.word })
+		w, how, _ := l.link(toks, i)
+		if how != linkFiled || w.key != tc.want {
+			t.Errorf("%s (%s) = %q, %v; want %s", tc.text, tc.word, w.key, how, tc.want)
+		}
 	}
 }

@@ -368,6 +368,13 @@ func (l *wordLinker) linkRows(t wordToken) ([]formRow, linkKind) {
 	} else if common := slices.DeleteFunc(slices.Clone(rows), proper); !t.capital && len(common) > 0 {
 		rows = common // вера written small is the word, not the name Вера
 	}
+	if !allCaps(t.text) {
+		// Ti, Se, So at the start of a sentence are ti, se, so, never the
+		// abbreviations TI, SE, SO, which only a word in capitals spells.
+		if spelled := slices.DeleteFunc(slices.Clone(rows), func(r formRow) bool { return allCaps(r.lemma) }); len(spelled) > 0 {
+			rows = spelled
+		}
+	}
 	if len(rows) == 0 {
 		return nil, linkUnknown
 	}
@@ -379,6 +386,21 @@ func (l *wordLinker) linkRows(t wordToken) ([]formRow, linkKind) {
 		rows = exact
 	}
 	return rows, linkFiled
+}
+
+// allCaps reports a word of two letters or more written only in capitals
+// (TI, CD-ROM).
+func allCaps(s string) bool {
+	letters := 0
+	for _, r := range s {
+		if unicode.IsLower(r) {
+			return false
+		}
+		if unicode.IsLetter(r) {
+			letters++
+		}
+	}
+	return letters > 1
 }
 
 // plain is a word as written without its stress or accent marks (Russian
