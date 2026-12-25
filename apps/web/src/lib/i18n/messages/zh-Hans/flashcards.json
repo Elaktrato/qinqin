@@ -77,6 +77,7 @@
 	"flashcards.browse.export.print": "打印或保存为 PDF",
 	"flashcards.browse.export.printConfirm": "打开打印视图",
 	"flashcards.browse.export.printHint": "单词表或带笔顺的书写练习纸，可打印或保存为 PDF。",
+	"flashcards.browse.export.printHintWords": "单词表，可打印或保存为 PDF。",
 	"flashcards.browse.export.scheduling": "包含复习计划和复习记录",
 	"flashcards.browse.export.schedulingHint": "不包含时，导出文件中的每张卡片都会作为新卡片开始。",
 	"flashcards.browse.export.sources": "来自你自己的 Yomitan 词典的释义不会导出。文件会注明所用的词典和句子：分享时请保留这些署名。",

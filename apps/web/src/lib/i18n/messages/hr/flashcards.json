@@ -77,6 +77,7 @@
 	"flashcards.browse.export.print": "Ispiši ili spremi kao PDF",
 	"flashcards.browse.export.printConfirm": "Otvori prikaz za ispis",
 	"flashcards.browse.export.printHint": "Popis riječi ili list za pisanje s redoslijedom poteza, na papiru ili kao PDF.",
+	"flashcards.browse.export.printHintWords": "Popis riječi, na papiru ili kao PDF.",
 	"flashcards.browse.export.scheduling": "Uključi raspored ponavljanja i povijest ponavljanja",
 	"flashcards.browse.export.schedulingHint": "Bez toga svaka kartica u izvezenoj datoteci počinje kao nova.",
 	"flashcards.browse.export.sources": "Značenja iz tvojih vlastitih Yomitan rječnika izostavljaju se. Datoteka navodi rječnike i rečenice koje koristi: zadrži te navode autora ako je dijeliš.",

@@ -77,6 +77,7 @@
 	"flashcards.browse.export.print": "印刷またはPDFで保存",
 	"flashcards.browse.export.printConfirm": "印刷ビューを開く",
 	"flashcards.browse.export.printHint": "単語リスト、または筆順つきの書き取りシートを、紙やPDFで。",
+	"flashcards.browse.export.printHintWords": "単語リストを、紙やPDFで。",
 	"flashcards.browse.export.scheduling": "復習スケジュールと復習履歴を含める",
 	"flashcards.browse.export.schedulingHint": "含めない場合、書き出したファイルではすべてのカードが新規カードとして扱われます。",
 	"flashcards.browse.export.sources": "自分で追加したYomitan辞書の意味は含まれません。ファイルには使用した辞書と例文の出典が記載されます。共有するときは、この出典を残してください。",

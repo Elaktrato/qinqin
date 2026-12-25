@@ -77,6 +77,7 @@
 	"flashcards.browse.export.print": "인쇄 또는 PDF로 저장",
 	"flashcards.browse.export.printConfirm": "인쇄 보기 열기",
 	"flashcards.browse.export.printHint": "단어 목록이나 획순이 있는 쓰기 연습지를 종이나 PDF로.",
+	"flashcards.browse.export.printHintWords": "단어 목록을 종이나 PDF로.",
 	"flashcards.browse.export.scheduling": "일정과 복습 기록 포함",
 	"flashcards.browse.export.schedulingHint": "포함하지 않으면 내보낸 파일에서 모든 카드가 새 카드로 시작해요.",
 	"flashcards.browse.export.sources": "직접 넣은 Yomitan 사전의 뜻은 빠져요. 파일에는 사용한 사전과 예문의 출처가 적혀 있으니, 공유할 때는 이 크레딧을 그대로 남겨 주세요.",

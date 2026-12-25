@@ -77,6 +77,7 @@
 	"flashcards.browse.export.print": "Imprimir o guardar como PDF",
 	"flashcards.browse.export.printConfirm": "Abrir la vista de impresión",
 	"flashcards.browse.export.printHint": "Una lista de palabras o una hoja de escritura con el orden de trazos, en papel o en PDF.",
+	"flashcards.browse.export.printHintWords": "Una lista de palabras, en papel o en PDF.",
 	"flashcards.browse.export.scheduling": "Incluir el calendario y el historial de repasos",
 	"flashcards.browse.export.schedulingHint": "Sin esto, todas las tarjetas empiezan como nuevas en el archivo exportado.",
 	"flashcards.browse.export.sources": "Los significados de tus propios diccionarios de Yomitan se dejan fuera. El archivo nombra los diccionarios y las oraciones que usa: conserva esos créditos si lo compartes.",

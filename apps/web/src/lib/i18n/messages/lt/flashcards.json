@@ -77,6 +77,7 @@
 	"flashcards.browse.export.print": "Spausdinti arba išsaugoti kaip PDF",
 	"flashcards.browse.export.printConfirm": "Atverti spausdinimo rodinį",
 	"flashcards.browse.export.printHint": "Žodžių sąrašas arba rašymo lapas su brūkšnių tvarka, popieriuje arba PDF.",
+	"flashcards.browse.export.printHintWords": "Žodžių sąrašas, popieriuje arba PDF.",
 	"flashcards.browse.export.scheduling": "Įtraukti tvarkaraštį ir kartojimų istoriją",
 	"flashcards.browse.export.schedulingHint": "Be jų eksportuotame faile kiekviena kortelė bus nauja.",
 	"flashcards.browse.export.sources": "Reikšmės iš jūsų pačių Yomitan žodynų neįtraukiamos. Faile nurodyti naudojami žodynai ir sakiniai: jei juo dalijatės, palikite šias nuorodas į šaltinius.",

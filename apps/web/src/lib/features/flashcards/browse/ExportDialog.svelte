@@ -15,6 +15,7 @@
 	import type { BrowseRow } from './browseRows';
 	import { kindLabel } from './browseView';
 	import PrintPortal from '../print/PrintPortal.svelte';
+	import { writingSheetFits } from '../print/printSheet';
 	import { MAX_EXPORT_CARDS, csvOnlyKinds, exportBody, type ExportFormat } from './exportRequest';
 
 	let {
@@ -102,7 +103,9 @@
 					{
 						value: 'print',
 						label: t('flashcards.browse.export.print'),
-						sub: t('flashcards.browse.export.printHint')
+						sub: writingSheetFits(language)
+							? t('flashcards.browse.export.printHint')
+							: t('flashcards.browse.export.printHintWords')
 					}
 				]}
 			/>

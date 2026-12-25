@@ -77,6 +77,7 @@
 	"flashcards.browse.export.print": "Cetak atau simpan sebagai PDF",
 	"flashcards.browse.export.printConfirm": "Buka paparan cetak",
 	"flashcards.browse.export.printHint": "Senarai perkataan atau helaian menulis dengan urutan coretan, di atas kertas atau sebagai PDF.",
+	"flashcards.browse.export.printHintWords": "Senarai perkataan, di atas kertas atau sebagai PDF.",
 	"flashcards.browse.export.scheduling": "Sertakan jadual dan sejarah ulang kaji",
 	"flashcards.browse.export.schedulingHint": "Tanpanya, setiap kad bermula sebagai kad baharu dalam fail yang dieksport.",
 	"flashcards.browse.export.sources": "Makna daripada kamus Yomitan anda sendiri tidak dimasukkan. Fail ini menamakan kamus dan ayat yang digunakannya: kekalkan kredit itu jika anda berkongsinya.",

@@ -77,6 +77,7 @@
 	"flashcards.browse.export.print": "Drucken oder als PDF speichern",
 	"flashcards.browse.export.printConfirm": "Druckansicht öffnen",
 	"flashcards.browse.export.printHint": "Eine Wortliste oder ein Schreibblatt mit Strichfolge, auf Papier oder als PDF.",
+	"flashcards.browse.export.printHintWords": "Eine Wortliste, auf Papier oder als PDF.",
 	"flashcards.browse.export.scheduling": "Wiederholungsplan und bisherige Wiederholungen einschließen",
 	"flashcards.browse.export.schedulingHint": "Sonst beginnt in der exportierten Datei jede Karte als neue Karte.",
 	"flashcards.browse.export.sources": "Bedeutungen aus deinen eigenen Yomitan-Wörterbüchern werden nicht exportiert. Die Datei nennt die Wörterbücher und Beispielsätze, die sie nutzt: Lass diese Nachweise drin, wenn du die Datei weitergibst.",
