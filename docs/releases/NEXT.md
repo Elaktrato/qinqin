@@ -49,6 +49,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   `en-sentences-tatoeba-de` and `en-sentences-tatoeba-hr`. About 3,400 entries of frequent words (some 3,160 words) that
   Wiktionary gives no Croatian translation for get Croatian meanings written by an AI and checked once by teacher agents (`en-hr-ai`, labelled
   AI-written).
+- **English levels.** About 6,000 English words placed at estimated levels ≈ A1 to B2 (not an official CEFR list:
+  qinqin's own estimate, made by agents acting as teachers of British English) give an English workspace level decks
+  under Ready-made decks and a level check (`en-levels`, bundled). The English packs move to the `data-2026-12-25`
+  release, with the everyday meaning first in German and Croatian.
 - **English grammar.** 113 grammar lessons for British English, explained in German or in Croatian (the same lessons
   and examples, so a workspace shows them in its explanation language): seven pronunciation lessons with British IPA,
   then ≈ A1 to B2, with fill-the-gap and word-order exercises. Written by an AI model and reviewed by agents acting as

@@ -28,6 +28,10 @@ plugins/data/dewiktionary-lt-de
 plugins/data/dewiktionary-pt-de
 plugins/data/dewiktionary-ru-de
 plugins/data/en-forms
+plugins/data/en-frequency
+plugins/data/en-hr-ai
+plugins/data/en-sentences-tatoeba-de
+plugins/data/en-sentences-tatoeba-hr
 plugins/data/en-words
 plugins/data/enwiktionary-de-en
 plugins/data/enwiktionary-en-en

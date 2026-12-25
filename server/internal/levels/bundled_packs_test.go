@@ -24,7 +24,8 @@ const bundledPacks = "../../../plugins/data"
 // scripts/prepare-jlpt-words.mjs (jlpt-words) and
 // scripts/prepare-hsk-syllabus.mjs (hsk-words, hsk-chars) and
 // server/tools/germanpacks levels (de-levels), server/tools/koreanpacks hanja
-// (ko-hanja) and server/tools/lithuanianpacks levels (lt-levels) load as
+// (ko-hanja), server/tools/lithuanianpacks levels (lt-levels) and
+// server/tools/englishpacks levels (en-levels) load as
 // valid levels packs
 // with their scheme names, units and levels in easy-to-hard order, carry
 // a licence statement and attribution (with the licence file, or for the
@@ -70,6 +71,11 @@ func TestBundledLevelPacks(t *testing.T) {
 		{"de-levels", "German levels, estimated (not official Goethe levels)", "de", "word", []string{"≈ A1", "≈ A2", "≈ B1", "≈ B2"}, 5017,
 			"CC BY-SA 4.0", []string{"ATTRIBUTION.md", "LICENSE"},
 			[]string{"not the official Goethe-Institut levels", "(https://github.com/hermitdave/FrequencyWords)", "not yet by a person"}},
+		// qinqin's own estimate (server/tools/englishpacks levels): every
+		// word placed by hand, ordered by en-frequency.
+		{"en-levels", "English levels, estimated (not an official CEFR list)", "en", "word", []string{"≈ A1", "≈ A2", "≈ B1", "≈ B2"}, 6027,
+			"CC BY-SA 4.0", []string{"ATTRIBUTION.md", "LICENSE"},
+			[]string{"not an official CEFR list", "(https://github.com/hermitdave/FrequencyWords)", "not yet by a person"}},
 		// qinqin's own estimate (server/tools/lithuanianpacks levels): every
 		// word placed by hand with its accent marks, ordered by lt-frequency.
 		{"lt-levels", "Lithuanian levels, estimated (not official)", "lt", "word", []string{"≈ A1", "≈ A2", "≈ B1", "≈ B2"}, 4738,

@@ -968,6 +968,12 @@ German or Croatian line:
   `server/tools/englishpacks/ai-glosses.jsonl.gz` (one line per entry key: `{"key", "senses": [{"of", "hr"}]}`, `of`
   naming the English definition it translates); the build writes `gaps.tsv`, the entries still to answer, into the
   report. A word with several meanings shows the English definition in brackets before each.
+- `en-levels` (committed): estimated A1–B2 word levels (not an official CEFR list; made without the English Vocabulary
+  Profile, the Oxford 3000/5000 or Cambridge's lists), 6,027 words placed by agents acting as teachers of English as a
+  foreign language (British English), each level reviewed once and listed in `en-frequency` order; CC BY-SA 4.0. Rebuild
+  it after editing `server/tools/englishpacks/levels-placements.tsv`: remove `../plugins/data/en-levels` first, then
+  run `go run ./tools/englishpacks levels --frequency <en-frequency dir> --words <en-words dir> --version YYYY-MM-DD
+  --out ../plugins/data`.
 - `en-sentences-tatoeba-de` and `en-sentences-tatoeba-hr` (`go run ./tools/tatoeba english`): Tatoeba's English
   sentences with German or Croatian translations, filed under `en-words` through `en-forms`. Most English words have
   entries of several parts of speech (*house*, a noun and a verb): the `english` rules of
