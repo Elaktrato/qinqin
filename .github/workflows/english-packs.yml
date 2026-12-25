@@ -229,7 +229,9 @@ jobs:
       # The committed theme decks (plugins/data/en-decks) name en-words entries: a build that drops one fails here.
       - name: Check en-decks against en-words
         working-directory: server
-        run: go run ./tools/englishpacks decks --words "$RUNNER_TEMP/packs/en-words" | tee -a "$GITHUB_STEP_SUMMARY"
+        run: |
+          set -euo pipefail
+          go run ./tools/englishpacks decks --words "$RUNNER_TEMP/packs/en-words" | tee -a "$GITHUB_STEP_SUMMARY"
       # The zips a data release serves and the lines that pin them in plugins/data/remote-packs.tsv.
       - name: Build the release zips and their pins
         working-directory: server

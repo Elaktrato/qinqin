@@ -21,7 +21,8 @@ export function readingTag(reading: string, language: string): string | undefine
 
 /**
  * translationText: a translation of a line or a text in the interface language, else in English; null when it has
- * neither (an English course translates only into other languages, contract 322: an English interface shows none).
+ * neither (an English course translates only into other languages, contract 322: an English interface, or one the
+ * course is not translated into, shows the English alone).
  */
 export function translationText(translation: CourseTitle, ui: string): string | null {
 	return translation[ui] ?? translation.en ?? null;

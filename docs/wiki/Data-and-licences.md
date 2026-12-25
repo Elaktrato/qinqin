@@ -1022,7 +1022,8 @@ German or Croatian line:
   headword spelled the same (*am*: *be*, *came*: *come*, *used*: *use*; `preferLemmas`).
 
 **Building them** (maintainers): label a pull request `english-packs` (or run the `english-packs` workflow by hand
-once it is on the default branch). It downloads the extracts named on `https://kaikki.org/dictionary/English/` and
+once it is on the default branch; its `release` input names the release the zips' URLs point at, `data-<today>` by
+default, such as `data-2026-12-25.1` for a second build on one day). It downloads the extracts named on `https://kaikki.org/dictionary/English/` and
 `https://kaikki.org/dewiktionary/Englisch/`, reads each Wiktionary's licence page (and stops when it names no CC BY-SA
 licence), records each file's URL, size and SHA-256 in its summary, downloads the pinned FrequencyWords list, builds
 the packs (the five above, `en-frequency`, `en-hr-ai` and the two Tatoeba packs), writes the build report and the `remote-packs.tsv` lines (language `en`; gloss `-` except `de` and

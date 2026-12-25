@@ -726,6 +726,26 @@ func TestCapSenses(t *testing.T) {
 	if got := capSenses(senses, nil, &meaningStats{}); len(got) != maxSenses || got[maxSenses-1][0] != fmt.Sprint("level ", maxSenses-1) {
 		t.Errorf("one page: kept %v", got)
 	}
+	// three pages: the second page's first meaning sits just inside the cap, the third's past it; both stay
+	var three [][]string
+	var threePages []int
+	for i := range 31 {
+		three = append(three, []string{fmt.Sprint("p0-", i)})
+		threePages = append(threePages, 0)
+	}
+	for i := range 9 {
+		three = append(three, []string{fmt.Sprint("p1-", i)})
+		threePages = append(threePages, 1)
+	}
+	for i := range 3 {
+		three = append(three, []string{fmt.Sprint("p2-", i)})
+		threePages = append(threePages, 2)
+	}
+	got = capSenses(three, threePages, &meaningStats{})
+	has := func(s string) bool { return slices.ContainsFunc(got, func(g []string) bool { return g[0] == s }) }
+	if len(got) != maxSenses || !has("p1-0") || !has("p2-0") || got[0][0] != "p0-0" || got[len(got)-1][0] != "p2-0" {
+		t.Errorf("three pages: kept %v", got)
+	}
 	if got := capSenses(senses[:3], pages[:3], &meaningStats{}); len(got) != 3 {
 		t.Errorf("short list cut to %v", got)
 	}

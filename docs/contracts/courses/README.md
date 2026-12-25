@@ -61,10 +61,7 @@ Unknown members are refused, and so are `words` in a unit of a levelled section:
   characters, each in at most one unit of the course, at most 60. **`scripts`**: writing-system ids of the scripts
   trainer (`hiragana` …), at most 6.
 - **`text`**: the unit's reading text in the course's language (body at most 8000 bytes), with optional translations
-  (`{language code: text}`, `en` required, each at most 8000 bytes like the body).
-- **An English course** (`language` `en`, contract 322): its text's, examples' and sentences' translations are into other
-  languages only: no `en`, at least one other language (an English line needs no English translation). A client with
-  an English interface shows no translation there (a sentence to build then shows its first translation as the prompt).
+  (`{language code: text}`, `en` required except in an English course, below, each at most 8000 bytes like the body).
   Words of the text the learner has not reached show a reading and a gloss (plan §4, #224); the client works that out
   from the dictionary and the state's `met` and `known`. A course word of several words (a set phrase: Portuguese *bom
   dia*) that the learner has reached counts as reached where it stands whole in the text (whole words, case aside),
@@ -73,6 +70,11 @@ Unknown members are refused, and so are `words` in a unit of a levelled section:
   stress marks (U+0301 after the stressed vowel), each optional; stripping the marks gives the title and the body back
   exactly. A client draws the marks over the text (`StressedText`); a reading written in the word is never ruby. In
   any other language they are refused.
+- **An English course** (`language` `en`, contract 322): its text's, examples' and sentences' translations are into
+  other languages only: no `en` (nor `en-…`), at least one other language (an English line needs no English
+  translation). A client shows the translation in the interface language, else none (an English interface, or one the
+  course is not translated into, sees the English alone); a sentence to build, which needs a prompt, then shows its
+  first translation.
 - **`test`** (default true): a unit test closes the unit. A start unit may have none.
 - **`for`**: `pinyin` or `bopomofo`: the unit is for learners who see that reading notation (a client leaves it out of
   the course it shows while the learner's romanisation setting hides it; `settings/romanisation.json`). Absent: every

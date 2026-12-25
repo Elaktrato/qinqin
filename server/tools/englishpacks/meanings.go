@@ -189,19 +189,27 @@ func capSenses(senses [][]string, pages []int, st *meaningStats) [][]string {
 	if pages == nil {
 		return senses[:maxSenses]
 	}
-	var firsts []int // the first meaning of each later page that the cut drops
+	// every later page's first meaning is kept (a quarter of the cap at most), the other meanings fill the rest in
+	// their order, and the kept meanings stay in their order
+	protect := map[int]bool{}
 	seen := map[int]bool{}
 	for i, p := range pages {
 		if !seen[p] {
 			seen[p] = true
-			if i >= maxSenses && p > 0 && len(firsts) < maxSenses/4 {
-				firsts = append(firsts, i)
+			if p > 0 && len(protect) < maxSenses/4 {
+				protect[i] = true
 			}
 		}
 	}
-	keep := slices.Clip(senses[:maxSenses-len(firsts)])
-	for _, i := range firsts {
-		keep = append(keep, senses[i])
+	room := maxSenses - len(protect)
+	keep := make([][]string, 0, maxSenses)
+	for i, s := range senses {
+		if protect[i] {
+			keep = append(keep, s)
+		} else if room > 0 {
+			keep = append(keep, s)
+			room--
+		}
 	}
 	return keep
 }
