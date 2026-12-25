@@ -23,8 +23,8 @@ type examPaperTypeBody struct {
 }
 
 // examPackBody is one installed exam pack as GET /api/exam-packs serves it: its credits, level, the full and the
-// short exam's minutes, how it is scored ("jlpt", "hsk" or "topik") and its paper. Minutes 0 and no types: a stored file this
-// server cannot read.
+// short exam's minutes, how it is scored ("jlpt", "hsk", "cefr" or "topik") and its paper. Minutes 0 and no types: a
+// stored file this server cannot read.
 type examPackBody struct {
 	PackID       string              `json:"packId"`
 	Name         string              `json:"name"`

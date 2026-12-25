@@ -1,0 +1,8 @@
+de.json, en.json, es.json, ja.json, ko.json, lt.json, ms.json, pt.json, ru.json and zh.json (the data of the
+similar-words drill and the entry page's Similar words section: per language groups of words with a similar meaning,
+their glosses, a note on when to use which and example sentences) are chosen and written for qinqin by the project and
+released under the Creative Commons Attribution-ShareAlike 4.0 International licence (CC BY-SA 4.0): credit "qinqin
+contributors, CC BY-SA 4.0 — https://github.com/Elaktrato/qinqin". The full legal code is
+plugins/data/ja-lemma/LICENSE. The rest of the code is under the GNU AGPL v3.0 or later (the repository's LICENSE and
+LICENSING.md). The files copy no dictionary or textbook. They were reviewed by agents acting as native-speaker
+teachers, not yet by a person (REVIEW.md).

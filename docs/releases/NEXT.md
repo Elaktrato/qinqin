@@ -15,6 +15,28 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **Printable study sheets.** Export on a deck page or in the card browser now also offers **Print or save as PDF**:
+  a word list (with the meanings or the words left blank to test yourself on paper) or, for Chinese and Japanese, a
+  writing sheet with each character's stroke order and practice boxes to trace and fill. The Android app prints
+  through Android's print screen (also for the practice exam report), so it needs the new app version; an older app
+  warns on its first screen that the server uses a feature it lacks.
+- **Your year in review.** Progress → **Your 2026 in review** looks back at a calendar year: days studied, time,
+  reviews, new cards, words known and the longest streak, a chart of time, reviews, new cards, reading or points by
+  day, week or month (tap a column to read it), your weekly rhythm, every day of the year shaded, when in the day you
+  study, how you answered, your hardest words, records and most read books. It fits a few weeks of data too.
+- **Listen first in the Reader.** The new eye button beside **Read aloud** reads a chapter to you with the text
+  blurred, then you show the text when you are ready, so any book or graded story becomes listening practice. Graded
+  readers in Chinese and German now end each chapter with three questions about it, in the text's language with an
+  English translation on tap, checked on your device without an AI key (more languages to follow).
+- **Similar words.** Words with a similar meaning that are easy to mix up, side by side: 知道 · 认识, 知る · 分かる,
+  wissen · kennen, ser · estar, say · tell and about a hundred more pairs in Chinese, Japanese, German (explained in
+  Croatian too), Spanish, Portuguese, Russian, Korean, English, Lithuanian and Malay. A new Practice drill asks which
+  word fits a sentence and then shows when to use which; pairs you get wrong come back sooner. A word's page shows its
+  comparison under Similar words. It needs no cards.
+- **Italian as a study language (first step).** An Italian workspace reads its texts word by word, and a lookup of an
+  elided word reads each piece: *l'uomo* gives *l'* (the) and *uomo* (man), *dell'acqua* gives *dell'* and *acqua*,
+  with the typographic apostrophe (l’uomo) too, while *po'* stays one word. The Italian dictionaries follow as data
+  packs.
 - **English dictionary packs.** English can be installed as a study language with about 90,000 words: British spelling
   and Received Pronunciation IPA, American words and spellings labelled ("American spelling · in Britain: colour")
   with the American IPA beside the British one, English definitions, German and Croatian meanings, and a form index
@@ -23,7 +45,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **English word frequency and example sentences.** The pack `en-frequency` (from FrequencyWords, CC BY-SA 4.0) ranks
   English words for the new-card order and the Top 500/1000/2000 starter decks, which leave out words of North
   America only; Tatoeba's English sentences with German or Croatian translations (CC BY 2.0 FR) come as
-  `en-sentences-tatoeba-de` and `en-sentences-tatoeba-hr`.
+  `en-sentences-tatoeba-de` and `en-sentences-tatoeba-hr`. About 3,400 entries of frequent words (some 3,160 words) that
+  Wiktionary gives no Croatian translation for get Croatian meanings written by an AI and checked once by teacher agents (`en-hr-ai`, labelled
+  AI-written).
 - **Word families on the entry page.** German, Russian, Spanish and Portuguese words show the words made from the
   same root (*Fahrer*: *fahren*, *Fahrt*, *Abfahrt*, *Fahrzeug*...), the most frequent first, each with its meaning
   and a link, so one word helps you learn several. The links come from English Wiktionary (CC BY-SA 4.0). Run
@@ -405,6 +429,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   text to put in order (HSK 5). The report scores each section out of 100 with an estimated pass at 60%. Exams are
   written in simplified characters and shown in traditional to learners who read traditional. Written for qinqin and
   checked by a reviewer who solved them blind; not yet reviewed by a native speaker.
+- **German practice exams.** German workspaces get Practice → Practice exams, starting with A1 and A2 (`de-exam-a1`, `de-exam-a2`): words
+  and grammar for the gap, a short text with numbered gaps, short messages, notices to match to people's situations
+  and a longer text, three choices marked a, b, c. The report scores vocabulary, grammar and reading out of 100 each
+  with an estimated pass at 60%, and links the grammar lessons to repeat in the German grammar pack you have
+  (English or Croatian). Written for qinqin and checked by AI reviewers; not connected with any exam provider and not
+  yet reviewed by a native speaker.
 - **Word Salad, Cloze and Tones for one-character Chinese words.** 是, 我 and the other words written with one character
   (the course's first units) now get Word Salad, Tone and Cloze cards in Study all, with example sentences from the new
   bundled pack `zh-sentences-tatoeba-chars` (Tatoeba sentences of `zh-sentences-tatoeba` filed under 1,390 characters).

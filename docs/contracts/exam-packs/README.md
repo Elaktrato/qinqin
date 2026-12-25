@@ -1,15 +1,16 @@
 # Exam packs
 
 Practice exams for one level of one language (#659): `ja-exam-n1` to `ja-exam-n5` hold questions at about JLPT N1 to N5, `zh-exam-hsk1` to
-`zh-exam-hsk6` questions at about HSK 1 to 6 (the new HSK, in force from July 2026), `ko-exam-topik1` questions in the
+`zh-exam-hsk6` questions at about HSK 1 to 6 (the new HSK, in force from July 2026), `de-exam-a1` and `de-exam-a2` German questions at
+about CEFR A1 and A2 (the kinds of tasks of common German exams, scored `cefr`), `ko-exam-topik1` questions in the
 style of the reading part of TOPIK I (levels 1 and 2). An exam pack
 is a collection of questions, each tagged with its section, its question type and, optionally, the dictionary word
 or grammar lesson it tests, and the paper the level's exam follows. A practice exam draws its questions from the
 collection at random, type by type, as many as the paper asks; a reading text and its questions are one item, so
 they are always drawn together and shown on one screen. There is no listening part.
 
-Nothing in a pack is taken from a JLPT, HSK or TOPIK paper, a preparation book or other published material
-(`plugins/data/ja-exam-n1/AUTHORING.md`, `plugins/data/ja-exam-n2/AUTHORING.md`, `plugins/data/ja-exam-n3/AUTHORING.md`, `plugins/data/ja-exam-n4/AUTHORING.md`, `plugins/data/ja-exam-n5/AUTHORING.md`, `plugins/data/zh-exam-hsk1/AUTHORING.md` to `plugins/data/zh-exam-hsk6/AUTHORING.md`, `plugins/data/ko-exam-topik1/AUTHORING.md`).
+Nothing in a pack is taken from a JLPT, HSK, TOPIK or other exam paper, a preparation book or other published material
+(`plugins/data/ja-exam-n1/AUTHORING.md`, `plugins/data/ja-exam-n2/AUTHORING.md`, `plugins/data/ja-exam-n3/AUTHORING.md`, `plugins/data/ja-exam-n4/AUTHORING.md`, `plugins/data/ja-exam-n5/AUTHORING.md`, `plugins/data/zh-exam-hsk1/AUTHORING.md` to `plugins/data/zh-exam-hsk6/AUTHORING.md`, `plugins/data/de-exam-a1/AUTHORING.md`, `plugins/data/de-exam-a2/AUTHORING.md`, `plugins/data/ko-exam-topik1/AUTHORING.md`).
 
 ## Authored files and the build
 
@@ -59,6 +60,13 @@ The HSK types (sections `reading` and `writing`):
 | `paragraph-order` | `reading` | a bank with questions | none needed: the bank holds the parts of a text out of order; question 1 asks which part comes first, question 2 which comes second, … |
 | `write-character` | `writing` | one question | the sentence with one gap holding the pinyin of the character to write, `（yě）` |
 
+A CEFR paper (German) uses the vocabulary, grammar and reading types above (`context`, `grammar-form`, `text-grammar`,
+`short-text`, `medium-text`, …) and:
+
+| Type | Section | Item | Stem |
+|---|---|---|---|
+| `match-texts` | `reading` | a bank with questions | each question's stem is a person's situation; the bank holds short notices or ads, one of which fits it |
+
 The TOPIK types (section `reading`; a TOPIK paper may also use `short-text`, `medium-text`, `long-text`, `info-search`
 and `cloze`):
 
@@ -75,7 +83,8 @@ and `cloze`):
 
 A gap is `（` and `）` with only spaces (ASCII or U+3000) between them. An underline is two underscores on each side
 of text holding no underscore. A blank is exactly `＿＿＿` (three U+FF3F) or `＿★＿`. A pinyin gap is `（` and `）`
-around pinyin only: Latin letters, tone-marked vowels, `ü` and spaces.
+around pinyin only: Latin letters, tone-marked vowels, `ü` and spaces. A gap is written so in every language; a client
+draws it as printed in a Japanese, Chinese or Korean stem and as a blank line in another (German).
 
 ## Items
 
@@ -125,7 +134,7 @@ A text item (`label` only when the passage holds several texts, each with its ow
 - A single question has no `passage` or `questions`; a text item has none of the single-question fields (`stem`,
   `choices`, `answer`, `order`, `explanation`, `tests`) at its top. Its questions have the single-question fields
   without `section` and `type`. A text item has 1 to 10 questions and 1 to 4 texts (`compare-texts` at least 2).
-- A bank item (`match-reply`, `word-bank`, `paragraph-order`) has a `bank` of 3 to 7 distinct options and 1 to 10
+- A bank item (`match-reply`, `word-bank`, `paragraph-order`, `match-texts`) has a `bank` of 3 to 7 distinct options and 1 to 10
   questions, no more than the bank's options, and nothing else of a text item (no `passage`). Its questions have no
   `choices`: `answer` is the index of a bank option, and no two questions of the item share one, as on the paper (each
   option used once at most, the rest are distractors).
@@ -213,7 +222,9 @@ The exam a level follows:
 ```
 
 - `level`: 1 to 8 of `a-z` and `0-9`, the prefix of every id (`n1`, `hsk3`).
-- `scoring` (optional): `jlpt` (the default), `hsk` or `topik`, how a report scores the exam ("Scores"). Only an absent
+- `scoring` (optional): `jlpt` (the default), `hsk`, `cefr` or `topik`, how a report scores the exam ("Scores") and
+  how its choices are marked (1–4 on a `jlpt` paper, A–G on an `hsk` one, a–g on a `cefr` one, ①–④ on a `topik`
+  one). Only an absent
   `scoring` or `choices` means the default; an empty, zero or null one is refused, and so is a member in another letter
   case.
 - `choices` (optional): 3 or 4 (the default), the choices of every choice question but `sentence-order`.
@@ -222,7 +233,8 @@ The exam a level follows:
 - `minutes` (1 to 300) is the full exam's time, `shortMinutes` the short exam's, no longer.
 - `types`: known types, each once, in exam order (the paper's own order, but each section's types together and the
   sections in the order vocab, grammar, reading, writing); an `hsk` paper has only reading and writing types, a `jlpt`
-  paper no writing types, a `topik` paper only reading types; `items` (1 to 100) is how many items a full exam draws of the type,
+  or `cefr` paper no writing types, a `topik` paper only reading types; `items` (1 to 100) is how many items a full
+  exam draws of the type,
   `short` (0 to `items`) how many a short exam draws; `instruction` is the line printed above the type, in the
   pack's language (required) and optionally others.
 
@@ -235,7 +247,7 @@ What the build writes and the server imports (type `exam`, format `exam-json`, o
  "items": […]}
 ```
 
-An HSK pack's paper also writes `scoring` and `choices`:
+A pack whose paper is not scored as the JLPT (HSK, CEFR) also writes `scoring` and `choices`:
 
 ```json
 {"version": 1, "language": "zh", "level": "hsk3",
@@ -249,7 +261,7 @@ above holds, unknown members included (also a null member or one spelled in anot
 ## Routes
 
 - `GET /api/exam-packs?language=` (public): the installed exam packs of a language, by pack id, each with its credits,
-  `hash`, `level`, `minutes`, `shortMinutes`, `scoring` (`jlpt`, `hsk` or `topik`) and `types` (the paper's types in exam order: `type`, `section`, `items`,
+  `hash`, `level`, `minutes`, `shortMinutes`, `scoring` (`jlpt`, `hsk`, `cefr` or `topik`) and `types` (the paper's types in exam order: `type`, `section`, `items`,
   `short`, `instruction`, and `available`, the items the pack holds of the type).
 - `GET /api/exam-packs/{id}` (signed in): the same pack and its `items` as exam.json writes them, answers and
   explanations included. 404 for an unknown pack.
@@ -281,7 +293,7 @@ A handed-in exam is one `exam` study event (`events/README.md`), through the out
  "answers": {"n1-context-0001": 2}}
 ```
 
-An HSK exam writes `"scoring": "hsk"` after `level`, a TOPIK exam `"scoring": "topik"` (absent means `jlpt`). `mode` is `full`, `short` or `part`; a
+An HSK, CEFR or TOPIK exam writes its `"scoring"` (`hsk`, `cefr`, `topik`) after `level` (absent means `jlpt`). `mode` is `full`, `short` or `part`; a
 part names its `part` (a section) after `mode`. `items` copies each drawn item
 (a single question as one question with no `texts`), so a report reads the same after the pack changes. The copied
 questions keep their explanation in English and the interface language only. The payload stays at or under 60 KiB
@@ -315,6 +327,11 @@ exam passes at 60% of the sections' total (the real HSK 1–4 pass at 60% of the
 the new HSK 5 and 6 publish no pass mark, so they use the same 60%). A
 part alone is out of 100 and on track at 60. Listening and the free writing tasks are not part of practice exams, so
 the score is an estimate.
+
+`cefr` scoring, as on common CEFR exams (Goethe, telc, ÖSD), where each part is out of 100 and passes at 60: each
+section taken (vocabulary, grammar, reading) is right ÷ questions × 100, rounded, and the exam passes at 60% of the
+sections' total; a part alone is out of 100 and on track at 60. Listening, writing and speaking are not part of
+practice exams, so the score is an estimate.
 
 `topik` scoring: as on the TOPIK, whose level comes from the total score of a paper, the exam is read as the level its
 score reaches. Practice exams take reading alone, right ÷ questions × 100, rounded, every question alike (the real

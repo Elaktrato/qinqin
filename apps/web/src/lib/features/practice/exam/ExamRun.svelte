@@ -27,7 +27,7 @@
 	import ExamBank from './ExamBank.svelte';
 	import ExamQuestionGrid from './ExamQuestionGrid.svelte';
 	import { questionsOf } from './exam';
-	import { choiceMark, instructionOf, markStyle, sectionLabel, typeLabel } from './labels';
+	import { choiceMark, choiceStyle, instructionOf, sectionLabel, typeLabel } from './labels';
 	import { SECTIONS } from './pack';
 	import { clockText, screensOf, secondsLeft, type RunningExam } from './running';
 
@@ -57,7 +57,7 @@
 	const screen = $derived(screens[Math.min(index, screens.length - 1)]);
 	const current = $derived(Array.from({ length: screen.count }, (_, i) => screen.first + i));
 	const hasText = $derived(screen.item.texts.length > 0 || screen.item.bank !== undefined);
-	const marks = $derived(markStyle(exam.scoring));
+	const marks = $derived(choiceStyle(exam.scoring));
 	const answered = $derived(all.filter(({ q }) => Object.hasOwn(exam.answers, q.id)).length);
 	const open = $derived(all.length - answered);
 	const flaggedCount = $derived(all.filter(({ q }) => exam.flagged.includes(q.id)).length);

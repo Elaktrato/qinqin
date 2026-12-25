@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { examPayload, parseExamEvent, type ExamRecord } from './exam';
-import { choiceMark, levelLabel, markStyle } from './labels';
+import { choiceMark, levelLabel, choiceStyle } from './labels';
 import { parseItem, parsePackInfo, type ExamItem } from './pack';
 import { scoreExam, topikMarks, wholeExam } from './report';
 
@@ -102,8 +102,8 @@ describe('TOPIK packs and events', () => {
 
 	it('names the papers and marks choices with circled numbers', () => {
 		expect([levelLabel('topik1'), levelLabel('topik2')]).toEqual(['TOPIK I', 'TOPIK II']);
-		expect(markStyle('topik')).toBe('circled');
-		expect([0, 3].map((i) => choiceMark(i, markStyle('topik')))).toEqual(['①', '④']);
-		expect(choiceMark(1, markStyle('jlpt'))).toBe('2');
+		expect(choiceStyle('topik')).toBe('circled');
+		expect([0, 3].map((i) => choiceMark(i, choiceStyle('topik')))).toEqual(['①', '④']);
+		expect(choiceMark(1, choiceStyle('jlpt'))).toBe('2');
 	});
 });

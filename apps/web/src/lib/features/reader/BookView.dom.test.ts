@@ -436,7 +436,8 @@ describe('BookView rail (#102)', () => {
 				glosses: [
 					{ word: '世界', reading: 'shìjiè', meaning: 'world' },
 					{ word: '火车', reading: 'huǒchē', meaning: 'train' }
-				]
+				],
+				questions: [[], []]
 			}
 		] as never);
 		render(BookView, { props: { id: 1, chapter: 0 }, context: ctx.context });

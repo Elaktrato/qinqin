@@ -209,10 +209,36 @@ word in a window of 12 code points, every prefix deinflected by the `ko-lemma` t
   parts skipped; on a tie the longer first part. A word the parts do not cover (`beinahe`: `Bein` + `ahe`) stays
   unmatched. A lookup answers the part under its offset; segmentation (`/api/segment`) gives each part as a token.
 - **Bounds**: as for any window above; the probes of a word are one window. Segmentation prefetches whole words
-  only; a compound's parts are read when a word matches nothing whole.
+  only (and the pieces of an elided word, "Elided words"); a compound's parts are read when a word matches nothing
+  whole.
 - **No compounds** (#735, #741): in a language whose profile reads no compounds (`languages/profiles.json`
   `compounds: false`, Portuguese) only a whole match counts, so only the whole word is probed (as written, in lower
   case, capitalised, each with its deinflections): no work goes to its prefixes.
+
+## Elided words
+
+A language whose profile has **`elision`** (`languages/profiles.json`; Italian) writes a word cut short before a vowel
+with an apostrophe joined to the next word (*l'uomo*, *dell'acqua*, *c'è*, *un'amica*) or ends a word with one (*po'*,
+*di'*). The dictionaries write such a word with its apostrophe, as its own headword (*l'*, *dell'*, *po'*:
+`server/internal/lookup/words.go`, `elidedParts`).
+
+- **The word**: in word mode an apostrophe — `'` (U+0027) or `’` (U+2019) — right after a letter belongs to the
+  word (`WordSpan`, the web's `wordSpan` in `lookupWindow.ts`): *l'uomo* and *po'* are one word each,
+  *l''uomo* ends after the first apostrophe, and a leading apostrophe (*'ndrangheta*) is not part of it. In every other
+  language an apostrophe ends the word, as before. A lookup at such an apostrophe answers the piece it ends (the web
+  sends the word with the offset of the letter before it). The modifier letter apostrophe `ʼ` (U+02BC) is a letter, part of
+  a word in every language, and is not read as an apostrophe here.
+- **Probes** write a typographic apostrophe as `'`: *l’uomo* finds *l'* (the offline lookup does the same), and so
+  do the form index keys (*di’* is keyed *di'*).
+- **A whole match first**: the word is looked up whole, as any word (*aujourd'hui*, *po'*).
+- **The pieces**: a word no entry matches whole is cut after each apostrophe followed by a letter, the apostrophe
+  kept with the piece before it (*l'* | *uomo*, *dell'* | *acqua*, *qu'* | *aujourd'* | *hui*). From the first piece
+  on, the longest run of pieces that an entry matches whole is a part (*qu'* + *aujourd'hui*); a piece that starts no
+  matching run is skipped (no part: *xyzzy'acqua* gives only *acqua*). A run that ends the word in an apostrophe is
+  also tried without it, so a closing quotation mark is dropped (*'parola'* finds *parola*). A word of more than
+  **6** pieces is read whole only. A lookup answers the part under its offset; segmentation (`/api/segment`) gives
+  each part as a token. Its prefetch reads each single piece (and a last one without its apostrophe) with the word;
+  a run of several pieces (*aujourd'hui* of *qu'aujourd'hui*) is read when the lookup asks for it.
 
 ## Separable verbs
 

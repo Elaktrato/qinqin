@@ -39,7 +39,8 @@
 //      server/internal/starter/sets, the counters table under server/internal/counters/table, the look-alike sets
 //      under apps/web/src/lib/features/practice/lookAlikes/data, the grammar drills' data under
 //      apps/web/src/lib/features/practice/grammarData, the sound pairs under
-//      apps/web/src/lib/features/practice/soundPairs and the JLPT word lists
+//      apps/web/src/lib/features/practice/soundPairs, the similar words under
+//      apps/web/src/lib/features/practice/similarWords and the JLPT word lists
 //      under scripts/jlpt-words) state license "CC-BY-SA-4.0" (Starter lists also carry
 //      the credit) and have a NOTICE beside them; there is no CC0 exception (LICENSING.md).
 //   j. every font pack under plugins/data (type font; #234's Latin reading faces)
@@ -136,6 +137,8 @@ export const PROJECT_PACKS = [
 	'zh-exam-hsk4',
 	'zh-exam-hsk5',
 	'zh-exam-hsk6',
+	'de-exam-a1',
+	'de-exam-a2',
 	'ko-exam-topik1',
 	'ru-course',
 	'de-course',
@@ -265,6 +268,8 @@ const EMBEDDED_PROJECT_DATA = [
 	['apps/web/src/lib/features/practice/grammarData', true],
 	// The sound-pair drill's contrasts and word sets, bundled in the web app.
 	['apps/web/src/lib/features/practice/soundPairs', true],
+	// The similar-words drill's groups, glosses, notes and examples, bundled in the web app.
+	['apps/web/src/lib/features/practice/similarWords', true],
 	// The estimated JLPT word list's project lists (#219): TSV files, so only their NOTICE is checked.
 	['scripts/jlpt-words', false]
 ];
@@ -664,6 +669,7 @@ export const ENGLISH_PACKS = {
 	'dewiktionary-en-de': { kind: 'meanings', gloss: 'de', licence: 'CC BY-SA 4.0' },
 	'enwiktionary-en-hr': { kind: 'meanings', gloss: 'hr', licence: 'CC BY-SA 4.0' },
 	'en-frequency': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'en-hr-ai': { kind: 'meanings', gloss: 'hr', licence: 'CC BY-SA 4.0' },
 	'en-sentences-tatoeba-de': { kind: 'sentences', gloss: 'de', licence: 'CC BY 2.0 FR' },
 	'en-sentences-tatoeba-hr': { kind: 'sentences', gloss: 'hr', licence: 'CC BY 2.0 FR' }
 };

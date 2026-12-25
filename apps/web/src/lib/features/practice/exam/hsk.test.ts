@@ -258,7 +258,7 @@ describe('HSK labels', () => {
 	it('names the level and marks choices with letters', () => {
 		expect(levelLabel('hsk3')).toBe('HSK 3');
 		expect(levelLabel('n1')).toBe('N1');
-		expect([choiceMark(0, 'letters'), choiceMark(2, 'letters'), choiceMark(2, 'digits')]).toEqual(['A', 'C', '3']);
+		expect([choiceMark(0, 'upper'), choiceMark(2, 'upper'), choiceMark(2, 'digits')]).toEqual(['A', 'C', '3']);
 	});
 });
 

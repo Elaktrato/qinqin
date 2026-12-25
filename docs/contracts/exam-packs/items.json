@@ -1936,6 +1936,122 @@
    }
   },
   {
+   "name": "match-texts bank item (German notices, three-choice paper)",
+   "valid": true,
+   "level": "a1",
+   "choices": 3,
+   "item": {
+    "id": "a1-match-texts-0001",
+    "section": "reading",
+    "type": "match-texts",
+    "bank": [
+     "Schwimmbad\nSamstag und Sonntag 9–18 Uhr",
+     "Yogakurs\nMontag, 19 Uhr",
+     "Fahrrad zu verkaufen, 50 Euro",
+     "Bäckerei Krause\nSonntag geschlossen"
+    ],
+    "questions": [
+     {
+      "id": "a1-match-texts-0001-1",
+      "stem": "Sie möchten am Samstag schwimmen.",
+      "answer": 0,
+      "explanation": {
+       "en": "Why.",
+       "hr": "Zašto."
+      }
+     },
+     {
+      "id": "a1-match-texts-0001-2",
+      "stem": "Sie suchen ein Fahrrad.",
+      "answer": 2,
+      "explanation": {
+       "en": "Why.",
+       "hr": "Zašto."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "match-texts with two situations on one notice",
+   "valid": false,
+   "level": "a1",
+   "choices": 3,
+   "item": {
+    "id": "a1-match-texts-0001",
+    "section": "reading",
+    "type": "match-texts",
+    "bank": [
+     "Schwimmbad\nSamstag und Sonntag 9–18 Uhr",
+     "Yogakurs\nMontag, 19 Uhr",
+     "Fahrrad zu verkaufen, 50 Euro",
+     "Bäckerei Krause\nSonntag geschlossen"
+    ],
+    "questions": [
+     {
+      "id": "a1-match-texts-0001-1",
+      "stem": "Sie möchten am Samstag schwimmen.",
+      "answer": 0,
+      "explanation": {
+       "en": "Why.",
+       "hr": "Zašto."
+      }
+     },
+     {
+      "id": "a1-match-texts-0001-2",
+      "stem": "Sie suchen ein Fahrrad.",
+      "answer": 0,
+      "explanation": {
+       "en": "Why.",
+       "hr": "Zašto."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "match-texts question with its own choices",
+   "valid": false,
+   "level": "a1",
+   "choices": 3,
+   "item": {
+    "id": "a1-match-texts-0001",
+    "section": "reading",
+    "type": "match-texts",
+    "bank": [
+     "Schwimmbad\nSamstag und Sonntag 9–18 Uhr",
+     "Yogakurs\nMontag, 19 Uhr",
+     "Fahrrad zu verkaufen, 50 Euro",
+     "Bäckerei Krause\nSonntag geschlossen"
+    ],
+    "questions": [
+     {
+      "id": "a1-match-texts-0001-1",
+      "stem": "Sie möchten am Samstag schwimmen.",
+      "answer": 0,
+      "explanation": {
+       "en": "Why.",
+       "hr": "Zašto."
+      },
+      "choices": [
+       "a",
+       "b",
+       "c"
+      ]
+     },
+     {
+      "id": "a1-match-texts-0001-2",
+      "stem": "Sie suchen ein Fahrrad.",
+      "answer": 2,
+      "explanation": {
+       "en": "Why.",
+       "hr": "Zašto."
+      }
+     }
+    ]
+   }
+  },
+  {
    "name": "word-bank with a gap per stem",
    "valid": true,
    "level": "hsk3",

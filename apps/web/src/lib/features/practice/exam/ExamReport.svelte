@@ -32,12 +32,13 @@
 	import type { ExamNote, ExamRecord } from './exam';
 	import ExamPassage from './ExamPassage.svelte';
 	import ExamStem from './ExamStem.svelte';
-	import { choiceMark, examTitle, markStyle, sectionLabel, typeLabel } from './labels';
+	import { choiceMark, choiceStyle, examTitle, sectionLabel, typeLabel } from './labels';
 	import {
 		byType,
 		COMBINED_MAX,
 		explanationOf,
 		HSK_PART_MAX,
+		lessonLinks,
 		missedGrammar,
 		missedQuestions,
 		missedWords,
@@ -76,7 +77,7 @@
 	const wrong = $derived(missedQuestions(record));
 	const words = $derived(missedWords(record));
 	const grammar = $derived(missedGrammar(record));
-	const marks = $derived(markStyle(record.scoring));
+	const marks = $derived(choiceStyle(record.scoring));
 	const mark = (i: number) => choiceMark(i, marks);
 	// The line under a missed question: what was chosen or written, and the answer.
 	function missedSub(m: Missed): string {
@@ -126,24 +127,16 @@
 					})
 	);
 
-	// Grammar lesson titles, from the installed grammar packs (the lesson id until they load or when it is gone).
-	let titles = $state.raw<ReadonlyMap<string, string>>(new Map());
+	// Grammar lessons, from the installed grammar packs: titled, and in another installed pack of the language when the
+	// named one is missing (the lesson id until they load or when it is gone).
+	let lessonOf = $state.raw(lessonLinks([]));
 	$effect(() => {
 		if (grammar.length === 0) return;
 		listGrammar(lang).then(
-			(packs) =>
-				(titles = new Map(
-					packs.flatMap((p) =>
-						(p.lessons ?? []).map((l) => [`${p.packId}:${l.id}`, l.title] as [string, string])
-					)
-				)),
+			(packs) => (lessonOf = lessonLinks(packs)),
 			() => {}
 		);
 	});
-	const lessonOf = (ref: string) => {
-		const at = ref.indexOf(':');
-		return { pack: ref.slice(0, at), lesson: ref.slice(at + 1) };
-	};
 
 	// The words, resolved to dictionary entries so they can be added as cards.
 	let entries = $state.raw<(ExamWordEntry | null)[] | null>(null);
@@ -216,7 +209,7 @@
 			const answer = await writeTutorNote(
 				lang,
 				record.level,
-				tutorFacts(record, (ref) => titles.get(ref) ?? lessonOf(ref).lesson),
+				tutorFacts(record, (ref) => lessonOf(ref).title ?? lessonOf(ref).lesson),
 				getLanguage()
 			);
 			const kept = await onnote({
@@ -265,11 +258,13 @@
 			? t('practice.exam.report.estimateTopik')
 			: s.scoring === 'hsk'
 				? t('practice.exam.report.estimateHsk')
-				: s.partOnly
-					? t('practice.exam.report.estimatePart')
-					: s.combined
-						? t('practice.exam.report.estimateCombined')
-						: t('practice.exam.report.estimate')}
+				: s.scoring === 'cefr'
+					? t('practice.exam.report.estimateCefr')
+					: s.partOnly
+						? t('practice.exam.report.estimatePart')
+						: s.combined
+							? t('practice.exam.report.estimateCombined')
+							: t('practice.exam.report.estimate')}
 	</p>
 
 	<Section title={t('practice.exam.report.byPart')}>
@@ -433,7 +428,7 @@
 					{@const ref = lessonOf(g.lesson)}
 					<li>
 						<PointRow
-							pattern={titles.get(g.lesson) ?? ref.lesson}
+							pattern={ref.title ?? ref.lesson}
 							{lang}
 							note={t('practice.exam.report.grammarMissed', { count: g.missed })}
 							href={grammarHref({ view: 'lesson', pack: ref.pack, lesson: ref.lesson })}

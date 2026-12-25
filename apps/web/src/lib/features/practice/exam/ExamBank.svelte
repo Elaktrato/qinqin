@@ -4,9 +4,9 @@
 	import { t } from '#lib/i18n/index.ts';
 	import { Panel } from '#lib/ui/index.ts';
 	import ExamStem from './ExamStem.svelte';
-	import { choiceMark, type MarkStyle } from './labels';
+	import { choiceMark, type ChoiceStyle } from './labels';
 
-	let { bank, lang, marks }: { bank: readonly string[]; lang: string; marks: MarkStyle } = $props();
+	let { bank, lang, marks }: { bank: readonly string[]; lang: string; marks: ChoiceStyle } = $props();
 </script>
 
 <Panel raised class="exam-bank">

@@ -34,6 +34,7 @@ const TYPE_KEYS: Readonly<Record<string, MessageKey>> = {
 	'passage-sentences': 'practice.exam.type.passageSentences',
 	cloze: 'practice.exam.type.cloze',
 	'paragraph-order': 'practice.exam.type.paragraphOrder',
+	'match-texts': 'practice.exam.type.matchTexts',
 	'write-character': 'practice.exam.type.writeCharacter',
 	topic: 'practice.exam.type.topic',
 	blank: 'practice.exam.type.blank',
@@ -59,14 +60,17 @@ export const levelLabel = (level: string): string =>
 /** TOPIK names its two papers with Roman numerals. */
 const ROMAN = ['', 'I', 'II'];
 
-/** How a paper marks its choices: 1–4 as on the JLPT, A–G as on the HSK (a bank has up to 7 options), ①–④ as on the TOPIK. */
-export type MarkStyle = 'digits' | 'letters' | 'circled';
+/** How a paper marks its choices: 1–4 as on the JLPT, A–G as on the HSK, a–g as on German CEFR exams, ①–④ as on the TOPIK. */
+export type ChoiceStyle = 'digits' | 'upper' | 'lower' | 'circled';
 
-export const markStyle = (scoring: Scoring): MarkStyle =>
-	scoring === 'hsk' ? 'letters' : scoring === 'topik' ? 'circled' : 'digits';
+/** choiceStyle: the choice marks of a paper scored so. */
+export const choiceStyle = (scoring: Scoring): ChoiceStyle =>
+	scoring === 'hsk' ? 'upper' : scoring === 'cefr' ? 'lower' : scoring === 'topik' ? 'circled' : 'digits';
 
-export function choiceMark(i: number, style: MarkStyle): string {
-	if (style === 'letters') return String.fromCharCode(65 + i);
+/** The mark of choice (or bank option) i, from 0 (a bank has up to 7 options). */
+export function choiceMark(i: number, style: ChoiceStyle): string {
+	if (style === 'upper') return String.fromCharCode(65 + i);
+	if (style === 'lower') return String.fromCharCode(97 + i);
 	// ① is U+2460; the circled numbers run on to ⑳.
 	if (style === 'circled' && i < 20) return String.fromCharCode(0x2460 + i);
 	return String(i + 1);
