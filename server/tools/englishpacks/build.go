@@ -82,22 +82,13 @@ func keeper(freq map[string]int, listed map[string]bool) func(string, kEntry) bo
 	}
 }
 
-// wantedLines counts a page's German and Croatian translation lines.
-func wantedLines(e kEntry) int {
-	n := 0
-	for _, t := range e.Translations {
-		if wantedCode(t.Code) {
-			n++
-		}
+// givenName reports whether a name page's first meaning is a given name (Harry: "A male given name"), not a surname.
+func givenName(e kEntry) bool {
+	if len(e.Senses) == 0 {
+		return false
 	}
-	for _, s := range e.Senses {
-		for _, t := range s.Translations {
-			if wantedCode(t.Code) {
-				n++
-			}
-		}
-	}
-	return n
+	s := e.Senses[0]
+	return slices.Contains(s.Tags, "given-name") || strings.Contains(strings.ToLower(glossOf(s)), "given name")
 }
 
 // hasWanted reports whether a page's translation tables have a German or Croatian line.

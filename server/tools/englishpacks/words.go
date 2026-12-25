@@ -79,12 +79,12 @@ type lexicon struct {
 	alts   []altPage
 	pages  []formPage // form pages (went: go), resolved into rows of the lemmas they name
 	st     wordStats
-	// names weighs the personal names by lower-case spelling (their senses and German and Croatian translation
-	// lines), kept or not: en-frequency gives them the list's count of a form they outweigh (john, harry).
-	names map[string]int
+	// names are the lower-case spellings of first names, kept or not: en-frequency gives their count to a word
+	// spelled so only when it has a few German and Croatian lines (john, harry, but tom, will).
+	names map[string]bool
 }
 
-func newLexicon() *lexicon { return &lexicon{byKey: map[string]*lemma{}, names: map[string]int{}} }
+func newLexicon() *lexicon { return &lexicon{byKey: map[string]*lemma{}, names: map[string]bool{}} }
 
 func wpKey(word, pos string) string { return word + "|" + pos }
 
@@ -385,8 +385,8 @@ func wholeIPA(ipa string) bool {
 
 // add reads one English Wiktionary page: a form page, a spelling page or (when keep says so) an entry.
 func (lx *lexicon) add(e kEntry, keep func(word string, e kEntry) bool) {
-	if e.Pos == "name" && personalName(e) {
-		lx.names[strings.ToLower(e.Word)] += len(e.Senses) + wantedLines(e)
+	if e.Pos == "name" && givenName(e) {
+		lx.names[strings.ToLower(e.Word)] = true
 	}
 	pos := packkit.PosName(e.Pos)
 	if sp, extra, ok := spellingTarget(e); ok {
