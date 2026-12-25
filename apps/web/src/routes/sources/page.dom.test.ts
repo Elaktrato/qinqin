@@ -23,6 +23,7 @@ let components: () => Response;
 let originPacks: () => Response;
 let pitchPacks: () => Response;
 let familyPacks: () => Response;
+let sayingPacks: () => Response;
 let lemmaPacks: () => Response;
 let strokes: () => Response;
 let imagePacks: () => Response;
@@ -77,6 +78,7 @@ beforeEach(() => {
 	originPacks = () => json([]);
 	pitchPacks = () => json([]);
 	familyPacks = () => json([]);
+	sayingPacks = () => json([]);
 	lemmaPacks = () =>
 		json([
 			{
@@ -130,6 +132,7 @@ beforeEach(() => {
 			if (path === '/api/origin-packs') return originPacks();
 			if (path === '/api/pitch-packs') return pitchPacks();
 			if (path === '/api/family-packs') return familyPacks();
+			if (path === '/api/saying-packs') return sayingPacks();
 			if (path === '/api/lemma-packs') return lemmaPacks();
 			if (path === '/api/stroke-packs') return strokes();
 			if (path === '/api/image-packs') return imagePacks();
@@ -356,6 +359,46 @@ describe('sources page: word families', () => {
 		await screen.findByRole('heading', { name: 'Frequency lists' });
 		await new Promise((r) => setTimeout(r, 0));
 		expect(screen.queryByRole('heading', { name: 'Word families' })).toBeNull();
+	});
+});
+
+describe('sources page: sayings and idioms', () => {
+	const zh = {
+		packId: 'zh-sayings',
+		name: 'Chinese sayings and idioms (Wiktionary)',
+		version: '2026-12-25',
+		language: 'zh',
+		license: 'CC BY-SA 4.0',
+		attribution: 'English Wiktionary contributors, extracted by wiktextract via kaikki.org',
+		notice: 'Chengyu and proverbs with their meanings.'
+	};
+
+	it("lists the pack with its licence and the pack's notice", async () => {
+		sayingPacks = () => json([zh]);
+		render(Page);
+		const heading = await screen.findByRole('heading', { name: 'Sayings and idioms' });
+		const section = heading.closest('section')!;
+		await waitFor(() =>
+			expect(within(section).getAllByText('Chinese sayings and idioms (Wiktionary)').length).toBeGreaterThan(0)
+		);
+		expect(within(section).getByText('CC BY-SA 4.0')).toBeTruthy();
+		expect(within(section).getByText('Chengyu and proverbs with their meanings.')).toBeTruthy();
+	});
+
+	it('shows an error line with a retry on failure', async () => {
+		sayingPacks = () => json({ error: 'x', message: 'down' }, 500);
+		render(Page);
+		const heading = await screen.findByRole('heading', { name: 'Sayings and idioms' });
+		const section = heading.closest('section')!;
+		await waitFor(() => expect(within(section).getByRole('alert')).toBeTruthy());
+		expect(within(section).getByRole('button', { name: 'Retry' })).toBeTruthy();
+	});
+
+	it('is hidden when no saying pack is installed', async () => {
+		render(Page);
+		await screen.findByRole('heading', { name: 'Frequency lists' });
+		await new Promise((r) => setTimeout(r, 0));
+		expect(screen.queryByRole('heading', { name: 'Sayings and idioms' })).toBeNull();
 	});
 });
 

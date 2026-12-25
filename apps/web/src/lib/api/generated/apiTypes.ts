@@ -861,6 +861,7 @@ export interface ApiAnswers {
 	'POST /api/entries/{id}/mnemonic': MnemonicAnswer;
 	'GET /api/entries/{id}/origin': OriginAnswer;
 	'GET /api/entries/{id}/pitch': PitchAnswer;
+	'GET /api/entries/{id}/sayings': EntrySayingsAnswer;
 	'POST /api/entries/{id}/sentences': Sentence;
 	'DELETE /api/entries/{id}/sentences/{sentenceId}': void;
 	'PUT /api/entries/{id}/sentences/{sentenceId}/translation': Sentence;
@@ -1279,6 +1280,8 @@ export interface ApiAnswers {
 		warnings: Warning[];
 	};
 	'POST /api/safety/warnings/{id}/seen': void;
+	'GET /api/saying-packs': SayingPackBody[];
+	'GET /api/sayings': SayingsPage;
 	'GET /api/schemes': Scheme[];
 	'GET /api/schemes/{id}/entries': EntryBase[];
 	'GET /api/search': SearchHit[];
@@ -3670,6 +3673,10 @@ export interface EntryResponse {
 	grammar: WordLesson[];
 }
 
+export interface EntrySayingsAnswer {
+	sayings: SayingBody[];
+}
+
 export interface EventBatch {
 	events: StudyEvent[];
 }
@@ -5823,6 +5830,60 @@ export interface S3Settings {
 export interface SafetyTarget {
 	kind: string;
 	id: number;
+}
+
+export interface SayingBody {
+	id: string;
+	text: string;
+	variants: string[];
+	reading: string;
+	kind: string;
+	literal: string;
+	meanings: string[];
+	examples: SayingsExample[];
+	origin: string;
+	rude: boolean;
+	entryId: number | null;
+	characters: SayingChar[];
+	source: SayingSource;
+}
+
+export interface SayingChar {
+	char: string;
+	entryId: number | null;
+	gloss: string;
+}
+
+export interface SayingKind {
+	kind: string;
+	count: number;
+}
+
+export interface SayingPackBody {
+	packId: string;
+	name: string;
+	version: string;
+	language: string;
+	license: string;
+	attribution: string;
+	notice: string;
+}
+
+export interface SayingSource {
+	packId: string;
+	name: string;
+	license: string;
+}
+
+export interface SayingsExample {
+	text: string;
+	translation?: string;
+}
+
+export interface SayingsPage {
+	total: number;
+	kinds: SayingKind[];
+	sayings: SayingBody[];
 }
 
 export interface Scheme {

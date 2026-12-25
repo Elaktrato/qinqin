@@ -71,6 +71,7 @@
 	import EntryFamilies from './EntryFamilies.svelte';
 	import EntrySimilar from './EntrySimilar.svelte';
 	import { sameLanguage } from '#lib/workspace/dictionaryPrefs.ts';
+	import EntrySayings from './EntrySayings.svelte';
 	import KoreanFacts from './KoreanFacts.svelte';
 	import KoreanSections from './KoreanSections.svelte';
 	import EntryGrammar from './EntryGrammar.svelte';
@@ -544,6 +545,7 @@
 						practice={practiceOn &&
 							sameLanguage(entry.language, session.workspaces.current?.language ?? '')}
 					/>
+					{#key entry.id}<EntrySayings entryId={entry.id} language={entry.language} />{/key}
 					{#if grammarOn && entry.grammar && entry.grammar.length > 0}<EntryGrammar
 							lessons={entry.grammar}
 							language={entry.language}

@@ -19,6 +19,7 @@ plugins/data/cedict
 plugins/data/de-families
 plugins/data/de-frequency
 plugins/data/de-hr-ai
+plugins/data/de-sayings
 plugins/data/de-sentences-tatoeba-en
 plugins/data/de-sentences-tatoeba-hr
 plugins/data/dewiktionary-en-de
@@ -30,6 +31,7 @@ plugins/data/dewiktionary-lt-de
 plugins/data/dewiktionary-pt-de
 plugins/data/dewiktionary-ru-de
 plugins/data/en-forms
+plugins/data/en-sayings
 plugins/data/en-words
 plugins/data/enwiktionary-de-en
 plugins/data/enwiktionary-en-en
@@ -46,6 +48,7 @@ plugins/data/es-families
 plugins/data/es-forms
 plugins/data/es-frequency
 plugins/data/es-levels
+plugins/data/es-sayings
 plugins/data/es-sentences-tatoeba-de
 plugins/data/es-sentences-tatoeba-en
 plugins/data/es-words
@@ -60,6 +63,7 @@ plugins/data/it-sentences-tatoeba-de
 plugins/data/it-sentences-tatoeba-en
 plugins/data/it-words
 plugins/data/ja-glosses-openjlpt
+plugins/data/ja-sayings
 plugins/data/ja-sentences-openjlpt
 plugins/data/ja-sentences-tatoeba
 plugins/data/jiten-frequency
@@ -71,6 +75,7 @@ plugins/data/kanjivg-components
 plugins/data/ko-de-ai
 plugins/data/ko-frequency
 plugins/data/ko-levels
+plugins/data/ko-sayings
 plugins/data/ko-sentences-tatoeba-de
 plugins/data/ko-sentences-tatoeba-en
 plugins/data/ko-words
@@ -82,6 +87,7 @@ plugins/data/lt-en-ai
 plugins/data/lt-forms
 plugins/data/lt-forms-ai
 plugins/data/lt-frequency
+plugins/data/lt-sayings
 plugins/data/lt-sentences-tatoeba-de
 plugins/data/lt-sentences-tatoeba-en
 plugins/data/lt-words
@@ -89,6 +95,7 @@ plugins/data/lt-words-ai
 plugins/data/ms-en-ai
 plugins/data/ms-forms
 plugins/data/ms-frequency
+plugins/data/ms-sayings
 plugins/data/ms-sentences-tatoeba-en
 plugins/data/openrussian-de
 plugins/data/openrussian-en
@@ -96,6 +103,7 @@ plugins/data/pt-families
 plugins/data/pt-forms
 plugins/data/pt-frequency
 plugins/data/pt-levels
+plugins/data/pt-sayings
 plugins/data/pt-sentences-tatoeba-de
 plugins/data/pt-sentences-tatoeba-en
 plugins/data/pt-words
@@ -103,6 +111,7 @@ plugins/data/ru-families
 plugins/data/ru-forms
 plugins/data/ru-frequency
 plugins/data/ru-levels
+plugins/data/ru-sayings
 plugins/data/ru-sentences-tatoeba-de
 plugins/data/ru-sentences-tatoeba-en
 plugins/data/ru-words
@@ -110,6 +119,7 @@ plugins/data/ru-words-wiktionary
 plugins/data/unidic-pitch
 plugins/data/unihan
 plugins/data/wiktionary-pitch
+plugins/data/zh-sayings
 plugins/data/zh-sentences-tatoeba
 speech-engine/target
 plugins/upstream
