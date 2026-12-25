@@ -21,7 +21,9 @@
 // malay the Malay pack (#210, malay.go); korean the two Korean packs (#209,
 // korean.go), whose words are led to ko-words by the ko-lemma rules.
 // lithuanian the two Lithuanian packs (#206) from files the lithuanian-packs
-// workflow downloads, as russian does (lithuanian.go).
+// workflow downloads, as russian does (lithuanian.go); english the two
+// English packs (English plan) from files the english-packs workflow
+// downloads, the same way (english.go).
 package main
 
 import (
@@ -50,6 +52,7 @@ const usage = `usage (from server/):
 ` + portugueseUsage + `
 ` + spanishUsage + `
 ` + malayUsage + `
+` + englishUsage + `
 ` + lithuanianUsage + `
 ` + koreanUsage + `
 ` + charsUsage + `
@@ -67,6 +70,8 @@ func run(ctx context.Context, args []string, log io.Writer) error {
 		return runPortuguese(rest, log)
 	case "spanish":
 		return runSpanish(rest, log)
+	case "english":
+		return runEnglish(rest, log)
 	case "malay":
 		return runMalay(rest, log)
 	case "lithuanian":

@@ -5,13 +5,22 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## German practice exams: CEFR scoring and notices to match (contract 307)
+## German practice exams: CEFR scoring and notices to match (contract 308)
 
 - **`exam-packs/README.md`**: a paper's `scoring` may be **`cefr`** (vocabulary, grammar and reading, each section
   out of 100, a pass at 60% of the sections taken; no writing section; choices marked a, b, c), and an exam event
   writes it like `hsk`. The new bank type **`match-texts`** (reading: short notices or ads, and situations that each
   fit one of them). A gap `（　　）` is drawn as a blank line outside Japanese, Chinese and Korean stems.
   **`exam-packs/items.json`**: a valid `match-texts` case and two refused ones. The first such pack is `de-exam-a1`.
+
+## Starter decks skip English words of North America (contract 307)
+
+- **`frequency/starter-variety.json`** (`frequency/README.md`, "Variety"): the attr `variety` value `US` (an English word
+  or spelling of North America only) joins `BR` and `pre1990` as a variety not taught: its row takes no place in a
+  Top 500/1000/2000 deck. New case: the pack `us`.
+- A row whose best entry is of a variety not taught now takes the first other word entry written so (and read so)
+  whose variety is taught, by priority, then id, before it is skipped (in the fixture, *money*: the noun, not a US slang
+  adjective that sorts first). New case: the pack `mixed`.
 
 ## English entries: the US variety and the American IPA (contract 306)
 
