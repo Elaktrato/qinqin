@@ -150,6 +150,7 @@
 	"practice.exam.name.short": "{level} kratki ispit",
 	"practice.exam.packUnreadable": "Pitanja ovog ispita nisu se mogla pročitati. Možda administrator treba ažurirati paket.",
 	"practice.exam.print.close": "Natrag na izvješće",
+	"practice.exam.print.failed": "Zaslon za ispis se nije otvorio. Pokušaj ponovno.",
 	"practice.exam.print.foot": "Procijenjeni bodovi s probnog ispita, a ne službeni rezultat.",
 	"practice.exam.print.hint": "Ispis otvara zaslon za ispis, gdje „Spremi kao PDF” stvara datoteku.",
 	"practice.exam.print.meta": "Izvješće probnog ispita · {date}",

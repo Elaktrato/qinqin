@@ -159,6 +159,7 @@
 	"practice.exam.name.short": "{level} trumpas egzaminas",
 	"practice.exam.packUnreadable": "Nepavyko perskaityti šio egzamino klausimų. Gali reikėti, kad administratorius atnaujintų paketą.",
 	"practice.exam.print.close": "Atgal į ataskaitą",
+	"practice.exam.print.failed": "Spausdinimo langas neatsivėrė. Bandykite dar kartą.",
 	"practice.exam.print.foot": "Apytiksliai bandomojo egzamino balai, ne oficialus rezultatas.",
 	"practice.exam.print.hint": "Mygtukas „Spausdinti“ atveria spausdinimo langą, kuriame parinktimi „Išsaugoti kaip PDF“ sukursite failą.",
 	"practice.exam.print.meta": "Bandomojo egzamino ataskaita · {date}",

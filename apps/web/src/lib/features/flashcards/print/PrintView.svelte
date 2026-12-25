@@ -46,7 +46,8 @@
 	let problem = $state('');
 
 	const writingFits = $derived(writingSheetFits(language));
-	const lines = $derived(wordLines(rows));
+	const words = $derived(wordLines(rows));
+	const lines = $derived(words.lines);
 	const writing = $derived(writingFits ? writingChars(rows) : { chars: [], truncated: false });
 	const lang = $derived(studyLang(language));
 
@@ -179,6 +180,9 @@
 				{t('flashcards.print.loading', { done: strokes.size, total: writing.chars.length })}
 			</p>
 		{/if}
+		{#if kind === 'words' && words.truncated}
+			<p class="hint">{t('flashcards.print.wordsTruncated', { count: lines.length })}</p>
+		{/if}
 		{#if kind === 'writing' && writing.truncated}
 			<p class="hint">{t('flashcards.print.truncated', { count: writing.chars.length })}</p>
 		{/if}
@@ -186,10 +190,10 @@
 	</div>
 
 	<div class="sheet">
-		<header>
+		<div class="head">
 			<span class="brand">{APP_NAME}</span>
 			<span class="what">{sheetName} · {heading}</span>
-		</header>
+		</div>
 		{#if count === 0}
 			<p class="empty">{kind === 'words' ? t('flashcards.print.empty') : t('flashcards.print.noChars')}</p>
 		{:else if kind === 'words'}
@@ -268,7 +272,7 @@
 		border: 1px solid var(--hair);
 		border-radius: var(--radius-large);
 	}
-	header {
+	.head {
 		display: flex;
 		justify-content: space-between;
 		align-items: baseline;
@@ -299,10 +303,11 @@
 		:global(html.qq-print-sheet body > :not(.print-root)) {
 			display: none;
 		}
+		/* The theme sets color-scheme inline on <html>, which only !important outranks: Canvas must be the paper's. */
 		:global(html.qq-print-sheet),
 		:global(html.qq-print-sheet body) {
 			background: Canvas;
-			color-scheme: light;
+			color-scheme: light !important;
 		}
 		.print-view {
 			position: static;

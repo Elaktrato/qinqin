@@ -5,7 +5,7 @@
 	// the sheet shows, in dark text on white whatever the theme.
 	import { t } from '#lib/i18n/index.ts';
 	import { APP_NAME } from '#lib/frame/app.ts';
-	import { printPage } from '#lib/native/print.ts';
+	import { canPrint, printPage } from '#lib/native/print.ts';
 	import { Button } from '#lib/ui/index.ts';
 	import { practiceHref } from '../route';
 	import { reportDate } from './dates';
@@ -19,10 +19,13 @@
 		installed
 	}: { record: ExamRecord; lang: string; installed: ReadonlyMap<string, ExamQuestion> } = $props();
 
-	let cannotPrint = $state(false);
+	let problem = $state('');
 
 	async function print(): Promise<void> {
-		cannotPrint = !(await printPage(`${APP_NAME} – ${t('practice.exam.report.title')}`));
+		problem = '';
+		if (!canPrint()) problem = t('practice.exam.print.noPrint');
+		else if (!(await printPage(`${APP_NAME} – ${t('practice.exam.report.title')}`)))
+			problem = t('practice.exam.print.failed');
 	}
 </script>
 
@@ -34,7 +37,7 @@
 		</Button>
 		<Button href={practiceHref({ view: 'examReport', id: record.id })}>{t('practice.exam.print.close')}</Button>
 	</div>
-	{#if cannotPrint}<p class="problem" role="alert">{t('practice.exam.print.noPrint')}</p>{/if}
+	{#if problem}<p class="problem" role="alert">{problem}</p>{/if}
 </div>
 
 <div class="exam-print-sheet">

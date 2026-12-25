@@ -416,6 +416,7 @@
 	"flashcards.print.truncated": "{count, plural, one {List uzima prvi # znak.} few {List uzima prva # znaka.} other {List uzima prvih # znakova.}}",
 	"flashcards.print.words": "Popis riječi",
 	"flashcards.print.wordsHead": "{count, plural, one {# riječ} few {# riječi} other {# riječi}}",
+	"flashcards.print.wordsTruncated": "{count, plural, one {Popis uzima prvu # riječ.} few {Popis uzima prve # riječi.} other {Popis uzima prvih # riječi.}}",
 	"flashcards.print.writing": "List za pisanje",
 	"flashcards.publish.audience": "Tko to može vidjeti",
 	"flashcards.publish.author": "Prikazano ime autora",

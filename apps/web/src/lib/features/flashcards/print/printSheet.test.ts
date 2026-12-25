@@ -17,16 +17,25 @@ describe('wordLines', () => {
 			row(1, '学习', 'xuéxí', ['to study'], 'reverse'),
 			row(2, '你好', 'nǐ hǎo', ['hello'])
 		];
-		expect(wordLines(rows)).toEqual([
+		expect(wordLines(rows).lines).toEqual([
 			{ written: '学习', reading: 'xuéxí', meaning: 'to study; to learn; study' },
 			{ written: '你好', reading: 'nǐ hǎo', meaning: 'hello' }
 		]);
 	});
 
 	it('leaves out a row without a written form and keeps a word without a reading', () => {
-		expect(wordLines([row(1, ' ', null, ['x']), row(2, 'Haus', null, [])])).toEqual([
+		expect(wordLines([row(1, ' ', null, ['x']), row(2, 'Haus', null, [])]).lines).toEqual([
 			{ written: 'Haus', reading: null, meaning: '' }
 		]);
+	});
+});
+
+describe('wordLines cap', () => {
+	it('stops at the cap and says so', () => {
+		const rows = [row(1, '一', null, []), row(2, '二', null, []), row(3, '三', null, [])];
+		expect(wordLines(rows, 2).lines.map((l) => l.written)).toEqual(['一', '二']);
+		expect(wordLines(rows, 2).truncated).toBe(true);
+		expect(wordLines(rows, 3).truncated).toBe(false);
 	});
 });
 

@@ -2,7 +2,8 @@
 	// The writing sheet: one block per character, kept on one page: the model and the word it comes from, the stroke
 	// count and the stroke order built up one stroke per box (the new stroke in ink, the earlier ones grey), then the
 	// practice rows (the first boxes faint to trace over, the rest empty). A character without stroke data gets the
-	// font's glyph as its model and its faint boxes, and no stroke order.
+	// font's glyph as its model and its faint boxes, and no stroke order (as one whose data is still on its way, which
+	// does not say it has none yet).
 	import { t } from '#lib/i18n/index.ts';
 	import type { CharStrokes } from '#lib/writing/strokes.ts';
 	import { practiceBoxes, strokeSteps, type BoxGuide, type WritingChar } from './printSheet';
@@ -40,6 +41,7 @@
 <div class="writing">
 	{#each chars as item (item.char)}
 		{@const data = strokes.get(item.char) ?? null}
+		{@const pending = !strokes.has(item.char)}
 		<section class="char" aria-label={item.char}>
 			<div class="head">
 				<div class="model">
@@ -54,7 +56,7 @@
 						<span class="word" {lang}>{item.word}</span>
 						{#if data !== null}
 							<span class="count">{t('flashcards.print.strokes', { count: data.outlines.length })}</span>
-						{:else}
+						{:else if !pending}
 							<span class="count">{t('flashcards.print.noStrokes')}</span>
 						{/if}
 					</p>

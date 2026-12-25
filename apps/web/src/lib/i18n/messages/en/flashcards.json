@@ -427,6 +427,7 @@
 	"flashcards.print.truncated": "{count, plural, one {The sheet takes the first # character.} other {The sheet takes the first # characters.}}",
 	"flashcards.print.words": "Word list",
 	"flashcards.print.wordsHead": "{count, plural, one {# word} other {# words}}",
+	"flashcards.print.wordsTruncated": "{count, plural, one {The list takes the first # word.} other {The list takes the first # words.}}",
 	"flashcards.print.writing": "Writing sheet",
 	"flashcards.publish.audience": "Who can see it",
 	"flashcards.publish.author": "Author name shown",

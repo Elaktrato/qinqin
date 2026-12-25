@@ -427,6 +427,7 @@
 	"flashcards.print.truncated": "{count, plural, one {Lape telpa pirmas # ženklas.} few {Lape telpa pirmi # ženklai.} many {Lape telpa pirmųjų # ženklo.} other {Lape telpa pirmųjų # ženklų.}}",
 	"flashcards.print.words": "Žodžių sąrašas",
 	"flashcards.print.wordsHead": "{count, plural, one {# žodis} few {# žodžiai} many {# žodžio} other {# žodžių}}",
+	"flashcards.print.wordsTruncated": "{count, plural, one {Sąraše telpa pirmas # žodis.} few {Sąraše telpa pirmi # žodžiai.} many {Sąraše telpa pirmųjų # žodžio.} other {Sąraše telpa pirmųjų # žodžių.}}",
 	"flashcards.print.writing": "Rašymo lapas",
 	"flashcards.publish.audience": "Kas gali matyti",
 	"flashcards.publish.author": "Rodomas autoriaus vardas",

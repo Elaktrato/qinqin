@@ -150,6 +150,7 @@
 	"practice.exam.name.short": "Examen corto {level}",
 	"practice.exam.packUnreadable": "No se pudieron leer las preguntas de este examen. Puede que un administrador tenga que actualizar el paquete.",
 	"practice.exam.print.close": "Volver al informe",
+	"practice.exam.print.failed": "No se abrió la pantalla de impresión. Inténtalo de nuevo.",
 	"practice.exam.print.foot": "Puntuaciones estimadas de un examen de práctica, no un resultado oficial.",
 	"practice.exam.print.hint": "Imprimir abre la pantalla de impresión, donde «Guardar como PDF» crea el archivo.",
 	"practice.exam.print.meta": "Informe de examen de práctica · {date}",

@@ -416,6 +416,7 @@
 	"flashcards.print.truncated": "{count, plural, other {练习纸只包含前 # 个字。}}",
 	"flashcards.print.words": "单词表",
 	"flashcards.print.wordsHead": "{count, plural, other {# 个单词}}",
+	"flashcards.print.wordsTruncated": "{count, plural, other {单词表只包含前 # 个单词。}}",
 	"flashcards.print.writing": "书写练习纸",
 	"flashcards.publish.audience": "谁可以看到",
 	"flashcards.publish.author": "显示的作者名",

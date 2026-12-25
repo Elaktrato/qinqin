@@ -159,6 +159,7 @@
 	"practice.exam.name.short": "{level} 짧은 시험",
 	"practice.exam.packUnreadable": "이 시험의 문제를 읽을 수 없어요. 관리자가 팩을 업데이트해야 할 수 있어요.",
 	"practice.exam.print.close": "리포트로 돌아가기",
+	"practice.exam.print.failed": "인쇄 화면이 열리지 않았습니다. 다시 시도하세요.",
 	"practice.exam.print.foot": "모의시험의 추정 점수이며 공식 결과가 아니에요.",
 	"practice.exam.print.hint": "인쇄를 누르면 인쇄 창이 열려요. 거기서 ‘PDF로 저장’을 고르면 파일이 만들어져요.",
 	"practice.exam.print.meta": "모의시험 리포트 · {date}",

@@ -159,6 +159,7 @@
 	"practice.exam.name.short": "Peperiksaan pendek {level}",
 	"practice.exam.packUnreadable": "Soalan peperiksaan ini tidak dapat dibaca. Pentadbir mungkin perlu mengemas kini pek ini.",
 	"practice.exam.print.close": "Kembali ke laporan",
+	"practice.exam.print.failed": "Skrin cetak tidak dibuka. Cuba lagi.",
 	"practice.exam.print.foot": "Anggaran markah daripada peperiksaan latihan, bukan keputusan rasmi.",
 	"practice.exam.print.hint": "Cetak membuka skrin cetak, dan \"Simpan sebagai PDF\" di situ menghasilkan fail.",
 	"practice.exam.print.meta": "Laporan peperiksaan latihan · {date}",

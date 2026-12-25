@@ -27,6 +27,9 @@ export const BOXES_PER_ROW = 12;
 /** The most characters one writing sheet takes (each fetches its stroke data). */
 export const MAX_WRITING_CHARS = 300;
 
+/** The most lines one word list takes. */
+export const MAX_WORD_LINES = 2000;
+
 /** The most meanings a word list line shows. */
 const MAX_MEANINGS = 3;
 
@@ -37,9 +40,9 @@ export function writingSheetFits(language: string): boolean {
 
 /**
  * wordLines: one line per word, in the rows' order: a word's several cards (word, reverse, writing…) are one line,
- * the first row's. A row without a written form is left out.
+ * the first row's. A row without a written form is left out. At most `max`; `truncated` says whether some were left out.
  */
-export function wordLines(rows: readonly BrowseRow[]): WordLine[] {
+export function wordLines(rows: readonly BrowseRow[], max = MAX_WORD_LINES): { lines: WordLine[]; truncated: boolean } {
 	const seen = new Set<string>();
 	const out: WordLine[] = [];
 	for (const row of rows) {
@@ -48,9 +51,10 @@ export function wordLines(rows: readonly BrowseRow[]): WordLine[] {
 		const key = `${row.card.entryId}|${written}`;
 		if (seen.has(key)) continue;
 		seen.add(key);
+		if (out.length === max) return { lines: out, truncated: true };
 		out.push({ written, reading: row.reading, meaning: row.glosses.slice(0, MAX_MEANINGS).join('; ') });
 	}
-	return out;
+	return { lines: out, truncated: false };
 }
 
 const WRITABLE = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;

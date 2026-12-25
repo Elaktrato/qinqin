@@ -159,6 +159,7 @@
 	"practice.exam.name.short": "{level} ミニ試験",
 	"practice.exam.packUnreadable": "この試験の問題を読み込めませんでした。管理者によるパックの更新が必要かもしれません。",
 	"practice.exam.print.close": "レポートに戻る",
+	"practice.exam.print.failed": "印刷画面が開きませんでした。もう一度お試しください。",
 	"practice.exam.print.foot": "模擬試験による推定得点です。公式の結果ではありません。",
 	"practice.exam.print.hint": "「印刷」で印刷画面が開きます。「PDFとして保存」を選ぶとファイルになります。",
 	"practice.exam.print.meta": "模擬試験レポート · {date}",

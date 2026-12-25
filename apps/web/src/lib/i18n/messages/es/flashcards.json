@@ -416,6 +416,7 @@
 	"flashcards.print.truncated": "{count, plural, one {La hoja toma el primer carácter.} many {La hoja toma los primeros # caracteres.} other {La hoja toma los primeros # caracteres.}}",
 	"flashcards.print.words": "Lista de palabras",
 	"flashcards.print.wordsHead": "{count, plural, one {# palabra} many {# palabras} other {# palabras}}",
+	"flashcards.print.wordsTruncated": "{count, plural, one {La lista toma la primera palabra.} many {La lista toma las primeras # palabras.} other {La lista toma las primeras # palabras.}}",
 	"flashcards.print.writing": "Hoja de escritura",
 	"flashcards.publish.audience": "Quién puede verlo",
 	"flashcards.publish.author": "Nombre que se muestra",

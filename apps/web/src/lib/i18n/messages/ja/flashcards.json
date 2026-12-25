@@ -427,6 +427,7 @@
 	"flashcards.print.truncated": "{count, plural, other {シートには最初の#字が入ります。}}",
 	"flashcards.print.words": "単語リスト",
 	"flashcards.print.wordsHead": "{count, plural, other {#語}}",
+	"flashcards.print.wordsTruncated": "{count, plural, other {リストには最初の#語が入ります。}}",
 	"flashcards.print.writing": "書き取りシート",
 	"flashcards.publish.audience": "公開範囲",
 	"flashcards.publish.author": "表示する作成者名",

@@ -427,6 +427,7 @@
 	"flashcards.print.truncated": "{count, plural, other {Helaian ini mengambil # aksara pertama.}}",
 	"flashcards.print.words": "Senarai perkataan",
 	"flashcards.print.wordsHead": "{count, plural, other {# perkataan}}",
+	"flashcards.print.wordsTruncated": "{count, plural, other {Senarai ini mengambil # perkataan pertama.}}",
 	"flashcards.print.writing": "Helaian menulis",
 	"flashcards.publish.audience": "Siapa yang boleh melihatnya",
 	"flashcards.publish.author": "Nama pengarang yang ditunjukkan",

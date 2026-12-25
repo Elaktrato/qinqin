@@ -159,6 +159,7 @@
 	"practice.exam.name.short": "{level} kurze Prüfung",
 	"practice.exam.packUnreadable": "Die Fragen dieser Prüfung konnten nicht gelesen werden. Eventuell muss ein Admin das Paket aktualisieren.",
 	"practice.exam.print.close": "Zurück zum Bericht",
+	"practice.exam.print.failed": "Das Druckfenster hat sich nicht geöffnet. Versuch es noch einmal.",
 	"practice.exam.print.foot": "Geschätzte Punkte aus einer Übungsprüfung, kein offizielles Ergebnis.",
 	"practice.exam.print.hint": "Drucken öffnet das Druckfenster, wo „Als PDF speichern“ die Datei erstellt.",
 	"practice.exam.print.meta": "Bericht einer Übungsprüfung · {date}",
