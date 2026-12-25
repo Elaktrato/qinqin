@@ -349,6 +349,20 @@ describe('ConversationView', () => {
 		expect(screen.queryByRole('link', { name: 'Open Settings → AI' })).toBeNull();
 	});
 
+	it('while the AI is not known yet (null) shows no Begin, composer or speaking button, so none flashes', async () => {
+		vi.mocked(getConversation).mockResolvedValue(talked);
+		show({ aiAvailable: null });
+		expect(await screen.findByRole('button', { name: 'Save as journal entry' })).toBeTruthy();
+		expect(screen.queryByRole('textbox')).toBeNull();
+		expect(screen.queryByRole('button', { name: 'Let the partner begin' })).toBeNull();
+		expect(document.querySelector('.speak')).toBeNull();
+		cleanup();
+		vi.mocked(getConversation).mockResolvedValue(empty);
+		show({ aiAvailable: null });
+		expect(await screen.findByRole('button', { name: 'Save as journal entry' })).toBeTruthy();
+		expect(screen.queryByRole('button', { name: 'Let the partner begin' })).toBeNull();
+	});
+
 	it('saves the conversation as an entry and opens it', async () => {
 		vi.mocked(getConversation).mockResolvedValue(talked);
 		vi.mocked(saveConversation).mockResolvedValue({

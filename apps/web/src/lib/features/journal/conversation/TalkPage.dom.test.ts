@@ -64,6 +64,28 @@ describe('TalkPage', () => {
 		await waitFor(() => expect(goto).toHaveBeenCalledWith('/journal/talk/c2'));
 	});
 
+	it('without AI (gate off) lists the conversations started before, with no start form', async () => {
+		vi.mocked(listConversations).mockResolvedValue([
+			{
+				id: 'c1',
+				topic: '周末',
+				level: 'beginner',
+				messageCount: 3,
+				createdAt: '',
+				updatedAt: '2026-11-24T08:00:00Z'
+			}
+		]);
+		render(TalkPage, {
+			props: { workspaceId: 3, gate: { ...gate, enabled: false, off: true }, studyLang: 'zh-Hans' },
+			context: ctx.context
+		});
+		expect((await screen.findByRole('link', { name: /周末/ })).getAttribute('href')).toBe('/journal/talk/c1');
+		expect(screen.queryByRole('form')).toBeNull();
+		expect(screen.queryByRole('textbox')).toBeNull();
+		expect(screen.queryByRole('button', { name: 'Start' })).toBeNull();
+		expect(screen.queryByRole('radio')).toBeNull();
+	});
+
 	it('keeps a level the learner picked before the list loaded', async () => {
 		let resolve!: (l: never[]) => void;
 		vi.mocked(listConversations).mockImplementation(() => new Promise((r) => (resolve = r as never)));

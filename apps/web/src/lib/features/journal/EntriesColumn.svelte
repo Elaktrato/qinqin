@@ -1,9 +1,10 @@
 <script lang="ts">
 	// The journal's entries column (#103; #362 JournalList board): Ideas for today (on the phone only: it opens the
 	// ideas sheet; from 45rem on the ideas are the margin beside this column, so a second way there only repeated
-	// them), Write today's entry (the view's primary on the list), Talk it through and From a photo of a page, then
-	// the entries as dated rows (DateMark, the title, the status from the stored review and the length), the count
-	// line and the settings. The list is the cached per-workspace store.
+	// them), Write today's entry (the view's primary on the list), Talk it through (with AI, or while there are
+	// conversations from before) and From a photo of a page, then the entries as dated rows (DateMark, the title, the
+	// status from the stored review and the length), the count line and the settings. The list is the cached
+	// per-workspace store.
 	import { t } from '#lib/i18n/index.ts';
 	import { studyLang } from '#lib/i18n/lang.ts';
 	import { onMount } from 'svelte';
@@ -17,6 +18,8 @@
 	import type { JournalEntry } from './types';
 	import { useSession } from '#lib/context/context.ts';
 	import { aiReady } from '#lib/features/aiReady.svelte.ts';
+	import { aiOn } from '#lib/features/index.ts';
+	import { listConversations } from './conversation/conversations';
 	const session = useSession();
 
 	let {
@@ -41,6 +44,25 @@
 	$effect(() => {
 		void store.load();
 	});
+
+	// Without an AI key the conversations started before stay reachable: Talk lists them. Asked only once the status
+	// says no AI (with AI the row shows anyway; with the switch off the Talk page is switched off).
+	let pastTalks = $state(false);
+	$effect(() => {
+		if (!aiOn(session.features.list) || !session.ai.unavailable) return;
+		const ws = workspaceId;
+		let live = true;
+		listConversations(ws).then(
+			(found) => {
+				if (live) pastTalks = found.length > 0;
+			},
+			() => undefined
+		);
+		return () => {
+			live = false;
+		};
+	});
+	const talkRow = $derived(aiReady(session) || (aiOn(session.features.list) && pastTalks));
 
 	// A saved photo draft is only offered while its photo still exists.
 	async function checkDraft(): Promise<void> {
@@ -77,8 +99,9 @@
 	</div>
 
 	<ul class="ways">
-		<!-- Talking it through is the AI partner's: offered only with AI (the switch on and a key). -->
-		{#if aiReady(session)}
+		<!-- Talking it through is the AI partner's: offered with AI (the switch on and a key), and without a key while
+		     conversations started before are there to read. -->
+		{#if talkRow}
 			<li>
 				<Row label={t('journal.list.talk')} href={journalHref({ view: 'talk' })}>
 					{#snippet lead()}<Icon name="community" />{/snippet}

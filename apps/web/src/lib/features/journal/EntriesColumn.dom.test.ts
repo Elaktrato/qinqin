@@ -7,6 +7,7 @@ vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
 vi.mock('./store', () => ({ listEntries: vi.fn(), getReview: vi.fn() }));
 vi.mock('./photoDraftStore', () => ({ loadDraft: vi.fn(() => null), clearDraft: vi.fn() }));
 vi.mock('./api', () => ({ photoObjectUrl: vi.fn(async () => 'blob:x') }));
+vi.mock('./conversation/conversations', () => ({ listConversations: vi.fn(async () => []) }));
 
 import EntriesColumn from './EntriesColumn.svelte';
 import { textHash } from './textHash';
@@ -15,6 +16,7 @@ import columnSource from './EntriesColumn.svelte?raw';
 
 import { listEntries, getReview } from './store';
 import { loadDraft } from './photoDraftStore';
+import { listConversations } from './conversation/conversations';
 
 let ctx: TestContext = testContext();
 beforeEach(() => {
@@ -37,6 +39,7 @@ beforeEach(() => {
 	vi.mocked(listEntries).mockResolvedValue([entry('b', '2026-11-16', '週末'), entry('a', '2026-11-10', 'Dinner')]);
 	vi.mocked(getReview).mockImplementation(async (_ws, id) => (id === 'b' ? ({ entryId: 'b' } as Review) : null));
 	vi.mocked(loadDraft).mockReturnValue(null);
+	vi.mocked(listConversations).mockReset().mockResolvedValue([]);
 });
 afterEach(cleanup);
 
@@ -80,11 +83,33 @@ describe('EntriesColumn in the JournalList look (#362)', () => {
 		expect(screen.getByRole('link', { name: /From a photo of a page/ })).toBeTruthy();
 	});
 
-	it('has no Talk it through without an AI key, and no hint pointing to the settings', () => {
+	it('has no Talk it through without an AI key and no conversations, and no hint pointing to the settings', async () => {
 		setAi(ctx.session, false);
 		renderColumn();
+		await waitFor(() => expect(listConversations).toHaveBeenCalledWith(1));
 		expect(screen.queryByRole('link', { name: /Talk it through/ })).toBeNull();
 		expect(document.querySelector('a[href="/settings?tab=ai"]')).toBeNull();
+	});
+
+	it('keeps Talk it through without an AI key while conversations from before are there to read', async () => {
+		vi.mocked(listConversations).mockResolvedValue([
+			{ id: 'c1', topic: '周末', level: 'beginner', messageCount: 2, createdAt: '', updatedAt: '' }
+		]);
+		setAi(ctx.session, false);
+		renderColumn();
+		expect((await screen.findByRole('link', { name: /Talk it through/ })).getAttribute('href')).toBe(
+			'/journal/talk'
+		);
+	});
+
+	it('asks for the conversations only without AI: not with a key, not with the switch off', () => {
+		setAi(ctx.session);
+		renderColumn();
+		cleanup();
+		ctx.session.features.set({ list: [{ id: 'ai', enabled: false }], status: 'ready' });
+		setAi(ctx.session, false);
+		renderColumn();
+		expect(listConversations).not.toHaveBeenCalled();
 	});
 
 	it('the ideas link is phone-only (the margin holds the ideas from 45rem) and absent without onideas', () => {

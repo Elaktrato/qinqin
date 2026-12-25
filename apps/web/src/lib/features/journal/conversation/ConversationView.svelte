@@ -383,8 +383,9 @@
 				</Button>
 			{/if}
 
-			{#if gate.off}
-				<!-- Without an AI key the conversation stays readable and can be saved; nothing more is sent. -->
+			{#if aiAvailable !== true}
+				<!-- Without an AI key the conversation stays readable and can be saved; nothing more is sent. While the
+				     AI is not known yet (null) Begin, the composer and SpeakReply stay out, so none of them flashes. -->
 			{:else if messages.length === 0}
 				<Button
 					variant="primary"

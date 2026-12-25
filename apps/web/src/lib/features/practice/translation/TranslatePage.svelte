@@ -194,8 +194,10 @@
 </script>
 
 <PageHead title={t('practice.translation.pageTitle')} back={practiceHref({ view: 'list' })} />
-<!-- Without AI (no key, or the switch off) nothing new can be checked: only the exercises made before show. -->
-{#if aiAvailable === true}<section aria-labelledby="tr-source">
+<!-- Without an AI key (PracticePage opens this page then only with the AI switch on) nothing new can be checked:
+     only the exercises made before show. -->
+{#if aiAvailable === true}
+	<section aria-labelledby="tr-source">
 		<h2 id="tr-source" class="visually-hidden">{t('practice.translation.chooseSource')}</h2>
 		<InlineChoice
 			label={t('practice.translation.from')}
@@ -242,7 +244,8 @@
 				/>
 			</div>
 		{/if}
-	</section>{/if}
+	</section>
+{/if}
 
 {#if picked && aiAvailable === true}
 	<form class="answer" onsubmit={send} aria-labelledby="tr-picked">

@@ -21,7 +21,7 @@
 	import { journalHref, parseJournalRoute } from './route';
 	import type { Capabilities } from './types';
 	import { useSession } from '#lib/context/context.ts';
-	import { AI_ID, aiOn } from '#lib/features/index.ts';
+	import { AI_ID } from '#lib/features/index.ts';
 	import { aiReady } from '#lib/features/aiReady.svelte.ts';
 	import FeatureGate from '#lib/features/FeatureGate.svelte';
 	const session = useSession();
@@ -36,15 +36,14 @@
 	let capError = $state(false);
 
 	const aiAvailable = $derived(capabilities ? capabilities.ai.available : capError ? false : null);
-	// Without AI (the switch off or no AI key, aiReady): no ideas, no Talk and no AI photo reading.
+	// Without AI (the switch off or no AI key, aiReady): no ideas, no new conversation and no AI photo reading; the
+	// conversations started before stay open to read (Talk lists them).
 	const ai = $derived(aiReady(session));
 	const ideasGate = $derived(aiButtonGate({ available: aiAvailable, chars: 1, forReview: false, off: !ai }));
 
-	// Talk needs AI: with the switch on but no AI key (FeatureGate covers the switch) the address goes to the list.
-	$effect(() => {
-		if (route.view === 'talk' && aiOn(session.features.list) && session.ai.unavailable)
-			void goto(journalHref({ view: 'list' }), { replaceState: true });
-	});
+	// A conversation partner only when the AI is ready: without it (aiReady) a conversation is read, never continued;
+	// null (the capabilities loading) leaves the composer out too, so it never shows for a moment.
+	const talkAvailable = $derived(ai ? aiAvailable : false);
 
 	let seq = 0;
 	$effect(() => {
@@ -154,7 +153,7 @@
 					workspaceId={workspace.id}
 					id={route.id}
 					studyLang={studyLang(workspace.language) ?? workspace.language}
-					aiAvailable={aiAvailable && ai}
+					aiAvailable={talkAvailable}
 				/>
 			{/key}
 		</FeatureGate>
