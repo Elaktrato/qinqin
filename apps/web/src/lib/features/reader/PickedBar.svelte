@@ -40,8 +40,14 @@
 		keep();
 		const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(keep) : null;
 		observer?.observe(bar);
+		// The phone's toolbars come and go, the screen turns: the space from the bar down changes with them.
+		const visual = window.visualViewport;
+		window.addEventListener('resize', keep);
+		visual?.addEventListener('resize', keep);
 		return () => {
 			observer?.disconnect();
+			window.removeEventListener('resize', keep);
+			visual?.removeEventListener('resize', keep);
 			root.style.removeProperty('--lookup-sheet-space');
 		};
 	});
@@ -55,9 +61,9 @@
 	}
 
 	// A highlight made: the bar has done its job. One that could not be made (still loading, too long) says why.
-	function highlight(marks: HighlightActions): void {
-		marks.pick(marks.color);
-		if (marks.notice) notice = marks.notice;
+	async function highlight(marks: HighlightActions): Promise<void> {
+		const made = await marks.pick(marks.color);
+		if (made === false) notice = marks.notice;
 		else lookup.dismissPicked(false);
 	}
 
@@ -78,7 +84,7 @@
 				id: 'highlight',
 				label: t('reader.picked.highlight'),
 				icon: 'highlight',
-				onclick: () => highlight(marks)
+				onclick: () => void highlight(marks)
 			});
 			const readAloud = marks.readAloud;
 			if (readAloud)

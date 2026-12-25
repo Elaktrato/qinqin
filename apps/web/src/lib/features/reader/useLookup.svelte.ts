@@ -250,6 +250,8 @@ export class LookupController implements PopupHost {
 		const onUp = (e: PointerEvent) => {
 			const sample = this.#sample(e);
 			if (sample.type === 'touch' || sample.type === 'pen') this.#lastTouchUp = sample.at;
+			// The selection may go only after the release (Android): the bar's moment counts from here too.
+			if (e.target instanceof Element && e.target.closest('[data-picked-bar]')) this.#pickedPressAt = sample.at;
 			const point = this.#tap.up(sample);
 			const behind = this.#onBackdrop;
 			this.#onBackdrop = false;
@@ -602,8 +604,8 @@ export class LookupController implements PopupHost {
 	}
 
 	#showHover(shown: HoverShown): void {
-		// A sticky selection stack is never replaced by a hover result.
-		if (this.info?.mode === 'selection') return;
+		// A sticky selection stack, or the selection bar, is never replaced by a hover result.
+		if (this.info?.mode === 'selection' || this.picked) return;
 		const range = this.#rangeOf(shown.span);
 		if (!range) return this.#hover.close();
 		this.#highlight(range);

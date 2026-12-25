@@ -122,7 +122,7 @@ export class ReaderHighlights {
 			get notice() {
 				return notice();
 			},
-			pick: (color) => void this.highlightSelection(this.actionTarget(), color, false),
+			pick: (color) => this.highlightSelection(this.actionTarget(), color, false),
 			note: () => void this.highlightSelection(this.actionTarget(), this.lastColor, true),
 			readAloud: () => r.aloud.readSelectionAloud()
 		};
@@ -288,28 +288,29 @@ export class ReaderHighlights {
 	 * highlightSelection highlights a selection in `color`; with `withNote`
 	 * it also opens the editor on the note. A selection over an existing
 	 * highlight recolours it when it is the same span, otherwise opens it.
+	 * False when it refused (nothing selected, too long, the list not loaded: the notice says why).
 	 */
 	highlightSelection = async (
 		span: ParagraphSpan | null,
 		color: HighlightColor,
 		withNote: boolean
-	): Promise<void> => {
+	): Promise<boolean> => {
 		const content = this.#r.content;
-		if (!content) return;
+		if (!content) return false;
 		const highlights = this.list;
 		if (!highlights.ready) {
 			this.tell(this.failed ? highlights.loadError : t('reader.book.highlightsLoading'));
-			return;
+			return false;
 		}
 		const runs = span ? this.#r.paragraphs[span.p] : undefined;
 		const plan = planHighlight(span, runs ? paragraphString(runs) : null, content.n, color, highlights.items);
 		if (plan.kind === 'none') {
 			this.tell(t('reader.book.selectFirst'));
-			return;
+			return false;
 		}
 		if (plan.kind === 'tooLong') {
 			this.tell(tooLongNotice());
-			return;
+			return false;
 		}
 		// The new colour shows on the text, not under the selection.
 		window.getSelection()?.removeAllRanges();
@@ -321,7 +322,7 @@ export class ReaderHighlights {
 					if (ok) this.tell(plan.clamped ? clampNotice() : t('reader.highlights.updated'));
 					else this.tell(highlights.error);
 				});
-				return;
+				return true;
 			}
 			this.tell(plan.exact ? '' : overlapNotice());
 			this.#r.lookup.close();
@@ -329,7 +330,7 @@ export class ReaderHighlights {
 				focusNote: withNote,
 				notice: plan.exact ? '' : overlapNotice()
 			});
-			return;
+			return true;
 		}
 		this.rememberColor(color);
 		this.tell(plan.clamped ? clampNotice() : '');
@@ -352,6 +353,7 @@ export class ReaderHighlights {
 		if (!result.ok) await this.addRefused(result, waitingKey, withNote);
 		else if (!withNote)
 			this.tell(plan.clamped ? clampNotice() : t('reader.highlights.added', { text: snippetAt(body.text, 30) }));
+		return true;
 	};
 
 	editFromText = (hid: number, mark: HTMLElement): void => {
