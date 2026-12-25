@@ -773,8 +773,8 @@ passer	A2	verbs
 laisser	A2	verbs
 essayer	A2	verbs
 réussir	A2	verbs
-se souvenir	A2	travel
-souvenir	A2	verbs
+se souvenir	A2	verbs
+souvenir	A2	travel
 rappeler	A2	verbs
 oublier	A2	verbs
 changer	A2	verbs
@@ -1509,6 +1509,74 @@ belge	A2	introductions
 suisse	A2	introductions
 canadien	A2	introductions
 portugais	A2	introductions
+vue	A2	nouns-basic
+ferme	A2	nature
+pratique	A2	adjectives
+achat	A2	shopping
+queue	A2	shopping
+parfum	A2	shopping
+chèque	A2	shopping
+facture	A2	shopping
+distributeur	A2	shopping
+réception	A2	travel
+à l'étranger	A2	travel
+studio	A2	house
+poêle	A2	house
+shampooing	A2	house
+peigne	A2	house
+brosse	A2	house
+nappe	A2	house
+vinaigre	A2	food
+abricot	A2	food
+concombre	A2	food
+courgette	A2	food
+poivron	A2	food
+cathédrale	A2	city
+tablette	A2	communication
+clavier	A2	communication
+imprimante	A2	communication
+tigre	A2	nature
+papillon	A2	nature
+en fait	A2	function-words
+tout à fait	A2	function-words
+pas du tout	A2	function-words
+de temps en temps	A2	function-words
+tant pis	A2	function-words
+quelque part	A2	function-words
+à peu près	A2	function-words
+pas mal	A2	function-words
+au moins	A2	function-words
+à mon avis	A2	function-words
+de plus en plus	A2	function-words
+en ce moment	A2	function-words
+en plus	A2	function-words
+à partir de	A2	function-words
+tout le temps	A2	function-words
+en avance	A2	function-words
+en train de	A2	function-words
+# B1: words whose written form the counts give to a verb (garde, prise, rencontre: garder's, prendre's, rencontrer's forms), and phrases the one-word counts cannot rank
+rencontre	B1	nouns
+garde	B1	nouns
+parti	B1	nouns
+limite	B1	nouns
+allée	B1	nouns
+prise	B1	nouns
+revenu	B1	nouns
+critique	B1	nouns
+panique	B1	nouns
+fait	B1	nouns
+point de vue	B1	phrases
+à la fois	B1	phrases
+en effet	B1	phrases
+d'ailleurs	B1	phrases
+nulle part	B1	phrases
+de nouveau	B1	phrases
+en tout cas	B1	phrases
+de toute façon	B1	phrases
+au lieu de	B1	phrases
+au fond	B1	phrases
+avoir lieu	B1	phrases
+y compris	B1	phrases
 # B2: words the subtitle counts put too low (genre and police shows, informal speech)
 dollar	B2	genre
 capitaine	B2	genre
