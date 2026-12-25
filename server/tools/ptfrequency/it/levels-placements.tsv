@@ -28,7 +28,7 @@ gli	A1	pronouns
 ne	A1	pronouns
 me	A1	pronouns
 te	A1	pronouns
-sé	A1	pronouns
+sé	B1	pronouns
 questo	A1	demonstratives
 quello	A1	demonstratives
 per piacere	A1	greetings
@@ -43,7 +43,7 @@ buonasera	A1	greetings
 buonanotte	A1	greetings
 salve	A1	greetings
 arrivederci	A1	greetings
-addio	A1	greetings
+addio	B1	greetings
 grazie	A1	greetings
 prego	A1	greetings
 scusa	A1	greetings
@@ -88,7 +88,7 @@ come	A1	function-words
 quando	A1	function-words
 dove	A1	function-words
 anche	A1	function-words
-neanche	A1	function-words
+neanche	A2	function-words
 molto	A1	function-words
 più	A1	function-words
 meno	A1	function-words
@@ -100,7 +100,7 @@ già	A1	function-words
 ancora	A1	function-words
 tutto	A1	function-words
 niente	A1	function-words
-nulla	A1	function-words
+nulla	A2	function-words
 qualcosa	A1	function-words
 qualcuno	A1	function-words
 nessuno	A1	function-words
@@ -246,7 +246,7 @@ fidanzato	A1	family
 fidanzata	A1	family
 bambino	A1	family
 bambina	A1	family
-bebè	A1	family
+bebè	A2	family
 uomo	A1	family
 donna	A1	family
 amico	A1	family
@@ -274,8 +274,8 @@ vivere	A1	introductions
 abitare	A1	introductions
 chiamarsi	A1	introductions
 essere	A1	introductions
-celibe	A1	introductions
-nubile	A1	introductions
+celibe	A2	introductions
+nubile	A2	introductions
 corpo	A1	body
 testa	A1	body
 faccia	A1	body
@@ -333,13 +333,12 @@ antipatico	A1	adjectives-basic
 interessante	A1	adjectives-basic
 noioso	A1	adjectives-basic
 importante	A1	adjectives-basic
-migliore	A1	adjectives-basic
+migliore	A2	adjectives-basic
 veloce	A1	adjectives-basic
 lento	A1	adjectives-basic
 grasso	A1	adjectives-basic
 magro	A1	adjectives-basic
 biondo	A1	adjectives-basic
-bruno	A1	adjectives-basic
 divertente	A1	adjectives-basic
 contento	A1	feelings
 triste	A1	feelings
@@ -482,7 +481,7 @@ medico	A1	work
 poliziotto	A1	work
 computer	A1	work
 cellulare	A1	work
-telefonino	A1	work
+telefonino	A2	work
 soldi	A1	work
 euro	A1	work
 musica	A1	leisure
@@ -553,12 +552,26 @@ correre	A1	verbs-basic
 nuotare	A1	verbs-basic
 imparare	A1	verbs-basic
 vestirsi	A1	verbs-basic
+castano	A1	adjectives-basic
+single	A1	introductions
+genitore	A1	family
+senza	A1	function-words
+stasera	A1	time
+bravo	A1	adjectives-basic
+chiamare	A1	verbs-basic
+telefonare	A1	verbs-basic
+lavare	A1	verbs-basic
+fa	A1	time
+arancia	A1	food
+cappuccino	A1	food
+cornetto	A1	food
+spaghetti	A1	food
 # A2
 vita	A2	nouns-basic
 problema	A2	nouns-basic
 parte	A2	nouns-basic
 secolo	A2	time
-epoca	A2	time
+epoca	B1	time
 mezzogiorno	A2	time
 mezzanotte	A2	time
 data	A2	time
@@ -601,7 +614,7 @@ libreria	A2	shopping
 edicola	A2	shopping
 gratis	A2	shopping
 lista	A2	shopping
-spesa	A2	shopping
+spesa	A1	shopping
 pronto soccorso	A2	health
 infermiere	A2	health
 infermiera	A2	health
@@ -636,7 +649,7 @@ curare	A2	health
 ricetta	A2	health
 tovagliolo	A2	restaurant
 mancia	A2	restaurant
-friggere	A2	restaurant
+friggere	B1	restaurant
 tagliare	A2	restaurant
 assaggiare	A2	restaurant
 ordinare	A2	restaurant
@@ -677,8 +690,8 @@ sapone	A2	house
 mobile	A2	house
 affittare	A2	house
 affitto	A2	house
-trasloco	A2	house
-traslocare	A2	house
+trasloco	B1	house
+traslocare	B1	house
 pianta	A2	house
 edificio	A2	house
 palazzo	A2	house
@@ -689,7 +702,7 @@ stirare	A2	house
 spazzatura	A2	house
 buttare	A2	house
 luce	A2	house
-riscaldamento	A2	house
+riscaldamento	B1	house
 rumore	A2	house
 legno	A2	house
 cortile	A2	house
@@ -744,12 +757,12 @@ mancare	A2	verbs
 succedere	A2	verbs
 continuare	A2	verbs
 durare	A2	verbs
-comprendere	A2	verbs
+comprendere	B1	verbs
 immaginare	A2	verbs
 sognare	A2	verbs
 desiderare	A2	verbs
 permettere	A2	verbs
-vietare	A2	verbs
+vietare	B1	verbs
 accendere	A2	verbs
 spegnere	A2	verbs
 rompere	A2	verbs
@@ -762,23 +775,22 @@ toccare	A2	verbs
 fumare	A2	verbs
 rilassarsi	A2	verbs
 pettinarsi	A2	verbs
-radersi	A2	verbs
-odorare	A2	verbs
+radersi	B1	verbs
 suonare	A2	verbs
 presentare	A2	verbs
 accompagnare	A2	verbs
-condividere	A2	verbs
+condividere	B1	verbs
 organizzare	A2	verbs
 partecipare	A2	verbs
 scoprire	A2	verbs
-valere	A2	verbs
+valere	B1	verbs
 firmare	A2	verbs
 compilare	A2	verbs
 consegnare	A2	verbs
-raccogliere	A2	verbs
+raccogliere	B1	verbs
 riempire	A2	verbs
 servire	A2	verbs
-godersi	A2	verbs
+godersi	B1	verbs
 bastare	A2	verbs
 dimenticarsi	A2	verbs
 divertirsi	A2	verbs
@@ -807,12 +819,12 @@ stesso	A2	function-words
 contro	A2	function-words
 durante	A2	function-words
 verso	A2	function-words
-né	A2	function-words
+né	B1	function-words
 mentre	A2	function-words
 però	A2	function-words
-inoltre	A2	function-words
+inoltre	B1	function-words
 qualsiasi	A2	function-words
-qualunque	A2	function-words
+qualunque	B1	function-words
 forse	A2	function-words
 magari	A2	function-words
 subito	A2	function-words
@@ -830,7 +842,7 @@ avanti	A2	function-words
 alcuno	A2	function-words
 qualche	A2	function-words
 ogni	A2	function-words
-ciascuno	A2	function-words
+ciascuno	B1	function-words
 abbastanza	A2	function-words
 troppo	A2	function-words
 soprattutto	A2	function-words
@@ -850,12 +862,12 @@ cartina	A2	travel
 turista	A2	travel
 turismo	A2	travel
 straniero	A2	travel
-frontiera	A2	travel
+frontiera	B1	travel
 confine	A2	travel
 volo	A2	travel
 volare	A2	travel
 prenotazione	A2	travel
-alloggio	A2	travel
+alloggio	B1	travel
 reception	A2	travel
 gita	A2	travel
 escursione	A2	travel
@@ -913,9 +925,9 @@ quartiere	A2	city
 zona	A2	city
 comune	A2	city
 posta	A2	city
-questura	A2	city
+questura	B2	city
 distributore	A2	city
-fermata	A2	city
+fermata	A1	city
 parcheggio	A2	city
 parcheggiare	A2	city
 traffico	A2	city
@@ -938,7 +950,7 @@ dritto	A2	city
 chilometro	A2	city
 luogo	A2	city
 posto	A2	city
-cammino	A2	city
+cammino	B2	city
 servizio	A2	city
 chiesa	A2	city
 biblioteca	A2	city
@@ -968,8 +980,8 @@ geografia	A2	school
 scienza	A2	school
 arte	A2	school
 voto	A2	school
-promuovere	A2	school
-bocciare	A2	school
+promuovere	B1	school
+bocciare	B1	school
 dizionario	A2	school
 lavagna	A2	school
 quaderno	A2	school
@@ -978,7 +990,6 @@ gomma	A2	school
 liceo	A2	school
 laurea	A2	school
 compito	A2	school
-compiti	A2	school
 esempio	A2	school
 errore	A2	school
 frase	A2	school
@@ -1024,7 +1035,7 @@ nervoso	A2	feelings
 preoccupato	A2	feelings
 tranquillo	A2	feelings
 allegro	A2	feelings
-allegria	A2	feelings
+allegria	B1	feelings
 arrabbiato	A2	feelings
 sorpresa	A2	feelings
 sorprendere	A2	feelings
@@ -1042,7 +1053,7 @@ baciare	A2	feelings
 bacio	A2	feelings
 abbraccio	A2	feelings
 abbracciare	A2	feelings
-buffo	A2	feelings
+buffo	B1	feelings
 fretta	A2	feelings
 voglia	A2	feelings
 consiglio	A2	feelings
@@ -1092,7 +1103,7 @@ seicento	A2	numbers
 settecento	A2	numbers
 ottocento	A2	numbers
 novecento	A2	numbers
-mille	A2	numbers
+mille	A1	numbers
 milione	A2	numbers
 quinto	A2	numbers
 sesto	A2	numbers
@@ -1100,7 +1111,7 @@ settimo	A2	numbers
 ottavo	A2	numbers
 nono	A2	numbers
 decimo	A2	numbers
-dozzina	A2	numbers
+dozzina	B1	numbers
 metà	A2	numbers
 paio	A2	numbers
 ultimo	A2	numbers
@@ -1123,7 +1134,7 @@ sud	A2	nature
 est	A2	nature
 ovest	A2	nature
 mondo	A2	nature
-pianeta	A2	nature
+pianeta	B1	nature
 coniglio	A2	nature
 elefante	A2	nature
 scimmia	A2	nature
@@ -1131,7 +1142,6 @@ foglia	A2	nature
 nipote	A2	family
 cognato	A2	family
 cognata	A2	family
-vicina	A2	family
 collega	A2	family
 sposo	A2	family
 sposa	A2	family
@@ -1139,16 +1149,15 @@ coppia	A2	family
 suocero	A2	family
 suocera	A2	family
 matrimonio	A2	family
-divorziare	A2	family
+divorziare	B1	family
 sposare	A2	family
-nascere	A2	family
+nascere	A1	family
 morire	A2	family
 amicizia	A2	family
 gemello	A2	family
 adolescente	A2	family
 adulto	A2	family
 anziano	A2	family
-genitori	A2	family
 trasporto	A2	transport
 bici	A2	transport
 frutti di mare	A2	food
@@ -1202,7 +1211,7 @@ hamburger	A2	food
 miele	A2	food
 toast	A2	food
 peggiore	A2	adjectives
-gradevole	A2	adjectives
+gradevole	B1	adjectives
 gentile	A2	adjectives
 intelligente	A2	adjectives
 furbo	A2	adjectives
@@ -1281,6 +1290,64 @@ europeo	A2	adjectives
 americano	A2	adjectives
 minore	A2	adjectives
 maggiore	A2	adjectives
+davvero	A2	function-words
+meglio	A2	function-words
+peggio	A2	function-words
+fino	A2	function-words
+proprio	A2	function-words
+probabilmente	A2	function-words
+solito	A2	function-words
+incontrare	A2	verbs
+diventare	A2	verbs
+iniziare	A2	verbs
+sperare	A2	verbs
+bisogno	A2	nouns-basic
+aiuto	A2	nouns-basic
+polizia	A2	nouns-basic
+verità	A2	nouns-basic
+giornata	A2	nouns-basic
+ottimo	A2	adjectives
+carino	A2	adjectives
+elegante	A2	adjectives
+piacevole	A2	adjectives
+pasto	A2	food
+pepe	A2	food
+bistecca	A2	food
+minestra	A2	food
+aranciata	A2	food
+fungo	A2	food
+pisello	A2	food
+zucchina	A2	food
+melanzana	A2	food
+cucchiaino	A2	food
+tazzina	A2	food
+frigo	A2	house
+microonde	A2	house
+lavastoviglie	A2	house
+scrivania	A2	house
+cassetto	A2	house
+tetto	A2	house
+partenza	A2	travel
+benzina	A2	travel
+benzinaio	A2	travel
+binario	A2	travel
+biglietteria	A2	travel
+pullman	A2	travel
+tram	A2	travel
+motorino	A2	travel
+traghetto	A2	travel
+tabaccheria	A2	travel
+patente	A2	travel
+documento	A2	travel
+carta d'identità	A2	travel
+mezz'ora	A2	travel
+stomaco	A2	health
+busta	A2	city
+casalinga	A2	work
+pensionato	A2	work
+pensione	A2	work
+disoccupato	A2	work
+operaio	A2	work
 
 # Kept out of every level: forms whose word is the card, in the order of it-frequency
 sono	-	verb form; the infinitive is the card (essere)
@@ -1324,7 +1391,6 @@ ascolta	-	verb form; the infinitive is the card (ascoltare)
 unica	-	feminine or plural form; the masculine singular is the card (unico)
 nuova	-	feminine or plural form; the masculine singular is the card (nuovo)
 sicura	-	feminine or plural form; the masculine singular is the card (sicuro)
-mandato	-	participle; the infinitive is the card (mandare)
 dalle	-	contraction; del, al, nel, dal, sul and the articles are the cards (da/le)
 negli	-	contraction; del, al, nel, dal, sul and the articles are the cards (gli/in)
 fu	-	verb form; the infinitive is the card (essere)
@@ -1351,7 +1417,6 @@ mentito	-	participle; the infinitive is the card (mentire)
 temo	-	verb form; the infinitive is the card (temere)
 svegliato	-	participle; the infinitive is the card (svegliare)
 scorsa	-	participle; the infinitive is the card (scorrere)
-attraverso	-	verb form; the infinitive is the card (attraversare)
 coinvolto	-	participle; the infinitive is the card (coinvolgere)
 coi	-	contraction; del, al, nel, dal, sul and the articles are the cards (con/i)
 trovata	-	participle; the infinitive is the card (trovare)
@@ -1361,12 +1426,10 @@ conta	-	verb form; the infinitive is the card (contare)
 passa	-	verb form; the infinitive is the card (passare)
 bloccato	-	participle; the infinitive is the card (bloccare)
 dia	-	feminine or plural form; the masculine singular is the card (dare/dio)
-invitato	-	participle; the infinitive is the card (invitare)
 speso	-	participle; the infinitive is the card (spendere)
 amo	-	verb form; the infinitive is the card (amare/avere)
 frega	-	verb form; the infinitive is the card (fregare)
 rovinato	-	participle; the infinitive is the card (rovinare)
-scomparsa	-	feminine or plural form; the masculine singular is the card (scomparso)
 controllato	-	participle; the infinitive is the card (controllare)
 attaccato	-	participle; the infinitive is the card (attaccare)
 tenuto	-	participle; the infinitive is the card (tenere)
@@ -1376,7 +1439,6 @@ smesso	-	participle; the infinitive is the card (smettere)
 bevuto	-	participle; the infinitive is the card (bere)
 ordinato	-	participle; the infinitive is the card (ordinare)
 distrutto	-	participle; the infinitive is the card (distruggere)
-seduta	-	feminine or plural form; the masculine singular is the card (sedere/seduto)
 stanca	-	feminine or plural form; the masculine singular is the card (stanco)
 lettere	-	plural or feminine form; the singular is the card (lettera)
 grossa	-	feminine or plural form; the masculine singular is the card (grosso)
@@ -1416,7 +1478,6 @@ pulita	-	feminine or plural form; the masculine singular is the card (pulito)
 sconfitto	-	participle; the infinitive is the card (sconfiggere)
 filmato	-	participle; the infinitive is the card (filmare)
 figa	-	feminine or plural form; the masculine singular is the card (figo)
-armata	-	feminine or plural form; the masculine singular is the card (armato)
 impazzito	-	participle; the infinitive is the card (impazzire)
 accada	-	verb form; the infinitive is the card (accadere)
 addormentato	-	participle; the infinitive is the card (addormentare)
@@ -1424,9 +1485,7 @@ raggiunto	-	participle; the infinitive is the card (raggiungere)
 sepolto	-	participle; the infinitive is the card (seppellire)
 combinato	-	participle; the infinitive is the card (combinare)
 considerato	-	participle; the infinitive is the card (considerare)
-esagerato	-	participle; the infinitive is the card (esagerare)
 sistemato	-	participle; the infinitive is the card (sistemare)
-soddisfatto	-	participle; the infinitive is the card (soddisfare)
 lanciato	-	participle; the infinitive is the card (lanciare)
 accetto	-	verb form; the infinitive is the card (accettare)
 trasferito	-	participle; the infinitive is the card (trasferire)
@@ -1436,13 +1495,11 @@ studiato	-	participle; the infinitive is the card (studiare)
 minima	-	feminine or plural form; the masculine singular is the card (minimo)
 richiesto	-	participle; the infinitive is the card (richiedere)
 servito	-	participle; the infinitive is the card (servire)
-ubriaca	-	verb form; the infinitive is the card (ubriacare)
+ubriaca	-	feminine form; ubriaco is the card
 bassa	-	feminine or plural form; the masculine singular is the card (basso)
 bruciato	-	participle; the infinitive is the card (bruciare)
 legata	-	participle; the infinitive is the card (legare)
-rovina	-	verb form; the infinitive is the card (rovinare)
 eccitato	-	participle; the infinitive is the card (eccitare)
-stupro	-	verb form; the infinitive is the card (stuprare)
 spedito	-	participle; the infinitive is the card (spedire)
 investito	-	participle; the infinitive is the card (investire)
 giunto	-	participle; the infinitive is the card (giungere)
@@ -1458,11 +1515,9 @@ cuori	-	plural or feminine form; the singular is the card (cuore)
 accetta	-	verb form; the infinitive is the card (accettare/accetto)
 svegliata	-	feminine or plural form; the masculine singular is the card (svegliare/svegliato)
 realizzato	-	participle; the infinitive is the card (realizzare)
-spinta	-	feminine or plural form; the masculine singular is the card (spingere/spinto)
 dichiarato	-	participle; the infinitive is the card (dichiarare)
 sopravvissuto	-	participle; the infinitive is the card (sopravvivere)
 basato	-	participle; the infinitive is the card (basare)
-scontato	-	participle; the infinitive is the card (scontare)
 desidero	-	verb form; the infinitive is the card (desiderare)
 rapito	-	participle; the infinitive is the card (rapire)
 concluso	-	participle; the infinitive is the card (concludere)
@@ -1474,12 +1529,9 @@ nominato	-	participle; the infinitive is the card (nominare)
 avvisato	-	participle; the infinitive is the card (avvisare)
 feci	-	verb form; the infinitive is the card (fare/farsi)
 compiuto	-	participle; the infinitive is the card (compiere)
-determinato	-	participle; the infinitive is the card (determinare)
-chiacchierata	-	participle; the infinitive is the card (chiacchierare)
 topi	-	plural or feminine form; the singular is the card (topo)
 proibito	-	participle; the infinitive is the card (proibire)
 onorato	-	participle; the infinitive is the card (onorare)
-portiera	-	plural or feminine form; the singular is the card (portiere)
 addestrato	-	participle; the infinitive is the card (addestrare)
 ammazzato	-	participle; the infinitive is the card (ammazzare)
 benedetto	-	participle; the infinitive is the card (benedire)
@@ -1493,19 +1545,15 @@ turbato	-	participle; the infinitive is the card (turbare)
 aggiornato	-	participle; the infinitive is the card (aggiornare)
 leggera	-	feminine or plural form; the masculine singular is the card (leggero)
 scaduto	-	participle; the infinitive is the card (scadere)
-distratto	-	participle; the infinitive is the card (distrarre)
 sbattuto	-	participle; the infinitive is the card (sbattere)
 spostato	-	participle; the infinitive is the card (spostare)
-giunta	-	participle; the infinitive is the card (giungere)
 invitata	-	plural or feminine form; the singular is the card (invitare/invitato)
 pagherò	-	verb form; the infinitive is the card (pagare)
 ritardato	-	participle; the infinitive is the card (ritardare)
 pianificato	-	participle; the infinitive is the card (pianificare)
 completato	-	participle; the infinitive is the card (completare)
 votato	-	participle; the infinitive is the card (votare)
-presso	-	participle; the infinitive is the card (premere)
 sviluppato	-	participle; the infinitive is the card (sviluppare)
-sconfitta	-	feminine or plural form; the masculine singular is the card (sconfiggere/sconfitto)
 positiva	-	feminine or plural form; the masculine singular is the card (positivo)
 sdraiato	-	participle; the infinitive is the card (sdraiare)
 noiosa	-	plural or feminine form; the singular is the card (noioso)
@@ -1522,9 +1570,8 @@ fissa	-	verb form; the infinitive is the card (fissare)
 congelato	-	participle; the infinitive is the card (congelare)
 scarica	-	verb form; the infinitive is the card (scaricare)
 cava	-	verb form; the infinitive is the card (cavare)
-curiosa	-	verb form; the infinitive is the card (curiosare)
+curiosa	-	feminine form; curioso is the card
 ispirato	-	participle; the infinitive is the card (ispirare)
-appassionato	-	participle; the infinitive is the card (appassionare)
 manco	-	verb form; the infinitive is the card (mancare)
 divertito	-	participle; the infinitive is the card (divertire)
 sbronzo	-	verb form; the infinitive is the card (sbronzarsi)
@@ -1539,11 +1586,8 @@ torturato	-	participle; the infinitive is the card (torturare)
 sprecato	-	participle; the infinitive is the card (sprecare)
 associato	-	participle; the infinitive is the card (associare)
 rapida	-	feminine or plural form; the masculine singular is the card (rapido)
-bagnato	-	participle; the infinitive is the card (bagnare)
+bagnato	A2	weather
 ruba	-	verb form; the infinitive is the card (rubare)
-imbarazzato	-	participle; the infinitive is the card (imbarazzare)
-esaurito	-	participle; the infinitive is the card (esaurire)
-tesi	-	verb form; the infinitive is the card (tendere/teso)
 legittima	-	feminine or plural form; the masculine singular is the card (legittimo)
 zampe	-	plural or feminine form; the singular is the card (zampa)
 ritirata	-	participle; the infinitive is the card (ritirare)
@@ -1557,8 +1601,7 @@ ritirato	-	participle; the infinitive is the card (ritirare)
 sciolto	-	participle; the infinitive is the card (sciogliere)
 sacrificato	-	participle; the infinitive is the card (sacrificare)
 rilevante	-	verb form; the infinitive is the card (rilevare)
-dipinto	-	participle; the infinitive is the card (dipingere)
-incrocio	-	verb form; the infinitive is the card (incrociare)
+incrocio	A2	city
 piccolina	-	plural or feminine form; the singular is the card (piccolino)
 inserito	-	participle; the infinitive is the card (inserire)
 esclusiva	-	feminine or plural form; the masculine singular is the card (esclusivo)
@@ -1572,3 +1615,26 @@ cagare	-	vulgar
 fottersi	-	vulgar
 porno	-	vulgar
 colere	-	archaic (to worship); its count is other words' forms
+
+bel	-	short form of bello
+smetterla	-	smettere is the card
+glielo	-	pronoun cluster
+gliene	-	pronoun cluster
+tratta	-	si tratta: trattare is the card
+deciso	-	participle; decidere is the card
+dato	-	mostly the participle of dare
+sia	-	mostly the subjunctive of essere
+traduzione	-	inflated by subtitle credit lines
+revisione	-	inflated by subtitle credit lines
+starsene	-	stare is the card
+labbra	-	plural of labbro
+aggredito	-	participle; aggredire is the card
+tessere	-	the counts are the plural of tessera
+balla	-	mostly ballare
+sino	-	archaic fino
+lindo	-	only in pulito e lindo
+big	-	English
+doc	-	junk
+baseball	-	English
+zombie	-	English
+suicidare	-	suicidarsi is the card
