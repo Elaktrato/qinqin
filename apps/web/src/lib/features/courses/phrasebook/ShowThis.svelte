@@ -127,7 +127,7 @@
 		justify-content: center;
 		margin: 0;
 		text-align: center;
-		font-size: clamp(2rem, 9vw, 4.5rem);
+		font-size: clamp(var(--font-size-xxl), 9vw, calc(var(--font-size-xxl) * 2.25));
 		font-weight: var(--weight-bold);
 		line-height: var(--line-tight);
 		overflow-wrap: anywhere;
