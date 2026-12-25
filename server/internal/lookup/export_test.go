@@ -54,7 +54,8 @@ type WordProbe struct {
 // pronouns (cliticProbes, no index) and reports them with the Deinflect work.
 func WordProbes(language string, rules *lemma.Table, window string) ([]WordProbe, int) {
 	l := Lang{Code: language, Rules: rules}
-	ps, work := buildWordProbes(l.Rules, []rune(window), MaxWindowWork+MaxCompoundWork, !lang.ProfileOf(language).Compounds)
+	p := lang.ProfileOf(language)
+	ps, work := buildWordProbes(l.Rules, []rune(window), MaxWindowWork+MaxCompoundWork, !p.Compounds, p.Elision)
 	ps = cliticProbes(l, []rune(window), ps, nil)
 	out := make([]WordProbe, len(ps))
 	for i, p := range ps {
