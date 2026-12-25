@@ -52,6 +52,7 @@ type wordIndex struct {
 	nominal   map[string]nominal     // written + "\t" + pos → a noun's or adjective's gender and number (Portuguese)
 	packs     []string               // "<id> <version>" of each words pack
 	language  string
+	joined    map[string]bool // keys of the forms written with a hyphen or an apostrophe (French: joinPieces)
 }
 
 // loadWords reads the dictionary.json of each words pack (ru-words, and

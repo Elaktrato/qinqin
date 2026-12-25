@@ -111,6 +111,11 @@ func buildFiled(c filedConfig) error {
 	if run.words, err = loadWords(c.Words, c.lang); err != nil {
 		return err
 	}
+	if c.lang.pieces && c.table == nil {
+		if run.words.joined, err = loadJoinedForms(c.Forms, c.lang.code); err != nil {
+			return err
+		}
+	}
 
 	// The text filters of each pack (its translation language).
 	lr := LangRules{Tatoeba: rr.Tatoeba, MinRunes: rr.MinRunes, MaxRunes: rr.MaxRunes, DenyWords: rr.DenyWords}

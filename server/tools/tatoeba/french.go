@@ -51,15 +51,18 @@ func buildFrench(c filedConfig) error {
 }
 
 // joinPieces is the French reading of a sentence's words (filedLang.pieces):
-// an elided word and the word after it that are one headword together are one
-// word (aujourd'hui, quelqu'un, d'accord), and a hyphenated word that is no
-// headword is its pieces, without the t that joins a verb to its pronoun
+// an elided word and the word after it that are one headword or one form of
+// the form index together are one word (aujourd'hui, quelqu'un, quelqu'une,
+// d'accord), and a hyphenated word that is neither (grands-mères, a form of
+// grand-mère, stays whole) is its pieces, without the t that joins a verb to its pronoun
 // (a-t-il, va-t'en). Words of other languages pass unchanged.
 func joinPieces(toks []wordToken, l *filedLang, words *wordIndex) []wordToken {
 	if !l.pieces || words == nil {
 		return toks
 	}
-	head := func(s string) bool { return len(words.headwords[strings.ToLower(s)]) > 0 }
+	head := func(s string) bool {
+		return len(words.headwords[strings.ToLower(s)]) > 0 || words.joined[lemmaforms.Key(l.code, s)]
+	}
 	var out []wordToken
 	for i := 0; i < len(toks); i++ {
 		t := toks[i]
@@ -106,9 +109,39 @@ func frNotice(p FiledPack, date string, perWord int) string {
 		"The selection and the filing were made automatically and may contain errors."
 }
 
-var frAttributionTemplate = template.Must(template.New("attribution").Parse(strings.NewReplacer(
+// frAttributionEdits turn the Italian ATTRIBUTION.md into the French one; french_test.go checks that each still
+// matches the Italian text.
+var frAttributionEdits = []string{
 	"Italian example sentences", "French example sentences",
 	"an elided word (dell', l') keeps its apostrophe and is\n  filed under its own entry.",
 	"an elided word (l', qu') keeps its apostrophe and is\n  filed under its own entry, a word joined by hyphens (dit-il) under the\n  words of its pieces.",
 	"skip-it.tsv", "skip-fr.tsv",
-).Replace(itAttributionText)))
+}
+
+var frAttributionText = strings.NewReplacer(frAttributionEdits...).Replace(itAttributionText)
+
+var frAttributionTemplate = template.Must(template.New("attribution").Parse(frAttributionText))
+
+// loadJoinedForms reads the keys of the forms written with a hyphen or an
+// apostrophe from the form index (grands-mères, quelqu'une), which joinPieces
+// keeps whole as the Reader does.
+func loadJoinedForms(dirs []string, language string) (map[string]bool, error) {
+	out := map[string]bool{}
+	for _, dir := range dirs {
+		r, err := openForms(dir)
+		if err != nil {
+			return nil, err
+		}
+		_, err = lemmaforms.Scan(language, r, func(row lemmaforms.Row) error {
+			if strings.ContainsAny(row.Form, "-\u2011'\u2019") {
+				out[lemmaforms.Key(language, row.Form)] = true
+			}
+			return nil
+		})
+		r.Close()
+		if err != nil {
+			return nil, fmt.Errorf("%s: %w", dir, err)
+		}
+	}
+	return out, nil
+}

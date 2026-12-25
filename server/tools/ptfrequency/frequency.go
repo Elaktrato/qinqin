@@ -514,7 +514,11 @@ func (ix *index) rank(r io.Reader, stop stoplist, sp spellings, br brazilian, st
 			}
 			ws = nil // no word: unaccented may still find the word it is written without its accents
 		}
-		mapped = append(mapped, listedForm{form, n, ws, how == "pieces"})
+		m := listedForm{form: form, count: n, words: ws}
+		if how == "pieces" {
+			m.groups = ix.hyphenGroups(form, sp)
+		}
+		mapped = append(mapped, m)
 	}
 	if err := sc.Err(); err != nil {
 		return nil, err
@@ -536,18 +540,26 @@ func (ix *index) rank(r io.Reader, stop stoplist, sp spellings, br brazilian, st
 	st.formsOf = ix.markFormsOf(evidence, headCount)
 	counts := map[int]int64{}
 	for _, m := range mapped {
-		top := int64(0)
-		for _, i := range m.words {
-			top = max(top, evidence[i])
+		groups := m.groups
+		if groups == nil {
+			groups = [][]int{m.words}
 		}
-		for _, i := range m.words {
-			if ix.words[i].noCount != "" {
-				continue
+		counted := map[int]bool{}
+		for _, g := range groups {
+			top := int64(0)
+			for _, i := range g {
+				top = max(top, evidence[i])
 			}
-			if m.pieces || 2*evidence[i] >= top || ix.formless(i) || (ix.isHead(i, m.form) && homographShare*evidence[i] >= top) {
-				counts[i] += m.count
-			} else {
-				st.notEstablished++
+			for _, i := range g {
+				if ix.words[i].noCount != "" || counted[i] {
+					continue
+				}
+				if 2*evidence[i] >= top || ix.formless(i) || (ix.isHead(i, m.form) && homographShare*evidence[i] >= top) {
+					counted[i] = true
+					counts[i] += m.count
+				} else {
+					st.notEstablished++
+				}
 			}
 		}
 	}
