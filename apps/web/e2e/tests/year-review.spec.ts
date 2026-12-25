@@ -44,9 +44,15 @@ test('the year in review counts the days, and its chart and calendar switch and 
 	const calendar = page.getByRole('slider', {
 		name: msg('stats.year.calendar.label', { metric: msg('stats.year.metric.reviews'), year })
 	});
+	// Unpicked, the calendar reports today, the last counted day; a key moves a day back from it.
+	const today = Number(await calendar.getAttribute('aria-valuemax'));
+	await expect(calendar).toHaveAttribute('aria-valuenow', String(today));
 	await calendar.focus();
 	await page.keyboard.press('ArrowDown');
+	await expect(calendar).toHaveAttribute('aria-valuenow', String(today - 1));
 	await expect(calendar).toHaveAttribute('aria-valuetext', /: /);
+	await page.keyboard.press('PageUp');
+	await expect(calendar).toHaveAttribute('aria-valuenow', String(today));
 
 	await expect(page.getByRole('heading', { name: msg('stats.year.records.heading') })).toBeVisible();
 	await expectNoSidewaysScroll(page, '/stats/year');

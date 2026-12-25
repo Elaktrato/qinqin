@@ -3,7 +3,8 @@
 	// measure relative to the year's best day (yearSeries.ts yearCalendar), a vacation day hatched, a day still to come
 	// empty. Pointing at, tapping or dragging across the grid picks the day under the finger and says it in the line
 	// above; the grid is a slider over the days (Right and Up a day later, Left and Down a day earlier, Page Up and
-	// Page Down a week, Home and End the first and the last counted day, Escape clears) whose value text is that line.
+	// Page Down a week, Home and End the first and the last counted day, Escape clears). The keys stay on the counted
+	// days; unpicked, the slider reports the last counted day. A mouse leaving the grid clears its pick.
 	import { t } from '#lib/i18n/index.ts';
 	import { formatWeekday } from '#lib/i18n/format.ts';
 	import type { CalendarCell } from './yearSeries';
@@ -26,8 +27,11 @@
 	const byDate = $derived(new Map(cells.map((c) => [c.date, c])));
 	const current = $derived(picked === null ? null : (byDate.get(picked) ?? null));
 	const line = $derived(current === null ? caption : tip(current));
-	/** The last counted day (today while the year runs): where a first key press starts. */
-	const lastCounted = $derived(cells.filter((c) => c.level !== null).at(-1) ?? cells[cells.length - 1]);
+	/** The counted days (up to today while the year runs): the slider's range. */
+	const counted = $derived(cells.filter((c) => c.level !== null));
+	/** The last counted day: what the slider reports unpicked, and where the keys start. */
+	const lastCounted = $derived(counted.at(-1) ?? null);
+	const pickedIndex = $derived(current === null ? -1 : counted.indexOf(current));
 
 	function tip(cell: CalendarCell): string {
 		const day = `${formatWeekday(cell.date, 'short')} ${dayName(cell.date)}`;
@@ -43,16 +47,12 @@
 		})
 	);
 
-	/** The days of the year in order; a pick walks them. */
+	/** The keys walk the counted days, from the picked one or else from the last counted day the slider reports. */
 	function move(days: number): void {
-		const list = cells;
-		if (list.length === 0) return;
-		const from = picked === null ? -1 : list.findIndex((c) => c.date === picked);
-		if (from < 0) {
-			picked = lastCounted.date;
-			return;
-		}
-		picked = list[Math.max(0, Math.min(list.length - 1, from + days))].date;
+		const n = counted.length;
+		if (n === 0) return;
+		const from = pickedIndex >= 0 ? pickedIndex : n - 1;
+		picked = counted[Math.max(0, Math.min(n - 1, from + days))].date;
 	}
 
 	function onkeydown(event: KeyboardEvent): void {
@@ -69,8 +69,8 @@
 			move(steps[event.key]);
 		} else if (event.key === 'Home' || event.key === 'End') {
 			event.preventDefault();
-			const list = cells;
-			if (list.length > 0) picked = (event.key === 'Home' ? list[0] : lastCounted).date;
+			const day = event.key === 'Home' ? counted[0] : lastCounted;
+			if (day) picked = day.date;
 		} else if (event.key === 'Escape' && picked !== null) {
 			event.preventDefault();
 			picked = null;
@@ -101,16 +101,19 @@
 			class="grid"
 			role="slider"
 			aria-label={label}
-			aria-valuemin={cells.length === 0 ? 0 : 1}
-			aria-valuemax={cells.length}
-			aria-valuenow={cells.indexOf(current ?? lastCounted) + 1}
-			aria-valuetext={line}
+			aria-valuemin={counted.length === 0 ? 0 : 1}
+			aria-valuemax={counted.length}
+			aria-valuenow={pickedIndex >= 0 ? pickedIndex + 1 : counted.length}
+			aria-valuetext={current === null && lastCounted !== null ? tip(lastCounted) : line}
 			tabindex="0"
 			style:--weeks={weeks.length}
 			bind:this={grid}
 			onpointerdown={pointAt}
 			onpointermove={(e) => {
 				if (e.pointerType === 'mouse' || e.buttons > 0) pointAt(e);
+			}}
+			onpointerleave={(e) => {
+				if (e.pointerType === 'mouse') picked = null;
 			}}
 			{onkeydown}
 		>
