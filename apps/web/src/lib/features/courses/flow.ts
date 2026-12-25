@@ -95,10 +95,6 @@ export interface FlowInput {
 /** BUILD_JOIN joins a sentence's tiles into a build question's answer. */
 export const BUILD_JOIN = ' ';
 
-function inLanguage(title: CourseTitle, language: string): string {
-	return title[language] ?? title.en;
-}
-
 /** The most choices a question shows. */
 export const CHOICES = 4;
 /** The most words a listening or speaking lesson goes through. */
@@ -326,7 +322,8 @@ export function buildLessonFlow(input: FlowInput & { unit: string; lesson: FlowL
 						id,
 						type: 'build',
 						word: id,
-						prompt: inLanguage(item.translation, ui),
+						// an English course's sentence has no English translation (contract 315): another one then
+						prompt: item.translation[ui] ?? item.translation.en ?? Object.values(item.translation)[0],
 						answer,
 						choices: [],
 						tiles,

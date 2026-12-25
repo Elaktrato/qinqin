@@ -15,7 +15,7 @@
 	import type { Step } from './flow';
 	import { scriptVariant, type Convert } from './courseScript';
 	import { pinyinOf, taiwanFirst, voiceLangOf } from './taiwan';
-	import { readingTag, uiText } from './uiText';
+	import { readingTag, uiText, uiTranslation } from './uiText';
 
 	let {
 		step,
@@ -78,7 +78,7 @@
 					</div>
 					{#if reading}<span class="reading" lang={readingTag(reading, language)}>{reading}</span>{/if}
 					{#if bopomofo}<span class="reading" lang={readingLang('bopomofo', language)}>{bopomofo}</span>{/if}
-					<span class="translation">{uiText(e.translation, ui, shown)}</span>
+					{#if uiTranslation(e.translation, ui, shown) !== null}<span class="translation">{uiTranslation(e.translation, ui, shown)}</span>{/if}
 				</li>
 			{/each}
 		</ul>

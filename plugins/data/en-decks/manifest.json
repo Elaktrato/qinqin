@@ -1,0 +1,11 @@
+{
+  "id": "en-decks",
+  "name": "English theme decks",
+  "version": "2026-12-25",
+  "type": "decks",
+  "language": "en",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "English theme decks (survival words and phrases, numbers and time, family and people, food and drink, home and town, everyday verbs, describing words in pairs, British and American words, false friends for German and for Croatian speakers): a selection of words of the English dictionary (en-words) chosen for qinqin; qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin). Reviewed by agents acting as teachers of British English, not yet by a person (REVIEW.md).",
+  "format": "decks-json",
+  "notice": "Ten ready-made English decks chosen for qinqin and released under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): survival words and phrases, numbers and time, family and people, food and drink, home and town, everyday verbs, describing words in pairs, British and American words, and false friends for German and for Croatian speakers. British English is taught; American words are shown with a label. Credit: qinqin contributors, CC BY-SA 4.0, [the qinqin repository](https://github.com/Elaktrato/qinqin).\n\nThe pack holds the choice of words, their order and the deck titles and notes (English, German and Croatian). The words themselves, their pronunciation and their meanings are shown from the installed dictionaries: [English Wiktionary](https://en.wiktionary.org)'s words, definitions and translations and [German Wiktionary](https://de.wiktionary.org)'s meanings via [kaikki.org](https://kaikki.org) (CC BY-SA 4.0, the en-words, enwiktionary-en-en, dewiktionary-en-de and enwiktionary-en-hr packs) and AI-written Croatian meanings for frequent words Wiktionary lacks (the en-hr-ai pack, labelled AI). The lists, titles and notes were reviewed by agents acting as teachers of British English to German- and Croatian-speaking adults, not yet by a person; corrections are welcome."
+}

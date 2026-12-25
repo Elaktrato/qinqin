@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"maps"
 	"regexp"
 	"slices"
 	"strings"
@@ -294,7 +295,7 @@ func (c *Course) check() error {
 			if err := checkID(u.ID, ids); err != nil {
 				return fmt.Errorf("unit id %q%w", u.ID, err)
 			}
-			if err := u.check(chars); err != nil {
+			if err := u.check(chars, c.Language); err != nil {
 				return fmt.Errorf("unit %s: %w", u.ID, err)
 			}
 			if err := u.checkReadings(c.Language); err != nil {
@@ -343,6 +344,47 @@ func (t Title) check() error {
 		}
 	}
 	return nil
+}
+
+// checkLineTranslation checks the translation of an example or a sentence to build: a title, but in an English
+// course (language en) it has no English, only other languages: an English line needs no English translation.
+func (t Title) checkLineTranslation(language string) error {
+	if language != "en" {
+		return t.check()
+	}
+	if err := t.notEnglish(); err != nil {
+		return err
+	}
+	return withEnglish(t).check()
+}
+
+// checkTextTranslation checks a unit text's translations as checkTranslation, without English in an English course.
+func (t Title) checkTextTranslation(language string) error {
+	if language != "en" {
+		return t.checkTranslation()
+	}
+	if err := t.notEnglish(); err != nil {
+		return fmt.Errorf("the text's translation: %w", err)
+	}
+	return withEnglish(t).checkTranslation()
+}
+
+// notEnglish: a translation in an English course has no "en" and at least one other language.
+func (t Title) notEnglish() error {
+	if _, ok := t["en"]; ok {
+		return errors.New("an English course translates into other languages, not into English")
+	}
+	if len(t) == 0 {
+		return errors.New("no translation")
+	}
+	return nil
+}
+
+// withEnglish is t with a stand-in English entry, so the other checks of a title run on it unchanged.
+func withEnglish(t Title) Title {
+	m := maps.Clone(t)
+	m["en"] = "-"
+	return m
 }
 
 // checkTranslation checks a text's translations: like a title, but each up to the text limit (#223: a translation is
@@ -401,7 +443,7 @@ func (c Checkpoints) check() error {
 	return nil
 }
 
-func (u Unit) check(chars map[string]string) error {
+func (u Unit) check(chars map[string]string, language string) error {
 	if err := u.Title.check(); err != nil {
 		return err
 	}
@@ -464,7 +506,7 @@ func (u Unit) check(chars map[string]string) error {
 			return fmt.Errorf("the text is longer than %d bytes", maxTextBytes)
 		}
 		if u.Text.Translation != nil {
-			if err := u.Text.Translation.checkTranslation(); err != nil {
+			if err := u.Text.Translation.checkTextTranslation(language); err != nil {
 				return err
 			}
 		}
@@ -475,11 +517,11 @@ func (u Unit) check(chars map[string]string) error {
 	if u.For != "" && !slices.Contains(forValues, u.For) {
 		return fmt.Errorf("for %q, want pinyin or bopomofo", u.For)
 	}
-	return u.checkLessons()
+	return u.checkLessons(language)
 }
 
 // checkLessons checks a unit's notes and sentence-building items.
-func (u Unit) checkLessons() error {
+func (u Unit) checkLessons(language string) error {
 	if len(u.Notes) > maxNotes {
 		return fmt.Errorf("%d notes, at most %d", len(u.Notes), maxNotes)
 	}
@@ -492,7 +534,7 @@ func (u Unit) checkLessons() error {
 			// The lesson is served as note-<id>, and a progress event's lesson id is at most maxIDBytes.
 			return fmt.Errorf("note id %q is longer than %d bytes", n.ID, maxNoteIDBytes)
 		}
-		if err := n.check(); err != nil {
+		if err := n.check(language); err != nil {
 			return fmt.Errorf("note %s: %w", n.ID, err)
 		}
 	}
@@ -514,7 +556,7 @@ func (u Unit) checkLessons() error {
 		if err := checkTaiwanLine(b.Reading, b.Taiwan); err != nil {
 			return fmt.Errorf("sentence %d to build: %w", i+1, err)
 		}
-		if err := b.Translation.check(); err != nil {
+		if err := b.Translation.checkLineTranslation(language); err != nil {
 			return fmt.Errorf("sentence %d to build: translation: %w", i+1, err)
 		}
 	}
@@ -693,7 +735,7 @@ func (c *Course) checkGrammarLanguages() error {
 	return nil
 }
 
-func (n Note) check() error {
+func (n Note) check(language string) error {
 	if err := n.Title.check(); err != nil {
 		return err
 	}
@@ -723,7 +765,7 @@ func (n Note) check() error {
 			if err := checkTaiwanLine(e.Reading, e.Taiwan); err != nil {
 				return fmt.Errorf("page %d, example %d: %w", i+1, j+1, err)
 			}
-			if err := e.Translation.check(); err != nil {
+			if err := e.Translation.checkLineTranslation(language); err != nil {
 				return fmt.Errorf("page %d, example %d: translation: %w", i+1, j+1, err)
 			}
 		}

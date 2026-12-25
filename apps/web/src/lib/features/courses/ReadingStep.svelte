@@ -17,7 +17,7 @@
 	import { existingApp } from '#lib/context/context.ts';
 	import { shortGloss } from './flow';
 	import { partMarks, readingParts, unreachedEntries, type Reached, type ReadingPart } from './readingText';
-	import { titleText } from './roadmap';
+	import { translationText } from './uiText';
 
 	let {
 		text,
@@ -76,7 +76,7 @@
 			unreached.map((w) => [w.entryId, marksOf[parts?.findIndex((p) => p.entryId === w.entryId) ?? -1] ?? []])
 		)
 	);
-	const translation = $derived(text.translation ? titleText(text.translation, getLanguage()) : null);
+	const translation = $derived(text.translation ? translationText(text.translation, getLanguage()) : null);
 </script>
 
 <section class="reading-text" aria-labelledby="text-title">
