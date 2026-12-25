@@ -704,6 +704,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/entries/{id}/sayings",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/entries/{id}/shared-notes",
 		"access": "user"
 	},
@@ -1097,6 +1101,14 @@
 	},
 	{
 		"pattern": "GET /api/safety/warnings",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/saying-packs",
+		"access": "public"
+	},
+	{
+		"pattern": "GET /api/sayings",
 		"access": "user"
 	},
 	{

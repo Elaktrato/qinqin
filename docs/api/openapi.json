@@ -5292,6 +5292,20 @@
 				],
 				"type": "object"
 			},
+			"EntrySayingsAnswer": {
+				"properties": {
+					"sayings": {
+						"items": {
+							"$ref": "#/components/schemas/SayingBody"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"sayings"
+				],
+				"type": "object"
+			},
 			"Error": {
 				"description": "Every error answer: a code from the catalogue (docs/contracts/auth/errors.json, the wiki's API errors page) and an English sentence; some codes add members.",
 				"properties": {
@@ -13001,6 +13015,210 @@
 				"required": [
 					"kind",
 					"id"
+				],
+				"type": "object"
+			},
+			"SayingBody": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"text": {
+						"type": "string"
+					},
+					"variants": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"reading": {
+						"type": "string"
+					},
+					"kind": {
+						"type": "string"
+					},
+					"literal": {
+						"type": "string"
+					},
+					"meanings": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"examples": {
+						"items": {
+							"$ref": "#/components/schemas/SayingsExample"
+						},
+						"type": "array"
+					},
+					"origin": {
+						"type": "string"
+					},
+					"rude": {
+						"type": "boolean"
+					},
+					"entryId": {
+						"type": [
+							"number",
+							"null"
+						]
+					},
+					"characters": {
+						"items": {
+							"$ref": "#/components/schemas/SayingChar"
+						},
+						"type": "array"
+					},
+					"source": {
+						"$ref": "#/components/schemas/SayingSource"
+					}
+				},
+				"required": [
+					"id",
+					"text",
+					"variants",
+					"reading",
+					"kind",
+					"literal",
+					"meanings",
+					"examples",
+					"origin",
+					"rude",
+					"entryId",
+					"characters",
+					"source"
+				],
+				"type": "object"
+			},
+			"SayingChar": {
+				"properties": {
+					"char": {
+						"type": "string"
+					},
+					"entryId": {
+						"type": [
+							"number",
+							"null"
+						]
+					},
+					"gloss": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"char",
+					"entryId",
+					"gloss"
+				],
+				"type": "object"
+			},
+			"SayingKind": {
+				"properties": {
+					"kind": {
+						"type": "string"
+					},
+					"count": {
+						"type": "number"
+					}
+				},
+				"required": [
+					"kind",
+					"count"
+				],
+				"type": "object"
+			},
+			"SayingPackBody": {
+				"properties": {
+					"packId": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"version": {
+						"type": "string"
+					},
+					"language": {
+						"type": "string"
+					},
+					"license": {
+						"type": "string"
+					},
+					"attribution": {
+						"type": "string"
+					},
+					"notice": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"packId",
+					"name",
+					"version",
+					"language",
+					"license",
+					"attribution",
+					"notice"
+				],
+				"type": "object"
+			},
+			"SayingSource": {
+				"properties": {
+					"packId": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"license": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"packId",
+					"name",
+					"license"
+				],
+				"type": "object"
+			},
+			"SayingsExample": {
+				"properties": {
+					"text": {
+						"type": "string"
+					},
+					"translation": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"text"
+				],
+				"type": "object"
+			},
+			"SayingsPage": {
+				"properties": {
+					"total": {
+						"type": "number"
+					},
+					"kinds": {
+						"items": {
+							"$ref": "#/components/schemas/SayingKind"
+						},
+						"type": "array"
+					},
+					"sayings": {
+						"items": {
+							"$ref": "#/components/schemas/SayingBody"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"total",
+					"kinds",
+					"sayings"
 				],
 				"type": "object"
 			},
@@ -33292,6 +33510,51 @@
 				}
 			}
 		},
+		"/api/entries/{id}/sayings": {
+			"get": {
+				"description": "Serves GET /api/entries/{id}/sayings: up to 12 sayings of the entry's language that use its word (sayings.Containing: a Chinese or Japanese saying holding its characters, elsewhere a saying with it as a whole word), the not rude first, the saying that is the entry itself left out. Signed-in only, like the word families. None is {\"sayings\":[]}.",
+				"operationId": "get_api_entries_id_sayings",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/EntrySayingsAnswer"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "Up to 12 sayings of the entry's language that use its word…",
+				"tags": [
+					"entries"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "server"
+			}
+		},
 		"/api/entries/{id}/sentences": {
 			"post": {
 				"description": "Serves POST /api/entries/{id}/sentences: it stores the authenticated caller's example sentence on the entry — owned by them, never touched by pack imports — and responds with the stored sentence. The entry may be of any kind (word, character, ...): the word-only rule binds pack sentences, not a user's own. Only the text (hanzi) is required; pinyin and translation are optional (the reader saves book sentences as text only). A text the caller already sees on the entry (a pack sentence or their own, compared normalised) is answered with that sentence and 200; a new one is 201. Unknown and malformed ids are 404, unauthenticated calls 401, malformed bodies and a blank text 400, a field over 2000 characters 422 and a body over 16 KiB 413. An optional source (#280, docs/contracts/reader/sentence-sources.json) must be a place in one of the caller's books of the entry's language (422 otherwise, another user's book alike); the title is the book's. On the same text, an own sentence without a source takes it.",
@@ -45352,6 +45615,112 @@
 				"x-qinqin-owner": "object"
 			}
 		},
+		"/api/saying-packs": {
+			"get": {
+				"description": "Serves GET /api/saying-packs with every installed saying pack's credits, by pack id.",
+				"operationId": "get_api_saying_packs",
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/SayingPackBody"
+									},
+									"type": "array"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [],
+				"summary": "With every installed saying pack's credits, by pack id",
+				"tags": [
+					"saying-packs"
+				],
+				"x-qinqin-access": "public",
+				"x-qinqin-owner": "server"
+			}
+		},
+		"/api/sayings": {
+			"get": {
+				"description": "Serves GET /api/sayings?language=&kind=&q=&offset=&limit=: a page of the sayings and idioms of a study language from its installed saying packs (chengyu, yojijukugo, proverbs, idioms), the not rude first and then the most notable, each with its dictionary entry and, for a chengyu or yojijukugo, its characters' meanings. kind keeps one kind; q keeps those whose spelling, reading, literal meaning or meanings contain it (case folded). limit is 1 to 100 (default 30). language is required; an unknown kind or a bad number is a 400. Signed-in only; of the caller only the interface language is read (the characters' meanings prefer it).",
+				"operationId": "get_api_sayings",
+				"parameters": [
+					{
+						"in": "query",
+						"name": "language",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "kind",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "q",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "offset",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "limit",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/SayingsPage"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "A page of the sayings and idioms of a study language from its installed saying packs…",
+				"tags": [
+					"sayings"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "server"
+			}
+		},
 		"/api/schemes": {
 			"get": {
 				"description": "Serves GET /api/schemes with every installed scheme, in install order, each with its ordered levels.",
@@ -48922,6 +49291,12 @@
 		},
 		{
 			"name": "safety"
+		},
+		{
+			"name": "saying-packs"
+		},
+		{
+			"name": "sayings"
 		},
 		{
 			"name": "schemes"

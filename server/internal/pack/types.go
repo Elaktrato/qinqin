@@ -76,6 +76,10 @@ const (
 	// package: the server walks the links when an entry's families are asked
 	// for.
 	TypeFamilies = "families"
+	// TypeSayings is a saying pack: a language's sayings and idioms with
+	// their meanings (sayings.jsonl, docs/contracts/sayings/). It builds no
+	// data package: the server lists them when they are asked for.
+	TypeSayings = "sayings"
 )
 
 // LexiconPackage is the data package type built from the dictionaries: one
@@ -174,6 +178,7 @@ var All = []Descriptor{
 	{Type: TypeDecks, Registry: "deck_packs", Languages: One, Uploadable: true, Format: FormatDecksJSON},
 	{Type: TypeExam, Registry: "exam_packs", Languages: One, Uploadable: true, Format: FormatExamJSON},
 	{Type: TypeFamilies, Registry: "family_packs", Languages: One, Uploadable: true, Format: FormatFamiliesTSV},
+	{Type: TypeSayings, Registry: "saying_packs", Languages: One, Uploadable: true, Format: FormatSayingsJSONL},
 }
 
 // NotLocal is the condition, after a WHERE, that leaves the type's local

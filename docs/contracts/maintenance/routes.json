@@ -706,6 +706,10 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/entries/{id}/sayings",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/entries/{id}/shared-notes",
 			"class": "read"
 		},
@@ -1099,6 +1103,14 @@
 		},
 		{
 			"pattern": "GET /api/safety/warnings",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/saying-packs",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/sayings",
 			"class": "read"
 		},
 		{
