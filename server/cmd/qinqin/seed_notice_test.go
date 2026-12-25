@@ -155,6 +155,17 @@ func TestCommittedPackNotices(t *testing.T) {
 		"ru-families": {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org/dictionary/Russian/)", "CC BY-SA 4.0", "may contain errors"},
 		"es-families": {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org/dictionary/Spanish/)", "CC BY-SA 4.0", "may contain errors"},
 		"pt-families": {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org/dictionary/Portuguese/)", "CC BY-SA 4.0", "may contain errors"},
+		// Built by server/tools/sayingpacks from English Wiktionary via kaikki.org: sayings and idioms.
+		"zh-sayings": {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org/dictionary/Chinese/)", "CC BY-SA 4.0", "may contain errors"},
+		"ja-sayings": {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org/dictionary/Japanese/)", "CC BY-SA 4.0", "may contain errors"},
+		"ko-sayings": {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org/dictionary/Korean/)", "CC BY-SA 4.0", "may contain errors"},
+		"de-sayings": {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org/dictionary/German/)", "CC BY-SA 4.0", "may contain errors"},
+		"es-sayings": {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org/dictionary/Spanish/)", "CC BY-SA 4.0", "may contain errors"},
+		"pt-sayings": {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org/dictionary/Portuguese/)", "CC BY-SA 4.0", "may contain errors"},
+		"ru-sayings": {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org/dictionary/Russian/)", "CC BY-SA 4.0", "may contain errors"},
+		"lt-sayings": {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org/dictionary/Lithuanian/)", "CC BY-SA 4.0", "may contain errors"},
+		"ms-sayings": {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org/dictionary/Malay/)", "CC BY-SA 4.0", "may contain errors"},
+		"en-sayings": {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org/dictionary/English/)", "CC BY-SA 4.0", "may contain errors"},
 		// Built by server/tools/russianpacks (#705): OpenRussian's export, Wiktionary via kaikki.org, FrequencyWords, Tatoeba.
 		"ru-words":                {"[OpenRussian](https://en.openrussian.org)", "CC BY-SA 4.0", "may contain errors"},
 		"ru-words-wiktionary":     {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0", "may contain errors"},

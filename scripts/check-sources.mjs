@@ -506,7 +506,8 @@ export const RUSSIAN_PACKS = {
 	'ru-phrasebook': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ru-culture': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ru-decks': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
-	'commons-audio-ru': { kind: 'local', gloss: 'en', licence: 'per file' }
+	'commons-audio-ru': { kind: 'local', gloss: 'en', licence: 'per file' },
+	'ru-sayings': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' }
 };
 
 /** A licence written as SPDX or in words compares alike: "CC-BY-SA-4.0" and "CC BY-SA 4.0". */
@@ -569,7 +570,8 @@ export const PORTUGUESE_PACKS = {
 	'pt-culture': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'pt-paperwork': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'pt-decks': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
-	'commons-audio-pt': { kind: 'local', gloss: 'en', licence: 'per file' }
+	'commons-audio-pt': { kind: 'local', gloss: 'en', licence: 'per file' },
+	'pt-sayings': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' }
 };
 
 /**
@@ -592,7 +594,8 @@ export const SPANISH_PACKS = {
 	'es-course': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'es-travel': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'es-phrasebook': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
-	'es-culture': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' }
+	'es-culture': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'es-sayings': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' }
 };
 
 /** The Malay packs (#210): rule l for "language": "ms" (docs/sources.md, "Malay (#210)"); rule n. */
@@ -608,7 +611,8 @@ export const MALAY_PACKS = {
 	'ms-phrasebook': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ms-culture': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ms-en-ai': { kind: 'meanings', gloss: 'en', licence: 'CC BY-SA 4.0' },
-	'ms-sentences-tatoeba-en': { kind: 'sentences', gloss: 'en', licence: 'CC BY 2.0 FR' }
+	'ms-sentences-tatoeba-en': { kind: 'sentences', gloss: 'en', licence: 'CC BY 2.0 FR' },
+	'ms-sayings': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' }
 };
 
 // ---- Rule o: the Korean packs (#209, Korean plan K0) ----
@@ -641,7 +645,8 @@ export const KOREAN_PACKS = {
 	'ko-culture': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ko-decks': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ko-exam-topik1': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
-	'commons-audio-ko': { kind: 'local', gloss: 'en', licence: 'per file' }
+	'commons-audio-ko': { kind: 'local', gloss: 'en', licence: 'per file' },
+	'ko-sayings': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' }
 };
 
 // ---- Rule q: the Lithuanian packs (#206) ----
@@ -668,7 +673,8 @@ export const LITHUANIAN_PACKS = {
 	'lt-course': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'lt-travel': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'lt-phrasebook': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
-	'lt-culture': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' }
+	'lt-culture': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'lt-sayings': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' }
 };
 
 // ---- Rule s: the English packs (English plan) ----
@@ -687,7 +693,8 @@ export const ENGLISH_PACKS = {
 	'en-frequency': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'en-hr-ai': { kind: 'meanings', gloss: 'hr', licence: 'CC BY-SA 4.0' },
 	'en-sentences-tatoeba-de': { kind: 'sentences', gloss: 'de', licence: 'CC BY 2.0 FR' },
-	'en-sentences-tatoeba-hr': { kind: 'sentences', gloss: 'hr', licence: 'CC BY 2.0 FR' }
+	'en-sentences-tatoeba-hr': { kind: 'sentences', gloss: 'hr', licence: 'CC BY 2.0 FR' },
+	'en-sayings': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' }
 };
 
 // ---- Rule t: the French packs ----
