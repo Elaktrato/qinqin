@@ -5,9 +5,9 @@ flashcards. The drills of v0.9.0 are the conjugation trainer (Japanese verbs and
 and counters, tone pairs (Mandarin) and look-alike characters. Practice shows in the navigation once a drill applies
 to your workspace's language (today: Chinese, with tone pairs, hear the tones, measure words and look-alike characters,
 Japanese, with conjugation, counters, counter readings, hear the pitch and look-alike characters, German, with
-[der, die or das](#der-die-or-das-german), [cases, plurals, adjective endings, separable verbs and word order](#german-grammar-drills), [conjugation](#conjugation-in-german-spanish-portuguese-russian-lithuanian-and-italian) and translation, Russian, with
+[der, die or das](#der-die-or-das-german), [cases, plurals, adjective endings, separable verbs and word order](#german-grammar-drills), [conjugation](#conjugation-in-german-spanish-portuguese-russian-lithuanian-italian-and-french) and translation, Russian, with
 [noun gender, aspect pairs and case endings](#russian-grammar-drills), conjugation and translation, Portuguese, with [noun gender, plurals and verb forms](#portuguese-grammar-drills), conjugation and translation, Spanish, with
-[noun gender, plurals and verb forms](#spanish-grammar-drills), conjugation and translation, Italian, with [noun gender, plurals and verb forms](#italian-grammar-drills), conjugation and translation, Lithuanian with conjugation and translation, Malay, with [verb prefixes and counting words](#malay-grammar-drills) and translation, Korean, with [particles, polite forms and numbers](#korean-drills), [conjugation](#conjugation-in-korean) and translation, and Chinese, Japanese, German, Spanish, Korean, Russian, Portuguese, Lithuanian and Malay
+[noun gender, plurals and verb forms](#spanish-grammar-drills), conjugation and translation, Italian, with [noun gender, plurals and verb forms](#italian-grammar-drills), conjugation and translation, French, with [noun gender, plurals and verb forms](#french-grammar-drills), conjugation and translation, Lithuanian with conjugation and translation, Malay, with [verb prefixes and counting words](#malay-grammar-drills) and translation, Korean, with [particles, polite forms and numbers](#korean-drills), [conjugation](#conjugation-in-korean) and translation, and Chinese, Japanese, German, Spanish, Korean, Russian, Portuguese, Lithuanian and Malay
 with [sentence dictation](#sentence-dictation), and Korean, German, Russian, Spanish, Portuguese and Japanese with
 [sound pairs](#sound-pairs), and Chinese, Japanese, German, Spanish, Portuguese, Russian, Korean, English,
 Lithuanian and Malay with [similar words](#similar-words), and Chinese, Japanese and German with
@@ -129,7 +129,7 @@ through its forms.
   JMdict's part of speech, so a dictionary without parts of speech gives no conjugation items. The forms were reviewed
   by agents acting as Japanese teachers, not yet by a person.
 
-### Conjugation in German, Spanish, Portuguese, Russian, Lithuanian and Italian
+### Conjugation in German, Spanish, Portuguese, Russian, Lithuanian, Italian and French
 
 In these workspaces **Conjugation** drills the verbs you study, read from their conjugation tables (the ones the word
 page shows; a verb without a table is not asked), then up to 500 verbs you marked known without a card. Each verb has an item per **tense** you switch on in Settings →
@@ -143,6 +143,7 @@ Study → More study options → Conjugation; at the start these are on:
 | Russian | present, future (a perfective verb's), past | |
 | Lithuanian | present, past, future | past frequentative, conditional |
 | Italian | present, imperfect (imperfetto), future (futuro semplice) | past historic (passato remoto), conditional, present and imperfect subjunctive |
+| French | present (présent), imperfect (imparfait), future (futur simple) | past historic (passé simple), conditional (conditionnel), present and imperfect subjunctive |
 
 Within a tense the questions take turns through its persons (European Portuguese vós is never asked; Spanish asks
 vosotros). A **new** item, or one you just got wrong, shows a form (hablaste) and asks whose it is: tap the pronoun
@@ -150,7 +151,8 @@ vosotros). A **new** item, or one you just got wrong, shows a form (hablaste) an
 answer names both). After that you **type the form** for
 the pronoun shown (tú ___) and press Enter or **Check**; **Show choices** offers up to four forms, one per spelling (Hard when right). Case,
 extra spaces and a final full stop do not count. Russian stress marks are optional and е is right for ё; Lithuanian
-accent marks are optional too. Spanish, Portuguese and Italian accents are spelling, so hablo is not habló and parlo is not parlò. Where a cell has
+accent marks are optional too. Spanish, Portuguese, Italian and French accents are spelling, so hablo is not habló, parlo is not parlò and parle
+is not parlé. Where a cell has
 two forms (Lithuanian einame and einam), the second is right and the answer names the first.
 
 German has tables only for the verbs of the German Wiktionary dictionary (German with Croatian meanings), so a German
@@ -445,6 +447,33 @@ person cues and word lists are in `apps/web/src/lib/features/practice/grammarDat
 AI agents acting as native teachers of Italian (`REVIEW-it.md`), not yet by a person; the articles follow the noun's
 first sound (`italianArticles.ts`); the words, their forms and meanings come from your Italian dictionary
 (`it-words`).
+
+## French grammar drills
+
+The same three drills for a French workspace (the French of France), built from the words of your cards.
+
+- **Noun gender** shows a noun you study and two buttons: **le** or **la** (chat, maison), or **un** or **une** where
+  the definite article would be l' and hide the gender (arbre, eau) or the noun begins with h (hôtel, hibou). After
+  the answer the noun is shown with its article (l'eau, le hibou). The dictionary does not say which h is aspirated,
+  so the project keeps its own list (le hibou, la hache, le héros, le haricot). Abbreviations (TGV) are not asked; nor
+  are nouns used only in the plural (lunettes, vacances), person nouns used for both sexes (un or une élève, un or une
+  enfant), the months, the points of the compass and words the dictionary also lists as nouns (mieux, pire).
+- **Plurals** shows a noun you study whose plural is not just the word and -s, with its article, and asks its plural
+  (les ___) among three or four forms: -eaux, -aux and -eux (bateaux, tuyaux, cheveux; but pneus), -oux or -ous
+  (bijoux, trous), -aux or -als (chevaux, festivals), -aux or -ails (travaux, détails), the nouns in -s, -x and -z that
+  do not change (le bras, les bras; la voix; le nez) and irregular plurals (les yeux, les cieux, messieurs). Where the
+  dictionary lists two plurals (yeux, œils) the first is asked and the other is never a wrong choice. Nouns used only
+  in the plural and the uncountable nouns the word list names are not asked.
+- **Verb forms** shows a verb you study, a tense (présent, imparfait, futur simple) and a person (je ___, tu ___,
+  il/elle ___, nous ___, vous ___, ils/elles ___), and you choose the form among the tense's six forms. Before a vowel
+  or a mute h the cue is j'___ (j'aime, j'habite; je hais). Verbs said of no person (pleuvoir, falloir), pronominal
+  verbs (se laver, s'asseoir) and verbs used almost only with se (se souvenir, se méfier) are left out.
+
+The meaning shown under a word is its first one that the dictionary does not label archaic, obsolete, dated,
+historical or of a region outside France (Quebec, Belgium, Switzerland). The person cues and word lists are in
+`apps/web/src/lib/features/practice/grammarData/fr.json` (CC BY-SA 4.0), reviewed by an AI agent acting as native
+teachers of French (`REVIEW-fr.md`), not yet by a person; the articles and the list of aspirated h are in
+`frenchArticles.ts`; the words, their forms and meanings come from your French dictionary (`fr-words`).
 
 ## Malay grammar drills
 

@@ -5,6 +5,20 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## French grammar drills and Starter words (contract 325)
+
+- **`languages/profiles.json`**: `fr` lists `grammarDrills` `genders`, `plurals` and `verb-forms`.
+- **`conjugation/tables.json`**: the `fr` families (présent, imparfait, futur simple on at the start; passé simple,
+  conditionnel, present and imperfect subjunctive), so a French workspace gets the conjugation drill.
+- **`drills/README.md`** "Grammar drills": the French rules (le or la, un or une before a vowel or h, the project's
+  list of aspirated h, the plural candidates, invariable nouns, pronominal and phrasal verbs left out, j' in the
+  frame before a vowel).
+- **`starter/stages.json`**: `thresholds`, `finalStage` and `stages` gain `fr` (French) with Russian's three stages;
+  the reading is a noun with its definite article, with the gender after an elided one (`frArticles`: le chat, la
+  maison, l'eau (f.), l'arbre (m.), le hibou), never IPA. A new history covers it.
+- The server's Starter sets gain `starter-fr` (150 words of the French of France, each naming its `fr-words` key, with
+  an English and a German review gloss).
+
 ## Italian grammar drills and Starter words (contract 324)
 
 - **`languages/profiles.json`**: `it` lists `grammarDrills` `genders`, `plurals` and `verb-forms`.
