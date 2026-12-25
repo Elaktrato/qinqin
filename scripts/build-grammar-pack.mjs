@@ -692,10 +692,15 @@ export function checkItIpa(reading) {
 // syllable dot and spaces. French has no lexical stress, so no stress mark is written; the length mark ː is refused
 // too. A letter of the spelling (c, h, q, x, r) is refused; y is the vowel of tu.
 const FR_IPA = new Set([...'aɑeɛiouyøœəɔjwɥbdfɡklmnɲŋpʁstvzʃʒ\u0303‿. ']);
+const FR_NASAL_BASES = new Set([...'ɑɛɔœ']);
 export function checkFrIpa(reading) {
 	if (!/^\/[^/]+\/$/.test(reading)) return 'want the IPA between slashes, like /ʒə paʁl fʁɑ̃sɛ/';
-	for (const ch of Array.from(reading.slice(1, -1).normalize('NFD'))) {
+	const chars = Array.from(reading.slice(1, -1).normalize('NFD'));
+	if (!chars.some((ch) => ch !== ' ')) return 'want a transcription, not only spaces';
+	for (const [i, ch] of chars.entries()) {
 		if (!FR_IPA.has(ch)) return `${JSON.stringify(ch)} is not a symbol of the French IPA (spelling letters, stress and length marks, capitals and punctuation are refused)`;
+		// Only the four nasal vowels take the tilde: ã or ñ is the spelling, not the IPA.
+		if (ch === '\u0303' && !FR_NASAL_BASES.has(chars[i - 1])) return `${JSON.stringify((chars[i - 1] ?? '') + ch)} is not a nasal vowel of the French IPA (ɑ̃ ɛ̃ ɔ̃ œ̃)`;
 	}
 	return '';
 }
