@@ -10713,7 +10713,7 @@
             "se téléphonons",
             "nous téléphonent"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "b1-pronominal-verbs-2",
@@ -10781,7 +10781,7 @@
             "écrites",
             "écrite"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "b1-pronominal-verbs-8",
@@ -10793,7 +10793,7 @@
             "se aiment",
             "aiment"
           ],
-          "noOrder": false
+          "noOrder": true
         }
       ],
       "words": [
@@ -11006,7 +11006,7 @@
             "pourtant que",
             "donc que"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "b1-contrast-6",
@@ -11081,7 +11081,7 @@
             "n'avons pas",
             "ne avoir pas"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "b1-purpose-2",
@@ -11093,7 +11093,7 @@
             "comprendras",
             "comprendre"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "b1-purpose-3",
@@ -11105,7 +11105,7 @@
             "entendra",
             "entendre"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "b1-purpose-4",
@@ -11117,7 +11117,7 @@
             "pour que",
             "afin"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "b1-purpose-5",
@@ -11129,7 +11129,7 @@
             "pour",
             "de peur"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "b1-purpose-6",
@@ -11141,7 +11141,7 @@
             "pourras",
             "pouvoir"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "b1-purpose-7",
@@ -11153,7 +11153,7 @@
             "afin que",
             "afin"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "b1-purpose-8",
@@ -11165,7 +11165,7 @@
             "pour lui",
             "afin d'il"
           ],
-          "noOrder": false
+          "noOrder": true
         }
       ],
       "words": [
@@ -11240,7 +11240,7 @@
             "pleuvra",
             "pleuvait"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "b1-time-clauses-5",
@@ -11263,7 +11263,7 @@
             "reviendrai",
             "revenir"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "b1-time-clauses-7",
@@ -11563,7 +11563,7 @@
             "mourrut",
             "mourat"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "b1-passe-simple-2",
@@ -11708,7 +11708,7 @@
             "vieux",
             "vieille"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "b1-irregular-forms-4",
@@ -11983,7 +11983,7 @@
             "même quand",
             "quand"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "b1-adverbs-nuance-7",
@@ -12161,7 +12161,7 @@
             "allons",
             "vont"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "b1-register-2",
@@ -12194,7 +12194,7 @@
             "s'il te plaît",
             "s'il vous plaisez"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "b1-register-5",

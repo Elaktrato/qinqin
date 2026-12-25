@@ -198,7 +198,7 @@
 							"se téléphonons",
 							"nous téléphonent"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -296,7 +296,7 @@
 							"écrites",
 							"écrite"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": true,
 						"kinds": [
 							"similar",
@@ -313,7 +313,7 @@
 							"se aiment",
 							"aiment"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -599,7 +599,7 @@
 							"pourtant que",
 							"donc que"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -698,7 +698,7 @@
 							"n'avons pas",
 							"ne avoir pas"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -715,7 +715,7 @@
 							"comprendras",
 							"comprendre"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": true,
 						"kinds": [
 							"similar",
@@ -732,7 +732,7 @@
 							"entendra",
 							"entendre"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -749,7 +749,7 @@
 							"pour que",
 							"afin"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -766,7 +766,7 @@
 							"pour",
 							"de peur"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -783,7 +783,7 @@
 							"pourras",
 							"pouvoir"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -800,7 +800,7 @@
 							"afin que",
 							"afin"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": true,
 						"kinds": [
 							"similar",
@@ -817,7 +817,7 @@
 							"pour lui",
 							"afin d'il"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -916,7 +916,7 @@
 							"pleuvra",
 							"pleuvait"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -949,7 +949,7 @@
 							"reviendrai",
 							"revenir"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -1356,7 +1356,7 @@
 							"mourrut",
 							"mourat"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -1555,7 +1555,7 @@
 							"vieux",
 							"vieille"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": true,
 						"kinds": [
 							"similar",
@@ -1933,7 +1933,7 @@
 							"même quand",
 							"quand"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -2174,7 +2174,7 @@
 							"allons",
 							"vont"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": true,
 						"kinds": [
 							"similar",
@@ -2222,7 +2222,7 @@
 							"s'il te plaît",
 							"s'il vous plaisez"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": true,
 						"kinds": [
 							"similar",
