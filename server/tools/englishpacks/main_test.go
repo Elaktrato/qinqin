@@ -5,6 +5,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"reflect"
 	"regexp"
 	"slices"
 	"strings"
@@ -17,7 +18,7 @@ func buildFixture(t *testing.T) string {
 	t.Helper()
 	out := filepath.Join(t.TempDir(), "packs")
 	err := run([]string{"build", "--enwikt", "testdata/enwiktionary-en.jsonl", "--dewikt", "testdata/dewiktionary-en.jsonl",
-		"--freq", "testdata/en_full.txt", "--freq-pin", "pin.json", "--version", "test", "--out", out, "--gloss-overrides", ""}, io.Discard)
+		"--freq", "testdata/en_full.txt", "--freq-pin", "pin.json", "--version", "test", "--out", out, "--gloss-overrides", "", "--ai-glosses", "testdata/ai-glosses.jsonl"}, io.Discard)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -511,5 +512,24 @@ func TestMainPartOfSpeechFirst(t *testing.T) {
 	}
 	if first["go"] != "verb" || first["well"] != "adverb" {
 		t.Errorf("first entries go %q, well %q: want the verb (more senses) and the adverb (firstPos)", first["go"], first["well"])
+	}
+}
+
+func TestAIMeanings(t *testing.T) {
+	out := buildFixture(t)
+	lines := readLines[glossLine](t, filepath.Join(out, idAI, "glosses.json"))
+	want := [][]string{{"(A hole sunk into the ground to reach water.) bunar, zdenac"}, {"(A spring of water.) izvor"}}
+	if got := lines["well|noun"].Senses; !reflect.DeepEqual(got, want) {
+		t.Errorf("well|noun = %v, want %v (an answer naming no definition is left out)", got, want)
+	}
+	if len(lines) != 1 {
+		t.Errorf("en-hr-ai has %d words, want only well|noun (nothere is no entry)", len(lines))
+	}
+	b, err := os.ReadFile(filepath.Join(out, "gaps.tsv"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(b), "\twell|noun\twell\tnoun\t1) A hole sunk into the ground to reach water. ¦ 2) A spring of water.\t") {
+		t.Errorf("gaps.tsv lacks well|noun with its numbered definitions:\n%s", b)
 	}
 }

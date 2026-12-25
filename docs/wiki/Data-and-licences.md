@@ -933,6 +933,12 @@ German or Croatian line:
   all slang (*came* of *cum*) and the parts after a contraction's apostrophe (*t* of *don't*) count for nothing. The list splits negative contractions
   (*don't*: *don*, *t*); their first part counts for its verb (*do*; *won*, mostly from *won't*, for *will*). The Top 500/1000/2000
   decks leave out the words labelled `US`, as Portuguese leaves out Brazilian ones.
+- `en-hr-ai` (with `--freq`): Croatian meanings an AI model (Claude) wrote for the entries without a Croatian line among
+  the 8,000 most frequent words (each word's first entry; for the first 1,500 also its other entries with two English
+  meanings or more), checked once by agents acting as teachers and labelled AI-written. The answers are committed as
+  `server/tools/englishpacks/ai-glosses.jsonl.gz` (one line per entry key: `{"key", "senses": [{"of", "hr"}]}`, `of`
+  naming the English definition it translates); the build writes `gaps.tsv`, the entries still to answer, into the
+  report. A word with several meanings shows the English definition in brackets before each.
 - `en-sentences-tatoeba-de` and `en-sentences-tatoeba-hr` (`go run ./tools/tatoeba english`): Tatoeba's English
   sentences with German or Croatian translations, filed under `en-words` through `en-forms`. Most English words have
   entries of several parts of speech (*house*, a noun and a verb): the `english` rules of
@@ -945,8 +951,8 @@ German or Croatian line:
 once it is on the default branch). It downloads the extracts named on `https://kaikki.org/dictionary/English/` and
 `https://kaikki.org/dewiktionary/Englisch/`, reads each Wiktionary's licence page (and stops when it names no CC BY-SA
 licence), records each file's URL, size and SHA-256 in its summary, downloads the pinned FrequencyWords list, builds
-the packs (the five above, `en-frequency` and the two Tatoeba packs), writes the build report and the `remote-packs.tsv` lines (language `en`; gloss `-` except `de` and
-`hr`) and uploads the pack folders as `english-packs`, the report with `review-sample.tsv` as `english-packs-report`
+the packs (the five above, `en-frequency`, `en-hr-ai` and the two Tatoeba packs), writes the build report and the `remote-packs.tsv` lines (language `en`; gloss `-` except `de` and
+`hr`) and uploads the pack folders as `english-packs`, the report with `review-sample.tsv` and `gaps.tsv` as `english-packs-report`
 and the zips as `english-packs-release`. Locally, from `server/`:
 
 ```sh

@@ -3,6 +3,7 @@
 //
 //	go run ./tools/englishpacks build --enwikt <extract> --dewikt <extract> --freq <en_full.txt> --version <version> --out <dir>
 //	    [--enwikt-url <url>] [--dewikt-url <url>] [--freq-top 50000] [--sample 400] [--gloss-overrides <tsv>]
+//	    [--freq-pin <json>] [--ai-glosses <jsonl.gz>]
 //
 // build reads kaikki.org's extracts (wiktextract JSONL, plain or .gz) of English Wiktionary's and German Wiktionary's
 // English entries and a FrequencyWords list, and writes into <dir>:
@@ -23,6 +24,9 @@
 //
 //   - en-frequency: FrequencyWords' list (format freq-csv), each form's count added to its headword (went: go) and an
 //     American spelling's to its British headword;
+//
+//   - en-hr-ai (with --freq and the answers of --ai-glosses): Croatian meanings an AI model wrote for frequent words
+//     without a Croatian line (aipack.go), and gaps.tsv, those words with their English definitions;
 //
 //   - REPORT.md: the counts; review-sample.tsv: the teacher review's sample.
 //
@@ -73,6 +77,7 @@ func run(args []string, out io.Writer) error {
 	fs.StringVar(&c.version, "version", "", "the packs' version")
 	fs.StringVar(&c.out, "out", "", "the directory to write")
 	fs.StringVar(&c.glossOverrides, "gloss-overrides", "tools/englishpacks/gloss-overrides.tsv", "the teacher review's meaning fixes")
+	fs.StringVar(&c.aiGlosses, "ai-glosses", "tools/englishpacks/ai-glosses.jsonl.gz", "the AI's Croatian meanings (en-hr-ai; with --freq)")
 	fs.IntVar(&c.sample, "sample", 400, "the lines of review-sample.tsv")
 	if err := fs.Parse(rest); err != nil {
 		return err
