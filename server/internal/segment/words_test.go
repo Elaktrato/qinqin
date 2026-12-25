@@ -55,7 +55,7 @@ func TestSegmentGermanWords(t *testing.T) {
 	}
 }
 
-// TestSegmentElidedWords: in a language with elision (Italian) a word with an
+// TestSegmentElidedWords: in a language with elision (Italian, French) a word with an
 // apostrophe is a token per piece the dictionary has (l' and uomo, dell' and
 // acqua), a whole word when the dictionary has it with its apostrophe (po'),
 // and the batched path reads it alike.

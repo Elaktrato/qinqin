@@ -239,6 +239,31 @@
    ]
   },
   {
+   "name": "A French heading: Chapitre with a number, a capital Roman numeral or a title after a colon",
+   "input": "Chapitre 1\nJe mange.\nCHAPITRE IV\nJe bois.\nChapitre 5 : La fin\nJe dors.\nChapitre premier de ma vie.",
+   "want": [
+    {
+     "title": "Chapitre 1",
+     "paragraphs": [
+      "Je mange."
+     ]
+    },
+    {
+     "title": "CHAPITRE IV",
+     "paragraphs": [
+      "Je bois."
+     ]
+    },
+    {
+     "title": "Chapitre 5 : La fin",
+     "paragraphs": [
+      "Je dors.",
+      "Chapitre premier de ma vie."
+     ]
+    }
+   ]
+  },
+  {
    "name": "control characters go, a tab is a space",
    "input": "水\u0007を\t飲む。",
    "want": [
