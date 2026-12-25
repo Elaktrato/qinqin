@@ -3,12 +3,13 @@
 // The player is readAloudPlayer.svelte.ts, the rules readAloud.ts (contract reader/read-aloud.json); speed and
 // shadowing are the workspace setting `readAloud`. Built by BookReader at the place its effects had in BookView
 // (the settings, redrawing the sentence, chapter turns, stopping on another book or script, pausing when hidden,
-// the teardown, focus, the keys).
+// the teardown, focus, the keys). Listen first (stories read aloud) reads the chapter with its text hidden, to its end.
 import { tick, untrack } from 'svelte';
 import { goto } from '$app/navigation';
 import { aiVoiceSource, deviceVoice, naturalVoiceSource, withFallback, type VoiceSource } from '#lib/audio/voice.ts';
 import { keepAwake } from '#lib/native/awake.ts';
 import { languageLabel } from '#lib/languages/index.ts';
+import { t } from '#lib/i18n/index.ts';
 import { ReadAloudPlayer } from './readAloudPlayer.svelte';
 import { liveText } from './readAloudText';
 import {
@@ -48,7 +49,17 @@ export class ReaderAloud {
 	bar = $state<HTMLElement | undefined>(undefined);
 	readonly player: ReadAloudPlayer;
 	readonly bookLanguage = $derived.by(() => (this.#r.book ? languageLabel(this.#r.book.language) : ''));
-	readonly live = $derived.by(() => liveText(this.player, this.bookLanguage));
+	// Listen first: the chapter's text is hidden while the learner listens, until they show it again (or open another
+	// book); `listening` is a listen-first reading (the last one started), `listened` counts those that reached their end.
+	hideText = $state(false);
+	listening = $state(false);
+	listened = $state(0);
+	#listenDone = false;
+	readonly live = $derived.by(() =>
+		this.listening && this.player.state === 'idle' && this.player.ended === 'selection'
+			? t('reader.listen.end')
+			: liveText(this.player, this.bookLanguage)
+	);
 	// The voice of the book's script: traditional characters read best with a Taiwanese voice.
 	readonly speechLang = $derived.by(() =>
 		this.#r.book?.language === 'zh' && this.#r.variant === 'traditional' ? 'zh-TW' : (this.#r.book?.language ?? '')
@@ -151,6 +162,20 @@ export class ReaderAloud {
 			void r.openBookId;
 			void r.variant;
 			untrack(() => aloud.close());
+		});
+		// Another book shows its text.
+		$effect(() => {
+			void r.openBookId;
+			untrack(() => (this.hideText = false));
+		});
+		// A listen-first reading ends: counted when it reached the chapter's end (the questions come next).
+		$effect(() => {
+			const state = aloud.state;
+			untrack(() => {
+				if (state !== 'idle' || !this.listening || this.#listenDone) return;
+				this.#listenDone = true;
+				if (aloud.ended === 'selection') this.listened++;
+			});
 		});
 		// The page out of sight (the screen locked, another app or tab): pause where it is.
 		$effect(() => {
@@ -277,19 +302,29 @@ export class ReaderAloud {
 	};
 
 	start = (range: { from: Place; to: Place } | null): void => {
+		this.listening = false;
+		this.#begin(range?.from ?? { p: this.#r.topParagraph ?? 0, offset: 0 }, range?.to ?? null, range === null);
+	};
+
+	/** Listen first: the chapter read from its start to its end with the text hidden. */
+	listen = (): void => {
+		if (!this.canReadAloud) return;
+		this.hideText = true;
+		this.listening = true;
+		this.#listenDone = false;
+		this.#begin({ p: 0, offset: 0 }, null, false);
+	};
+
+	#begin = (from: Place, to: Place | null, openEnded: boolean): void => {
 		const r = this.#r;
 		const content = r.content;
 		if (!this.canReadAloud || !content) return;
 		const texts = r.paragraphs.map((p) => paragraphString(p));
-		const from = range?.from ?? { p: r.topParagraph ?? 0, offset: 0 };
 		this.#chapter = content.n;
 		this.#turnTo = null;
 		// A word or recording playing now would talk over the voice.
 		r.session.player.stop();
-		void this.player.start(planRange(texts, from, range?.to ?? null), {
-			lang: this.speechLang,
-			openEnded: range === null
-		});
+		void this.player.start(planRange(texts, from, to), { lang: this.speechLang, openEnded });
 		void tick().then(() => this.pause?.focus());
 	};
 

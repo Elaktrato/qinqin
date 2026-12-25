@@ -15,6 +15,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **Listen first in the Reader.** The new eye button beside **Read aloud** reads a chapter to you with the text
+  blurred, then you show the text when you are ready, so any book or graded story becomes listening practice. Graded
+  readers in Chinese and German now end each chapter with three questions about it, in the text's language with an
+  English translation on tap, checked on your device without an AI key (more languages to follow).
 - **English dictionary packs.** English can be installed as a study language with about 90,000 words: British spelling
   and Received Pronunciation IPA, American words and spellings labelled ("American spelling · in Britain: colour")
   with the American IPA beside the British one, English definitions, German and Croatian meanings, and a form index

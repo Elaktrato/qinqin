@@ -158,6 +158,22 @@ The **Words** tab of the side rail shows how much of the chapter you can read: "
 
 Below is the list of words you do not know yet, most frequent first (50 at a time), each with its reading, how often it appears and whether it is new or learning. Pick a deck and use **Add selected** or **Add all new words** to add them in one go (adding again adds nothing new; a word that already has a card joins the deck), or **I know these** to mark them known (with **Undo**). Word counts are available for Chinese, Japanese, Korean, German, Russian, Portuguese, Spanish, Lithuanian, Malay and English books; a Russian or Lithuanian word is listed by its dictionary form, without the stress or accent of the form in the text.
 
+## Listen first and questions about a chapter
+
+**Listen first** (the eye button in the reader's top row, beside **Read aloud**) reads the chapter to you from its
+start with the text blurred, so you train your ear before you read: the sentence being read still shows where it is,
+but the text cannot be read or looked up. It uses the same voice, speed and shadowing as read aloud (your AI voice,
+the server's natural voice or the device's) and stops at the end of the chapter instead of going on to the next one.
+**Show the text** above the blurred column, or **Hide the text** in the read-aloud bar (also while reading aloud the
+usual way), brings it back or hides it again; opening another book shows its text.
+
+Every graded reader has **Questions about this chapter** at the end of each chapter: three multiple-choice questions
+in the text's language, written at the text's level, with **Show in English** for the question and its answers. They
+are checked on your device as you pick, show the right answer when you miss it and your score when all are answered;
+**Try again** clears them. When a listen-first reading reaches the end, the page moves to the questions. Nothing is
+sent or saved, and no AI key is needed. Chinese and German have them so far; the other languages follow. Your own
+books keep [Check my understanding](#check-my-understanding) with your AI key.
+
 ## Check my understanding
 
 With your own AI key ([Journal and AI](Journal-and-AI#setting-up-a-provider)), the end of each chapter offers

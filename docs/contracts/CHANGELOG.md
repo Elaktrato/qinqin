@@ -5,6 +5,14 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Graded readers: questions about each chapter (contract 307)
+
+- **`graded/README.md`**: a short text or a story chapter may carry `questions`: none or 2–5 multiple-choice
+  questions `{question, meaning, options: [{text, meaning}], answer}` in the text's language and script with short
+  English meanings, graded on the device. **`graded/format.json`**: cases for valid questions and every refusal.
+  **`graded/catalogue.json`**: each entry gains **`questions`**, a list per chapter (empty where a chapter has none).
+  The Reader shows them under the chapter and offers **Listen first** (the chapter read aloud with its text hidden).
+
 ## English entries: the US variety and the American IPA (contract 306)
 
 - **`inflection/README.md`**: the entry attr `variety` gains `US` (en-words: a word or spelling of North America only;

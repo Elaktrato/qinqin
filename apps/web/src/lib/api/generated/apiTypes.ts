@@ -4128,7 +4128,15 @@ export interface GradedEntry {
 	chapters: number;
 	names: string[];
 	glosses: Gloss[];
+	questions: GradedQuestion[][];
 	humanReviewed: boolean;
+}
+
+export interface GradedQuestion {
+	question: string;
+	meaning: string;
+	options: Option[];
+	answer: number;
 }
 
 export interface GradedRef {
@@ -5015,6 +5023,11 @@ export interface OffsiteView {
 		pausedByRestore: boolean;
 	};
 	runs: RunRecord[];
+}
+
+export interface Option {
+	text: string;
+	meaning: string;
 }
 
 export interface OriginAnswer {

@@ -1,6 +1,8 @@
 <script lang="ts">
 	// The open chapter (#418, from BookView): its heading, text and reading ruler in the <article>, the chapter
-	// links under it, and the room under a vertical column for the phone sheet.
+	// links under it, and the room under a vertical column for the phone sheet. Listen first hides the text (blurred,
+	// inert) until the learner shows it; a graded text's own questions about the chapter follow the article.
+	import { tick, untrack } from 'svelte';
 	import { t } from '#lib/i18n/index.ts';
 	import type { Chapter } from '#lib/api/types.ts';
 	import { Button, IconButton } from '#lib/ui/index.ts';
@@ -10,12 +12,14 @@
 	import { chapterGlosses } from './graded/catalogue';
 	import BookPhoto from './BookPhoto.svelte';
 	import ComprehensionCheck from './ComprehensionCheck.svelte';
+	import ChapterQuestions from './ChapterQuestions.svelte';
 	import { passageOf } from './comprehension';
 	import ChapterText from './ChapterText.svelte';
 	import ReadingRuler from './ReadingRuler.svelte';
 	import { wordCountsSupported } from './wordsPanel';
 	import { chapterTitle } from './position';
 	import { LIBRARY_HREF, bookHref } from './route';
+	import { reducedMotion } from './readerDisplay.svelte';
 	import type { BookReader } from './bookReader.svelte';
 
 	let {
@@ -49,6 +53,22 @@
 		return () => {
 			stale = true;
 		};
+	});
+	const questions = $derived(graded?.questions[content.n] ?? []);
+	let questionsHeading = $state<HTMLElement>();
+	let showTextButton = $state<HTMLElement>();
+	// A listen-first reading reached the chapter's end: on to the questions (or to Show the text without any).
+	let seenListened = untrack(() => reader.aloud.listened);
+	$effect(() => {
+		const n = reader.aloud.listened;
+		if (n === seenListened) return;
+		seenListened = n;
+		void tick().then(() => {
+			const target = questionsHeading ?? showTextButton;
+			if (typeof target?.scrollIntoView === 'function')
+				target.scrollIntoView({ block: 'center', behavior: reducedMotion() ? 'auto' : 'smooth' });
+			target?.focus({ preventScroll: true });
+		});
 	});
 	const glosses = $derived(
 		graded === null
@@ -112,26 +132,41 @@
 			<GlossList {glosses} language={graded.language} />
 		</details>
 	{/if}
-	<ChapterText
-		paragraphs={reader.paragraphs}
-		display={reader.display.settings}
-		pieces={reader.readings.pieces}
-		words={reader.readings.words}
-		reveal={reader.reveal}
-		showAll={reader.showAll}
-		lang={reader.textLang}
-		lookup={reader.lookup}
-		marked={reader.marked}
-		highlights={reader.marks.visible.drawn}
-		onhighlight={reader.marks.editFromText}
-		vertical={reader.display.vertical}
-		bind:container={reader.container}
-	/>
+	{#if reader.aloud.hideText}
+		<div class="listen-note">
+			<p>{t('reader.listen.hidden')}</p>
+			<Button bind:element={showTextButton} onclick={() => (reader.aloud.hideText = false)}>
+				{t('reader.listen.showText')}
+			</Button>
+		</div>
+	{/if}
+	<div class="listen-cover" class:hidden-text={reader.aloud.hideText} inert={reader.aloud.hideText}>
+		<ChapterText
+			paragraphs={reader.paragraphs}
+			display={reader.display.settings}
+			pieces={reader.readings.pieces}
+			words={reader.readings.words}
+			reveal={reader.reveal}
+			showAll={reader.showAll}
+			lang={reader.textLang}
+			lookup={reader.lookup}
+			marked={reader.marked}
+			highlights={reader.marks.visible.drawn}
+			onhighlight={reader.marks.editFromText}
+			vertical={reader.display.vertical}
+			bind:container={reader.container}
+		/>
+	</div>
 	<ReadingRuler
 		column={reader.container}
 		enabled={(reader.app.theme.preview ?? reader.app.theme.appearance).readingRuler}
 	/>
 </article>
+{#if questions.length > 0}
+	{#key `${reader.book?.id}:${content.n}`}
+		<ChapterQuestions {questions} textLang={reader.textLang} bind:heading={questionsHeading} />
+	{/key}
+{/if}
 {#if reader.book?.language && !reader.display.vertical}
 	<!-- #235: comprehension questions about this chapter, with the learner's own AI key. -->
 	{#key content.n}
@@ -154,6 +189,25 @@
 	article {
 		position: relative;
 		isolation: isolate;
+	}
+
+	/* Listen first: the text stays in place (the sentence being read still shows where it is) but cannot be read. */
+	.hidden-text {
+		filter: blur(0.45em);
+		user-select: none;
+	}
+
+	.listen-note {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-2) var(--space-3);
+		margin-block: var(--space-3);
+	}
+
+	.listen-note p {
+		margin: 0;
+		color: var(--readable-muted);
 	}
 
 	.chapter-title {

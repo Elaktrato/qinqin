@@ -81,6 +81,8 @@
 					language={reader.aloud.bookLanguage}
 					onrate={(rate) => void reader.aloud.change({ rate })}
 					onshadowing={(shadowing) => void reader.aloud.change({ shadowing })}
+					hideText={reader.aloud.hideText}
+					onhidetext={(on) => (reader.aloud.hideText = on)}
 					bind:pauseButton={reader.aloud.pause}
 					bind:element={reader.aloud.bar}
 				/>
