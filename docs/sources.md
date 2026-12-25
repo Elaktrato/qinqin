@@ -2638,9 +2638,9 @@ and
   `'wasm-unsafe-eval'` in the Content-Security-Policy, so the owner chose the server (2026-12-09).
 - **Supertonic**: its model licence is OpenRAIL-M, a licence with use restrictions, not an open licence the project
   accepts.
-- **A Spanish natural voice** (2026-12-09): every Spanish grapheme-to-phoneme front end available is GPL espeak-ng,
-  which the then MIT code did not take. Since the code is AGPL (PR 964), espeak-ng is in the image for the Piper
-  voices, and Spanish speaks with `piper-es-davefx`.
+- **A Spanish natural voice** (not taken on 2026-12-09, taken later): every Spanish grapheme-to-phoneme front end
+  available is GPL espeak-ng, which the then MIT code did not take. Since the code is AGPL (PR 964), espeak-ng is in
+  the image for the Piper voices, and Spanish speaks with `piper-es-davefx` (above).
 
 ## Local-only data
 
