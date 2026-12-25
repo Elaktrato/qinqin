@@ -6,6 +6,7 @@
 // and selections into text offsets. The timing (grace, aborts, stale
 // results) lives in the DOM-free HoverLookup and NestedScan, what a tap is
 // in tapGesture, and where the word scrolls to in keepAbove.
+import { untrack } from 'svelte';
 import { isImeKey } from '#lib/ui/ime.ts';
 import { defaultMatcher } from '#lib/shortcuts/bindings.ts';
 import { lookupAt } from '#lib/api/lookup.ts';
@@ -398,7 +399,10 @@ export class LookupController implements PopupHost {
 		this.#selectionAbort = null;
 		this.#selectionSpan = null;
 		this.selectedSpan = null;
-		this.picked = leaveBar(this.picked, this.wordParagraph());
+		this.picked = leaveBar(
+			untrack(() => this.picked),
+			this.wordParagraph()
+		); // effects call close()
 		clearTimeout(this.#selectionTimer);
 		cancelAnimationFrame(this.#frame);
 		this.#frame = 0;
