@@ -234,7 +234,10 @@ vowel with an apostrophe joined to the next word (*l'uomo*, *dell'acqua*, *c'è*
 - **The pieces**: a word no entry matches whole is cut after each apostrophe followed by a letter, the apostrophe
   kept with the piece before it (*l'* | *uomo*, *dell'* | *acqua*, *qu'* | *aujourd'* | *hui*). From the first piece
   on, the longest run of pieces that an entry matches whole is a part (*qu'* + *aujourd'hui*); a piece that starts no
-  matching run is skipped (no part: *xyzzy'acqua* gives only *acqua*). A run that ends the word in an apostrophe is
+  matching run is skipped (no part: *xyzzy'acqua* gives only *acqua*). Since the French profile the word is also cut
+  at each hyphen between two letters, the hyphen in neither piece, so the pronoun a question or an imperative joins
+  with a hyphen is read on its own (*dit* + *il*, *qu'* + *est* + *ce*, *donne* + *moi*; *a-t-il* gives *a* and *il*,
+  the euphonic *t* matching no entry), while a word an entry writes with its hyphen stays one (*peut-être*). A run that ends the word in an apostrophe is
   also tried without it, so a closing quotation mark is dropped (*'parola'* finds *parola*). A word of more than
   **6** pieces is read whole only. A lookup answers the part under its offset; segmentation (`/api/segment`) gives
   each part as a token. Its prefetch reads each single piece (and a last one without its apostrophe) with the word;

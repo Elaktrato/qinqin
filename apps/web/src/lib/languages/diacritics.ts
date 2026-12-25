@@ -28,6 +28,13 @@ const STRIPPED = new Set([
 ]);
 const MARK = /^\p{Mn}$/u;
 const LATIN = /^\p{Script=Latin}$/u;
+/** The Latin ligatures stripDiacritics writes as two letters (diacritics.go ligatures). */
+const LIGATURES: ReadonlyMap<string, string> = new Map([
+	['œ', 'oe'],
+	['Œ', 'Oe'],
+	['æ', 'ae'],
+	['Æ', 'Ae']
+]);
 
 /**
  * goLower: lower case one code point at a time, as Go's strings.ToLower: İ is i (JavaScript writes i̇), a final Σ is
@@ -42,7 +49,8 @@ export function goLower(s: string): string {
 /**
  * stripDiacritics: the acute, grave, circumflex, tilde, diaeresis, cedilla, ogonek, caron, dot above and macron of
  * every Latin letter removed, composed
- * or written after it (café, cafe + U+0301 and ç lose them); case kept, marks on other scripts stay (ё, й). NFC.
+ * or written after it (café, cafe + U+0301 and ç lose them), the ligatures œ and æ written as two letters (cœur is
+ * coeur); case kept, marks on other scripts stay (ё, й). NFC.
  */
 export function stripDiacritics(s: string): string {
 	let out = '';
@@ -52,6 +60,11 @@ export function stripDiacritics(s: string): string {
 			if (latin && STRIPPED.has(ch)) continue;
 		} else {
 			latin = LATIN.test(ch);
+			const two = LIGATURES.get(ch);
+			if (two !== undefined) {
+				out += two;
+				continue;
+			}
 		}
 		out += ch;
 	}

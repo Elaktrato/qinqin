@@ -220,9 +220,9 @@ func (s Service) Parts(ctx context.Context, l Lang, runes []rune, start, end int
 	if older, err := s.olderParts(ctx, l, runes, start, end, kinds); older != nil || err != nil {
 		return older, err
 	}
-	// A word with an apostrophe of a language with elision (l'uomo, po'):
-	// its pieces.
-	if lang.ProfileOf(l.Code).Elision && strings.ContainsFunc(word, apostrophe) {
+	// A word with an apostrophe or a hyphen of a language with elision
+	// (l'uomo, po', dit-il): its pieces.
+	if lang.ProfileOf(l.Code).Elision && strings.ContainsFunc(word, func(r rune) bool { return apostrophe(r) || joiner(r) }) {
 		return s.elidedParts(ctx, l, runes, start, end, kinds)
 	}
 	// A language whose profile reads no compounds (Portuguese, #735) keeps
@@ -271,41 +271,60 @@ func (s Service) Parts(ctx context.Context, l Lang, runes []rune, start, end int
 	return parts, nil
 }
 
-// maxElidedPieces is the most apostrophe pieces of one word read apart: a
-// longer chain of them is read whole only.
+// maxElidedPieces is the most pieces of one word read apart: a longer chain
+// of them is read whole only.
 const maxElidedPieces = 6
 
-// elidedParts reads the word [start, end) of a language with elision that
-// matches nothing whole as its pieces (lang.Profile.Elision): the word is cut
-// after each apostrophe followed by a letter, the apostrophe kept with the
-// piece before it, as the dictionary writes an elided word (l' + uomo, dell' +
-// acqua, qu' + aujourd'hui). From the first piece on, the longest run of
-// pieces that an entry matches whole is a part (aujourd'hui stays one); a
-// piece no run starting with it matches is skipped. A run ending the word in
-// an apostrophe that no entry keeps (a closing quotation mark: parola') is
-// also tried without it.
-func (s Service) elidedParts(ctx context.Context, l Lang, runes []rune, start, end int, kinds []string) ([]Part, error) {
-	cuts := []int{start}
+// pieceBounds are the pieces of the word [start, end) of a language with
+// elision: it is cut after each apostrophe followed by a letter, the
+// apostrophe kept with the piece before it (l' | uomo), and at each hyphen
+// between two letters, the hyphen in neither piece (dit | il of dit-il, a | t
+// | il of a-t-il). starts[k] and ends[k] are the offsets of piece k; nil when
+// the word has no cut.
+func pieceBounds(runes []rune, start, end int) (starts, ends []int) {
+	starts = []int{start}
 	for i := start + 1; i < end; i++ {
-		if apostrophe(runes[i-1]) && wordRune(runes[i]) {
-			cuts = append(cuts, i)
+		switch {
+		case apostrophe(runes[i-1]) && wordRune(runes[i]):
+			ends, starts = append(ends, i), append(starts, i)
+		case joiner(runes[i]) && wordRune(runes[i-1]) && i+1 < end && wordRune(runes[i+1]):
+			ends, starts = append(ends, i), append(starts, i+1)
 		}
 	}
-	cuts = append(cuts, end)
-	if len(cuts)-1 > maxElidedPieces {
+	if len(starts) == 1 {
+		return nil, nil
+	}
+	return starts, append(ends, end)
+}
+
+// elidedParts reads the word [start, end) of a language with elision that
+// matches nothing whole as its pieces (lang.Profile.Elision, pieceBounds):
+// the apostrophe kept with the piece before it, as the dictionary writes an
+// elided word (l' + uomo, dell' + acqua, qu' + aujourd'hui), and a hyphen
+// between pieces left out (French dit + il, est + ce, a + t + il). From the
+// first piece on, the longest run of pieces that an entry matches whole is a
+// part (aujourd'hui and peut-être stay one); a piece no run starting with it
+// matches is skipped. A run ending the word in an apostrophe that no entry
+// keeps (a closing quotation mark: parola') is also tried without it.
+func (s Service) elidedParts(ctx context.Context, l Lang, runes []rune, start, end int, kinds []string) ([]Part, error) {
+	starts, ends := pieceBounds(runes, start, end)
+	if starts == nil {
+		starts, ends = []int{start}, []int{end}
+	}
+	if len(starts) > maxElidedPieces {
 		return nil, nil
 	}
 	var parts []Part
-	for i := 0; i < len(cuts)-1; {
+	for i := 0; i < len(starts); {
 		found := false
-		for j := len(cuts) - 1; j > i && !found; j-- {
-			from, to := cuts[i], cuts[j]
-			ends := []int{to}
+		for j := len(starts) - 1; j >= i && !found; j-- {
+			from, to := starts[i], ends[j]
+			tries := []int{to}
 			if to == end && apostrophe(runes[to-1]) && to-1 > from {
-				ends = append(ends, to-1)
+				tries = append(tries, to-1)
 			}
-			for _, e := range ends {
-				if i == 0 && e == end {
+			for _, e := range tries {
+				if from == start && e == end {
 					continue // the whole word: Parts tried it
 				}
 				got, err := s.LookupIn(ctx, l, string(runes[from:e]), 0, kinds)
@@ -314,7 +333,7 @@ func (s Service) elidedParts(ctx context.Context, l Lang, runes []rune, start, e
 				}
 				if whole := ofLength(got, e-from); len(whole) > 0 {
 					parts = append(parts, Part{Start: from, End: e, Results: shifted(whole, from)})
-					i, found = j, true
+					i, found = j+1, true
 					break
 				}
 			}
@@ -327,43 +346,27 @@ func (s Service) elidedParts(ctx context.Context, l Lang, runes []rune, start, e
 }
 
 // elidedPieces are the pieces of a word that elidedParts reads one by one,
-// each on its own (l' and uomo of l'uomo, and parola of parola'); none for a
-// word without an apostrophe between letters or at its end.
+// each on its own (l' and uomo of l'uomo, dit and il of dit-il, and parola of
+// parola'); none for a word without a cut (pieceBounds) or a last apostrophe.
 func elidedPieces(word []rune) [][]rune {
-	var out [][]rune
-	if pieces := 1 + countCuts(word); pieces > maxElidedPieces {
+	starts, ends := pieceBounds(word, 0, len(word))
+	if starts == nil {
+		if len(word) > 1 && apostrophe(word[len(word)-1]) {
+			return [][]rune{word[:len(word)-1]}
+		}
 		return nil
 	}
-	from := 0
-	for i := 1; i <= len(word); i++ {
-		if i < len(word) && !(apostrophe(word[i-1]) && wordRune(word[i])) {
-			continue
+	if len(starts) > maxElidedPieces {
+		return nil
+	}
+	var out [][]rune
+	for k := range starts {
+		out = append(out, word[starts[k]:ends[k]])
+		if k == len(starts)-1 && apostrophe(word[ends[k]-1]) && ends[k]-1 > starts[k] {
+			out = append(out, word[starts[k]:ends[k]-1])
 		}
-		if i == len(word) && from == 0 && !apostrophe(word[i-1]) {
-			return nil
-		}
-		// The whole word is the word's own window already.
-		if from > 0 || i < len(word) {
-			out = append(out, word[from:i])
-		}
-		if i == len(word) && apostrophe(word[i-1]) && i-1 > from {
-			out = append(out, word[from:i-1])
-		}
-		from = i
 	}
 	return out
-}
-
-// countCuts is the number of apostrophes of word followed by a letter: the
-// cuts elidedParts makes.
-func countCuts(word []rune) int {
-	n := 0
-	for i := 1; i < len(word); i++ {
-		if apostrophe(word[i-1]) && wordRune(word[i]) {
-			n++
-		}
-	}
-	return n
 }
 
 // PieceOffset is the offset a word-mode lookup at offset answers for: the

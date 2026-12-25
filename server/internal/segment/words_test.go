@@ -2,6 +2,7 @@ package segment_test
 
 import (
 	"context"
+	"strings"
 	"testing"
 
 	"qinqin/internal/dbtest"
@@ -101,4 +102,32 @@ func TestSegmentElidedWords(t *testing.T) {
 		t.Errorf("MatchAt at the apostrophe of L’uomo = %+v, %v", m, err)
 	}
 	sameSegments(t, svc, "it", []string{text, "l'xyzzy parola' 'acqua'"})
+}
+
+// TestSegmentHyphenatedWords: in a language with elision (French) a word with
+// a hyphen no entry has whole is a token per piece the dictionary has (dit
+// and il; qu', est and ce), the hyphen in neither; peut-être stays one.
+func TestSegmentHyphenatedWords(t *testing.T) {
+	sqlDB := dbtest.Open(t)
+	importPack(t, sqlDB, pack.Manifest{
+		ID: "fr-test", Name: "fr", Version: "1", Type: "dictionary", Language: "fr",
+		License: "CC0-1.0", Attribution: "test", Format: "json",
+	}, "dictionary.json", `{"entries": [
+	 {"written": "qu'", "kind": "word", "glosses": ["that"]},
+	 {"written": "dit", "kind": "word", "glosses": ["said"]},
+	 {"written": "il", "kind": "word", "glosses": ["he"]},
+	 {"written": "est", "kind": "word", "glosses": ["is"]},
+	 {"written": "ce", "kind": "word", "glosses": ["this"]},
+	 {"written": "peut-être", "kind": "word", "glosses": ["perhaps"]}]}`)
+	got, err := service(sqlDB).Segment(context.Background(), "fr", "Qu'est-ce, dit-il, peut-être ?")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var lemmas []string
+	for _, m := range got {
+		lemmas = append(lemmas, m.Lemma)
+	}
+	if want := "qu' est ce dit il peut-être"; strings.Join(lemmas, " ") != want {
+		t.Errorf("Segment lemmas = %v, want %s", lemmas, want)
+	}
 }
