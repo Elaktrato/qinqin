@@ -40,10 +40,10 @@ type Word struct {
 	Role    string `json:"role"`
 }
 
-// Point is one grammar point. Pack and Lesson name the installed lesson that
+// GrammarPoint is one grammar point. Pack and Lesson name the installed lesson that
 // teaches it and Title its title; all three are "" when no installed lesson
 // does.
-type Point struct {
+type GrammarPoint struct {
 	Point  string `json:"point"`
 	Note   string `json:"note"`
 	Pack   string `json:"pack"`
@@ -55,7 +55,7 @@ type Point struct {
 type Answer struct {
 	Translation string  `json:"translation"`
 	Words       []Word  `json:"words"`
-	Grammar     []Point `json:"grammar"`
+	Grammar     []GrammarPoint `json:"grammar"`
 }
 
 // Saved is an answer as kept, with what wrote it and when (RFC 3339, UTC).
@@ -163,7 +163,7 @@ func clean(s string, max int) string {
 // is not is dropped), a grammar point needs a name, and a lesson link stays
 // only when lessons lists it.
 func Clean(sentence string, reply ai.ExplainReply, lessons Lessons) (Answer, bool) {
-	a := Answer{Translation: clean(reply.Translation, MaxTranslationRunes), Words: []Word{}, Grammar: []Point{}}
+	a := Answer{Translation: clean(reply.Translation, MaxTranslationRunes), Words: []Word{}, Grammar: []GrammarPoint{}}
 	for _, w := range reply.Words {
 		text := clean(w.Text, MaxWordRunes)
 		if text == "" || !strings.Contains(sentence, text) || len(a.Words) >= MaxWords {
@@ -173,7 +173,7 @@ func Clean(sentence string, reply ai.ExplainReply, lessons Lessons) (Answer, boo
 			Meaning: clean(w.Meaning, MaxWordFieldRunes), Role: clean(w.Role, MaxWordFieldRunes)})
 	}
 	for _, g := range reply.Grammar {
-		p := Point{Point: clean(g.Point, MaxPointRunes), Note: clean(g.Note, MaxNoteRunes)}
+		p := GrammarPoint{Point: clean(g.Point, MaxPointRunes), Note: clean(g.Note, MaxNoteRunes)}
 		if p.Point == "" || len(a.Grammar) >= MaxPoints {
 			continue
 		}
@@ -215,7 +215,7 @@ func Get(ctx context.Context, sqlDB *sql.DB, k Key) (Saved, bool, error) {
 		s.Words = []Word{}
 	}
 	if s.Grammar == nil {
-		s.Grammar = []Point{}
+		s.Grammar = []GrammarPoint{}
 	}
 	for i, g := range s.Grammar {
 		if g.Pack == "" {

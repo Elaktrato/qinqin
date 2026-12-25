@@ -3813,7 +3813,7 @@ export interface Expansion {
 export interface ExplainAnswer {
 	translation: string;
 	words: ExplainWord[];
-	grammar: Point[];
+	grammar: GrammarPoint[];
 	provider: string;
 	model: string;
 	createdAt: string;
@@ -4187,6 +4187,14 @@ export interface GrammarMistake {
 	annotationId: string;
 	quote: string;
 	correction: string;
+}
+
+export interface GrammarPoint {
+	point: string;
+	note: string;
+	pack: string;
+	lesson: string;
+	title: string;
 }
 
 export interface GroupDashboardAnswer {
@@ -5315,14 +5323,6 @@ export interface PlanAnswer {
 		push: boolean;
 	};
 	slots: Slot[];
-}
-
-export interface Point {
-	point: string;
-	note: string;
-	pack: string;
-	lesson: string;
-	title: string;
 }
 
 export interface Policy {

@@ -16,7 +16,7 @@ const explainSentence = "因为下雨所以我没去。"
 type explainBody struct {
 	Translation     string
 	Words           []explain.Word
-	Grammar         []explain.Point
+	Grammar         []explain.GrammarPoint
 	Provider, Model string
 	CreatedAt       string
 	Saved           bool

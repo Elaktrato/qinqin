@@ -2375,7 +2375,7 @@ Uses [SearchReading](#searchreading).
 interface ExplainAnswer {
 	translation: string;
 	words: ExplainWord[];
-	grammar: Point[];
+	grammar: GrammarPoint[];
 	provider: string;
 	model: string;
 	createdAt: string;
@@ -2383,7 +2383,7 @@ interface ExplainAnswer {
 }
 ```
 
-Uses [ExplainWord](#explainword), [Point](#point).
+Uses [ExplainWord](#explainword), [GrammarPoint](#grammarpoint).
 
 ### ExplainWord
 
@@ -2975,6 +2975,18 @@ interface GrammarMistake {
 	annotationId: string;
 	quote: string;
 	correction: string;
+}
+```
+
+### GrammarPoint
+
+```ts
+interface GrammarPoint {
+	point: string;
+	note: string;
+	pack: string;
+	lesson: string;
+	title: string;
 }
 ```
 
@@ -4775,18 +4787,6 @@ interface PlanAnswer {
 ```
 
 Uses [Channels](#channels), [Slot](#slot).
-
-### Point
-
-```ts
-interface Point {
-	point: string;
-	note: string;
-	pack: string;
-	lesson: string;
-	title: string;
-}
-```
 
 ### Policy
 

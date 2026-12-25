@@ -168,6 +168,19 @@ explanation are in the explanation language of the [journal settings](Journal-an
 you choose another). Only the chapter's text (its first 6,000 characters), your level and that language are sent, the provider and model are named, and the usual AI limits apply.
 Nothing is saved. Not in vertical text yet.
 
+## Explain this sentence
+
+With your own AI key ([Journal and AI](Journal-and-AI#setting-up-a-provider)) or the server's, the lookup of a word
+in a book ends with **Explain this sentence**, and the selection bar on a touch screen has **Explain**. Your AI
+provider explains the sentence the word or the selection is in: a translation, the sentence word by word (each word
+with its reading where the script does not show it, its meaning here and its job in the sentence) and up to six
+grammar points. A grammar point that an installed lesson teaches links to that lesson (in the explanation language
+when a translated pack is installed). Everything is written in the explanation language of the
+[journal settings](Journal-and-AI). Only the sentence, its language, that language and the titles of the installed
+grammar lessons are sent. The answer is saved on the server, so opening the same sentence again shows it at once and
+costs nothing; **Ask again** writes a new one. Saved explanations are deleted with your account and are not part of
+a personal export. It is hidden when the AI features are off.
+
 ## Read next
 
 The library page starts with **Read next** (#183, Chinese and Japanese workspaces): texts where you already know most of the words, the comfortable zone for learning from reading. The candidates are the next chapter of each book in the library (the chapter you are in, or the following one once you have read to its last paragraph; a finished book drops out), every graded reader of the language (in the library or not: **Read** adds it and opens it) and the reading texts of your course's open units (when Courses is on). Each row shows where the text is from, "96% known · 4 new words" and opens it.

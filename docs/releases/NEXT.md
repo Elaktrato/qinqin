@@ -15,6 +15,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **Explain this sentence in the Reader.** The lookup of a word in a book, and the selection bar on a phone, can ask
+  your AI key to explain the sentence: a translation, every word with its reading, meaning and role, and the grammar
+  points, each linked to the installed grammar lesson that teaches it. The answer is saved, so the same sentence costs
+  only once.
 - **Italian as a study language (first step).** An Italian workspace reads its texts word by word, and a lookup of an
   elided word reads each piece: *l'uomo* gives *l'* (the) and *uomo* (man), *dell'acqua* gives *dell'* and *acqua*,
   with the typographic apostrophe (l’uomo) too, while *po'* stays one word. The Italian dictionaries follow as data

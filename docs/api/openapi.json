@@ -5870,7 +5870,7 @@
 					},
 					"grammar": {
 						"items": {
-							"$ref": "#/components/schemas/Point"
+							"$ref": "#/components/schemas/GrammarPoint"
 						},
 						"type": "array"
 					},
@@ -7243,6 +7243,33 @@
 					"annotationId",
 					"quote",
 					"correction"
+				],
+				"type": "object"
+			},
+			"GrammarPoint": {
+				"properties": {
+					"point": {
+						"type": "string"
+					},
+					"note": {
+						"type": "string"
+					},
+					"pack": {
+						"type": "string"
+					},
+					"lesson": {
+						"type": "string"
+					},
+					"title": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"point",
+					"note",
+					"pack",
+					"lesson",
+					"title"
 				],
 				"type": "object"
 			},
@@ -11402,33 +11429,6 @@
 					"channels",
 					"available",
 					"slots"
-				],
-				"type": "object"
-			},
-			"Point": {
-				"properties": {
-					"point": {
-						"type": "string"
-					},
-					"note": {
-						"type": "string"
-					},
-					"pack": {
-						"type": "string"
-					},
-					"lesson": {
-						"type": "string"
-					},
-					"title": {
-						"type": "string"
-					}
-				},
-				"required": [
-					"point",
-					"note",
-					"pack",
-					"lesson",
-					"title"
 				],
 				"type": "object"
 			},

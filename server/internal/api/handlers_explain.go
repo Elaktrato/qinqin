@@ -31,7 +31,7 @@ var (
 type explainAnswer struct {
 	Translation string          `json:"translation"`
 	Words       []explain.Word  `json:"words"`
-	Grammar     []explain.Point `json:"grammar"`
+	Grammar     []explain.GrammarPoint `json:"grammar"`
 	Provider    string          `json:"provider"`
 	Model       string          `json:"model"`
 	CreatedAt   string          `json:"createdAt"`

@@ -12,6 +12,7 @@
 	import { useApp, useSession } from '#lib/context/context.ts';
 	import ReadAloudBar from './ReadAloudBar.svelte';
 	import { BookReader } from './bookReader.svelte';
+	import { SentenceExplainer } from './sentenceExplainer.svelte';
 	import BookTopRow from './BookTopRow.svelte';
 	import BookChapter from './BookChapter.svelte';
 	import BookCredits from './BookCredits.svelte';
@@ -31,6 +32,11 @@
 		id: () => id,
 		chapter: () => chapter,
 		at: () => at
+	});
+	// Explain this sentence: the book's language, explained in its workspace's journal explanation language.
+	const explainer = new SentenceExplainer({
+		language: () => reader.book?.language ?? '',
+		workspaceId: () => reader.studyWorkspaceId
 	});
 </script>
 
@@ -93,6 +99,7 @@
 				studyWorkspaceId={reader.studyWorkspaceId}
 				highlighter={reader.marks.highlighter}
 				stateLine={reader.words.wordStateLine}
+				explainer={reader.book?.language ? explainer : null}
 			/>
 			<!-- An each over at most one item: a new key is a fresh editor, and
 			     the closing one keeps its own values while it is torn down. -->
