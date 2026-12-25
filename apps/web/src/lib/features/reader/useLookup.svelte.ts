@@ -33,7 +33,7 @@ import { anchorOf, inPopup, onLookupBackdrop, PopupPointer } from './popupPointe
 import type { PopupHost } from './popupHost';
 import { PopupStack } from './popupStack.svelte';
 import { copyTextOf } from './copySelection';
-import { focusOn, inPicked, PICKED_PRESS_MS } from './pickedBar';
+import { inPicked, leaveBar, PICKED_PRESS_MS } from './pickedBar';
 import { lookupSelection, selectionSpanTarget, type PickedSelection, type SelectionAt } from './selectionLookup';
 import { TAP_IGNORE, TAP_SETTLE_MS, TapTracker, tapProbes, touchClick, type PointerSample } from './tapGesture';
 
@@ -216,7 +216,6 @@ export class LookupController implements PopupHost {
 				this.closeTop();
 			} else if (this.picked && !isImeKey(e) && isCloseKey(e)) {
 				e.preventDefault();
-				if (inPicked(document.activeElement)) focusOn(this.wordParagraph()); // not lost with the bar
 				this.dismissPicked();
 			}
 			// A keyboard selection (Shift+arrow, Ctrl+A) opens a lookup; keys on the bar itself select nothing.
@@ -399,7 +398,7 @@ export class LookupController implements PopupHost {
 		this.#selectionAbort = null;
 		this.#selectionSpan = null;
 		this.selectedSpan = null;
-		this.picked = null;
+		this.picked = leaveBar(this.picked, this.wordParagraph());
 		clearTimeout(this.#selectionTimer);
 		cancelAnimationFrame(this.#frame);
 		this.#frame = 0;
@@ -694,7 +693,7 @@ export class LookupController implements PopupHost {
 
 	/** Closes the selection bar; with `deselect` (Escape) the page's selection goes too. */
 	dismissPicked(deselect = true): void {
-		this.picked = null;
+		this.picked = leaveBar(this.picked, this.wordParagraph());
 		this.selectedSpan = null;
 		if (deselect && typeof window !== 'undefined') window.getSelection()?.removeAllRanges();
 	}

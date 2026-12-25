@@ -30,16 +30,7 @@ import { inPopup } from './popupPointer.svelte';
 import { formatPosition } from './position';
 import { browserStorage } from './prefs';
 import type { BookReader } from './bookReader.svelte';
-
-// Focus an element that is not a tab stop (a paragraph, a highlight):
-// focusable only until focus leaves it again.
-export function focusQuietly(el: HTMLElement): void {
-	if (!el.hasAttribute('tabindex')) {
-		el.tabIndex = -1;
-		el.addEventListener('blur', () => el.removeAttribute('tabindex'), { once: true });
-	}
-	el.focus({ preventScroll: true });
-}
+import { focusQuietly } from '#lib/ui/modal.ts';
 
 export interface EditorState {
 	key: number;

@@ -151,6 +151,19 @@ describe('a touch selection', () => {
 		expect(ctl.picked).toBeNull();
 	});
 
+	it('Look up from the bar gives the focus to the paragraph', async () => {
+		const bar = document.createElement('div');
+		bar.dataset.pickedBar = '';
+		const button = document.createElement('button');
+		bar.append(button);
+		document.body.append(bar);
+		press('touch');
+		await select();
+		button.focus();
+		await ctl.lookUpPicked();
+		expect(document.activeElement).toBe(container.querySelector('[data-p]'));
+	});
+
 	it('Look up with the text changed under it closes the bar', async () => {
 		press('touch');
 		await select();

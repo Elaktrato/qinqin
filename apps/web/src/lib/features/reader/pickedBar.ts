@@ -9,7 +9,11 @@ export const PICKED_PRESS_MS = 1000;
 export const inPicked = (t: EventTarget | null): boolean =>
 	t instanceof Element && t.closest('[data-picked-bar]') !== null;
 
-/** Focuses `el` (a paragraph, not a tab stop) when there is one. */
-export function focusOn(el: HTMLElement | null): void {
-	if (el) focusQuietly(el);
+/**
+ * leaveBar is what `picked` becomes when the bar goes (null): a focus on the bar moves to `paragraph` (not a tab
+ * stop) first, so it is not lost with the bar.
+ */
+export function leaveBar(picked: unknown, paragraph: HTMLElement | null): null {
+	if (picked && paragraph && inPicked(document.activeElement)) focusQuietly(paragraph);
+	return null;
 }
