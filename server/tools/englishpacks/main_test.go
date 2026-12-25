@@ -5,6 +5,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"regexp"
 	"slices"
 	"strings"
 	"testing"
@@ -16,7 +17,7 @@ func buildFixture(t *testing.T) string {
 	t.Helper()
 	out := filepath.Join(t.TempDir(), "packs")
 	err := run([]string{"build", "--enwikt", "testdata/enwiktionary-en.jsonl", "--dewikt", "testdata/dewiktionary-en.jsonl",
-		"--freq", "testdata/en_full.txt", "--version", "test", "--out", out, "--gloss-overrides", ""}, io.Discard)
+		"--freq", "testdata/en_full.txt", "--freq-pin", "pin.json", "--version", "test", "--out", out, "--gloss-overrides", ""}, io.Discard)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -63,8 +64,8 @@ func TestWords(t *testing.T) {
 		keys = append(keys, k)
 	}
 	slices.Sort(keys)
-	want := []string{"January|name", "anaesthetise|verb", "anaesthetize|verb", "anesthetize|verb", "color|noun", "colour|noun", "draught|noun", "favorite|adjective", "favourite|adjective", "go|verb", "gray|noun", "grey|noun", "house|noun",
-		"plaintiff|noun", "realise|verb", "realize|verb", "sidewalk|noun", "species|noun", "storey|noun", "story|noun", "tire|noun", "tyre|noun", "zorbleflux|noun"}
+	want := []string{"January|name", "anaesthetise|verb", "anaesthetize|verb", "anesthetize|verb", "color|noun", "colour|noun", "draught|noun", "favorite|adjective", "favourite|adjective", "go|adjective", "go|verb", "gray|noun", "grey|noun", "house|noun",
+		"plaintiff|noun", "realise|verb", "realize|verb", "sidewalk|noun", "species|noun", "storey|noun", "story|noun", "tire|noun", "tyre|noun", "well|adverb", "well|noun", "zorbleflux|noun"}
 	if !slices.Equal(keys, want) {
 		t.Fatalf("keys %v, want %v", keys, want)
 	}
@@ -453,5 +454,62 @@ func TestMarginalKeepsBritishAndAmericanMeanings(t *testing.T) {
 		if marginal(s) {
 			t.Errorf("marginal(%q, %v) = true, want false", s.gloss, s.tags)
 		}
+	}
+}
+
+func TestFrequency(t *testing.T) {
+	out := buildFixture(t)
+	b, err := os.ReadFile(filepath.Join(out, "en-frequency", "freq.csv"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	rows := strings.Split(strings.TrimSpace(string(b)), "\n")
+	if rows[0] != "term,reading,rank" {
+		t.Fatalf("header %q", rows[0])
+	}
+	var terms []string
+	for _, r := range rows[1:] {
+		terms = append(terms, strings.Split(r, ",")[0])
+	}
+	if slices.Contains(terms, "color") || !slices.Contains(terms, "colour") {
+		t.Errorf("terms %v: color's count goes to colour", terms)
+	}
+	if !slices.Contains(terms, "go") {
+		t.Errorf("terms %v: go missing", terms)
+	}
+}
+
+func TestBestSpelling(t *testing.T) {
+	for _, c := range []struct {
+		sp     []string
+		weight map[string]int
+		want   string
+	}{
+		{[]string{"death", "Death"}, map[string]int{"death": 18, "Death": 17}, "death"},
+		{[]string{"china", "China"}, map[string]int{"china": 7, "China": 22}, "China"},
+		{[]string{"to", "TO"}, map[string]int{"to": 1, "TO": 50}, "to"},
+		{[]string{"ok", "OK"}, map[string]int{"OK": 9}, "OK"},
+		{[]string{"MET"}, map[string]int{}, ""},
+	} {
+		if got := bestSpelling(c.sp, c.weight); got != c.want {
+			t.Errorf("bestSpelling(%v) = %q, want %q", c.sp, got, c.want)
+		}
+	}
+}
+
+func TestMainPartOfSpeechFirst(t *testing.T) {
+	out := buildFixture(t)
+	b, err := os.ReadFile(filepath.Join(out, idWords, "dictionary.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	first := map[string]string{}
+	for _, m := range regexp.MustCompile(`"key":\s*"([^"|]+)\|([^"]+)"`).FindAllStringSubmatch(string(b), -1) {
+		if _, ok := first[m[1]]; !ok {
+			first[m[1]] = m[2]
+		}
+	}
+	if first["go"] != "verb" || first["well"] != "adverb" {
+		t.Errorf("first entries go %q, well %q: want the verb (more senses) and the adverb (firstPos)", first["go"], first["well"])
 	}
 }

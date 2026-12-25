@@ -20,6 +20,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   with the American IPA beside the British one, English definitions, German and Croatian meanings, and a form index
   that leads *went* to *go*. Built from English and German Wiktionary (CC BY-SA 4.0); install them under Server admin →
   Packs.
+- **English word frequency and example sentences.** The pack `en-frequency` (from FrequencyWords, CC BY-SA 4.0) ranks
+  English words for the new-card order and the Top 500/1000/2000 starter decks, which leave out words of North
+  America only; Tatoeba's English sentences with German or Croatian translations (CC BY 2.0 FR) come as
+  `en-sentences-tatoeba-de` and `en-sentences-tatoeba-hr`.
 - **Word families on the entry page.** German, Russian, Spanish and Portuguese words show the words made from the
   same root (*Fahrer*: *fahren*, *Fahrt*, *Abfahrt*, *Fahrzeug*...), the most frequent first, each with its meaning
   and a link, so one word helps you learn several. The links come from English Wiktionary (CC BY-SA 4.0). Run
