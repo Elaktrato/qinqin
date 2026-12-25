@@ -433,6 +433,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   text to put in order (HSK 5). The report scores each section out of 100 with an estimated pass at 60%. Exams are
   written in simplified characters and shown in traditional to learners who read traditional. Written for qinqin and
   checked by a reviewer who solved them blind; not yet reviewed by a native speaker.
+- **German practice exams.** German workspaces get Practice → Practice exams, starting with A1 and A2 (`de-exam-a1`, `de-exam-a2`): words
+  and grammar for the gap, a short text with numbered gaps, short messages, notices to match to people's situations
+  and a longer text, three choices marked a, b, c. The report scores vocabulary, grammar and reading out of 100 each
+  with an estimated pass at 60%, and links the grammar lessons to repeat in the German grammar pack you have
+  (English or Croatian). Written for qinqin and checked by AI reviewers; not connected with any exam provider and not
+  yet reviewed by a native speaker.
 - **Word Salad, Cloze and Tones for one-character Chinese words.** 是, 我 and the other words written with one character
   (the course's first units) now get Word Salad, Tone and Cloze cards in Study all, with example sentences from the new
   bundled pack `zh-sentences-tatoeba-chars` (Tatoeba sentences of `zh-sentences-tatoeba` filed under 1,390 characters).

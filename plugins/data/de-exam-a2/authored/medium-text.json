@@ -1,0 +1,1122 @@
+[
+	{
+		"id": "a2-medium-text-0001",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Lena,\n\nwie geht es dir? Ich habe lange nicht geschrieben, weil ich seit drei Wochen eine neue Stelle habe. Ich arbeite jetzt in einer Bäckerei in der Goethestraße, nur zehn Minuten von meiner Wohnung entfernt. Ich muss sehr früh aufstehen, denn meine Arbeit beginnt schon um halb sechs. Am Anfang war das schwer für mich, aber jetzt gehe ich einfach früher ins Bett.\n\nMeine Kolleginnen sind sehr nett und helfen mir oft. Am Vormittag verkaufe ich Brot und Brötchen, und am Nachmittag helfe ich manchmal in der Küche. Dort backen wir Kuchen. Am liebsten mache ich Apfelkuchen!\n\nDas Beste ist: Ich bin schon um zwei Uhr fertig. Dann habe ich genug Zeit für meinen Deutschkurs am Abend. Am Samstag muss ich leider auch arbeiten, aber dafür habe ich am Montag frei.\n\nMöchtest du mich nicht bald besuchen? Du kannst gern an einem Montag kommen. Dann trinken wir zusammen Kaffee, und ich bringe ein Stück Kuchen mit.\n\nViele Grüße\nAyşe"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0001-1",
+				"stem": "Warum hat Ayşe lange nicht geschrieben?",
+				"choices": [
+					"Sie muss am Samstag immer arbeiten.",
+					"Sie hat seit drei Wochen eine neue Stelle.",
+					"Sie lernt am Abend für ihren Deutschkurs."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Ayşe writes that she hasn't written \"weil ich seit drei Wochen eine neue Stelle habe\". She works on Saturdays and has a course, but she gives the new job as the reason.",
+					"hr": "Ayşe piše da se nije javila „weil ich seit drei Wochen eine neue Stelle habe”. Subotom radi i ide na tečaj, ali kao razlog navodi novi posao."
+				}
+			},
+			{
+				"id": "a2-medium-text-0001-2",
+				"stem": "Ayşes Arbeit in der Bäckerei beginnt …",
+				"choices": [
+					"um halb sechs.",
+					"um zwei Uhr.",
+					"um zehn Uhr."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Meine Arbeit beginnt schon um halb sechs\" (5:30). At two o'clock she finishes, and ten minutes is the way to her flat.",
+					"hr": "„Meine Arbeit beginnt schon um halb sechs” (5:30). U dva sata završava, a do stana joj treba deset minuta."
+				}
+			},
+			{
+				"id": "a2-medium-text-0001-3",
+				"stem": "Was macht Ayşe am Nachmittag manchmal?",
+				"choices": [
+					"Sie verkauft Brot und Brötchen.",
+					"Sie besucht ihren Deutschkurs.",
+					"Sie hilft in der Küche."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Am Nachmittag helfe ich manchmal in der Küche.\" She sells bread in the morning and goes to her course in the evening.",
+					"hr": "„Am Nachmittag helfe ich manchmal in der Küche.” Kruh prodaje ujutro, a na tečaj ide navečer."
+				}
+			},
+			{
+				"id": "a2-medium-text-0001-4",
+				"stem": "Ayşe möchte, dass Lena sie … besucht.",
+				"choices": [
+					"an einem Samstag",
+					"an einem Montag",
+					"am Abend nach dem Kurs"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Ayşe is free on Mondays and writes \"Du kannst gern an einem Montag kommen.\" On Saturdays she works.",
+					"hr": "Ayşe ponedjeljkom ima slobodno i piše „Du kannst gern an einem Montag kommen.” Subotom radi."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0002",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Mareks Blog: Meine Woche ohne Auto\n\nLetzten Montag war mein Auto kaputt. Die Werkstatt hat gesagt: „Wir brauchen ein neues Teil, das dauert eine Woche.“ Was sollte ich jetzt machen? Ich wohne in einem Dorf, und mein Büro ist in der Stadt, zwölf Kilometer entfernt.\n\nAm Montag und Dienstag bin ich mit dem Bus gefahren. Das war aber nicht so gut: Der Bus fährt nur einmal pro Stunde, und am Dienstag ist er zwanzig Minuten zu spät gekommen. Mein Chef hat sich geärgert.\n\nDann hat mir mein Nachbar Jonas sein altes Fahrrad geliehen. Am Mittwoch bin ich zum ersten Mal mit dem Rad ins Büro gefahren. Ich habe fast eine Stunde gebraucht und war danach sehr müde. Aber am Donnerstag ging es schon besser, und am Freitag war ich nur noch 45 Minuten unterwegs.\n\nIch habe in dieser Woche viel gelernt. Auf dem Fahrrad sieht man mehr: Felder, Tiere, kleine Cafés am Weg. Und ich habe mich nach der Arbeit viel besser gefühlt. Seit gestern habe ich mein Auto wieder. Aber ich glaube, ich fahre jetzt zweimal pro Woche mit dem Rad. Jonas sagt, ich kann sein Fahrrad behalten, bis ich ein eigenes kaufe."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0002-1",
+				"stem": "Warum hatte Marek eine Woche kein Auto?",
+				"choices": [
+					"Er hat es seinem Nachbarn geliehen.",
+					"Es war kaputt und musste repariert werden.",
+					"Er wollte mehr Sport machen."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Letzten Montag war mein Auto kaputt\", and the garage needed a week for a new part. It was Jonas who lent Marek his bike, not the other way round.",
+					"hr": "„Letzten Montag war mein Auto kaputt”, a radionici je za novi dio trebao tjedan dana. Jonas je Mareku posudio bicikl, a ne obrnuto."
+				}
+			},
+			{
+				"id": "a2-medium-text-0002-2",
+				"stem": "Was war das Problem mit dem Bus?",
+				"choices": [
+					"Er fährt nur einmal pro Stunde.",
+					"Er fährt nicht bis in die Stadt.",
+					"Er hält nicht in Mareks Dorf."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Der Bus fährt nur einmal pro Stunde\", and on Tuesday it was also late.",
+					"hr": "„Der Bus fährt nur einmal pro Stunde”, a u utorak je još i kasnio."
+				}
+			},
+			{
+				"id": "a2-medium-text-0002-3",
+				"stem": "Am Freitag hat Marek für den Weg ins Büro …",
+				"choices": [
+					"45 Minuten gebraucht.",
+					"fast eine Stunde gebraucht.",
+					"zwanzig Minuten gebraucht."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Am Freitag war ich nur noch 45 Minuten unterwegs.\" Almost an hour was on Wednesday; twenty minutes is how late the bus was.",
+					"hr": "„Am Freitag war ich nur noch 45 Minuten unterwegs.” Gotovo sat vremena trebao je u srijedu, a dvadeset minuta je kasnio autobus."
+				}
+			},
+			{
+				"id": "a2-medium-text-0002-4",
+				"stem": "Was möchte Marek in Zukunft machen?",
+				"choices": [
+					"Er kauft sofort ein eigenes Fahrrad.",
+					"Er fährt wieder jeden Tag mit dem Bus.",
+					"Er fährt zweimal pro Woche mit dem Rad."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Ich glaube, ich fahre jetzt zweimal pro Woche mit dem Rad.\" He doesn't say he will buy a bike right away.",
+					"hr": "„Ich glaube, ich fahre jetzt zweimal pro Woche mit dem Rad.” Ne kaže da će odmah kupiti bicikl."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0003",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Neues aus dem Kurs A2.2 – Volkshochschule Bremen-Nord\n\nLiebe Kursteilnehmerinnen und Kursteilnehmer,\n\nhier sind die wichtigsten Informationen für den Monat März.\n\nUnsere Lehrerin, Frau Wagner, ist ab dem 4. März für drei Wochen nicht da, weil sie selbst einen Kurs in Berlin besucht. In dieser Zeit unterrichtet Herr Petrović. Er kennt die Gruppe schon, denn er war im Januar zweimal bei uns.\n\nAchtung: Vom 11. bis zum 22. März findet der Unterricht nicht im Raum 104 statt, sondern im Raum 210 im zweiten Stock. Im Raum 104 bekommen wir neue Computer.\n\nDie Prüfung am Ende des Kurses ist am 12. April. Wer die Prüfung machen möchte, muss sich bis zum 20. März im Büro anmelden. Die Prüfung kostet 80 Euro. Bitte bringen Sie zur Anmeldung Ihren Pass oder Ihren Ausweis mit.\n\nUnd noch etwas Schönes: Jeden Donnerstag nach dem Unterricht treffen sich einige Teilnehmer im Café „Lindenblatt“ gegenüber der Schule. Dort sprechen alle nur Deutsch – über Filme, Essen, Arbeit und alles andere. Jeder ist herzlich willkommen!\n\nViele Grüße\nIhr Team der Volkshochschule"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0003-1",
+				"stem": "Wer unterrichtet den Kurs ab dem 4. März?",
+				"choices": [
+					"Frau Wagner",
+					"Herr Petrović",
+					"eine Lehrerin aus Berlin"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Frau Wagner is away from 4 March, and \"in dieser Zeit unterrichtet Herr Petrović\". Berlin is where Frau Wagner takes a course herself.",
+					"hr": "Frau Wagner nije tu od 4. ožujka, a „in dieser Zeit unterrichtet Herr Petrović”. U Berlinu Frau Wagner sama pohađa tečaj."
+				}
+			},
+			{
+				"id": "a2-medium-text-0003-2",
+				"stem": "Warum ist der Unterricht zwei Wochen lang in einem anderen Raum?",
+				"choices": [
+					"Im Raum 104 bekommt man neue Computer.",
+					"Der Raum 104 ist für die Gruppe zu klein.",
+					"Im Raum 104 schreibt man die Prüfung."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The class moves to room 210 because \"im Raum 104 bekommen wir neue Computer\".",
+					"hr": "Nastava se seli u prostoriju 210 jer „im Raum 104 bekommen wir neue Computer”."
+				}
+			},
+			{
+				"id": "a2-medium-text-0003-3",
+				"stem": "Bis wann muss man sich für die Prüfung anmelden?",
+				"choices": [
+					"bis zum 12. April",
+					"bis zum 22. März",
+					"bis zum 20. März"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"… muss sich bis zum 20. März im Büro anmelden.\" 12 April is the exam itself; 22 March is the last day in room 210.",
+					"hr": "„… muss sich bis zum 20. März im Büro anmelden.” 12. travnja je sam ispit, a 22. ožujka zadnji dan u prostoriji 210."
+				}
+			},
+			{
+				"id": "a2-medium-text-0003-4",
+				"stem": "Was passiert jeden Donnerstag?",
+				"choices": [
+					"Man kann sich im Büro für die Prüfung anmelden.",
+					"Einige Teilnehmer treffen sich in einem Café.",
+					"Die Teilnehmer sehen in der Schule einen Film."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Jeden Donnerstag nach dem Unterricht treffen sich einige Teilnehmer im Café.\" Films are only one topic they talk about there.",
+					"hr": "„Jeden Donnerstag nach dem Unterricht treffen sich einige Teilnehmer im Café.” Filmovi su samo jedna od tema o kojima ondje razgovaraju."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0004",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Grundschule am Park – Information für die Eltern der Klassen 1 bis 4\n\nLiebe Eltern,\n\nab Montag, dem 2. Oktober, gibt es in unserer Schule ein warmes Mittagessen. Der neue Essraum ist im Erdgeschoss neben der Turnhalle. Das Essen kommt jeden Tag frisch von der Firma „Gut & Gesund“ aus unserer Stadt.\n\nDie Kinder können jeden Tag zwischen zwei Essen wählen, eins ist immer ohne Fleisch. Sie essen in zwei Gruppen: Die Klassen 1 und 2 essen um 12 Uhr, die Klassen 3 und 4 um 12:45 Uhr.\n\nEin Essen kostet 3,50 Euro. Sie bezahlen nicht jeden Tag, sondern einmal im Monat per Überweisung. Bitte melden Sie Ihr Kind bis zum 25. September im Sekretariat an. Das Formular finden Sie auch auf unserer Internetseite.\n\nWenn Ihr Kind krank ist und nicht in die Schule kommt, rufen Sie bitte bis 8 Uhr morgens im Sekretariat an. Dann müssen Sie das Essen für diesen Tag nicht bezahlen.\n\nHat Ihr Kind eine Allergie? Dann schreiben Sie das bitte auf das Formular. Die Küche kann dann ein anderes Essen für Ihr Kind kochen.\n\nMit freundlichen Grüßen\nSabine Hoffmann, Schulleiterin"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0004-1",
+				"stem": "Wo essen die Kinder ab Oktober zu Mittag?",
+				"choices": [
+					"im ersten Stock neben dem Sekretariat",
+					"in ihrem Klassenzimmer",
+					"im Erdgeschoss neben der Turnhalle"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Der neue Essraum ist im Erdgeschoss neben der Turnhalle.\"",
+					"hr": "„Der neue Essraum ist im Erdgeschoss neben der Turnhalle.” (Nova blagovaonica je u prizemlju pokraj dvorane.)"
+				}
+			},
+			{
+				"id": "a2-medium-text-0004-2",
+				"stem": "Die Kinder aus der Klasse 3 essen …",
+				"choices": [
+					"um 12 Uhr.",
+					"um 12:45 Uhr.",
+					"um 8 Uhr."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Die Klassen 3 und 4 [essen] um 12:45 Uhr.\" At 12 o'clock classes 1 and 2 eat; 8 o'clock is the time to phone in when a child is ill.",
+					"hr": "„Die Klassen 3 und 4 [essen] um 12:45 Uhr.” U 12 jedu 1. i 2. razred, a do 8 sati treba nazvati ako je dijete bolesno."
+				}
+			},
+			{
+				"id": "a2-medium-text-0004-3",
+				"stem": "Wie bezahlen die Eltern das Essen?",
+				"choices": [
+					"jeden Tag bar in der Schule",
+					"einmal im Monat per Überweisung",
+					"einmal im Jahr im Sekretariat"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Sie bezahlen nicht jeden Tag, sondern einmal im Monat per Überweisung.\"",
+					"hr": "„Sie bezahlen nicht jeden Tag, sondern einmal im Monat per Überweisung.” (Plaća se jednom mjesečno uplatom.)"
+				}
+			},
+			{
+				"id": "a2-medium-text-0004-4",
+				"stem": "Was müssen die Eltern tun, wenn ihr Kind krank ist?",
+				"choices": [
+					"bis 8 Uhr im Sekretariat anrufen",
+					"ein Formular auf der Internetseite ausfüllen",
+					"eine Nachricht an die Küche schreiben"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Rufen Sie bitte bis 8 Uhr morgens im Sekretariat an.\" The form is for signing up and for allergies.",
+					"hr": "„Rufen Sie bitte bis 8 Uhr morgens im Sekretariat an.” Obrazac služi za prijavu i za alergije."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0005",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Stadtanzeiger Lüneburg – Menschen aus unserem Viertel\n\nWerner Brandt repariert Fahrräder – kostenlos\n\nJeden Samstagmorgen steht Werner Brandt in einer alten Garage in der Lindenstraße. Vor der Tür warten schon Kinder, Studenten und Familien mit ihren Fahrrädern. Der 71-Jährige repariert die Räder, und er möchte kein Geld dafür.\n\nFrüher war Herr Brandt Mechaniker in einer großen Autowerkstatt. Vor sechs Jahren hat er aufgehört zu arbeiten. „Am Anfang war mir langweilig“, erzählt er. „Meine Frau hat dann gesagt: Du kannst doch so gut reparieren, mach etwas damit!“\n\nHeute kommen an jedem Samstag zwischen zehn und zwanzig Leute zu ihm. Meistens sind die Reifen oder das Licht kaputt. Neue Teile müssen die Besucher selbst bezahlen, aber die Arbeit kostet nichts. Herr Brandt erklärt auch gern, wie man ein Rad selbst repariert. „Wer gut zusieht, kann es beim nächsten Mal allein machen“, sagt er.\n\nSeit letztem Jahr hilft ihm sein Enkel Tim, der 16 Jahre alt ist. Tim möchte nach der Schule auch Mechaniker werden.\n\nDie Garage ist samstags von 9 bis 13 Uhr geöffnet. Man muss sich nicht anmelden."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0005-1",
+				"stem": "Was war Werner Brandt früher von Beruf?",
+				"choices": [
+					"Verkäufer in einem Fahrradgeschäft",
+					"Mechaniker in einer Autowerkstatt",
+					"Hausmeister in einer Garage"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Früher war Herr Brandt Mechaniker in einer großen Autowerkstatt.\" The garage is only where he repairs bikes today.",
+					"hr": "„Früher war Herr Brandt Mechaniker in einer großen Autowerkstatt.” U garaži danas samo popravlja bicikle."
+				}
+			},
+			{
+				"id": "a2-medium-text-0005-2",
+				"stem": "Wer hat zu Herrn Brandt gesagt: „Mach etwas damit!“?",
+				"choices": [
+					"sein Enkel Tim",
+					"ein Student aus dem Viertel",
+					"seine Frau"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He tells the reporter: \"Meine Frau hat dann gesagt: … mach etwas damit!\" Tim only started helping last year.",
+					"hr": "On kaže novinaru: „Meine Frau hat dann gesagt: … mach etwas damit!” Tim mu pomaže tek od prošle godine."
+				}
+			},
+			{
+				"id": "a2-medium-text-0005-3",
+				"stem": "Was müssen die Besucher bezahlen?",
+				"choices": [
+					"nur die neuen Teile",
+					"die Arbeit und die Teile",
+					"nur die Arbeit"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Neue Teile müssen die Besucher selbst bezahlen, aber die Arbeit kostet nichts.\"",
+					"hr": "„Neue Teile müssen die Besucher selbst bezahlen, aber die Arbeit kostet nichts.” (Plaćaju samo nove dijelove, rad je besplatan.)"
+				}
+			},
+			{
+				"id": "a2-medium-text-0005-4",
+				"stem": "Tim …",
+				"choices": [
+					"repariert seit sechs Jahren Fahrräder.",
+					"möchte später auch Mechaniker werden.",
+					"öffnet die Garage jeden Samstag allein."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Tim möchte nach der Schule auch Mechaniker werden.\" Six years ago is when his grandfather stopped working.",
+					"hr": "„Tim möchte nach der Schule auch Mechaniker werden.” Prije šest godina njegov je djed prestao raditi."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0006",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo Stefan,\n\nleider habe ich keine guten Nachrichten. Am Sonntag habe ich mit meinem Verein Fußball gespielt, und kurz vor dem Ende bin ich hingefallen. Mein rechter Fuß hat sofort sehr wehgetan. Meine Freundin Mia hat mich dann ins Krankenhaus gefahren.\n\nZum Glück ist der Fuß nicht gebrochen. Die Ärztin hat gesagt, dass ich ihn zwei Wochen lang nicht viel bewegen darf. Ich soll den Fuß oft hochlegen und Eis darauf legen. Arbeiten kann ich zum Glück von zu Hause, weil ich nur einen Computer brauche.\n\nDas Problem ist unser Konzert am Freitag. Ich kann leider nicht mitkommen, denn ich darf nicht so lange stehen. Ich habe aber schon eine Idee: Deine Schwester Nora wollte doch auch gern zu dem Konzert gehen. Sie kann meine Karte haben, ich schenke sie ihr! Kannst du sie fragen?\n\nUnd noch eine Bitte: Könntest du am Mittwoch für mich einkaufen? Ich brauche nur ein paar Sachen aus dem Supermarkt, aber ich wohne im dritten Stock, und es gibt keinen Aufzug. Wenn du kommst, koche ich für uns beide – versprochen!\n\nLiebe Grüße\nDario"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0006-1",
+				"stem": "Wer hat Dario ins Krankenhaus gefahren?",
+				"choices": [
+					"Stefans Schwester Nora",
+					"ein Spieler aus seinem Verein",
+					"seine Freundin Mia"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Meine Freundin Mia hat mich dann ins Krankenhaus gefahren.\" Nora is Stefan's sister, who may get the concert ticket.",
+					"hr": "„Meine Freundin Mia hat mich dann ins Krankenhaus gefahren.” Nora je Stefanova sestra koja bi mogla dobiti kartu za koncert."
+				}
+			},
+			{
+				"id": "a2-medium-text-0006-2",
+				"stem": "Was hat die Ärztin gesagt?",
+				"choices": [
+					"Darios Fuß ist gebrochen.",
+					"Dario soll den Fuß zwei Wochen wenig bewegen.",
+					"Dario darf zwei Wochen nicht arbeiten."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The doctor said \"dass ich ihn zwei Wochen lang nicht viel bewegen darf\". The foot is not broken, and he can work from home.",
+					"hr": "Liječnica je rekla „dass ich ihn zwei Wochen lang nicht viel bewegen darf”. Stopalo nije slomljeno, a može raditi od kuće."
+				}
+			},
+			{
+				"id": "a2-medium-text-0006-3",
+				"stem": "Was möchte Dario mit seiner Konzertkarte machen?",
+				"choices": [
+					"Er möchte sie im Internet verkaufen.",
+					"Er möchte sie seiner Freundin Mia geben.",
+					"Er möchte sie Stefans Schwester schenken."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "About Stefan's sister Nora he writes: \"Sie kann meine Karte haben, ich schenke sie ihr!\"",
+					"hr": "O Stefanovoj sestri Nori piše: „Sie kann meine Karte haben, ich schenke sie ihr!”"
+				}
+			},
+			{
+				"id": "a2-medium-text-0006-4",
+				"stem": "Warum soll Stefan für Dario einkaufen?",
+				"choices": [
+					"Dario wohnt im dritten Stock ohne Aufzug.",
+					"Dario kann mit dem Fuß nicht kochen.",
+					"Dario muss am Mittwoch wieder zur Ärztin."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "With his bad foot Dario can't easily get home: \"ich wohne im dritten Stock, und es gibt keinen Aufzug\". He even offers to cook for Stefan.",
+					"hr": "S ozlijeđenim stopalom Dario teško dolazi do stana: „ich wohne im dritten Stock, und es gibt keinen Aufzug”. Čak nudi da će kuhati za Stefana."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0007",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Lindner Verpackungen GmbH – Information für alle Mitarbeiterinnen und Mitarbeiter\n\nLiebe Kolleginnen und Kollegen,\n\nunsere Kantine bekommt eine neue Küche. Deshalb ist sie vom 3. bis zum 28. Juni geschlossen. Wir wissen, dass das für viele von Ihnen nicht leicht ist. Darum gibt es in dieser Zeit andere Möglichkeiten.\n\nJeden Tag von 11:30 bis 14 Uhr steht ein Imbisswagen auf dem Parkplatz vor Halle B. Dort gibt es Suppen, Salate und warme Brötchen. Mit Ihrem Mitarbeiterausweis bezahlen Sie dort nur die Hälfte.\n\nAußerdem dürfen Sie in dieser Zeit den Raum 12 im ersten Stock zum Essen benutzen. Dort stehen zwei Mikrowellen und ein Kühlschrank für das Essen, das Sie von zu Hause mitbringen. Bitte halten Sie den Raum sauber.\n\nKaffee und Tee gibt es weiter kostenlos an den Automaten auf jeder Etage.\n\nAm Montag, dem 1. Juli, öffnet die Kantine wieder. An diesem Tag laden wir alle von 8 bis 10 Uhr zu einem gemeinsamen Frühstück ein.\n\nWenn Sie Fragen haben, rufen Sie bitte Herrn Yılmaz in der Personalabteilung an (Telefon 214).\n\nIhre Geschäftsleitung"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0007-1",
+				"stem": "Warum ist die Kantine im Juni geschlossen?",
+				"choices": [
+					"Die Köche machen im Juni Urlaub.",
+					"Die Firma braucht den Raum für ein Frühstück.",
+					"Sie bekommt eine neue Küche."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Unsere Kantine bekommt eine neue Küche. Deshalb ist sie … geschlossen.\" The breakfast is on the day it opens again.",
+					"hr": "„Unsere Kantine bekommt eine neue Küche. Deshalb ist sie … geschlossen.” Doručak je na dan ponovnog otvaranja."
+				}
+			},
+			{
+				"id": "a2-medium-text-0007-2",
+				"stem": "Wie viel bezahlt man am Imbisswagen mit dem Mitarbeiterausweis?",
+				"choices": [
+					"die Hälfte",
+					"nichts",
+					"das Gleiche wie in der Kantine"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Mit Ihrem Mitarbeiterausweis bezahlen Sie dort nur die Hälfte.\" Only coffee and tea are free.",
+					"hr": "„Mit Ihrem Mitarbeiterausweis bezahlen Sie dort nur die Hälfte.” Besplatni su samo kava i čaj."
+				}
+			},
+			{
+				"id": "a2-medium-text-0007-3",
+				"stem": "Wofür kann man den Raum 12 benutzen?",
+				"choices": [
+					"für Kaffee und Tee aus dem Automaten",
+					"für Fragen an die Personalabteilung",
+					"für Essen, das man von zu Hause mitbringt"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Room 12 has microwaves and a fridge \"für das Essen, das Sie von zu Hause mitbringen\".",
+					"hr": "U prostoriji 12 su mikrovalne pećnice i hladnjak „für das Essen, das Sie von zu Hause mitbringen”."
+				}
+			},
+			{
+				"id": "a2-medium-text-0007-4",
+				"stem": "Was passiert am 1. Juli?",
+				"choices": [
+					"Der Imbisswagen kommt zum ersten Mal.",
+					"Alle sind zu einem Frühstück eingeladen.",
+					"Die Kantine schließt für vier Wochen."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "On 1 July the canteen opens again, and \"an diesem Tag laden wir alle … zu einem gemeinsamen Frühstück ein\".",
+					"hr": "Prvog srpnja menza se ponovno otvara i „an diesem Tag laden wir alle … zu einem gemeinsamen Frühstück ein”."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0008",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "TSV Grünwald – Abteilung Tischtennis: Newsletter Herbst\n\nHallo zusammen,\n\nnach den Sommerferien geht es wieder los! Ab dem 9. September trainieren wir wieder, aber zu neuen Zeiten: Die Kinder bis 14 Jahre trainieren dienstags von 16 bis 17:30 Uhr, die Erwachsenen dienstags und freitags ab 19 Uhr.\n\nEine gute Nachricht: Wir haben jetzt endlich vier neue Tische. Einen Teil des Geldes hat uns die Bäckerei Schuster gegeben, die uns schon seit Jahren hilft. Vielen Dank!\n\nNeu ist auch unser Kurs für Anfänger. Er beginnt am 4. Oktober und hat zehn Termine, immer samstags um 10 Uhr. Schläger kann man im Verein ausleihen. Für Mitglieder ist der Kurs kostenlos, alle anderen zahlen 40 Euro. Unsere Trainerin Magda Zielińska freut sich auf viele neue Gesichter.\n\nUnser Turnier im Juli war wieder ein großer Erfolg: 48 Spielerinnen und Spieler aus sechs Vereinen waren dabei. Bei den Jugendlichen hat unser Leon Hartmann den ersten Platz gewonnen – herzlichen Glückwunsch!\n\nWichtig: Bitte bringt immer saubere Sportschuhe mit. Mit Straßenschuhen darf niemand in die Halle.\n\nSportliche Grüße\nEuer Vorstand"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0008-1",
+				"stem": "Wann trainieren die Erwachsenen?",
+				"choices": [
+					"dienstags und freitags ab 19 Uhr",
+					"dienstags von 16 bis 17:30 Uhr",
+					"samstags um 10 Uhr"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Die Erwachsenen [trainieren] dienstags und freitags ab 19 Uhr.\" Tuesday afternoon is for children; Saturday at 10 is the beginners' course.",
+					"hr": "„Die Erwachsenen [trainieren] dienstags und freitags ab 19 Uhr.” Utorak poslijepodne je za djecu, a subota u 10 za tečaj za početnike."
+				}
+			},
+			{
+				"id": "a2-medium-text-0008-2",
+				"stem": "Wer hat dem Verein Geld für die neuen Tische gegeben?",
+				"choices": [
+					"die Trainerin Magda Zielińska",
+					"sechs andere Vereine",
+					"eine Bäckerei"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Einen Teil des Geldes hat uns die Bäckerei Schuster gegeben.\" Six clubs took part in the July tournament.",
+					"hr": "„Einen Teil des Geldes hat uns die Bäckerei Schuster gegeben.” Šest klubova sudjelovalo je na turniru u srpnju."
+				}
+			},
+			{
+				"id": "a2-medium-text-0008-3",
+				"stem": "Wie viel bezahlen Vereinsmitglieder für den Kurs für Anfänger?",
+				"choices": [
+					"40 Euro",
+					"nichts",
+					"10 Euro pro Termin"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Für Mitglieder ist der Kurs kostenlos\"; 40 euros is the price for everyone else.",
+					"hr": "„Für Mitglieder ist der Kurs kostenlos”; 40 eura plaćaju svi ostali."
+				}
+			},
+			{
+				"id": "a2-medium-text-0008-4",
+				"stem": "Leon Hartmann hat im Juli …",
+				"choices": [
+					"vier neue Tische für den Verein gekauft.",
+					"einen Kurs für Anfänger gegeben.",
+					"bei den Jugendlichen den ersten Platz gewonnen."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Bei den Jugendlichen hat unser Leon Hartmann den ersten Platz gewonnen.\" The beginners' course is given by Magda Zielińska.",
+					"hr": "„Bei den Jugendlichen hat unser Leon Hartmann den ersten Platz gewonnen.” Tečaj za početnike vodi Magda Zielińska."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0009",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ivanas Küchenblog – Ein Samstag auf dem Markt\n\nAm Samstag bin ich schon um acht Uhr auf den Wochenmarkt am Rathausplatz gegangen. Früh ist es dort am schönsten, weil es noch nicht so voll ist und das Gemüse ganz frisch ist.\n\nIch wollte gefüllte Paprika kochen, so wie meine Oma in Split. Ihr Rezept habe ich immer im Kopf: Paprika, Hackfleisch, Reis, Tomaten und viel Petersilie. Bei Herrn Demir habe ich zwei Kilo rote Paprika gekauft. Er hat mir noch drei Tomaten geschenkt, weil ich jede Woche zu ihm komme. Das Fleisch habe ich in der Metzgerei neben der Post gekauft.\n\nZu Hause habe ich dann fast zwei Stunden in der Küche gestanden. Die Paprika waren leider ein bisschen zu groß für meinen Topf, deshalb musste ich zwei Töpfe nehmen. Aber am Ende hat alles super geschmeckt!\n\nAm Abend habe ich meine Nachbarn, Herrn und Frau Schulz, eingeladen. Sie hatten noch nie gefüllte Paprika gegessen. Herr Schulz hat zwei Teller gegessen, und Frau Schulz wollte sofort das Rezept haben. Ich habe es ihr auf einen Zettel geschrieben.\n\nNächsten Samstag möchte ich etwas Neues probieren: Frau Schulz zeigt mir, wie man einen deutschen Kartoffelsalat macht. Ich freue mich schon darauf!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0009-1",
+				"stem": "Warum geht Ivana gern früh auf den Markt?",
+				"choices": [
+					"Dann ist es dort noch nicht so voll.",
+					"Dann ist das Gemüse billiger.",
+					"Dann trifft sie dort ihre Nachbarn."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Früh ist es dort am schönsten, weil es noch nicht so voll ist und das Gemüse ganz frisch ist.\" She says nothing about prices.",
+					"hr": "„Früh ist es dort am schönsten, weil es noch nicht so voll ist und das Gemüse ganz frisch ist.” O cijenama ne govori ništa."
+				}
+			},
+			{
+				"id": "a2-medium-text-0009-2",
+				"stem": "Was hat Herr Demir Ivana geschenkt?",
+				"choices": [
+					"zwei Kilo Paprika",
+					"etwas Petersilie",
+					"drei Tomaten"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Er hat mir noch drei Tomaten geschenkt.\" She bought the two kilos of peppers.",
+					"hr": "„Er hat mir noch drei Tomaten geschenkt.” Dva kilograma paprika je kupila."
+				}
+			},
+			{
+				"id": "a2-medium-text-0009-3",
+				"stem": "Warum hat Ivana zwei Töpfe gebraucht?",
+				"choices": [
+					"Die Paprika waren zu groß für einen Topf.",
+					"Sie hat für sehr viele Gäste gekocht.",
+					"Ein Topf war kaputt."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Die Paprika waren leider ein bisschen zu groß für meinen Topf, deshalb musste ich zwei Töpfe nehmen.\"",
+					"hr": "„Die Paprika waren leider ein bisschen zu groß für meinen Topf, deshalb musste ich zwei Töpfe nehmen.” (Paprike su bile prevelike za jedan lonac.)"
+				}
+			},
+			{
+				"id": "a2-medium-text-0009-4",
+				"stem": "Was macht Ivana nächsten Samstag?",
+				"choices": [
+					"Sie kocht für Frau Schulz noch einmal Paprika.",
+					"Sie lernt von Frau Schulz einen Kartoffelsalat.",
+					"Sie schreibt das Rezept ihrer Oma auf."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Frau Schulz zeigt mir, wie man einen deutschen Kartoffelsalat macht.\" She has already written down the recipe.",
+					"hr": "„Frau Schulz zeigt mir, wie man einen deutschen Kartoffelsalat macht.” Recept je već napisala."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0010",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo Julia,\n\ndanke für deine lange Nachricht! Bei mir gibt es auch etwas Neues: Ich mache endlich den Führerschein. Seit Januar gehe ich zweimal pro Woche in die Fahrschule „Grün“ in der Bahnhofstraße.\n\nDie Theorie habe ich schon geschafft. Für die Prüfung musste ich viele Fragen lernen, aber zum Glück gibt es eine App dafür. Ich habe jeden Abend im Bett eine halbe Stunde geübt, und am Ende hatte ich keinen einzigen Fehler!\n\nJetzt kommen die Fahrstunden. Mein Fahrlehrer heißt Herr Ruiz, er ist sehr ruhig und freundlich. Am Anfang hatte ich Angst vor der Autobahn, aber letzte Woche bin ich dort zum ersten Mal 120 gefahren. Schwierig finde ich noch das Einparken. Gestern habe ich es dreimal versucht, und erst beim dritten Mal hat es geklappt.\n\nLeider ist der Führerschein sehr teuer. Eine Fahrstunde kostet 65 Euro, und ich brauche bestimmt noch fünfzehn Stunden. Deshalb arbeite ich jetzt samstags in einem Blumenladen.\n\nMeine praktische Prüfung ist hoffentlich im Mai. Wenn ich bestanden habe, holen wir dich mit dem Auto meiner Eltern vom Bahnhof ab, und wir fahren zusammen an den See!\n\nBis bald\nKasia"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0010-1",
+				"stem": "Wie hat Kasia für die Theorieprüfung gelernt?",
+				"choices": [
+					"in der Fahrschule mit Herrn Ruiz",
+					"jeden Abend mit einer App",
+					"am Wochenende mit Julia"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Zum Glück gibt es eine App dafür. Ich habe jeden Abend im Bett eine halbe Stunde geübt.\" Herr Ruiz is her teacher for the driving lessons.",
+					"hr": "„Zum Glück gibt es eine App dafür. Ich habe jeden Abend im Bett eine halbe Stunde geübt.” Herr Ruiz joj je instruktor za vožnju."
+				}
+			},
+			{
+				"id": "a2-medium-text-0010-2",
+				"stem": "Was findet Kasia beim Fahren noch schwierig?",
+				"choices": [
+					"auf der Autobahn fahren",
+					"mit 120 fahren",
+					"einparken"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Schwierig finde ich noch das Einparken.\" She was afraid of the motorway only at the beginning, and last week she drove 120 there.",
+					"hr": "„Schwierig finde ich noch das Einparken.” Autoceste se bojala samo na početku, a prošli je tjedan ondje vozila 120."
+				}
+			},
+			{
+				"id": "a2-medium-text-0010-3",
+				"stem": "Warum arbeitet Kasia samstags?",
+				"choices": [
+					"Sie braucht Geld für die Fahrstunden.",
+					"Sie möchte ein eigenes Auto kaufen.",
+					"Ihre Fahrschule ist samstags geschlossen."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The licence is expensive (65 euros a lesson), \"deshalb arbeite ich jetzt samstags in einem Blumenladen\".",
+					"hr": "Vozačka je skupa (65 eura po satu), „deshalb arbeite ich jetzt samstags in einem Blumenladen”."
+				}
+			},
+			{
+				"id": "a2-medium-text-0010-4",
+				"stem": "Was möchte Kasia nach der Prüfung mit Julia machen?",
+				"choices": [
+					"mit dem Zug an den See fahren",
+					"zusammen im Blumenladen arbeiten",
+					"mit dem Auto zum See fahren"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "They will pick Julia up \"mit dem Auto meiner Eltern … und wir fahren zusammen an den See\". The station is only where Julia arrives.",
+					"hr": "Pokupit će Juliju „mit dem Auto meiner Eltern … und wir fahren zusammen an den See”. Na kolodvor Julia samo stiže."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0011",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Wochenblatt Kassel – Neu in der Stadt\n\nLeila Haddad und ihre Nähmaschinen\n\nSeit dem 1. März gibt es in der Friedrichstraße 8 ein neues kleines Geschäft: „Leilas Nähstube“. Hier kann man Hosen kürzer machen, Jacken reparieren oder ein altes Kleid ändern lassen.\n\nLeila Haddad ist 29 Jahre alt und kommt aus dem Libanon. Schon als Kind hat sie ihrer Mutter beim Nähen geholfen. Vor fünf Jahren ist sie nach Deutschland gekommen. Zuerst hat sie Deutsch gelernt, dann hat sie drei Jahre in einem großen Modegeschäft in der Stadt gearbeitet. „Dort habe ich viel gelernt, aber ich wollte immer ein eigenes Geschäft haben“, sagt sie.\n\nDer Laden ist nicht groß, aber sehr hell und freundlich. Die meisten Kunden bringen Hosen und Jacken. „Viele Leute kaufen heute lieber weniger neue Kleidung und lassen die alte reparieren“, erzählt Frau Haddad. „Das finde ich gut.“\n\nEine Hose kürzer machen kostet bei ihr 12 Euro, und meistens ist sie nach zwei Tagen fertig. Wenn es schnell gehen muss, ist die Hose auch am selben Tag fertig – dann kostet es 5 Euro mehr.\n\nDie Nähstube ist von Dienstag bis Samstag von 10 bis 18 Uhr geöffnet. Montags bleibt sie geschlossen."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0011-1",
+				"stem": "Was hat Leila Haddad in Deutschland gemacht, bevor sie ihr Geschäft geöffnet hat?",
+				"choices": [
+					"Sie hat in Kassel Nähkurse gegeben.",
+					"Sie hat in einer Schule als Lehrerin gearbeitet.",
+					"Sie hat drei Jahre in einem Modegeschäft gearbeitet."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After learning German, \"hat sie drei Jahre in einem großen Modegeschäft in der Stadt gearbeitet\".",
+					"hr": "Nakon što je naučila njemački, „hat sie drei Jahre in einem großen Modegeschäft in der Stadt gearbeitet”."
+				}
+			},
+			{
+				"id": "a2-medium-text-0011-2",
+				"stem": "Was bringen die meisten Kunden in die Nähstube?",
+				"choices": [
+					"Hosen und Jacken",
+					"Kleider und Röcke",
+					"Schuhe und Taschen"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Die meisten Kunden bringen Hosen und Jacken.\"",
+					"hr": "„Die meisten Kunden bringen Hosen und Jacken.” (Većina kupaca donosi hlače i jakne.)"
+				}
+			},
+			{
+				"id": "a2-medium-text-0011-3",
+				"stem": "Wie viel kostet es, wenn man eine Hose am selben Tag kürzer machen lassen möchte?",
+				"choices": [
+					"12 Euro",
+					"17 Euro",
+					"5 Euro"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Shortening trousers costs 12 euros, and the same day \"kostet es 5 Euro mehr\": 12 + 5 = 17 euros.",
+					"hr": "Skraćivanje hlača stoji 12 eura, a isti dan „kostet es 5 Euro mehr”: 12 + 5 = 17 eura."
+				}
+			},
+			{
+				"id": "a2-medium-text-0011-4",
+				"stem": "An welchem Tag ist die Nähstube geschlossen?",
+				"choices": [
+					"am Montag",
+					"am Samstag",
+					"am Dienstag"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Montags bleibt sie geschlossen.\" It is open from Tuesday to Saturday.",
+					"hr": "„Montags bleibt sie geschlossen.” Otvorena je od utorka do subote."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0012",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hallo Mehmet, hallo Sandra,\n\nihr wisst ja, dass wir seit dem Frühling einen Kleingarten haben. Er liegt am Stadtrand, nicht weit vom Fußballplatz, und ist ungefähr 300 Quadratmeter groß. Leider hat der alte Besitzer viele Jahre nichts mehr gemacht, deshalb gibt es dort sehr viel Arbeit.\n\nAm Samstag, dem 14. Mai, wollen wir das kleine Gartenhaus aufräumen und den Garten in Ordnung bringen. Habt ihr Lust, uns zu helfen? Wir fangen um 10 Uhr an. Bitte zieht alte Kleidung an, denn es wird bestimmt schmutzig! Handschuhe und Werkzeug haben wir genug.\n\nAm Nachmittag machen wir dann den Grill an. Fleisch, Gemüse und Getränke kaufen wir, ihr müsst also nichts zu essen mitbringen. Aber Mehmet, bring doch bitte deine Gitarre mit – dann können wir am Abend noch zusammen singen!\n\nMit dem Auto kann man leider nicht direkt bis zum Garten fahren. Parkt am besten am Fußballplatz, von dort sind es nur fünf Minuten zu Fuß. Mit dem Bus geht es auch: Die Linie 7 hält an der Haltestelle „Sportplatz“.\n\nRuft uns bitte bis Donnerstag an, dann wissen wir, wie viel Fleisch wir kaufen müssen.\n\nLiebe Grüße\nAgnieszka und Tobias"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0012-1",
+				"stem": "Wo liegt der Kleingarten?",
+				"choices": [
+					"im Zentrum der Stadt",
+					"am Stadtrand",
+					"direkt neben dem Bahnhof"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Er liegt am Stadtrand, nicht weit vom Fußballplatz.\"",
+					"hr": "„Er liegt am Stadtrand, nicht weit vom Fußballplatz.” (Nalazi se na rubu grada, nedaleko od nogometnog igrališta.)"
+				}
+			},
+			{
+				"id": "a2-medium-text-0012-2",
+				"stem": "Was soll Mehmet mitbringen?",
+				"choices": [
+					"Handschuhe",
+					"Fleisch für den Grill",
+					"seine Gitarre"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Mehmet, bring doch bitte deine Gitarre mit.\" Gloves and tools are there already, and the hosts buy the meat.",
+					"hr": "„Mehmet, bring doch bitte deine Gitarre mit.” Rukavice i alat već imaju, a meso kupuju domaćini."
+				}
+			},
+			{
+				"id": "a2-medium-text-0012-3",
+				"stem": "Wo sollen die Gäste mit dem Auto parken?",
+				"choices": [
+					"direkt am Garten",
+					"am Fußballplatz",
+					"am Gartenhaus"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Parkt am besten am Fußballplatz.\" You can't drive right up to the garden.",
+					"hr": "„Parkt am besten am Fußballplatz.” Autom se ne može doći do samog vrta."
+				}
+			},
+			{
+				"id": "a2-medium-text-0012-4",
+				"stem": "Wo hält der Bus?",
+				"choices": [
+					"an der Haltestelle „Stadtrand“",
+					"an der Haltestelle „Sportplatz“",
+					"an der Haltestelle „Fußballplatz“"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Die Linie 7 hält an der Haltestelle „Sportplatz“.\" The garden is at the edge of town near the football ground, but those are not the names of the stop.",
+					"hr": "„Die Linie 7 hält an der Haltestelle „Sportplatz“.” Vrt je na rubu grada blizu nogometnog igrališta, ali to nisu imena stanice."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0013",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Stadtbibliothek Rosenheim – Neuigkeiten im November\n\nLiebe Leserinnen und Leser,\n\nab dem 1. November haben wir neue Öffnungszeiten. Die Bibliothek ist jetzt am Donnerstag bis 20 Uhr geöffnet. Dafür bleibt sie am Mittwochvormittag geschlossen. Am Mittwochnachmittag sind wir aber wie immer von 13 bis 19 Uhr für Sie da.\n\nFür Kinder von 4 bis 8 Jahren gibt es jeden Freitag um 15 Uhr ein Bilderbuchkino. Frau Rossi zeigt die Bilder aus einem Bilderbuch ganz groß an der Wand und liest die Geschichte dazu vor. Eine Anmeldung ist nicht nötig, aber die Eltern sollen in der Bibliothek bleiben.\n\nHaben Sie schon unsere neuen Computer gesehen? Im ersten Stock stehen jetzt sechs Computer und ein Drucker für alle Leser. Eine Stunde am Computer ist kostenlos, eine Seite drucken kostet 10 Cent. Wenn Sie Hilfe brauchen, kommen Sie dienstags zwischen 16 und 18 Uhr zu uns. Dann erklärt Ihnen Herr Wójcik, wie man die neuen Computer und den Drucker benutzt.\n\nNoch eine Bitte: Viele Bücher kommen zu spät zurück. Sie können ein Buch vier Wochen behalten. Danach kostet jeder Tag 20 Cent. Sie können die Zeit aber auch im Internet verlängern, wenn kein anderer Leser das Buch bestellt hat.\n\nWir freuen uns auf Ihren Besuch!\nIhr Team der Stadtbibliothek"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0013-1",
+				"stem": "Wann ist die Bibliothek ab November geschlossen?",
+				"choices": [
+					"am Donnerstagabend",
+					"am Mittwochnachmittag",
+					"am Mittwochvormittag"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Dafür bleibt sie am Mittwochvormittag geschlossen.\" On Wednesday afternoon it is open as always, and on Thursday it is now open until 20 o'clock.",
+					"hr": "„Dafür bleibt sie am Mittwochvormittag geschlossen.” U srijedu poslijepodne otvorena je kao i uvijek, a četvrtkom je sada otvorena do 20 sati."
+				}
+			},
+			{
+				"id": "a2-medium-text-0013-2",
+				"stem": "Was müssen die Eltern beim Bilderbuchkino machen?",
+				"choices": [
+					"in der Bibliothek bleiben",
+					"ihr Kind vorher anmelden",
+					"den Kindern Geschichten vorlesen"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Die Eltern sollen in der Bibliothek bleiben.\" No registration is needed, and Frau Rossi reads the stories.",
+					"hr": "„Die Eltern sollen in der Bibliothek bleiben.” Prijava nije potrebna, a priče čita Frau Rossi."
+				}
+			},
+			{
+				"id": "a2-medium-text-0013-3",
+				"stem": "Wobei hilft Herr Wójcik den Lesern?",
+				"choices": [
+					"beim Verlängern im Internet",
+					"beim Bilderbuchkino am Freitag",
+					"bei den Computern und dem Drucker"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "On Tuesdays Herr Wójcik explains \"wie man die neuen Computer und den Drucker benutzt\".",
+					"hr": "Utorkom Herr Wójcik objašnjava „wie man die neuen Computer und den Drucker benutzt”."
+				}
+			},
+			{
+				"id": "a2-medium-text-0013-4",
+				"stem": "Wie lange kann man ein Buch ohne Kosten behalten?",
+				"choices": [
+					"eine Stunde",
+					"vier Wochen",
+					"20 Tage"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Sie können ein Buch vier Wochen behalten. Danach kostet jeder Tag 20 Cent.\"",
+					"hr": "„Sie können ein Buch vier Wochen behalten. Danach kostet jeder Tag 20 Cent.” (Knjigu možete zadržati četiri tjedna.)"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0014",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Sofias Reiseblog: Zwei Tage in Hamburg\n\nAm Freitag bin ich nach der Arbeit mit dem Zug von Köln nach Hamburg gefahren. Dort wohnt meine alte Schulfreundin Elif. Wir haben uns fast zwei Jahre nicht gesehen! Leider hatte mein Zug in Bremen eine Stunde Verspätung, deshalb bin ich erst um 23 Uhr angekommen. Elif hat trotzdem am Bahnhof auf mich gewartet.\n\nAm Samstag hat es den ganzen Tag geregnet. Aber in Hamburg ist das nicht schlimm, sagt Elif, man braucht nur eine gute Jacke. Zuerst haben wir eine Fahrt mit dem Schiff durch den Hafen gemacht. Das war toll, auch im Regen! Danach sind wir in ein Museum gegangen, weil wir ganz nass waren. Am Abend haben wir bei Elif Pizza bestellt und alte Fotos angesehen.\n\nAm Sonntag war das Wetter endlich schön. Wir sind früh aufgestanden und zum Fischmarkt gegangen. Dort war es sehr voll und laut, aber lustig. Ich habe ein Fischbrötchen probiert – zum Frühstück! Am Nachmittag sind wir an der Elbe spazieren gegangen.\n\nUm 18 Uhr musste ich schon wieder in den Zug steigen. Diesmal war er pünktlich. Im Sommer kommt Elif zu mir nach Köln, und ich zeige ihr meine Stadt."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0014-1",
+				"stem": "Warum ist Sofia erst um 23 Uhr in Hamburg angekommen?",
+				"choices": [
+					"Ihr Zug hatte eine Stunde Verspätung.",
+					"Sie hat ihren Zug in Köln verpasst.",
+					"Sie hat zuerst eine Freundin in Bremen besucht."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Leider hatte mein Zug in Bremen eine Stunde Verspätung, deshalb bin ich erst um 23 Uhr angekommen.\"",
+					"hr": "„Leider hatte mein Zug in Bremen eine Stunde Verspätung, deshalb bin ich erst um 23 Uhr angekommen.” (Vlak je kasnio sat vremena.)"
+				}
+			},
+			{
+				"id": "a2-medium-text-0014-2",
+				"stem": "Was haben Sofia und Elif am Samstag zuerst gemacht?",
+				"choices": [
+					"Sie sind in ein Museum gegangen.",
+					"Sie haben eine Fahrt mit dem Schiff gemacht.",
+					"Sie haben alte Fotos angesehen."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Zuerst haben wir eine Fahrt mit dem Schiff durch den Hafen gemacht.\" The museum came after that, the photos in the evening.",
+					"hr": "„Zuerst haben wir eine Fahrt mit dem Schiff durch den Hafen gemacht.” Muzej je bio poslije toga, a fotografije navečer."
+				}
+			},
+			{
+				"id": "a2-medium-text-0014-3",
+				"stem": "Was hat Sofia am Sonntag zum Frühstück gegessen?",
+				"choices": [
+					"ein Fischbrötchen",
+					"eine Pizza",
+					"ein Brötchen mit Käse"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Ich habe ein Fischbrötchen probiert – zum Frühstück!\" The pizza was on Saturday evening.",
+					"hr": "„Ich habe ein Fischbrötchen probiert – zum Frühstück!” Pizza je bila u subotu navečer."
+				}
+			},
+			{
+				"id": "a2-medium-text-0014-4",
+				"stem": "Was passiert im Sommer?",
+				"choices": [
+					"Sofia fährt noch einmal nach Hamburg.",
+					"Elif und Sofia fahren zusammen nach Bremen.",
+					"Elif besucht Sofia in Köln."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Im Sommer kommt Elif zu mir nach Köln.\"",
+					"hr": "„Im Sommer kommt Elif zu mir nach Köln.” (Ljeti Elif dolazi Sofiji u Köln.)"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0015",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Liebe Birgit,\n\nstell dir vor: Goran und ich machen jetzt einen Töpferkurs! Du weißt ja, dass Goran nie gern etwas mit den Händen gemacht hat. Aber im Januar hat ihm ein Kollege Fotos von seinen Tassen und Tellern gezeigt. Alles hat er selbst gemacht! Und plötzlich wollte Goran es auch probieren.\n\nDer Kurs ist in der Werkstatt „Ton und Farbe“ am Marktplatz, immer donnerstags von 19 bis 21 Uhr. Wir sind zehn Leute, und die meisten sind ungefähr so alt wie wir. Unsere Lehrerin heißt Carmen. Sie kommt aus Spanien und ist sehr lustig.\n\nAm ersten Abend haben wir kleine Schüsseln gemacht. Gorans Schüssel ist ganz schief geworden, und wir mussten beide viel lachen. Jetzt geht es schon viel besser. Letzte Woche haben wir mit Vasen angefangen – das gefällt mir am besten, weil man sie danach bunt malen kann.\n\nDer Kurs dauert zehn Wochen und kostet 90 Euro pro Person. Ton und Farben sind schon im Preis. Am Ende dürfen wir alle unsere Sachen mit nach Hause nehmen. Bis dahin möchte ich unbedingt noch eine große Vase für meine Mutter machen!\n\nMöchtest du im Mai nicht einmal mit Thomas zu einem Probeabend kommen? Danach können wir bei uns grillen.\n\nLiebe Grüße\nVesna"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0015-1",
+				"stem": "Warum wollte Goran plötzlich auch töpfern?",
+				"choices": [
+					"Vesna hat ihm den Kurs geschenkt.",
+					"Ein Kollege hat ihm Fotos gezeigt.",
+					"Er wollte seiner Mutter eine Vase machen."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Im Januar hat ihm ein Kollege Fotos von seinen Tassen und Tellern gezeigt … Und plötzlich wollte Goran es auch probieren.\" The vase for her mother is Vesna's plan.",
+					"hr": "„Im Januar hat ihm ein Kollege Fotos von seinen Tassen und Tellern gezeigt … Und plötzlich wollte Goran es auch probieren.” Vazu za majku želi napraviti Vesna."
+				}
+			},
+			{
+				"id": "a2-medium-text-0015-2",
+				"stem": "Was macht Vesna im Kurs am liebsten?",
+				"choices": [
+					"Schüsseln",
+					"Tassen",
+					"Vasen"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "About the vases she writes: \"das gefällt mir am besten, weil man sie danach bunt malen kann\". The bowls were their first work.",
+					"hr": "O vazama piše: „das gefällt mir am besten, weil man sie danach bunt malen kann”. Zdjelice su bile njihov prvi rad."
+				}
+			},
+			{
+				"id": "a2-medium-text-0015-3",
+				"stem": "Wie viel bezahlen Vesna und Goran zusammen für den Kurs?",
+				"choices": [
+					"180 Euro",
+					"90 Euro",
+					"45 Euro"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The course \"kostet 90 Euro pro Person\", and they are two people: 2 × 90 = 180 euros.",
+					"hr": "Tečaj „kostet 90 Euro pro Person”, a njih je dvoje: 2 × 90 = 180 eura."
+				}
+			},
+			{
+				"id": "a2-medium-text-0015-4",
+				"stem": "Vesna möchte, dass Birgit und Thomas …",
+				"choices": [
+					"im Januar auch einen Kurs anfangen.",
+					"im Mai zu einem Probeabend kommen.",
+					"am Donnerstag mit ihnen grillen."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Möchtest du im Mai nicht einmal mit Thomas zu einem Probeabend kommen?\" The barbecue is after that trial evening.",
+					"hr": "„Möchtest du im Mai nicht einmal mit Thomas zu einem Probeabend kommen?” Roštilj je poslije te probne večeri."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0016",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hausverwaltung Meier & Co. – An alle Mieterinnen und Mieter der Ahornstraße 15\n\nLiebe Mieterinnen und Mieter,\n\nbald beginnt die kalte Jahreszeit, und die Heizung soll im Winter gut funktionieren. Deshalb kontrolliert und repariert eine Firma sie am Dienstag, dem 8. Oktober. An diesem Tag gibt es von 7 bis 13 Uhr kein warmes Wasser im ganzen Haus. Kaltes Wasser gibt es wie immer.\n\nEin Techniker muss außerdem in jede Wohnung kommen. Er braucht ungefähr zehn Minuten pro Wohnung. Wenn Sie an diesem Tag nicht zu Hause sein können, geben Sie bitte Ihren Schlüssel bis Montag bei Frau Jurić ab. Sie ist unsere Hausmeisterin und wohnt im Erdgeschoss in Wohnung 1.\n\nWir haben noch eine gute Nachricht: Im Keller gibt es ab November einen neuen Raum für Fahrräder. Bitte stellen Sie Ihre Fahrräder dann nicht mehr in den Hausflur. Den Schlüssel für den neuen Raum bekommen Sie auch bei Frau Jurić.\n\nBitte trennen Sie auch den Müll richtig: Papier gehört in die blaue Tonne, Plastik in die gelbe. Leider finden wir immer wieder Kartons in der gelben Tonne.\n\nWenn Sie Fragen haben, rufen Sie uns montags bis freitags von 9 bis 12 Uhr an: 0951 4472.\n\nMit freundlichen Grüßen\nIhre Hausverwaltung"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0016-1",
+				"stem": "Was gibt es am 8. Oktober von 7 bis 13 Uhr nicht?",
+				"choices": [
+					"kaltes Wasser",
+					"Licht im Treppenhaus",
+					"warmes Wasser"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"An diesem Tag gibt es von 7 bis 13 Uhr kein warmes Wasser.\" Cold water is there as always.",
+					"hr": "„An diesem Tag gibt es von 7 bis 13 Uhr kein warmes Wasser.” Hladne vode ima kao i uvijek."
+				}
+			},
+			{
+				"id": "a2-medium-text-0016-2",
+				"stem": "Was sollen Mieter tun, die am 8. Oktober nicht zu Hause sind?",
+				"choices": [
+					"den Schlüssel bei Frau Jurić abgeben",
+					"die Hausverwaltung um 9 Uhr anrufen",
+					"dem Techniker am Montag die Tür öffnen"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Geben Sie bitte Ihren Schlüssel bis Montag bei Frau Jurić ab.\" Monday is the deadline, not the day the technician comes.",
+					"hr": "„Geben Sie bitte Ihren Schlüssel bis Montag bei Frau Jurić ab.” Ponedjeljak je rok, a ne dan kad dolazi tehničar."
+				}
+			},
+			{
+				"id": "a2-medium-text-0016-3",
+				"stem": "Wo sollen die Fahrräder ab November stehen?",
+				"choices": [
+					"im Hausflur",
+					"in einem Raum im Keller",
+					"vor der Wohnung 1"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Im Keller gibt es ab November einen neuen Raum für Fahrräder\", and bikes should no longer stand in the hallway.",
+					"hr": "„Im Keller gibt es ab November einen neuen Raum für Fahrräder”, a bicikli više ne smiju stajati u hodniku."
+				}
+			},
+			{
+				"id": "a2-medium-text-0016-4",
+				"stem": "Was liegt leider oft in der falschen Tonne?",
+				"choices": [
+					"Plastikflaschen",
+					"Zeitungen",
+					"Kartons"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Leider finden wir immer wieder Kartons in der gelben Tonne\" – cardboard is paper and belongs in the blue bin.",
+					"hr": "„Leider finden wir immer wieder Kartons in der gelben Tonne” – karton je papir i ide u plavu kantu."
+				}
+			}
+		]
+	}
+]
