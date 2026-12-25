@@ -747,6 +747,18 @@ dictionary or textbook. **Reviewed by agents acting as native-speaker teachers, 
 voice, the server's natural voice, the device voice); nothing is recorded for the drill. Credited on the Sources
 page under Practice.
 
+## Practice: the similar words
+
+`apps/web/src/lib/features/practice/similarWords/{zh,ja,de,es,pt,ru,ko,en,lt,ms}.json` (bundled in the web app, loaded
+when the drill or an entry page needs it) is the data of the similar-words drill and the entry page's Similar words
+section: per study language groups of two to four words with a similar meaning that learners mix up (知道 · 认识,
+wissen · kennen, ser · estar …), each word's gloss, a note on when to use which and example sentences with a gap that
+one word fills, with their translations (German also explained in Croatian). The **project chose and wrote it** (CC
+BY-SA 4.0, credit "qinqin contributors, CC BY-SA 4.0"); it copies no dictionary or textbook. The traditional Chinese
+forms were converted with OpenCC (Apache-2.0, a tool used once, nothing of it is shipped). **Reviewed by agents acting
+as native-speaker teachers, not yet by a person** (notes: `similarWords/REVIEW.md`); `humanReviewed` stays `false`.
+Credited on the Sources page under Practice.
+
 ## Topic labels (courses, #220)
 
 `server/internal/topics/labels/zh.json`, `ja.json`, `ru.json`, `de.json`, `pt.json`, `es.json`, `ms.json`, `ko.json` and `lt.json` (embedded in the server) give words their **topics** (49
@@ -1917,6 +1929,8 @@ kept)
 | `en-hr-ai` | **AI English–Croatian meanings**: Croatian meanings for frequent English words whose entries have no Croatian translation line, written by an AI model (Claude, Anthropic) from English Wiktionary's definitions and checked once by agents acting as teachers; not checked one by one | CC BY-SA 4.0 (made from Wiktionary's text, so under its licence) | the AI's answers, committed as `server/tools/englishpacks/ai-glosses.jsonl.gz`, for the entries of the build's `gaps.tsv` |
 | `en-sentences-tatoeba-de` | Tatoeba's English sentences with German translations, filed under `en-words` through `en-forms` | CC BY 2.0 FR (some CC0 1.0); the filing CC BY-SA 4.0 | `go run ./tools/tatoeba english` (the `english-packs` workflow) |
 | `en-sentences-tatoeba-hr` | Tatoeba's English sentences with Croatian translations, filed the same way | CC BY 2.0 FR (some CC0 1.0); the filing CC BY-SA 4.0 | `go run ./tools/tatoeba english` |
+| `en-grammar-de` (committed in `plugins/data/en-grammar-de`) | grammar: 113 lessons of British English explained in German, 7 sounds lessons with British IPA then ≈ A1–B2 (levels are estimates, qinqin's own selection). Written by an AI model, reviewed by agents acting as British teachers of English and native German speakers, not yet by a person (`REVIEW.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin; `node scripts/build-grammar-pack.mjs --pack en-de` |
+| `en-grammar-hr` (committed in `plugins/data/en-grammar-hr`) | grammar: the same lessons and English examples explained in Croatian (`translationOf` `en-grammar-de`), reviewed by agents acting as Croatian teachers of English and native Croatian speakers, not yet by a person (`REVIEW.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin; `node scripts/build-grammar-pack.mjs --pack en-hr` |
 
 ## Pitch accent (#182)
 

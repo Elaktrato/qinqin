@@ -1,0 +1,1477 @@
+{
+	"level": {
+		"id": "b2"
+	},
+	"rows": [
+		{
+			"row": 10,
+			"label": "Emphasis: I do like it",
+			"lesson": {
+				"id": "b2-emphasis",
+				"level": "b2",
+				"title": "Naglašavanje u engleskom: I do like it, the very same day, the manager himself",
+				"summary": "Naglašenim do, does ili did ispred osnovnog oblika glagola pojačavaš potvrdnu rečenicu: I do like it (stvarno mi se sviđa). Tu su još the very (baš, upravo), zamjenice na -self (the manager himself, sam direktor), ever u pitanjima (Why ever...?) te at all ili whatsoever nakon negacije.",
+				"pattern": [
+					"do / does / did (naglašeno) + osnovni oblik: I do like it. She did call.",
+					"the very + imenica; imenica + himself, herself...: the very same day, the manager himself",
+					"Why ever...? – not ... at all – no + imenica + whatsoever"
+				],
+				"body": [
+					"U hrvatskom rečenicu naglašavaš riječima kao stvarno, baš ili ipak, ili samo glasom: Stan mi se stvarno sviđa. Engleski za to ima posebno sredstvo, emphatic do (naglašeni do). U potvrdnoj rečenici u present simpleu ili past simpleu staviš do, does ili did ispred osnovnog oblika glagola i u govoru ga naglasiš: I do like your new flat (tvoj novi stan mi se stvarno sviđa), He does work hard (on stvarno puno radi), She did call (ipak je nazvala). Glavni glagol iza toga uvijek je u osnovnom obliku, kao u pitanjima i niječnim rečenicama: She did call, a ne she did called; he does work, a ne he does works. Naglašeni do tipičan je kad nekome proturječiš, nešto tvrdiš s uvjerenjem ili ističeš suprotnost: I don't eat much meat, but I do like chicken (ne jedem puno mesa, ali piletinu baš volim). Hrvatski ovdje naglasak može postići i redom riječi (piletinu volim), a engleski zadržava red subjekt, glagol, objekt i naglašava preko do.",
+					"Ako u rečenici već postoji pomoćni glagol, do ti ne treba: naglasiš sam pomoćni glagol, koji se tada ne skraćuje. Na You haven't finished yet (još nisi gotov) odgovaraš I have finished (jesam, gotov sam), s naglaskom na have; isto tako I can swim (itekako znam plivati) ili It is true (pa istina je). Hrvatski tu često kaže jesam, jest, mogu, i upravo tom naglašenom jesam odgovara naglašeni have. U pisanom tekstu naglasak se ne vidi; ponekad se pomoćni glagol piše kurzivom.",
+					"Ostala sredstva: the very ispred imenice znači baš, upravo: on the very day we moved house (baš na dan kad smo se selili), the very same day (još istoga dana). Zamjenica na -self odmah iza imenice ili na kraju rečenice znači sam, osobno: The manager himself came to apologise (sam direktor došao se ispričati), I made it myself (sam sam to napravio). Zamjenica se slaže s osobom: myself, himself, herself, itself, themselves; ne miješaj je s him (njega) ili his (njegov). Ever iza upitne riječi izražava čuđenje ili ljutnju, kao hrvatsko zaboga ili pobogu: Why ever did you tell her? (zašto si joj to, zaboga, rekao?). Nakon negacije pojačavaju at all (uopće) i, jače i formalnije, whatsoever (baš nikakav): I didn't enjoy it at all (uopće mi se nije svidjelo), There is no reason whatsoever to worry (nema baš nikakva razloga za brigu). Whatsoever dolazi iza no ili any + imenica (no reason whatsoever, not any reason whatsoever) te iza nothing (ništa) i none (nijedan). Pazi na dvostruku negaciju: hrvatski kaže nema nikakva razloga, a engleski ima samo jednu negaciju, no reason whatsoever."
+				],
+				"examples": [
+					{
+						"id": "b2-emphasis-1",
+						"text": "I do like your new flat.",
+						"translation": "Tvoj novi stan mi se stvarno sviđa.",
+						"focus": "do like",
+						"distractors": [
+							"does like",
+							"am like",
+							"like do"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-emphasis-2",
+						"text": "She did call – she left a message.",
+						"translation": "Ipak je nazvala – ostavila je poruku.",
+						"focus": "did call",
+						"distractors": [
+							"did called",
+							"does called",
+							"has call"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-emphasis-3",
+						"text": "A: You haven't finished yet. B: I have finished – look!",
+						"translation": "A: Još nisi gotov. B: Jesam, gotov sam – pogledaj!",
+						"focus": "have finished",
+						"distractors": [
+							"do finished",
+							"did finished",
+							"do finish"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-emphasis-4",
+						"text": "I don't eat much meat, but I do like chicken.",
+						"translation": "Ne jedem puno mesa, ali piletinu baš volim.",
+						"focus": "do like",
+						"distractors": [
+							"like do",
+							"am liking",
+							"do likes"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-emphasis-5",
+						"text": "It happened on the very day we moved house.",
+						"translation": "To se dogodilo baš na dan kad smo se selili.",
+						"focus": "very",
+						"distractors": [
+							"much",
+							"most",
+							"too"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-emphasis-6",
+						"text": "The manager himself came to apologise.",
+						"translation": "Sam direktor došao se ispričati.",
+						"focus": "himself",
+						"distractors": [
+							"him",
+							"his",
+							"itself"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-emphasis-7",
+						"text": "Why ever did you tell her?",
+						"translation": "Zašto si joj to, zaboga, rekao?",
+						"focus": "ever",
+						"distractors": [
+							"never",
+							"always",
+							"once"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-emphasis-8",
+						"text": "There is no reason whatsoever to worry.",
+						"translation": "Nema baš nikakva razloga za brigu.",
+						"focus": "whatsoever",
+						"distractors": [
+							"something",
+							"somewhat",
+							"whoever"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"do",
+					"very",
+					"himself",
+					"myself",
+					"ever",
+					"whatsoever"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "The tiger, the rich: generic articles",
+			"lesson": {
+				"id": "b2-articles-generic",
+				"level": "b2",
+				"title": "Članovi u općim izjavama: the tiger, the rich, history, twice a day",
+				"summary": "Opće izjave obično izražavaš množinom bez člana (Tigers are...), a formalnije s the + jednina (The tiger is...). The + pridjev označava skupinu ljudi i ima glagol u množini (the rich are). Apstraktne imenice nemaju član osim kad su određene. A/an znači na, po: twice a day.",
+				"pattern": [
+					"množina bez člana ili the + jednina: Tigers are in danger. The tiger is in danger.",
+					"the + pridjev (skupina ljudi) + glagol u množini: The rich are getting richer.",
+					"history (općenito), the history of Croatia (određeno); twice a day, 70 miles an hour"
+				],
+				"body": [
+					"Hrvatski nema članove, pa su a, an i the (članovi) za tebe najveća prepreka u engleskom. Kad govoriš o cijeloj vrsti, engleski najčešće uzima množinu bez člana: Tigers are beautiful animals (tigrovi su prekrasne životinje). Formalnije, primjerice u stručnim tekstovima, the + jednina označava cijelu vrstu: The tiger is in danger of extinction (tigru prijeti izumiranje). Isto vrijedi za izume i glazbala: Who invented the telephone? (tko je izumio telefon?), She plays the piano (ona svira klavir). U britanskom engleskom kaže se play the piano, a u američkom čuješ i play piano. Najčešća je pogreška jednina potpuno bez člana, kao u hrvatskom: Tiger is in danger ne ide, jer brojiva imenica u jednini u engleskom treba neku odrednicu (a, the, my...), osim u stalnim izrazima kao by car (autom) ili go to bed (ići u krevet).",
+					"The + pridjev označava skupinu ljudi: the rich (bogati), the poor (siromašni), the unemployed (nezaposleni), the elderly (starije osobe). Pridjev ne dobiva nastavak za množinu -s, ali glagol je u množini: The rich are getting richer (bogati postaju sve bogatiji). Za jednu osobu trebaš imenicu: an unemployed man (nezaposlen čovjek), a ne an unemployed. Tako se ponašaju i nazivi naroda na -sh, -ch i -ese: the British (Britanci), the French (Francuzi), the Japanese (Japanci), dakle The British drink a lot of tea (Britanci piju puno čaja).",
+					"Apstraktne imenice i školski predmeti u općem značenju nemaju član: History was my favourite subject (povijest mi je bila omiljeni predmet), Life is short (život je kratak), nature (priroda). Kad je pojam određen dodatkom, često s of, dolazi the: the history of Croatia (povijest Hrvatske), the life of Mozart (Mozartov život). Hrvatski tu razliku ne pokazuje, pa se pitaj: govorim li o povijesti općenito ili o jednoj određenoj povijesti? Jedinstvene stvari i superlativi imaju the: the sun (sunce), the world (svijet), the highest mountain (najviša planina). A/an ima dvije posebne zadaće. Označava jedno djelo nekog umjetnika: a Picasso (Picassova slika). I znači na, po: twice a day (dvaput na dan), three times a week (triput tjedno), seventy miles an hour (sedamdeset milja na sat; u Velikoj Britaniji brzina se mjeri u miljama, skraćeno mph). Ispred hour dolazi an, jer se h ne izgovara. Hrvatsko na dan ili dnevno nije the day ni per the day, nego a day."
+				],
+				"examples": [
+					{
+						"id": "b2-articles-generic-1",
+						"text": "The tiger is in danger of extinction.",
+						"translation": "Tigru prijeti izumiranje.",
+						"focus": "The tiger",
+						"distractors": [
+							"Tiger",
+							"A tigers",
+							"The tigers"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-articles-generic-2",
+						"text": "Who invented the telephone?",
+						"translation": "Tko je izumio telefon?",
+						"focus": "the telephone",
+						"distractors": [
+							"telephone",
+							"a telephones"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-articles-generic-3",
+						"text": "The rich are getting richer.",
+						"translation": "Bogati postaju sve bogatiji.",
+						"focus": "are",
+						"distractors": [
+							"is",
+							"gets"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-articles-generic-4",
+						"text": "The British drink a lot of tea.",
+						"translation": "Britanci piju puno čaja.",
+						"focus": "The British",
+						"distractors": [
+							"British",
+							"The Britishes",
+							"The Briton"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-articles-generic-5",
+						"text": "History was my favourite subject at school.",
+						"translation": "Povijest mi je u školi bila omiljeni predmet.",
+						"focus": "History",
+						"distractors": [
+							"The history",
+							"A history"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-articles-generic-6",
+						"text": "She is writing a book about the history of Croatia.",
+						"translation": "Ona piše knjigu o povijesti Hrvatske.",
+						"focus": "the history",
+						"distractors": [
+							"history",
+							"the histories"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-articles-generic-7",
+						"text": "Take one tablet three times a day.",
+						"translation": "Uzimaj jednu tabletu triput na dan.",
+						"focus": "a day",
+						"distractors": [
+							"the day",
+							"in day",
+							"per the day"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-articles-generic-8",
+						"text": "Mount Everest is the highest mountain in the world.",
+						"translation": "Mount Everest najviša je planina na svijetu.",
+						"focus": "the highest",
+						"distractors": [
+							"highest",
+							"a highest",
+							"the most high"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"tiger",
+					"telephone",
+					"piano",
+					"rich",
+					"unemployed",
+					"British",
+					"history",
+					"day",
+					"hour"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "whatever, whoever, wherever",
+			"lesson": {
+				"id": "b2-whatever",
+				"level": "b2",
+				"title": "Što god, tko god, gdje god: whatever, whoever, wherever, however",
+				"summary": "Whatever, whoever, whichever, wherever i whenever znače što god, tko god, koji god, gdje god, kad god. However + pridjev znači koliko god: However hard I try... Isto znači no matter what/who/how. U običnim pitanjima stoji samo what, who, where; Whatever...? izražava čuđenje.",
+				"pattern": [
+					"Whatever / Whoever / Wherever / Whenever / Whichever + rečenica, glavna rečenica: Whatever you do, don't panic.",
+					"However + pridjev/prilog + rečenica: However hard I try, I can't...",
+					"No matter what / who / how + rečenica: No matter what happens, I'll be there."
+				],
+				"body": [
+					"Kad upitnoj riječi dodaš -ever, dobivaš značenje kao hrvatsko god: whatever (što god), whoever (tko god), whichever (koji god), wherever (gdje god, kamo god), whenever (kad god, svaki put kad). Takva zavisna rečenica često stoji na početku, odvojena zarezom od glavne: Whatever you do, don't panic (što god radio, nemoj paničariti), Whoever wins, we'll celebrate (tko god pobijedi, slavit ćemo). Takav izraz može biti i objekt: Take whichever you like (uzmi koji god hoćeš). Whichever uzimaš kad se bira između ograničenog broja mogućnosti, whatever kad je izbor otvoren. Whenever znači i svaki put kad: Whenever I visit my gran, she makes a cake (svaki put kad posjetim baku, ona ispeče kolač).",
+					"However (koliko god) stoji neposredno ispred pridjeva ili priloga: However hard I try, I can't remember his name (koliko god se trudio, ne mogu se sjetiti njegova imena); However tired you are... (koliko god bio umoran...). Ne miješaj ga s however na početku rečenice sa zarezom, koje znači međutim. Umjesto riječi na -ever možeš reći no matter (bez obzira na) + upitna riječ: No matter what happens, I'll be there (što god se dogodilo, bit ću ondje), no matter who, no matter how hard. Iza no matter stoji samo obična upitna riječ, nikad oblik na -ever: no matter what, a ne no matter whatever.",
+					"U običnom pitanju stoji jednostavna upitna riječ: What time does the film start? (u koliko sati počinje film?), Who told you? (tko ti je rekao?). Pitanje s Whatever, Whoever, Wherever ili However zvuči začuđeno, zabrinuto ili nestrpljivo, kao hrvatsko pobogu ili zaboga: Whatever is that noise? (kakva je to, pobogu, buka?), Wherever have you been? (gdje si, zaboga, bio?). Takva su pitanja razgovorna i razumiju se iz situacije. Za neutralna pitanja vrijedi: nikad -ever. Tipična je pogreška doslovno prevesti što god samo s what: What you do, don't panic nije ispravno, kaže se Whatever you do."
+				],
+				"examples": [
+					{
+						"id": "b2-whatever-1",
+						"text": "Whatever you do, don't panic.",
+						"translation": "Što god radio, nemoj paničariti.",
+						"focus": "Whatever",
+						"distractors": [
+							"What",
+							"Which",
+							"However"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-whatever-2",
+						"text": "Take whichever you like – they're all the same price.",
+						"translation": "Uzmi koji god hoćeš – svi su iste cijene.",
+						"focus": "whichever",
+						"distractors": [
+							"however",
+							"whoever",
+							"wherever"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-whatever-3",
+						"text": "Whenever I visit my gran, she makes a cake.",
+						"translation": "Svaki put kad posjetim baku, ona ispeče kolač.",
+						"focus": "Whenever",
+						"distractors": [
+							"Whatever",
+							"Whoever",
+							"Whichever"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-whatever-4",
+						"text": "However hard I try, I can't remember his name.",
+						"translation": "Koliko god se trudio, ne mogu se sjetiti njegova imena.",
+						"focus": "However",
+						"distractors": [
+							"Whatever",
+							"How",
+							"No matter"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-whatever-5",
+						"text": "Whoever wins, we'll celebrate tonight.",
+						"translation": "Tko god pobijedi, večeras slavimo.",
+						"focus": "Whoever",
+						"distractors": [
+							"Who",
+							"Whom",
+							"Wherever"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-whatever-6",
+						"text": "No matter what happens, I'll be there.",
+						"translation": "Što god se dogodilo, bit ću ondje.",
+						"focus": "what",
+						"distractors": [
+							"whatever",
+							"that",
+							"which"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-whatever-7",
+						"text": "We can sit wherever you like.",
+						"translation": "Možemo sjesti gdje god želiš.",
+						"focus": "wherever",
+						"distractors": [
+							"whatever",
+							"whoever",
+							"whichever"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-whatever-8",
+						"text": "What time does the film start?",
+						"translation": "U koliko sati počinje film?",
+						"focus": "What",
+						"distractors": [
+							"Whenever",
+							"Whichever"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"whatever",
+					"whoever",
+					"whichever",
+					"wherever",
+					"whenever",
+					"however",
+					"matter"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "I suggest that he should go",
+			"lesson": {
+				"id": "b2-subjunctive",
+				"level": "b2",
+				"title": "Nakon suggest i insist: I suggest that he should go",
+				"summary": "Nakon suggest, recommend, insist, demand i it's essential/important that britanski engleski najčešće ima should + osnovni oblik, a formalno i sam osnovni oblik (that he go). Suggest ima i oblik na -ing ili rečenicu s that, ali nikad suggest somebody to do.",
+				"pattern": [
+					"suggest / recommend / insist / demand + that + subjekt + should + osnovni oblik",
+					"formalno, osobito američki: that + subjekt + osnovni oblik: that he go, that it be paid",
+					"suggest + -ing: She suggested going. Ne: She suggested me to go."
+				],
+				"body": [
+					"Kad predlažeš, preporučuješ, zahtijevaš ili inzistiraš da netko nešto učini, u engleskom slijedi rečenica s that (da) i posebnim glagolskim oblikom. To vrijedi nakon suggest (predložiti), recommend (preporučiti), insist (inzistirati), demand (zahtijevati) i nakon it's essential/important/vital that (nužno je, važno je da). U britanskom engleskom najobičnije je should + osnovni oblik: I suggest that he should see a doctor (predlažem da ode liječniku), They insisted that I should stay for dinner (inzistirali su da ostanem na večeri). Taj should ovdje ne znači trebao bi, nego samo označava želju ili zahtjev. Hrvatski ima da + prezent; taj da u engleskom nije to + infinitiv: that he should see, a ne to see. U razgovoru that možeš izostaviti.",
+					"Formalniji je sam osnovni oblik bez should, takozvani subjunctive (konjunktiv). Normalan je u američkom engleskom, a u britanskom čest u formalnim tekstovima: She suggested that we take a taxi (predložila je da uzmemo taksi), The landlord demands that the rent be paid on time (stanodavac zahtijeva da se stanarina plaća na vrijeme). Osnovni oblik isti je za sve osobe, i za he, she, it: that he go, a ne that he goes; a be za svaku osobu: that it be paid. U svakodnevnom britanskom engleskom čuješ i obični present simple (I suggest that he sees a doctor); u ovoj lekciji vježbaš oblike sa should i s osnovnim oblikom. U vrlo formalnim ili starim tekstovima naići ćeš na lest (da ne bi): lest we forget (da ne zaboravimo); sam ga ne moraš upotrebljavati.",
+					"Kod suggest leži tipična pogreška. Na hrvatskom kažeš predložio mi je da se prijavim, ali suggest ne prima osobu + to-infinitiv: He suggested me to apply nije ispravno. Ispravna je rečenica s that, He suggested that I apply / should apply for the job (predložio je da se prijavim za posao), ili, kad sudjeluju svi, suggest + -ing: My sister suggested going to the cinema (sestra je predložila da odemo u kino). Ne postoji ni suggest to go. Recommend se ponaša kao suggest, iako uz recommend čuješ i recommend somebody to do. Insist kao zamjenu ima on + -ing: He insisted on paying (inzistirao je da on plati)."
+				],
+				"examples": [
+					{
+						"id": "b2-subjunctive-1",
+						"text": "I suggest that he should see a doctor.",
+						"translation": "Predlažem da ode liječniku.",
+						"focus": "should see",
+						"distractors": [
+							"to see",
+							"should to see",
+							"should sees"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-subjunctive-2",
+						"text": "The doctor recommended that she should rest for a week.",
+						"translation": "Liječnik je preporučio da se ona tjedan dana odmara.",
+						"focus": "should rest",
+						"distractors": [
+							"to rest",
+							"should rests",
+							"should resting"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-subjunctive-3",
+						"text": "My sister suggested going to the cinema.",
+						"translation": "Moja sestra predložila je da odemo u kino.",
+						"focus": "going",
+						"distractors": [
+							"to go",
+							"go"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-subjunctive-4",
+						"text": "She suggested that we take a taxi.",
+						"translation": "Predložila je da uzmemo taksi.",
+						"focus": "take",
+						"distractors": [
+							"to take",
+							"taking",
+							"takes"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-subjunctive-5",
+						"text": "It's essential that everyone should arrive on time.",
+						"translation": "Nužno je da svi stignu na vrijeme.",
+						"focus": "should arrive",
+						"distractors": [
+							"should arrives",
+							"to arrive",
+							"arriving"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-subjunctive-6",
+						"text": "They insisted that I should stay for dinner.",
+						"translation": "Inzistirali su da ostanem na večeri.",
+						"focus": "should stay",
+						"distractors": [
+							"to stay",
+							"should staying",
+							"staying"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-subjunctive-7",
+						"text": "He suggested that I apply for the job.",
+						"translation": "Predložio je da se prijavim za posao.",
+						"focus": "that I apply",
+						"distractors": [
+							"me to apply",
+							"me apply",
+							"to me apply"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-subjunctive-8",
+						"text": "The landlord demands that the rent be paid on the first of the month.",
+						"translation": "Stanodavac zahtijeva da se stanarina plaća prvoga u mjesecu.",
+						"focus": "be paid",
+						"distractors": [
+							"to be paid",
+							"been paid",
+							"being paid"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"suggest",
+					"recommend",
+					"insist",
+					"demand",
+					"essential",
+					"important",
+					"should"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "I think so, I hope not: substitution and ellipsis",
+			"lesson": {
+				"id": "b2-substitution",
+				"level": "b2",
+				"title": "Kratki odgovori: I think so, I hope not, so can I, I'd love to",
+				"summary": "Umjesto da ponavljaš rečenicu, kažeš I think so, I hope so (da) ili I hope not, I'm afraid not (ne); uz think najčešće I don't think so. Iza pomoćnih glagola izostavljaš ono što se ponavlja (so can I; but I will), a od infinitiva ostaje samo to (I'd love to).",
+				"pattern": [
+					"think, hope, expect, suppose, be afraid + so / not: I hope so. I hope not. I'm afraid not.",
+					"pomoćni glagol bez ponavljanja: She can swim and so can I. I haven't finished, but I will.",
+					"to umjesto cijelog infinitiva: Would you like to come? – I'd love to."
+				],
+				"body": [
+					"Engleski ne voli ponavljati. Kad na pitanje odgovaraš s think (misliti), hope (nadati se), expect (očekivati), suppose (pretpostavljati) ili be afraid (bojati se; I'm afraid ovdje znači nažalost), umjesto cijele potvrdne rečenice kažeš so: Is the shop still open? – I think so (mislim da jest). Za niječni odgovor uzimaš not: Will it rain tomorrow? – I hope not (nadam se da neće); Have you passed? – I'm afraid not (nažalost nisam). Uz think se u svakodnevnom govoru gotovo uvijek niječe glagol: I don't think so (mislim da ne); I think not zvuči formalno ili odlučno. Uz expect i suppose uobičajeno je oboje: I don't suppose so ili I suppose not. Uz hope i be afraid ide samo not: I hope not, a ne I don't hope so. Prema hrvatskom mislim da da ili nadam se da ne učenici često kažu I think yes, I hope no ili I think that; ispravno je uvijek so ili not.",
+					"I iza pomoćnog glagola izostavljaš ono što je već rečeno. So + pomoćni glagol + subjekt znači i ja (s obrnutim redom riječi): She can swim and so can I (ona zna plivati, a i ja); I'm tired. – So am I (i ja). Uz glagol bez pomoćnog glagola uzimaš do: She likes jazz and so do I. Hrvatsko i ja nije also I ni so I: engleski uvijek traži pomoćni glagol. Isto tako na kraju rečenice ostaje samo pomoćni glagol: I haven't finished yet, but I will soon (još nisam gotov, ali uskoro ću završiti); u britanskom engleskom čuješ i but I will do soon. Do so (učiniti to) zamjenjuje cijelu radnju, osobito u pisanom jeziku: He asked me to close the window, and I did so at once (i ja sam to odmah učinio).",
+					"Infinitiv koji je već spomenut skraćuješ na to: Would you like to come with us? – I'd love to (vrlo rado). Isto tako I don't want to (ne želim), I'm trying to (pokušavam), You don't have to (ne moraš). To ne smije izostati: samo I'd love nije ispravno. Hrvatski tu jednostavno kaže rado ili hoću, pa se to lako zaboravi. Ne piši ga kao too (također). Ta skraćivanja nisu nemar, nego posve normalan, dobar engleski, i u formalnom jeziku."
+				],
+				"examples": [
+					{
+						"id": "b2-substitution-1",
+						"text": "A: Will it rain tomorrow? B: I hope not.",
+						"translation": "A: Hoće li sutra padati kiša? B: Nadam se da neće.",
+						"focus": "not",
+						"distractors": [
+							"no",
+							"don't",
+							"so not"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-substitution-2",
+						"text": "A: Is the shop still open? B: I think so.",
+						"translation": "A: Je li trgovina još otvorena? B: Mislim da jest.",
+						"focus": "so",
+						"distractors": [
+							"it",
+							"yes",
+							"that"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-substitution-3",
+						"text": "A: Is Mark coming tonight? B: I don't think so.",
+						"translation": "A: Dolazi li Mark večeras? B: Mislim da ne.",
+						"focus": "don't think so",
+						"distractors": [
+							"think not so",
+							"don't think it",
+							"don't think"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-substitution-4",
+						"text": "A: Have you passed? B: I'm afraid not.",
+						"translation": "A: Jesi li položio? B: Nažalost nisam.",
+						"focus": "afraid not",
+						"distractors": [
+							"afraid no",
+							"afraid don't",
+							"afraid not so"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-substitution-5",
+						"text": "She can swim and so can I.",
+						"translation": "Ona zna plivati, a i ja.",
+						"focus": "so can I",
+						"distractors": [
+							"so do I",
+							"also can I",
+							"so I"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-substitution-6",
+						"text": "I haven't finished yet, but I will soon.",
+						"translation": "Još nisam gotov, ali uskoro ću završiti.",
+						"focus": "will",
+						"distractors": [
+							"do",
+							"have",
+							"am"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-substitution-7",
+						"text": "A: Would you like to come with us? B: I'd love to.",
+						"translation": "A: Bi li htio poći s nama? B: Vrlo rado.",
+						"focus": "love to",
+						"distractors": [
+							"love so",
+							"love do",
+							"love too"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-substitution-8",
+						"text": "He asked me to close the window, and I did so at once.",
+						"translation": "Zamolio me da zatvorim prozor i ja sam to odmah učinio.",
+						"focus": "did so",
+						"distractors": [
+							"did it so",
+							"made so",
+							"did that so"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"think",
+					"hope",
+					"expect",
+					"suppose",
+					"afraid",
+					"so",
+					"not"
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "provided that, nevertheless, whereas",
+			"lesson": {
+				"id": "b2-linkers-formal",
+				"level": "b2",
+				"title": "Formalni vezni izrazi: provided that, nevertheless, whereas, owing to",
+				"summary": "Formalni vezni izrazi povezuju misli: uvjet (provided that, as long as, otherwise), suprotnost (nevertheless, whereas, while), dodavanje (moreover, furthermore, besides) te razlog ili posljedicu (owing to, due to, consequently, hence). Pazi na vrstu riječi: owing to + imenica, whereas + rečenica.",
+				"pattern": [
+					"rečenica + provided that / as long as / whereas + rečenica: You can go provided that...",
+					"Rečenica. Nevertheless / Moreover / Consequently, + rečenica.",
+					"owing to / due to / besides + imenica ili -ing: owing to bad weather"
+				],
+				"body": [
+					"Linkers (vezni izrazi) čine tekst povezanim; oni formalniji pojavljuju se ponajprije u pismima, izvješćima i sastavcima. Za uvjet postoje provided that ili providing that (pod uvjetom da), as long as (samo ako, dokle god) i vrlo formalno on condition that (pod uvjetom da): You can borrow my car provided that you bring it back by six (možeš posuditi moj auto pod uvjetom da ga vratiš do šest). Kao iza if, iza njih stoji present simple, a ne will: provided that you bring it back, a ne provided that you will bring it back. Otherwise (inače) uvodi posljedicu ako se nešto ne dogodi: Hurry up, otherwise we'll miss the train (požuri, inače ćemo propustiti vlak).",
+					"Za suprotnost nevertheless i nonetheless (ipak, unatoč tomu) obično stoje na početku nove rečenice, sa zarezom iza sebe, rjeđe u rečenici ili na njezinu kraju (We enjoyed our stay nevertheless): The hotel was expensive. Nevertheless, we enjoyed our stay (hotel je bio skup; ipak smo uživali u boravku). Oni ne povezuju dvije surečenice kao although (iako). Whereas i while (dok, a) suprotstavljaju dvije stvari u istoj rečenici: My brother loves football, whereas I prefer tennis (moj brat voli nogomet, dok ja više volim tenis). On the other hand (s druge strane) navodi protuargument. Za dodavanje služe moreover, furthermore i in addition (osim toga, štoviše), obično na početku rečenice sa zarezom: Moreover, it's far from the station (osim toga, daleko je od kolodvora). Besides (osim) stoji ispred imenice ili oblika na -ing: Besides being cheap, the café is very friendly (osim što je jeftin, kafić je i vrlo ugodan). Na početku rečenice sa zarezom Besides znači i uostalom, razgovorno: Besides, it's too late (uostalom, prekasno je). Ne miješaj ga s beside (pokraj).",
+					"Za razlog i posljedicu: owing to i due to (zbog) prijedlozi su i stoje ispred imenice, ne ispred rečenice: The flight was cancelled owing to bad weather (let je otkazan zbog lošeg vremena). Ispred cijele rečenice trebaš because (jer); hrvatski zbog i jer razlikuju se na isti način. Consequently i as a result (stoga, zbog toga) uvode posljedicu, često iza točke sa zarezom ili točke; hence (otuda, stoga) vrlo je formalan i često stoji ispred imenice: hence the name (otuda i ime). Interpunkcija: iza priloga kao nevertheless, moreover ili consequently na početku rečenice obično dolazi zarez. Dvije cijele rečenice s nevertheless, moreover ili consequently povezuješ samo točkom ili točkom sa zarezom, ne zarezom. U svakodnevnom govoru te riječi zvuče ukočeno; ondje radije reci but, also, so ili still."
+				],
+				"examples": [
+					{
+						"id": "b2-linkers-formal-1",
+						"text": "You can borrow my car provided that you bring it back by six.",
+						"translation": "Možeš posuditi moj auto pod uvjetom da ga vratiš do šest.",
+						"focus": "provided that",
+						"distractors": [
+							"despite",
+							"owing to",
+							"whereas"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-linkers-formal-2",
+						"text": "Hurry up, otherwise we'll miss the train.",
+						"translation": "Požuri, inače ćemo propustiti vlak.",
+						"focus": "otherwise",
+						"distractors": [
+							"provided",
+							"whereas",
+							"nevertheless"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-linkers-formal-3",
+						"text": "The hotel was expensive. Nevertheless, we enjoyed our stay.",
+						"translation": "Hotel je bio skup. Ipak smo uživali u boravku.",
+						"focus": "Nevertheless",
+						"distractors": [
+							"Although",
+							"Despite",
+							"Whereas"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-linkers-formal-4",
+						"text": "My brother loves football, whereas I prefer tennis.",
+						"translation": "Moj brat voli nogomet, dok ja više volim tenis.",
+						"focus": "whereas",
+						"distractors": [
+							"moreover",
+							"despite",
+							"therefore"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-linkers-formal-5",
+						"text": "The flat is too small. Moreover, it's far from the station.",
+						"translation": "Stan je premalen. Osim toga, daleko je od kolodvora.",
+						"focus": "Moreover",
+						"distractors": [
+							"Whereas",
+							"Otherwise",
+							"Despite"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-linkers-formal-6",
+						"text": "The flight was cancelled owing to bad weather.",
+						"translation": "Let je otkazan zbog lošeg vremena.",
+						"focus": "owing to",
+						"distractors": [
+							"because",
+							"although",
+							"owing"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-linkers-formal-7",
+						"text": "The roads were icy; consequently, many schools were closed.",
+						"translation": "Ceste su bile zaleđene; stoga su mnoge škole bile zatvorene.",
+						"focus": "consequently",
+						"distractors": [
+							"despite",
+							"whereas",
+							"although"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-linkers-formal-8",
+						"text": "Besides being cheap, the café is very friendly.",
+						"translation": "Osim što je jeftin, kafić je i vrlo ugodan.",
+						"focus": "Besides",
+						"distractors": [
+							"Beside",
+							"Except",
+							"Moreover"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"provided",
+					"otherwise",
+					"nevertheless",
+					"whereas",
+					"moreover",
+					"furthermore",
+					"besides",
+					"owing",
+					"consequently",
+					"hence"
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "She is being silly: stative verbs with a dynamic meaning",
+			"lesson": {
+				"id": "b2-stative-dynamic",
+				"level": "b2",
+				"title": "Stanje ili radnja: I think / I'm thinking, she is being silly",
+				"summary": "Neki glagoli u jednom značenju označavaju stanje (bez oblika na -ing), a u drugom radnju: think (smatrati / razmišljati), have (posjedovati / jesti, doživljavati), see (razumjeti / naći se s nekim), taste, smell, be (She's being silly = sad se ponaša blesavo).",
+				"pattern": [
+					"stanje, samo jednostavni oblik: I think you're right. They have a house. I see what you mean.",
+					"radnja, i trajni oblik: I'm thinking about it. We're having lunch. I'm seeing Anna tonight.",
+					"be + being + pridjev = sad se tako ponašati: Why is Tom being so rude?"
+				],
+				"body": [
+					"Stative verbs (glagoli stanja) opisuju stanje, mišljenje ili posjed i obično nemaju trajni oblik (continuous): I think you're right (mislim da si u pravu), a ne I'm thinking you're right. Neki od tih glagola imaju i drugo značenje, u kojem označavaju radnju, i tada trajni oblik ide. Oblik dakle pokazuje koje je značenje posrijedi. Think u jednostavnom obliku najčešće znači misliti, smatrati (mišljenje), a u trajnom razmišljati, premišljati se: I'm thinking about what to do (razmišljam što da radim). Za nešto što radiš često think about (razmišljati o) stoji i u jednostavnom obliku: I often think about my childhood (često razmišljam o djetinjstvu). Have znači imati, posjedovati i tada je samo jednostavan: They have a lovely house (imaju lijepu kuću). U stalnim izrazima za jelo, piće ili doživljaj have je glagol radnje: We're having lunch (upravo ručamo), I'm having a shower (upravo se tuširam), Are you having a good time? (zabavljaš li se?).",
+					"See znači vidjeti ili razumjeti i tada ostaje jednostavan: I see what you mean (razumijem što misliš). U trajnom obliku znači naći se s nekim, imati dogovor, često za planove: I'm seeing Anna tonight (večeras se nalazim s Annom). Taste (imati okus) i smell (mirisati) u jednostavnom obliku opisuju kakvo je nešto: This soup tastes wonderful (ova juha ima divan okus). U trajnom obliku znače kušati, odnosno njušiti, dakle namjernu radnju: The chef is tasting the sauce (kuhar kuša umak). Slično je s look: You look tired (izgledaš umorno) prema I'm looking at the photos (gledam fotografije). Kod feel (osjećati se) oba su oblika gotovo jednaka: I feel ill i I'm feeling ill (osjećam se bolesno) oba su ispravna.",
+					"Be je inače čisti glagol stanja: She is silly znači da je ona po naravi blesava. Trajnim oblikom being + pridjev kažeš da se netko sad tako ponaša, često privremeno ili namjerno: She's being silly (sad se ponaša blesavo), Why is Tom being so rude today? (zašto se Tom danas ponaša tako bezobrazno?). To ide samo uz osobine na koje se može utjecati (rude bezobrazan, silly blesav, careful oprezan, nice drag), ne uz tall (visok) ili ill (bolestan). Pazi: trajni oblik nije hrvatski nesvršeni vid. Mislim, imam i vidim nesvršeni su glagoli, ali u engleskom ostaju u jednostavnom obliku kad znače mišljenje, posjed ili razumijevanje. Zato se pitaj: je li riječ o mišljenju ili stanju, ili o nečemu što se upravo radi?"
+				],
+				"examples": [
+					{
+						"id": "b2-stative-dynamic-1",
+						"text": "I think you're right.",
+						"translation": "Mislim da si u pravu.",
+						"focus": "think",
+						"distractors": [
+							"am thinking",
+							"thinking"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-stative-dynamic-2",
+						"text": "I'm thinking about what to do, so please be quiet.",
+						"translation": "Razmišljam što da radim, pa budi tiho, molim te.",
+						"focus": "I'm thinking",
+						"distractors": [
+							"I think",
+							"I thinking"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-stative-dynamic-3",
+						"text": "We're having lunch at the moment – can I call you back?",
+						"translation": "Upravo ručamo – mogu li te poslije nazvati?",
+						"focus": "We're having",
+						"distractors": [
+							"We have",
+							"We're have"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-stative-dynamic-4",
+						"text": "They have a lovely house in the country.",
+						"translation": "Imaju lijepu kuću na selu.",
+						"focus": "have",
+						"distractors": [
+							"are having",
+							"having"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-stative-dynamic-5",
+						"text": "I'm seeing Anna tonight.",
+						"translation": "Večeras se nalazim s Annom.",
+						"focus": "I'm seeing",
+						"distractors": [
+							"I see",
+							"I'm see"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-stative-dynamic-6",
+						"text": "I see what you mean.",
+						"translation": "Razumijem što misliš.",
+						"focus": "see",
+						"distractors": [
+							"am seeing",
+							"seeing"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-stative-dynamic-7",
+						"text": "Why is Tom being so rude today?",
+						"translation": "Zašto se Tom danas ponaša tako bezobrazno?",
+						"focus": "being",
+						"distractors": [
+							"be",
+							"been"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-stative-dynamic-8",
+						"text": "This soup tastes wonderful.",
+						"translation": "Ova juha ima divan okus.",
+						"focus": "tastes",
+						"distractors": [
+							"is tasting",
+							"taste"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"think",
+					"have",
+					"see",
+					"taste",
+					"smell",
+					"look",
+					"feel",
+					"be"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "none of, each of, a number of",
+			"lesson": {
+				"id": "b2-quantifiers",
+				"level": "b2",
+				"title": "Riječi za količinu: none of, each of, a number of, most people",
+				"summary": "Each of i every + jednina imaju glagol u jednini. A number of (nekoliko, niz) ima glagol u množini, the number of (broj) u jednini. Most people bez the i bez of; the whole day umjesto all the day; not any ili no, ali nikad oboje zajedno.",
+				"pattern": [
+					"each of / every + glagol u jednini; neither of za dvoje, none of za troje ili više",
+					"a number of + množina + glagol u množini; the number of + množina + glagol u jednini",
+					"most people (ne the most people); the whole day; There isn't any... = There's no..."
+				],
+				"body": [
+					"Each (svaki), every one (svaki pojedini), neither (nijedan od dvoje), either (bilo koji od dvoje), none (nijedan) i all (svi) stoje s of ispred imenice s članom ili posvojnom odrednicom te ispred zamjenice: each of the rooms (svaka od soba), none of my friends (nitko od mojih prijatelja), all of us (svi mi). Uz all se of ispred imenice može i izostaviti: all the rooms, all my friends. Bez odrednice of otpada: each room, every student. Each of i every one of imaju glagol u jednini: Each of the rooms has its own bathroom (svaka soba ima svoju kupaonicu). Uz none of, neither of i either of s množinom u svakodnevnom govoru uobičajen je i glagol u množini (None of us are ready; formalnije None of us is ready); oboje je ispravno. Neither i either odnose se točno na dvoje, none na troje ili više. Every i each oba znače svaki; each ističe pojedinca, every cijelu skupinu, a every nikad ne stoji sam ni s of: each of them ili every one of them, ali ne every of them. Iza every stoji jednina: every student, a ne every students; samo kod vremenskih razmaka slijedi broj s množinom: every two weeks (svaka dva tjedna). Neither već sadrži negaciju, pa je glagol potvrdan: Neither of my parents speaks French (nijedno od mojih roditelja ne govori francuski).",
+					"A number of people (nekoliko ljudi, niz ljudi) misli na same ljude, pa slijedi množina: A number of people have complained (nekoliko se ljudi požalilo). The number of tourists (broj turista) misli na broj, pa je jednina: The number of tourists has doubled (broj turista udvostručio se). Most (većina) stoji bez the kad govoriš općenito: Most people enjoy a day at the seaside (većina ljudi uživa u danu na moru). The most postoji samo kao superlativ (najviše). Most of trebaš samo ispred odrednice ili zamjenice: most of my friends (većina mojih prijatelja), most of them. Hrvatsko većina ljudi navodi na most of people, ali to nije ispravno. Slično je s half: half of the class (pola razreda), ali i kraće half the class.",
+					"Whole (cijeli) stoji između člana i imenice: the whole day (cijeli dan), my whole life (cijeli moj život). S all je red riječi drukčiji: all day (cijeli dan), all the time (cijelo vrijeme); all the day nije ispravno. Za nimalo, nikakav postoje dva puta: no + imenica s potvrdnim glagolom (There's no milk left, nema više mlijeka) ili not any (There isn't any milk left). Hrvatski voli dvostruku negaciju (nema nikakva mlijeka, nitko ništa ne zna), ali u standardnom engleskom oboje zajedno nije ispravno: There isn't no milk. Negacija stoji samo jednom: Nobody knows anything (nitko ništa ne zna)."
+				],
+				"examples": [
+					{
+						"id": "b2-quantifiers-1",
+						"text": "Each of the rooms has its own bathroom.",
+						"translation": "Svaka od soba ima svoju kupaonicu.",
+						"focus": "has",
+						"distractors": [
+							"have",
+							"are having"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-quantifiers-2",
+						"text": "A number of people have complained.",
+						"translation": "Nekoliko se ljudi požalilo.",
+						"focus": "have",
+						"distractors": [
+							"has",
+							"is"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-quantifiers-3",
+						"text": "The number of tourists has doubled.",
+						"translation": "Broj turista udvostručio se.",
+						"focus": "has",
+						"distractors": [
+							"have",
+							"are"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-quantifiers-4",
+						"text": "Every student gets a certificate.",
+						"translation": "Svaki učenik dobiva potvrdu.",
+						"focus": "Every student",
+						"distractors": [
+							"Every students",
+							"Each students",
+							"All student"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-quantifiers-5",
+						"text": "Most people enjoy a day at the seaside.",
+						"translation": "Većina ljudi uživa u danu na moru.",
+						"focus": "Most people",
+						"distractors": [
+							"The most people",
+							"Most of people",
+							"The most of people"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-quantifiers-6",
+						"text": "Neither of my parents speaks French.",
+						"translation": "Nijedno od mojih roditelja ne govori francuski.",
+						"focus": "Neither of",
+						"distractors": [
+							"Neither",
+							"Not of"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-quantifiers-7",
+						"text": "I spent the whole day in the garden.",
+						"translation": "Cijeli sam dan proveo u vrtu.",
+						"focus": "the whole day",
+						"distractors": [
+							"the all day",
+							"whole the day",
+							"all the whole day"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-quantifiers-8",
+						"text": "There isn't any milk left.",
+						"translation": "Nije ostalo nimalo mlijeka.",
+						"focus": "isn't any",
+						"distractors": [
+							"isn't no",
+							"is any"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"none",
+					"neither",
+					"either",
+					"each",
+					"every",
+					"number",
+					"most",
+					"whole",
+					"half"
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "The team are or the team is?",
+			"lesson": {
+				"id": "b2-collective-nouns",
+				"level": "b2",
+				"title": "Skupne imenice: the team are ili the team is?",
+				"summary": "U britanskom engleskom skupne imenice kao team, family, government i staff mogu imati glagol u množini kad se misli na članove, a u jednini kad se misli na skupinu kao cjelinu. Police i people uvijek su u množini. Američki engleski obično uzima jedninu.",
+				"pattern": [
+					"skupina kao cjelina: The company was founded in 1950. Every family has its own traditions.",
+					"misli se na članove (britanski): The team are in the changing room. They're getting changed.",
+					"uvijek množina: The police are... People are... Jedna osoba: a police officer"
+				],
+				"body": [
+					"Collective nouns (skupne imenice) označavaju skupinu ljudi: team (momčad, tim), family (obitelj), government (vlada), staff (osoblje, zaposlenici), company (tvrtka), committee (odbor). U hrvatskom iza takvih imenica stoji jednina: Momčad igra dobro. U britanskom engleskom imaš izbor. Ako misliš na skupinu kao jednu cjelinu, uzimaš jedninu i it: The company was founded in 1950 (tvrtka je osnovana 1950.), Every family has its own traditions (svaka obitelj ima svoje tradicije). Ako misliš na pojedine ljude koji nešto rade, često uzimaš množinu i they: The team are in the changing room. They're getting changed (momčad je u svlačionici; presvlače se), My family are all coming for Christmas (cijela mi obitelj dolazi za Božić). Važno je da unutar rečenice ostaneš kod jednog oblika. Ne prenosi ni hrvatski rod: momčad i obitelj su ona, ali u engleskom su it ili they, nikad she.",
+					"Američki engleski gotovo uvijek uzima jedninu (The team is winning), a ni u britanskom jednina uz takve imenice gotovo nikad nije pogrešna. U sportu britanski govornici ipak najčešće uzimaju množinu, i uz imena država i klubova, jer misle na igrače: England are winning (Engleska vodi), Arsenal have scored (Arsenal je zabio). Neka te to ne zbuni: England is a country (Engleska je država) posve je normalno.",
+					"Police (policija) i people (ljudi) uvijek su u množini: The police are looking for the driver (policija traži vozača), People are very friendly here (ljudi su ovdje vrlo ljubazni). Hrvatsko policija traži navodi na the police is, a to nije ispravno. Za jednu osobu kažeš a police officer (policajac), a ne a police; a person (osoba), a ne a people. Isto vrijedi za staff: jedna je osoba a member of staff (zaposlenik), a ne a staff, a staffs u tom značenju ne postoji. Data (podaci) i media (mediji) zapravo su latinske množine; danas uglavnom stoje s jedninom (The data shows...), a u znanstvenom stilu i s množinom. Oboje je ispravno."
+				],
+				"examples": [
+					{
+						"id": "b2-collective-nouns-1",
+						"text": "The police are looking for the driver.",
+						"translation": "Policija traži vozača.",
+						"focus": "are",
+						"distractors": [
+							"is",
+							"was"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-collective-nouns-2",
+						"text": "People are very friendly here.",
+						"translation": "Ljudi su ovdje vrlo ljubazni.",
+						"focus": "are",
+						"distractors": [
+							"is",
+							"does"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-collective-nouns-3",
+						"text": "A police officer stopped me on the motorway.",
+						"translation": "Zaustavio me policajac na autocesti.",
+						"focus": "police officer",
+						"distractors": [
+							"police",
+							"polices"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-collective-nouns-4",
+						"text": "The team are in the changing room. They're getting changed.",
+						"translation": "Momčad je u svlačionici. Upravo se presvlače.",
+						"focus": "They're",
+						"distractors": [
+							"It's",
+							"He's"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-collective-nouns-5",
+						"text": "The company was founded in 1950 by two brothers.",
+						"translation": "Tvrtku su 1950. osnovala dva brata.",
+						"focus": "was",
+						"distractors": [
+							"are",
+							"is"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-collective-nouns-6",
+						"text": "Every family has its own traditions.",
+						"translation": "Svaka obitelj ima svoje tradicije.",
+						"focus": "has",
+						"distractors": [
+							"have",
+							"are having"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-collective-nouns-7",
+						"text": "Two members of staff are off sick today.",
+						"translation": "Dva zaposlenika danas su na bolovanju.",
+						"focus": "members of staff",
+						"distractors": [
+							"staffs",
+							"staff's",
+							"stuffs"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"team",
+					"family",
+					"government",
+					"staff",
+					"company",
+					"police",
+					"people",
+					"data",
+					"media"
+				]
+			}
+		}
+	]
+}

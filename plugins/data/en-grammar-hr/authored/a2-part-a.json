@@ -1,0 +1,1507 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Past continuous: I was working",
+			"lesson": {
+				"id": "a2-past-continuous",
+				"level": "a2",
+				"title": "Past continuous: I was working",
+				"summary": "Past continuous (was/were + -ing) opisuje radnju koja je bila u tijeku u određenom trenutku u prošlosti: At eight I was having dinner. Uz past simple pokazuje prekid: I was cooking when the phone rang.",
+				"pattern": [
+					"I / he / she / it was + -ing; you / we / they were + -ing",
+					"Niječno: wasn't / weren't + -ing; pitanje: Was she working? Were you sleeping?",
+					"I was cooking (pozadina) when the phone rang (kratki događaj)."
+				],
+				"body": [
+					"Past continuous (trajni oblik prošlog vremena) tvoriš od was ili were i -ing oblika glagola: I was working (radio sam, bio sam usred posla), they were sleeping (spavali su). Was ide uz I, he, she i it, were uz you, we i they. Niječni oblik je wasn't ili weren't: I wasn't listening (nisam slušao). U pitanju subjekt i was/were zamijene mjesta: What were you doing at ten last night? (Što si radio sinoć u deset?). Hrvatski nema poseban oblik za to; radnju u tijeku izražavaš nesvršenim glagolom (kuhao sam, radila sam). Ali pazi: past continuous nije isto što i nesvršeni vid. Nesvršeni glagol može značiti i naviku ili ponavljanje (svako ljeto smo išli na more), a za to engleski uzima past simple ili used to. Past continuous kaže samo da je nešto bilo u tijeku u određenom trenutku: At eight o'clock I was having dinner (U osam sam upravo večerao). Rečenica I had dinner at eight (večerao sam u osam) znači da je večera u osam počela.",
+					"Past continuous se vrlo često pojavljuje zajedno s past simpleom (jednostavnim prošlim vremenom: I cooked, the phone rang). Duža radnja koja je već trajala stoji u past continuousu, a kratki događaj koji je prekida u past simpleu: I was cooking when the phone rang (Kuhala sam kad je zazvonio telefon). U hrvatskom tu razliku često čuješ u vidu: kuhala sam je nesvršeno, zazvonio je svršeno. Zapamti: iza when (kad) obično dolazi kratki događaj u past simpleu, a iza while (dok) duža radnja u past continuousu: While we were walking home, it started to rain (Dok smo hodali kući, počela je padati kiša). Primijeti it u it started to rain: u hrvatskom je subjekt kiša, a engleski tu treba it kao subjekt. Ako kažeš I cooked when the phone rang, zvuči kao da si počela kuhati tek nakon što je telefon zazvonio.",
+					"U pričama past continuous slika pozadinu, scenu prije nego što počne glavna radnja: The sun was shining and the children were playing in the garden (Sunce je sjalo, a djeca su se igrala u vrtu). Zatim se priča nastavlja u past simpleu: Suddenly a dog ran into the garden (Odjednom je u vrt utrčao pas). Glagoli koji izražavaju stanje, kao know (znati), like (sviđati se, voljeti) ili want (htjeti), obično nemaju -ing oblik: I knew the answer (znao sam odgovor), a ne I was knowing the answer, iako je znati u hrvatskom nesvršeni glagol."
+				],
+				"examples": [
+					{
+						"id": "a2-past-continuous-1",
+						"text": "At eight o'clock I was having dinner with my family.",
+						"translation": "U osam sam upravo večerao s obitelji.",
+						"focus": "was having",
+						"distractors": [
+							"were having",
+							"was have",
+							"am having"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-continuous-2",
+						"text": "I was cooking when the phone rang.",
+						"translation": "Kuhala sam kad je zazvonio telefon.",
+						"focus": "rang",
+						"distractors": [
+							"ringed",
+							"rings",
+							"has rung"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-continuous-3",
+						"text": "While we were walking home, it started to rain.",
+						"translation": "Dok smo hodali kući, počela je padati kiša.",
+						"focus": "were walking",
+						"distractors": [
+							"was walking",
+							"are walking",
+							"have walked"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-continuous-4",
+						"text": "What were you doing at ten last night?",
+						"translation": "Što si radio sinoć u deset?",
+						"focus": "were you doing",
+						"distractors": [
+							"was you doing",
+							"you were doing",
+							"are you doing"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-continuous-5",
+						"text": "Sorry, I wasn't listening. Can you say that again?",
+						"translation": "Oprosti, nisam slušao. Možeš li to ponoviti?",
+						"focus": "wasn't listening",
+						"distractors": [
+							"weren't listening",
+							"wasn't listen",
+							"not was listening"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-continuous-6",
+						"text": "The sun was shining and the children were playing in the garden.",
+						"translation": "Sunce je sjalo, a djeca su se igrala u vrtu.",
+						"focus": "were playing",
+						"distractors": [
+							"was playing",
+							"were play",
+							"are playing"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-continuous-7",
+						"text": "Were you working yesterday afternoon?",
+						"translation": "Jesi li jučer poslijepodne radio?",
+						"focus": "Were",
+						"distractors": [
+							"Was",
+							"Did",
+							"Are"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"be",
+					"while",
+					"when"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Present perfect: I have seen",
+			"lesson": {
+				"id": "a2-present-perfect",
+				"level": "a2",
+				"title": "Present perfect: I have seen",
+				"summary": "Present perfect (have/has + past participle) govori o onome što si u životu već doživio, bez navođenja vremena: Have you ever been to Scotland? I've never eaten sushi. Uz to: najvažniji nepravilni participi i razlika između been i gone.",
+				"pattern": [
+					"I / you / we / they have ('ve) + past participle; he / she / it has ('s) + past participle",
+					"Have you ever been to ...? I've never eaten ... She hasn't seen it.",
+					"He's been to Spain (bio je ondje i vratio se) / He's gone to Spain (sada je ondje)"
+				],
+				"body": [
+					"Present perfect tvoriš od have ili has i past participlea (prošlog participa, trećeg oblika glagola): I have seen (vidio sam), she has worked (radila je). Has ide uz he, she i it, have uz sve ostale. U govoru se gotovo uvijek skraćuje: I've, you've, we've, they've, he's, she's, it's; niječno haven't i hasn't: I haven't done my homework (Nisam napisao domaću zadaću). Pazi: he's može biti he is ili he has; glagol iza njega to pokazuje: he's working (on upravo radi), he's worked (radio je). Have je ovdje pomoćni glagol, kao biti u hrvatskom perfektu (radio sam), ali engleski uvijek uzima have, nikad be: She has arrived (stigla je), a ne she is arrived.",
+					"Pravilni glagoli tvore particip nastavkom -ed, kao i past simple: work, worked (raditi); play, played (igrati se, svirati). Najčešće nepravilne glagole najbolje je naučiti napamet, sa sva tri oblika: be, was/were, been (biti); do, did, done (činiti, raditi); see, saw, seen (vidjeti); go, went, gone (ići); make, made, made (raditi, napraviti); write, wrote, written (pisati); eat, ate, eaten (jesti). Česta je pogreška uzeti drugi oblik: I've never ate sushi je pogrešno, točno je I've never eaten sushi (Nikad nisam jeo suši).",
+					"Hrvatski perfekt (vidio sam, bio sam) pokriva i present perfect i past simple, pa ti pri izboru ne pomaže. Present perfect uzimaš za iskustva u životu do sada, kad nije važno kada su se točno dogodila. Uz njega idu ever (ikad) u pitanjima i never (nikad): Have you ever been to Scotland? (Jesi li ikad bio u Škotskoj?) We've seen that film three times (Taj smo film gledali tri puta). Kad navedeš završeno vrijeme, kao yesterday (jučer) ili last year (prošle godine), trebaš past simple; o tome govori sljedeća lekcija. Pazi i na negaciju: hrvatski kaže nikad nisam, s dvije negacije, a engleski samo never, bez not. I haven't never eaten sushi je pogrešno.",
+					"Za go (ići) u present perfectu imaš dvije mogućnosti različitog značenja: gone i been, particip od be. Been znači da je netko negdje bio i vratio se: She's been to Spain (Bila je u Španjolskoj). Gone znači da je netko otišao i još je ondje: She's gone to Spain. She'll be back next week (Otišla je u Španjolsku. Vraća se idući tjedan). Zato o putovanjima pitaš Have you ever been to ...?, a ne gone. Hrvatski tu ima dva različita glagola, bila je i otišla je, pa ti razlika ne bi trebala biti teška."
+				],
+				"examples": [
+					{
+						"id": "a2-present-perfect-1",
+						"text": "Have you ever been to Scotland?",
+						"translation": "Jesi li ikad bio u Škotskoj?",
+						"focus": "been",
+						"distractors": [
+							"was",
+							"go",
+							"went"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-present-perfect-2",
+						"text": "I've never eaten sushi.",
+						"translation": "Nikad nisam jeo suši.",
+						"focus": "eaten",
+						"distractors": [
+							"ate",
+							"eat",
+							"eated"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-present-perfect-3",
+						"text": "She's gone to Spain. She'll be back next week.",
+						"translation": "Otišla je u Španjolsku. Vraća se idući tjedan.",
+						"focus": "gone",
+						"distractors": [
+							"been",
+							"went",
+							"go"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-present-perfect-4",
+						"text": "We've seen that film three times.",
+						"translation": "Taj smo film gledali tri puta.",
+						"focus": "seen",
+						"distractors": [
+							"saw",
+							"see",
+							"seed"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-present-perfect-5",
+						"text": "My brother has written two books.",
+						"translation": "Moj je brat napisao dvije knjige.",
+						"focus": "has written",
+						"distractors": [
+							"have written",
+							"has wrote",
+							"is written"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-present-perfect-6",
+						"text": "I haven't done my homework.",
+						"translation": "Nisam napisao domaću zadaću.",
+						"focus": "haven't done",
+						"distractors": [
+							"haven't did",
+							"hasn't done",
+							"don't have done"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-present-perfect-7",
+						"text": "They've made a cake for your birthday.",
+						"translation": "Napravili su tortu za tvoj rođendan.",
+						"focus": "made",
+						"distractors": [
+							"maked",
+							"make",
+							"makes"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"have",
+					"ever",
+					"never",
+					"be",
+					"go"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "I have seen or I saw?",
+			"lesson": {
+				"id": "a2-perfect-or-past",
+				"level": "a2",
+				"title": "I have seen ili I saw? Present perfect ili past simple",
+				"summary": "Present perfect povezuje prošlost sa sadašnjošću i ne navodi završeno vrijeme (Have you ever met ...? So far we have had three tests). Uz završeno vrijeme i u pitanjima s when stoji past simple: I saw Anna yesterday. When did you arrive?",
+				"pattern": [
+					"nema završenog vremena, veza sa sadašnjošću: Have you ever ...? I've lost my keys. so far, this term",
+					"završeno vrijeme: I saw it yesterday / last week / in 2019 / two days ago. When did you ...?",
+					"ne: I have seen him yesterday."
+				],
+				"body": [
+					"Hrvatski ima jedno prošlo vrijeme za oboje: rečenice Jučer sam vidio Anu i Jesi li ikad vidio Anu? obje su u perfektu. Engleski tu bira između dva oblika. Present perfect ne smije stajati uz završen, zaključen vremenski izraz: I have seen Anna yesterday je pogrešno. Čim kažeš kada se nešto dogodilo, s yesterday (jučer), last week (prošli tjedan), in 2019 (2019. godine), two days ago (prije dva dana) ili at the weekend (za vikend, kad je već prošao), trebaš past simple: I saw Anna yesterday (Jučer sam vidio Anu). Isto vrijedi za pitanja s when (kada), jer ona pitaju za završen trenutak: When did you arrive? (Kada si stigao?), a ne When have you arrived?",
+					"Present perfect uzimaš kad prošlost ima vezu sa sadašnjošću, a završeno vrijeme nije navedeno. To su životna iskustva do danas: Have you ever met a famous person? (Jesi li ikad upoznao neku poznatu osobu?). To su rezultati koji su i sada važni: I've lost my keys (Izgubio sam ključeve, i još ih nemam). I to su razdoblja koja još nisu završila, kao today (danas), this week (ovaj tjedan) ili so far (dosad): So far we have had three tests this term (Dosad smo u ovom polugodištu imali tri testa).",
+					"Past simple ide i uz završene priče te uz ljude i stvari kojih više nema: Shakespeare wrote Hamlet (Shakespeare je napisao Hamleta), jer je njegov život završen. Razgovor često počne u present perfectu i nastavi se u past simpleu čim prijeđe na pojedinosti: Have you ever been to Paris? Yes, we went there last summer (Jesi li ikad bio u Parizu? Da, išli smo onamo prošlog ljeta). Zato se pitaj: kažem li kada se to dogodilo ili je stvar završena? Onda past simple. Govorim li o razdoblju do sada? Onda present perfect. Hrvatski perfekt ti tu informaciju ne daje, pa si to pitanje postavi svaki put."
+				],
+				"examples": [
+					{
+						"id": "a2-perfect-or-past-1",
+						"text": "I saw Anna yesterday.",
+						"translation": "Jučer sam vidio Anu.",
+						"focus": "saw",
+						"distractors": [
+							"have seen",
+							"see",
+							"am seeing"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfect-or-past-2",
+						"text": "When did you arrive?",
+						"translation": "Kada si stigao?",
+						"focus": "did you arrive",
+						"distractors": [
+							"have you arrived",
+							"you arrived",
+							"did you arrived"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfect-or-past-3",
+						"text": "Have you ever met a famous person?",
+						"translation": "Jesi li ikad upoznao neku poznatu osobu?",
+						"focus": "Have",
+						"distractors": [
+							"Did",
+							"Are",
+							"Has"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfect-or-past-4",
+						"text": "We went to Paris last summer.",
+						"translation": "Prošlog ljeta išli smo u Pariz.",
+						"focus": "went",
+						"distractors": [
+							"have gone",
+							"have been",
+							"go"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfect-or-past-5",
+						"text": "Shakespeare wrote Hamlet.",
+						"translation": "Shakespeare je napisao Hamleta.",
+						"focus": "wrote",
+						"distractors": [
+							"has written",
+							"has wrote",
+							"was write"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfect-or-past-6",
+						"text": "So far we have had three tests this term.",
+						"translation": "Dosad smo u ovom polugodištu imali tri testa.",
+						"focus": "have had",
+						"distractors": [
+							"had",
+							"were having",
+							"has had"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfect-or-past-7",
+						"text": "Did you see the match last night?",
+						"translation": "Jesi li sinoć gledao utakmicu?",
+						"focus": "Did",
+						"distractors": [
+							"Have",
+							"Do",
+							"Has"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"yesterday",
+					"when",
+					"ever",
+					"last"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "just, already and yet",
+			"lesson": {
+				"id": "a2-just-already-yet",
+				"level": "a2",
+				"title": "just, already i yet uz present perfect",
+				"summary": "U britanskom engleskom just (upravo), already (već) i yet (već, još ne) idu uz present perfect. Just i already obično stoje ispred participa, yet na kraju pitanja i niječnih rečenica: Have you eaten yet? I haven't finished yet. I still haven't ...",
+				"pattern": [
+					"I've just arrived. We've already booked. (između have i participa)",
+					"Have you eaten yet? I haven't finished yet. (yet na kraju)",
+					"I still haven't found it. (still ispred haven't)"
+				],
+				"body": [
+					"U britanskom engleskom uz just, already i yet uzimaš present perfect, jer se radi o nečemu što se do sada dogodilo ili nije dogodilo. Just znači upravo, maloprije: I've just arrived at the station (Upravo sam stigao na kolodvor). Already znači već, ranije nego što se očekivalo: We've already booked the tickets (Već smo rezervirali karte). Oba obično stoje između have/has i participa; already čuješ i na kraju rečenice: I've done it already (Već sam to napravio). Hrvatski tu kaže stigao sam, rezervirali smo, u perfektu, ali engleski uz ove riječi traži present perfect. U američkom engleskom ovdje često čuješ past simple, I just arrived, did you eat yet?; u britanskom je norma present perfect.",
+					"Yet stoji u pitanjima i niječnim rečenicama, i to na kraju. U pitanju znači već: Have you eaten yet? (Jesi li već jeo?). U niječnoj rečenici znači još ne, zajedno s haven't: I haven't finished yet (Još nisam gotov). Tu je tipična zamka: hrvatsko već u pitanju obično je yet, a ne already. Already u pitanju izražava iznenađenje: Have you already finished? That was quick! (Zar si već gotov? Baš je brzo išlo!). Pazi i na red riječi: u hrvatskom ga slobodno mijenjaš (još nisam gotov, nisam još gotov), a engleski yet ostaje na kraju.",
+					"Still (još uvijek) stoji u niječnoj rečenici ispred haven't ili hasn't i naglašava da se nešto već odavno trebalo dogoditi: I still haven't found my passport (Još uvijek nisam našao putovnicu). Usporedi: I haven't found it yet je neutralno (još ga nisam našao), a I still haven't found it zvuči nestrpljivo ili zabrinuto. I u odgovoru yet stoji na kraju: Is Tom here? No, he hasn't arrived yet (Je li Tom tu? Ne, još nije stigao)."
+				],
+				"examples": [
+					{
+						"id": "a2-just-already-yet-1",
+						"text": "I've just arrived at the station.",
+						"translation": "Upravo sam stigao na kolodvor.",
+						"focus": "just",
+						"distractors": [
+							"yet",
+							"still",
+							"ever"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-just-already-yet-2",
+						"text": "Have you eaten yet?",
+						"translation": "Jesi li već jeo?",
+						"focus": "yet",
+						"distractors": [
+							"still",
+							"ever"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-just-already-yet-3",
+						"text": "I haven't finished yet.",
+						"translation": "Još nisam gotov.",
+						"focus": "yet",
+						"distractors": [
+							"already",
+							"still",
+							"since"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-just-already-yet-4",
+						"text": "We've already booked the tickets.",
+						"translation": "Već smo rezervirali karte.",
+						"focus": "already",
+						"distractors": [
+							"yet",
+							"still",
+							"ever"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-just-already-yet-5",
+						"text": "I still haven't found my passport.",
+						"translation": "Još uvijek nisam našao putovnicu.",
+						"focus": "still",
+						"distractors": [
+							"yet",
+							"already",
+							"since"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-just-already-yet-6",
+						"text": "Is Tom here? No, he hasn't arrived yet.",
+						"translation": "Je li Tom tu? Ne, još nije stigao.",
+						"focus": "hasn't arrived",
+						"distractors": [
+							"has arrived",
+							"hasn't arrive",
+							"isn't arrived"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-just-already-yet-7",
+						"text": "Have you already finished? That was quick!",
+						"translation": "Zar si već gotov? Baš je brzo išlo!",
+						"focus": "already",
+						"distractors": [
+							"yet",
+							"still"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"just",
+					"already",
+					"yet",
+					"still"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "for, since and How long have you...?",
+			"lesson": {
+				"id": "a2-for-since",
+				"level": "a2",
+				"title": "for, since i How long have you ...?",
+				"summary": "Za nešto što je počelo u prošlosti i traje do sada engleski uzima present perfect, a ne prezent kao hrvatski: I've lived here for three years / since 2021. For stoji ispred razdoblja, since ispred trenutka; ago kaže kada se nešto završeno dogodilo.",
+				"pattern": [
+					"I've lived here for three years. (for + razdoblje)",
+					"I've lived here since 2021 / since I was a child. (since + trenutak)",
+					"How long have you known her? / I met him ten years ago. (past simple)"
+				],
+				"body": [
+					"Hrvatski kaže Živim ovdje već tri godine ili Živim ovdje od 2021., u prezentu. Engleski to ne dopušta: I live here three years i I live here since 2021 su pogrešni. Za stanje koje je počelo u prošlosti i još traje trebaš present perfect: I've lived here for three years (Živim ovdje već tri godine). Prezent I live here kaže samo gdje živiš sada; vezu od tada do danas u engleskom izražava glagolsko vrijeme. To je jedna od najčešćih pogrešaka hrvatskih govornika, pa je vrijedi dobro uvježbati.",
+					"Za trajanje engleski ima dva prijedloga. For stoji ispred razdoblja, dakle trajanja: for three years (već tri godine), for two weeks (dva tjedna), for ages (cijelu vječnost). Since stoji ispred trenutka kad je nešto počelo, kao hrvatski od ili otkad: since 2021 (od 2021.), since Monday (od ponedjeljka), since last June (od prošlog lipnja), since I was a child (otkad sam bio dijete). Pitaj se: koliko dugo? Onda for. Otkad? Onda since. Pitanje o trajanju glasi How long have you ...?: How long have you known her? (Koliko je dugo poznaješ?), a ne How long do you know her? I nemoj od prevoditi s from: from 2021 traži i kraj, kao u from 2021 to 2023 (od 2021. do 2023.).",
+					"Ago je nešto drugo: stoji iza vremenskog izraza i kaže kada se dogodilo nešto završeno, računajući unatrag od danas, kao hrvatski prije. Zato ide uz past simple: I met him ten years ago (Upoznao sam ga prije deset godina). Usporedi: I've known him for ten years (Poznajem ga deset godina) opisuje stanje do danas; I met him ten years ago navodi trenutak kad je to počelo. For radi i u niječnoj rečenici: I haven't seen Mark for ages (Marka nisam vidio cijelu vječnost)."
+				],
+				"examples": [
+					{
+						"id": "a2-for-since-1",
+						"text": "I've lived here for three years.",
+						"translation": "Živim ovdje već tri godine.",
+						"focus": "for",
+						"distractors": [
+							"since",
+							"during",
+							"ago"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-for-since-2",
+						"text": "She's worked at the hospital since 2021.",
+						"translation": "Radi u bolnici od 2021. godine.",
+						"focus": "since",
+						"distractors": [
+							"for",
+							"from",
+							"ago"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-for-since-3",
+						"text": "How long have you known her?",
+						"translation": "Koliko je dugo poznaješ?",
+						"focus": "have you known",
+						"distractors": [
+							"do you know",
+							"are you knowing",
+							"you have known"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-for-since-4",
+						"text": "They have had their dog since Christmas.",
+						"translation": "Psa imaju od Božića.",
+						"focus": "have had",
+						"distractors": [
+							"have",
+							"are having",
+							"had"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-for-since-5",
+						"text": "I met him ten years ago.",
+						"translation": "Upoznao sam ga prije deset godina.",
+						"focus": "ago",
+						"distractors": [
+							"for",
+							"since"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-for-since-6",
+						"text": "I haven't seen Mark for ages.",
+						"translation": "Marka nisam vidio cijelu vječnost.",
+						"focus": "for",
+						"distractors": [
+							"since",
+							"ago",
+							"during"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-for-since-7",
+						"text": "I've lived in London since I was a child.",
+						"translation": "Živim u Londonu otkad sam bio dijete.",
+						"focus": "I've lived",
+						"distractors": [
+							"I live",
+							"I'm living",
+							"I lived"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"for",
+					"since",
+					"ago",
+					"long"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "going to: plans and predictions",
+			"lesson": {
+				"id": "a2-going-to",
+				"level": "a2",
+				"title": "going to: planovi i predviđanja",
+				"summary": "Be going to + osnovni oblik kaže što već namjeravaš (I'm going to study medicine) i predviđa ono što se već sada vidi (Look at those clouds, it's going to rain). Going to go je ispravno; gonna čuješ samo u govoru.",
+				"pattern": [
+					"am / is / are + going to + osnovni oblik: I'm going to study medicine.",
+					"Niječno: I'm not / she isn't / we aren't going to ...; pitanje: Are you going to ...?",
+					"Look at those clouds. It's going to rain."
+				],
+				"body": [
+					"Going to tvoriš od odgovarajućeg oblika glagola be (am, is, are), going to i osnovnog oblika glagola: I'm going to study medicine (Studirat ću medicinu, namjeravam studirati medicinu). Niječno: We aren't going to move house this year (Ove se godine nećemo seliti); kao pitanje: Are you going to watch the match tonight? (Hoćeš li večeras gledati utakmicu?). Iza to uvijek dolazi osnovni oblik, nikad -ing: going to study, a ne going to studying. I be ne smije izostati: I'm going to, a ne I going to. Isto vrijedi za subjekt: hrvatski kaže samo Studirat ću, a engleski uvijek treba I.",
+					"Going to uzimaš za planove koje si odlučio prije nego što si progovorio: I've decided. I'm going to learn to drive (Odlučio sam. Učit ću voziti). Hrvatski tu kaže futur (učit ću voziti), prezent (idem u autoškolu) ili namjeravam. Going to stoji i uz predviđanja za koja već sada vidiš razlog: Look at those clouds. It's going to rain (Pogledaj one oblake. Past će kiša). Primijeti it: hrvatski kaže samo Past će kiša ili Kišit će, a engleski treba subjekt it. Be careful! You're going to fall (Pazi! Past ćeš).",
+					"Going to go Hrvatima zvuči udvostručeno, ali sasvim je normalno: She's going to go to Italy in the summer (Ljeti će ići u Italiju). Mnogi kažu i kraće She's going to Italy in the summer, s present continuousom za čvrsto dogovorene planove. Gonna je brzi govorni izgovor za going to (I'm gonna call her, nazvat ću je); čut ćeš ga u filmovima i pjesmama, ali ga ne pišeš u običnim tekstovima."
+				],
+				"examples": [
+					{
+						"id": "a2-going-to-1",
+						"text": "I'm going to study medicine next year.",
+						"translation": "Iduće ću godine studirati medicinu.",
+						"focus": "going to study",
+						"distractors": [
+							"going study",
+							"going to studying",
+							"go to study"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-going-to-2",
+						"text": "Look at those clouds. It's going to rain.",
+						"translation": "Pogledaj one oblake. Past će kiša.",
+						"focus": "going to rain",
+						"distractors": [
+							"going to raining",
+							"going rain",
+							"go to rain"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-going-to-3",
+						"text": "Are you going to watch the match tonight?",
+						"translation": "Hoćeš li večeras gledati utakmicu?",
+						"focus": "going to watch",
+						"distractors": [
+							"going watch",
+							"go to watch",
+							"going to watched"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-going-to-4",
+						"text": "We aren't going to move house this year.",
+						"translation": "Ove se godine nećemo seliti.",
+						"focus": "aren't",
+						"distractors": [
+							"don't",
+							"isn't",
+							"won't"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-going-to-5",
+						"text": "She's going to go to Italy in the summer.",
+						"translation": "Ljeti će ići u Italiju.",
+						"focus": "going to go",
+						"distractors": [
+							"going go",
+							"going to going",
+							"go to go"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-going-to-6",
+						"text": "Be careful! You're going to fall.",
+						"translation": "Pazi! Past ćeš.",
+						"focus": "going to fall",
+						"distractors": [
+							"going to falling",
+							"going fall",
+							"go to fall"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-going-to-7",
+						"text": "I've decided. I'm going to learn to drive.",
+						"translation": "Odlučio sam. Učit ću voziti.",
+						"focus": "I'm going to learn",
+						"distractors": [
+							"I going to learn",
+							"I'm go to learn",
+							"I'm going learn"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"go",
+					"rain"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "will and shall",
+			"lesson": {
+				"id": "a2-will",
+				"level": "a2",
+				"title": "will i shall: I'll help you, Shall I ...?",
+				"summary": "Will ('ll) stoji uz odluke donesene u trenutku govora (I'll take the green one), ponude i obećanja (I'll phone you tomorrow) i predviđanja prema tvom mišljenju (I think she'll win). Shall I ...? i Shall we ...? britanske su ponude i prijedlozi.",
+				"pattern": [
+					"will ('ll) + osnovni oblik; niječno won't + osnovni oblik",
+					"I'll take the green one. I think she'll win. He won't eat his vegetables.",
+					"Shall I open the window? Shall we go for a walk?"
+				],
+				"body": [
+					"Will je isti za sve osobe i stoji ispred osnovnog oblika: I will help (pomoći ću), she will help (pomoći će). U govoru se gotovo uvijek skraćuje u 'll: I'll, you'll, she'll, we'll. Niječni oblik je won't (will not): I won't tell anyone, I promise (Neću nikome reći, obećavam). Hrvatski futur gradi se od htjeti (pomoći ću, neću), pa ti will može djelovati poznato. Ali pazi: kad hoću znači želim, engleski kaže want: Hoću ići kući je I want to go home, a ne I will go home. Iza will nema to: I will help, a ne I will to help.",
+					"Will uzimaš za odluku koju donosiš upravo sada, dok govoriš: The green one or the blue one? I'll take the green one (Zeleni ili plavi? Uzet ću zeleni). Ako si se odlučio već prije, uzimaš going to (vidi lekciju o going to). Will stoji i u ponudama i obećanjima: I'll phone you tomorrow (Nazvat ću te sutra), i u predviđanjima koja se temelje na tvom mišljenju, često s I think (mislim): I think she'll win the race (Mislim da će pobijediti u utrci). Won't može značiti i da netko nešto odbija učiniti: He won't eat his vegetables (Neće jesti povrće), baš kao hrvatsko neće.",
+					"Shall se u britanskom engleskom koristi uglavnom u pitanjima s I i we, kad nešto nudiš ili predlažeš: Shall I open the window? (Da otvorim prozor?) Shall we go for a walk after lunch? (Hoćemo li u šetnju poslije ručka?). Hrvatsko Da ...? ili Hoćemo li ...? tako postaje Shall I ...? i Shall we ...?. Ne govori Will I open the window?, jer to pita što će se dogoditi, a ne nudi pomoć. U američkom engleskom ovdje češće čuješ Should I ...? ili Do you want me to ...?."
+				],
+				"examples": [
+					{
+						"id": "a2-will-1",
+						"text": "The green one or the blue one? I'll take the green one.",
+						"translation": "Zeleni ili plavi? Uzet ću zeleni.",
+						"focus": "I'll take",
+						"distractors": [
+							"I will to take",
+							"I taking",
+							"I'll taking"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-will-2",
+						"text": "I won't tell anyone, I promise.",
+						"translation": "Neću nikome reći, obećavam.",
+						"focus": "won't",
+						"distractors": [
+							"willn't",
+							"not will",
+							"don't will"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-will-3",
+						"text": "I think she'll win the race.",
+						"translation": "Mislim da će ona pobijediti u utrci.",
+						"focus": "she'll win",
+						"distractors": [
+							"she will to win",
+							"she'll wins",
+							"she going to win"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-will-4",
+						"text": "Shall I make you a cup of tea?",
+						"translation": "Da ti skuham šalicu čaja?",
+						"focus": "Shall",
+						"distractors": [
+							"Let",
+							"Am"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-will-5",
+						"text": "Shall we go for a walk after lunch?",
+						"translation": "Hoćemo li u šetnju poslije ručka?",
+						"focus": "Shall we",
+						"distractors": [
+							"Shall us",
+							"Let we",
+							"Will we to"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-will-6",
+						"text": "I'll phone you tomorrow, I promise.",
+						"translation": "Nazvat ću te sutra, obećavam.",
+						"focus": "I'll phone",
+						"distractors": [
+							"I phone",
+							"I'm phone",
+							"I will phoning"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-will-7",
+						"text": "He won't eat his vegetables.",
+						"translation": "Neće jesti povrće.",
+						"focus": "won't",
+						"distractors": [
+							"willn't",
+							"not will",
+							"don't"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"will",
+					"shall",
+					"promise"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Talking about the future with the present",
+			"lesson": {
+				"id": "a2-future-present",
+				"level": "a2",
+				"title": "Budućnost s prezentom: I'm meeting Tom, the train leaves",
+				"summary": "Čvrsto dogovoreni planovi stoje u present continuousu (I'm meeting Tom on Friday), a vozni redovi i programi u present simpleu (The train leaves at six). U vremenskim i pogodbenim rečenicama iza when, if, as soon as, before i after nema will: When I get home, I'll call you.",
+				"pattern": [
+					"dogovor: I'm meeting Tom on Friday. vozni red: The train leaves at six.",
+					"pregled: going to = plan, will = odluka sada, mišljenje, obećanje",
+					"When / If / As soon as / Before / After + prezent, ... will: When I get home, I'll call you."
+				],
+				"body": [
+					"Za čvrste dogovore s drugim ljudima, s vremenom, danom ili mjestom, engleski uzima present continuous (am/is/are + -ing): I'm meeting Tom on Friday (U petak se nalazim s Tomom). We're flying to Rome on Saturday morning (U subotu ujutro letimo u Rim; karte su kupljene). Hrvatski tu koristi običan prezent, nalazim se, letimo; u engleskom I meet Tom on Friday zvuči pogrešno.",
+					"Za vozne redove, rasporede i programe koji ne ovise o tebi stoji present simple: The train leaves at six (Vlak polazi u šest). The film starts at half past eight (Film počinje u pola devet). Half past eight je kao hrvatsko pola devet, 8.30; u britanskom govoru čut ćeš i kraće half eight, što također znači 8.30, a ne pola osam. Kratki pregled budućnosti: present continuous za dogovore, present simple za vozne redove, going to za planove i vidljiva predviđanja, will za odluke u trenutku, ponude, obećanja i mišljenja.",
+					"Važno pravilo: iza vremenskih i pogodbenih veznika when (kad), if (ako), as soon as (čim), before (prije nego što) i after (nakon što) u zavisnoj rečenici stoji prezent, iako govori o budućnosti. Will stoji samo u glavnoj rečenici: When I get home, I'll call you (Kad dođem kući, nazvat ću te), a ne when I will get home. Isto tako: If it rains tomorrow, we'll stay at home (Ako sutra bude padala kiša, ostat ćemo kod kuće) i I'll text you as soon as I arrive (Poslat ću ti poruku čim stignem). Hrvatski tu često uzima oblik koji zvuči kao budućnost (ako bude, kad budem stigao), pa je napast reći will velika; u engleskoj zavisnoj rečenici ostaje prezent."
+				],
+				"examples": [
+					{
+						"id": "a2-future-present-1",
+						"text": "I'm meeting Tom on Friday.",
+						"translation": "U petak se nalazim s Tomom.",
+						"focus": "I'm meeting",
+						"distractors": [
+							"I meet",
+							"I'm meet",
+							"I meeting"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-present-2",
+						"text": "The train leaves at six.",
+						"translation": "Vlak polazi u šest.",
+						"focus": "leaves",
+						"distractors": [
+							"leave",
+							"will leaving",
+							"leaving"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-present-3",
+						"text": "When I get home, I'll call you.",
+						"translation": "Kad dođem kući, nazvat ću te.",
+						"focus": "get",
+						"distractors": [
+							"will get",
+							"got",
+							"getting"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-present-4",
+						"text": "We're flying to Rome on Saturday morning.",
+						"translation": "U subotu ujutro letimo u Rim.",
+						"focus": "We're flying",
+						"distractors": [
+							"We flying",
+							"We're fly",
+							"We'll flying"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-present-5",
+						"text": "If it rains tomorrow, we'll stay at home.",
+						"translation": "Ako sutra bude padala kiša, ostat ćemo kod kuće.",
+						"focus": "rains",
+						"distractors": [
+							"will rain",
+							"rain",
+							"raining"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-present-6",
+						"text": "The film starts at half past eight.",
+						"translation": "Film počinje u pola devet.",
+						"focus": "starts",
+						"distractors": [
+							"start",
+							"is start",
+							"starting"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-present-7",
+						"text": "I'll text you as soon as I arrive.",
+						"translation": "Poslat ću ti poruku čim stignem.",
+						"focus": "arrive",
+						"distractors": [
+							"will arrive",
+							"arrived",
+							"arriving"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"when",
+					"if",
+					"soon",
+					"before",
+					"after"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Comparing: bigger, more expensive",
+			"lesson": {
+				"id": "a2-comparatives",
+				"level": "a2",
+				"title": "Uspoređivanje: bigger, more expensive, as ... as",
+				"summary": "Kratki pridjevi dobivaju -er (bigger, nicer, happier), dugi idu s more (more expensive). Nepravilni su better, worse, further/farther. Iza komparativa stoji than (taller than me, than I am); jednakost je as ... as, a nejednakost not as ... as.",
+				"pattern": [
+					"kratki: tall, taller; big, bigger; nice, nicer; happy, happier. dugi: more expensive",
+					"good, better; bad, worse; far, further / farther. much / a bit + komparativ",
+					"taller than me / than I am; as heavy as; not as heavy as"
+				],
+				"body": [
+					"Jednosložni pridjevi u komparativu dobivaju -er: tall, taller (visok, viši), cheap, cheaper (jeftin, jeftiniji). Pritom se ponekad mijenja pravopis. Ako riječ završava na -e, dodaje se samo -r: nice, nicer (lijep, ljepši). Ako završava jednim samoglasnikom i jednim suglasnikom, suglasnik se udvostručuje: big, bigger (velik, veći), hot (vruć), hotter; ali cheap, cheaper i new, newer (nov, noviji). Dvosložni pridjevi na -y dobivaju -ier: happy, happier (sretan, sretniji), easy, easier (lak, lakši). Većina ostalih dvosložnih i svi pridjevi s tri ili više slogova idu s more: more expensive (skuplji), more interesting (zanimljiviji). Hrvatski gotovo uvijek mijenja sam pridjev (skup, skuplji), ali expensiver u engleskom ne postoji. Ne stavljaj ni oboje: more expensiver je pogrešno.",
+					"Tri česta pridjeva su nepravilna: good, better (dobar, bolji), bad, worse (loš, gori), far, further ili farther (dalek, dalji). U britanskom engleskom uobičajen je oblik further. Pojačati možeš s much (mnogo, puno) ili a bit (malo): She feels much better now (Sada se osjeća puno bolje). The flat is a bit smaller than our old one (Stan je malo manji od našeg starog). Primijeti one: hrvatski kaže od našeg starog, bez imenice, a engleski treba one (onaj, taj) da pridjev ne ostane sam.",
+					"Za hrvatsko od ili nego u usporedbi engleski ima than, a ne as i ne then: My brother is taller than me (Moj brat je viši od mene). Then (onda, zatim) izgovara se slično, ali znači nešto sasvim drugo. Iza than u običnom razgovoru stoji objektni oblik zamjenice, me, him, her, us, them, ili cijela rečenica: taller than I am. Za jednakost uzimaš as ... as (jednako ... kao): Tom is as tall as his dad (Tom je visok kao njegov tata). Niječno je not as ... as: My bag isn't as heavy as yours (Moja torba nije tako teška kao tvoja). Tipične pogreške su as heavy than i heavier as, a hrvatsko tako ... kao navodi i na so heavy like, što je također pogrešno."
+				],
+				"examples": [
+					{
+						"id": "a2-comparatives-1",
+						"text": "My brother is taller than me.",
+						"translation": "Moj brat je viši od mene.",
+						"focus": "taller",
+						"distractors": [
+							"more tall",
+							"tall",
+							"tallest"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-2",
+						"text": "This hotel is more expensive than the other one.",
+						"translation": "Ovaj hotel je skuplji od onog drugog.",
+						"focus": "more expensive",
+						"distractors": [
+							"expensiver",
+							"most expensive",
+							"more expensiver"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-3",
+						"text": "It's hotter today than yesterday.",
+						"translation": "Danas je vrućije nego jučer.",
+						"focus": "hotter",
+						"distractors": [
+							"hoter",
+							"more hot",
+							"hottest"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-4",
+						"text": "She feels much better now.",
+						"translation": "Sada se osjeća puno bolje.",
+						"focus": "better",
+						"distractors": [
+							"gooder",
+							"more good",
+							"well"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-5",
+						"text": "The flat is a bit smaller than our old one.",
+						"translation": "Stan je malo manji od našeg starog.",
+						"focus": "than",
+						"distractors": [
+							"as",
+							"then",
+							"like"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-6",
+						"text": "My bag isn't as heavy as yours.",
+						"translation": "Moja torba nije tako teška kao tvoja.",
+						"focus": "as heavy as",
+						"distractors": [
+							"as heavy than",
+							"so heavy like",
+							"heavier as"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-7",
+						"text": "Is it further to Leeds or to York?",
+						"translation": "Je li dalje do Leedsa ili do Yorka?",
+						"focus": "further",
+						"distractors": [
+							"farer",
+							"more far",
+							"furthest"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-8",
+						"text": "You're happier than you were last year.",
+						"translation": "Sretniji si nego prošle godine.",
+						"focus": "happier",
+						"distractors": [
+							"happyer",
+							"happiest",
+							"more happier"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"than",
+					"more",
+					"good",
+					"bad",
+					"far",
+					"much"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "The best, the most expensive",
+			"lesson": {
+				"id": "a2-superlatives",
+				"level": "a2",
+				"title": "Superlativ: the tallest, the most expensive, the best",
+				"summary": "Superlativ je the + -est (the tallest) ili the most (the most expensive); nepravilni su the best, the worst, the furthest. Uz mjesta i skupine stoji in (the biggest city in the world), inače često of (the youngest of the three). Uz to: the second biggest i the best film I've ever seen.",
+				"pattern": [
+					"the tallest, the biggest, the happiest; the most expensive; the best, the worst, the furthest",
+					"in + mjesto ili skupina: the best in the team; of + broj ili razdoblje: the youngest of the three",
+					"the second biggest; the best film I've ever seen"
+				],
+				"body": [
+					"Superlativ radi kao komparativ: kratki pridjevi dobivaju -est, dugi idu s most, a ispred obaju gotovo uvijek stoji the (određeni član). Tall, the tallest (najviši), big, the biggest (s udvostručenjem), happy, the happiest (najsretniji); expensive, the most expensive (najskuplji). Nepravilni su good, the best (najbolji), bad, the worst (najgori) i far, the furthest (najdalji; rjeđe farthest). Hrvatski superlativ gradi s naj- i nema člana, pa the lako ispadne: najviša zgrada je the tallest building, a ne samo tallest building. Oblici kao expensivest, the most tall ili the baddest su pogrešni.",
+					"Što dolazi iza superlativa? Uz mjesta i skupine stoji in: It's the tallest building in the city (To je najviša zgrada u gradu), the biggest city in the world (najveći grad na svijetu), the best player in the team (najbolji igrač u momčadi). Hrvatski ponekad uzima genitiv (najveći grad svijeta), pa je napast reći of; točno je in. Uz broj ili razdoblje stoji pak of: She was the youngest of the three sisters (Bila je najmlađa od triju sestara), the worst day of the year (najgori dan u godini).",
+					"S rednim brojem kažeš na kojem je mjestu nešto: Birmingham is the second biggest city in the UK (Birmingham je drugi najveći grad u Ujedinjenom Kraljevstvu); hrvatsko drugi najveći postaje the second biggest, istim redom. Vrlo često iza superlativa dolazi rečenica s ever (ikad) i present perfectom: That was the best film I've ever seen (To je bio najbolji film koji sam ikad gledao). Ever ovdje znači ikad, ikada; never tu ne odgovara, jer rečenica nije niječna."
+				],
+				"examples": [
+					{
+						"id": "a2-superlatives-1",
+						"text": "It's the tallest building in the city.",
+						"translation": "To je najviša zgrada u gradu.",
+						"focus": "tallest",
+						"distractors": [
+							"taller",
+							"most tall",
+							"tallst"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-2",
+						"text": "This is the most expensive restaurant in town.",
+						"translation": "Ovo je najskuplji restoran u gradu.",
+						"focus": "most expensive",
+						"distractors": [
+							"expensivest",
+							"more expensive",
+							"most expensivest"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-3",
+						"text": "It's the biggest city in the world.",
+						"translation": "To je najveći grad na svijetu.",
+						"focus": "in",
+						"distractors": [
+							"of",
+							"at"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-4",
+						"text": "That was the best film I've ever seen.",
+						"translation": "To je bio najbolji film koji sam ikad gledao.",
+						"focus": "ever",
+						"distractors": [
+							"never",
+							"still"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-5",
+						"text": "Yesterday was the worst day of the year.",
+						"translation": "Jučer je bio najgori dan u godini.",
+						"focus": "worst",
+						"distractors": [
+							"baddest",
+							"worse",
+							"most bad"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-6",
+						"text": "Birmingham is the second biggest city in the UK.",
+						"translation": "Birmingham je drugi najveći grad u Ujedinjenom Kraljevstvu.",
+						"focus": "second biggest",
+						"distractors": [
+							"second bigger",
+							"biggest second",
+							"two biggest"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-7",
+						"text": "Which is the furthest planet from the sun?",
+						"translation": "Koji je planet najudaljeniji od Sunca?",
+						"focus": "furthest",
+						"distractors": [
+							"farest",
+							"further",
+							"most far"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-8",
+						"text": "She was the youngest of the three sisters.",
+						"translation": "Bila je najmlađa od triju sestara.",
+						"focus": "of",
+						"distractors": [
+							"in",
+							"from",
+							"than"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"most",
+					"good",
+					"bad",
+					"far",
+					"ever"
+				]
+			}
+		}
+	]
+}

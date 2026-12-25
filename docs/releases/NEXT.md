@@ -19,6 +19,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   your AI key to explain the sentence: a translation, every word with its reading, meaning and role, and the grammar
   points, each linked to the installed grammar lesson that teaches it. The answer is saved, so the same sentence costs
   only once.
+- **Similar words.** Words with a similar meaning that are easy to mix up, side by side: 知道 · 认识, 知る · 分かる,
+  wissen · kennen, ser · estar, say · tell and about a hundred more pairs in Chinese, Japanese, German (explained in
+  Croatian too), Spanish, Portuguese, Russian, Korean, English, Lithuanian and Malay. A new Practice drill asks which
+  word fits a sentence and then shows when to use which; pairs you get wrong come back sooner. A word's page shows its
+  comparison under Similar words. It needs no cards.
 - **Italian as a study language (first step).** An Italian workspace reads its texts word by word, and a lookup of an
   elided word reads each piece: *l'uomo* gives *l'* (the) and *uomo* (man), *dell'acqua* gives *dell'* and *acqua*,
   with the typographic apostrophe (l’uomo) too, while *po'* stays one word. The Italian dictionaries follow as data
@@ -34,6 +39,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   `en-sentences-tatoeba-de` and `en-sentences-tatoeba-hr`. About 3,400 entries of frequent words (some 3,160 words) that
   Wiktionary gives no Croatian translation for get Croatian meanings written by an AI and checked once by teacher agents (`en-hr-ai`, labelled
   AI-written).
+- **English grammar.** 113 grammar lessons for British English, explained in German or in Croatian (the same lessons
+  and examples, so a workspace shows them in its explanation language): seven pronunciation lessons with British IPA,
+  then ≈ A1 to B2, with fill-the-gap and word-order exercises. Written by an AI model and reviewed by agents acting as
+  teachers of English and native German or Croatian speakers, not yet by a person.
 - **Word families on the entry page.** German, Russian, Spanish and Portuguese words show the words made from the
   same root (*Fahrer*: *fahren*, *Fahrt*, *Abfahrt*, *Fahrzeug*...), the most frequent first, each with its meaning
   and a link, so one word helps you learn several. The links come from English Wiktionary (CC BY-SA 4.0). Run
