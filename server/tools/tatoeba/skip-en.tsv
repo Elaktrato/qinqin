@@ -1,0 +1,5 @@
+# Sentences of en-sentences-tatoeba-de and en-sentences-tatoeba-hr left out after the teacher review (English plan,
+# REVIEW-en.md): <Tatoeba id>\t<the en-words entry key it is filed under, or * for every word>\t<de, hr or * for both
+# packs>\t<why>. From the review of the sentences shown for the most frequent words (review-en.tsv of an
+# english-packs run); a line may also be added by hand, with its reason. The report lists the lines that matched no
+# sentence.

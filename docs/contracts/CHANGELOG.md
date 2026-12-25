@@ -5,12 +5,20 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## The `print` bridge feature (contract 307)
+## The `print` bridge feature (contract 308)
 
 - **`version/version.json`**: the server's `bridge.features` gains **`print`**: the web app prints a page (the
   printable sheets, the practice exam report) through the shell's `QinqinPrint` plugin, since the Android WebView
   ignores `window.print()`. The level stays 1; a shell without it warns `shellOutdated` (missing `print`) on its
   first-run screen, and the web app's Print says the app cannot print.
+## Starter decks skip English words of North America (contract 307)
+
+- **`frequency/starter-variety.json`** (`frequency/README.md`, "Variety"): the attr `variety` value `US` (an English word
+  or spelling of North America only) joins `BR` and `pre1990` as a variety not taught: its row takes no place in a
+  Top 500/1000/2000 deck. New case: the pack `us`.
+- A row whose best entry is of a variety not taught now takes the first other word entry written so (and read so)
+  whose variety is taught, by priority, then id, before it is skipped (in the fixture, *money*: the noun, not a US slang
+  adjective that sorts first). New case: the pack `mixed`.
 
 ## English entries: the US variety and the American IPA (contract 306)
 

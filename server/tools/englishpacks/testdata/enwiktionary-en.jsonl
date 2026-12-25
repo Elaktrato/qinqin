@@ -29,3 +29,6 @@
 {"word": "grey", "lang_code": "en", "pos": "noun", "senses": [{"glosses": ["Commonwealth standard spelling of gray."], "tags": ["alt-of"], "alt_of": [{"word": "gray"}]}]}
 {"word": "January", "lang_code": "en", "pos": "name", "senses": [{"glosses": ["The first month of the Gregorian calendar."]}], "translations": [{"code": "de", "word": "Januar", "sense": "first month", "tags": ["masculine"]}]}
 {"word": "Paul", "lang_code": "en", "pos": "name", "senses": [{"glosses": ["A male given name from Latin."]}], "translations": [{"code": "de", "word": "Paul", "sense": "male given name", "tags": ["masculine"]}]}
+{"word": "go", "lang_code": "en", "pos": "adj", "senses": [{"glosses": ["Working correctly and ready."], "tags": ["slang"]}]}
+{"word": "well", "lang_code": "en", "pos": "noun", "senses": [{"glosses": ["A hole sunk into the ground to reach water."]}, {"glosses": ["A spring of water."]}], "translations": [{"code": "de", "word": "Brunnen", "sense": "hole"}, {"code": "de", "word": "Quelle", "sense": "spring"}]}
+{"word": "well", "lang_code": "en", "pos": "adv", "senses": [{"glosses": ["In a good way."]}], "translations": [{"code": "de", "word": "gut", "sense": "in a good way"}]}
