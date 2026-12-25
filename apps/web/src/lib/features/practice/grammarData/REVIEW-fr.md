@@ -6,7 +6,7 @@ person, and the skip lists. The words, their genders, plurals, tables and meanin
 from the installed `fr-words` and meaning packs (Wiktionary via kaikki.org, CC BY-SA 4.0). Licence: CC BY-SA 4.0
 (`NOTICE`).
 
-**Status: reviewed by agents, rounds 1 and 2.** The file was written for qinqin, checked against real data and reviewed in two
+**Status: reviewed by agents, rounds 1 to 3.** The file was written for qinqin, checked against real data and reviewed in
 teacher roles, not yet by a person (`humanReviewed: false`). The review follows the Italian one (`REVIEW-it.md`). No
 fresh review agents could be started in the session that built it, so the building agent played both teachers in two
 separate passes; a review by fresh agents or a person is still open.
@@ -100,3 +100,31 @@ up; the fixes are in the skip lists and the aspirated-h list.
   hold-up, hollandais, hongrois, hors (hors-jeu, hors-d'œuvre), houblon, hourra, handicaper, hagard, haineux, hautain.
   No word on the list has a mute h. The h-verbs the drill asks get the right cue (je hais, je hurle; j'habite,
   j'hésite, j'honore, j'humilie).
+
+## Round 3 (2026-12-25)
+
+A fresh agent acting as a native teacher of French (France) ran `verbFormItems` and `pluralItems` over the same pack
+and the ≈ A1–B1 words and read a new sample, the verb forms first: every je/j' cue of the 663 verbs asked (1,989 items),
+the full tables of the irregular verbs (être, avoir, aller, faire, pouvoir, vouloir, savoir, venir, prendre, boire,
+mourir, naître, recevoir, résoudre, vaincre, haïr …) and of the -er verbs with a spelling change (appeler, jeter,
+épeler; acheter, lever, mener, peser, geler; préférer, espérer, répéter, céder; manger, nager, protéger; commencer,
+placer, lancer, avancer; payer, essayer, envoyer, nettoyer, employer, ennuyer), and the cells that list two forms.
+Every form and cue held: j' before a vowel or a mute h (j'achète, j'habite, j'hésite, j'envoie, j'enverrai), je before
+an aspirated h (je hais, je hurle) and before a consonant (je vais, je jette, je paye); -ll-, -tt- and -è- where the
+ending is mute and in the whole future (appelle, appelons, appellerai; achète, achetons, achèterai), ç and ge before a
+and o (commençais, commençons, commencions; mangeais, mangeons, mangions), -oie- and -uie- (nettoie, nettoierai;
+ennuie) and the future enverrai. The 89 plural questions held up too.
+
+- **Verb skips** (+2): balader and fâcher, met almost only as pronominal verbs (se balader, se fâcher), whose bare forms
+  (je balade, je fâche) a learner would not meet; balader's first meaning, "to stroll", is the pronominal one.
+
+Kept after discussion: verbs with a common pronominal use and a common transitive one (coucher, laver, lever,
+réveiller, promener le chien, habiller, inquiéter, ennuyer, concentrer, détendre, disputer un match); their bare forms
+are the pronominal verb's forms too. Spellings with two correct forms (paye and paie, épelle and épèle, the future of
+-é-er verbs) stay as round 1 left them: the first form is asked, the second is never offered as wrong.
+
+The conjugation trainer was checked too: its French tense names (présent, imparfait, futur simple, passé simple,
+conditionnel présent, subjonctif présent and the literary subjonctif imparfait) and pronouns (je/j', tu, il/elle/on,
+nous, vous, ils/elles) are the ones a teacher uses, in English and German beside the French name. Open for later, not
+for this file: the passé composé, the first past tense a French learner meets, is in neither drill, because the tables
+do not hold compound forms; the subjonctif is asked with je, not que je.

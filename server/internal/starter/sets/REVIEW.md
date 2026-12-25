@@ -719,6 +719,27 @@ elided article is right (homme, hôtel, hôpital and hiver have a mute h), no pi
 another word's (neige keeps the snowflake, so it does not look like pluie's rain cloud), and ballon keeps the football
 (the Italian palla's tennis ball would be une balle).
 
-**Follow-ups.** Many German first meanings are definitions (das Tier jener Gattung…); the lines above fix the Starter
-words only. cinéma's first German meaning in the pack is the art (Film (Kunstrichtung und Industriezweig)), not Kino;
-it wants a line in `gloss-overrides-fr.tsv`.
+**Third review (2026-12-25, round 2).** A fresh agent in the same teacher role checked the words, articles, glosses,
+pictures, the front rule and the words left out again, this time against the installed meaning packs' first meanings.
+Twenty-one lines went into `gloss-overrides-fr.tsv` (cinéma's German Kino line had come in already):
+- English: cinéma's first meaning was the art of film-making (the place, "cinema (movie theatre)", the picture's,
+  moves first); gâteau's was a narrow definition ("a sponge cake … as opposed to a denser torte"), now cake.
+- German, a definition before the translation, as with the words fixed before: chien (der Hund), cuillère (der
+  Löffel), fils (der Sohn), œil (das Auge), nez (die Nase), chapeau (der Hut), femme (die Frau), souris (die Maus),
+  beurre (die Butter), couteau (das Messer), guitare (die Gitarre), lion (der Löwe), réfrigérateur (der Kühlschrank),
+  bébé (das Baby), été (der Sommer), professeur (der Lehrer).
+- German, other: cadeau's list ended in Spende and Vermächtnis (donation, bequest), now das Geschenk; banane's gloss
+  carried a footnote mark (Banane ^([1])), now die Banane; télévision's first meaning was the medium (Fernsehen), now
+  der Fernseher, the set the picture shows and the Starter gloss names.
+
+No Starter word, gender, gloss of the set or picture changed, so `testdata/fr` stands (the lines reach it with the next
+build). Checked and kept: every gender and elided article (no word of the set has an aspirated h); the front rule
+l'eau (f.), which is how French dictionaries and classroom word lists mark the gender l' hides; the words left out
+(enfant, médecin and bus of common gender, glace, lunettes, orange), each for the reason above; the pictures, none a
+near thing or a look-alike (plage's beach umbrella and parapluie's rain umbrella are different scenes). Left as they
+are, being right if not ideal: tomate and pastèque, whose first English meaning names the plant ("tomato (plant)")
+before the fruit; pomme de terre, whose first German meaning starts with the regional Erdapfel before Kartoffel;
+autobus, which in France is said le bus (the data gives bus common gender, so it stays out).
+
+**Follow-ups.** Many German first meanings of words outside the set are still definitions (das Tier jener Gattung…);
+the lines above fix the Starter words only.
