@@ -50,16 +50,17 @@ func joiner(r rune) bool {
 }
 
 // apostrophe reports whether r is an apostrophe a language with elision
-// writes (lang.Profile.Elision): the typewriter one, the typographic one
-// (U+2019) or the modifier letter (U+02BC).
+// writes (lang.Profile.Elision): the typewriter one or the typographic one
+// (U+2019). The modifier letter apostrophe (U+02BC) is a letter, part of any
+// word already, and stays as written.
 func apostrophe(r rune) bool {
-	return r == '\'' || r == '\u2019' || r == '\u02bc'
+	return r == '\'' || r == '\u2019'
 }
 
-// plainApostrophes writes every apostrophe of s as the typewriter one, the
-// one the dictionaries write (l', dell', po').
+// plainApostrophes writes every typographic apostrophe of s as the
+// typewriter one, the one the dictionaries write (l', dell', po').
 func plainApostrophes(s string) string {
-	return strings.NewReplacer("\u2019", "'", "\u02bc", "'").Replace(s)
+	return strings.ReplaceAll(s, "\u2019", "'")
 }
 
 // WordMode reports whether a lookup at offset of runes reads whole words:
@@ -134,7 +135,7 @@ func caseVariants(s string) []string {
 // come first so MaxProbes drops the short ones. With wholeOnly (a language
 // whose profile reads no compounds, Portuguese: only a whole match counts,
 // Parts) only the whole window is probed, so no work goes to prefixes.
-func buildWordProbes(rules *lemma.Table, window []rune, limit int, wholeOnly bool) ([]probe, int) {
+func buildWordProbes(rules *lemma.Table, window []rune, limit int, wholeOnly, elision bool) ([]probe, int) {
 	var probes []probe
 	work := 0
 	deinflectMax := min(MaxWindowWork, max(0, limit))
@@ -153,7 +154,11 @@ func buildWordProbes(rules *lemma.Table, window []rune, limit int, wholeOnly boo
 		if n < MinPartRunes && n != len(window) || joiner(window[n-1]) || wholeOnly && n != len(window) {
 			continue
 		}
-		for i, v := range caseVariants(plainApostrophes(string(window[:n]))) {
+		text := string(window[:n])
+		if elision {
+			text = plainApostrophes(text)
+		}
+		for i, v := range caseVariants(text) {
 			if !add(probe{term: v, form: v, length: n, folded: i > 0}) {
 				return probes, work + ProbeCost*extra
 			}
@@ -317,6 +322,9 @@ func (s Service) elidedParts(ctx context.Context, l Lang, runes []rune, start, e
 // word without an apostrophe between letters or at its end.
 func elidedPieces(word []rune) [][]rune {
 	var out [][]rune
+	if pieces := 1 + countCuts(word); pieces > maxElidedPieces {
+		return nil
+	}
 	from := 0
 	for i := 1; i <= len(word); i++ {
 		if i < len(word) && !(apostrophe(word[i-1]) && wordRune(word[i])) {
@@ -325,13 +333,28 @@ func elidedPieces(word []rune) [][]rune {
 		if i == len(word) && from == 0 && !apostrophe(word[i-1]) {
 			return nil
 		}
-		out = append(out, word[from:i])
+		// The whole word is the word's own window already.
+		if from > 0 || i < len(word) {
+			out = append(out, word[from:i])
+		}
 		if i == len(word) && apostrophe(word[i-1]) && i-1 > from {
 			out = append(out, word[from:i-1])
 		}
 		from = i
 	}
 	return out
+}
+
+// countCuts is the number of apostrophes of word followed by a letter: the
+// cuts elidedParts makes.
+func countCuts(word []rune) int {
+	n := 0
+	for i := 1; i < len(word); i++ {
+		if apostrophe(word[i-1]) && wordRune(word[i]) {
+			n++
+		}
+	}
+	return n
 }
 
 // lookupWord is Lookup in word mode: the results of the word part holding

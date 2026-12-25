@@ -61,7 +61,8 @@ func windowProbes(l Lang, runes []rune, offset int, budget *Budget, c *Cache, re
 	}
 	if !ok {
 		if words {
-			got.probes, got.work = buildWordProbes(l.Rules, window, limit, !lang.ProfileOf(l.Code).Compounds)
+			p := lang.ProfileOf(l.Code)
+			got.probes, got.work = buildWordProbes(l.Rules, window, limit, !p.Compounds, p.Elision)
 		} else {
 			got.probes, got.work = buildProbes(l.Rules, window, limit)
 		}

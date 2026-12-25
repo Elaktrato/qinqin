@@ -56,8 +56,8 @@ export function lookupStart(lang: string, text: string, offset: number): number 
 	return hangulWordStart(lang, Array.from(text), offset) ?? offset;
 }
 
-/** An apostrophe a language with elision writes (words.go apostrophe): ', ’ (U+2019) or ʼ (U+02BC). */
-const APOSTROPHE = /^['\u2019\u02bc]$/u;
+/** An apostrophe a language with elision writes (words.go apostrophe): ' or ’ (U+2019); ʼ (U+02BC) is a letter. */
+const APOSTROPHE = /^['\u2019]$/u;
 
 function inWord(points: readonly string[], i: number, elision: boolean): boolean {
 	const c = points[i];

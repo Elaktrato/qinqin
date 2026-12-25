@@ -53,6 +53,9 @@ func TestElisionWordSpan(t *testing.T) {
 		{"it", "l''uomo", 0, 0, 2},
 		{"de", "vedo l'uomo.", 7, 7, 11},
 		{"xd", "Kaiser’s", 0, 0, 6},
+		// The modifier letter apostrophe is a letter in every language.
+		{"xd", "пʼять", 0, 0, 5},
+		{"it", "ʼndrangheta", 1, 0, 11},
 	} {
 		runes := []rune(c.text)
 		if start, end := lookup.WordSpan(c.language, runes, c.offset); start != c.start || end != c.end {

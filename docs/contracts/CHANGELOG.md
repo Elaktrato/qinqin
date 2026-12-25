@@ -11,7 +11,7 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   `diacritics`, gender from the grammar attr, IPA, no compounds) and a new member **`elision`** on every profile, true
   for Italian: the language writes a word cut short before a vowel with an apostrophe joined to the next word (l'uomo,
   dell'acqua, c'è) or ends a word with one (po'). Resolve cases `it`, `it-CH`, `IT_it`.
-- **`lemma/README.md`** "Elided words": in such a language an apostrophe (`'`, `’`, `ʼ`) after a letter belongs to the
+- **`lemma/README.md`** "Elided words": in such a language an apostrophe (`'` or `’`) after a letter belongs to the
   word a lookup sends (the web's `lookupWindow`, the server's `WordSpan`), and a word no entry matches whole is read as
   its pieces up to each apostrophe, the apostrophe kept with the piece before it as the dictionary writes it (`l'` +
   `uomo`); segmentation gives each piece as a token. Elsewhere an apostrophe still ends a word.
