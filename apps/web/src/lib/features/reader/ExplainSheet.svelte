@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { grammarHref } from '#lib/features/grammar/route.ts';
 	import { t } from '#lib/i18n/index.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import { Button, Sheet } from '#lib/ui/index.ts';
 	import type { SentenceExplainer } from './sentenceExplainer.svelte';
 
@@ -11,6 +12,8 @@
 	let { explainer, returnFocus }: { explainer: SentenceExplainer; returnFocus?: () => HTMLElement | null } = $props();
 
 	const answer = $derived(explainer.answer);
+	// A word's reading follows the workspace's romanisation setting (#284), as everywhere else.
+	const roman = useRomanisation();
 	// The sentence's lang attribute (zh-Hans/zh-Hant select glyphs); '' leaves the page's.
 	const textLang = $derived(explainer.textLang || undefined);
 </script>
@@ -39,7 +42,9 @@
 				{#each answer.words as word, i (i)}
 					<li>
 						<span class="text" lang={textLang}>{word.text}</span>
-						{#if word.reading}<span class="reading">{word.reading}</span>{/if}
+						{#if roman.text(word.reading, explainer.language)}<span class="reading">
+								{roman.text(word.reading, explainer.language)}
+							</span>{/if}
 						<span class="meaning">{word.meaning}</span>
 						{#if word.role}<span class="role">{word.role}</span>{/if}
 					</li>

@@ -25,6 +25,8 @@ export class SentenceExplainer {
 	sentence = $state<string | null>(null);
 	/** The lang attribute of the sentence's text, as the reader text has it. */
 	textLang = $state('');
+	/** The sentence's language, kept from the open: Ask again stays in it. */
+	language = $state('');
 	answer = $state.raw<SentenceExplanation | null>(null);
 	busy = $state(false);
 	error = $state('');
@@ -54,6 +56,7 @@ export class SentenceExplainer {
 		if (!text) return;
 		this.sentence = text;
 		this.textLang = this.#opts.textLang?.() ?? '';
+		this.language = this.#opts.language();
 		void this.#run(false);
 	}
 
@@ -92,7 +95,7 @@ export class SentenceExplainer {
 		if (!again) this.answer = null;
 		try {
 			const lang = await this.#explanationLanguage();
-			const answer = await (this.#opts.ask ?? explainSentence)(this.#opts.language(), sentence, lang, again);
+			const answer = await (this.#opts.ask ?? explainSentence)(this.language, sentence, lang, again);
 			if (mine === this.#asked) this.answer = answer;
 		} catch (err) {
 			if (mine === this.#asked) this.error = errorText(err, t('reader.explain.failed'));
