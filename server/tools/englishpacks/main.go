@@ -33,6 +33,8 @@
 // levels (levels.go) turns levels-placements.tsv into en-levels, the estimated A1–B2 word levels, bundled in
 // plugins/data/en-levels: it checks every placed word against en-words and orders each level by en-frequency's ranks.
 //
+// decks (decks.go) checks the committed theme decks (plugins/data/en-decks) against an en-words build.
+//
 // Only the entries a learner needs are kept (keeper in build.go): words among the list's most frequent forms, words
 // German Wiktionary explains and words with a German or Croatian translation line.
 //
@@ -58,15 +60,19 @@ func main() {
 
 const usage = `usage (from server/):
   go run ./tools/englishpacks build --enwikt <extract> --dewikt <extract> --freq <list> --version <version> --out <dir> [--enwikt-url <url>] [--dewikt-url <url>] [--freq-top N] [--sample N] [--gloss-overrides <tsv>]
-  go run ./tools/englishpacks levels --frequency <en-frequency dir> --words <en-words dir> --version YYYY-MM-DD --out <dir> [--placements <tsv>]`
+  go run ./tools/englishpacks levels --frequency <en-frequency dir> --words <en-words dir> --version YYYY-MM-DD --out <dir> [--placements <tsv>]
+  go run ./tools/englishpacks decks --words <en-words dir> [--decks <decks.json>]`
 
 func run(args []string, out io.Writer) error {
 	if len(args) == 0 {
 		return errors.New(usage)
 	}
 	cmd, rest := args[0], args[1:]
-	if cmd == "levels" {
+	switch cmd {
+	case "levels":
 		return runLevels(rest, out)
+	case "decks":
+		return runDecks(rest, out)
 	}
 	if cmd != "build" {
 		return fmt.Errorf("unknown command %q\n%s", cmd, usage)

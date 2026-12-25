@@ -166,3 +166,260 @@ en	television|noun	+	A device with a screen for watching programmes; a televisio
 en	present|noun	+	A gift: something given to someone, for example on their birthday.	the present time came first
 en	rice|noun	+	The small grains of a cereal plant, cooked and eaten as food.	the plant came first
 en	tomato|noun	+	A soft red fruit eaten raw in salads or cooked as a vegetable.	the plant came first
+# The theme decks' teacher review (plugins/data/en-decks/REVIEW.md): the first meaning a deck card shows, in standard
+# German and Croatian (no Serbian or dialect forms first) and in its British sense.
+de	bye|interjection	baba, tschüss, tschö, tschau	-	deck review: baba is Austrian dialect
+de	bye|interjection	+	tschüss, tschau	deck review: baba is Austrian dialect
+de	cheers|interjection	+	prost; danke; tschüss	deck review: in British everyday speech cheers = thanks is the most frequent use (the danke sense exist
+de	how many|pronoun	wieviel	-	deck review: old spelling and wrong number: how many = wie viele
+de	how many|pronoun	+	wie viele	deck review: old spelling and wrong number: how many = wie viele
+de	you|pronoun	+	du, Sie, ihr	deck review: the subject form is the one a beginner meets first
+de	that|pronoun	+	das, der, die	deck review: jener is formal written German
+de	loo|noun	familiär	-	deck review: shown text is a register label, not a meaning
+de	loo|noun	+	das Klo, die Toilette	deck review: shown text is a register label, not a meaning
+de	second|noun	+	die Sekunde	deck review: time deck: one-sixtieth of a minute
+de	o'clock|adverb	+	Uhr (five o’clock: fünf Uhr)	deck review: shows only the translation of "one o'clock"
+de	date|noun	+	das Datum	deck review: the calendar sense is the everyday one
+de	month|noun	Monat	-	deck review: article missing (all other nouns have one)
+de	month|noun	+	der Monat	deck review: article missing (all other nouns have one)
+de	year|noun	(time it takes for the Earth to complete one revolution…) das Jahr, das Jåhr, Johr	-	deck review: dialect spellings in the first meaning
+de	year|noun	+	das Jahr	deck review: dialect spellings in the first meaning
+de	tomorrow|adverb	morgen, murgen	-	deck review: murgen is dialect
+de	tomorrow|adverb	+	morgen	deck review: murgen is dialect
+de	Wednesday|noun	der Mittwoch, der Wotanstag	-	deck review: Wotanstag is not current German (same for Saturday: der Satertag
+de	Wednesday|noun	+	der Mittwoch	deck review: Wotanstag is not current German (same for Saturday: der Satertag
+de	cousin|noun	+	der Cousin, die Cousine	deck review: child of an uncle or aunt is the everyday sense
+de	people|noun	+	die Leute, die Menschen	deck review: a people (Volk) is the rarer sense
+de	single|adjective	+	ledig, alleinstehend, single	deck review: family deck: not married
+de	divorced|adjective	+	geschieden	deck review: the marriage sense is the everyday one
+de	adult|noun	der Erwachsener, die Erwachsene	-	deck review: wrong ending after der
+de	adult|noun	+	der Erwachsene, die Erwachsene	deck review: wrong ending after der
+de	teenager|noun	der Jugendlicher, die Jugendliche	-	deck review: wrong ending after der
+de	teenager|noun	+	der Jugendliche, die Jugendliche	deck review: wrong ending after der
+de	relative|noun	der Verwandter, der Blutsverwandter, die Verwandte, die Blutsverwandte, der Angehöriger, die Angehörige	-	deck review: wrong ending after der (also der Angehöriger)
+de	relative|noun	+	der Verwandte, die Verwandte, der Angehörige, die Angehörige	deck review: wrong ending after der (also der Angehöriger)
+de	grandparent|noun	Großeltern, der Großelternteil	-	deck review: singular word, plural meaning shown first
+de	grandparent|noun	+	der Großelternteil (die Großeltern)	deck review: singular word, plural meaning shown first
+de	bill|noun	+	die Rechnung	deck review: food deck: British restaurant bill (US check)
+de	menu|noun	+	die Speisekarte	deck review: false friend: das Menü is a set meal
+de	bowl|noun	+	die Schüssel, die Schale	deck review: the container is the everyday sense
+de	delicious|adjective	deliziös, köstlich, lecker, geschmackvoll, schmackhaft	-	deck review: deliziös is rare
+de	delicious|adjective	+	köstlich, lecker	deck review: deliziös is rare
+de	chip|noun	+	die Pommes frites (British chips)	deck review: British chips
+de	crisp|noun	+	der Kartoffelchip (British crisps)	deck review: gloss missing
+de	pudding|noun	+	der Nachtisch, die Nachspeise	deck review: false friend: German Pudding is custard-like
+de	flat|noun	+	die Wohnung	deck review: British flat = Wohnung
+de	room|noun	+	das Zimmer, der Raum	deck review: home deck: a room in a flat
+de	wall|noun	(defensive rampart) der Wall	-	deck review: Wall (rampart) is rare
+de	wall|noun	+	die Wand, die Mauer	deck review: Wall (rampart) is rare
+de	square|noun	+	der Platz	deck review: town deck: open space in a town
+de	chemist|noun	+	die Apotheke, die Drogerie (chemist’s); der Apotheker	deck review: British sense missing entirely
+de	underground|noun	+	die U-Bahn	deck review: British underground = U-Bahn
+de	car park|noun	Fläche zum Parken von Fahrzeugen	-	deck review: shows a definition, not a word
+de	car park|noun	+	der Parkplatz, das Parkhaus	deck review: shows a definition, not a word
+de	be|verb	+	sein	deck review: the passive-auxiliary sense is listed first
+de	do|verb	+	tun, machen	deck review: the emphatic sense is listed first
+de	tell|verb	+	sagen, erzählen	deck review: tell the difference sense listed first
+de	forget|verb	+	vergessen	deck review: verlernen is a side sense
+de	think|verb	+	denken, glauben, meinen	deck review: I think so = ich glaube schon
+de	look|verb	+	schauen, sehen	deck review: the looking sense is the basic one
+de	leave|verb	+	weggehen, verlassen, abfahren	deck review: everyday sense: the train leaves at six
+de	feel|verb	+	sich fühlen	deck review: I feel tired = ich fühle mich müde
+de	fast|adjective	+	schnell	deck review: describing deck: fast / slow
+de	happy|adjective	+	glücklich, froh	deck review: happy = glücklich is the everyday sense
+de	lovely|adjective	+	schön, herrlich, wunderbar	deck review: British lovely is everyday (lovely day, lovely to see you)
+de	right|adjective	+	richtig	deck review: describing deck: right / wrong
+de	tall|adjective	+	groß, hoch	deck review: person sense first
+de	holiday|noun	+	der Urlaub, die Ferien	deck review: British holiday = Urlaub (US vacation)
+de	post|noun	+	die Post	deck review: British post = mail
+de	jumper|noun	+	der Pullover	deck review: clothing sense listed fourth
+de	petrol|noun	+	das Benzin	deck review: gloss missing
+de	nappy|noun	+	die Windel	deck review: gloss missing
+de	rubbish|noun	+	der Müll, der Abfall	deck review: waste sense missing entirely
+de	bin|noun	(container used for storage) Tonne	-	deck review: article missing
+de	bin|noun	+	der Mülleimer, die Mülltonne	deck review: article missing
+de	tap|noun	+	der Wasserhahn	deck review: British tap = Wasserhahn
+de	pavement|noun	+	der Bürgersteig, der Gehweg	deck review: British pavement = sidewalk
+de	return|noun	+	die Rückfahrkarte	deck review: the deck pairs it with round trip
+de	elevator|noun	das Höhenruder	-	deck review: Höhenruder is aviation jargon
+de	elevator|noun	+	der Aufzug, der Fahrstuhl	deck review: Höhenruder is aviation jargon
+de	fall|noun	+	der Herbst	deck review: the autumn sense is missing entirely
+de	gas|noun	+	das Benzin	deck review: the fuel sense is third
+de	pants|noun	(garment covering the body from the waist downwards) die Hose	-	deck review: app teaches British English: pants = underwear first
+de	pants|noun	+	die Unterhose (British); die Hose (American)	deck review: app teaches British English: pants = underwear first
+de	sweater|noun	+	der Pullover	deck review: the athletes' jacket sense is listed first
+de	sweets|noun	die Süßigkeiten, der Bonbons	-	deck review: wrong article for the plural
+de	sweets|noun	+	die Süßigkeiten, die Bonbons	deck review: wrong article for the plural
+de	store|noun	+	der Laden, das Geschäft	deck review: shop sense missing entirely
+de	schedule|noun	+	der Zeitplan, der Fahrplan	deck review: pairs with timetable
+de	round trip|noun	+	die Hin- und Rückfahrt	deck review: pairs with return
+de	faucet|noun	die Armatur, das Auslaufventil, der Hahn, der Kran, die Mischbatterie, der Spund	-	deck review: technical words first
+de	faucet|noun	+	der Wasserhahn	deck review: technical words first
+de	fast|adverb	+	schnell	deck review: false-friend deck: the trap is German fast (fast = beinahe)
+de	brand|noun	+	die Marke	deck review: false-friend deck: brand = Marke, Brand = fire
+de	handy|adjective	(easy to use) anstellig, handlich, praktisch	-	deck review: anstellig is rare
+de	handy|adjective	+	praktisch, handlich	deck review: anstellig is rare
+de	provision|noun	(item of goods or supplies obtained for future use) der Vorräte, der Proviant, der Vorrat, die Bevorratung, die Vorhaltung, die Vorkehrung	-	deck review: wrong article
+de	provision|noun	+	die Bereitstellung, die Versorgung	deck review: wrong article
+hr	yes|interjection	to!	-	deck review: to! is not a translation of yes
+hr	yes|interjection	+	da	deck review: to! is not a translation of yes
+hr	hello|interjection	(greeting) zdravo, ćao, merhaba, selam, bog, bok	-	deck review: merhaba and selam are Bosnian/Turkish, not Croatian
+hr	hello|interjection	+	bok, dobar dan, zdravo	deck review: merhaba and selam are Bosnian/Turkish, not Croatian
+hr	hi|interjection	ćao, zdravo, merhaba, halo, bok	-	deck review: merhaba is not Croatian
+hr	hi|interjection	+	bok, ćao	deck review: merhaba is not Croatian
+hr	sorry|interjection	(expression of regret or sorrow) izvinite, izvini, oprostite	-	deck review: izvinite/izvini are Serbian/Bosnian
+hr	sorry|interjection	+	oprostite, oprosti; žao mi je	deck review: izvinite/izvini are Serbian/Bosnian
+hr	excuse me|noun	izvinite, izvini, oprostite	-	deck review: izvinite/izvini are Serbian/Bosnian
+hr	excuse me|noun	+	oprostite, oprosti	deck review: izvinite/izvini are Serbian/Bosnian
+hr	good evening|interjection	dobro veče, dobra večer	-	deck review: dobro veče is Serbian
+hr	good evening|interjection	+	dobra večer	deck review: dobro veče is Serbian
+hr	cheers|interjection	uzdravlje, živeli, čin čin	-	deck review: živeli is Serbian (ekavian)
+hr	cheers|interjection	+	živjeli, nazdravlje; hvala, bok	deck review: živeli is Serbian (ekavian)
+hr	pardon|interjection	+	molim?, oprostite	deck review: no meaning shown
+hr	how much|adverb	+	koliko	deck review: no meaning shown
+hr	how many|pronoun	+	koliko	deck review: no meaning shown
+hr	slowly|adverb	+	polako	deck review: Speak slowly = govorite polako
+hr	million|numeral	milion, milijun	-	deck review: milion is Serbian
+hr	million|numeral	+	milijun	deck review: milion is Serbian
+hr	half|noun	polovina	-	deck review: polovina is Serbian
+hr	half|noun	+	pola, polovica	deck review: polovina is Serbian
+hr	day|noun	(period between sunrise and sunset) obdanica	-	deck review: obdanica is a rare technical word
+hr	day|noun	+	dan	deck review: obdanica is a rare technical word
+hr	week|noun	nedjelja, neđelja, tjedan, sedmica	-	deck review: nedjelja (= Sunday in Croatian) and sedmica are Serbian/Bosnian for week
+hr	week|noun	+	tjedan	deck review: nedjelja (= Sunday in Croatian) and sedmica are Serbian/Bosnian for week
+hr	evening|noun	(time of day between dusk and night) veče, večer	-	deck review: veče is Serbian
+hr	evening|noun	+	večer	deck review: veče is Serbian
+hr	later|adverb	(afterward in time) docnije, potom, poslije, kasnije	-	deck review: docnije is Serbian
+hr	later|adverb	+	kasnije, poslije	deck review: docnije is Serbian
+hr	o'clock|adverb	+	sat (u tri sata)	deck review: no meaning shown
+hr	January|name	januar, siječanj	-	deck review: Croatian uses the Slavic month names
+hr	January|name	+	siječanj	deck review: Croatian uses the Slavic month names
+hr	February|name	februar, veljača	-	deck review: as January
+hr	February|name	+	veljača	deck review: as January
+hr	March|name	mart, ožujak	-	deck review: as January
+hr	March|name	+	ožujak	deck review: as January
+hr	April|name	april, travanj	-	deck review: as January
+hr	April|name	+	travanj	deck review: as January
+hr	May|name	(fifth month of the Gregorian calendar) maj, svibanj	-	deck review: as January
+hr	May|name	+	svibanj	deck review: as January
+hr	June|name	jun, juni, lipanj	-	deck review: as January
+hr	June|name	+	lipanj	deck review: as January
+hr	July|name	jul, juli, srpanj	-	deck review: as January
+hr	July|name	+	srpanj	deck review: as January
+hr	August|name	avgust, august, kolovoz	-	deck review: as January
+hr	August|name	+	kolovoz	deck review: as January
+hr	September|name	septembar, rujan	-	deck review: as January
+hr	September|name	+	rujan	deck review: as January
+hr	October|noun	+	listopad	deck review: no meaning shown
+hr	November|name	novembar, studeni	-	deck review: as January
+hr	November|name	+	studeni	deck review: as January
+hr	December|name	decembar, prosinac	-	deck review: as January
+hr	December|name	+	prosinac	deck review: as January
+hr	uncle|noun	(brother or brother-in-law of someone’s parent) stric, čiča, amidža, tetak, teča, tečo	-	deck review: ujak (mother's brother) is missing
+hr	uncle|noun	+	ujak, stric, tetak	deck review: ujak (mother's brother) is missing
+hr	nephew|noun	bratanac, sinovac, sestrić, nećak	-	deck review: nećak is the general Croatian word
+hr	nephew|noun	+	nećak	deck review: nećak is the general Croatian word
+hr	niece|noun	sinovica, bratanica, bratična sinovka, sestričina, nećakinja	-	deck review: nećakinja is the general word
+hr	niece|noun	+	nećakinja	deck review: nećakinja is the general word
+hr	people|noun	+	ljudi	deck review: in an everyday deck people = ljudi
+hr	adult|noun	odrastao, punoljetan	-	deck review: shown words are adjectives
+hr	adult|noun	+	odrasla osoba	deck review: shown words are adjectives
+hr	marry|verb	+	vjenčati se; oženiti se, udati se	deck review: oženiti se is only for a man
+hr	single|adjective	+	neoženjen, neudana, slobodan	deck review: family deck needs the marital sense first
+hr	person|noun	(specifically a human being — see also human, human being,…) osoba, čovek	-	deck review: čovek is Serbian (ekavian)
+hr	person|noun	+	osoba, čovjek	deck review: čovek is Serbian (ekavian)
+hr	neighbour|noun	susjed, susedkinja, susetka, suseda, komšija	-	deck review: feminines shown are ekavian/Serbian
+hr	neighbour|noun	+	susjed, susjeda	deck review: feminines shown are ekavian/Serbian
+hr	bowl|noun	činija, zdjela	-	deck review: činija is Bosnian/Serbian
+hr	bowl|noun	+	zdjela	deck review: činija is Bosnian/Serbian
+hr	pepper|noun	(plant) papar	-	deck review: biber is Serbian/Bosnian
+hr	pepper|noun	+	papar; paprika	deck review: biber is Serbian/Bosnian
+hr	bill|noun	+	račun	deck review: in a food deck and in Britain the restaurant bill comes first
+hr	menu|noun	+	jelovnik	deck review: meni is colloquial
+hr	snack|noun	(a light meal) zakuska, užina	-	deck review: zakuska is a starter/appetiser
+hr	snack|noun	+	užina, grickalica	deck review: zakuska is a starter/appetiser
+hr	flat|noun	+	stan	deck review: wrong sense (music flat sign / level ground)
+hr	room|noun	+	soba	deck review: everyday sense first
+hr	bedroom|noun	spavaonica, spavaća soba	-	deck review: spavaonica is a dormitory
+hr	bedroom|noun	+	spavaća soba	deck review: spavaonica is a dormitory
+hr	road|noun	put, drum, cesta	-	deck review: drum is archaic/Serbian
+hr	road|noun	+	cesta	deck review: drum is archaic/Serbian
+hr	square|noun	+	trg	deck review: town deck: square = trg
+hr	shop|noun	(establishment that sells goods) radnja, prodavaonica, dućan, trgovina	-	deck review: radnja (shop) is Serbian/Bosnian
+hr	shop|noun	+	trgovina, dućan	deck review: radnja (shop) is Serbian/Bosnian
+hr	market|noun	(spacious site for trading) trg, pazar, tržnica, pijaca	-	deck review: pazar and pijaca are Serbian/Bosnian
+hr	market|noun	+	tržnica	deck review: pazar and pijaca are Serbian/Bosnian
+hr	chemist|noun	+	ljekarna (chemist’s); ljekarnik	deck review: deck and note use the British pharmacy sense
+hr	pub|noun	krčma, pivnica, mehana	-	deck review: mehana is Serbian/Bulgarian
+hr	pub|noun	+	pub, pivnica, birtija	deck review: mehana is Serbian/Bulgarian
+hr	station|noun	+	kolodvor, stanica	deck review: Croatian says željeznički/autobusni kolodvor
+hr	airport|noun	aerodrom, letelište, zračna luka	-	deck review: letelište is Serbian (ekavian)
+hr	airport|noun	+	zračna luka, aerodrom	deck review: letelište is Serbian (ekavian)
+hr	underground|noun	+	podzemna željeznica, metro	deck review: no meaning shown (both decks)
+hr	straight|adverb	+	ravno	deck review: go straight on = idite ravno
+hr	opposite|preposition	+	nasuprot, preko puta	deck review: no meaning shown
+hr	put|verb	+	staviti	deck review: staviti is the everyday verb
+hr	see|verb	(perceive with the eyes) videti	-	deck review: videti is Serbian (ekavian)
+hr	see|verb	+	vidjeti	deck review: videti is Serbian (ekavian)
+hr	look|verb	+	gledati	deck review: everyday look = gledati
+hr	like|verb	voljeti, ljubiti, sviđati se	-	deck review: I like it = sviđa mi se
+hr	like|verb	+	sviđati se, voljeti	deck review: I like it = sviđa mi se
+hr	love|verb	(have a strong affection for) voljeti, ljubiti	-	deck review: ljubiti is mainly "to kiss" in Croatian
+hr	love|verb	+	voljeti	deck review: ljubiti is mainly "to kiss" in Croatian
+hr	wake up|verb	(to become awake) probuđivati se, probuditi se	-	deck review: probuđivati se is not standard
+hr	wake up|verb	+	buditi se, probuditi se	deck review: probuđivati se is not standard
+hr	start|verb	(to set in motion) zapustiti, pustiti, navesti	-	deck review: zapustiti means "neglect"
+hr	start|verb	+	početi, započeti	deck review: zapustiti means "neglect"
+hr	arrive|verb	dospjeti, doletjeti	-	deck review: shown words are odd for everyday arrive
+hr	arrive|verb	+	stići, doći	deck review: shown words are odd for everyday arrive
+hr	leave|verb	+	otići; ostaviti	deck review: everyday leave = go away (I leave at six)
+hr	sit|verb	sedeti, sjedjeti, sjediti	-	deck review: sedeti is Serbian
+hr	sit|verb	+	sjediti, sjesti	deck review: sedeti is Serbian
+hr	small|adjective	mal	-	deck review: mal is not a standard dictionary form
+hr	small|adjective	+	malen, mali	deck review: mal is not a standard dictionary form
+hr	happy|adjective	+	sretan	deck review: zadovoljan is satisfied
+hr	cool|adjective	+	svjež, prohladan	deck review: pair cool/warm is about temperature
+hr	busy|adjective	+	zauzet	deck review: everyday sense first
+hr	free|adjective	(unconstrained) povoljno, voljno, neograničen, slobodan	-	deck review: first words are wrong
+hr	free|adjective	+	slobodan; besplatan	deck review: first words are wrong
+hr	dirty|adjective	nečist, prljav	-	deck review: prljav is the everyday word
+hr	dirty|adjective	+	prljav	deck review: prljav is the everyday word
+hr	wrong|adjective	(incorrect) pogrješan, kriv	-	deck review: pogrešan is the usual standard form
+hr	wrong|adjective	+	pogrešan, kriv	deck review: pogrešan is the usual standard form
+hr	strong|adjective	+	jak, snažan	deck review: silan means mighty/huge
+hr	holiday|noun	+	odmor, godišnji odmor; praznik	deck review: British holiday = vacation (the deck's pair)
+hr	post|noun	+	pošta	deck review: British post = mail in this deck
+hr	nappy|noun	+	pelena	deck review: no meaning shown
+hr	tap|noun	+	slavina	deck review: no meaning shown
+hr	timetable|noun	+	vozni red; raspored sati	deck review: bus/train timetable
+hr	return|noun	+	povratna karta	deck review: British return (ticket)
+hr	film|noun	+	film	deck review: everyday sense first
+hr	theatre|noun	teatar, pozorište, kazalište	-	deck review: pozorište is Serbian/Bosnian
+hr	theatre|noun	+	kazalište	deck review: pozorište is Serbian/Bosnian
+hr	realise|verb	ostvariti	-	deck review: the English definition shown is "become aware"
+hr	realise|verb	+	shvatiti, uvidjeti	deck review: the English definition shown is "become aware"
+hr	vacation|noun	raspust, odmor, ferije, praznik	-	deck review: ferije is Serbian/Bosnian
+hr	vacation|noun	+	odmor	deck review: ferije is Serbian/Bosnian
+hr	fall|noun	+	jesen	deck review: deck sense is autumn
+hr	cookie|noun	biskvit, keks	-	deck review: biskvit is sponge cake
+hr	cookie|noun	+	keks	deck review: biskvit is sponge cake
+hr	sidewalk|noun	trotoar, pločnik	-	deck review: trotoar is Serbian
+hr	sidewalk|noun	+	pločnik	deck review: trotoar is Serbian
+hr	gas|noun	+	benzin	deck review: deck sense is petrol
+hr	pants|noun	hlače	-	deck review: the note's whole point: in Britain pants are underwear
+hr	pants|noun	+	gaće (British); hlače (American)	deck review: the note's whole point: in Britain pants are underwear
+hr	sweets|noun	+	slatkiši, bomboni	deck review: sweets covers all confectionery
+hr	also|adverb	takođe, također	-	deck review: takođe is Serbian
+hr	also|adverb	+	također	deck review: takođe is Serbian
+hr	eventually|adverb	eventualno, konačno, na kraju, na koncu	-	deck review: eventualno means "possibly": the very false friend the deck warns about
+hr	eventually|adverb	+	na kraju, konačno	deck review: eventualno means "possibly": the very false friend the deck warns about
+hr	handy|adjective	(easy to use) nadomak, praktičan	-	deck review: nadomak is an adverb "within reach"
+hr	handy|adjective	+	praktičan, zgodan	deck review: nadomak is an adverb "within reach"
+hr	spend|verb	(to pay out) tratiti	-	deck review: tratiti means waste
+hr	spend|verb	+	trošiti; provoditi (vrijeme)	deck review: tratiti means waste
+hr	list|noun	spisak	-	deck review: spisak is Serbian/Bosnian
+hr	list|noun	+	popis	deck review: spisak is Serbian/Bosnian
+hr	note|noun	+	bilješka	deck review: zabeleška is Serbian (ekavian)
+hr	will|verb	+	(future) ću, ćeš, će	deck review: will is mainly the future auxiliary, as the ff-de note says
+hr	brand|noun	+	marka, robna marka	deck review: everyday sense first
+hr	undertaker|noun	+	pogrebnik	deck review: no meaning shown

@@ -730,3 +730,27 @@ func TestCapSenses(t *testing.T) {
 		t.Errorf("short list cut to %v", got)
 	}
 }
+
+// TestDecks: the decks check accepts entries keyed by en-words entries with their written word, and refuses a key
+// en-words lacks and a form that is not the entry's word.
+func TestDecks(t *testing.T) {
+	out := buildFixture(t)
+	words := filepath.Join(out, idWords)
+	decks := filepath.Join(t.TempDir(), "decks.json")
+	write := func(entries string) {
+		t.Helper()
+		if err := os.WriteFile(decks, []byte(`{"version":1,"language":"en","decks":[{"id":"home","entries":[`+entries+`]}]}`), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write(`{"key":"house|noun","form":"house"}`)
+	if err := run([]string{"decks", "--words", words, "--decks", decks}, io.Discard); err != nil {
+		t.Errorf("a deck of en-words entries: %v", err)
+	}
+	for _, bad := range []string{`{"key":"zorblefluxes|noun","form":"zorblefluxes"}`, `{"key":"house|noun","form":"houses"}`} {
+		write(bad)
+		if err := run([]string{"decks", "--words", words, "--decks", decks}, io.Discard); err == nil {
+			t.Errorf("%s was accepted", bad)
+		}
+	}
+}

@@ -1,0 +1,2568 @@
+{
+ "version": 1,
+ "language": "en",
+ "decks": [
+  {
+   "id": "survival",
+   "note": {
+    "de": "Hello und hi sind beide alltäglich, hi ist lockerer. Cheers heißt Prost, in Großbritannien aber auch danke oder tschüss. Sorry entschuldigt und fragt auch nach (Sorry? = Wie bitte?), ebenso Pardon? Mit Excuse me spricht man jemanden an oder bittet, vorbeizudürfen. Please und thank you sagt man öfter als im Deutschen: Eine Bitte ohne please kann unhöflich wirken. How are you? ist ein Gruß, keine echte Frage. Antwort: Fine, thanks, and you? Toilet ist neutral, loo umgangssprachlich britisch.",
+    "en": "Hello and hi are both everyday; hi is more casual. Cheers is a toast, but in Britain it also means thanks or goodbye. Sorry apologises and also asks someone to repeat (Sorry?), as does Pardon? Excuse me gets attention or asks to pass. Please and thank you are used more often than in many languages: a request without please can sound rude. How are you? is a greeting, not a real question: answer Fine, thanks, and you? Toilet is the neutral word; loo is informal British.",
+    "hr": "Hello i hi svakodnevni su pozdravi; hi je opušteniji. Cheers je zdravica, ali u Britaniji znači i hvala ili bok. Sorry je isprika, a Sorry? ili Pardon? traže da netko ponovi (molim?). Excuse me privlači pozornost ili traži prolaz. Please i thank you čuju se češće nego u hrvatskom: molba bez please zvuči grubo. How are you? pozdrav je, a ne pravo pitanje: odgovorite Fine, thanks, and you?"
+   },
+   "title": {
+    "de": "Erste Wörter und Wendungen",
+    "en": "Survival words and phrases",
+    "hr": "Riječi i izrazi za snalaženje"
+   },
+   "entries": [
+    {
+     "key": "hello|interjection",
+     "form": "hello"
+    },
+    {
+     "key": "hi|interjection",
+     "form": "hi"
+    },
+    {
+     "key": "goodbye|interjection",
+     "form": "goodbye"
+    },
+    {
+     "key": "bye|interjection",
+     "form": "bye"
+    },
+    {
+     "key": "please|adverb",
+     "form": "please"
+    },
+    {
+     "key": "thank you|interjection",
+     "form": "thank you"
+    },
+    {
+     "key": "thanks|interjection",
+     "form": "thanks"
+    },
+    {
+     "key": "sorry|interjection",
+     "form": "sorry"
+    },
+    {
+     "key": "excuse me|noun",
+     "form": "excuse me"
+    },
+    {
+     "key": "yes|interjection",
+     "form": "yes"
+    },
+    {
+     "key": "no|particle",
+     "form": "no"
+    },
+    {
+     "key": "okay|adjective",
+     "form": "okay"
+    },
+    {
+     "key": "good morning|interjection",
+     "form": "good morning"
+    },
+    {
+     "key": "good afternoon|phrase",
+     "form": "good afternoon"
+    },
+    {
+     "key": "good evening|interjection",
+     "form": "good evening"
+    },
+    {
+     "key": "good night|phrase",
+     "form": "good night"
+    },
+    {
+     "key": "cheers|interjection",
+     "form": "cheers"
+    },
+    {
+     "key": "pardon|interjection",
+     "form": "pardon"
+    },
+    {
+     "key": "help|interjection",
+     "form": "help"
+    },
+    {
+     "key": "how are you|phrase",
+     "form": "how are you"
+    },
+    {
+     "key": "see you|phrase",
+     "form": "see you"
+    },
+    {
+     "key": "I|pronoun",
+     "form": "I"
+    },
+    {
+     "key": "you|pronoun",
+     "form": "you"
+    },
+    {
+     "key": "he|pronoun",
+     "form": "he"
+    },
+    {
+     "key": "she|pronoun",
+     "form": "she"
+    },
+    {
+     "key": "it|pronoun",
+     "form": "it"
+    },
+    {
+     "key": "we|pronoun",
+     "form": "we"
+    },
+    {
+     "key": "they|pronoun",
+     "form": "they"
+    },
+    {
+     "key": "this|pronoun",
+     "form": "this"
+    },
+    {
+     "key": "that|pronoun",
+     "form": "that"
+    },
+    {
+     "key": "what|pronoun",
+     "form": "what"
+    },
+    {
+     "key": "who|pronoun",
+     "form": "who"
+    },
+    {
+     "key": "where|adverb",
+     "form": "where"
+    },
+    {
+     "key": "when|adverb",
+     "form": "when"
+    },
+    {
+     "key": "why|adverb",
+     "form": "why"
+    },
+    {
+     "key": "how|adverb",
+     "form": "how"
+    },
+    {
+     "key": "which|determiner",
+     "form": "which"
+    },
+    {
+     "key": "how many|pronoun",
+     "form": "how many"
+    },
+    {
+     "key": "here|adverb",
+     "form": "here"
+    },
+    {
+     "key": "there|adverb",
+     "form": "there"
+    },
+    {
+     "key": "toilet|noun",
+     "form": "toilet"
+    },
+    {
+     "key": "water|noun",
+     "form": "water"
+    },
+    {
+     "key": "money|noun",
+     "form": "money"
+    },
+    {
+     "key": "ticket|noun",
+     "form": "ticket"
+    },
+    {
+     "key": "open|adjective",
+     "form": "open"
+    },
+    {
+     "key": "closed|adjective",
+     "form": "closed"
+    },
+    {
+     "key": "understand|verb",
+     "form": "understand"
+    },
+    {
+     "key": "speak|verb",
+     "form": "speak"
+    },
+    {
+     "key": "repeat|verb",
+     "form": "repeat"
+    },
+    {
+     "key": "slowly|adverb",
+     "form": "slowly"
+    },
+    {
+     "key": "you're welcome|phrase",
+     "form": "you're welcome"
+    },
+    {
+     "key": "of course|adverb",
+     "form": "of course"
+    },
+    {
+     "key": "no problem|interjection",
+     "form": "no problem"
+    },
+    {
+     "key": "pleased to meet you|phrase",
+     "form": "pleased to meet you"
+    },
+    {
+     "key": "loo|noun",
+     "form": "loo"
+    },
+    {
+     "key": "how much|determiner",
+     "form": "how much"
+    },
+    {
+     "key": "my name is|phrase",
+     "form": "my name is"
+    },
+    {
+     "key": "I don't understand|phrase",
+     "form": "I don't understand"
+    },
+    {
+     "key": "do you speak English|phrase",
+     "form": "do you speak English"
+    },
+    {
+     "key": "fine|adjective",
+     "form": "fine"
+    },
+    {
+     "key": "doctor|noun",
+     "form": "doctor"
+    },
+    {
+     "key": "police|noun",
+     "form": "police"
+    }
+   ]
+  },
+  {
+   "id": "numbers-time",
+   "note": {
+    "de": "Im britischen Englisch steht and in Zahlen: two hundred and five. Uhrzeit: half past two ist 2:30, quarter to six ist 5:45. Umgangssprachlich heißt half three 3:30, nicht 2:30 wie halb drei! Datum: the fifth of May oder May the fifth, geschrieben 5 May. Wochentage und Monate schreibt man immer groß. Forty schreibt man ohne u. A fortnight sind zwei Wochen. Autumn ist das britische Wort für Herbst, Amerikaner sagen auch fall.",
+    "en": "British English says and in numbers: two hundred and five. The time: half past two is 2:30 and quarter to six is 5:45. In casual British speech half three means 3:30, not 2:30 like German halb drei. Dates are said the fifth of May or May the fifth and written 5 May. Days and months always start with a capital letter. Forty has no u. A fortnight is two weeks. Autumn is the British word; Americans also say fall.",
+    "hr": "Britanci u brojevima kažu and: two hundred and five. Vrijeme: half past two je 2:30; u opuštenom britanskom govoru half three je 3:30, a ne 2:30 kao naše pola tri. Quarter to six je 5:45. Datum se kaže the fifth of May ili May the fifth, a piše 5 May. Dani i mjeseci uvijek se pišu velikim slovom. Fortnight su dva tjedna. Autumn je britanska riječ za jesen; Amerikanci kažu i fall."
+   },
+   "title": {
+    "de": "Zahlen und Zeit",
+    "en": "Numbers and time",
+    "hr": "Brojevi i vrijeme"
+   },
+   "entries": [
+    {
+     "key": "zero|numeral",
+     "form": "zero"
+    },
+    {
+     "key": "one|numeral",
+     "form": "one"
+    },
+    {
+     "key": "two|numeral",
+     "form": "two"
+    },
+    {
+     "key": "three|numeral",
+     "form": "three"
+    },
+    {
+     "key": "four|numeral",
+     "form": "four"
+    },
+    {
+     "key": "five|numeral",
+     "form": "five"
+    },
+    {
+     "key": "six|numeral",
+     "form": "six"
+    },
+    {
+     "key": "seven|numeral",
+     "form": "seven"
+    },
+    {
+     "key": "eight|numeral",
+     "form": "eight"
+    },
+    {
+     "key": "nine|numeral",
+     "form": "nine"
+    },
+    {
+     "key": "ten|numeral",
+     "form": "ten"
+    },
+    {
+     "key": "eleven|numeral",
+     "form": "eleven"
+    },
+    {
+     "key": "twelve|numeral",
+     "form": "twelve"
+    },
+    {
+     "key": "thirteen|numeral",
+     "form": "thirteen"
+    },
+    {
+     "key": "fifteen|numeral",
+     "form": "fifteen"
+    },
+    {
+     "key": "twenty|numeral",
+     "form": "twenty"
+    },
+    {
+     "key": "thirty|numeral",
+     "form": "thirty"
+    },
+    {
+     "key": "fifty|numeral",
+     "form": "fifty"
+    },
+    {
+     "key": "hundred|numeral",
+     "form": "hundred"
+    },
+    {
+     "key": "thousand|numeral",
+     "form": "thousand"
+    },
+    {
+     "key": "million|numeral",
+     "form": "million"
+    },
+    {
+     "key": "first|adjective",
+     "form": "first"
+    },
+    {
+     "key": "second|adjective",
+     "form": "second"
+    },
+    {
+     "key": "third|adjective",
+     "form": "third"
+    },
+    {
+     "key": "half|noun",
+     "form": "half"
+    },
+    {
+     "key": "quarter|noun",
+     "form": "quarter"
+    },
+    {
+     "key": "time|noun",
+     "form": "time"
+    },
+    {
+     "key": "hour|noun",
+     "form": "hour"
+    },
+    {
+     "key": "minute|noun",
+     "form": "minute"
+    },
+    {
+     "key": "second|noun",
+     "form": "second"
+    },
+    {
+     "key": "o'clock|adverb",
+     "form": "o'clock"
+    },
+    {
+     "key": "day|noun",
+     "form": "day"
+    },
+    {
+     "key": "week|noun",
+     "form": "week"
+    },
+    {
+     "key": "month|noun",
+     "form": "month"
+    },
+    {
+     "key": "year|noun",
+     "form": "year"
+    },
+    {
+     "key": "weekend|noun",
+     "form": "weekend"
+    },
+    {
+     "key": "morning|noun",
+     "form": "morning"
+    },
+    {
+     "key": "afternoon|noun",
+     "form": "afternoon"
+    },
+    {
+     "key": "evening|noun",
+     "form": "evening"
+    },
+    {
+     "key": "night|noun",
+     "form": "night"
+    },
+    {
+     "key": "now|adverb",
+     "form": "now"
+    },
+    {
+     "key": "later|adverb",
+     "form": "later"
+    },
+    {
+     "key": "always|adverb",
+     "form": "always"
+    },
+    {
+     "key": "never|adverb",
+     "form": "never"
+    },
+    {
+     "key": "often|adverb",
+     "form": "often"
+    },
+    {
+     "key": "sometimes|adverb",
+     "form": "sometimes"
+    },
+    {
+     "key": "Monday|noun",
+     "form": "Monday"
+    },
+    {
+     "key": "Tuesday|noun",
+     "form": "Tuesday"
+    },
+    {
+     "key": "Wednesday|noun",
+     "form": "Wednesday"
+    },
+    {
+     "key": "Thursday|noun",
+     "form": "Thursday"
+    },
+    {
+     "key": "Friday|noun",
+     "form": "Friday"
+    },
+    {
+     "key": "Saturday|noun",
+     "form": "Saturday"
+    },
+    {
+     "key": "Sunday|noun",
+     "form": "Sunday"
+    },
+    {
+     "key": "January|name",
+     "form": "January"
+    },
+    {
+     "key": "February|name",
+     "form": "February"
+    },
+    {
+     "key": "March|name",
+     "form": "March"
+    },
+    {
+     "key": "April|name",
+     "form": "April"
+    },
+    {
+     "key": "May|name",
+     "form": "May"
+    },
+    {
+     "key": "June|name",
+     "form": "June"
+    },
+    {
+     "key": "July|name",
+     "form": "July"
+    },
+    {
+     "key": "August|name",
+     "form": "August"
+    },
+    {
+     "key": "September|name",
+     "form": "September"
+    },
+    {
+     "key": "November|name",
+     "form": "November"
+    },
+    {
+     "key": "December|name",
+     "form": "December"
+    },
+    {
+     "key": "spring|noun",
+     "form": "spring"
+    },
+    {
+     "key": "summer|noun",
+     "form": "summer"
+    },
+    {
+     "key": "autumn|noun",
+     "form": "autumn"
+    },
+    {
+     "key": "winter|noun",
+     "form": "winter"
+    },
+    {
+     "key": "birthday|noun",
+     "form": "birthday"
+    },
+    {
+     "key": "today|adverb",
+     "form": "today"
+    },
+    {
+     "key": "tomorrow|adverb",
+     "form": "tomorrow"
+    },
+    {
+     "key": "yesterday|adverb",
+     "form": "yesterday"
+    },
+    {
+     "key": "October|name",
+     "form": "October"
+    },
+    {
+     "key": "forty|numeral",
+     "form": "forty"
+    },
+    {
+     "key": "past|preposition",
+     "form": "past"
+    },
+    {
+     "key": "date|noun",
+     "form": "date"
+    },
+    {
+     "key": "half past|noun",
+     "form": "half past"
+    },
+    {
+     "key": "clock|noun",
+     "form": "clock"
+    },
+    {
+     "key": "midnight|noun",
+     "form": "midnight"
+    },
+    {
+     "key": "a.m.|adverb",
+     "form": "a.m."
+    },
+    {
+     "key": "p.m.|adverb",
+     "form": "p.m."
+    }
+   ]
+  },
+  {
+   "id": "family-people",
+   "note": {
+    "de": "Mum ist das britische Alltagswort (amerikanisch: mom), dad gilt für beide. Parents sind die Eltern, relatives die Verwandten. Cousin steht für Cousin und Cousine. People ist der übliche Plural von person, children der von child; kid ist umgangssprachlich für Kind. Grandparent, grandson, granddaughter und grandchild sind wie grandmother gebildet.",
+    "en": "Mum is the British everyday word (American: mom); dad is the same in both. Parents are the mother and father; relatives are the wider family. Cousin is used for both a man and a woman. People is the usual plural of person, and children of child; kid is an informal word for child. Grandparent, grandson, granddaughter and grandchild are built like grandmother.",
+    "hr": "Mum i dad svakodnevne su britanske riječi za mamu i tatu (američki: mom). Parents su roditelji, a relatives šira rodbina. Cousin je i rođak i rođakinja. People je uobičajena množina od person. Grandparent, grandson i granddaughter tvore se kao grandmother. Engleski nema posebne riječi za strica, ujaka i tetka: svi su uncle."
+   },
+   "title": {
+    "de": "Familie und Menschen",
+    "en": "Family and people",
+    "hr": "Obitelj i ljudi"
+   },
+   "entries": [
+    {
+     "key": "family|noun",
+     "form": "family"
+    },
+    {
+     "key": "mother|noun",
+     "form": "mother"
+    },
+    {
+     "key": "father|noun",
+     "form": "father"
+    },
+    {
+     "key": "mum|noun",
+     "form": "mum"
+    },
+    {
+     "key": "dad|noun",
+     "form": "dad"
+    },
+    {
+     "key": "parent|noun",
+     "form": "parent"
+    },
+    {
+     "key": "son|noun",
+     "form": "son"
+    },
+    {
+     "key": "daughter|noun",
+     "form": "daughter"
+    },
+    {
+     "key": "child|noun",
+     "form": "child"
+    },
+    {
+     "key": "baby|noun",
+     "form": "baby"
+    },
+    {
+     "key": "brother|noun",
+     "form": "brother"
+    },
+    {
+     "key": "sister|noun",
+     "form": "sister"
+    },
+    {
+     "key": "grandmother|noun",
+     "form": "grandmother"
+    },
+    {
+     "key": "grandfather|noun",
+     "form": "grandfather"
+    },
+    {
+     "key": "grandparent|noun",
+     "form": "grandparent"
+    },
+    {
+     "key": "grandson|noun",
+     "form": "grandson"
+    },
+    {
+     "key": "granddaughter|noun",
+     "form": "granddaughter"
+    },
+    {
+     "key": "aunt|noun",
+     "form": "aunt"
+    },
+    {
+     "key": "uncle|noun",
+     "form": "uncle"
+    },
+    {
+     "key": "cousin|noun",
+     "form": "cousin"
+    },
+    {
+     "key": "nephew|noun",
+     "form": "nephew"
+    },
+    {
+     "key": "niece|noun",
+     "form": "niece"
+    },
+    {
+     "key": "husband|noun",
+     "form": "husband"
+    },
+    {
+     "key": "wife|noun",
+     "form": "wife"
+    },
+    {
+     "key": "partner|noun",
+     "form": "partner"
+    },
+    {
+     "key": "boyfriend|noun",
+     "form": "boyfriend"
+    },
+    {
+     "key": "girlfriend|noun",
+     "form": "girlfriend"
+    },
+    {
+     "key": "friend|noun",
+     "form": "friend"
+    },
+    {
+     "key": "neighbour|noun",
+     "form": "neighbour"
+    },
+    {
+     "key": "man|noun",
+     "form": "man"
+    },
+    {
+     "key": "woman|noun",
+     "form": "woman"
+    },
+    {
+     "key": "boy|noun",
+     "form": "boy"
+    },
+    {
+     "key": "girl|noun",
+     "form": "girl"
+    },
+    {
+     "key": "person|noun",
+     "form": "person"
+    },
+    {
+     "key": "people|noun",
+     "form": "people"
+    },
+    {
+     "key": "adult|noun",
+     "form": "adult"
+    },
+    {
+     "key": "teenager|noun",
+     "form": "teenager"
+    },
+    {
+     "key": "marry|verb",
+     "form": "marry"
+    },
+    {
+     "key": "married|adjective",
+     "form": "married"
+    },
+    {
+     "key": "single|adjective",
+     "form": "single"
+    },
+    {
+     "key": "divorced|adjective",
+     "form": "divorced"
+    },
+    {
+     "key": "born|adjective",
+     "form": "born"
+    },
+    {
+     "key": "name|noun",
+     "form": "name"
+    },
+    {
+     "key": "surname|noun",
+     "form": "surname"
+    },
+    {
+     "key": "age|noun",
+     "form": "age"
+    },
+    {
+     "key": "old|adjective",
+     "form": "old"
+    },
+    {
+     "key": "young|adjective",
+     "form": "young"
+    },
+    {
+     "key": "relative|noun",
+     "form": "relative"
+    },
+    {
+     "key": "grandchild|noun",
+     "form": "grandchild"
+    },
+    {
+     "key": "kid|noun",
+     "form": "kid"
+    },
+    {
+     "key": "mate|noun",
+     "form": "mate"
+    },
+    {
+     "key": "wedding|noun",
+     "form": "wedding"
+    }
+   ]
+  },
+  {
+   "id": "food-drink",
+   "note": {
+    "de": "Die üblichen Mahlzeiten sind breakfast, lunch und dinner; in Teilen Großbritanniens heißt das Abendessen tea, supper ist ein spätes oder leichtes Abendessen. Biscuit ist ein Keks (amerikanisch: cookie). Chips sind Pommes (amerikanisch: French fries), crisps sind Kartoffelchips (amerikanisch: chips). Pudding heißt oft einfach Nachtisch. Im Restaurant verlangt man the bill (amerikanisch: check). Viele Lebensmittel sind unzählbar: some bread, a piece of cake, a glass of water.",
+    "en": "Breakfast, lunch and dinner are the usual meals; in parts of Britain the evening meal is called tea, and supper is a late or light one. A biscuit is a sweet baked snack (American: cookie). Chips are hot fried potatoes (American: French fries); crisps come in a bag (American: chips). Pudding often just means dessert. In a restaurant you ask for the bill (American: check). Many food words are uncountable: some bread, a piece of cake, a glass of water.",
+    "hr": "Breakfast, lunch i dinner uobičajeni su obroci; u dijelovima Britanije večera se zove tea, a supper je kasni ili lagani obrok. Biscuit je slatki keks (američki: cookie). Bill je račun koji tražite u restoranu (američki: check). Većina riječi za hranu je nebrojiva: some bread, a piece of cake, a glass of water."
+   },
+   "title": {
+    "de": "Essen und Trinken",
+    "en": "Food and drink",
+    "hr": "Hrana i piće"
+   },
+   "entries": [
+    {
+     "key": "food|noun",
+     "form": "food"
+    },
+    {
+     "key": "drink|noun",
+     "form": "drink"
+    },
+    {
+     "key": "breakfast|noun",
+     "form": "breakfast"
+    },
+    {
+     "key": "lunch|noun",
+     "form": "lunch"
+    },
+    {
+     "key": "dinner|noun",
+     "form": "dinner"
+    },
+    {
+     "key": "tea|noun",
+     "form": "tea"
+    },
+    {
+     "key": "supper|noun",
+     "form": "supper"
+    },
+    {
+     "key": "meal|noun",
+     "form": "meal"
+    },
+    {
+     "key": "snack|noun",
+     "form": "snack"
+    },
+    {
+     "key": "bread|noun",
+     "form": "bread"
+    },
+    {
+     "key": "butter|noun",
+     "form": "butter"
+    },
+    {
+     "key": "cheese|noun",
+     "form": "cheese"
+    },
+    {
+     "key": "egg|noun",
+     "form": "egg"
+    },
+    {
+     "key": "milk|noun",
+     "form": "milk"
+    },
+    {
+     "key": "meat|noun",
+     "form": "meat"
+    },
+    {
+     "key": "chicken|noun",
+     "form": "chicken"
+    },
+    {
+     "key": "beef|noun",
+     "form": "beef"
+    },
+    {
+     "key": "pork|noun",
+     "form": "pork"
+    },
+    {
+     "key": "fish|noun",
+     "form": "fish"
+    },
+    {
+     "key": "rice|noun",
+     "form": "rice"
+    },
+    {
+     "key": "pasta|noun",
+     "form": "pasta"
+    },
+    {
+     "key": "potato|noun",
+     "form": "potato"
+    },
+    {
+     "key": "vegetable|noun",
+     "form": "vegetable"
+    },
+    {
+     "key": "fruit|noun",
+     "form": "fruit"
+    },
+    {
+     "key": "apple|noun",
+     "form": "apple"
+    },
+    {
+     "key": "orange|noun",
+     "form": "orange"
+    },
+    {
+     "key": "lemon|noun",
+     "form": "lemon"
+    },
+    {
+     "key": "strawberry|noun",
+     "form": "strawberry"
+    },
+    {
+     "key": "tomato|noun",
+     "form": "tomato"
+    },
+    {
+     "key": "carrot|noun",
+     "form": "carrot"
+    },
+    {
+     "key": "onion|noun",
+     "form": "onion"
+    },
+    {
+     "key": "salad|noun",
+     "form": "salad"
+    },
+    {
+     "key": "soup|noun",
+     "form": "soup"
+    },
+    {
+     "key": "sugar|noun",
+     "form": "sugar"
+    },
+    {
+     "key": "salt|noun",
+     "form": "salt"
+    },
+    {
+     "key": "pepper|noun",
+     "form": "pepper"
+    },
+    {
+     "key": "cake|noun",
+     "form": "cake"
+    },
+    {
+     "key": "biscuit|noun",
+     "form": "biscuit"
+    },
+    {
+     "key": "chocolate|noun",
+     "form": "chocolate"
+    },
+    {
+     "key": "sandwich|noun",
+     "form": "sandwich"
+    },
+    {
+     "key": "water|noun",
+     "form": "water"
+    },
+    {
+     "key": "coffee|noun",
+     "form": "coffee"
+    },
+    {
+     "key": "juice|noun",
+     "form": "juice"
+    },
+    {
+     "key": "beer|noun",
+     "form": "beer"
+    },
+    {
+     "key": "wine|noun",
+     "form": "wine"
+    },
+    {
+     "key": "cup|noun",
+     "form": "cup"
+    },
+    {
+     "key": "glass|noun",
+     "form": "glass"
+    },
+    {
+     "key": "plate|noun",
+     "form": "plate"
+    },
+    {
+     "key": "bowl|noun",
+     "form": "bowl"
+    },
+    {
+     "key": "knife|noun",
+     "form": "knife"
+    },
+    {
+     "key": "fork|noun",
+     "form": "fork"
+    },
+    {
+     "key": "spoon|noun",
+     "form": "spoon"
+    },
+    {
+     "key": "bottle|noun",
+     "form": "bottle"
+    },
+    {
+     "key": "eat|verb",
+     "form": "eat"
+    },
+    {
+     "key": "drink|verb",
+     "form": "drink"
+    },
+    {
+     "key": "cook|verb",
+     "form": "cook"
+    },
+    {
+     "key": "hungry|adjective",
+     "form": "hungry"
+    },
+    {
+     "key": "thirsty|adjective",
+     "form": "thirsty"
+    },
+    {
+     "key": "delicious|adjective",
+     "form": "delicious"
+    },
+    {
+     "key": "menu|noun",
+     "form": "menu"
+    },
+    {
+     "key": "bill|noun",
+     "form": "bill"
+    },
+    {
+     "key": "restaurant|noun",
+     "form": "restaurant"
+    },
+    {
+     "key": "chip|noun",
+     "form": "chip"
+    },
+    {
+     "key": "crisp|noun",
+     "form": "crisp"
+    },
+    {
+     "key": "sausage|noun",
+     "form": "sausage"
+    },
+    {
+     "key": "jam|noun",
+     "form": "jam"
+    },
+    {
+     "key": "toast|noun",
+     "form": "toast"
+    },
+    {
+     "key": "dessert|noun",
+     "form": "dessert"
+    },
+    {
+     "key": "pudding|noun",
+     "form": "pudding"
+    }
+   ]
+  },
+  {
+   "id": "home-town",
+   "note": {
+    "de": "Flat ist das britische Wort für Wohnung (amerikanisch: apartment). Medikamente gibt es beim chemist (chemist's) oder in der pharmacy (amerikanisch: drugstore). Ein pub ist eine Kneipe, oft mit Essen. The underground (in London: the Tube) ist die U-Bahn. Car park heißt Parkplatz, high street Haupteinkaufsstraße. Ground floor ist das Erdgeschoss, first floor wie im Deutschen der erste Stock. Wegbeschreibung: turn left, turn right, go straight on; it's next to / opposite the bank.",
+    "en": "A flat is the British word for an apartment. A chemist (or chemist's) sells medicine; pharmacy is also used (American: drugstore). A pub serves drinks and often food. The underground (the Tube in London) is the metro (American: subway). A car park is a parking lot; the high street is the main shopping street. The ground floor is at street level and the first floor is one up, as in German (American: first floor = ground floor). Directions: turn left, turn right, go straight on; it's next to or opposite the bank.",
+    "hr": "Flat je britanska riječ za stan (američki: apartment), a chemist (ili chemist's) je ljekarna (američki: drugstore, pharmacy). Pub je lokal u kojem se i jede. Underground (u Londonu the Tube) je podzemna željeznica. Upute za put: turn left, turn right, go straight on (idite ravno), it's next to ili opposite the bank (pokraj banke ili nasuprot banci)."
+   },
+   "title": {
+    "de": "Zuhause und in der Stadt",
+    "en": "Home and town",
+    "hr": "Dom i grad"
+   },
+   "entries": [
+    {
+     "key": "house|noun",
+     "form": "house"
+    },
+    {
+     "key": "flat|noun",
+     "form": "flat"
+    },
+    {
+     "key": "home|noun",
+     "form": "home"
+    },
+    {
+     "key": "room|noun",
+     "form": "room"
+    },
+    {
+     "key": "kitchen|noun",
+     "form": "kitchen"
+    },
+    {
+     "key": "bathroom|noun",
+     "form": "bathroom"
+    },
+    {
+     "key": "bedroom|noun",
+     "form": "bedroom"
+    },
+    {
+     "key": "living room|noun",
+     "form": "living room"
+    },
+    {
+     "key": "garden|noun",
+     "form": "garden"
+    },
+    {
+     "key": "door|noun",
+     "form": "door"
+    },
+    {
+     "key": "window|noun",
+     "form": "window"
+    },
+    {
+     "key": "floor|noun",
+     "form": "floor"
+    },
+    {
+     "key": "wall|noun",
+     "form": "wall"
+    },
+    {
+     "key": "stairs|noun",
+     "form": "stairs"
+    },
+    {
+     "key": "table|noun",
+     "form": "table"
+    },
+    {
+     "key": "chair|noun",
+     "form": "chair"
+    },
+    {
+     "key": "bed|noun",
+     "form": "bed"
+    },
+    {
+     "key": "sofa|noun",
+     "form": "sofa"
+    },
+    {
+     "key": "town|noun",
+     "form": "town"
+    },
+    {
+     "key": "city|noun",
+     "form": "city"
+    },
+    {
+     "key": "village|noun",
+     "form": "village"
+    },
+    {
+     "key": "street|noun",
+     "form": "street"
+    },
+    {
+     "key": "road|noun",
+     "form": "road"
+    },
+    {
+     "key": "square|noun",
+     "form": "square"
+    },
+    {
+     "key": "park|noun",
+     "form": "park"
+    },
+    {
+     "key": "shop|noun",
+     "form": "shop"
+    },
+    {
+     "key": "supermarket|noun",
+     "form": "supermarket"
+    },
+    {
+     "key": "market|noun",
+     "form": "market"
+    },
+    {
+     "key": "bank|noun",
+     "form": "bank"
+    },
+    {
+     "key": "post office|noun",
+     "form": "post office"
+    },
+    {
+     "key": "hospital|noun",
+     "form": "hospital"
+    },
+    {
+     "key": "chemist|noun",
+     "form": "chemist"
+    },
+    {
+     "key": "school|noun",
+     "form": "school"
+    },
+    {
+     "key": "church|noun",
+     "form": "church"
+    },
+    {
+     "key": "museum|noun",
+     "form": "museum"
+    },
+    {
+     "key": "cinema|noun",
+     "form": "cinema"
+    },
+    {
+     "key": "hotel|noun",
+     "form": "hotel"
+    },
+    {
+     "key": "pub|noun",
+     "form": "pub"
+    },
+    {
+     "key": "station|noun",
+     "form": "station"
+    },
+    {
+     "key": "airport|noun",
+     "form": "airport"
+    },
+    {
+     "key": "bus|noun",
+     "form": "bus"
+    },
+    {
+     "key": "train|noun",
+     "form": "train"
+    },
+    {
+     "key": "car|noun",
+     "form": "car"
+    },
+    {
+     "key": "bike|noun",
+     "form": "bike"
+    },
+    {
+     "key": "taxi|noun",
+     "form": "taxi"
+    },
+    {
+     "key": "underground|noun",
+     "form": "underground"
+    },
+    {
+     "key": "bus stop|noun",
+     "form": "bus stop"
+    },
+    {
+     "key": "straight|adverb",
+     "form": "straight"
+    },
+    {
+     "key": "near|adverb",
+     "form": "near"
+    },
+    {
+     "key": "far|adverb",
+     "form": "far"
+    },
+    {
+     "key": "next to|preposition",
+     "form": "next to"
+    },
+    {
+     "key": "opposite|preposition",
+     "form": "opposite"
+    },
+    {
+     "key": "corner|noun",
+     "form": "corner"
+    },
+    {
+     "key": "map|noun",
+     "form": "map"
+    },
+    {
+     "key": "left|adverb",
+     "form": "left"
+    },
+    {
+     "key": "right|adverb",
+     "form": "right"
+    },
+    {
+     "key": "car park|noun",
+     "form": "car park"
+    },
+    {
+     "key": "high street|noun",
+     "form": "high street"
+    },
+    {
+     "key": "ground floor|noun",
+     "form": "ground floor"
+    },
+    {
+     "key": "first floor|noun",
+     "form": "first floor"
+    },
+    {
+     "key": "traffic light|noun",
+     "form": "traffic light"
+    },
+    {
+     "key": "library|noun",
+     "form": "library"
+    },
+    {
+     "key": "bridge|noun",
+     "form": "bridge"
+    },
+    {
+     "key": "police station|noun",
+     "form": "police station"
+    },
+    {
+     "key": "pharmacy|noun",
+     "form": "pharmacy"
+    },
+    {
+     "key": "turn|verb",
+     "form": "turn"
+    },
+    {
+     "key": "address|noun",
+     "form": "address"
+    },
+    {
+     "key": "behind|preposition",
+     "form": "behind"
+    },
+    {
+     "key": "between|preposition",
+     "form": "between"
+    }
+   ]
+  },
+  {
+   "id": "everyday-verbs",
+   "note": {
+    "de": "Viele häufige Verben sind unregelmäßig: go, went, gone; get, got, got (amerikanisch oft gotten). Get steckt überall: get up, get home, get tired. Make oder do: make a cake, make a mistake (einen Fehler machen); do homework, do the shopping. Say something, aber tell someone something. Bei Phrasal Verbs wie get up (aufstehen) und wake up (aufwachen) gehört das kleine zweite Wort zum Verb.",
+    "en": "Many common verbs are irregular: go, went, gone; get, got, got (American often gotten). Get is everywhere: get up, get home, get tired. Make or do: make a cake, make a mistake; do homework, do the shopping. Say something, tell someone something. In phrasal verbs like get up and wake up the small second word belongs to the verb: get up means rise from bed, not obtain.",
+    "hr": "Mnogi česti glagoli su nepravilni: go, went, gone; get, got, got (američki često gotten). Get je posvuda: get up (ustati), get home (doći kući), get tired (umoriti se). Make ili do: make a cake, make a mistake; do homework, do the shopping. Say something, ali tell someone something. Wake up je frazni glagol: druga riječ mijenja značenje."
+   },
+   "title": {
+    "de": "Alltagsverben",
+    "en": "Everyday verbs",
+    "hr": "Svakodnevni glagoli"
+   },
+   "entries": [
+    {
+     "key": "be|verb",
+     "form": "be"
+    },
+    {
+     "key": "have|verb",
+     "form": "have"
+    },
+    {
+     "key": "do|verb",
+     "form": "do"
+    },
+    {
+     "key": "go|verb",
+     "form": "go"
+    },
+    {
+     "key": "come|verb",
+     "form": "come"
+    },
+    {
+     "key": "get|verb",
+     "form": "get"
+    },
+    {
+     "key": "make|verb",
+     "form": "make"
+    },
+    {
+     "key": "take|verb",
+     "form": "take"
+    },
+    {
+     "key": "give|verb",
+     "form": "give"
+    },
+    {
+     "key": "put|verb",
+     "form": "put"
+    },
+    {
+     "key": "say|verb",
+     "form": "say"
+    },
+    {
+     "key": "tell|verb",
+     "form": "tell"
+    },
+    {
+     "key": "ask|verb",
+     "form": "ask"
+    },
+    {
+     "key": "answer|verb",
+     "form": "answer"
+    },
+    {
+     "key": "speak|verb",
+     "form": "speak"
+    },
+    {
+     "key": "talk|verb",
+     "form": "talk"
+    },
+    {
+     "key": "know|verb",
+     "form": "know"
+    },
+    {
+     "key": "think|verb",
+     "form": "think"
+    },
+    {
+     "key": "understand|verb",
+     "form": "understand"
+    },
+    {
+     "key": "remember|verb",
+     "form": "remember"
+    },
+    {
+     "key": "forget|verb",
+     "form": "forget"
+    },
+    {
+     "key": "learn|verb",
+     "form": "learn"
+    },
+    {
+     "key": "see|verb",
+     "form": "see"
+    },
+    {
+     "key": "look|verb",
+     "form": "look"
+    },
+    {
+     "key": "watch|verb",
+     "form": "watch"
+    },
+    {
+     "key": "hear|verb",
+     "form": "hear"
+    },
+    {
+     "key": "listen|verb",
+     "form": "listen"
+    },
+    {
+     "key": "read|verb",
+     "form": "read"
+    },
+    {
+     "key": "write|verb",
+     "form": "write"
+    },
+    {
+     "key": "want|verb",
+     "form": "want"
+    },
+    {
+     "key": "like|verb",
+     "form": "like"
+    },
+    {
+     "key": "love|verb",
+     "form": "love"
+    },
+    {
+     "key": "need|verb",
+     "form": "need"
+    },
+    {
+     "key": "can|verb",
+     "form": "can"
+    },
+    {
+     "key": "must|verb",
+     "form": "must"
+    },
+    {
+     "key": "work|verb",
+     "form": "work"
+    },
+    {
+     "key": "study|verb",
+     "form": "study"
+    },
+    {
+     "key": "live|verb",
+     "form": "live"
+    },
+    {
+     "key": "sleep|verb",
+     "form": "sleep"
+    },
+    {
+     "key": "wake up|verb",
+     "form": "wake up"
+    },
+    {
+     "key": "buy|verb",
+     "form": "buy"
+    },
+    {
+     "key": "pay|verb",
+     "form": "pay"
+    },
+    {
+     "key": "open|verb",
+     "form": "open"
+    },
+    {
+     "key": "close|verb",
+     "form": "close"
+    },
+    {
+     "key": "start|verb",
+     "form": "start"
+    },
+    {
+     "key": "finish|verb",
+     "form": "finish"
+    },
+    {
+     "key": "wait|verb",
+     "form": "wait"
+    },
+    {
+     "key": "help|verb",
+     "form": "help"
+    },
+    {
+     "key": "find|verb",
+     "form": "find"
+    },
+    {
+     "key": "lose|verb",
+     "form": "lose"
+    },
+    {
+     "key": "bring|verb",
+     "form": "bring"
+    },
+    {
+     "key": "leave|verb",
+     "form": "leave"
+    },
+    {
+     "key": "arrive|verb",
+     "form": "arrive"
+    },
+    {
+     "key": "stay|verb",
+     "form": "stay"
+    },
+    {
+     "key": "walk|verb",
+     "form": "walk"
+    },
+    {
+     "key": "run|verb",
+     "form": "run"
+    },
+    {
+     "key": "sit|verb",
+     "form": "sit"
+    },
+    {
+     "key": "stand|verb",
+     "form": "stand"
+    },
+    {
+     "key": "try|verb",
+     "form": "try"
+    },
+    {
+     "key": "use|verb",
+     "form": "use"
+    },
+    {
+     "key": "call|verb",
+     "form": "call"
+    },
+    {
+     "key": "meet|verb",
+     "form": "meet"
+    },
+    {
+     "key": "feel|verb",
+     "form": "feel"
+    },
+    {
+     "key": "play|verb",
+     "form": "play"
+    },
+    {
+     "key": "get up|verb",
+     "form": "get up"
+    },
+    {
+     "key": "sell|verb",
+     "form": "sell"
+    }
+   ]
+  },
+  {
+   "id": "describing",
+   "note": {
+    "de": "Die meisten dieser Adjektive bilden Gegensatzpaare: big und small, hot und cold, cheap und expensive. Englische Adjektive ändern sich nie nach Geschlecht, Zahl oder Fall: a big house, big houses. Sie stehen vor dem Nomen oder nach be. Tall sagt man bei Menschen, Bäumen und Gebäuden, high bei Bergen und Dingen weit über dem Boden. Light hat zwei Gegenteile: dark (dunkel) und heavy (schwer).",
+    "en": "Most of these adjectives come in opposite pairs: big and small, hot and cold, cheap and expensive. English adjectives never change for gender, number or case: a big house, big houses. They go before the noun or after be. Tall is for people, trees and buildings, high for mountains and things off the ground. Light has two opposites: dark (colour) and heavy (weight).",
+    "hr": "Ovi pridjevi dolaze u parovima suprotnosti: big i small, hot i cold, cheap i expensive. Engleski pridjevi nikad ne mijenjaju nastavak, nema roda ni padeža: a big house, big houses. Stoje ispred imenice ili iza be. Tall se kaže za ljude i zgrade, a high za planine i stvari visoko od tla."
+   },
+   "title": {
+    "de": "Eigenschaften in Gegensatzpaaren",
+    "en": "Describing words in pairs",
+    "hr": "Pridjevi u parovima"
+   },
+   "entries": [
+    {
+     "key": "big|adjective",
+     "form": "big"
+    },
+    {
+     "key": "small|adjective",
+     "form": "small"
+    },
+    {
+     "key": "long|adjective",
+     "form": "long"
+    },
+    {
+     "key": "short|adjective",
+     "form": "short"
+    },
+    {
+     "key": "tall|adjective",
+     "form": "tall"
+    },
+    {
+     "key": "high|adjective",
+     "form": "high"
+    },
+    {
+     "key": "low|adjective",
+     "form": "low"
+    },
+    {
+     "key": "old|adjective",
+     "form": "old"
+    },
+    {
+     "key": "new|adjective",
+     "form": "new"
+    },
+    {
+     "key": "young|adjective",
+     "form": "young"
+    },
+    {
+     "key": "good|adjective",
+     "form": "good"
+    },
+    {
+     "key": "bad|adjective",
+     "form": "bad"
+    },
+    {
+     "key": "hot|adjective",
+     "form": "hot"
+    },
+    {
+     "key": "cold|adjective",
+     "form": "cold"
+    },
+    {
+     "key": "warm|adjective",
+     "form": "warm"
+    },
+    {
+     "key": "cool|adjective",
+     "form": "cool"
+    },
+    {
+     "key": "fast|adjective",
+     "form": "fast"
+    },
+    {
+     "key": "slow|adjective",
+     "form": "slow"
+    },
+    {
+     "key": "easy|adjective",
+     "form": "easy"
+    },
+    {
+     "key": "difficult|adjective",
+     "form": "difficult"
+    },
+    {
+     "key": "cheap|adjective",
+     "form": "cheap"
+    },
+    {
+     "key": "expensive|adjective",
+     "form": "expensive"
+    },
+    {
+     "key": "happy|adjective",
+     "form": "happy"
+    },
+    {
+     "key": "sad|adjective",
+     "form": "sad"
+    },
+    {
+     "key": "full|adjective",
+     "form": "full"
+    },
+    {
+     "key": "empty|adjective",
+     "form": "empty"
+    },
+    {
+     "key": "clean|adjective",
+     "form": "clean"
+    },
+    {
+     "key": "dirty|adjective",
+     "form": "dirty"
+    },
+    {
+     "key": "light|adjective",
+     "form": "light"
+    },
+    {
+     "key": "dark|adjective",
+     "form": "dark"
+    },
+    {
+     "key": "heavy|adjective",
+     "form": "heavy"
+    },
+    {
+     "key": "early|adjective",
+     "form": "early"
+    },
+    {
+     "key": "late|adjective",
+     "form": "late"
+    },
+    {
+     "key": "right|adjective",
+     "form": "right"
+    },
+    {
+     "key": "wrong|adjective",
+     "form": "wrong"
+    },
+    {
+     "key": "near|adjective",
+     "form": "near"
+    },
+    {
+     "key": "far|adjective",
+     "form": "far"
+    },
+    {
+     "key": "beautiful|adjective",
+     "form": "beautiful"
+    },
+    {
+     "key": "ugly|adjective",
+     "form": "ugly"
+    },
+    {
+     "key": "rich|adjective",
+     "form": "rich"
+    },
+    {
+     "key": "poor|adjective",
+     "form": "poor"
+    },
+    {
+     "key": "strong|adjective",
+     "form": "strong"
+    },
+    {
+     "key": "weak|adjective",
+     "form": "weak"
+    },
+    {
+     "key": "quiet|adjective",
+     "form": "quiet"
+    },
+    {
+     "key": "loud|adjective",
+     "form": "loud"
+    },
+    {
+     "key": "nice|adjective",
+     "form": "nice"
+    },
+    {
+     "key": "lovely|adjective",
+     "form": "lovely"
+    },
+    {
+     "key": "tired|adjective",
+     "form": "tired"
+    },
+    {
+     "key": "busy|adjective",
+     "form": "busy"
+    },
+    {
+     "key": "free|adjective",
+     "form": "free"
+    },
+    {
+     "key": "wet|adjective",
+     "form": "wet"
+    },
+    {
+     "key": "dry|adjective",
+     "form": "dry"
+    },
+    {
+     "key": "hard|adjective",
+     "form": "hard"
+    },
+    {
+     "key": "soft|adjective",
+     "form": "soft"
+    },
+    {
+     "key": "thick|adjective",
+     "form": "thick"
+    },
+    {
+     "key": "thin|adjective",
+     "form": "thin"
+    },
+    {
+     "key": "interesting|adjective",
+     "form": "interesting"
+    },
+    {
+     "key": "boring|adjective",
+     "form": "boring"
+    }
+   ]
+  },
+  {
+   "id": "british-american",
+   "note": {
+    "de": "Diese App lehrt britisches Englisch und zeigt amerikanische Wörter mit Kennzeichnung. Diese Paare bedeuten dasselbe: flat und apartment, lift und elevator, holiday und vacation, biscuit und cookie, chips und French fries, lorry und truck, trousers und pants (in Großbritannien sind pants Unterhosen!). Auch die Schreibung unterscheidet sich: colour/color, centre/center, realise/realize (realize ist auch in Großbritannien üblich).",
+    "en": "This app teaches British English and shows American words with a label. The pairs here mean the same: flat and apartment, lift and elevator, holiday and vacation, biscuit and cookie, chips and French fries, lorry and truck, trousers and pants (in Britain pants are underwear!). Spelling differs too: colour and color, centre and center, realise and realize (realize is also used in Britain).",
+    "hr": "Aplikacija uči britanski engleski, a američke riječi prikazuje s oznakom. Parovi ovdje znače isto: flat i apartment, lift i elevator, holiday i vacation, biscuit i cookie, trousers i pants (u Britaniji su pants gaće!). Razlikuje se i pravopis: colour i color, centre i center, realise i realize (realize se rabi i u Britaniji)."
+   },
+   "title": {
+    "de": "Britisches und amerikanisches Englisch",
+    "en": "British and American words",
+    "hr": "Britanske i američke riječi"
+   },
+   "entries": [
+    {
+     "key": "flat|noun",
+     "form": "flat"
+    },
+    {
+     "key": "lift|noun",
+     "form": "lift"
+    },
+    {
+     "key": "queue|noun",
+     "form": "queue"
+    },
+    {
+     "key": "holiday|noun",
+     "form": "holiday"
+    },
+    {
+     "key": "autumn|noun",
+     "form": "autumn"
+    },
+    {
+     "key": "biscuit|noun",
+     "form": "biscuit"
+    },
+    {
+     "key": "sweets|noun",
+     "form": "sweets"
+    },
+    {
+     "key": "pavement|noun",
+     "form": "pavement"
+    },
+    {
+     "key": "petrol|noun",
+     "form": "petrol"
+    },
+    {
+     "key": "motorway|noun",
+     "form": "motorway"
+    },
+    {
+     "key": "underground|noun",
+     "form": "underground"
+    },
+    {
+     "key": "mobile phone|noun",
+     "form": "mobile phone"
+    },
+    {
+     "key": "post|noun",
+     "form": "post"
+    },
+    {
+     "key": "trousers|noun",
+     "form": "trousers"
+    },
+    {
+     "key": "jumper|noun",
+     "form": "jumper"
+    },
+    {
+     "key": "nappy|noun",
+     "form": "nappy"
+    },
+    {
+     "key": "rubbish|noun",
+     "form": "rubbish"
+    },
+    {
+     "key": "bin|noun",
+     "form": "bin"
+    },
+    {
+     "key": "tap|noun",
+     "form": "tap"
+    },
+    {
+     "key": "timetable|noun",
+     "form": "timetable"
+    },
+    {
+     "key": "film|noun",
+     "form": "film"
+    },
+    {
+     "key": "colour|noun",
+     "form": "colour"
+    },
+    {
+     "key": "favourite|adjective",
+     "form": "favourite"
+    },
+    {
+     "key": "centre|noun",
+     "form": "centre"
+    },
+    {
+     "key": "theatre|noun",
+     "form": "theatre"
+    },
+    {
+     "key": "metre|noun",
+     "form": "metre"
+    },
+    {
+     "key": "neighbour|noun",
+     "form": "neighbour"
+    },
+    {
+     "key": "realise|verb",
+     "form": "realise"
+    },
+    {
+     "key": "organise|verb",
+     "form": "organise"
+    },
+    {
+     "key": "truck|noun",
+     "form": "truck"
+    },
+    {
+     "key": "apartment|noun",
+     "form": "apartment"
+    },
+    {
+     "key": "elevator|noun",
+     "form": "elevator"
+    },
+    {
+     "key": "vacation|noun",
+     "form": "vacation"
+    },
+    {
+     "key": "fall|noun",
+     "form": "fall"
+    },
+    {
+     "key": "cookie|noun",
+     "form": "cookie"
+    },
+    {
+     "key": "French fries|noun",
+     "form": "French fries"
+    },
+    {
+     "key": "candy|noun",
+     "form": "candy"
+    },
+    {
+     "key": "sidewalk|noun",
+     "form": "sidewalk"
+    },
+    {
+     "key": "gas|noun",
+     "form": "gas"
+    },
+    {
+     "key": "highway|noun",
+     "form": "highway"
+    },
+    {
+     "key": "subway|noun",
+     "form": "subway"
+    },
+    {
+     "key": "pants|noun",
+     "form": "pants"
+    },
+    {
+     "key": "sweater|noun",
+     "form": "sweater"
+    },
+    {
+     "key": "diaper|noun",
+     "form": "diaper"
+    },
+    {
+     "key": "trash|noun",
+     "form": "trash"
+    },
+    {
+     "key": "faucet|noun",
+     "form": "faucet"
+    },
+    {
+     "key": "movie|noun",
+     "form": "movie"
+    },
+    {
+     "key": "color|noun",
+     "form": "color"
+    },
+    {
+     "key": "center|noun",
+     "form": "center"
+    },
+    {
+     "key": "lorry|noun",
+     "form": "lorry"
+    },
+    {
+     "key": "mail|noun",
+     "form": "mail"
+    },
+    {
+     "key": "cell phone|noun",
+     "form": "cell phone"
+    },
+    {
+     "key": "schedule|noun",
+     "form": "schedule"
+    },
+    {
+     "key": "shop|noun",
+     "form": "shop"
+    },
+    {
+     "key": "store|noun",
+     "form": "store"
+    },
+    {
+     "key": "car park|noun",
+     "form": "car park"
+    },
+    {
+     "key": "parking lot|noun",
+     "form": "parking lot"
+    },
+    {
+     "key": "chip|noun",
+     "form": "chip"
+    },
+    {
+     "key": "football|noun",
+     "form": "football"
+    },
+    {
+     "key": "soccer|noun",
+     "form": "soccer"
+    },
+    {
+     "key": "round trip|noun",
+     "form": "round trip"
+    },
+    {
+     "key": "garbage|noun",
+     "form": "garbage"
+    },
+    {
+     "key": "crisp|noun",
+     "form": "crisp"
+    },
+    {
+     "key": "return ticket|noun",
+     "form": "return ticket"
+    }
+   ]
+  },
+  {
+   "id": "ff-de",
+   "note": {
+    "de": "Diese englischen Wörter sehen deutschen ähnlich, bedeuten aber etwas anderes: become heißt werden (bekommen ist get), gift heißt Geschenk, handy heißt praktisch (das Handy ist a mobile phone), chef ist der Koch (der Chef ist the boss), also heißt auch, eventually schließlich (eventuell ist possibly), actually eigentlich, sensible vernünftig, sympathetic mitfühlend, brave mutig, art Kunst, rent Miete, pregnant schwanger, will werden, who wer und where wo.",
+    "en": "These English words look like German ones but mean something else: become is werden (bekommen is get), gift is ein Geschenk (Gift is poison), handy is praktisch (das Handy is a mobile phone), chef is der Koch (der Chef is the boss), also is auch, eventually is schließlich (eventuell is possibly), actually is eigentlich, sensible is vernünftig, sympathetic is mitfühlend, brave is mutig, art is Kunst, rent is Miete (Rente is a pension), will is werden, who is wer and where is wo.",
+    "hr": "Ove engleske riječi nalikuju njemačkima, ali znače nešto drugo: become je werden (bekommen je get), gift je Geschenk (Gift je otrov), handy je praktisch (das Handy je mobitel), chef je der Koch (der Chef je šef), also je auch, eventually je schließlich (eventuell je možda), actually je eigentlich, sensible je vernünftig, sympathetic je mitfühlend, brave je mutig, art je Kunst, will je werden, who je wer, a where je wo."
+   },
+   "title": {
+    "de": "Falsche Freunde für Deutschsprachige",
+    "en": "False friends for German speakers",
+    "hr": "Lažni prijatelji za govornike njemačkoga"
+   },
+   "entries": [
+    {
+     "key": "become|verb",
+     "form": "become"
+    },
+    {
+     "key": "gift|noun",
+     "form": "gift"
+    },
+    {
+     "key": "handy|adjective",
+     "form": "handy"
+    },
+    {
+     "key": "chef|noun",
+     "form": "chef"
+    },
+    {
+     "key": "also|adverb",
+     "form": "also"
+    },
+    {
+     "key": "eventually|adverb",
+     "form": "eventually"
+    },
+    {
+     "key": "actually|adverb",
+     "form": "actually"
+    },
+    {
+     "key": "sensible|adjective",
+     "form": "sensible"
+    },
+    {
+     "key": "sympathetic|adjective",
+     "form": "sympathetic"
+    },
+    {
+     "key": "brave|adjective",
+     "form": "brave"
+    },
+    {
+     "key": "mist|noun",
+     "form": "mist"
+    },
+    {
+     "key": "rock|noun",
+     "form": "rock"
+    },
+    {
+     "key": "bald|adjective",
+     "form": "bald"
+    },
+    {
+     "key": "art|noun",
+     "form": "art"
+    },
+    {
+     "key": "undertaker|noun",
+     "form": "undertaker"
+    },
+    {
+     "key": "spend|verb",
+     "form": "spend"
+    },
+    {
+     "key": "meaning|noun",
+     "form": "meaning"
+    },
+    {
+     "key": "note|noun",
+     "form": "note"
+    },
+    {
+     "key": "map|noun",
+     "form": "map"
+    },
+    {
+     "key": "fast|adverb",
+     "form": "fast"
+    },
+    {
+     "key": "who|pronoun",
+     "form": "who"
+    },
+    {
+     "key": "where|adverb",
+     "form": "where"
+    },
+    {
+     "key": "will|verb",
+     "form": "will"
+    },
+    {
+     "key": "brand|noun",
+     "form": "brand"
+    },
+    {
+     "key": "dose|noun",
+     "form": "dose"
+    },
+    {
+     "key": "billion|numeral",
+     "form": "billion"
+    },
+    {
+     "key": "gymnasium|noun",
+     "form": "gymnasium"
+    },
+    {
+     "key": "provision|noun",
+     "form": "provision"
+    },
+    {
+     "key": "list|noun",
+     "form": "list"
+    },
+    {
+     "key": "bad|adjective",
+     "form": "bad"
+    },
+    {
+     "key": "kind|noun",
+     "form": "kind"
+    },
+    {
+     "key": "hell|noun",
+     "form": "hell"
+    },
+    {
+     "key": "actual|adjective",
+     "form": "actual"
+    },
+    {
+     "key": "rent|noun",
+     "form": "rent"
+    },
+    {
+     "key": "hose|noun",
+     "form": "hose"
+    },
+    {
+     "key": "ordinary|adjective",
+     "form": "ordinary"
+    },
+    {
+     "key": "pregnant|adjective",
+     "form": "pregnant"
+    },
+    {
+     "key": "caution|noun",
+     "form": "caution"
+    },
+    {
+     "key": "blame|verb",
+     "form": "blame"
+    },
+    {
+     "key": "familiar|adjective",
+     "form": "familiar"
+    },
+    {
+     "key": "fabric|noun",
+     "form": "fabric"
+    },
+    {
+     "key": "prospect|noun",
+     "form": "prospect"
+    },
+    {
+     "key": "smoking|noun",
+     "form": "smoking"
+    },
+    {
+     "key": "brief|adjective",
+     "form": "brief"
+    },
+    {
+     "key": "hut|noun",
+     "form": "hut"
+    },
+    {
+     "key": "taste|noun",
+     "form": "taste"
+    },
+    {
+     "key": "chip|noun",
+     "form": "chip"
+    }
+   ]
+  },
+  {
+   "id": "ff-hr",
+   "note": {
+    "de": "Diese englischen Wörter sehen kroatischen ähnlich, bedeuten aber etwas anderes: actual heißt tatsächlich (kroatisch aktualan ist aktuell), eventually heißt schließlich (eventualno ist eventuell), sympathetic heißt mitfühlend, chef ist der Koch (šef ist der Chef), receipt ist die Quittung (recept ist Rezept), magazine ist eine Zeitschrift (magazin ist ein Lager), billion ist eine Milliarde.",
+    "en": "These English words look like Croatian ones but mean something else: actual is stvaran (aktualan is current), eventually is na kraju (eventualno is possibly), sympathetic is suosjećajan (simpatičan is nice), chef is a cook (šef is the boss), receipt is račun (recept is a recipe or prescription), ambulance is kola hitne pomoći (ambulanta is a GP's surgery), fabric is cloth (fabrika is a factory), novel is roman, lecture is predavanje, dress is haljina (dres is a sports kit), billion is milijarda.",
+    "hr": "Ove engleske riječi nalikuju hrvatskima, ali znače nešto drugo: actual je stvaran (ne aktualan), eventually je na kraju (ne eventualno), sympathetic je suosjećajan (ne simpatičan), chef je kuhar (ne šef), receipt je račun (ne recept), ambulance su kola hitne pomoći (ne ambulanta), fabric je tkanina (ne fabrika), novel je roman, lecture je predavanje, dress je haljina (ne dres), billion je milijarda."
+   },
+   "title": {
+    "de": "Falsche Freunde für Kroatischsprachige",
+    "en": "False friends for Croatian speakers",
+    "hr": "Lažni prijatelji za govornike hrvatskoga"
+   },
+   "entries": [
+    {
+     "key": "actual|adjective",
+     "form": "actual"
+    },
+    {
+     "key": "actually|adverb",
+     "form": "actually"
+    },
+    {
+     "key": "eventually|adverb",
+     "form": "eventually"
+    },
+    {
+     "key": "sympathetic|adjective",
+     "form": "sympathetic"
+    },
+    {
+     "key": "sympathy|noun",
+     "form": "sympathy"
+    },
+    {
+     "key": "sensible|adjective",
+     "form": "sensible"
+    },
+    {
+     "key": "fabric|noun",
+     "form": "fabric"
+    },
+    {
+     "key": "lecture|noun",
+     "form": "lecture"
+    },
+    {
+     "key": "novel|noun",
+     "form": "novel"
+    },
+    {
+     "key": "carton|noun",
+     "form": "carton"
+    },
+    {
+     "key": "chef|noun",
+     "form": "chef"
+    },
+    {
+     "key": "gymnasium|noun",
+     "form": "gymnasium"
+    },
+    {
+     "key": "receipt|noun",
+     "form": "receipt"
+    },
+    {
+     "key": "ordinary|adjective",
+     "form": "ordinary"
+    },
+    {
+     "key": "pathetic|adjective",
+     "form": "pathetic"
+    },
+    {
+     "key": "billion|numeral",
+     "form": "billion"
+    },
+    {
+     "key": "evidence|noun",
+     "form": "evidence"
+    },
+    {
+     "key": "prospect|noun",
+     "form": "prospect"
+    },
+    {
+     "key": "ambulance|noun",
+     "form": "ambulance"
+    },
+    {
+     "key": "smoking|noun",
+     "form": "smoking"
+    },
+    {
+     "key": "trainer|noun",
+     "form": "trainer"
+    },
+    {
+     "key": "caution|noun",
+     "form": "caution"
+    },
+    {
+     "key": "hazard|noun",
+     "form": "hazard"
+    },
+    {
+     "key": "regal|adjective",
+     "form": "regal"
+    },
+    {
+     "key": "dress|noun",
+     "form": "dress"
+    },
+    {
+     "key": "fan|noun",
+     "form": "fan"
+    },
+    {
+     "key": "magazine|noun",
+     "form": "magazine"
+    },
+    {
+     "key": "marmalade|noun",
+     "form": "marmalade"
+    },
+    {
+     "key": "argument|noun",
+     "form": "argument"
+    },
+    {
+     "key": "familiar|adjective",
+     "form": "familiar"
+    },
+    {
+     "key": "criminal|noun",
+     "form": "criminal"
+    },
+    {
+     "key": "term|noun",
+     "form": "term"
+    },
+    {
+     "key": "preservative|noun",
+     "form": "preservative"
+    },
+    {
+     "key": "cabinet|noun",
+     "form": "cabinet"
+    },
+    {
+     "key": "pudding|noun",
+     "form": "pudding"
+    }
+   ]
+  }
+ ]
+}
