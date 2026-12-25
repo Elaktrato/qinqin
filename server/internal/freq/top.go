@@ -3,7 +3,6 @@ package freq
 import (
 	"context"
 	"database/sql"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"slices"
@@ -67,27 +66,26 @@ var untaughtVarieties = []string{"BR", "pre1990", "US"}
 
 const varietyQuery = `SELECT COALESCE(json_extract(attrs, '$.variety'), '') FROM entries WHERE id = ?`
 
-// taughtTwinQuery is the first word entry written as the row's term (and, for a row with a reading, read so) whose
-// variety is taught, by priority, then id.
-const taughtTwinQuery = `
-	SELECT e.id FROM forms f
-	CROSS JOIN entries e ON e.id = f.entry_id
-	WHERE f.text = ? AND f.deleted_at IS NULL
-	  AND e.language = ? AND e.kind = 'word' AND e.deleted_at IS NULL
-	  AND COALESCE(json_extract(e.attrs, '$.variety'), '') NOT IN (SELECT value FROM json_each(?))
-	  AND (? = '' OR EXISTS (SELECT 1 FROM readings r WHERE r.entry_id = e.id AND r.deleted_at IS NULL AND r.value = ?))
-	ORDER BY e.pri DESC, e.id
-	LIMIT 1`
+// twinResolver is a Resolver that can also find a word entry of a taught
+// variety (lexicon.Store.TaughtWordID).
+type twinResolver interface {
+	TaughtWordID(ctx context.Context, language, form, reading string, untaught []string) (int64, error)
+}
 
-// taughtTwin is another word entry of the row that is of a taught variety, 0 when there is none.
-func (s Store) taughtTwin(ctx context.Context, language, term, reading string) (int64, error) {
-	untaught, err := json.Marshal(untaughtVarieties)
-	if err != nil {
-		return 0, err
+// TaughtWordID is the lexicon's TaughtWordID.
+func (r StarterResolver) TaughtWordID(ctx context.Context, language, form, reading string, untaught []string) (int64, error) {
+	return r.Lexicon.TaughtWordID(ctx, language, form, reading, untaught)
+}
+
+// taughtTwin is another word entry of the row that is of a taught variety,
+// 0 when there is none or r cannot tell.
+func taughtTwin(ctx context.Context, r Resolver, language, term, reading string) (int64, error) {
+	tr, ok := r.(twinResolver)
+	if !ok {
+		return 0, nil
 	}
-	var id int64
-	err = s.DB.QueryRowContext(ctx, taughtTwinQuery, term, language, string(untaught), reading, reading).Scan(&id)
-	if errors.Is(err, sql.ErrNoRows) {
+	id, err := tr.TaughtWordID(ctx, language, term, reading, untaughtVarieties)
+	if errors.Is(err, lexicon.ErrNotFound) {
 		return 0, nil
 	}
 	return id, err
@@ -162,7 +160,7 @@ func (s Store) Top(ctx context.Context, r Resolver, pack PackInfo, size int) ([]
 		} else if !ok {
 			// The best entry is of a variety not taught, but another word entry written so may be taught (money:
 			// the US slang adjective sorts before the noun).
-			if id, err = s.taughtTwin(ctx, language, tr.term, tr.reading); err != nil {
+			if id, err = taughtTwin(ctx, r, language, tr.term, tr.reading); err != nil {
 				return nil, fmt.Errorf("top of frequency pack %s: %w", pack.PackID, err)
 			}
 			if id == 0 || taken[id] {

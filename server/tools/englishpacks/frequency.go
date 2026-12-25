@@ -10,6 +10,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"unicode/utf8"
 
 	"qinqin/tools/internal/packkit"
 )
@@ -95,7 +96,7 @@ func freqTargets(lx *lexicon) map[string]*freqForm {
 		return out[k]
 	}
 	headOf := func(l *lemma) string {
-		if l.spelling != "" {
+		if l.variety == "US" && l.spelling != "" { // not story, a word of its own beside storey
 			return l.spelling
 		}
 		return l.word
@@ -126,7 +127,8 @@ func freqTargets(lx *lexicon) map[string]*freqForm {
 		if k == "i" {
 			best = "I"
 		}
-		if l.word == best {
+		// A single letter other than a and I is list noise (l for a misread I, o, c), not the letter's name.
+		if l.word == best && (utf8.RuneCountInString(l.word) > 1 || k == "a" || k == "i") {
 			f := at(l.word)
 			if w := headOf(l); !slices.Contains(f.heads, w) {
 				f.heads = append(f.heads, w)
@@ -143,6 +145,12 @@ func freqTargets(lx *lexicon) map[string]*freqForm {
 			if w := headOf(l); !slices.Contains(f.of, w) {
 				f.of = append(f.of, w)
 			}
+		}
+	}
+	// An initialism does not take an inflected form of another word (MET: met is meet's; CATS).
+	for _, f := range out {
+		if len(f.of) > 0 {
+			f.heads = slices.DeleteFunc(f.heads, func(w string) bool { return caseRank(w) == 2 })
 		}
 	}
 	return out
