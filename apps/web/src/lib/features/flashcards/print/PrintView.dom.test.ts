@@ -56,6 +56,7 @@ describe('the print view', () => {
 	it('opens outside the app, over an inert page, with the word list of the cards', async () => {
 		const view = await open('zh');
 		expect(view.closest('.print-root')?.parentElement).toBe(document.body);
+		expect(document.documentElement.classList.contains('qq-print-sheet')).toBe(true);
 		const table = within(view).getByRole('table');
 		const lines = within(table).getAllByRole('row').slice(1);
 		expect(
@@ -121,6 +122,8 @@ describe('the print view', () => {
 		await fireEvent.click(within(view).getByRole('button', { name: 'Close' }));
 		expect(screen.queryByRole('dialog', { name: 'Print a sheet' })).toBeNull();
 		expect(document.querySelector('.print-root')).toBeNull();
+		// The print rules wait for this class: gone with the view, so other pages print as before.
+		expect(document.documentElement.classList.contains('qq-print-sheet')).toBe(false);
 		cleanup();
 		view = await open('zh');
 		await fireEvent.keyDown(view, { key: 'Escape' });

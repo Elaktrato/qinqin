@@ -162,6 +162,7 @@
 	"practice.exam.print.foot": "Estimated scores from a practice exam, not an official result.",
 	"practice.exam.print.hint": "Print opens your browser's print dialog, where \"Save as PDF\" makes the file.",
 	"practice.exam.print.meta": "Practice exam report · {date}",
+	"practice.exam.print.noPrint": "This version of the app cannot print. Update the app, or print from a browser.",
 	"practice.exam.print.print": "Print",
 	"practice.exam.report.add": "Add {word} as a card",
 	"practice.exam.report.addAll": "Add all as cards",

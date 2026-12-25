@@ -354,7 +354,7 @@
 		"rule": "colour",
 		"file": "lib/features/flashcards/print/PrintView.svelte",
 		"text": "Canvas",
-		"count": 1,
+		"count": 2,
 		"reason": "The printable sheets (@media print only): paper is white with dark text whatever the theme, so the sheet uses the system colours of a light page (GrayText for the guide lines, the earlier strokes and the faint boxes to trace)."
 	},
 	{

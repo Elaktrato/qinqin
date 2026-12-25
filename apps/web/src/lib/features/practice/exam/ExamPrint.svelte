@@ -18,20 +18,23 @@
 		lang,
 		installed
 	}: { record: ExamRecord; lang: string; installed: ReadonlyMap<string, ExamQuestion> } = $props();
+
+	let cannotPrint = $state(false);
+
+	async function print(): Promise<void> {
+		cannotPrint = !(await printPage(`${APP_NAME} – ${t('practice.exam.report.title')}`));
+	}
 </script>
 
 <div class="tools no-print">
 	<p>{t('practice.exam.print.hint')}</p>
 	<div class="buttons">
-		<Button
-			variant="primary"
-			icon="download"
-			onclick={() => void printPage(`${APP_NAME} – ${t('practice.exam.report.title')}`)}
-		>
+		<Button variant="primary" icon="download" onclick={() => void print()}>
 			{t('practice.exam.print.print')}
 		</Button>
 		<Button href={practiceHref({ view: 'examReport', id: record.id })}>{t('practice.exam.print.close')}</Button>
 	</div>
+	{#if cannotPrint}<p class="problem" role="alert">{t('practice.exam.print.noPrint')}</p>{/if}
 </div>
 
 <div class="exam-print-sheet">
@@ -56,6 +59,10 @@
 	}
 	.tools p {
 		margin: 0;
+	}
+	.problem {
+		color: var(--readable-bad);
+		font-weight: var(--weight-strong);
 	}
 	.buttons {
 		display: flex;
@@ -105,7 +112,8 @@
 		}
 	}
 	@media print {
-		:global(body *) {
+		/* Not while a printable sheet's print view is open (it prints alone, flashcards/print). */
+		:global(html:not(.qq-print-sheet) body *) {
 			visibility: hidden;
 		}
 		.exam-print-sheet,

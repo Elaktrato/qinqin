@@ -153,6 +153,7 @@
 	"practice.exam.print.foot": "Puntuaciones estimadas de un examen de práctica, no un resultado oficial.",
 	"practice.exam.print.hint": "Imprimir abre el diálogo de impresión del navegador, donde «Guardar como PDF» crea el archivo.",
 	"practice.exam.print.meta": "Informe de examen de práctica · {date}",
+	"practice.exam.print.noPrint": "Esta versión de la app no puede imprimir. Actualiza la app o imprime desde un navegador.",
 	"practice.exam.print.print": "Imprimir",
 	"practice.exam.report.add": "Añadir {word} como tarjeta",
 	"practice.exam.report.addAll": "Añadir todas como tarjetas",

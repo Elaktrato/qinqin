@@ -423,7 +423,7 @@
 	"flashcards.print.rows": "1字あたりの練習行",
 	"flashcards.print.strokes": "{count, plural, other {#画}}",
 	"flashcards.print.title": "シートを印刷",
-	"flashcards.print.trace": "なぞり書きのマス",
+	"flashcards.print.trace": "なぞり書きのマス数",
 	"flashcards.print.truncated": "{count, plural, other {シートには最初の#字が入ります。}}",
 	"flashcards.print.words": "単語リスト",
 	"flashcards.print.wordsHead": "{count, plural, other {#語}}",

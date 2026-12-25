@@ -426,7 +426,7 @@
 	"flashcards.print.trace": "따라 쓰는 흐린 칸",
 	"flashcards.print.truncated": "{count, plural, other {연습지에는 처음 #자만 들어갑니다.}}",
 	"flashcards.print.words": "단어 목록",
-	"flashcards.print.wordsHead": "{count, plural, other {#개 단어}}",
+	"flashcards.print.wordsHead": "{count, plural, other {단어 #개}}",
 	"flashcards.print.writing": "쓰기 연습지",
 	"flashcards.publish.audience": "공개 범위",
 	"flashcards.publish.author": "표시할 작성자 이름",

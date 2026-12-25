@@ -34,6 +34,8 @@
 	const session = useSession();
 	let format = $state<ExportFormat | 'print'>('csv');
 	let printing = $state(false);
+	// The button that opened the export (focused as the sheet mounts): the print view gives focus back to it.
+	const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
 	let scheduling = $state(false);
 	let busy = $state(false);
 	let error = $state('');
@@ -69,6 +71,7 @@
 	<PrintPortal
 		{rows}
 		{language}
+		returnFocus={opener}
 		onclose={() => {
 			printing = false;
 			open = false;

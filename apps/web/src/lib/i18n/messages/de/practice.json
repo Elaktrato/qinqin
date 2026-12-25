@@ -162,6 +162,7 @@
 	"practice.exam.print.foot": "Geschätzte Punkte aus einer Übungsprüfung, kein offizielles Ergebnis.",
 	"practice.exam.print.hint": "Drucken öffnet den Druckdialog deines Browsers, wo „Als PDF speichern“ die Datei erstellt.",
 	"practice.exam.print.meta": "Bericht einer Übungsprüfung · {date}",
+	"practice.exam.print.noPrint": "Diese App-Version kann nicht drucken. Aktualisiere die App oder drucke aus einem Browser.",
 	"practice.exam.print.print": "Drucken",
 	"practice.exam.report.add": "{word} als Karte hinzufügen",
 	"practice.exam.report.addAll": "Alle als Karten hinzufügen",

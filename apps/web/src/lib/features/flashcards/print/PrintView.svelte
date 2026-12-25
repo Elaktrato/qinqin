@@ -280,13 +280,17 @@
 			padding: var(--space-3);
 		}
 	}
-	@page {
-		size: A4;
-		margin: 15mm;
-	}
 	@media print {
-		:global(body > :not(.print-root)) {
+		/* Only while the view is open (PrintPortal sets the class): the stylesheet stays loaded after it closes. */
+		/* #qq-root by name too: its own display: contents (app.css) is an id rule, which would win. */
+		:global(html.qq-print-sheet #qq-root),
+		:global(html.qq-print-sheet body > :not(.print-root)) {
 			display: none;
+		}
+		:global(html.qq-print-sheet),
+		:global(html.qq-print-sheet body) {
+			background: Canvas;
+			color-scheme: light;
 		}
 		.print-view {
 			position: static;
