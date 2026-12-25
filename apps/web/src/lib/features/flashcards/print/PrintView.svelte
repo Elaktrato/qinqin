@@ -16,6 +16,10 @@
 	import { registerDismissable } from '#lib/ui/dismissStack.ts';
 	import { inertAround, wrapTab } from '#lib/ui/modal.ts';
 	import type { BrowseRow } from '../browse/browseRows';
+	import { api } from '#lib/api/client.ts';
+	import { getStrokePacks } from '#lib/api/packages.ts';
+	import type { Dictionary } from '#lib/api/types.ts';
+	import { dictionaryCredits, strokeCredits, type Credits } from './sheetCredits';
 	import { loadSheetStrokes } from './sheetStrokes';
 	import type { CharStrokes } from '#lib/writing/strokes.ts';
 	import {
@@ -54,6 +58,25 @@
 	let strokes = $state<ReadonlyMap<string, CharStrokes | null>>(new Map());
 	let loading = $state(false);
 	let started = false;
+	// The credits of the sheet's sources; null until known (or when the server could not say: a general line).
+	let wordCredits = $state<Credits | null>(null);
+	let writingCredits = $state<Credits | null>(null);
+	const creditLine = $derived.by(() => {
+		const c = kind === 'words' ? wordCredits : writingCredits;
+		if (c === null || c.sources.length === 0) {
+			const general =
+				kind === 'words'
+					? t('flashcards.print.creditsWordsGeneral')
+					: t('flashcards.print.creditsWritingGeneral');
+			return c?.local ? `${general} ${t('flashcards.print.creditsLocal')}` : general;
+		}
+		const sources = c.sources.join(' · ');
+		const line =
+			kind === 'words'
+				? t('flashcards.print.creditsWords', { sources })
+				: t('flashcards.print.creditsWriting', { sources });
+		return c.local ? `${line} ${t('flashcards.print.creditsLocal')}` : line;
+	});
 	// Set when the view goes: the stroke loader stops asking for the rest.
 	let closed = false;
 	// Only the writing sheet waits for the stroke data.
@@ -102,6 +125,19 @@
 	}
 
 	onMount(() => {
+		void api<Dictionary[], 'GET /api/dictionaries'>('/api/dictionaries').then(
+			(list) => {
+				if (!closed) wordCredits = dictionaryCredits(list, language);
+			},
+			() => undefined
+		);
+		if (writingFits)
+			void getStrokePacks().then(
+				(list) => {
+					if (!closed) writingCredits = strokeCredits(list, language);
+				},
+				() => undefined
+			);
 		if (root === undefined) return;
 		const undoInert = inertAround(root);
 		const unregister = registerDismissable(onclose);
@@ -208,7 +244,7 @@
 		{/if}
 		{#if count > 0}
 			<p class="credits">
-				{kind === 'words' ? t('flashcards.print.creditsWords') : t('flashcards.print.creditsWriting')}
+				{creditLine}
 			</p>
 		{/if}
 	</div>

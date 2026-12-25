@@ -25,6 +25,25 @@ const strokeData = {
 	])
 };
 
+const cedict = {
+	id: 1,
+	name: 'CC-CEDICT',
+	version: '1',
+	license: 'CC BY-SA 4.0',
+	attribution: 'MDBG',
+	packId: 'cedict',
+	language: 'zh'
+};
+const strokePack = {
+	packId: 'hw',
+	name: 'Hanzi Writer data',
+	version: '1',
+	languages: ['zh', 'ja'],
+	license: 'Arphic Public License',
+	attribution: 'Make Me a Hanzi',
+	notice: ''
+};
+
 async function open(language: string) {
 	ctx = testContext();
 	const ws = { id: 1, language, name: language, settings: {}, updatedAt: 't' } as Workspace;
@@ -40,11 +59,14 @@ async function open(language: string) {
 
 beforeEach(() => {
 	// 大 has stroke data; 学 and 生 have none.
-	vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) =>
-		String(input).startsWith('/hanzi/U5927.json')
-			? new Response(JSON.stringify(strokeData), { status: 200 })
-			: new Response('', { status: 404 })
-	);
+	vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+		const url = String(input);
+		if (url.startsWith('/hanzi/U5927.json')) return new Response(JSON.stringify(strokeData), { status: 200 });
+		if (url.startsWith('/api/dictionaries'))
+			return Response.json([cedict, { ...cedict, id: 2, name: 'Mine', local: true }]);
+		if (url.startsWith('/api/stroke-packs')) return Response.json([strokePack]);
+		return new Response('', { status: 404 });
+	});
 });
 afterEach(() => {
 	cleanup();
@@ -74,7 +96,12 @@ describe('the print view', () => {
 		expect(others.every((el) => el.hasAttribute('inert') || el.tagName === 'SCRIPT')).toBe(true);
 		expect(within(view).getByText('Word list · 2 words')).toBeTruthy();
 		// The credits the meanings' licences ask for travel with the sheet.
-		expect(within(view).getByText(/CC-CEDICT and JMdict: CC BY-SA/)).toBeTruthy();
+		// The server's dictionaries of the language by name; the user's own one only as a mention.
+		await waitFor(() =>
+			expect(within(view).getByText(/^Meanings: CC-CEDICT \(CC BY-SA 4\.0; MDBG\)\. Keep this note/)).toBeTruthy()
+		);
+		expect(within(view).getByText(/may be on it too/)).toBeTruthy();
+		expect(within(view).queryByText(/Mine/)).toBeNull();
 	});
 
 	it('leaves the meanings or the words blank for a test on paper', async () => {
@@ -93,7 +120,11 @@ describe('the print view', () => {
 		const view = await open('zh');
 		await fireEvent.click(within(view).getByRole('tab', { name: 'Writing sheet' }));
 		expect(within(view).getByText('Writing sheet · 3 characters')).toBeTruthy();
-		expect(within(view).getByText(/KanjiVG/)).toBeTruthy();
+		await waitFor(() =>
+			expect(
+				within(view).getByText(/^Stroke order: Hanzi Writer data \(Arphic Public License; Make Me a Hanzi\)/)
+			).toBeTruthy()
+		);
 		await waitFor(() => expect(within(view).getByText('3 strokes')).toBeTruthy());
 		const big = within(view).getByRole('region', { name: '大' });
 		// The model, then one box per stroke, then a row of 12 practice boxes.
