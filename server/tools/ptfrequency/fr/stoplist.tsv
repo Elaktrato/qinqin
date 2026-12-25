@@ -114,3 +114,14 @@ voyez-vous	an inverted phrase entry (voyez + vous): voyez counts for voir and vo
 jenny	a name (Jenny)
 louise	a name (Louise); louise, a fart, is rare
 list:failli	failli is faillir's participle (j'ai failli), not failli, bankrupt; counted for faillir it would make faillir established for faut, falloir's form
+list:p	a letter (p. for page); fr-words' only form p is a phrase entry's plural marker (espèces sonnantes et trébuchantes)
+q	a letter; q, the abbreviation of quintal, is rare
+relecture	subtitle credit lines (relecture: a name)
+mac	a name in subtitles (Mac); mac, the slang pimp, is rarer
+black	English; black, a Black person, is rarer in subtitles
+girl	English
+boy	English; boy, a colonial servant, is historical
+robin	a name (Robin); robin, a sheep or a lawyer, is archaic
+charlotte	a name (Charlotte); charlotte, the dessert, is rarer
+roy	a name (Roy); roy, roi's old spelling, is archaic
+noël|noun	noël, a carol, is rare: the listed noël is Christmas (spellings.tsv), whose row is Noël

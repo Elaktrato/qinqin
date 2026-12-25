@@ -773,7 +773,7 @@ passer	A2	verbs
 laisser	A2	verbs
 essayer	A2	verbs
 réussir	A2	verbs
-se souvenir	A2	verbs
+se souvenir	A2	travel
 souvenir	A2	verbs
 rappeler	A2	verbs
 oublier	A2	verbs
@@ -1578,7 +1578,6 @@ foutu	-	vulgar
 connerie	-	vulgar
 présente	-	verb form; présenter is the card
 cassé	-	participle; casser is the card
-dater	-	rare verb; its count is date
 chère	-	feminine form; cher is the card
 henry	-	a name in subtitles
 blanche	-	feminine form; blanc is the card
@@ -1894,3 +1893,15 @@ une	-	feminine form; un is the card (the noun une, a newspaper's front page, is 
 les	-	plural form; le is the card
 directrice	-	the entry's sense is geometry (directrix); directeur is the card
 fiancée	-	the entry's sense is a moth (large yellow underwing); fiancé is the card
+let	-	English (let's); the tennis let is rare
+life	-	English
+gray	-	a name in subtitles (Gray); the unit is rare
+hart	-	a name in subtitles (Hart); the hangman's rope is archaic
+yang	-	a name in subtitles (Yang)
+cam	-	a name in subtitles (Cam); the clipping of caméra is rare
+mi	-	the note mi; its count is names and mi- compounds
+brésil	-	the country written in lower case; brésil, the wood, is rare
+klingon	-	a name (Star Trek)
+superman	-	a name (Superman)
+dit	-	the medieval tale is rare; its count is dire's forms
+pétasse	-	vulgar, an insult
