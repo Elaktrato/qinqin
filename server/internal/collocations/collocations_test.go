@@ -30,7 +30,9 @@ func readFixture(t *testing.T, name string, v any) {
 	}
 }
 
-func asRow(r collocations.Row) [5]string { return [5]string{r.Word, r.Phrase, r.Partner, r.Reading, r.Meaning} }
+func asRow(r collocations.Row) [5]string {
+	return [5]string{r.Word, r.Phrase, r.Partner, r.Reading, r.Meaning}
+}
 
 // docs/contracts/collocations/pack.json
 func TestParseRowsFollowsTheContract(t *testing.T) {

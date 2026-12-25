@@ -10,6 +10,7 @@ import { articlesDrill } from './articles/articlesDrill';
 import { aspectPairsDrill } from './aspectPairs/aspectPairsDrill';
 import { caseEndingsDrill } from './caseEndings/caseEndingsDrill';
 import { classifiersDrill } from './classifiers/classifiersDrill';
+import { collocationsDrill } from './collocations/collocationsDrill';
 import { gendersDrill } from './genders/gendersDrill';
 import { pluralsDrill } from './plurals/pluralsDrill';
 import { verbFormsDrill } from './verbForms/verbFormsDrill';
@@ -51,7 +52,8 @@ export const DRILLS: readonly DrillDef[] = Object.freeze<DrillDef[]>([
 	classifiersDrill, // a Malay noun's counting word (orang, ekor, buah …)
 	particlesDrill, // a Korean noun's subject, topic or object particle in a short frame (#209)
 	politeFormsDrill, // a Korean verb's polite present or past (#209)
-	numberReadingsDrill // a Korean number with its counter, native or Sino-Korean (#209)
+	numberReadingsDrill, // a Korean number with its counter, native or Sino-Korean (#209)
+	collocationsDrill // the partner of a word in a typical phrase (the languages with a collocation pack)
 ]);
 
 /** devDrills: the harness drills this device's developer flag names. */

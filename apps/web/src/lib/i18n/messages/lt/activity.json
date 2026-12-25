@@ -11,6 +11,8 @@
 	"activity.source.drill.caseEndings.label": "Linksnių galūnės",
 	"activity.source.drill.classifiers.count": "{count, plural, one {{n} skaitvardinio žodelio atsakymas} few {{n} skaitvardinio žodelio atsakymai} many {{n} skaitvardinio žodelio atsakymo} other {{n} skaitvardinio žodelio atsakymų}}",
 	"activity.source.drill.classifiers.label": "Skaitvardiniai žodeliai",
+	"activity.source.drill.collocations.count": "{count, plural, one {{n} junginių atsakymas} few {{n} junginių atsakymai} many {{n} junginių atsakymo} other {{n} junginių atsakymų}}",
+	"activity.source.drill.collocations.label": "Kartu vartojami žodžiai",
 	"activity.source.drill.conjugation.count": "{count, plural, one {{n} asmenavimo atsakymas} few {{n} asmenavimo atsakymai} many {{n} asmenavimo atsakymo} other {{n} asmenavimo atsakymų}}",
 	"activity.source.drill.conjugation.label": "Asmenavimo pratimas",
 	"activity.source.drill.counterReadings.count": "{count, plural, one {{n} skaitiklio skaitymo atsakymas} few {{n} skaitiklio skaitymo atsakymai} many {{n} skaitiklio skaitymo atsakymo} other {{n} skaitiklio skaitymo atsakymų}}",

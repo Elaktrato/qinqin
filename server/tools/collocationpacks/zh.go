@@ -132,6 +132,8 @@ func zhRow(head, text, roman, meaning string) (collocations.Row, string) {
 		return collocations.Row{}, "one word (a compound or an idiom)"
 	case len(strings.Fields(roman)) > 2:
 		return collocations.Row{}, "more than two words"
+	case unicode.IsUpper([]rune(roman)[0]):
+		return collocations.Row{}, "a name (capitalised pinyin)"
 	}
 	var partner string
 	switch {

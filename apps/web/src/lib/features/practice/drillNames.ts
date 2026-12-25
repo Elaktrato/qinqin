@@ -27,5 +27,6 @@ export const DRILL_NAMES: Readonly<Record<string, MessageKey>> = Object.freeze({
 	classifiers: 'practice.classifiers.title',
 	particles: 'practice.particles.title',
 	'polite-forms': 'practice.politeForms.title',
-	'number-readings': 'practice.numberReadings.title'
+	'number-readings': 'practice.numberReadings.title',
+	collocations: 'practice.collocations.title'
 });

@@ -11,6 +11,8 @@
 	"activity.source.drill.caseEndings.label": "Akhiran kes",
 	"activity.source.drill.classifiers.count": "{count, plural, other {{n} jawapan penjodoh bilangan}}",
 	"activity.source.drill.classifiers.label": "Penjodoh bilangan",
+	"activity.source.drill.collocations.count": "{count, plural, other {{n} jawapan kolokasi}}",
+	"activity.source.drill.collocations.label": "Perkataan yang sering bergandingan",
 	"activity.source.drill.conjugation.count": "{count, plural, other {{n} jawapan konjugasi}}",
 	"activity.source.drill.conjugation.label": "Latih tubi konjugasi",
 	"activity.source.drill.counterReadings.count": "{count, plural, other {{n} jawapan bacaan penjodoh bilangan}}",

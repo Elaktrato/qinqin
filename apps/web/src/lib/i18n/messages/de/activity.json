@@ -11,6 +11,8 @@
 	"activity.source.drill.caseEndings.label": "Kasusendungen",
 	"activity.source.drill.classifiers.count": "{count, plural, one {{n} Zählwort-Antwort} other {{n} Zählwort-Antworten}}",
 	"activity.source.drill.classifiers.label": "Zählwörter",
+	"activity.source.drill.collocations.count": "{count, plural, one {{n} Antwort zu Wortverbindungen} other {{n} Antworten zu Wortverbindungen}}",
+	"activity.source.drill.collocations.label": "Wortverbindungen",
 	"activity.source.drill.conjugation.count": "{count, plural, one {{n} Konjugationsantwort} other {{n} Konjugationsantworten}}",
 	"activity.source.drill.conjugation.label": "Konjugationsübung",
 	"activity.source.drill.counterReadings.count": "{count, plural, one {{n} Antwort zu Zählwort-Lesungen} other {{n} Antworten zu Zählwort-Lesungen}}",

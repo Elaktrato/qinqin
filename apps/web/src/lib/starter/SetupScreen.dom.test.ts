@@ -301,7 +301,8 @@ describe('Setup', () => {
 			'look-alikes': false,
 			translation: true,
 			'sentence-dictation': false,
-			'hear-tones': false
+			'hear-tones': false,
+			collocations: true
 		});
 	});
 

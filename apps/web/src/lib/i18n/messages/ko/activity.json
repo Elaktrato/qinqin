@@ -11,6 +11,8 @@
 	"activity.source.drill.caseEndings.label": "격어미",
 	"activity.source.drill.classifiers.count": "{count, plural, other {단위 명사 답변 {n}개}}",
 	"activity.source.drill.classifiers.label": "단위 명사",
+	"activity.source.drill.collocations.count": "{count, plural, other {연어 답변 {n}개}}",
+	"activity.source.drill.collocations.label": "함께 쓰는 단어",
 	"activity.source.drill.conjugation.count": "{count, plural, other {활용 답변 {n}개}}",
 	"activity.source.drill.conjugation.label": "활용 연습 문제",
 	"activity.source.drill.counterReadings.count": "{count, plural, other {조수사 읽기 답변 {n}개}}",

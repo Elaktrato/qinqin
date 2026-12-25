@@ -67,7 +67,7 @@ jobs:
           # A sample of each pack in the log too (some sandboxes can read job logs but not artifacts).
           for code in zh ja de; do
             echo "--- $code-collocations sample begin ---"
-            awk 'NR % 40 == 2' "$RUNNER_TEMP/packs/$code-collocations/collocations.tsv" | head -n 400
+            awk 'NR % 40 == 2 && n++ < 400' "$RUNNER_TEMP/packs/$code-collocations/collocations.tsv"
             echo "--- $code-collocations sample end ---"
           done
       # The zips a data release serves and the lines that pin them in plugins/data/remote-packs.tsv.

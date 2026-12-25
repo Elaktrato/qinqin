@@ -45,7 +45,8 @@ export const DRILL_IDS: readonly string[] = Object.freeze<string[]>([
 	'classifiers', // a Malay noun's counting word (orang, ekor, buah …)
 	'particles', // a Korean noun's subject, topic or object particle in a short frame (#209)
 	'polite-forms', // a Korean verb's polite present or past (#209)
-	'number-readings' // a Korean number with its counter, native or Sino-Korean (#209)
+	'number-readings', // a Korean number with its counter, native or Sino-Korean (#209)
+	'collocations' // the partner of a word in a typical phrase (eine Entscheidung ___, ___电话)
 ]);
 
 export const MAX_DRILL_ID_LENGTH = 32;

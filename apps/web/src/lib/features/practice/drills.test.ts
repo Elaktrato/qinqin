@@ -77,7 +77,8 @@ describe('the drill registry', () => {
 			'translation',
 			'sentence-dictation',
 			'sound-pairs',
-			'articles'
+			'articles',
+			'collocations'
 		]);
 		expect(availableDrillIds('de-AT', null)).toContain('sentence-dictation');
 		expect(availableDrillIds('fr', null)).toEqual([]);

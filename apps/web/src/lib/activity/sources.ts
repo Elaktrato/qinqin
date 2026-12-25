@@ -73,6 +73,10 @@ export const DRILL_WORDS: Readonly<Record<string, { label: MessageKey; count: Me
 	'number-readings': {
 		label: 'activity.source.drill.numberReadings.label',
 		count: 'activity.source.drill.numberReadings.count'
+	},
+	collocations: {
+		label: 'activity.source.drill.collocations.label',
+		count: 'activity.source.drill.collocations.count'
 	}
 };
 

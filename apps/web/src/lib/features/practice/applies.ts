@@ -19,6 +19,9 @@ const translated = (language: string) => profileOf(language).translation;
 /** The primary languages with sound-pair data (the files in soundPairs/). */
 export const SOUND_PAIR_LANGUAGES: readonly string[] = ['de', 'es', 'ja', 'ko', 'pt', 'ru'];
 
+/** The primary languages with a bundled collocation pack (server/tools/collocationpacks). */
+export const COLLOCATION_LANGUAGES: readonly string[] = ['de', 'ja', 'zh'];
+
 /** The sample drill's id: the test harness, offered only behind the developer flag (drills.ts). */
 export const SAMPLE_DRILL = 'sample';
 
@@ -59,6 +62,8 @@ export const DRILL_LANGUAGES: Readonly<Record<string, (language: string) => bool
 	particles: (language: string) => profileOf(language).grammarDrills.includes('particles'),
 	'polite-forms': (language: string) => profileOf(language).grammarDrills.includes('polite-forms'),
 	'number-readings': (language: string) => profileOf(language).grammarDrills.includes('number-readings'),
+	// The languages with a bundled collocation pack (zh-, ja-, de-collocations; docs/contracts/collocations/).
+	collocations: (language: string) => COLLOCATION_LANGUAGES.includes(primaryLanguage(language)),
 	[SAMPLE_DRILL]: () => true
 });
 

@@ -74,8 +74,8 @@ func TestChineseFromWiktionaryExamples(t *testing.T) {
 	got, report := build(t, "zh", "testdata/kaikki-chinese-sample.jsonl")
 	mustHave(t, got,
 		[]string{"问题|解决问题|解决", "问题|提出问题|提出", "电话|接通电话|接通", "打|打蚊子|蚊子", "决定|决定因素|因素"},
-		[]string{"問題|解決問題|解決", "打|打开|开", "打|打一人物|一人物", "吃|吃苦|苦"})
-	for _, s := range []string{"a dialect example", "more than two words", "one word (a compound or an idiom)", "first unreadable lines"} {
+		[]string{"問題|解決問題|解決", "打|打开|开", "打|打一人物|一人物", "吃|吃苦|苦", "阳|石阳|石"})
+	for _, s := range []string{"a dialect example", "more than two words", "one word (a compound or an idiom)", "a name (capitalised pinyin)", "first unreadable lines"} {
 		if !strings.Contains(report, s) {
 			t.Errorf("report lacks %q:\n%s", s, report)
 		}
