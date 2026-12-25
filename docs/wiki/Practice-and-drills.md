@@ -5,7 +5,7 @@ flashcards. The drills of v0.9.0 are the conjugation trainer (Japanese verbs and
 and counters, tone pairs (Mandarin) and look-alike characters. Practice shows in the navigation once a drill applies
 to your workspace's language (today: Chinese, with tone pairs, hear the tones, measure words and look-alike characters,
 Japanese, with conjugation, counters, counter readings, hear the pitch and look-alike characters, German, with
-[der, die or das](#der-die-or-das-german), [conjugation](#conjugation-in-german-spanish-portuguese-russian-and-lithuanian) and translation, Russian, with
+[der, die or das](#der-die-or-das-german), [cases, plurals, adjective endings, separable verbs and word order](#german-grammar-drills), [conjugation](#conjugation-in-german-spanish-portuguese-russian-and-lithuanian) and translation, Russian, with
 [noun gender, aspect pairs and case endings](#russian-grammar-drills), conjugation and translation, Portuguese, with [noun gender, plurals and verb forms](#portuguese-grammar-drills), conjugation and translation, Spanish, with
 [noun gender, plurals and verb forms](#spanish-grammar-drills), conjugation and translation, Lithuanian with conjugation and translation, Malay, with [verb prefixes and counting words](#malay-grammar-drills) and translation, Korean, with [particles, polite forms and numbers](#korean-drills), [conjugation](#conjugation-in-korean) and translation, and Chinese, Japanese, German, Spanish, Korean, Russian, Portuguese, Lithuanian and Malay
 with [sentence dictation](#sentence-dictation), and Korean, German, Russian, Spanish, Portuguese and Japanese with
@@ -296,6 +296,39 @@ names an article (the German dictionary's "das Haus, die Häuser" line). Each no
 - After you answer, the dictionary line with the article and the plural is shown. A right answer is Good, a wrong one
   Again, and the noun goes into the [mistake notebook](Mistake-notebook).
 - With [gender colours](Settings-tour#reading-aids) on, the answer shows the noun in its gender's colour.
+
+## German grammar drills
+
+Five drills for a German workspace. **Cases** and **Plurals** use the nouns of your cards; **Adjective endings**,
+**Separable verbs** and **Word order** use sentences written for the app, so they work from your first day. Each
+question is an item with its own schedule; a right answer is Good, a wrong one Again, and missed items go into the
+[mistake notebook](Mistake-notebook).
+
+- **Cases** puts a noun you study in a short sentence with a gap for its article (Es geht um ___ Hund., Was ist mit
+  ___ Hund los?, Ich bin wegen ___ Hundes hier.) and offers **der, die, das, den, dem** and **des**. The noun and its
+  article (der Hund) are shown above. Each noun has up to four items: the accusative, the dative and the genitive in
+  the singular and the dative plural (den Hunden). The genitive, and the singular of nouns like *der Junge* (den
+  Jungen) whose singular may change, are asked only where the dictionary has the noun's whole table (the German
+  dictionary with Croatian meanings). Months and a few other nouns that make odd sentences are left out, and mass
+  nouns (Reis, Milch) are never asked in the plural. After the answer the case is named.
+- **Plurals** asks the plural of a German noun you study (der Hund → die ___) among three or four forms. The wrong ones are what
+  the other German plural patterns would make (Hünde, Hunden, Hünder): -e, -er, -en, -s, an umlaut or no change.
+- **Adjective endings** asks an adjective's form before a noun (Was ist mit einem ___ Freund?, gut) among -e, -en,
+  -er, -es and -em. It covers der, ein (meine in the plural) and no article, the nominative, accusative and dative,
+  every gender and the plural: 36 items, each with a few phrases in turn.
+- **Separable verbs** shows a verb with its meaning (anrufen, to call) and three sentences: one right, two with the
+  usual mistakes (Ich anrufe dich morgen., Ich rufe an dich morgen.). Each verb is asked in the present, after
+  *dass* and in the perfect (angerufen, not geanrufen). A few inseparable verbs (verstehen, besuchen, vergessen …)
+  are asked the same way, so you learn which never split. The verbs you study come first.
+- **Word order** shows a sentence's translation and its blocks shuffled; you tap them into order. It covers the verb
+  in second place, questions, modal verbs, separable verbs, the perfect, *deshalb* and *trotzdem*, *weil*, *dass*
+  and *ob*, a clause before the main clause, *zu* and relative clauses, from A1 to B1. Commas are added for you.
+  Where German allows a second order (Ich glaube nicht, dass er heute kommt.) it counts too. After the answer the
+  rule is shown.
+
+Meanings and translations are in Croatian when the app is in Croatian, else in English. The sentences are in
+`apps/web/src/lib/features/practice/grammarData/de.json` (CC BY-SA 4.0), reviewed by agents acting as native
+teachers (`REVIEW-de.md` beside it), not yet by a person.
 
 ## Russian grammar drills
 

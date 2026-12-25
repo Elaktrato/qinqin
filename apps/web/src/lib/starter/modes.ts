@@ -64,7 +64,11 @@ export const GOAL_MODES: Readonly<Record<Goal, readonly string[]>> = Object.free
 		'drill:verb-forms',
 		'drill:affixes',
 		'drill:particles',
-		'drill:polite-forms'
+		'drill:polite-forms',
+		'drill:cases',
+		'drill:adjective-endings',
+		'drill:separable-verbs',
+		'drill:word-order'
 	],
 	// Listen and speak: cards by ear and out loud, the tone and pitch drills, dictation, talking with the AI partner.
 	listening: [
