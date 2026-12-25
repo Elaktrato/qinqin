@@ -17,12 +17,17 @@
 // otherwise have fewer than three choices (Spanish teachers' round 1). A noun whose plural is one of them anyway
 // (ciudad, ciudades; tren, trenes) gives too few choices and is not asked. A feminine noun that takes el (el hambre)
 // is not asked.
+//
+// Italian (Italian plan I6) asks the nouns of itPluralCandidates (amici, amiche, camicie, negozi, problemi, città,
+// film, uomini) with their articles by their first sound (l'amico, gli amici; lo zio, gli zii; il problema, i
+// problemi).
 
 import type { EntryBaseRow } from '#lib/api/types.ts';
 import { wordGrammarOf } from '#lib/entry/wordGrammar.ts';
 import { stableOrder } from '../grammarData/drillData';
 import {
 	drillGloss,
+	romanceArticle,
 	romanceKey,
 	romanceSkipped,
 	takesMasculineArticle,
@@ -121,9 +126,61 @@ export function esPluralCandidates(word: string): Candidates | null {
 	return { errors: [`${w}es`, `${plain}es`], fillers: [`${w}s`] };
 }
 
+const IT_ACCENTED = /[àèéìíòóùú]$/u;
+/** A last letter that is not a vowel, for a word already known to be letters only. */
+const IT_CONSONANT = /[^aeiouàèéìíòóùú]$/u;
+const IT_PLAIN: Record<string, string> = { à: 'a', è: 'e', é: 'e', ì: 'i', í: 'i', ò: 'o', ó: 'o', ù: 'u', ú: 'u' };
+
+/**
+ * itPluralCandidates: the plurals a learner may make of an Italian noun whose plural is not just -o to -i or -a to -e
+ * (Italian plan I6): -co and -go (amici, fuochi: -ci or -chi), -ca and -ga (amiche: -che or -ce), -cia and -gia
+ * (camicie, arance: -cie or -ce), -io (negozi, zii), a masculine noun in -a (problemi), and the nouns that do not
+ * change, those ending in an accented vowel or a consonant (città, caffè, film). A noun in -o (or -e) whose plural is
+ * none of the rule's forms (uomini, uova, mani) is asked too, with the rule's forms as the wrong ones. null: a regular
+ * noun (libro, casa) or a word of one letter.
+ */
+export function itPluralCandidates(word: string, gender: RomanceGender, plural: string): Candidates | null {
+	const w = word.normalize('NFC');
+	const l = w.toLowerCase();
+	// Letters only: not an abbreviation (nov., S.p.A.), a number or a shortened form with an apostrophe (po').
+	if (l.length < 2 || !/^\p{L}+$/u.test(l)) return null;
+	const cut = (n: number) => w.slice(0, -n);
+	// A noun that ends in an accented vowel or a consonant is asked only as its own plural (la città, le città; il
+	// manager, i manager): a loanword's listed English plural (managers) would mark the standard Italian one wrong.
+	const invariable = IT_ACCENTED.test(l) || IT_CONSONANT.test(l);
+	if (invariable && romanceKey(plural) !== romanceKey(w)) return null;
+	if (IT_ACCENTED.test(l)) {
+		const plain = cut(1) + (IT_PLAIN[l.slice(-1)] ?? l.slice(-1));
+		return { errors: [w, `${cut(1)}i`, `${cut(1)}e`].filter((c) => c !== plain), fillers: [plain] };
+	}
+	if (IT_CONSONANT.test(l)) return { errors: [w, `${w}s`, `${w}i`], fillers: [] };
+	// The wrong choices keep the noun's gender (teachers' round 1: amiche for amico is given away by the article in the
+	// gap, and is a word): the other spelling of the ending, then the singular unchanged.
+	if (/[cg]o$/u.test(l)) return { errors: [`${cut(1)}i`, `${cut(1)}hi`], fillers: [w] };
+	// A masculine noun in -ca or -ga (il duca, i duchi) keeps the masculine endings.
+	if (/[cg]a$/u.test(l) && gender === 'm') return { errors: [`${cut(1)}hi`, `${cut(1)}i`], fillers: [w] };
+	if (/[cg]ia$/u.test(l)) return { errors: [`${cut(1)}e`, `${cut(2)}e`], fillers: [w] };
+	if (/[cg]a$/u.test(l)) return { errors: [`${cut(1)}he`, `${cut(1)}e`], fillers: [w, `${cut(1)}hie`] };
+	if (/io$/u.test(l)) return { errors: [`${cut(1)}`, `${cut(1)}i`], fillers: [w] };
+	if (l.endsWith('a') && gender === 'm') return { errors: [`${cut(1)}i`, `${cut(1)}e`], fillers: [w] };
+	const regular = l.endsWith('o') || l.endsWith('e') ? `${cut(1)}i` : l.endsWith('a') ? `${cut(1)}e` : null;
+	if (regular === null || romanceKey(plural) === romanceKey(regular)) return null;
+	return { errors: [regular, w], fillers: [] };
+}
+
+/**
+ * itInvariable: an Italian noun that does not change in the plural by its ending, an accented last vowel or a
+ * consonant (la città, il caffè, il film, lo sport), for a noun the dictionary lists without a plural.
+ */
+export function itInvariable(word: string): boolean {
+	const l = word.normalize('NFC').toLowerCase();
+	return l.length > 2 && /^\p{L}+$/u.test(l) && (IT_ACCENTED.test(l) || IT_CONSONANT.test(l));
+}
+
 /** candidatesOf: the plural candidates of a word in a drill language. */
-function candidatesOf(language: string, word: string): Candidates | null {
+function candidatesOf(language: string, word: string, gender: RomanceGender, plural: string): Candidates | null {
 	if (language === 'es') return esPluralCandidates(word);
+	if (language === 'it') return itPluralCandidates(word, gender, plural);
 	const errors = pluralCandidates(word);
 	return errors === null ? null : { errors, fillers: [] };
 }
@@ -132,22 +189,28 @@ function candidatesOf(language: string, word: string): Candidates | null {
 export function pluralItems(
 	ids: readonly number[],
 	bases: ReadonlyMap<number, EntryBaseRow>,
-	data: Pick<RomanceDrillData, 'language' | 'skip' | 'articles' | 'stressedAArticle'>
+	data: Pick<RomanceDrillData, 'language' | 'skip' | 'articles' | 'articleOf' | 'articleUnsure' | 'stressedAArticle'>
 ): DrillItem<PluralItemData>[] {
 	const out: DrillItem<PluralItemData>[] = [];
 	for (const id of ids) {
 		const base = bases.get(id);
 		if (base === undefined || /[\s-]/u.test(base.written)) continue;
 		const g = wordGrammarOf(base.attrs);
-		if (g === null || g.pos !== 'noun' || g.plural.length !== 1) continue;
+		if (g === null || g.pos !== 'noun' || g.number === 'plural-only') continue;
+		// An Italian noun listed without a plural whose ending does not change (città, film) is its own plural.
+		const plurals =
+			g.plural.length === 0 && data.language === 'it' && itInvariable(base.written) ? [base.written] : g.plural;
+		if (plurals.length !== 1) continue;
 		const gender = g.gender;
 		if (gender !== 'm' && gender !== 'f') continue;
-		if (romanceSkipped(data, PLURALS_DRILL, base.written, g.plural[0])) continue;
-		if (takesMasculineArticle(data, gender, base)) continue;
-		const candidates = candidatesOf(data.language, base.written);
+		if (romanceSkipped(data, PLURALS_DRILL, base.written, plurals[0])) continue;
+		if (takesMasculineArticle(data, gender, base) || data.articleUnsure?.(base.written) === true) continue;
+		const candidates = candidatesOf(data.language, base.written, gender, plurals[0]);
 		if (candidates === null) continue;
-		const answer = g.plural[0].normalize('NFC');
-		const own = new Set([base.written, ...g.plural, ...g.feminine, ...g.femininePlural].map(romanceKey));
+		const answer = plurals[0].normalize('NFC');
+		// The noun's plural and feminine forms are never wrong choices; its singular may be (Italian amici, amichi or
+		// amico).
+		const own = new Set([...plurals, ...g.feminine, ...g.femininePlural].map(romanceKey));
 		const choices = [answer];
 		const seen = new Set([romanceKey(answer)]);
 		const offer = (list: readonly string[], upTo: number) => {
@@ -162,7 +225,15 @@ export function pluralItems(
 		offer(candidates.fillers, MIN_CHOICES);
 		if (choices.length < MIN_CHOICES) continue;
 		const key = String(id);
-		const articles = data.articles[gender];
+		// A masculine noun in -o whose plural in -a is feminine (Italian l'uovo, le uova; il braccio, le braccia) takes
+		// the feminine plural article; not a masculine noun in -a or a compound (il capolinea, i capilinea).
+		const pluralGender: RomanceGender =
+			data.language === 'it' &&
+			gender === 'm' &&
+			/o$/u.test(romanceKey(base.written)) &&
+			/a$/u.test(romanceKey(answer))
+				? 'f'
+				: gender;
 		out.push({
 			key,
 			data: {
@@ -170,8 +241,8 @@ export function pluralItems(
 				gender,
 				language: data.language,
 				gloss: drillGloss(data.language, base.glosses),
-				article: articles.singular,
-				pluralArticle: articles.plural,
+				article: romanceArticle(data, base.written, gender, false),
+				pluralArticle: romanceArticle(data, answer, pluralGender, true),
 				answer,
 				choices: stableOrder(choices, key)
 			}

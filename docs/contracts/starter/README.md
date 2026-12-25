@@ -84,7 +84,10 @@ vaĩkas, rankà), falling back to the written word where the dictionary has none
 with the first article of its first `article` reading (die Katze; der/das Tee gives der Tee, the line's first
 gender being the standard one; `deArticles` in `stages.json`), every other word as written. English has Russian's stages
 too; its reading is the word as it is written, as Malay's (an English front never shows IPA, and English has no
-gendered article to learn with a noun).
+gendered article to learn with a noun). Italian has Russian's stages too; its reading is a noun with its definite article by
+its first sound, from the entry's `grammar` attr (il gatto, lo zaino, l'acqua joined, la casa; i, gli, le for a
+plural-only noun: gli occhiali; `itArticles` in `stages.json`); a noun of common gender or with no gender and every
+other word stay bare, and IPA is never on a front.
 
 - **Kana are shown as the dictionary stores them.** A loanword's reading is katakana (コーヒー) and stays katakana: the
   "hiragana" stages show the entry's first `kana` reading, never a conversion.

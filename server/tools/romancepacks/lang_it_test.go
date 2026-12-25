@@ -130,3 +130,12 @@ func TestItalianFormsLookup(t *testing.T) {
 		}
 	}
 }
+
+// TestItalianPronominalCell: a pronominal verb's cell loses its pronoun and is spelled again (si fà is fa, mi dò do).
+func TestItalianPronominalCell(t *testing.T) {
+	for in, want := range map[string]string{"si fà": "fa", "mi dò": "do", "se ne và": "va", "si fàrà": "farà", "mi làvo": "lavo"} {
+		if got := italian.verbForm(kForm{Form: in}); got != want {
+			t.Errorf("verbForm(%q) = %q, want %q", in, got, want)
+		}
+	}
+}
