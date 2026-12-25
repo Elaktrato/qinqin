@@ -6,7 +6,7 @@
 //
 // Usage:
 //
-//   node scripts/build-grammar-pack.mjs [--pack zh|ja|de|de-en|ru|ru-de|pt|pt-de|es|es-de|ko|ko-de|ms|lt] [--check] [--complete]
+//   node scripts/build-grammar-pack.mjs [--pack zh|ja|de|de-en|ru|ru-de|pt|pt-de|es|es-de|ko|ko-de|ms|lt|en-de|en-hr] [--check] [--complete]
 //       [--authored <dir>] [--out <dir>]
 //
 // --pack picks the pack (default zh: plugins/data/zh-grammar; ja:
@@ -18,7 +18,10 @@
 // Portuguese explained in English; pt-de: plugins/data/pt-grammar-de, the same
 // lessons explained in German, built after pt-grammar; ko: plugins/data/ko-grammar, Korean explained in English;
 // ko-de: plugins/data/ko-grammar-de, the same lessons explained in German, built after ko-grammar; ms:
-// plugins/data/ms-grammar, Malay explained in English; lt: plugins/data/lt-grammar, Lithuanian explained in English). Defaults: --authored <pack dir>/authored and
+// plugins/data/ms-grammar, Malay explained in English; lt: plugins/data/lt-grammar, Lithuanian explained in English; en-de:
+// plugins/data/en-grammar-de, British English explained in German, with a sounds level and
+// the British IPA; en-hr: plugins/data/en-grammar-hr, the same lessons explained in
+// Croatian, built after en-grammar-de). Defaults: --authored <pack dir>/authored and
 // --out <pack dir>. --check validates and writes nothing; --complete
 // additionally requires every level's fragment, every row 1..level.rows to
 // appear at least once, and the pack's total lesson range.
@@ -141,6 +144,24 @@ export const ES_DE_LEVELS = [
 	{ id: 'b1', name: 'Stufe B1 · Zusammenhängend sprechen', schemeLevel: 'B1', rows: 28 }
 ];
 
+// The English packs' levels (E5): estimates, without a badge (en-levels names A1–B2 words, not grammar). The first,
+// sounds, holds the pronunciation lessons. en-grammar-de explains them in German, en-grammar-hr in Croatian, under the
+// same lesson ids and with the same English examples.
+export const EN_DE_LEVELS = [
+	{ id: 'sounds', name: 'Laute und Aussprache', schemeLevel: '', rows: 7 },
+	{ id: 'a1', name: 'Stufe A1 · Erste Sätze', schemeLevel: 'A1', rows: 31 },
+	{ id: 'a2', name: 'Stufe A2 · Englisch im Alltag', schemeLevel: 'A2', rows: 30 },
+	{ id: 'b1', name: 'Stufe B1 · Zusammenhängend sprechen', schemeLevel: 'B1', rows: 27 },
+	{ id: 'b2', name: 'Stufe B2 · Feinheiten', schemeLevel: 'B2', rows: 18 }
+];
+export const EN_HR_LEVELS = [
+	{ id: 'sounds', name: 'Glasovi i izgovor', schemeLevel: '', rows: 7 },
+	{ id: 'a1', name: 'Razina A1 · Prve rečenice', schemeLevel: 'A1', rows: 31 },
+	{ id: 'a2', name: 'Razina A2 · Engleski u svakodnevici', schemeLevel: 'A2', rows: 30 },
+	{ id: 'b1', name: 'Razina B1 · Povezani govor', schemeLevel: 'B1', rows: 27 },
+	{ id: 'b2', name: 'Razina B2 · Nijanse', schemeLevel: 'B2', rows: 18 }
+];
+
 const ZH_SOURCE =
 	'Topic coverage follows the grammar outline (语法大纲) of the 《HSK 考试大纲》 / Syllabus for the\n' +
 	'Chinese Proficiency Test, CLEC/CTI, 2025-11 (effective 2026-07). The outline is used as a topic\n' +
@@ -235,6 +256,16 @@ const KO_SOURCE_TAIL =
 	'translations and exercises were written by an AI model (Claude, Anthropic); see REVIEW.md for the review state.';
 const KO_SOURCE = 'Korean grammar explained in English. ' + KO_SOURCE_TAIL;
 const KO_DE_SOURCE = 'Korean grammar explained in German, for German speakers. ' + KO_SOURCE_TAIL;
+
+const EN_SOURCE_TAIL =
+	'The English taught is British English (Standard Southern British pronunciation as the dictionary writes it in IPA,\n' +
+	'British spelling and usage); American forms are named as American, never taught as the norm. The CEFR describes\n' +
+	'what a learner can do, not which grammar to teach, and no Cambridge or British Council material is reproduced:\n' +
+	'the selection and order of grammar points per level are qinqin\u2019s own, and the levels are estimates.\n' +
+	'Explanations, examples, IPA, translations and exercises were written by an AI model (Claude, Anthropic) and\n' +
+	'reviewed by agents acting as teachers of English, not yet by a person (REVIEW.md).';
+const EN_DE_SOURCE = 'English grammar explained in German, for German speakers. ' + EN_SOURCE_TAIL;
+const EN_HR_SOURCE = 'English grammar explained in Croatian, for Croatian speakers: the lessons of en-grammar-de under the same ids. ' + EN_SOURCE_TAIL;
 
 // PACKS describes each grammar pack the script builds: its directory, its
 // levels, the level scheme its badges use (null: no badge), its COVERAGE.md
@@ -449,6 +480,39 @@ export const PACKS = {
 		statedOrder: true,
 		soundsLevel: 'sounds'
 	},
+	'en-de': {
+		dir: 'en-grammar-de',
+		levels: EN_DE_LEVELS,
+		scheme: null,
+		heading: '# English grammar explained in German — coverage',
+		source: EN_DE_SOURCE,
+		rowColumn: 'Grammar point (qinqin\u2019s selection)',
+		minLessons: 100,
+		maxLessons: 130,
+		readings: false,
+		ipa: true,
+		ipaCheck: checkEnIpa,
+		latin: true,
+		statedOrder: true,
+		soundsLevel: 'sounds'
+	},
+	'en-hr': {
+		dir: 'en-grammar-hr',
+		levels: EN_HR_LEVELS,
+		scheme: null,
+		heading: '# English grammar explained in Croatian — coverage',
+		source: EN_HR_SOURCE,
+		rowColumn: 'Grammar point (qinqin\u2019s selection)',
+		minLessons: 100,
+		maxLessons: 130,
+		readings: false,
+		ipa: true,
+		ipaCheck: checkEnIpa,
+		latin: true,
+		statedOrder: true,
+		soundsLevel: 'sounds',
+		twin: 'en-grammar-de'
+	},
 	lt: {
 		dir: 'lt-grammar',
 		levels: LT_LEVELS,
@@ -561,6 +625,21 @@ export function checkMsIpa(reading) {
 	if (!/^\/[^/]+\/$/.test(reading)) return 'want the IPA between slashes, like /saja ˈmakan nasi/';
 	for (const ch of Array.from(reading.slice(1, -1).normalize('NFD'))) {
 		if (!MS_IPA.has(ch)) return `${JSON.stringify(ch)} is not a symbol of the Malay IPA (spelling letters, capitals and punctuation are refused)`;
+	}
+	return '';
+}
+
+// The IPA of the English packs (E5): British English (Standard Southern British) as the en-words dictionary writes it
+// from Wiktionary, between slashes: the vowel letters below with the length mark ː, ɹ for r, the tie bar (U+0361), the
+// syllabic mark (U+0329, bottle /ˈbɒt.l̩/), the stress marks, the syllable dot and spaces. Spelling letters that are
+// not IPA here (c, q, x, y, r, o) and American symbols (ɚ, ɝ, ɾ) are refused.
+const EN_IPA = new Set([...'aeiuæɑɒɔəɛɜɪʊʌːbdfɡhjklmnŋpstvwzθðʃʒɹʔ\u0361\u0329ˈˌ. ']);
+
+// checkEnIpa returns '' when reading is a British English IPA transcription by the rule above, else the first problem.
+export function checkEnIpa(reading) {
+	if (!/^\/[^/]+\/$/.test(reading)) return 'want the IPA between slashes, like /ðə ˈkæt sæt/';
+	for (const ch of Array.from(reading.slice(1, -1).normalize('NFD'))) {
+		if (!EN_IPA.has(ch)) return `${JSON.stringify(ch)} is not a symbol of the British English IPA (spelling letters, capitals, American symbols and punctuation are refused)`;
 	}
 	return '';
 }
@@ -1010,7 +1089,7 @@ async function main(argv) {
 	const complete = args.includes('--complete');
 	if (args.some((a) => a !== '--check' && a !== '--complete')) {
 		fail(
-			'usage: node scripts/build-grammar-pack.mjs [--pack zh|ja|de|de-en|ru|ru-de|pt|pt-de|es|es-de|ko|ko-de|ms|lt] [--check] [--complete] [--authored <dir>] [--out <dir>]'
+			'usage: node scripts/build-grammar-pack.mjs [--pack zh|ja|de|de-en|ru|ru-de|pt|pt-de|es|es-de|ko|ko-de|ms|lt|en-de|en-hr] [--check] [--complete] [--authored <dir>] [--out <dir>]'
 		);
 	}
 	const root = fileURLToPath(new URL('..', import.meta.url));

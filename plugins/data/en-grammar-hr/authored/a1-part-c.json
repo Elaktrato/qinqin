@@ -1,0 +1,1695 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 21,
+			"label": "in, on, at: when things happen",
+			"lesson": {
+				"id": "a1-prepositions-time",
+				"level": "a1",
+				"title": "Prijedlozi za vrijeme: at, on, in",
+				"summary": "Za sate uzimaš at (at eight), za dane i datume on (on Monday, on 3 May), za mjesece, godine, godišnja doba i dijelove dana in (in July, in 2024, in the morning). Ispred next, last, this, every, today i tomorrow nema prijedloga.",
+				"pattern": [
+					"at + sat, at night, at the weekend, at Christmas",
+					"on + dan ili datum: on Monday, on 3 May, on Christmas Day",
+					"in + mjesec, godina, godišnje doba, dio dana: in July, in 2024, in the morning"
+				],
+				"body": [
+					"Hrvatski za vrijeme najčešće koristi u: u osam, u ponedjeljak, u srpnju. Engleski za to ima tri prijedloga, i svaki ima svoje područje, pa hrvatsko u ne smiješ uvijek prevesti s in. At stoji ispred točnog trenutka, prije svega ispred sata: at eight o'clock (u osam sati), at half past six (u pola sedam). Kaže se i at night (noću), at the weekend (vikendom, za vikend) i at Christmas (za Božić). At the weekend je britanski; u američkom engleskom čut ćeš on the weekend. On stoji ispred određenog dana ili datuma: on Monday (u ponedjeljak), on Friday evening (u petak navečer), on 3 May (3. svibnja), on Christmas Day (na Božić), on my birthday (na moj rođendan). Imena dana i mjeseci u engleskom se pišu velikim početnim slovom: Monday, May, a ne monday, may.",
+					"In stoji ispred duljih razdoblja: mjeseci, godina, godišnjih doba i stoljeća, dakle in July (u srpnju), in 2024 (2024. godine), in summer ili in the summer (ljeti). In stoji i ispred dijelova dana: in the morning (ujutro), in the afternoon (poslijepodne), in the evening (navečer). Pazi: hrvatski za to ima jednu riječ bez prijedloga, ujutro, a engleski traži i prijedlog i član the: in the morning, ne in morning ni samo morning. Iznimka je noć: at night. Ispred godine također treba prijedlog: gdje ti kažeš 2024. godine, u engleskom je in 2024.",
+					"Ispred next (sljedeći, idući), last (prošli), this (ovaj), every (svaki) te ispred today (danas), tomorrow (sutra) i yesterday (jučer) nema prijedloga: next summer (iduće ljeto), last week (prošli tjedan), this morning (jutros), every Sunday (svake nedjelje). Hrvatsko u sljedeći ponedjeljak navodi na in next Monday ili on next Monday, a točno je samo next Monday. Isto tako see you tomorrow (vidimo se sutra) nema ni at ni on. Kad nisi siguran, pitaj se: sat, at; dan ili datum, on; sve dulje i dijelovi dana, in."
+				],
+				"examples": [
+					{
+						"id": "a1-prepositions-time-1",
+						"text": "The film starts at eight o'clock.",
+						"translation": "Film počinje u osam sati.",
+						"focus": "at eight",
+						"distractors": [
+							"in eight",
+							"on eight"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-time-2",
+						"text": "We usually visit my grandparents at the weekend.",
+						"translation": "Vikendom obično posjećujemo baku i djeda.",
+						"focus": "at the weekend",
+						"distractors": [
+							"in the weekend",
+							"on weekend"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-time-3",
+						"text": "My birthday is on 3 May.",
+						"translation": "Rođendan mi je 3. svibnja.",
+						"focus": "on 3 May",
+						"distractors": [
+							"in 3 May",
+							"at 3 May"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-time-4",
+						"text": "I'll see you on Monday.",
+						"translation": "Vidimo se u ponedjeljak.",
+						"focus": "on Monday",
+						"distractors": [
+							"in Monday",
+							"at Monday"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-time-5",
+						"text": "It's very cold here in January.",
+						"translation": "Ovdje je u siječnju jako hladno.",
+						"focus": "in January",
+						"distractors": [
+							"on January",
+							"at January"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-time-6",
+						"text": "I always drink a coffee in the morning.",
+						"translation": "Ujutro uvijek popijem kavu.",
+						"focus": "in the morning",
+						"distractors": [
+							"on the morning",
+							"at the morning"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-time-7",
+						"text": "I don't like walking home alone at night.",
+						"translation": "Ne volim se noću sam vraćati kući pješice.",
+						"focus": "at night",
+						"distractors": [
+							"in night",
+							"on night"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-time-8",
+						"text": "We're going to Italy next summer.",
+						"translation": "Iduće ljeto idemo u Italiju.",
+						"focus": "next summer",
+						"distractors": [
+							"in next summer",
+							"on next summer"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"at",
+					"on",
+					"in",
+					"weekend",
+					"night",
+					"morning",
+					"next"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "Numbers, dates and the time",
+			"lesson": {
+				"id": "a1-numbers-time",
+				"level": "a1",
+				"title": "Brojevi, datum i vrijeme: the third of May, half past two",
+				"summary": "Redni brojevi uglavnom završavaju na -th, osim first, second, third. Britanski datum: 3 May, izgovoreno the third of May; 03/05 je 3. svibnja. Sat: half past two (pola tri), quarter to six, ten past nine. Brojevi: two hundred and fifty, godine: nineteen ninety-nine.",
+				"pattern": [
+					"redni broj: first, second, third, fourth ... twenty-first, twenty-second",
+					"datum: 3 May, izgovoreno the third of May; sat: ten past nine, half past two, quarter to six",
+					"broj: two hundred and fifty; godina: nineteen ninety-nine, twenty twenty-four"
+				],
+				"body": [
+					"Glavne brojeve (cardinal numbers) već znaš: one, two, three ... twenty, twenty-one. Kao u hrvatskom, desetica dolazi prva, ali se piše sa spojnicom: twenty-one (dvadeset jedan), ninety-nine (devedeset devet). Kod velikih brojeva britanski engleski stavlja and iza hundred: two hundred and fifty (dvjesto pedeset), three thousand four hundred and twelve (tri tisuće četiristo dvanaest). Hundred i thousand ne dobivaju -s iza broja: two hundred, ne two hundreds. Pazi i na znakove: engleski piše decimalnu točku i zarez za tisuće, dakle 3.5 (tri cijela pet) i 2,500 (dvije tisuće petsto), obrnuto od hrvatskog. Većinu rednih brojeva (ordinal numbers) tvoriš s -th: fourth (četvrti), seventh, tenth, twentieth. Nepravilni su first (prvi), second (drugi) i third (treći), i u složenim brojevima: twenty-first (dvadeset prvi), thirty-second, forty-third. Katove brojiš rednim brojevima: on the third floor (na trećem katu). Kao u Hrvatskoj, britanski ground floor (prizemlje) nije first floor (prvi kat).",
+					"Datum se u Velikoj Britaniji obično piše 3 May ili 3rd May, a izgovara the third of May (treći svibnja) ili May the third. Ne zaboravi the i of, kojih u hrvatskom nema. Redoslijed u brojkama isti je kao u hrvatskom: dan, mjesec, godina, ali bez točke iza broja i obično s kosom crtom, pa je 03/05 treći svibnja. U američkom engleskom mjesec je prvi, ondje je 03/05 peti ožujka; na to pazi u američkim obrascima. Godine se čitaju u parovima: 1999 je nineteen ninety-nine, 1984 nineteen eighty-four, 2024 twenty twenty-four; za godine od 2000. do 2009. kaže se two thousand, two thousand and five i tako dalje.",
+					"Za puni sat kažeš o'clock: at five o'clock (u pet sati). Minute nakon punog sata broje se s past (poslije), minute prije njega s to (do): ten past nine (devet i deset), quarter past four (četiri i četvrt), quarter to six (četvrt do šest), twenty to eight (dvadeset do osam). Hrvatsko devet i deset nije nine and ten; engleski najprije kaže minute, onda sat. Pazi na pola sata: hrvatsko pola tri gleda prema sljedećem satu, a englesko half past two (pola tri, doslovno pola poslije dva) prema prošlom. U Britaniji ćeš često čuti skraćeno half two, i to također znači 14.30, ne 15.30. Zato nikad ne reci half three kad misliš pola tri. Vozni redovi i digitalni satovi čitaju se kao brojevi: 14.30 je fourteen thirty."
+				],
+				"examples": [
+					{
+						"id": "a1-numbers-time-1",
+						"text": "The train leaves at half past two.",
+						"translation": "Vlak polazi u pola tri.",
+						"focus": "half past",
+						"distractors": [
+							"half to",
+							"half before"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-time-2",
+						"text": "It's quarter to six.",
+						"translation": "Četvrt je do šest.",
+						"focus": "quarter to",
+						"distractors": [
+							"quarter before",
+							"a quarter for"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-time-3",
+						"text": "The meeting is at ten past nine.",
+						"translation": "Sastanak je u devet i deset.",
+						"focus": "ten past nine",
+						"distractors": [
+							"ten over nine",
+							"nine and ten"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-time-4",
+						"text": "The shop closes at five o'clock.",
+						"translation": "Trgovina se zatvara u pet sati.",
+						"focus": "o'clock",
+						"distractors": [
+							"hours",
+							"clock",
+							"o'clocks"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-time-5",
+						"text": "My flat is on the third floor.",
+						"translation": "Stan mi je na trećem katu.",
+						"focus": "third",
+						"distractors": [
+							"three",
+							"threeth",
+							"thirdth"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-time-6",
+						"text": "Her birthday is on the twenty-first of June.",
+						"translation": "Rođendan joj je dvadeset prvog lipnja.",
+						"focus": "twenty-first",
+						"distractors": [
+							"twenty-one",
+							"twenty-oneth",
+							"twenty-firsth"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-time-7",
+						"text": "The tickets cost two hundred and fifty pounds.",
+						"translation": "Ulaznice koštaju dvjesto pedeset funti.",
+						"focus": "hundred and fifty",
+						"distractors": [
+							"hundreds and fifty",
+							"hundreds fifty"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-time-8",
+						"text": "In Britain, 03/05 is the third of May.",
+						"translation": "U Britaniji je 03/05 treći svibnja.",
+						"focus": "third of May",
+						"distractors": [
+							"fifth of March",
+							"third of March"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"hundred",
+					"first",
+					"third",
+					"half",
+					"past",
+					"quarter",
+					"o'clock"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "Countable and uncountable nouns",
+			"lesson": {
+				"id": "a1-countable",
+				"level": "a1",
+				"title": "Brojive i nebrojive imenice: some advice, ne an advice",
+				"summary": "Brojive imenice imaju a i množinu (a chair, two chairs). Nebrojive kao water, money, information, advice, news, furniture, luggage, homework i bread nemaju ni a ni množinu: some advice, a piece of advice. News ide s glagolom u jednini.",
+				"pattern": [
+					"brojivo: a chair, two chairs; nebrojivo: water, some information (ne an information, informations)",
+					"količina: a piece of advice, a cup of tea, a bottle of water",
+					"news + jednina: The news is good."
+				],
+				"body": [
+					"Engleske imenice su brojive (countable) ili nebrojive (uncountable); neke, kao coffee, mogu biti oboje (coffee, kava kao piće; a coffee, jedna kava, šalica kave). Brojive imenice označavaju stvari koje se mogu brojiti jedna po jedna; imaju član a ili an i množinu: a chair (stolica), two chairs (dvije stolice), an apple (jabuka), three apples. Nebrojive imenice označavaju tvari, tekućine i apstraktne pojmove koje ne brojimo: water (voda), money (novac), music (glazba), milk (mlijeko). One nemaju a ni množinu, a glagol je u jednini: The water is cold (voda je hladna). Budući da hrvatski nema članova, ovo je dobar test: a ili an smiješ staviti samo ispred brojive imenice u jednini. Ispred nebrojive stoje riječi kao some (malo, nešto), a lot of (puno) ili ništa.",
+					"Teške su riječi koje su u hrvatskom brojive, a u engleskom nisu. Najvažnije: information (informacija, podatak), advice (savjet), news (vijest, vijesti), homework (domaća zadaća), bread (kruh), work (posao, rad) i travel (putovanje kao djelatnost). Dakle kažeš some information (nekoliko informacija), ne an information ni informations, i some good advice (nekoliko dobrih savjeta), ne an advice ni advices. Furniture (namještaj) i luggage (prtljaga) su lakši, jer su i u hrvatskom zbirne imenice u jednini: some new furniture (novi namještaj), ne furnitures. Homework pak u engleskom nema množine, iako hrvatski kaže i zadaće: a lot of homework (puno zadaće). A kad u pekarnici kupiš jedan kruh, na engleskom kupuješ a loaf of bread ili samo some bread, ne a bread.",
+					"Kad želiš izbrojiti jednu količinu, ispred staviš brojivu riječ: a piece of advice (jedan savjet), a piece of information (jedna informacija), a piece of furniture (komad namještaja), a cup of tea (šalica čaja), a glass of water (čaša vode), a bottle of milk (boca mlijeka). Posebno pazi na news. Hrvatska riječ vijesti je u množini, a englesko news, iako završava na -s, jednina je i nebrojivo. Kaže se The news is good (vijesti su dobre) i The news isn't good, nikad The news are. I prtljaga je jednina: My luggage is heavy (prtljaga mi je teška)."
+				],
+				"examples": [
+					{
+						"id": "a1-countable-1",
+						"text": "Can you give me some information about the trains?",
+						"translation": "Možeš li mi dati nekoliko informacija o vlakovima?",
+						"focus": "some information",
+						"distractors": [
+							"an information",
+							"some informations"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-countable-2",
+						"text": "My dad gave me a good piece of advice.",
+						"translation": "Tata mi je dao dobar savjet.",
+						"focus": "piece of advice",
+						"distractors": [
+							"advice",
+							"advices"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-countable-3",
+						"text": "I'm afraid the news isn't good.",
+						"translation": "Nažalost, vijesti nisu dobre.",
+						"focus": "news isn't",
+						"distractors": [
+							"news aren't",
+							"newses aren't"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-countable-4",
+						"text": "We need some new furniture for the living room.",
+						"translation": "Treba nam novi namještaj za dnevni boravak.",
+						"focus": "some new furniture",
+						"distractors": [
+							"a new furniture",
+							"some new furnitures"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-countable-5",
+						"text": "My luggage is very heavy.",
+						"translation": "Prtljaga mi je jako teška.",
+						"focus": "luggage is",
+						"distractors": [
+							"luggages are",
+							"luggage are"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-countable-6",
+						"text": "Can you get some bread on the way home?",
+						"translation": "Možeš li na putu kući kupiti kruha?",
+						"focus": "some bread",
+						"distractors": [
+							"a bread",
+							"some breads"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-countable-7",
+						"text": "We've got a lot of homework this week.",
+						"translation": "Ovaj tjedan imamo puno domaće zadaće.",
+						"focus": "homework",
+						"distractors": [
+							"homeworks",
+							"a homework"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-countable-8",
+						"text": "There are three chairs in the kitchen.",
+						"translation": "U kuhinji su tri stolice.",
+						"focus": "chairs",
+						"distractors": [
+							"chair",
+							"chair's"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"information",
+					"advice",
+					"news",
+					"furniture",
+					"luggage",
+					"homework",
+					"bread",
+					"piece"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "some and any",
+			"lesson": {
+				"id": "a1-some-any",
+				"level": "a1",
+				"title": "some i any: I've got some eggs, I haven't got any milk",
+				"summary": "Some stoji u jesnim rečenicama, any u niječnim rečenicama i pitanjima: I've got some eggs, I haven't got any milk, Have you got any brothers? U ponudama i molbama i u pitanju stoji some: Would you like some tea? Oba idu ispred množine i nebrojivog.",
+				"pattern": [
+					"jesno: some + množina ili nebrojivo: I've got some eggs. There's some cheese.",
+					"niječno i pitanje: any: I haven't got any milk. Have you got any brothers?",
+					"ponuda i molba: some: Would you like some tea? Can I have some water?"
+				],
+				"body": [
+					"Some i any stoje ispred imenice u množini ili nebrojive imenice i znače neodređenu količinu: malo, nešto, nekoliko. Hrvatski to često kaže samo genitivom bez posebne riječi (imam jaja, ima sira), a engleski tu obično traži some ili any. U jesnim rečenicama uzimaš some: I've got some eggs (imam nekoliko jaja), There's some cheese on the table (na stolu ima sira). U niječnim rečenicama i pitanjima uzimaš any: I haven't got any milk (nemam mlijeka), There aren't any shops (nema trgovina), Have you got any brothers or sisters? (imaš li braće ili sestara?). U tom značenju ispred brojive imenice u jednini ne stoji ni jedno ni drugo; tu treba a: I've got a sister (imam sestru).",
+					"Važna iznimka: u ponudama i molbama some stoji i u pitanju, jer očekuješ ili želiš odgovor da. Would you like some tea? (želiš li malo čaja?) je ponuda, Can I have some water, please? (mogu li dobiti malo vode, molim?) je molba. Any bi ovdje zvučao kao da računaš s odgovorom ne.",
+					"Najveća zamka za hrvatske govornike je dvostruka negacija. Hrvatski je traži: nemam nikakvog mlijeka, ne vidim nikoga. U standardnom engleskom u rečenici smije biti samo jedna negacija. Hrvatsko nemam nikakvog skriva se u not + any: I haven't got any milk. Ako upotrijebiš no (nikakav, nema), glagol ostaje jesni: There's no sugar in my coffee (u mojoj kavi nema šećera). I haven't got no milk je pogrešno, jer ima dvije negacije. None (nijedan, ništa) stoji sam, bez imenice iza sebe: Have you got any milk? No, none (imaš li mlijeka? ne, nimalo). Više o no i none dolazi u kasnijoj lekciji o riječima za količinu."
+				],
+				"examples": [
+					{
+						"id": "a1-some-any-1",
+						"text": "I've got some eggs in the fridge.",
+						"translation": "Imam nekoliko jaja u hladnjaku.",
+						"focus": "some",
+						"distractors": [
+							"any",
+							"a"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-some-any-2",
+						"text": "I haven't got any milk.",
+						"translation": "Nemam mlijeka.",
+						"focus": "any",
+						"distractors": [
+							"some",
+							"no"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-some-any-3",
+						"text": "Have you got any brothers or sisters?",
+						"translation": "Imaš li braće ili sestara?",
+						"focus": "any",
+						"distractors": [
+							"a",
+							"one"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-some-any-4",
+						"text": "There aren't any shops in our village.",
+						"translation": "U našem selu nema trgovina.",
+						"focus": "any",
+						"distractors": [
+							"some",
+							"no"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-some-any-5",
+						"text": "There's some cheese on the table.",
+						"translation": "Na stolu ima sira.",
+						"focus": "some",
+						"distractors": [
+							"any",
+							"many"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-some-any-6",
+						"text": "Would you like some tea?",
+						"translation": "Želiš li malo čaja?",
+						"focus": "some",
+						"distractors": [
+							"many",
+							"an"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-some-any-7",
+						"text": "Can I have some water, please?",
+						"translation": "Mogu li dobiti malo vode, molim?",
+						"focus": "some",
+						"distractors": [
+							"an",
+							"many"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-some-any-8",
+						"text": "There's no sugar in my coffee.",
+						"translation": "U mojoj kavi nema šećera.",
+						"focus": "no",
+						"distractors": [
+							"not",
+							"none"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"some",
+					"any",
+					"no",
+					"none"
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "much, many and a lot of",
+			"lesson": {
+				"id": "a1-much-many",
+				"level": "a1",
+				"title": "Količina: much, many i a lot of",
+				"summary": "Many stoji ispred množine, much ispred nebrojivog, oba prije svega u pitanjima i niječnim rečenicama: How many children? I don't drink much coffee. U jesnim rečenicama kažeš a lot of ili lots of: We've got a lot of time. A lot stoji i sam: I like it a lot.",
+				"pattern": [
+					"many + množina, much + nebrojivo: How many children? How much money? not many people, not much coffee",
+					"jesno: a lot of / lots of + množina ili nebrojivo: We've got a lot of time.",
+					"a lot bez imenice, obično na kraju: I like it a lot."
+				],
+				"body": [
+					"Hrvatski za sve kaže puno ili mnogo, a engleski ima tri izraza. Many (mnogo, puno) stoji ispred brojive imenice u množini: many people (mnogo ljudi), many children (mnogo djece). Much (mnogo, puno) stoji ispred nebrojive imenice: much time (mnogo vremena), much money (mnogo novca). Za pitanja o količini postoje stalni oblici, a oba odgovaraju hrvatskom koliko: How many children have they got? (koliko djece imaju?) i How much money do you need? (koliko ti novca treba?). S How much pitaš i za cijenu: How much is it? (koliko košta?).",
+					"Much i many koriste se prije svega u pitanjima i niječnim rečenicama: I don't drink much coffee (ne pijem puno kave), There aren't many people here (ovdje nema puno ljudi). U jesnim rečenicama osobito much zvuči kruto ili pogrešno; tu kažeš a lot of ili opuštenije lots of (puno), jednako ispred množine i nebrojivog: We've got a lot of time (imamo puno vremena), ne We've got much time; She's got lots of friends (ima puno prijatelja). Ne zaboravi of: a lot of coffee, ne a lot coffee.",
+					"Bez imenice a lot stoji sam, obično na kraju rečenice: I like this song a lot (jako mi se sviđa ova pjesma). Hrvatsko jako ovdje ne prevodiš s very; I very like it je pogrešno, a točno je i I like it very much. Too much i too many znače previše: too much sugar (previše šećera), too many sweets (previše slatkiša). Više o tome dolazi u kasnijoj lekciji."
+				],
+				"examples": [
+					{
+						"id": "a1-much-many-1",
+						"text": "How many children have they got?",
+						"translation": "Koliko djece imaju?",
+						"focus": "many",
+						"distractors": [
+							"much",
+							"lot"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-much-many-2",
+						"text": "How much money do you need?",
+						"translation": "Koliko ti novca treba?",
+						"focus": "much",
+						"distractors": [
+							"many",
+							"lot"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-much-many-3",
+						"text": "We've got a lot of time.",
+						"translation": "Imamo puno vremena.",
+						"focus": "a lot of",
+						"distractors": [
+							"much",
+							"many"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-much-many-4",
+						"text": "I don't drink much coffee.",
+						"translation": "Ne pijem puno kave.",
+						"focus": "much",
+						"distractors": [
+							"many",
+							"a lot"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-much-many-5",
+						"text": "There aren't many people here today.",
+						"translation": "Danas ovdje nema puno ljudi.",
+						"focus": "many",
+						"distractors": [
+							"much",
+							"a lot"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-much-many-6",
+						"text": "She's got lots of friends in London.",
+						"translation": "Ona ima puno prijatelja u Londonu.",
+						"focus": "lots of",
+						"distractors": [
+							"much",
+							"lot of"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-much-many-7",
+						"text": "I like this song a lot.",
+						"translation": "Jako mi se sviđa ova pjesma.",
+						"focus": "a lot",
+						"distractors": [
+							"much",
+							"very"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-much-many-8",
+						"text": "Don't eat too many sweets.",
+						"translation": "Nemoj jesti previše slatkiša.",
+						"focus": "too many",
+						"distractors": [
+							"too much",
+							"to many"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"much",
+					"many",
+					"lot"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "I like and I would like",
+			"lesson": {
+				"id": "a1-like-would-like",
+				"level": "a1",
+				"title": "Što voliš i što bi htio: I like swimming, I'd like a coffee",
+				"summary": "S like, love, hate i enjoy + -ing kažeš što općenito voliš ili ne voliš raditi: I like swimming. S would like, kratko I'd like, kažeš što bi htio sada: I'd like a coffee, I'd like to go. Would you like...? je ponuda, Do you like...? pita što voliš.",
+				"pattern": [
+					"općenito: like, love, hate, enjoy + -ing ili imenica: I like swimming. Do you like football?",
+					"želja sada: would like (I'd like) + imenica ili to + glagol: I'd like a coffee. I'd like to go.",
+					"ponuda: Would you like a biscuit?"
+				],
+				"body": [
+					"S like (voljeti, sviđati se), love (voljeti, obožavati), hate (mrziti) i enjoy (uživati u) kažeš što općenito i redovito voliš ili ne voliš. Iza njih stoji imenica ili glagol s -ing: I like football (volim nogomet), I like swimming (volim plivati), My brother hates getting up early (moj brat mrzi rano ustajati). Gdje hrvatski iza tih glagola stavlja infinitiv, engleski najčešće stavlja -ing. Iza like, love i hate moguće je i to + glagol (I like to swim), ali iza enjoy samo -ing: We enjoy cooking (uživamo u kuhanju), ne enjoy to cook. Pazi i na značenje: hrvatsko volim za stvari i aktivnosti obično je englesko like; love je jače, kao obožavam.",
+					"Would like, najčešće skraćeno I'd like, uljudno je i znači htio bih, želio bih. Radi se o želji sada, u ovom trenutku. Iza njega stoji imenica ili to + osnovni oblik glagola: I'd like a coffee, please (htio bih kavu, molim), I'd like to go home (htio bih ići kući). U kafiću dakle nikad ne reci I like a coffee, jer to znači volim kavu općenito. I want (hoću) je moguće, ali često zvuči previše izravno. Lijepo je i to što would like ne mijenja oblik po rodu: htio bih i htjela bih jednako su I'd like.",
+					"U pitanjima je razlika jednako važna. Do you like football? (voliš li nogomet?) pita za ono što voliš, a odgovor je Yes, I do ili No, I don't. Would you like a biscuit? (želiš li keks?) je ponuda, a odgovor je Yes, please ili No, thank you. Hrvatsko hoćeš li keks navodi na Will you like, ali u ponudi se kaže samo Would you like. A budući da hrvatsko pitanje voliš li ne treba pomoćni glagol, pazi da ne kažeš Like you football?; engleskom pitanju treba do."
+				],
+				"examples": [
+					{
+						"id": "a1-like-would-like-1",
+						"text": "I like swimming in the sea.",
+						"translation": "Volim plivati u moru.",
+						"focus": "swimming",
+						"distractors": [
+							"swim",
+							"to swimming"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-like-would-like-2",
+						"text": "I'd like a coffee, please.",
+						"translation": "Htio bih kavu, molim.",
+						"focus": "I'd like",
+						"distractors": [
+							"I like",
+							"I'm like"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-like-would-like-3",
+						"text": "I'd like to go home now.",
+						"translation": "Sad bih htio ići kući.",
+						"focus": "to go",
+						"distractors": [
+							"go",
+							"going"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-like-would-like-4",
+						"text": "Would you like a biscuit?",
+						"translation": "Želiš li keks?",
+						"focus": "Would you like",
+						"distractors": [
+							"Will you like",
+							"Are you like"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-like-would-like-5",
+						"text": "Do you like football?",
+						"translation": "Voliš li nogomet?",
+						"focus": "Do you like",
+						"distractors": [
+							"Are you like",
+							"Like you"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-like-would-like-6",
+						"text": "My brother hates getting up early.",
+						"translation": "Moj brat mrzi rano ustajati.",
+						"focus": "getting",
+						"distractors": [
+							"get",
+							"to getting"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-like-would-like-7",
+						"text": "We really enjoy cooking together.",
+						"translation": "Stvarno uživamo u zajedničkom kuhanju.",
+						"focus": "cooking",
+						"distractors": [
+							"to cook",
+							"cook"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-like-would-like-8",
+						"text": "She loves reading in bed.",
+						"translation": "Ona jako voli čitati u krevetu.",
+						"focus": "reading",
+						"distractors": [
+							"read",
+							"reads"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"like",
+					"love",
+					"hate",
+					"enjoy",
+					"would"
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "Past of be: was and were",
+			"lesson": {
+				"id": "a1-past-be",
+				"level": "a1",
+				"title": "Prošlo vrijeme glagola be: was i were",
+				"summary": "Prošlo vrijeme glagola be je was uz I, he, she, it i were uz you, we, they. Niječno: wasn't, weren't. U pitanju was ili were ide naprijed: Were you at home? Yes, I was. Uz to there was, there were i Where were you born?",
+				"pattern": [
+					"I, he, she, it was / wasn't; you, we, they were / weren't",
+					"pitanje: Were you at home? Yes, I was. / No, I wasn't.",
+					"there was + jednina, there were + množina; Where were you born? I was born in Leeds."
+				],
+				"body": [
+					"Glagol be (biti) u past simpleu, jednostavnom prošlom vremenu, ima dva oblika: was uz I, he, she i it, were uz you, we i they. I was at home (bio sam kod kuće), She was ill (bila je bolesna), We were tired (bili smo umorni), They were in London (bili su u Londonu). Hrvatski perfekt bio sam ima dva dijela i mijenja se po rodu (bio, bila, bilo); engleski ima jednu riječ, a rod ne pokazuje: I was znači i bio sam i bila sam. Subjekt ne smiješ ispustiti: bio sam umoran je I was tired, ne Was tired. Niječni oblik dobiva not, u govoru gotovo uvijek skraćeno: wasn't, weren't. The shops weren't open (trgovine nisu radile), It wasn't my fault (to nije bila moja krivnja).",
+					"U pitanju subjekt i glagol mijenjaju mjesta, a do ne treba: Were you at the party? (jesi li bio na zabavi?), Was it expensive? (je li bilo skupo?). Kratki odgovor ponavlja was ili were, kao što hrvatski kaže jesam ili nije: Yes, I was. No, it wasn't. Za bilo je, bilo ih je uzimaš there was ispred jednine ili nebrojivog i there were ispred množine: There was a problem (bio je problem), There were twenty people (bilo je dvadeset ljudi). Hrvatsko bilo je dvadeset ljudi stoji u jednini, a engleski ovdje traži množinu were. It was ili It were u tom značenju ne postoje.",
+					"Za roditi se engleski uzima be (to be born), i budući da je rođenje prošlo, stoji u prošlom vremenu: I was born in Leeds (rođen sam u Leedsu), Where were you born? (gdje si rođen?). Hrvatsko gdje si rođen zvuči kao sadašnje vrijeme, pa je Where are you born? tipična pogreška. Ni did ovdje ne pristaje: Where did you born? je pogrešno."
+				],
+				"examples": [
+					{
+						"id": "a1-past-be-1",
+						"text": "I was at home yesterday.",
+						"translation": "Jučer sam bio kod kuće.",
+						"focus": "was",
+						"distractors": [
+							"were",
+							"am"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-be-2",
+						"text": "We were very tired after the trip.",
+						"translation": "Nakon puta bili smo jako umorni.",
+						"focus": "were",
+						"distractors": [
+							"was",
+							"been"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-be-3",
+						"text": "The shops weren't open on Sunday.",
+						"translation": "Trgovine u nedjelju nisu radile.",
+						"focus": "weren't",
+						"distractors": [
+							"wasn't",
+							"not were"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-be-4",
+						"text": "Were you at the party last night? Yes, I was.",
+						"translation": "Jesi li sinoć bio na zabavi? Jesam.",
+						"focus": "Were",
+						"distractors": [
+							"Was",
+							"Did"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-be-5",
+						"text": "There were twenty people at the meeting.",
+						"translation": "Na sastanku je bilo dvadeset ljudi.",
+						"focus": "There were",
+						"distractors": [
+							"There was",
+							"It were"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-be-6",
+						"text": "Where were you born?",
+						"translation": "Gdje si rođen?",
+						"focus": "were you born",
+						"distractors": [
+							"did you born",
+							"are you born"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-be-7",
+						"text": "It wasn't my fault.",
+						"translation": "To nije bila moja krivnja.",
+						"focus": "wasn't",
+						"distractors": [
+							"weren't",
+							"didn't"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"be",
+					"born",
+					"there"
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "Past simple: I worked",
+			"lesson": {
+				"id": "a1-past-simple-regular",
+				"level": "a1",
+				"title": "Past simple pravilnih glagola: I worked",
+				"summary": "Past simple pravilnih glagola završava na -ed za sve osobe: I worked, she lived, we stopped, they studied. Stoji za završeno vrijeme u prošlosti (yesterday, last week, in 2010, two days ago) i obično je vrijeme pripovijedanja, gdje ti kažeš perfekt.",
+				"pattern": [
+					"glagol + -ed za sve osobe: I worked, she worked, they worked",
+					"pisanje: live → lived, stop → stopped, study → studied, play → played",
+					"uz yesterday, last week, in 2010, two days ago: I worked late yesterday."
+				],
+				"body": [
+					"Past simple (jednostavno prošlo vrijeme) uobičajeno je vrijeme za prošlost u engleskom. Pravilnim glagolima dodaješ -ed, a oblik je isti za sve osobe: I worked (radio sam), she worked, they worked. Nastavka -s za he, she, it kao u sadašnjem vremenu nema. Za pisanje vrijedi nekoliko pravila. Ako glagol završava na -e, dodaje se samo -d: live (živjeti, stanovati) postaje lived, move (preseliti se) moved. Ako završava na jedan naglašeni samoglasnik i jedan suglasnik, suglasnik se udvostručuje: stop (stati) postaje stopped, plan (planirati) planned. U britanskom engleskom udvostručuje se i l iza nenaglašenog samoglasnika: travel (putovati) postaje travelled, u američkom traveled. Iza suglasnika i -y, -y postaje -ied: study (studirati) postaje studied. Iza samoglasnika i -y, -y ostaje: play (igrati se) postaje played. Izgovor: -ed je zaseban slog samo iza t i d (wanted, needed); inače se čuje samo t ili d, pa je worked jedan slog.",
+					"Past simple stoji kad se radnja dogodila u završenom vremenu u prošlosti. Tipične signalne riječi su yesterday (jučer), last week (prošli tjedan), last night (sinoć), in 2010 (2010. godine) i ago (prije): two days ago (prije dva dana), a year ago (prije godinu dana). Pazi na mjesto riječi ago: stoji iza vremenskog izraza, a ne ispred njega kao hrvatsko prije.",
+					"Hrvatski perfekt pokriva i past simple i present perfect, a uz to dolazi i vid: radio sam i napravio sam. Engleski u ovim rečenicama ne pita za vid, nego za vrijeme: je li vrijeme završeno? Uz yesterday, last week ili ago nikad ne stoji present perfect (I have worked), nego past simple: I worked late yesterday (jučer sam radio dokasna), ne I have worked late yesterday. Isto vrijedi i za svršeni glagol: preselili su se prije dvije godine je They moved two years ago, ne They have moved. I kad pričaš priču, rečenicu po rečenicu uzimaš past simple: I phoned my mum and we talked for an hour (nazvao sam mamu i razgovarali smo sat vremena). Kada je present perfect točan, naučit ćeš u kasnijoj lekciji."
+				],
+				"examples": [
+					{
+						"id": "a1-past-simple-regular-1",
+						"text": "I worked late yesterday.",
+						"translation": "Jučer sam radio dokasna.",
+						"focus": "worked",
+						"distractors": [
+							"work",
+							"have worked"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-simple-regular-2",
+						"text": "We lived in Manchester for five years.",
+						"translation": "U Manchesteru smo živjeli pet godina.",
+						"focus": "lived",
+						"distractors": [
+							"liveed",
+							"livd"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-simple-regular-3",
+						"text": "The bus stopped outside the station.",
+						"translation": "Autobus se zaustavio ispred kolodvora.",
+						"focus": "stopped",
+						"distractors": [
+							"stoped",
+							"stopt"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-simple-regular-4",
+						"text": "She studied French at university.",
+						"translation": "Studirala je francuski na sveučilištu.",
+						"focus": "studied",
+						"distractors": [
+							"studyed",
+							"studed"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-simple-regular-5",
+						"text": "The children played in the garden all afternoon.",
+						"translation": "Djeca su se cijelo poslijepodne igrala u vrtu.",
+						"focus": "played",
+						"distractors": [
+							"plaied",
+							"plaid"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-simple-regular-6",
+						"text": "My grandparents moved to Spain two years ago.",
+						"translation": "Baka i djed preselili su se u Španjolsku prije dvije godine.",
+						"focus": "moved",
+						"distractors": [
+							"have moved",
+							"move"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-simple-regular-7",
+						"text": "I phoned my mum last night and we talked for an hour.",
+						"translation": "Sinoć sam nazvao mamu i razgovarali smo sat vremena.",
+						"focus": "talked",
+						"distractors": [
+							"have talked",
+							"talk"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"work",
+					"live",
+					"stop",
+					"study",
+					"play",
+					"ago",
+					"yesterday"
+				]
+			}
+		},
+		{
+			"row": 29,
+			"label": "Past simple: went, saw, did",
+			"lesson": {
+				"id": "a1-past-simple-irregular",
+				"level": "a1",
+				"title": "Past simple nepravilnih glagola: went, saw, did",
+				"summary": "Mnogi česti glagoli imaju nepravilno prošlo vrijeme: go/went, have/had, see/saw, do/did, make/made, get/got, come/came, take/took, say/said, buy/bought. U pitanjima i niječnim rečenicama stoji did ili didn't s osnovnim oblikom: Did you go? I didn't see her.",
+				"pattern": [
+					"nepravilno: go → went, see → saw, buy → bought, take → took, say → said",
+					"pitanje: Did + subjekt + osnovni oblik: Did you buy any bread? Yes, I did.",
+					"niječno: didn't + osnovni oblik: I didn't see her (ne I didn't saw her)."
+				],
+				"body": [
+					"Većina glagola tvori past simple s -ed, ali upravo su najčešći glagoli nepravilni i treba ih naučiti napamet. Najvažniji: go (ići) postaje went, have (imati) had, see (vidjeti) saw, do (raditi, činiti) did, make (napraviti, izraditi) made, get (dobiti) got, come (doći) came, take (uzeti) took, say (reći) said i buy (kupiti) bought. I ti su oblici isti za sve osobe i oba roda: I went (išao sam, išla sam), she went, they went. We went to the beach on Saturday (u subotu smo otišli na plažu). Kao kod pravilnih glagola, uz završeno vrijeme stoji past simple, a ne present perfect, iako hrvatski i tu kaže perfekt: We have gone to the beach on Saturday je pogrešno.",
+					"Pitanja i niječne rečenice tvoriš s did (prošlo vrijeme od do) i osnovnim oblikom glagola, to jest infinitivom bez to. Prošlost je već u did, zato glavni glagol ostaje nepromijenjen: Did you buy any bread? (jesi li kupio kruha?), ne Did you bought. I didn't see her (nisam je vidio), ne I didn't saw her. Isto vrijedi za pravilne glagole: Did you work? I didn't work. U hrvatskom jesi li kupio prošlost nosi glavni glagol (kupio), pa se did lako zaboravi ili se prošlost označi dvaput, i na did i na glavnom glagolu. Ta dvostruka prošlost najčešća je pogreška u ovoj lekciji; iza did i didn't uvijek provjeri stoji li osnovni oblik.",
+					"Kratki odgovor ponavlja samo did ili didn't, kao što hrvatski odgovara jesam ili nisam: Did you have a nice weekend? Yes, I did (jesi li lijepo proveo vikend? jesam). No, I didn't. Samo Yes je moguće, ali zvuči kratko; Yes, I had je pogrešno."
+				],
+				"examples": [
+					{
+						"id": "a1-past-simple-irregular-1",
+						"text": "We went to the beach on Saturday.",
+						"translation": "U subotu smo otišli na plažu.",
+						"focus": "went",
+						"distractors": [
+							"goed",
+							"have gone"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-simple-irregular-2",
+						"text": "I saw your sister in town yesterday.",
+						"translation": "Jučer sam vidio tvoju sestru u gradu.",
+						"focus": "saw",
+						"distractors": [
+							"seed",
+							"seen"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-simple-irregular-3",
+						"text": "Did you buy any bread?",
+						"translation": "Jesi li kupio kruha?",
+						"focus": "buy",
+						"distractors": [
+							"bought",
+							"buyed"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-simple-irregular-4",
+						"text": "I didn't see her at the party.",
+						"translation": "Nisam je vidio na zabavi.",
+						"focus": "see",
+						"distractors": [
+							"saw",
+							"seen"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-simple-irregular-5",
+						"text": "He made a cake for her birthday.",
+						"translation": "Napravio joj je tortu za rođendan.",
+						"focus": "made",
+						"distractors": [
+							"maked",
+							"make"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-simple-irregular-6",
+						"text": "She took the train to Glasgow.",
+						"translation": "Otišla je vlakom u Glasgow.",
+						"focus": "took",
+						"distractors": [
+							"taked",
+							"take"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-simple-irregular-7",
+						"text": "Did you have a nice weekend? Yes, I did.",
+						"translation": "Jesi li lijepo proveo vikend? Jesam.",
+						"focus": "did",
+						"distractors": [
+							"had",
+							"do"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-simple-irregular-8",
+						"text": "They came home late and said nothing.",
+						"translation": "Kasno su došli kući i ništa nisu rekli.",
+						"focus": "said",
+						"distractors": [
+							"sayed",
+							"sayd"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"go",
+					"see",
+					"buy",
+					"do",
+					"make",
+					"take",
+					"have",
+					"get",
+					"come",
+					"say"
+				]
+			}
+		},
+		{
+			"row": 30,
+			"label": "Word order: subject, verb, object",
+			"lesson": {
+				"id": "a1-word-order",
+				"level": "a1",
+				"title": "Red riječi: subjekt, glagol, objekt",
+				"summary": "U engleskoj rečenici red je stalan: subjekt, glagol, objekt: The dog bit the man. Subjekt se ne izostavlja i stoji ispred glagola, i nakon vremenskog izraza (Yesterday I went home) i u zavisnoj rečenici (because I was tired). Način, mjesto i vrijeme idu obično na kraj.",
+				"pattern": [
+					"subjekt + glagol + objekt: She speaks English very well.",
+					"vrijeme na početku, subjekt i dalje ispred glagola: Yesterday I went home early.",
+					"zavisna rečenica ima isti red kao glavna: because I was tired; that he lives in Cardiff"
+				],
+				"body": [
+					"U hrvatskom padeži pokazuju tko što radi, pa red riječi možeš slobodno mijenjati: pas je ugrizao čovjeka i čovjeka je ugrizao pas znače isto. Engleski tih nastavaka nema, zato značenje nosi red riječi: The dog bit the man (pas je ugrizao čovjeka) i The man bit the dog (čovjek je ugrizao psa) kažu različite stvari. Osnovni red je stalan: subjekt (subject), glagol (verb), objekt (object). Objekt ne smiješ staviti na početak samo zato da ga istakneš: tenis igramo nedjeljom je We play tennis on Sundays, ne Tennis we play. Između glagola i objekta ne umećeš izraz kao very well ili very much, a ni ispred glagola mu nije mjesto: She speaks English very well (ona jako dobro govori engleski), ne She very well speaks English ni She speaks very well English; I like football very much (jako volim nogomet), ne I like very much football.",
+					"Hrvatski često izostavlja subjekt, jer ga pokazuje nastavak glagola: igramo tenis, znam da živi u Cardiffu. Engleska rečenica uvijek treba subjekt, a gdje nema pravoga, stoji formalni it: We play tennis (igramo tenis), It's raining (pada kiša), I know that he lives in Cardiff (znam da živi u Cardiffu), ne I know that lives in Cardiff. Subjekt stoji ispred glagola i kad rečenica počinje vremenskim izrazom: Yesterday I went home early (jučer sam rano otišao kući), ne Yesterday went I home. To vrijedi i iza on Saturday (u subotu), then (onda) ili in the evening (navečer): On Saturday we visited my aunt (u subotu smo posjetili tetu). Zamjena subjekta i glagola u engleskom postoji prije svega u pitanjima.",
+					"Izrazi načina, mjesta i vremena stoje obično na kraju rečenice, tim redom: She sings well at home every day (svaki dan kod kuće lijepo pjeva). Vremenski izraz smije stajati i na samom početku. U zavisnoj rečenici, na primjer iza because (jer) ili that (da), red je isti kao u glavnoj rečenici: subjekt, glagol, ostalo. I didn't go out because I was tired (nisam izašao jer sam bio umoran). Hrvatsko jer sam bio umoran ima sam odmah iza jer, ali engleski ne pomiče glagol: subjekt I dolazi prvi, a was ostaje uz njega. Rečenice kao because I tired was ili that he in Cardiff lives nisu engleske."
+				],
+				"examples": [
+					{
+						"id": "a1-word-order-1",
+						"text": "Yesterday I went home early.",
+						"translation": "Jučer sam rano otišao kući.",
+						"focus": "I went",
+						"distractors": [
+							"went I",
+							"I gone"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-word-order-2",
+						"text": "She speaks English very well.",
+						"translation": "Ona jako dobro govori engleski.",
+						"focus": "English very well",
+						"distractors": [
+							"very well English",
+							"well English very"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-word-order-3",
+						"text": "I like football very much.",
+						"translation": "Jako volim nogomet.",
+						"focus": "football very much",
+						"distractors": [
+							"very much football",
+							"very football much"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-word-order-4",
+						"text": "I didn't go out because I was tired.",
+						"translation": "Nisam izašao jer sam bio umoran.",
+						"focus": "because I was tired",
+						"distractors": [
+							"because I tired was",
+							"because tired I was"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-word-order-5",
+						"text": "We play tennis in the park every Sunday.",
+						"translation": "Svake nedjelje igramo tenis u parku.",
+						"focus": "We play tennis",
+						"distractors": [
+							"Tennis play we",
+							"We tennis play"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-word-order-6",
+						"text": "On Saturday we visited my aunt.",
+						"translation": "U subotu smo posjetili tetu.",
+						"focus": "we visited",
+						"distractors": [
+							"visited we",
+							"did we visit"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-word-order-7",
+						"text": "I know that he lives in Cardiff.",
+						"translation": "Znam da živi u Cardiffu.",
+						"focus": "he lives in Cardiff",
+						"distractors": [
+							"he in Cardiff lives",
+							"lives he in Cardiff"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"because",
+					"well"
+				]
+			}
+		},
+		{
+			"row": 31,
+			"label": "and, but, or, because, so",
+			"lesson": {
+				"id": "a1-and-but-because",
+				"level": "a1",
+				"title": "Povezivanje rečenica: and, but, or, because, so",
+				"summary": "S and, but, or i so povezuješ dvije rečenice; so izriče posljedicu, because razlog: I was hungry, so I made a sandwich. I made a sandwich because I was hungry. Also stoji ispred glavnog glagola, too na kraju rečenice.",
+				"pattern": [
+					"rečenica + and / but / or / so + rečenica: It's cold today, but it's sunny.",
+					"posljedica: I was hungry, so I made a sandwich. Razlog: I made a sandwich because I was hungry.",
+					"also ispred glavnog glagola, too na kraju: She also speaks Italian. I like coffee too."
+				],
+				"body": [
+					"S and (i), but (ali) i or (ili) povezuješ dvije rečenice kao u hrvatskom: She opened the door and said hello (otvorila je vrata i pozdravila), It's cold today, but it's sunny (danas je hladno, ali je sunčano), Would you like tea or coffee? (želiš li čaj ili kavu?). So (pa, zato) izriče posljedicu, because (jer, zato što) razlog. Istu situaciju možeš reći na oba načina: I was hungry, so I made a sandwich (bio sam gladan pa sam napravio sendvič) i I made a sandwich because I was hungry (napravio sam sendvič jer sam bio gladan). I iza so i because rečenica ima svoj subjekt: because I was hungry, ne because was hungry.",
+					"Ispred but i so obično stoji zarez, ispred and i or samo u dugim rečenicama, a ispred because u pravilu ne stoji: I made a sandwich because I was hungry. Because povezuje cijelu rečenicu sa subjektom i glagolom. Ispred same imenice stoji because of (zbog): We stayed at home because of the rain (zbog kiše smo ostali kod kuće). Hrvatsko zbog kiše dakle nije because the rain. Više o tome dolazi kasnije.",
+					"Hrvatsko i, kad znači također, ima dva česta engleska prijevoda. Too stoji na kraju rečenice: I like tea, and I like coffee too (volim čaj, a volim i kavu). Also (također) stoji ispred glavnog glagola, ali iza be: She also speaks Italian (ona govori i talijanski), She is also a teacher (ona je također učiteljica). Prenijeti hrvatsko govori i talijanski riječ po riječ, dakle She speaks also Italian, tipična je pogreška. A i u značenju također nikad ne prevodiš s and: She speaks and Italian nije engleski."
+				],
+				"examples": [
+					{
+						"id": "a1-and-but-because-1",
+						"text": "I was hungry, so I made a sandwich.",
+						"translation": "Bio sam gladan pa sam napravio sendvič.",
+						"focus": "so",
+						"distractors": [
+							"because",
+							"also"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-and-but-because-2",
+						"text": "I made a sandwich because I was hungry.",
+						"translation": "Napravio sam sendvič jer sam bio gladan.",
+						"focus": "because",
+						"distractors": [
+							"so",
+							"because of"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-and-but-because-3",
+						"text": "It's cold today, but it's sunny.",
+						"translation": "Danas je hladno, ali je sunčano.",
+						"focus": "but",
+						"distractors": [
+							"so",
+							"or"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-and-but-because-4",
+						"text": "Would you like tea or coffee?",
+						"translation": "Želiš li čaj ili kavu?",
+						"focus": "or",
+						"distractors": [
+							"but",
+							"so"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-and-but-because-5",
+						"text": "She opened the door and said hello.",
+						"translation": "Otvorila je vrata i pozdravila.",
+						"focus": "and",
+						"distractors": [
+							"so",
+							"because"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-and-but-because-6",
+						"text": "We stayed at home because of the rain.",
+						"translation": "Zbog kiše smo ostali kod kuće.",
+						"focus": "because of",
+						"distractors": [
+							"because",
+							"so"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-and-but-because-7",
+						"text": "I like tea, and I like coffee too.",
+						"translation": "Volim čaj, a volim i kavu.",
+						"focus": "too",
+						"distractors": [
+							"either",
+							"neither"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-and-but-because-8",
+						"text": "She also speaks Italian.",
+						"translation": "Ona govori i talijanski.",
+						"focus": "also speaks",
+						"distractors": [
+							"speaks also",
+							"speaks too"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"and",
+					"but",
+					"or",
+					"because",
+					"so",
+					"also",
+					"too"
+				]
+			}
+		}
+	]
+}

@@ -1,0 +1,1430 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 19,
+			"label": "stop doing or stop to do?",
+			"lesson": {
+				"id": "b1-ing-or-to-meaning",
+				"level": "b1",
+				"title": "Glagoli s -ing ili to: stop doing ili stop to do?",
+				"summary": "Nakon remember, forget, stop, try, regret i go on značenje se mijenja ovisno o tome slijedi li -ing ili to: remember doing je sjećanje, remember to do zadatak; stop doing znači prestati, a stop to do zastati da bi se nešto učinilo.",
+				"pattern": [
+					"remember/forget doing (sjećanje na prošlo) · remember/forget to do (zadatak koji tek treba obaviti)",
+					"stop doing (prestati) · stop to do (zastati da bi) · try doing (isprobati) · try to do (truditi se)",
+					"regret doing (žaliti zbog) · regret to say (nažalost javiti) · like doing · would like to do"
+				],
+				"body": [
+					"Većina glagola traži ili -ing ili to + osnovni oblik glagola; kod nekih (begin, počinjati; start, početi) mogu stajati oba bez razlike u značenju. Kod nekoliko važnih glagola oblik ipak mijenja smisao. Pravilo za pamćenje: -ing gleda na nešto što se već dogodilo ili se upravo događa, a to gleda naprijed, na nešto što tek treba učiniti. I remember locking the door (sjećam se da sam zaključao vrata) sjećanje je na prošlost. Remember to lock the door (sjeti se zaključati vrata) zadatak je koji te tek čeka. Isto je s forget: I'll never forget seeing the sea for the first time (nikad neću zaboraviti kad sam prvi put vidio more) prema I forgot to buy milk (zaboravio sam kupiti mlijeko). Forget doing dolazi gotovo samo s never (nikad); u svakodnevici ti uglavnom treba forget to do. Hrvatski ti tu pomaže: sjećam se da sam odgovara obliku -ing, a sjeti se + infinitiv obliku to.",
+					"Kod stop je razlika posebno velika. Stop doing znači prestati nešto raditi: My dad stopped smoking (moj je tata prestao pušiti). Stop to do znači zaustaviti se da bi se učinilo nešto drugo; to ovdje znači da bi, kako bi: We stopped to have lunch (zaustavili smo se da ručamo). Upravo tu griješe hrvatski govornici: budući da kažemo prestao je pušiti s infinitivom, lako izleti he stopped to smoke, a to znači da je zastao kako bi zapalio cigaretu. Nakon stop u značenju prestati uvijek stoji -ing. I kod try postoje dva značenja, a hrvatski za oba ima pokušati: try to do (truditi se, nastojati) za nešto teško što možda neće uspjeti: I tried to open the window, but it was stuck (pokušao sam otvoriti prozor, ali je zapeo). Try doing znači nešto isprobati, kao pokus, da vidiš hoće li pomoći: Try turning it off and on again (probaj ga isključiti i ponovno uključiti).",
+					"Regret doing znači žaliti zbog nečega što si učinio: I regret not studying harder (žao mi je što nisam više učio). Regret to say, regret to tell ili regret to inform službeni je izraz za lošu vijest: We regret to inform you that your flight has been cancelled (sa žaljenjem Vas obavještavamo da je Vaš let otkazan). Go on doing znači nastaviti s nečim (She went on talking, nastavila je govoriti), a go on to do poslije učiniti nešto novo (He went on to become a doctor, poslije je postao liječnik). I na kraju: I like cooking (volim kuhati) opisuje ono što općenito voliš raditi, a I'd like to book a table (htio bih rezervirati stol) uljudna je želja, i nakon would like uvijek stoji to."
+				],
+				"examples": [
+					{
+						"id": "b1-ing-or-to-meaning-1",
+						"text": "I clearly remember locking the door when we left.",
+						"translation": "Jasno se sjećam da sam zaključao vrata kad smo izlazili.",
+						"focus": "locking",
+						"distractors": [
+							"to lock",
+							"lock"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ing-or-to-meaning-2",
+						"text": "Please remember to post this letter on your way to work.",
+						"translation": "Molim te, sjeti se poslati ovo pismo na putu na posao.",
+						"focus": "to post",
+						"distractors": [
+							"posting",
+							"post"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ing-or-to-meaning-3",
+						"text": "We were hungry, so we stopped to have lunch at a pub.",
+						"translation": "Bili smo gladni pa smo se zaustavili da ručamo u jednom pubu.",
+						"focus": "to have",
+						"distractors": [
+							"having",
+							"have"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ing-or-to-meaning-4",
+						"text": "My dad stopped smoking ten years ago.",
+						"translation": "Moj je tata prestao pušiti prije deset godina.",
+						"focus": "smoking",
+						"distractors": [
+							"to smoke",
+							"smoke"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ing-or-to-meaning-5",
+						"text": "I tried to open the window, but it was stuck.",
+						"translation": "Pokušao sam otvoriti prozor, ali je zapeo.",
+						"focus": "to open",
+						"distractors": [
+							"to opening",
+							"open"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ing-or-to-meaning-6",
+						"text": "We regret to inform you that your flight has been cancelled.",
+						"translation": "Sa žaljenjem Vas obavještavamo da je Vaš let otkazan.",
+						"focus": "to inform",
+						"distractors": [
+							"informing",
+							"inform"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ing-or-to-meaning-7",
+						"text": "I regret not studying harder at school.",
+						"translation": "Žao mi je što u školi nisam više učio.",
+						"focus": "studying",
+						"distractors": [
+							"to study",
+							"study"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ing-or-to-meaning-8",
+						"text": "I'd like to book a table for four, please.",
+						"translation": "Htio bih rezervirati stol za četvero, molim.",
+						"focus": "to book",
+						"distractors": [
+							"booking",
+							"book"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"remember",
+					"forget",
+					"stop",
+					"try",
+					"regret",
+					"like"
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Articles: life, the life, a life",
+			"lesson": {
+				"id": "b1-articles",
+				"level": "b1",
+				"title": "Članovi: life, the life, a life – kada nema člana?",
+				"summary": "Kad govoriš općenito, engleski ne stavlja član: Life is short, Dogs are loyal, I like music. The stoji samo uz nešto određeno. Bez člana su i go to bed, have breakfast, play tennis te mnoga imena mjesta poput Britain ili Mount Everest.",
+				"pattern": [
+					"općenito, bez člana: Life is short. Dogs need exercise. I like music.",
+					"određeno, s the: the music in this film, the dogs next door",
+					"go to bed/school/work, in hospital · have breakfast · play tennis · the UK, the Alps, ali Britain"
+				],
+				"body": [
+					"Hrvatski nema članove, pa je pitanje a, an ili the u engleskom stalni izazov. Dobra vijest: kad govoriš općenito, često ne treba nikakav član, baš kao u hrvatskom. Život je kratak glasi Life is short, a ne The life is short. Volim glazbu glasi I like music. Pravilo: kad općenito govoriš o nebrojivoj imenici (life, život; music, glazba; love, ljubav; money, novac) ili o cijeloj skupini u množini (dogs, psi; children, djeca), nema člana: Dogs need a lot of exercise (psima treba puno kretanja). The dolazi tek kad misliš na nešto određeno, što je jasno iz rečenice ili situacije: The music in this film is wonderful (glazba u ovom filmu je predivna), the dogs next door (susjedovi psi). Pitaj se dakle: mislim li na tu stvar općenito ili baš na ovu? Tko je naučio da engleski voli članove, često ih stavlja previše, pa kaže the life ili the nature (priroda) i kad govori općenito.",
+					"Kod nekih mjesta važno je zašto si ondje. School (škola), university (sveučilište), hospital (bolnica), prison (zatvor), church (crkva), bed (krevet) i work (posao) stoje bez the kad je riječ o njihovoj pravoj svrsi: go to school (ići u školu, kao učenik), go to bed (ići u krevet, na spavanje), go to work (ići na posao), be in hospital (ležati u bolnici, kao pacijent). Ako ondje ideš samo kao posjetitelj ili majstor, stoji the: I went to the school to talk to his teacher (otišao sam u školu razgovarati s njegovim učiteljem). U američkom engleskom kaže se in the hospital, a u britanskom in hospital. Ni obroci ni sportovi nemaju član: have breakfast (doručkovati), have lunch (ručati), have dinner (večerati), play tennis (igrati tenis), play football (igrati nogomet). Član dolazi uglavnom kad ispred stoji pridjev: We had a big breakfast (obilno smo doručkovali).",
+					"Kod imena mjesta pomaže jednostavna podjela. Bez člana stoji većina zemalja, gradova, kontinenata, pojedinačnih planina i jezera: Britain (Velika Britanija), England (Engleska), France (Francuska), London, Europe (Europa), Mount Everest, Lake Geneva (Ženevsko jezero). S the stoje zemlje s riječima Kingdom (kraljevstvo), States (države) ili Republic (republika) u imenu te zemlje u množini (the UK, the United States, the Netherlands, Nizozemska), rijeke (the Thames, Temza), mora i oceani (the Atlantic, Atlantik) i planinski lanci (the Alps, Alpe; the Pyrenees, Pireneji). Budući da hrvatski nema članove, ovdje nemaš što prenijeti iz materinskog jezika, pa je najbolje učiti imena zajedno s članom: Mount Everest i Lake Geneva bez the, ali the Alps i the Danube (Dunav) s the. Česte su pogreške the Mount Everest iz pretjeranog opreza i Alps bez člana."
+				],
+				"examples": [
+					{
+						"id": "b1-articles-1",
+						"text": "Life is too short to worry about small things.",
+						"translation": "Život je prekratak da bi se čovjek brinuo zbog sitnica.",
+						"focus": "Life",
+						"distractors": [
+							"The life",
+							"A life"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-articles-2",
+						"text": "The music in this film is wonderful.",
+						"translation": "Glazba u ovom filmu je predivna.",
+						"focus": "The music",
+						"distractors": [
+							"Music",
+							"A music"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-articles-3",
+						"text": "In general, dogs need more exercise than cats.",
+						"translation": "Općenito, psima treba više kretanja nego mačkama.",
+						"focus": "dogs",
+						"distractors": [
+							"the dogs",
+							"a dog"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-articles-4",
+						"text": "It's late, so I'm going to bed.",
+						"translation": "Kasno je, pa idem u krevet.",
+						"focus": "to bed",
+						"distractors": [
+							"to the bed",
+							"in bed"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-articles-5",
+						"text": "We usually have breakfast at about seven.",
+						"translation": "Obično doručkujemo oko sedam.",
+						"focus": "breakfast",
+						"distractors": [
+							"the breakfast",
+							"a breakfast"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-articles-6",
+						"text": "My sister plays tennis every Saturday.",
+						"translation": "Moja sestra svake subote igra tenis.",
+						"focus": "tennis",
+						"distractors": [
+							"the tennis",
+							"a tennis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-articles-7",
+						"text": "We spent a week walking in the Alps.",
+						"translation": "Proveli smo tjedan dana pješačeći po Alpama.",
+						"focus": "the Alps",
+						"distractors": [
+							"Alps",
+							"an Alps"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-articles-8",
+						"text": "Mount Everest is the highest mountain in the world.",
+						"translation": "Mount Everest je najviša planina na svijetu.",
+						"focus": "Mount Everest",
+						"distractors": [
+							"The Mount Everest",
+							"A Mount Everest"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"life",
+					"music",
+					"dog",
+					"school",
+					"hospital",
+					"bed",
+					"breakfast",
+					"tennis"
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "although, however, despite",
+			"lesson": {
+				"id": "b1-contrast",
+				"level": "b1",
+				"title": "Izražavanje suprotnosti: although, however, despite",
+				"summary": "Although i even though uvode zavisnu rečenicu, despite i in spite of stoje ispred imenice ili oblika -ing, a however povezuje dvije rečenice. Važno: nakon rečenice s although glavna rečenica nema but, iako hrvatski kaže iako ..., ali ...",
+				"pattern": [
+					"although / even though + rečenica: Although it was raining, we went out.",
+					"despite / in spite of + imenica ili -ing: Despite the rain... · despite feeling ill",
+					"rečenica. However, rečenica. · but, yet · whereas, while (usporedba) · nikad although ... but"
+				],
+				"body": [
+					"Although (iako) i even though (iako, premda; s jačim naglaskom) uvode zavisnu rečenicu sa subjektom i glagolom: Although it was raining, we went for a walk (iako je padala kiša, otišli smo u šetnju). Zavisna rečenica može stajati i iza: We went for a walk although it was raining. Pazi da engleska rečenica uvijek ima subjekt: it was raining, iako hrvatski kaže samo padala je kiša. Despite i in spite of (unatoč, usprkos) znače isto, ali iza njih ne dolazi rečenica, nego imenica ili oblik -ing: Despite the rain (unatoč kiši), She went to work despite feeling ill (otišla je na posao iako se osjećala bolesno). Pazi na oblik: despite bez of, ali in spite of s of. Despite of ne postoji.",
+					"However (međutim, ipak) povezuje dvije samostalne rečenice. Obično stoji na početku druge rečenice, iza točke ili točke sa zarezom, a iza njega dolazi zarez: The hotel was lovely. However, it was very expensive (hotel je bio divan. Međutim, bio je vrlo skup). U razgovoru se jednostavnije kaže but (ali): It was a cold day, but the sun was shining (bio je hladan dan, ali sunce je sjalo). Yet (a ipak) zvuči malo književnije i naglašava iznenađenje: He's very rich, yet he's never happy (jako je bogat, a ipak nikad nije sretan). Usput pazi: engleski ima samo jednu negaciju, pa je he's never happy, a ne he isn't never happy kao u hrvatskom nikad nije. Whereas i while (dok, a) suprotstavljaju dvije stvari koje su jednostavno različite: My brother loves football, whereas I prefer swimming (moj brat voli nogomet, a ja više volim plivanje).",
+					"Najčešća pogreška hrvatskih govornika jest spojiti although i but, jer na hrvatskom posve prirodno kažemo iako je stan malen, ali je udoban. U engleskom za suprotnost uvijek stoji samo jedna riječ: Although the flat is small, it's very comfortable (iako je stan malen, vrlo je udoban), ili: The flat is small, but it's very comfortable. Oboje zajedno je pogrešno. Nemoj ni miješati despite i although: cijela rečenica s glagolom traži although (although it rained), a imenica traži despite (despite the rain). Ako iza despite ipak želiš rečenicu, reci despite the fact that (unatoč činjenici da), kao hrvatsko unatoč tome što: despite the fact that it rained."
+				],
+				"examples": [
+					{
+						"id": "b1-contrast-1",
+						"text": "Although it was raining, we went for a walk.",
+						"translation": "Iako je padala kiša, otišli smo u šetnju.",
+						"focus": "Although",
+						"distractors": [
+							"Despite",
+							"However"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-2",
+						"text": "Despite the rain, we went for a walk.",
+						"translation": "Unatoč kiši otišli smo u šetnju.",
+						"focus": "Despite",
+						"distractors": [
+							"Although",
+							"Even though"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-3",
+						"text": "She went to work despite feeling ill.",
+						"translation": "Otišla je na posao iako se osjećala bolesno.",
+						"focus": "despite",
+						"distractors": [
+							"despite of",
+							"in spite"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-4",
+						"text": "The hotel was lovely. However, it was very expensive.",
+						"translation": "Hotel je bio divan. Međutim, bio je vrlo skup.",
+						"focus": "However",
+						"distractors": [
+							"Even though",
+							"Despite"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-5",
+						"text": "Even though he's lived here for years, he still gets lost.",
+						"translation": "Iako ovdje živi već godinama, još se uvijek gubi.",
+						"focus": "Even though",
+						"distractors": [
+							"Even",
+							"Despite"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-6",
+						"text": "Although the flat is small, it's very comfortable.",
+						"translation": "Iako je stan malen, vrlo je udoban.",
+						"focus": "it's",
+						"distractors": [
+							"but it's",
+							"however it's"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-7",
+						"text": "My brother loves football, whereas I prefer swimming.",
+						"translation": "Moj brat voli nogomet, a ja više volim plivanje.",
+						"focus": "whereas",
+						"distractors": [
+							"despite",
+							"in spite of"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-8",
+						"text": "It was a cold day, but the sun was shining.",
+						"translation": "Bio je hladan dan, ali sunce je sjalo.",
+						"focus": "but",
+						"distractors": [
+							"despite",
+							"in spite of"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"although",
+					"however",
+					"despite",
+					"spite",
+					"whereas",
+					"yet"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "so that, in order to, so...that",
+			"lesson": {
+				"id": "b1-purpose-result",
+				"level": "b1",
+				"title": "Svrha i posljedica: to, in order to, so that i so ... that",
+				"summary": "Svrhu (s kojim ciljem?) izražavaš s to, in order to, so as to ili so that, ali nikad s for + to. Ispred imenice stoji for: for a coffee. Posljedicu izražavaš sa so + pridjev + that, such a + pridjev + imenica + that, so ili as a result.",
+				"pattern": [
+					"svrha: to / in order to / so as to + osnovni oblik · so that + can/could/will/would · for + imenica",
+					"posljedica: so + pridjev + that · such (a) + pridjev + imenica + that",
+					"posljedica između rečenica: so · therefore · as a result"
+				],
+				"body": [
+					"Kad kažeš zašto nešto radiš, u engleskom je obično dovoljno to + osnovni oblik glagola, ondje gdje hrvatski kaže da ili kako bi: I went to the shop to buy some bread (otišao sam u dućan kupiti kruha). In order to i so as to (kako bi, da bi) znače isto, ali zvuče službenije. Niječni oblici su in order not to i so as not to: We spoke quietly in order not to wake the baby (govorili smo tiho da ne probudimo bebu). Hrvatski govornici ovdje često kažu for to buy ili for buying, jer u glavi čuju za. To je pogrešno: za svrhu radnje for stoji samo ispred imenice, dakle Let's stop for a coffee (stanimo na kavu), ali I stopped to buy a coffee (stao sam da kupim kavu). For + -ing opisuje samo čemu neki predmet služi: a knife for cutting bread (nož za rezanje kruha).",
+					"So that (da, kako bi) treba ti prije svega kad u dijelu sa svrhom radi druga osoba ili kad je potreban modalni glagol. Iza njega dolazi cijela rečenica sa subjektom, najčešće s can ili will za sadašnjost i could ili would za prošlost, slično hrvatskom kako bih mogao: I left early so that I could catch the train (krenuo sam rano kako bih stigao na vlak). I'll write it down so that I don't forget (zapisat ću to da ne zaboravim). Subjekt se iza so that ne smije izostaviti: so that I could, a ne so that could. U razgovoru that često otpadne: I left early so I could catch the train.",
+					"Za posljedicu postoje dva čvrsta obrasca, vrlo slična hrvatskom tako ... da i takav ... da. So stoji sam ispred pridjeva ili priloga: It was so cold that the lake froze (bilo je tako hladno da se jezero zaledilo). Such stoji ispred imenice, s a ako je riječ o brojivoj imenici u jednini: It was such a nice day that we had lunch in the garden (bio je tako lijep dan da smo ručali u vrtu). Taj a lako zaboraviš jer ga hrvatski nema, ali bez njega rečenica nije ispravna. Između dviju rečenica posljedicu izražavaš sa so (pa, zato): The road was closed, so we had to take the motorway (cesta je bila zatvorena, pa smo morali ići autocestom). Službeniji su therefore (stoga) i as a result (zbog toga, kao posljedica): The trains were cancelled. As a result, many people were late for work."
+				],
+				"examples": [
+					{
+						"id": "b1-purpose-result-1",
+						"text": "I went to the shop to buy some bread.",
+						"translation": "Otišao sam u dućan kupiti kruha.",
+						"focus": "to buy",
+						"distractors": [
+							"for buying",
+							"for to buy"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-result-2",
+						"text": "I left early so that I could catch the train.",
+						"translation": "Krenuo sam rano kako bih stigao na vlak.",
+						"focus": "so that",
+						"distractors": [
+							"for",
+							"in order to"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-result-3",
+						"text": "Let's stop for a coffee.",
+						"translation": "Stanimo na kavu.",
+						"focus": "for",
+						"distractors": [
+							"to",
+							"for to"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-result-4",
+						"text": "We spoke quietly in order not to wake the baby.",
+						"translation": "Govorili smo tiho kako ne bismo probudili bebu.",
+						"focus": "in order not to",
+						"distractors": [
+							"for not to",
+							"so that not to"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-result-5",
+						"text": "It was so cold that the lake froze.",
+						"translation": "Bilo je tako hladno da se jezero zaledilo.",
+						"focus": "so",
+						"distractors": [
+							"such",
+							"such a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-result-6",
+						"text": "It was such a nice day that we had lunch in the garden.",
+						"translation": "Bio je tako lijep dan da smo ručali u vrtu.",
+						"focus": "such a",
+						"distractors": [
+							"so",
+							"such"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-result-7",
+						"text": "The trains were cancelled. As a result, many people were late for work.",
+						"translation": "Vlakovi su bili otkazani. Zbog toga su mnogi zakasnili na posao.",
+						"focus": "As a result",
+						"distractors": [
+							"So that",
+							"In order to"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-result-8",
+						"text": "The road was closed, so we had to take the motorway.",
+						"translation": "Cesta je bila zatvorena, pa smo morali ići autocestom.",
+						"focus": "so",
+						"distractors": [
+							"such",
+							"in order"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"order",
+					"so",
+					"such",
+					"therefore",
+					"result",
+					"for"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "be used to and get used to",
+			"lesson": {
+				"id": "b1-be-used-to",
+				"level": "b1",
+				"title": "be used to i get used to: biti naviknut na nešto",
+				"summary": "I'm used to getting up early znači navikao sam rano ustajati; get used to znači naviknuti se. Iza toga dolazi imenica ili oblik -ing. Nešto sasvim drugo je used to + osnovni oblik za nekadašnje navike: I used to smoke (nekad sam pušio).",
+				"pattern": [
+					"be used to + imenica / -ing: I'm used to the noise. I'm used to getting up early.",
+					"get used to + imenica / -ing: You'll soon get used to it.",
+					"nekad: used to + osnovni oblik (navike i stanja) · would + osnovni oblik (samo radnje)"
+				],
+				"body": [
+					"Be used to (biti naviknut na nešto) opisuje da ti je nešto poznato i da ti više nije teško: I'm used to getting up early (navikao sam rano ustajati). She isn't used to the British weather yet (još nije navikla na britansko vrijeme). Get used to (naviknuti se na nešto) opisuje put do toga, dakle proces: It took me months to get used to driving on the left (trebali su mi mjeseci da se naviknem na vožnju lijevom stranom). You'll soon get used to it (brzo ćeš se naviknuti). Oba izraza postoje u svim vremenima jer se be i get mijenjaju posve normalno: I was used to (bio sam naviknut), I've got used to (navikao sam se), I'll get used to (naviknut ću se). Pazi: hrvatsko navikao sam oblikom je perfekt, ali opisuje stanje sada, pa mu najčešće odgovara I'm used to, a ne past simple.",
+					"To u be used to i get used to je prijedlog, a ne dio infinitiva. Zato iza njega dolazi imenica, zamjenica ili oblik -ing, ali nikad osnovni oblik: I'm used to getting up early, a ne I'm used to get up early. Upravo tu hrvatski govornici najčešće griješe, jer hrvatski kaže navikao sam ustajati s infinitivom, a to u engleskom inače tako često stoji ispred osnovnog oblika. Pomaže test: ako umjesto glagola možeš staviti it (I'm used to it, navikao sam na to), to je prijedlog i glagol traži -ing. Tako ostaje i u pitanjima: Are you used to working at night? (jesi li navikao raditi noću?)",
+					"Nešto sasvim drugo je used to + osnovni oblik bez be (nekad, prije). Njime pričaš o navikama i stanjima u prošlosti kojih danas više nema: We used to live in Manchester, but now we live in Leeds (prije smo živjeli u Manchesteru, a sada živimo u Leedsu). I used to have long hair (nekad sam imao dugu kosu). Hrvatski to kaže s nekad ili prije i nesvršenim glagolom; engleski used to dodaje da toga danas više nema. Za ponavljane radnje u pričama i sjećanjima možeš uzeti i would, slično hrvatskom znali smo ići: Every summer we would go to the seaside (svako smo ljeto znali ići na more). Would ide samo uz radnje, ne uz stanja kao have (imati), live (živjeti), be (biti) ili like (voljeti). Umjesto I used to have long hair ne možeš dakle reći I would have long hair."
+				],
+				"examples": [
+					{
+						"id": "b1-be-used-to-1",
+						"text": "I'm used to getting up early.",
+						"translation": "Navikao sam rano ustajati.",
+						"focus": "getting",
+						"distractors": [
+							"get",
+							"got"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-be-used-to-2",
+						"text": "It took me months to get used to driving on the left.",
+						"translation": "Trebali su mi mjeseci da se naviknem na vožnju lijevom stranom.",
+						"focus": "get used to",
+						"distractors": [
+							"be used to",
+							"use to"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-be-used-to-3",
+						"text": "We used to live in Manchester, but now we live in Leeds.",
+						"translation": "Prije smo živjeli u Manchesteru, a sada živimo u Leedsu.",
+						"focus": "used to live",
+						"distractors": [
+							"are used to living",
+							"use to live"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-be-used-to-4",
+						"text": "She isn't used to the British weather yet.",
+						"translation": "Još nije navikla na britansko vrijeme.",
+						"focus": "used to",
+						"distractors": [
+							"use to",
+							"using to"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-be-used-to-5",
+						"text": "Don't worry, you'll soon get used to it.",
+						"translation": "Ne brini, brzo ćeš se naviknuti.",
+						"focus": "get used",
+						"distractors": [
+							"get use",
+							"used",
+							"use"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-be-used-to-6",
+						"text": "Every summer we would go to the seaside with our grandparents.",
+						"translation": "Svako smo ljeto znali s bakom i djedom ići na more.",
+						"focus": "would go",
+						"distractors": [
+							"are used to go",
+							"would going"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-be-used-to-7",
+						"text": "I used to have long hair when I was a student.",
+						"translation": "Kao student nekad sam imao dugu kosu.",
+						"focus": "used to",
+						"distractors": [
+							"would",
+							"was used to"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-be-used-to-8",
+						"text": "Are you used to working at night?",
+						"translation": "Jesi li navikao raditi noću?",
+						"focus": "working",
+						"distractors": [
+							"work",
+							"worked"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"used",
+					"get",
+					"would"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "I had my hair cut",
+			"lesson": {
+				"id": "b1-have-done",
+				"level": "b1",
+				"title": "Dati nešto napraviti: I had my hair cut",
+				"summary": "Ono što netko drugi napravi za tebe izražavaš s have ili get + objekt + particip: I had my hair cut (bio sam na šišanju). Isti obrazac opisuje i nešto neugodno: He had his phone stolen (ukrali su mu mobitel). Za to se ne koriste let ni give.",
+				"pattern": [
+					"have / get + objekt + past participle: I had my hair cut. We're having the kitchen painted.",
+					"nešto neugodno: He had his phone stolen.",
+					"navesti nekoga: get somebody to do · have somebody do"
+				],
+				"body": [
+					"Kad nešto ne napraviš sam, nego to za tebe napravi frizer, servis ili majstor, u engleskom kažeš have + objekt + particip prošli (treći oblik glagola, past participle): I had my hair cut yesterday (jučer sam bio na šišanju). U razgovoru je get jednako uobičajen: She got her car repaired (dala je popraviti auto). Have može stajati u svim vremenima, i u trajnom obliku za dogovorene termine: We're having the kitchen painted next week (idući tjedan dajemo obojiti kuhinju). Pitanja i niječne rečenice tvoriš s do, did ili pomoćnim glagolom tog vremena: How often do you have your car serviced? (koliko često daješ auto na servis?)",
+					"Na hrvatskom kažemo ošišao sam se ili popravio sam auto i onda kad je posao obavio netko drugi. U engleskom je to zamka: I cut my hair znači da si sam rezao kosu škarama, a I repaired my car da si sam popravljao auto. Ako je to učinio netko drugi, treba ti have ili get. Hrvatsko dati nešto popraviti ne prevodi se glagolom give, a ni let (dopustiti) ne pristaje: I let cut my hair nije engleski. Pazi i na red riječi: objekt stoji između have i participa. I had cut my hair je past perfect i znači da si kosu sam bio odrezao. Usporedba pokazuje razliku: I painted the flat myself (sam sam obojio stan) prema I had it painted (dao sam ga obojiti). Još jedna česta rečenica: You should get your eyes tested (trebao bi otići na pregled vida).",
+					"Isti obrazac opisuje i nešto neugodno što ti se dogodilo, a da to nisi htio: He had his phone stolen on the bus (u autobusu su mu ukrali mobitel). She had her bag searched at the airport (u zračnoj luci pregledali su joj torbu). Hrvatski tu obično kaže ukrali su mu, bez pravog subjekta, a engleski rečenicu gradi oko osobe kojoj se to dogodilo. Uz to postoje dva srodna obrasca kad nekoga navedeš da nešto učini: get somebody to do something (nagovoriti nekoga da nešto učini) s to, na primjer I got my brother to help me (nagovorio sam brata da mi pomogne), i have somebody do something bez to, koji ćeš čuti ponajprije u hotelima i trgovinama: I'll have someone bring your bags up (reći ću nekome da Vam odnese prtljagu gore)."
+				],
+				"examples": [
+					{
+						"id": "b1-have-done-1",
+						"text": "I had my hair cut yesterday.",
+						"translation": "Jučer sam bio na šišanju.",
+						"focus": "had",
+						"distractors": [
+							"let",
+							"made"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-have-done-2",
+						"text": "We're having the kitchen painted next week.",
+						"translation": "Idući tjedan dajemo obojiti kuhinju.",
+						"focus": "painted",
+						"distractors": [
+							"paint",
+							"to paint"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-have-done-3",
+						"text": "She's getting her car repaired at the garage.",
+						"translation": "Daje popraviti auto u servisu.",
+						"focus": "repaired",
+						"distractors": [
+							"repair",
+							"to repair"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-have-done-4",
+						"text": "He had his phone stolen on the bus.",
+						"translation": "U autobusu su mu ukrali mobitel.",
+						"focus": "stolen",
+						"distractors": [
+							"stole",
+							"steal"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-have-done-5",
+						"text": "I didn't paint the flat myself. I had it painted.",
+						"translation": "Nisam sam obojio stan. Dao sam ga obojiti.",
+						"focus": "had it painted",
+						"distractors": [
+							"let it paint",
+							"had painted it"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-have-done-6",
+						"text": "You should get your eyes tested.",
+						"translation": "Trebao bi otići na pregled vida.",
+						"focus": "tested",
+						"distractors": [
+							"test",
+							"testing"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-have-done-7",
+						"text": "I got my brother to help me move house.",
+						"translation": "Nagovorio sam brata da mi pomogne pri selidbi.",
+						"focus": "to help",
+						"distractors": [
+							"help",
+							"helped"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-have-done-8",
+						"text": "How often do you have your car serviced?",
+						"translation": "Koliko često daješ auto na servis?",
+						"focus": "serviced",
+						"distractors": [
+							"service",
+							"to service"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"have",
+					"get",
+					"cut",
+					"repair",
+					"steal",
+					"service"
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "More phrasal verbs: look forward to, get on with",
+			"lesson": {
+				"id": "b1-phrasal-verbs",
+				"level": "b1",
+				"title": "Phrasal verbs od tri dijela: look forward to, get on with",
+				"summary": "Neki phrasal verbs imaju tri dijela: look forward to, get on with, run out of, put up with, come up with. Objekt nikad ne stoji između dijelova, nego na kraju, kao i kod look after ili deal with. Iza look forward to dolazi oblik -ing: I look forward to hearing from you.",
+				"pattern": [
+					"glagol + čestica + prijedlog + objekt: run out of milk, put up with the noise",
+					"look forward to + -ing: I look forward to hearing from you.",
+					"ne razdvaja se: look after the children (ne look the children after)"
+				],
+				"body": [
+					"Phrasal verb je glagol s malom česticom kao up (gore), out (van) ili on (na), koji zajedno s njom dobiva novo značenje. Hrvatski slično radi s prefiksima (pisati, ispisati, prepisati, potpisati), a engleski umjesto prefiksa stavlja česticu iza glagola. Neki phrasal verbs imaju čak tri dijela: glagol, česticu i prijedlog. Najčešći su look forward to (veseliti se nečemu), get on with (dobro se slagati s nekim), run out of (ostati bez nečega), put up with (trpjeti, podnositi) i come up with (smisliti, dosjetiti se). Značenje rijetko možeš pogoditi iz dijelova, zato ih učiš kao cjelinu: We've run out of milk (ostali smo bez mlijeka). I can't put up with this noise any longer (ne mogu više podnositi ovu buku). She came up with a brilliant idea (sjetila se sjajne ideje).",
+					"Kod ovih phrasal verbs od tri dijela objekt nikad ne stoji između dijelova, nego uvijek na kraju; samo prilog kao well (dobro) može stati u sredinu (get on well with): Do you get on with your neighbours? (slažeš li se sa susjedima?) Isto vrijedi za glagole sa samo jednim prijedlogom kao look after (brinuti se o, čuvati) i deal with (baviti se nečim, biti zadužen za): Could you look after the children on Saturday? (možeš li u subotu pričuvati djecu?), a ne look the children after. Slobodan hrvatski red riječi tu ne pomaže: engleski red je čvrst. Nemoj ni izostaviti dio: run out milk ili put up this noise nisu ispravni, a put up sam znači nešto objesiti ili postaviti.",
+					"Posebno je nezgodan look forward to. To je ovdje prijedlog, zato iza njega dolazi imenica ili oblik -ing: I look forward to hearing from you (veselim se Vašem odgovoru), tako završavaju mnoga službena pisma i e-poruke. Mnogi napišu look forward to hear, jer to inače tako često stoji ispred osnovnog oblika. O stilu: phrasal verbs posve su normalni u govornom engleskom i često zvuče prirodnije od jedne riječi. U službenim tekstovima radije se koriste glagoli latinskog podrijetla: find out (saznati) u razgovoru, discover (otkriti) u izvješću; put up with prema tolerate (tolerirati). U svakodnevici I've just found out (upravo sam saznao) zvuči prirodnije od I've just discovered."
+				],
+				"examples": [
+					{
+						"id": "b1-phrasal-verbs-1",
+						"text": "I look forward to hearing from you.",
+						"translation": "Veselim se Vašem odgovoru.",
+						"focus": "hearing",
+						"distractors": [
+							"hear",
+							"to hear"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-phrasal-verbs-2",
+						"text": "Do you get on with your neighbours?",
+						"translation": "Slažeš li se sa susjedima?",
+						"focus": "get on with",
+						"distractors": [
+							"get on",
+							"get with"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-phrasal-verbs-3",
+						"text": "We've run out of milk.",
+						"translation": "Ostali smo bez mlijeka.",
+						"focus": "out of",
+						"distractors": [
+							"out",
+							"of"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-phrasal-verbs-4",
+						"text": "I can't put up with this noise any longer.",
+						"translation": "Ne mogu više podnositi ovu buku.",
+						"focus": "put up with",
+						"distractors": [
+							"put with",
+							"put up"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-phrasal-verbs-5",
+						"text": "She came up with a brilliant idea.",
+						"translation": "Sjetila se sjajne ideje.",
+						"focus": "came up with",
+						"distractors": [
+							"came up of",
+							"came up"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-phrasal-verbs-6",
+						"text": "Could you look after the children on Saturday?",
+						"translation": "Možeš li u subotu pričuvati djecu?",
+						"focus": "look after the children",
+						"distractors": [
+							"look the children after",
+							"look after of the children"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-phrasal-verbs-7",
+						"text": "Who deals with complaints in your company?",
+						"translation": "Tko se u tvojoj tvrtki bavi pritužbama?",
+						"focus": "deals with",
+						"distractors": [
+							"deals",
+							"deals of"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-phrasal-verbs-8",
+						"text": "I've just found out that the shop closes at six.",
+						"translation": "Upravo sam saznao da dućan zatvara u šest.",
+						"focus": "found out",
+						"distractors": [
+							"discovered out",
+							"found up"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"look",
+					"forward",
+					"run",
+					"put",
+					"come",
+					"deal",
+					"find"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "so, such and such a",
+			"lesson": {
+				"id": "b1-so-such",
+				"level": "b1",
+				"title": "so, such i such a: tako hladno, takav dan",
+				"summary": "So stoji ispred pridjeva ili priloga bez imenice (so cold, so quickly). Such stoji ispred imenice u množini ili nebrojive imenice (such nice people), a such a ispred brojive imenice u jednini (such a long day). Hrvatsko takav dan ili tako dug dan glasi such a.",
+				"pattern": [
+					"so + pridjev / prilog: so cold, so well · so much / so many + imenica",
+					"such + (pridjev +) množina ili nebrojivo: such nice people, such good weather",
+					"such a + (pridjev +) jednina: such a long day, such a mess"
+				],
+				"body": [
+					"So i such na hrvatski se oboje mogu prevesti s tako ili takav, ali stoje na različitim mjestima. So stoji ispred pridjeva ili priloga iza kojeg nema imenice: It's so cold today! (danas je tako hladno!) You speak English so well (tako dobro govoriš engleski). Don't drive so fast! (ne vozi tako brzo!) Ako pak slijedi imenica, treba ti such, i onda kad između stoji pridjev: They're such nice people (to su tako dragi ljudi). We've had such good weather this week (ovaj smo tjedan imali tako lijepo vrijeme). Uz množinu i nebrojive imenice kao weather (vrijeme), advice (savjet) ili music (glazba) such stoji bez a.",
+					"Uz brojivu imenicu u jednini treba ti such a, a član a stoji iza such: It was such a long day (bio je to tako dug dan). I've never seen such a mess! (nikad nisam vidio takav nered!) Ovdje hrvatski govornici često griješe na dva načina. Budući da hrvatski nema članove, a se lako izgubi, pa nastane such long day. A budući da kažemo tako dug dan, izleti so long day ili so a long day. Sve je to pogrešno. Zapamti redoslijed such a + pridjev + imenica. Pomaže hrvatska podjela: tako ispred pridjeva bez imenice odgovara obliku so, a takav ispred imenice obliku such.",
+					"Ispred imenice stoje i so much i so many (toliko): so much work (toliko posla) uz nebrojive imenice, so many people (toliko ljudi) uz množinu: There were so many people at the party (na zabavi je bilo toliko ljudi). U govornom engleskom so i such ponajprije su pojačivači kojima izražavaš oduševljenje ili ljutnju, često s uskličnikom. S that iza sebe izražavaju posljedicu (so tired that, tako umoran da; such a nice day that, tako lijep dan da); to učiš u lekciji o svrsi i posljedici."
+				],
+				"examples": [
+					{
+						"id": "b1-so-such-1",
+						"text": "It's so cold today!",
+						"translation": "Danas je tako hladno!",
+						"focus": "so",
+						"distractors": [
+							"such",
+							"such a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-so-such-2",
+						"text": "They're such nice people.",
+						"translation": "To su tako dragi ljudi.",
+						"focus": "such",
+						"distractors": [
+							"so",
+							"such a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-so-such-3",
+						"text": "It was such a long day.",
+						"translation": "Bio je to tako dug dan.",
+						"focus": "such a",
+						"distractors": [
+							"so",
+							"a so"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-so-such-4",
+						"text": "We've had such good weather this week.",
+						"translation": "Ovaj smo tjedan imali tako lijepo vrijeme.",
+						"focus": "such",
+						"distractors": [
+							"such a",
+							"so"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-so-such-5",
+						"text": "You speak English so well!",
+						"translation": "Tako dobro govoriš engleski!",
+						"focus": "so",
+						"distractors": [
+							"such",
+							"such a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-so-such-6",
+						"text": "There were so many people at the party.",
+						"translation": "Na zabavi je bilo toliko ljudi.",
+						"focus": "so many",
+						"distractors": [
+							"so much",
+							"such many"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-so-such-7",
+						"text": "I've never seen such a mess!",
+						"translation": "Nikad nisam vidio takav nered!",
+						"focus": "such a",
+						"distractors": [
+							"so a",
+							"so"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-so-such-8",
+						"text": "Don't drive so fast!",
+						"translation": "Ne vozi tako brzo!",
+						"focus": "so",
+						"distractors": [
+							"such",
+							"so much"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"so",
+					"such",
+					"much",
+					"many"
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "Swimming is good for you: -ing as a noun",
+			"lesson": {
+				"id": "b1-gerund-subject",
+				"level": "b1",
+				"title": "Oblik -ing kao imenica: Swimming is good for you",
+				"summary": "Oblik -ing može stajati kao imenica: kao subjekt (Swimming is good for you), iza prijedloga (before leaving, good at cooking, by reading) i iza čvrstih izraza poput It's no use, It's worth, There's no point in i I can't help.",
+				"pattern": [
+					"-ing kao subjekt: Swimming is good for you. Smoking is bad for you.",
+					"prijedlog + -ing: before leaving, without saying, good at cooking, instead of waiting, by reading",
+					"It's no use crying. It's worth seeing. There's no point in going. I can't help laughing."
+				],
+				"body": [
+					"Oblik -ing (gerund) u engleskom se može koristiti kao imenica, slično hrvatskoj glagolskoj imenici plivanje ili pušenje. Može biti subjekt rečenice: Swimming is good for your back (plivanje je dobro za leđa). Smoking is bad for you (pušenje škodi zdravlju). Kad govoriš općenito, ispred nema člana: ne The swimming is good, nego Swimming is good. Ni osnovni oblik tu ne može stajati, iako hrvatski može reći i plivati je zdravo: Swim is good je pogrešno. Oblik -ing često stoji i kao objekt: I love cooking (volim kuhati).",
+					"Iza prijedloga u engleskom uvijek stoji oblik -ing, nikad osnovni oblik i nikad to: before leaving (prije odlaska), after eating (nakon jela), without saying goodbye (bez pozdrava), instead of waiting (umjesto čekanja), good at cooking (dobar u kuhanju), interested in learning (zainteresiran za učenje). Hrvatski ovdje često ima zavisnu rečenicu ili infinitiv (otišao je a da se nije pozdravio, umjesto da čeka), pa hrvatski govornici lako napišu without to say ili instead of to wait. U engleskom glasi: He left without saying goodbye (otišao je bez pozdrava). Način na koji se nešto postiže izražavaš s by + -ing, ondje gdje hrvatski ima tako da ili instrumental glagolske imenice: You can improve your English by reading a lot (engleski možeš poboljšati tako da puno čitaš, odnosno čitanjem). Ne uzimaj with, iako se hrvatski instrumental često prevodi sa with.",
+					"Neki čvrsti izrazi također traže oblik -ing. It's no use crying (nema smisla plakati). It's worth seeing (vrijedi to vidjeti), a isto tako The museum is worth seeing (muzej vrijedi pogledati). There's no point in waiting (nema svrhe čekati). I can't help laughing (ne mogu se suzdržati od smijeha). Nauči te izraze kao cjelinu, jer hrvatski na tim mjestima redovito ima infinitiv (nema smisla plakati, vrijedi vidjeti), a upravo se to lako prenese u engleski kao it's no use to cry."
+				],
+				"examples": [
+					{
+						"id": "b1-gerund-subject-1",
+						"text": "Swimming is good for your back.",
+						"translation": "Plivanje je dobro za leđa.",
+						"focus": "Swimming",
+						"distractors": [
+							"Swim",
+							"Swims"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-subject-2",
+						"text": "Before leaving, please turn off the lights.",
+						"translation": "Molim te, ugasi svjetla prije nego što odeš.",
+						"focus": "leaving",
+						"distractors": [
+							"leave",
+							"to leave"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-subject-3",
+						"text": "He left without saying goodbye.",
+						"translation": "Otišao je bez pozdrava.",
+						"focus": "saying",
+						"distractors": [
+							"say",
+							"to say"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-subject-4",
+						"text": "I'm not very good at cooking.",
+						"translation": "Nisam baš dobar u kuhanju.",
+						"focus": "cooking",
+						"distractors": [
+							"cook",
+							"to cook"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-subject-5",
+						"text": "It's no use crying about it now.",
+						"translation": "Sad nema smisla plakati zbog toga.",
+						"focus": "crying",
+						"distractors": [
+							"cry",
+							"cried"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-subject-6",
+						"text": "The museum is really worth seeing.",
+						"translation": "Muzej stvarno vrijedi pogledati.",
+						"focus": "seeing",
+						"distractors": [
+							"to see",
+							"see"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-subject-7",
+						"text": "There's no point in waiting any longer.",
+						"translation": "Nema svrhe više čekati.",
+						"focus": "waiting",
+						"distractors": [
+							"to wait",
+							"wait"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-subject-8",
+						"text": "You can improve your English by reading a lot.",
+						"translation": "Engleski možeš poboljšati tako da puno čitaš.",
+						"focus": "by reading",
+						"distractors": [
+							"with reading",
+							"by read"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"swim",
+					"smoke",
+					"without",
+					"instead",
+					"worth",
+					"point",
+					"use",
+					"help"
+				]
+			}
+		}
+	]
+}

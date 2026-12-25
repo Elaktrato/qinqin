@@ -1,0 +1,1528 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 21,
+			"label": "If it rains, we will stay at home",
+			"lesson": {
+				"id": "a2-first-conditional",
+				"level": "a2",
+				"title": "Das First Conditional: If it rains, we'll stay at home",
+				"summary": "Für reale Möglichkeiten in der Zukunft: if + Present Simple, im anderen Satzteil will + Grundform. Im if-Satz steht kein will. Unless heißt wenn nicht. When verwendest du, wenn etwas sicher passiert, if, wenn es nur möglich ist.",
+				"pattern": [
+					"If + Present Simple, will + Grundform: If it rains, we'll stay at home.",
+					"will + Grundform + if + Present Simple: We'll stay at home if it rains.",
+					"unless = if not: You won't pass unless you study."
+				],
+				"body": [
+					"Mit dem First Conditional (erster Bedingungssatz) sprichst du über etwas, das in der Zukunft wirklich passieren kann, und über seine Folge: If it rains tomorrow, we'll stay at home (Wenn es morgen regnet, bleiben wir zu Hause). Der Satz hat zwei Teile. Im if-Satz, der Bedingung, steht das Present Simple, also die einfache Gegenwart: if it rains, if I see him, if you don't hurry. Im Hauptsatz, der Folge, steht will + Grundform, meist verkürzt zu 'll: we'll stay, I'll tell him (ich sage es ihm), you'll miss the bus (du verpasst den Bus). Die Verneinung ist won't: If you don't hurry, you won't catch the train (Wenn du dich nicht beeilst, erwischst du den Zug nicht).",
+					"Der wichtigste Fehler: Im if-Satz steht kein will, auch wenn die Bedingung in der Zukunft liegt. Es heißt If I see Tom, I'll tell him (Wenn ich Tom sehe, sage ich es ihm), nicht If I will see Tom. Im Deutschen ist das eigentlich genauso, denn auch dort sagst du wenn ich ihn sehe und nicht wenn ich ihn sehen werde; der Fehler kommt eher daher, dass man im Englischen überall will erwartet. Umgekehrt brauchst du im Hauptsatz will: Wo das Deutsche einfach die Gegenwart nimmt (dann sage ich es ihm), steht im Englischen I'll tell him. Auch would gehört nicht in diesen Satz; would ist für unwahrscheinliche oder gedachte Situationen und kommt in einer späteren Lektion.",
+					"Die beiden Teile können in beliebiger Reihenfolge stehen. Steht der if-Satz am Anfang, setzt du ein Komma: If the shop is closed, I'll go to the supermarket (Wenn der Laden zu hat, gehe ich zum Supermarkt). Steht er am Ende, kommt normalerweise kein Komma: I'll go to the supermarket if the shop is closed. Das ist anders als im Deutschen, wo vor wenn immer ein Komma steht. Auch Fragen sind möglich: What will you do if the shop is closed? (Was machst du, wenn der Laden zu hat?)",
+					"Unless bedeutet if not, also wenn nicht oder es sei denn: You won't pass the exam unless you study harder (Du bestehst die Prüfung nicht, wenn du nicht fleißiger lernst). Nach unless steht der Satz positiv, also unless you study, nicht unless you don't study. Und noch ein Unterschied zum Deutschen: wenn deckt zwei englische Wörter ab. If nimmst du, wenn etwas nur möglich ist (If I have time, I'll come, falls ich Zeit habe). When nimmst du, wenn es sicher passiert und nur der Zeitpunkt offen ist: When I get home, I'll call you (Wenn ich nach Hause komme, rufe ich dich an). Auch nach when steht kein will."
+				],
+				"examples": [
+					{
+						"id": "a2-first-conditional-1",
+						"text": "If it rains tomorrow, we'll stay at home.",
+						"translation": "Wenn es morgen regnet, bleiben wir zu Hause.",
+						"focus": "rains",
+						"distractors": [
+							"will rain",
+							"rained",
+							"rain"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-first-conditional-2",
+						"text": "If I see Tom, I'll tell him.",
+						"translation": "Wenn ich Tom sehe, sage ich es ihm.",
+						"focus": "see",
+						"distractors": [
+							"will see",
+							"saw",
+							"sees"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-first-conditional-3",
+						"text": "If you don't hurry, you'll miss the bus.",
+						"translation": "Wenn du dich nicht beeilst, verpasst du den Bus.",
+						"focus": "you'll miss",
+						"distractors": [
+							"you would miss",
+							"you missed",
+							"you will missed"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-first-conditional-4",
+						"text": "You won't pass the exam unless you study harder.",
+						"translation": "Du bestehst die Prüfung nicht, wenn du nicht fleißiger lernst.",
+						"focus": "unless",
+						"distractors": [
+							"except",
+							"without",
+							"if not"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-first-conditional-5",
+						"text": "What will you do if the shop is closed?",
+						"translation": "Was machst du, wenn der Laden zu hat?",
+						"focus": "is",
+						"distractors": [
+							"will be",
+							"would be",
+							"be"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-first-conditional-6",
+						"text": "She'll be really happy if you send her a card.",
+						"translation": "Sie freut sich bestimmt sehr, wenn du ihr eine Karte schickst.",
+						"focus": "send",
+						"distractors": [
+							"will send",
+							"sent",
+							"sends"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-first-conditional-7",
+						"text": "I'll call you when I get home.",
+						"translation": "Ich rufe dich an, wenn ich nach Hause komme.",
+						"focus": "get",
+						"distractors": [
+							"will get",
+							"got",
+							"gets"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"if",
+					"unless",
+					"will",
+					"rain"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "The man who lives next door",
+			"lesson": {
+				"id": "a2-relative-clauses",
+				"level": "a2",
+				"title": "Relativsätze: the man who lives next door, the book I bought",
+				"summary": "Notwendige Relativsätze sagen, welche Person oder Sache gemeint ist: who für Personen, which für Dinge, that für beides, where für Orte, whose für Besitz. Ist das Pronomen Objekt, kann es wegfallen (the book I bought). Kein Komma, kein zusätzliches Pronomen.",
+				"pattern": [
+					"Person + who / that: the man who lives next door; Ding + which / that: the bus that goes to the station",
+					"Ort + where: the café where we met; Besitz + whose: a friend whose sister is a pilot",
+					"Objekt: the book (that) I bought, nicht the book I bought it"
+				],
+				"body": [
+					"Ein Relativsatz beschreibt ein Nomen genauer. In dieser Lektion geht es um die notwendigen Relativsätze (defining relative clauses): Sie sagen, welche Person oder welches Ding gemeint ist, und ohne sie wäre der Satz unklar. The man who lives next door is a doctor (Der Mann, der nebenan wohnt, ist Arzt). Im Deutschen ändert sich das Relativpronomen nach Geschlecht und Fall: der, die, das, den, dem, deren. Im Englischen ist es viel einfacher: Who steht für Personen, which für Dinge und Tiere, und that geht für beides und ist in der gesprochenen Sprache sehr häufig: the bus that goes to the station (der Bus, der zum Bahnhof fährt). Where verwendest du für Orte: the café where we first met (das Café, wo wir uns kennengelernt haben). Whose (dessen, deren) zeigt Besitz: a friend whose sister is a pilot (ein Freund, dessen Schwester Pilotin ist). Verwechsle whose nicht mit who's, der Kurzform von who is.",
+					"Ein typischer Fehler von Deutschsprachigen ist what als Relativpronomen, weil man im Deutschen oft das, was oder umgangssprachlich das Buch, was ich gelesen habe sagt. The film what we saw ist im Englischen falsch; richtig ist the film that we saw oder the film which we saw. What steht nur ohne Bezugswort und heißt dann das, was: What you said is true (Was du gesagt hast, stimmt).",
+					"Ist das Relativpronomen das Subjekt des Relativsatzes, muss es stehen: Do you know anyone who speaks Japanese? (Kennst du jemanden, der Japanisch spricht?) Ist es das Objekt, also folgt ein eigenes Subjekt wie I oder we, kann es wegfallen, und das tun Briten im Gespräch sehr oft: the book I bought yesterday (das Buch, das ich gestern gekauft habe), the film we saw (der Film, den wir gesehen haben). Wichtig: Das Relativpronomen ersetzt das Objekt, du darfst es also nicht noch einmal mit it oder him wiederholen. Es heißt the man who I met, nicht the man who I met him; the film we saw, nicht the film we saw it. Auch Deutschsprachigen passiert dieser Fehler.",
+					"Notwendige Relativsätze stehen im Englischen ohne Komma: The woman who lives upstairs is a nurse (Die Frau, die oben wohnt, ist Krankenschwester). Im Deutschen steht vor jedem Relativsatz ein Komma; im Englischen würde ein Komma bedeuten, dass der Satz nur eine Zusatzinformation ist, und dann geht that nicht mehr. Lass das Komma bei diesen Sätzen also einfach weg."
+				],
+				"examples": [
+					{
+						"id": "a2-relative-clauses-1",
+						"text": "The man who lives next door is a doctor.",
+						"translation": "Der Mann, der nebenan wohnt, ist Arzt.",
+						"focus": "who",
+						"distractors": [
+							"which",
+							"what",
+							"whose"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-clauses-2",
+						"text": "Is this the bus that goes to the station?",
+						"translation": "Ist das der Bus, der zum Bahnhof fährt?",
+						"focus": "that",
+						"distractors": [
+							"what",
+							"who",
+							"where"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-clauses-3",
+						"text": "That's the café where we first met.",
+						"translation": "Das ist das Café, wo wir uns kennengelernt haben.",
+						"focus": "where",
+						"distractors": [
+							"which",
+							"who",
+							"what"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-clauses-4",
+						"text": "I've got a friend whose sister is a pilot.",
+						"translation": "Ich habe einen Freund, dessen Schwester Pilotin ist.",
+						"focus": "whose",
+						"distractors": [
+							"who's",
+							"who",
+							"which"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-clauses-5",
+						"text": "The film we saw last night was brilliant.",
+						"translation": "Der Film, den wir gestern Abend gesehen haben, war großartig.",
+						"focus": "we saw",
+						"distractors": [
+							"we saw it",
+							"what we saw",
+							"which we saw it"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-clauses-6",
+						"text": "Do you know anyone who speaks Japanese?",
+						"translation": "Kennst du jemanden, der Japanisch spricht?",
+						"focus": "who speaks",
+						"distractors": [
+							"speaks",
+							"who speak",
+							"which speaks"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-clauses-7",
+						"text": "Here's the key which opens the back door.",
+						"translation": "Hier ist der Schlüssel, der die Hintertür aufschließt.",
+						"focus": "which",
+						"distractors": [
+							"who",
+							"where",
+							"what"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"who",
+					"which",
+					"that",
+					"where",
+					"whose"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "used to: I used to play football",
+			"lesson": {
+				"id": "a2-used-to",
+				"level": "a2",
+				"title": "used to: I used to play football (früher habe ich ...)",
+				"summary": "Used to + Grundform beschreibt Gewohnheiten und Zustände in der Vergangenheit, die heute nicht mehr gelten: I used to smoke. Frage und Verneinung mit did: Did you use to...? I didn't use to... Für die Gegenwart gibt es kein used to; dort nimmst du das Present Simple, oft mit usually.",
+				"pattern": [
+					"used to + Grundform: I used to smoke. There used to be a cinema here.",
+					"Frage und Verneinung: Did you use to live here? We didn't use to have a car.",
+					"Gegenwart: I usually get up at seven (nicht I use to)"
+				],
+				"body": [
+					"Mit used to + Grundform sagst du, dass etwas früher regelmäßig so war und heute nicht mehr: I used to smoke, but I stopped five years ago (Früher habe ich geraucht, aber vor fünf Jahren habe ich aufgehört). Im Deutschen sagst du dafür meist früher + Vergangenheit; im Englischen trägt used to diese Bedeutung schon in sich. Used to passt für wiederholte Handlungen (I used to play football, ich habe früher Fußball gespielt) und für Zustände (She used to be very shy, sie war früher sehr schüchtern). Mit there: There used to be a cinema in our street (Früher gab es in unserer Straße ein Kino). Ausgesprochen wird es /ˈjuːs tə/, mit einem scharfen s, nicht wie das Verb use mit z.",
+					"Frage und Verneinung bildest du mit did, und weil did schon die Vergangenheit zeigt, steht danach use ohne d: Did you use to live in Manchester? (Hast du früher in Manchester gewohnt?), We didn't use to have a car (Früher hatten wir kein Auto). Man sieht oft Did you used to geschrieben, aber im Unterricht und in sorgfältigem Englisch gilt use. Du kannst in all diesen Sätzen auch das Past Simple, die einfache Vergangenheit, nehmen: I played football when I was young. Used to betont nur stärker, dass es eine Gewohnheit war, die vorbei ist.",
+					"Used to gibt es nur in der Vergangenheit. Für Gewohnheiten in der Gegenwart nimmst du das Present Simple, oft mit usually (normalerweise): These days I usually get up at seven (Heutzutage stehe ich meistens um sieben auf). I use to get up at seven ist falsch. Verwechsle used to außerdem nicht mit be used to + -ing (an etwas gewöhnt sein, I'm used to getting up early); das ist eine andere Struktur und kommt in einer späteren Lektion. I was used to smoke ist deshalb doppelt falsch."
+				],
+				"examples": [
+					{
+						"id": "a2-used-to-1",
+						"text": "I used to smoke, but I stopped five years ago.",
+						"translation": "Früher habe ich geraucht, aber vor fünf Jahren habe ich aufgehört.",
+						"focus": "used to",
+						"distractors": [
+							"use to",
+							"was used to",
+							"usually"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-used-to-2",
+						"text": "Did you use to live in Manchester?",
+						"translation": "Hast du früher in Manchester gewohnt?",
+						"focus": "use",
+						"distractors": [
+							"used",
+							"using",
+							"uses"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-used-to-3",
+						"text": "We didn't use to have a car.",
+						"translation": "Früher hatten wir kein Auto.",
+						"focus": "use",
+						"distractors": [
+							"used",
+							"uses",
+							"using"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-used-to-4",
+						"text": "There used to be a cinema in our street.",
+						"translation": "Früher gab es in unserer Straße ein Kino.",
+						"focus": "used to be",
+						"distractors": [
+							"was used to be",
+							"use to be",
+							"used to being"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-used-to-5",
+						"text": "When I was a child, I used to spend every summer on my grandparents' farm.",
+						"translation": "Als Kind habe ich jeden Sommer auf dem Bauernhof meiner Großeltern verbracht.",
+						"focus": "used to spend",
+						"distractors": [
+							"use to spend",
+							"was used to spend",
+							"used to spending"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-used-to-6",
+						"text": "These days I usually get up at seven.",
+						"translation": "Heutzutage stehe ich meistens um sieben auf.",
+						"focus": "usually",
+						"distractors": [
+							"use to",
+							"used to",
+							"am used to"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-used-to-7",
+						"text": "She used to be very shy, but now she loves parties.",
+						"translation": "Früher war sie sehr schüchtern, aber jetzt liebt sie Partys.",
+						"focus": "used to be",
+						"distractors": [
+							"was used to be",
+							"use to be",
+							"is used to be"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"use",
+					"usually",
+					"smoke"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Phrasal verbs: get up, turn on",
+			"lesson": {
+				"id": "a2-phrasal-verbs",
+				"level": "a2",
+				"title": "Phrasal Verbs: get up, turn on, look after",
+				"summary": "Ein Phrasal Verb ist ein Verb mit Partikel wie up, on, off, zusammen mit neuer Bedeutung: get up, look for, give up. Bei vielen kann ein Nomen vor oder nach der Partikel stehen, ein Pronomen steht immer dazwischen: turn it on. Manche lassen sich nicht trennen: look after the children.",
+				"pattern": [
+					"Verb + Partikel: get up, give up, find out, look for, look after",
+					"trennbar: turn the light on / turn on the light, aber nur turn it on",
+					"untrennbar: look after the children, look for them"
+				],
+				"body": [
+					"Ein Phrasal Verb besteht aus einem Verb und einer kleinen Partikel wie up, down, on, off, out oder for. Zusammen haben sie oft eine Bedeutung, die du aus den einzelnen Wörtern nicht erraten kannst: give up (aufgeben, mit etwas aufhören), find out (herausfinden), look after (sich um jemanden kümmern), pick up (abholen). Phrasal Verbs sind im britischen Alltagsenglisch überall, viel häufiger als die förmlicheren Einzelwörter: Man sagt He gave up smoking (Er hat mit dem Rauchen aufgehört) und Can you find out when the train leaves? (Kannst du herausfinden, wann der Zug fährt?). Lerne sie wie Vokabeln, immer mit einem Beispielsatz. Sie erinnern an deutsche trennbare Verben wie aufstehen oder anmachen: get up (aufstehen), turn on (anmachen), put on (anziehen), take off (ausziehen).",
+					"Viele Phrasal Verbs mit Objekt sind trennbar: Ein Nomen kann vor oder nach der Partikel stehen. Turn the light on und turn on the light (Mach das Licht an) sind beide richtig, genauso Take your shoes off und Take off your shoes (Zieh die Schuhe aus). Ist das Objekt aber ein Pronomen wie it, them, him oder you, muss es zwischen Verb und Partikel stehen: Turn it on, nicht turn on it; Put it on (Zieh ihn an), nicht put on it; I'll pick you up (Ich hole dich ab), nicht I'll pick up you. Das ist der häufigste Fehler mit Phrasal Verbs.",
+					"Einige Phrasal Verbs lassen sich nicht trennen; das Objekt steht immer nach der Partikel, auch ein Pronomen. Dazu gehören look after (sich kümmern um) und look for (suchen): My grandmother looks after the children (Meine Oma passt auf die Kinder auf), I'm looking for my glasses (Ich suche meine Brille), Can you help me look for them? Hier ist die Partikel eigentlich eine Präposition. Ob ein Verb trennbar ist, sagt dir das Wörterbuch; die meisten mit for, after und into sind es nicht. Einige Phrasal Verbs stehen meist ohne Objekt: get up (aufstehen), wake up (aufwachen), go out (ausgehen)."
+				],
+				"examples": [
+					{
+						"id": "a2-phrasal-verbs-1",
+						"text": "The TV is too loud. Can you turn it down?",
+						"translation": "Der Fernseher ist zu laut. Kannst du ihn leiser machen?",
+						"focus": "turn it down",
+						"distractors": [
+							"turn down it",
+							"it turn down",
+							"turn it under"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-phrasal-verbs-2",
+						"text": "I've lost my glasses. Can you help me look for them?",
+						"translation": "Ich habe meine Brille verloren. Kannst du mir helfen, sie zu suchen?",
+						"focus": "for",
+						"distractors": [
+							"up",
+							"out",
+							"on"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-phrasal-verbs-3",
+						"text": "Here's your coat. Put it on, it's freezing outside.",
+						"translation": "Hier ist dein Mantel. Zieh ihn an, draußen ist es eiskalt.",
+						"focus": "Put it on",
+						"distractors": [
+							"Put on it",
+							"Puts it on",
+							"On put it"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-phrasal-verbs-4",
+						"text": "My grandmother looks after the children on Fridays.",
+						"translation": "Freitags passt meine Oma auf die Kinder auf.",
+						"focus": "looks after the children",
+						"distractors": [
+							"looks the children after",
+							"looks after of the children"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-phrasal-verbs-5",
+						"text": "He gave up smoking last year.",
+						"translation": "Er hat letztes Jahr mit dem Rauchen aufgehört.",
+						"focus": "gave up",
+						"distractors": [
+							"gave off",
+							"gave out",
+							"gave in"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-phrasal-verbs-6",
+						"text": "Can you find out when the next train leaves?",
+						"translation": "Kannst du herausfinden, wann der nächste Zug fährt?",
+						"focus": "find out",
+						"distractors": [
+							"find up",
+							"found out",
+							"find off"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-phrasal-verbs-7",
+						"text": "I'll pick you up at the station at eight.",
+						"translation": "Ich hole dich um acht am Bahnhof ab.",
+						"focus": "pick you up",
+						"distractors": [
+							"pick up you",
+							"you pick up",
+							"pick you on"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-phrasal-verbs-8",
+						"text": "Take your shoes off before you come in, please.",
+						"translation": "Zieh bitte die Schuhe aus, bevor du reinkommst.",
+						"focus": "off",
+						"distractors": [
+							"of",
+							"out",
+							"down"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"get",
+					"turn",
+					"put",
+					"look",
+					"give",
+					"find",
+					"pick",
+					"take"
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "into, out of, across: movement",
+			"lesson": {
+				"id": "a2-prepositions-movement",
+				"level": "a2",
+				"title": "Präpositionen der Bewegung: into, out of, across, through, past",
+				"summary": "Präpositionen der Bewegung zeigen die Richtung: to, into, out of, onto, across, through, along, past, up, down, over, towards. Go home und come home stehen ohne to. Arrive in für Städte und Länder, arrive at für Gebäude und Orte, nie arrive to.",
+				"pattern": [
+					"to (zu, nach), into (hinein), out of (heraus), onto (auf ... hinauf)",
+					"across (über, quer), through (durch), along (entlang), past (vorbei an), towards (auf ... zu)",
+					"go home (ohne to); arrive in London, arrive at the hotel; get on / off the bus, get in / out of the car"
+				],
+				"body": [
+					"Präpositionen der Bewegung sagen, wohin oder auf welchem Weg sich jemand bewegt. To heißt zu oder nach: go to school (zur Schule gehen), fly to Spain (nach Spanien fliegen). Into heißt in ... hinein: He jumped into the pool (Er sprang in den Pool). Out of ist das Gegenteil, aus ... heraus: She took her phone out of her bag (Sie nahm ihr Handy aus der Tasche). Onto heißt auf ... hinauf: The cat jumped onto the sofa (Die Katze sprang aufs Sofa). Across bedeutet von einer Seite zur anderen, über oder quer über: walk across the bridge (über die Brücke gehen). Through heißt durch etwas hindurch: The train goes through a tunnel (Der Zug fährt durch einen Tunnel). Along heißt entlang: walk along the river (am Fluss entlanggehen). Past heißt an etwas vorbei: go past the church (an der Kirche vorbeigehen); schreib es nicht wie passed, die Vergangenheit von pass. Dazu kommen up (hinauf), down (hinunter), over (über etwas hinweg) und towards (auf ... zu).",
+					"Im Deutschen zeigt oft der Fall die Richtung: in der Küche (wo) gegenüber in die Küche (wohin). Das Englische hat dafür eigene Wörter: in und on für den Ort, into und onto für die Bewegung. Nach manchen Verben wie get, put oder jump steht im Alltag für die Bewegung aber auch in oder on: get in the car (ins Auto steigen), put it in the fridge (stell es in den Kühlschrank). Home ist eine Besonderheit: Nach go, come und get steht home ohne Präposition. I'm going home (Ich gehe nach Hause), What time did you get home? (Wann bist du nach Hause gekommen?). I'm going to home oder at home für die Richtung ist falsch; at home heißt zu Hause, also wo du bist.",
+					"Arrive (ankommen) steht nie mit to, auch wenn man an eine Richtung denkt wie bei go to. Bei Städten und Ländern sagst du arrive in: What time did you arrive in London? (Wann bist du in London angekommen?) Bei Gebäuden, Bahnhöfen, Flughäfen und anderen Orten sagst du arrive at: We arrived at the hotel just before midnight (Wir kamen kurz vor Mitternacht im Hotel an). Bei Verkehrsmitteln kommt es darauf an, ob du darin stehen und herumgehen kannst oder obendrauf sitzt: Busse, Züge, Flugzeuge, Schiffe, aber auch Fahrräder haben get on und get off (einsteigen, aussteigen): Get off the bus at the next stop (Steig an der nächsten Haltestelle aus). In Autos und Taxis sitzt du drin, deshalb get in und get out of: Get in the car, we're late! (Steig ins Auto, wir sind spät dran!)"
+				],
+				"examples": [
+					{
+						"id": "a2-prepositions-movement-1",
+						"text": "He jumped into the pool.",
+						"translation": "Er sprang in den Pool.",
+						"focus": "into",
+						"distractors": [
+							"onto",
+							"to",
+							"in to"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-movement-2",
+						"text": "She took her phone out of her bag.",
+						"translation": "Sie nahm ihr Handy aus der Tasche.",
+						"focus": "out of",
+						"distractors": [
+							"out",
+							"off",
+							"from out"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-movement-3",
+						"text": "I'm tired. I'm going home.",
+						"translation": "Ich bin müde. Ich gehe nach Hause.",
+						"focus": "going home",
+						"distractors": [
+							"going to home",
+							"going at home",
+							"going in home"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-movement-4",
+						"text": "What time did you arrive in London?",
+						"translation": "Wann bist du in London angekommen?",
+						"focus": "in",
+						"distractors": [
+							"to",
+							"on",
+							"into"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-movement-5",
+						"text": "We arrived at the hotel just before midnight.",
+						"translation": "Wir kamen kurz vor Mitternacht im Hotel an.",
+						"focus": "at",
+						"distractors": [
+							"to",
+							"on",
+							"into"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-movement-6",
+						"text": "Get off the bus at the next stop.",
+						"translation": "Steig an der nächsten Haltestelle aus dem Bus aus.",
+						"focus": "off",
+						"distractors": [
+							"out",
+							"down",
+							"away"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-movement-7",
+						"text": "Get in the car, we're late!",
+						"translation": "Steig ins Auto, wir sind spät dran!",
+						"focus": "in",
+						"distractors": [
+							"on",
+							"onto",
+							"up"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-movement-8",
+						"text": "Walk across the bridge and go past the church.",
+						"translation": "Geh über die Brücke und an der Kirche vorbei.",
+						"focus": "past",
+						"distractors": [
+							"passed",
+							"pass",
+							"over"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"into",
+					"across",
+					"through",
+					"along",
+					"past",
+					"arrive",
+					"home"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "all, every, each and both",
+			"lesson": {
+				"id": "a2-all-every-each",
+				"level": "a2",
+				"title": "all, every, each und both: alle, jeder, beide",
+				"summary": "Every steht mit Singular (every day, every child), all mit Plural oder Unzählbarem (all children, all day = den ganzen Tag). Each betont die einzelnen Mitglieder (each of them). Both heißt beide. All und both stehen nach be und vor dem Hauptverb: They are all here, We both like jazz.",
+				"pattern": [
+					"every / each + Singular: every child, each room has; all + Plural: all the shops are",
+					"each of / both of / all of + the, my, them: each of the students, both of them",
+					"Stellung: They are all here. We both like jazz."
+				],
+				"body": [
+					"Every und all heißen beide so viel wie jeder oder alle, stehen aber mit verschiedenen Formen. Every steht mit einem Nomen im Singular und einem Verb im Singular (nur mit Zahlen wie every two weeks, alle zwei Wochen, folgt ein Plural): Every child in the class has got a tablet (Jedes Kind in der Klasse hat ein Tablet). All steht mit einem Nomen im Plural oder einem unzählbaren Nomen: All the shops are closed on Sunday (Alle Geschäfte haben sonntags zu). Every children oder all child gibt es nicht. Vorsicht bei Zeitangaben: every day heißt jeden Tag, all day heißt den ganzen Tag: Yesterday I was in bed all day with a cold (Gestern lag ich mit einer Erkältung den ganzen Tag im Bett). Ebenso all morning (den ganzen Vormittag), all week (die ganze Woche).",
+					"Each (jeder einzelne) ähnelt every, betont aber die einzelnen Mitglieder einer Gruppe, oft einer kleinen: Each room has its own bathroom (Jedes Zimmer hat ein eigenes Bad). Auch each steht mit dem Singular. Vor the, my, these oder einem Pronomen brauchst du of: each of the students, each of them (jeder von ihnen). Every kann so nicht stehen; every of them ist falsch, du sagst every one of them oder einfach each of them.",
+					"Both heißt beide und bezieht sich immer auf genau zwei: I've got two sisters, and both of them live in Leeds (Ich habe zwei Schwestern, und beide wohnen in Leeds). Both of steht vor them, us, the und my, wobei of vor the und my auch fehlen kann: both my sisters. Für mehr als zwei nimmst du all. All und both können auch nach dem Subjekt stehen. Dann kommen sie nach be und vor dem Hauptverb: They are all here (Sie sind alle da), We both like jazz (Wir mögen beide Jazz). Deutschsprachige sagen gern We like both jazz, weil im Deutschen beide nach dem Verb steht; im Englischen steht both vor like."
+				],
+				"examples": [
+					{
+						"id": "a2-all-every-each-1",
+						"text": "Every child in the class has got a tablet.",
+						"translation": "Jedes Kind in der Klasse hat ein Tablet.",
+						"focus": "Every child",
+						"distractors": [
+							"All child",
+							"Every children",
+							"All the child"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-all-every-each-2",
+						"text": "All the shops are closed on Sunday.",
+						"translation": "Sonntags haben alle Geschäfte zu.",
+						"focus": "All",
+						"distractors": [
+							"Every",
+							"Each"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-all-every-each-3",
+						"text": "Yesterday I was in bed all day with a cold.",
+						"translation": "Gestern lag ich mit einer Erkältung den ganzen Tag im Bett.",
+						"focus": "all day",
+						"distractors": [
+							"every day",
+							"all the days",
+							"whole day"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-all-every-each-4",
+						"text": "The teacher spoke to each of the students.",
+						"translation": "Die Lehrerin sprach mit jedem einzelnen Schüler.",
+						"focus": "each of",
+						"distractors": [
+							"every of",
+							"each",
+							"every"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-all-every-each-5",
+						"text": "We both like jazz.",
+						"translation": "Wir mögen beide Jazz.",
+						"focus": "We both like",
+						"distractors": [
+							"Both we like",
+							"We like both"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-all-every-each-6",
+						"text": "They are all here now, so we can start.",
+						"translation": "Jetzt sind alle da, wir können also anfangen.",
+						"focus": "all",
+						"distractors": [
+							"every",
+							"each of",
+							"whole"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-all-every-each-7",
+						"text": "I've got two sisters, and both of them live in Leeds.",
+						"translation": "Ich habe zwei Schwestern, und beide wohnen in Leeds.",
+						"focus": "both of them",
+						"distractors": [
+							"both them",
+							"all of them",
+							"them both of"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-all-every-each-8",
+						"text": "Each room has its own bathroom.",
+						"translation": "Jedes Zimmer hat ein eigenes Bad.",
+						"focus": "has",
+						"distractors": [
+							"have",
+							"are having"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"all",
+					"every",
+					"each",
+					"both"
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "before, after, when, until, while",
+			"lesson": {
+				"id": "a2-time-clauses",
+				"level": "a2",
+				"title": "Zeitsätze: before, after, when, until, while, as soon as",
+				"summary": "Nach before, after, when, while, until und as soon as steht für die Zukunft das Present Simple, nicht will: after I finish. Until heißt bis (so lange), by heißt bis spätestens. During steht mit einem Nomen, while mit einem Satz.",
+				"pattern": [
+					"when / before / after / until / as soon as + Present Simple, will im Hauptsatz",
+					"until five (die ganze Zeit bis fünf) / by five (spätestens um fünf)",
+					"during + Nomen: during the film; while + Satz: while you were out"
+				],
+				"body": [
+					"Zeitsätze beginnen mit before (bevor), after (nachdem), when (wenn, als), while (während), until oder till (bis) und as soon as (sobald). Sprichst du über die Zukunft, steht im Zeitsatz das Present Simple, nicht will, genau wie nach if: I'll call you as soon as I get to the airport (Ich rufe dich an, sobald ich am Flughafen bin), After we finish dinner, we'll watch a film (Wenn wir mit dem Essen fertig sind, schauen wir einen Film), Brush your teeth before you go to bed (Putz dir die Zähne, bevor du ins Bett gehst). Will steht nur im Hauptsatz. Wie bei if kann der Zeitsatz vorn oder hinten stehen; vorn bekommt er ein Komma.",
+					"Until und by heißen im Deutschen beide oft bis, bedeuten aber Verschiedenes. Until (oder till) sagt, dass etwas die ganze Zeit bis zu einem Zeitpunkt andauert: I'll be here until five (Ich bin bis fünf hier), Wait here until I come back (Warte hier, bis ich zurückkomme). By heißt spätestens, nicht später als: Please send me the report by Friday (Schick mir den Bericht bitte bis Freitag). Wenn du im Deutschen bis spätestens sagen könntest, ist by richtig. Send it until Friday ist ein typischer Fehler von Deutschsprachigen.",
+					"During und while heißen beide während, aber during ist eine Präposition und steht mit einem Nomen: I fell asleep during the film (Ich bin während des Films eingeschlafen). While ist eine Konjunktion und leitet einen ganzen Satz mit Subjekt und Verb ein: Somebody called while you were out (Jemand hat angerufen, während du weg warst). While the film oder during you were out ist also falsch."
+				],
+				"examples": [
+					{
+						"id": "a2-time-clauses-1",
+						"text": "I'll call you as soon as I get to the airport.",
+						"translation": "Ich rufe dich an, sobald ich am Flughafen bin.",
+						"focus": "get",
+						"distractors": [
+							"will get",
+							"got",
+							"am getting"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-clauses-2",
+						"text": "Wait here until I come back.",
+						"translation": "Warte hier, bis ich zurückkomme.",
+						"focus": "until",
+						"distractors": [
+							"by",
+							"during",
+							"while"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-clauses-3",
+						"text": "Please send me the report by Friday.",
+						"translation": "Schick mir den Bericht bitte bis Freitag.",
+						"focus": "by",
+						"distractors": [
+							"until",
+							"till",
+							"during"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-clauses-4",
+						"text": "I fell asleep during the film.",
+						"translation": "Ich bin während des Films eingeschlafen.",
+						"focus": "during",
+						"distractors": [
+							"while",
+							"for",
+							"when"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-clauses-5",
+						"text": "Somebody called while you were out.",
+						"translation": "Jemand hat angerufen, während du weg warst.",
+						"focus": "while",
+						"distractors": [
+							"during",
+							"until",
+							"by"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-clauses-6",
+						"text": "Brush your teeth before you go to bed.",
+						"translation": "Putz dir die Zähne, bevor du ins Bett gehst.",
+						"focus": "go",
+						"distractors": [
+							"will go",
+							"went",
+							"goes"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-clauses-7",
+						"text": "After we finish dinner, we'll watch a film.",
+						"translation": "Wenn wir mit dem Essen fertig sind, schauen wir einen Film.",
+						"focus": "finish",
+						"distractors": [
+							"will finish",
+							"finished",
+							"finishes"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"before",
+					"after",
+					"until",
+					"while",
+					"during",
+					"soon"
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "a few, a little, few, little",
+			"lesson": {
+				"id": "a2-few-little",
+				"level": "a2",
+				"title": "a few, a little, few, little: ein paar, ein bisschen, wenige",
+				"summary": "A few steht mit Plural, a little mit Unzählbarem; beide heißen ein paar, ein bisschen und klingen positiv. Ohne a heißen few und little wenig, nicht genug und klingen negativ. Im Gespräch sagt man oft a bit of. Quite a few heißt ziemlich viele.",
+				"pattern": [
+					"a few + Plural (ein paar): a few questions; a little + Unzählbares (ein bisschen): a little milk",
+					"few / little ohne a = wenig, zu wenig: very few people, very little time",
+					"a bit of + Unzählbares (gesprochen): a bit of Spanish; quite a few = ziemlich viele"
+				],
+				"body": [
+					"Few und little bedeuten beide eine kleine Menge. Few steht mit zählbaren Nomen im Plural, little mit unzählbaren Nomen: a few questions (ein paar Fragen), a few minutes (ein paar Minuten), aber a little milk (ein bisschen Milch), a little time (ein bisschen Zeit). Es ist dieselbe Unterscheidung wie bei many und much. Im Deutschen sagst du ein paar und ein bisschen, und das hilft: Wo du ein paar sagen würdest, ist es meist a few; wo du ein bisschen sagen würdest, a little.",
+					"Der kleine Artikel a ändert die Bedeutung. A few und a little sind positiv: Es gibt etwas, und das reicht. Don't worry, we've still got a few minutes (Keine Sorge, wir haben noch ein paar Minuten). Few und little ohne a sind negativ: fast nichts, nicht genug, wie das deutsche wenig. Very few people came to the party (Es kamen nur sehr wenige Leute zur Party), We've got very little time, so let's hurry (Wir haben sehr wenig Zeit, also beeilen wir uns). Few und little allein klingen etwas förmlich; im Gespräch stehen sie meist mit very oder man sagt not many und not much.",
+					"In der gesprochenen Sprache sagen Briten statt a little sehr oft a bit of: I speak a bit of Spanish (Ich spreche ein bisschen Spanisch), Can I have a bit of cake? (Kann ich ein bisschen Kuchen haben?) Das of ist dabei nötig, a bit Spanish ist falsch. Quite a few bedeutet, anders als man denken könnte, ziemlich viele: There are quite a few good restaurants near here (Hier in der Nähe gibt es ziemlich viele gute Restaurants)."
+				],
+				"examples": [
+					{
+						"id": "a2-few-little-1",
+						"text": "Can I ask you a few questions?",
+						"translation": "Darf ich dir ein paar Fragen stellen?",
+						"focus": "a few",
+						"distractors": [
+							"a little",
+							"few",
+							"a bit"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-few-little-2",
+						"text": "Would you like a little milk in your tea?",
+						"translation": "Möchtest du ein bisschen Milch in deinen Tee?",
+						"focus": "a little",
+						"distractors": [
+							"a few",
+							"little",
+							"few"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-few-little-3",
+						"text": "Very few people came to the party.",
+						"translation": "Es kamen nur sehr wenige Leute zur Party.",
+						"focus": "few",
+						"distractors": [
+							"little",
+							"a few",
+							"less"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-few-little-4",
+						"text": "We've got very little time, so let's hurry.",
+						"translation": "Wir haben sehr wenig Zeit, also beeilen wir uns.",
+						"focus": "little",
+						"distractors": [
+							"few",
+							"a little",
+							"less"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-few-little-5",
+						"text": "I speak a bit of Spanish.",
+						"translation": "Ich spreche ein bisschen Spanisch.",
+						"focus": "a bit of",
+						"distractors": [
+							"a bit",
+							"a few",
+							"few"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-few-little-6",
+						"text": "There are quite a few good restaurants near here.",
+						"translation": "Hier in der Nähe gibt es ziemlich viele gute Restaurants.",
+						"focus": "quite a few",
+						"distractors": [
+							"quite a little",
+							"quite few",
+							"quite little"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-few-little-7",
+						"text": "Don't worry, we've still got a few minutes before the train leaves.",
+						"translation": "Keine Sorge, wir haben noch ein paar Minuten, bevor der Zug fährt.",
+						"focus": "a few",
+						"distractors": [
+							"few",
+							"a little",
+							"little"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"few",
+					"little",
+					"bit",
+					"quite"
+				]
+			}
+		},
+		{
+			"row": 29,
+			"label": "the red one, the new ones",
+			"lesson": {
+				"id": "a2-one-ones",
+				"level": "a2",
+				"title": "one und ones: the red one, the brown ones",
+				"summary": "One und ones ersetzen ein zählbares Nomen, damit du es nicht wiederholen musst, vor allem nach einem Adjektiv oder nach this, that, which: I prefer the brown ones. Bei unzählbaren Nomen steht kein one: I like white wine more than red.",
+				"pattern": [
+					"the / a + Adjektiv + one (Singular) / ones (Plural): a new one, the brown ones",
+					"this one, that one, which one: Which one is yours?",
+					"unzählbar ohne one: white wine or red, nicht red one"
+				],
+				"body": [
+					"Im Deutschen kannst du ein Adjektiv allein stehen lassen: Ich mag die schwarzen Schuhe nicht, ich nehme lieber die braunen. Im Englischen geht das bei zählbaren Nomen meist nicht; nach the, a oder this kann ein einfaches Adjektiv nicht allein stehen. Damit du das Nomen nicht wiederholen musst, setzt du one (Singular) oder ones (Plural) ein: I don't like the black shoes. I prefer the brown ones (Ich mag die schwarzen Schuhe nicht. Mir gefallen die braunen besser). My old phone was slow, so I bought a new one (Mein altes Handy war langsam, deshalb habe ich ein neues gekauft). Ein neues heißt also a new one, nicht a new. Das ist der typische Fehler von Deutschsprachigen.",
+					"One steht auch nach this, that und which: Do you want this cake or that one? (Willst du diesen Kuchen oder den da?), There are three bags here. Which one is yours? (Hier sind drei Taschen. Welche ist deine?). Im Plural sagt man meist these und those ohne ones, aber which ones ist üblich. Nach a steht one mit Adjektiv (a clean one, eine saubere); ohne Adjektiv sagst du einfach one: Have you got a pen? Yes, I've got one (Hast du einen Stift? Ja, ich habe einen).",
+					"One ersetzt nur zählbare Nomen. Bei unzählbaren Nomen wie wine, milk, bread oder music lässt du das Adjektiv allein stehen: I like white wine more than red (Ich mag Weißwein lieber als Rotwein). Red one wäre hier falsch, weil man Wein nicht zählt. Auch nach Zahlen ohne Adjektiv steht meist kein one: I've got two (ich habe zwei). Statt my one sagst du meist einfach mine: It's mine (Das ist meins)."
+				],
+				"examples": [
+					{
+						"id": "a2-one-ones-1",
+						"text": "I don't like the black shoes. I prefer the brown ones.",
+						"translation": "Ich mag die schwarzen Schuhe nicht. Mir gefallen die braunen besser.",
+						"focus": "brown ones",
+						"distractors": [
+							"brown",
+							"brown one",
+							"brown them"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-one-ones-2",
+						"text": "These cups are dirty. Can you get me a clean one?",
+						"translation": "Diese Tassen sind schmutzig. Kannst du mir eine saubere holen?",
+						"focus": "a clean one",
+						"distractors": [
+							"a clean",
+							"clean one",
+							"a clean it"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-one-ones-3",
+						"text": "There are three bags here. Which one is yours?",
+						"translation": "Hier sind drei Taschen. Welche ist deine?",
+						"focus": "one",
+						"distractors": [
+							"ones",
+							"it",
+							"this"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-one-ones-4",
+						"text": "I like white wine more than red.",
+						"translation": "Ich mag Weißwein lieber als Rotwein.",
+						"focus": "than red",
+						"distractors": [
+							"than red one",
+							"than red ones"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-one-ones-5",
+						"text": "My old phone was slow, so I bought a new one.",
+						"translation": "Mein altes Handy war langsam, deshalb habe ich ein neues gekauft.",
+						"focus": "a new one",
+						"distractors": [
+							"a new",
+							"new one",
+							"a new ones"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-one-ones-6",
+						"text": "Do you want this cake or that one?",
+						"translation": "Willst du diesen Kuchen oder den da?",
+						"focus": "that one",
+						"distractors": [
+							"that ones",
+							"those one",
+							"that it"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-one-ones-7",
+						"text": "These apples are nice, but the green ones are sweeter.",
+						"translation": "Diese Äpfel sind gut, aber die grünen sind süßer.",
+						"focus": "green ones",
+						"distractors": [
+							"green",
+							"green one",
+							"green apple"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"one"
+				]
+			}
+		},
+		{
+			"row": 30,
+			"label": "bored or boring?",
+			"lesson": {
+				"id": "a2-adjectives-ed-ing",
+				"level": "a2",
+				"title": "Adjektive auf -ed und -ing: bored oder boring?",
+				"summary": "Adjektive auf -ed sagen, wie sich jemand fühlt (I'm bored, ich langweile mich), Adjektive auf -ing, was dieses Gefühl auslöst (The film is boring). Mehrere Adjektive stehen in fester Reihenfolge: Meinung, Größe, Alter, Farbe, Material.",
+				"pattern": [
+					"-ed: wie sich jemand fühlt: bored, interested, tired, excited, surprised",
+					"-ing: was das Gefühl auslöst: boring, interesting, tiring, exciting, surprising",
+					"Reihenfolge: Meinung, Größe, Alter, Farbe, Material: a nice little old wooden box"
+				],
+				"body": [
+					"Zu vielen Verben für Gefühle gibt es zwei Adjektive. Das Adjektiv auf -ed beschreibt, wie sich eine Person fühlt: I'm bored (Mir ist langweilig, ich langweile mich), We were very surprised (Wir waren sehr überrascht), The kids are so excited (Die Kinder sind ganz aufgeregt). Das Adjektiv auf -ing beschreibt die Sache oder die Person, die dieses Gefühl auslöst: The film was boring (Der Film war langweilig), It was a long, tiring journey (Es war eine lange, anstrengende Reise). Weitere Paare sind interested und interesting (interessiert, interessant), tired und tiring (müde, ermüdend), excited und exciting (aufgeregt, spannend).",
+					"Im Deutschen gibt es nicht immer zwei Formen: Mir ist langweilig sagt man ohne ein eigenes Adjektiv für das Gefühl, und deshalb sagen Deutschsprachige leicht I'm boring, wenn sie I'm bored meinen. Aber I'm boring heißt Ich bin langweilig, also ein langweiliger Mensch, und das willst du über dich wohl nicht sagen. Ähnlich: Are you interested in history? (Interessierst du dich für Geschichte?), nicht Are you interesting in history. Eine Faustregel: Für das Gefühl einer Person nimmst du -ed; sagst du -ing über eine Person, beschreibst du, wie sie auf andere wirkt.",
+					"Stehen mehrere Adjektive vor einem Nomen, folgen sie im Englischen einer festen Reihenfolge: zuerst die Meinung (nice, beautiful, lovely), dann Größe (big, little), Alter (old, new), Farbe (red, black) und Material (wooden, glass). Also a nice little old wooden box (eine schöne kleine alte Holzkiste) und He bought a beautiful old wooden table (Er hat einen schönen alten Holztisch gekauft). Muttersprachler denken darüber nicht nach, aber eine andere Reihenfolge klingt für sie sofort falsch. Mehr als zwei oder drei Adjektive verwendet man im Alltag selten."
+				],
+				"examples": [
+					{
+						"id": "a2-adjectives-ed-ing-1",
+						"text": "The film was so boring that I fell asleep.",
+						"translation": "Der Film war so langweilig, dass ich eingeschlafen bin.",
+						"focus": "boring",
+						"distractors": [
+							"bored",
+							"boredom"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adjectives-ed-ing-2",
+						"text": "I'm so bored. Shall we go for a walk?",
+						"translation": "Mir ist so langweilig. Wollen wir spazieren gehen?",
+						"focus": "bored",
+						"distractors": [
+							"boring",
+							"boredom"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adjectives-ed-ing-3",
+						"text": "Are you interested in history?",
+						"translation": "Interessierst du dich für Geschichte?",
+						"focus": "interested",
+						"distractors": [
+							"interesting",
+							"interest"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adjectives-ed-ing-4",
+						"text": "It was a long, tiring journey.",
+						"translation": "Es war eine lange, anstrengende Reise.",
+						"focus": "tiring",
+						"distractors": [
+							"tired",
+							"tiredly"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adjectives-ed-ing-5",
+						"text": "We were very surprised to see him.",
+						"translation": "Wir waren sehr überrascht, ihn zu sehen.",
+						"focus": "surprised",
+						"distractors": [
+							"surprising",
+							"surprise"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adjectives-ed-ing-6",
+						"text": "The kids are so excited about the holiday.",
+						"translation": "Die Kinder freuen sich so auf den Urlaub.",
+						"focus": "excited",
+						"distractors": [
+							"exciting",
+							"excite"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adjectives-ed-ing-7",
+						"text": "He bought a beautiful old wooden table.",
+						"translation": "Er hat einen schönen alten Holztisch gekauft.",
+						"focus": "beautiful old wooden",
+						"distractors": [
+							"wooden old beautiful",
+							"old beautiful wooden",
+							"beautiful wooden old"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"bored",
+					"boring",
+					"interested",
+					"interesting",
+					"tired",
+					"excited",
+					"surprised"
+				]
+			}
+		}
+	]
+}

@@ -1,0 +1,1594 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 11,
+			"label": "Adverbs: quickly, well, hard",
+			"lesson": {
+				"id": "a2-adverbs",
+				"level": "a2",
+				"title": "Prilozi: quickly, well, hard – kako netko nešto radi",
+				"summary": "Prilozi kažu kako netko nešto radi. Najčešće pridjevu dodaješ -ly (slow, slowly); good postaje well, a fast, hard i late ostaju isti. Nakon look, sound, feel, taste, smell i seem stoji pridjev: You look tired.",
+				"pattern": [
+					"pridjev + -ly: slow → slowly, careful → carefully, easy → easily",
+					"good → well; fast, hard, late ostaju isti (hardly = jedva, lately = u posljednje vrijeme)",
+					"look, sound, feel, taste, smell, seem + pridjev: You look tired."
+				],
+				"body": [
+					"Pridjev opisuje imenicu: a slow train (spor vlak). Prilog opisuje glagol, dakle kako netko nešto radi: The train moved slowly (Vlak je išao sporo). U hrvatskom prilog često zvuči kao srednji rod pridjeva (sporo, pažljivo), a u engleskom prilog obično dobiva nastavak -ly: slow, slowly; quick, quickly (brz, brzo); careful, carefully (pažljiv, pažljivo); quiet, quietly (tih, tiho). Ako pridjev završava na suglasnik + y, y prelazi u i: easy, easily (lak, lako); happy, happily (sretan, sretno). Od -le nastaje -ly: gentle, gently (nježan, nježno). Česta je pogreška pridjev na mjestu priloga: He drives careful umjesto točnog He drives carefully (Vozi pažljivo). Prilog obično stoji iza glagola i iza objekta, ne između njih. Hrvatski red riječi je slobodan, pa kažeš i Govori vrlo dobro engleski, ali u engleskom je samo She speaks English very well (Ona vrlo dobro govori engleski), nikad She speaks very well English.",
+					"Neki su prilozi nepravilni. Prilog od good (dobar) je well (dobro): She's a good singer, she sings well (Ona je dobra pjevačica, dobro pjeva). Rečenicu She sings good čut ćeš ponekad u razgovornom jeziku, ali u tvom engleskom to je pogrešno. Fast (brz, brzo), hard (težak; naporno, marljivo) i late (kasan, kasno) imaju kao prilog isti oblik kao pridjev: a fast car (brz automobil), he drives fast (vozi brzo); a hard job (težak posao), she works hard (naporno radi); a late train (zakašnjeli vlak), the train arrived late (vlak je stigao kasno). Riječ fastly ne postoji. Pazi na hardly i lately: to su posebne riječi s drugim značenjem. Hardly znači jedva, gotovo ne (I hardly know him, jedva ga poznajem), a lately znači u posljednje vrijeme (Have you seen her lately? Jesi li je vidio u posljednje vrijeme?). She hardly works dakle ne znači da je marljiva, nego gotovo suprotno: gotovo ništa ne radi.",
+					"Nakon nekih glagola ne stoji prilog, nego pridjev, jer opisuje subjekt, a ne radnju: look (izgledati), sound (zvučati), feel (osjećati se), taste (imati okus), smell (mirisati) i seem (činiti se), baš kao nakon be (biti). You look tired (Izgledaš umorno), a ne You look tiredly. Ovdje te hrvatski lako zavede, jer kažemo izgledaš umorno, zvuči odlično, osjećam se loše, s prilogom. U engleskom ide pridjev: That sounds great (To zvuči odlično), This soup tastes good (Ova juha je ukusna, doslovno ima dobar okus), I feel bad about it (Zbog toga se osjećam loše, imam grižnju savjesti). Pitaj se: opisuje li riječ kakav je netko ili nešto? Onda pridjev. Opisuje li kako netko nešto radi? Onda prilog. Usporedi: She looked angry (Izgledala je ljutito) i She looked at me angrily (Ljutito me pogledala). Posebnost: I'm well (Dobro sam) odnosi se na zdravlje; tu je well pridjev."
+				],
+				"words": [
+					"slowly",
+					"well",
+					"hard",
+					"carefully",
+					"easily",
+					"hardly",
+					"lately",
+					"look",
+					"taste"
+				],
+				"examples": [
+					{
+						"id": "a2-adverbs-1",
+						"text": "Could you speak more slowly, please?",
+						"translation": "Možete li, molim Vas, govoriti sporije?",
+						"focus": "slowly",
+						"distractors": [
+							"slow",
+							"slowlier",
+							"slowed"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-2",
+						"text": "She sings really well.",
+						"translation": "Ona stvarno dobro pjeva.",
+						"focus": "well",
+						"distractors": [
+							"good",
+							"goodly",
+							"nice"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-3",
+						"text": "He works hard and he never complains.",
+						"translation": "Naporno radi i nikad se ne žali.",
+						"focus": "hard",
+						"distractors": [
+							"hardly",
+							"heavy"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-4",
+						"text": "You look tired. Did you sleep badly?",
+						"translation": "Izgledaš umorno. Jesi li loše spavao?",
+						"focus": "tired",
+						"distractors": [
+							"tiredly",
+							"tiring"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-5",
+						"text": "Please drive carefully. The roads are icy.",
+						"translation": "Molim te, vozi pažljivo. Ceste su zaleđene.",
+						"focus": "carefully",
+						"distractors": [
+							"careful",
+							"carefuly",
+							"care"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-6",
+						"text": "The soup tastes good.",
+						"translation": "Juha je ukusna.",
+						"focus": "good",
+						"distractors": [
+							"well",
+							"goodly"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-7",
+						"text": "I haven't seen Tom lately. Is he all right?",
+						"translation": "U posljednje vrijeme nisam vidio Toma. Je li on dobro?",
+						"focus": "lately",
+						"distractors": [
+							"late",
+							"latest"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-8",
+						"text": "She answered all the questions easily.",
+						"translation": "Lako je odgovorila na sva pitanja.",
+						"focus": "easily",
+						"distractors": [
+							"easy",
+							"easyly"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "must, have to and don't have to",
+			"lesson": {
+				"id": "a2-must-have-to",
+				"level": "a2",
+				"title": "must, have to i don't have to: morati i ne morati",
+				"summary": "Must i have to oba znače morati: must kad ti sam smatraš da je nešto potrebno, have to kad obveza dolazi izvana, od pravila ili šefa. Mustn't znači ne smiješ; ne moraš je don't have to ili needn't. Prošlost i budućnost: had to, will have to.",
+				"pattern": [
+					"must / have to + osnovni oblik glagola: I must go. I have to work on Saturdays.",
+					"prošlost: had to; budućnost: will have to",
+					"mustn't = ne smije se; don't have to, don't need to, needn't = ne mora se"
+				],
+				"body": [
+					"Must i have to izriču obvezu, dakle morati. Nakon obaju dolazi osnovni oblik glagola, nakon must bez to: I must go (Moram ići), I have to go. Must nema nastavaka (she must, a ne she musts), a pitanja i niječne rečenice tvori bez do. Have to je običan glagol: she has to, does she have to?, she doesn't have to. U britanskom engleskom često postoji mala razlika. Must upotrebljavaš kad ti sam smatraš da je nešto važno: I must call my mum, it's her birthday (Moram nazvati mamu, rođendan joj je); You must try this cake (Moraš probati ovaj kolač). Have to upotrebljavaš kad obveza dolazi izvana, od pravila, zakona ili šefa: I have to wear a uniform at work (Na poslu moram nositi uniformu); You have to show your passport (Treba pokazati putovnicu). Must stoji i u pisanim pravilima: Passengers must wear seat belts (Putnici moraju vezati pojaseve). U razgovoru mnogo češće čuješ have to, često i have got to: I've got to go (Moram ići).",
+					"Must nema prošlo ni buduće vrijeme. Za prošlost kažeš had to: I had to wait for an hour (Morao sam čekati sat vremena), a ne I musted. Za budućnost kažeš will have to: You'll have to book a table (Morat ćeš rezervirati stol). I nakon drugih glagola trebaš have to: I don't want to have to ask again (Ne želim morati ponovno pitati). Hrvatsko morao sam i morat ću dakle prevodiš s had to i will have to.",
+					"Najveća je zamka niječni oblik. Mustn't (must not) ne znači ne moraš, nego ne smiješ: nešto je zabranjeno. You mustn't smoke here (Ovdje ne smiješ pušiti); You mustn't tell anyone (Ne smiješ nikome reći; u engleskom samo jedna niječnica, zato anyone). Hrvatsko ne moraš na engleskom je don't have to: You don't have to come (Ne moraš doći; nije potrebno, ali slobodno dođi). Tko kaže You mustn't come, zabranjuje drugome da dođe. Zapamti: mustn't = ne smiješ, don't have to = ne moraš. Za prošlost od ne morati kažeš didn't have to: We didn't have to pay (Nismo morali platiti).",
+					"Need to (trebati, morati) običan je glagol kao have to i kaže da je nešto potrebno: I need to buy some milk (Moram kupiti mlijeka). Niječni oblik don't need to znači isto što i don't have to: You don't need to bring anything (Ne trebaš ništa donijeti). U britanskom engleskom postoji i needn't s osnovnim oblikom bez to: You needn't worry (Ne trebaš se brinuti). Needn't zvuči malo službenije, ali čuješ ga često; u američkom engleskom je rijedak."
+				],
+				"words": [
+					"must",
+					"have",
+					"need"
+				],
+				"examples": [
+					{
+						"id": "a2-must-have-to-1",
+						"text": "You mustn't park here. It's for ambulances only.",
+						"translation": "Ovdje ne smiješ parkirati. To je samo za vozila hitne pomoći.",
+						"focus": "mustn't",
+						"distractors": [
+							"don't have to",
+							"needn't",
+							"don't need to"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-must-have-to-2",
+						"text": "It's Sunday tomorrow, so I don't have to get up early.",
+						"translation": "Sutra je nedjelja, pa ne moram rano ustati.",
+						"focus": "don't have to",
+						"distractors": [
+							"mustn't",
+							"haven't to",
+							"don't must"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-must-have-to-3",
+						"text": "Last night I had to take a taxi home.",
+						"translation": "Sinoć sam morao ići kući taksijem.",
+						"focus": "had to",
+						"distractors": [
+							"must",
+							"musted",
+							"have to"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-must-have-to-4",
+						"text": "In this school, students have to wear a uniform.",
+						"translation": "U ovoj školi učenici moraju nositi uniformu.",
+						"focus": "have to",
+						"distractors": [
+							"has to",
+							"must to",
+							"have"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-must-have-to-5",
+						"text": "She has to work on Saturdays.",
+						"translation": "Ona subotom mora raditi.",
+						"focus": "has to",
+						"distractors": [
+							"have to",
+							"must to",
+							"musts"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-must-have-to-6",
+						"text": "The bank is closed now, so you will have to come back tomorrow.",
+						"translation": "Banka je sada zatvorena, pa ćeš morati ponovno doći sutra.",
+						"focus": "will have to",
+						"distractors": [
+							"will must",
+							"must have to",
+							"musted"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-must-have-to-7",
+						"text": "You needn't bring anything. We've got plenty of food.",
+						"translation": "Ne trebaš ništa donijeti. Imamo dovoljno hrane.",
+						"focus": "needn't",
+						"distractors": [
+							"mustn't",
+							"needn't to",
+							"don't need"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-must-have-to-8",
+						"text": "I must call my sister. It's her birthday today.",
+						"translation": "Moram nazvati sestru. Danas joj je rođendan.",
+						"focus": "must",
+						"distractors": [
+							"must to",
+							"musts",
+							"mustn't"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "should: advice",
+			"lesson": {
+				"id": "a2-should",
+				"level": "a2",
+				"title": "should: davanje savjeta (You should see a doctor)",
+				"summary": "Sa should i shouldn't + osnovni oblik glagola daješ savjet i kažeš što je ispravno: You should see a doctor. Savjet tražiš s What should I do? Ought to znači isto, ali je službenije. Umjesto I think you shouldn't radije se kaže I don't think you should.",
+				"pattern": [
+					"should / shouldn't + osnovni oblik: You should rest. You shouldn't work so hard.",
+					"pitanje: Should I...? What should I do?",
+					"I don't think you should go. (prirodnije od: I think you shouldn't go)"
+				],
+				"body": [
+					"Should odgovara hrvatskom trebao bi, trebala bi: You should see a doctor (Trebao bi otići liječniku). Sa should daješ savjet ili kažeš što je ispravno ili razumno: We should leave now, it's getting late (Trebali bismo sada krenuti, kasno je); People should be kind to animals (Ljudi bi trebali biti dobri prema životinjama). Should ima isti oblik za sva lica (he should, a ne he shoulds), a iza njega stoji osnovni oblik glagola bez to: You should go, a ne You should to go. Pazi i na subjekt: hrvatski kaže samo Trebao bi otići, a engleski uvijek treba subjekt, dakle You should go ili He should go. Niječni oblik je shouldn't (should not): You shouldn't drink so much coffee (Ne bi trebao piti toliko kave). Should je slabiji od must: must kaže da je nešto nužno, a should samo da bi to bilo dobro.",
+					"Kad tražiš savjet, should stavljaš ispred subjekta, bez do: Should I call him? (Da ga nazovem? Trebam li ga nazvati?), What should I do? (Što da radim?), Where should we park? (Gdje da parkiramo?). Hrvatsko da + prezent u takvim pitanjima nema doslovni prijevod; kad pitaš za savjet, uzmi should. Kad nešto nudiš, na primjer Da otvorim prozor?, u britanskom engleskom obično se kaže Shall I open the window? (to ćeš učiti kod ponuda).",
+					"Ought to (trebao bi) znači isto što i should, ali zvuči malo službenije i rjeđi je: You ought to apologise (Trebao bi se ispričati). Ovdje stoji to: ought to go, a ne ought go. Niječni oblik oughtn't to jedva ćeš čuti; umjesto njega uzmi shouldn't. Savjet se u engleskom rado ublažava s I think (mislim): I think you should take a break (Mislim da bi trebao uzeti stanku). Kod niječnog savjeta, međutim, radije se niječe I think nego should: I don't think you should drive (Mislim da ne bi trebao voziti, doslovno: ne mislim da bi trebao voziti). Doslovni prijevod s hrvatskog, I think you shouldn't drive, nije pogrešan, ali zvuči manje prirodno. Isto se tako kaže I don't think it will rain (Mislim da neće padati kiša)."
+				],
+				"words": [
+					"should",
+					"advice",
+					"think"
+				],
+				"examples": [
+					{
+						"id": "a2-should-1",
+						"text": "You've got a bad cough. You should see a doctor.",
+						"translation": "Imaš jak kašalj. Trebao bi otići liječniku.",
+						"focus": "should",
+						"distractors": [
+							"should to",
+							"shoulds",
+							"must to"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-should-2",
+						"text": "You shouldn't eat so many sweets.",
+						"translation": "Ne bi trebao jesti toliko slatkiša.",
+						"focus": "shouldn't",
+						"distractors": [
+							"don't should",
+							"shouldn't to",
+							"not should"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-should-3",
+						"text": "I've lost my passport. What should I do?",
+						"translation": "Izgubio sam putovnicu. Što da radim?",
+						"focus": "should I",
+						"distractors": [
+							"I should",
+							"do I should",
+							"should I to"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-should-4",
+						"text": "You ought to apologise to her.",
+						"translation": "Trebao bi joj se ispričati.",
+						"focus": "ought to",
+						"distractors": [
+							"ought",
+							"should to",
+							"must to"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-should-5",
+						"text": "I don't think you should go out in this weather.",
+						"translation": "Mislim da ne bi trebao izlaziti po ovakvom vremenu.",
+						"focus": "don't think",
+						"distractors": [
+							"not think",
+							"think not",
+							"doesn't think"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-should-6",
+						"text": "Should we take an umbrella?",
+						"translation": "Da ponesemo kišobran?",
+						"focus": "Should",
+						"distractors": [
+							"Shoulds",
+							"Ought to",
+							"Does"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-should-7",
+						"text": "It's a great film. You should watch it.",
+						"translation": "To je odličan film. Trebao bi ga pogledati.",
+						"focus": "should",
+						"distractors": [
+							"should to",
+							"ought",
+							"shoulds"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Asking politely: could, may, would",
+			"lesson": {
+				"id": "a2-requests",
+				"level": "a2",
+				"title": "Pristojno moliti: Could you...?, May I...?, Would you mind...?",
+				"summary": "S Could you...? nekoga moliš za nešto, pristojnije nego s Can you...? Dopuštenje tražiš s Can I, Could I ili, službeno, May I...? Would you mind + -ing vrlo je pristojno; odgovor Not at all znači: rado, nema problema.",
+				"pattern": [
+					"molba: Can you / Could you / Would you + osnovni oblik...?",
+					"dopuštenje: Can I / Could I / May I + osnovni oblik...?",
+					"Would you mind + -ing...? Odgovor: No, not at all. (= rado)"
+				],
+				"body": [
+					"U engleskom izravna molba brzo zvuči nepristojno, zato se gotovo uvijek pretvara u pitanje. Can you...? (Možeš li...?) u redu je među prijateljima: Can you pass the salt? (Možeš li mi dodati sol?). Pristojnije je Could you...? (Bi li mogao, Biste li mogli...?): Could you help me with this bag? (Biste li mi mogli pomoći s ovom torbom?). Would you...? (Bi li, Biste li...?) slično je pristojno: Would you close the door, please? (Bi li, molim te, zatvorio vrata?). Iza can, could i would stoji osnovni oblik bez to. Please (molim, molim te, molim Vas) gotovo uvijek ide uz molbu, na kraju ili iza subjekta: Could you please wait here? Engleski nema razliku između ti i Vi; pristojnost pokazuješ glagolom could ili would i riječju please. Rečenica Dajte mi račun, molim Vas, prevedena doslovno (Give me the bill, please), na engleskom zvuči previše izravno; Britanci kažu Could I have the bill, please? (Mogu li dobiti račun, molim?).",
+					"Kad tražiš dopuštenje, pitaš s I: Can I open the window? (Mogu li otvoriti prozor?), Could I use your phone? (Bih li mogao upotrijebiti tvoj telefon?), May I come in? (Smijem li ući?). May je službeno i pristojno; čut ćeš ga s nepoznatim ljudima, u trgovini ili u školi, a među prijateljima dovoljno je can. Pazi: May you...? ne postoji; u pitanjima za dopuštenje may upotrebljavaš samo s I ili we. Na Could I...? odgovara se Yes, of course (Da, naravno) ili Sure, a ne Yes, you could: could je ovdje samo pristojno pitanje, a ne prošlo vrijeme.",
+					"Vrlo je pristojno Would you mind + -ing (Bi li Vam smetalo da...?): Would you mind opening the window? (Bi li Vam smetalo da otvorite prozor?). Iza mind uvijek stoji oblik na -ing, a ne to: Would you mind waiting a moment?, a ne Would you mind to wait. Pazi kod odgovora: mind znači imati nešto protiv. Tko rado pomaže, kaže No, not at all (Ne, nimalo, dakle rado) ili Of course not (Naravno da ne). Yes bi značilo: da, smeta mi, i bilo bi odbijanje. Još opreznije zvuči I was wondering if you could... (Pitao sam se biste li možda mogli...): I was wondering if you could lend me your car. Taj oblik zasad trebaš samo razumjeti; Britanci ga često upotrebljavaju kad mole nešto veće."
+				],
+				"words": [
+					"could",
+					"may",
+					"would",
+					"mind",
+					"please",
+					"wonder"
+				],
+				"examples": [
+					{
+						"id": "a2-requests-1",
+						"text": "Could you tell me the way to the station, please?",
+						"translation": "Biste li mi, molim Vas, mogli reći kako doći do kolodvora?",
+						"focus": "Could",
+						"distractors": [
+							"May",
+							"Shall"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-requests-2",
+						"text": "May I use your bathroom, please?",
+						"translation": "Smijem li, molim Vas, upotrijebiti Vašu kupaonicu?",
+						"focus": "May",
+						"distractors": [
+							"Would",
+							"Will"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-requests-3",
+						"text": "Would you mind opening the window?",
+						"translation": "Bi li Vam smetalo da otvorite prozor?",
+						"focus": "opening",
+						"distractors": [
+							"to open",
+							"open",
+							"opened"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-requests-4",
+						"text": "– Would you mind closing the door? – Not at all, I'll do it now.",
+						"translation": "„Bi li ti smetalo da zatvoriš vrata?“ – „Nimalo, odmah ću.“",
+						"focus": "Not at all",
+						"distractors": [
+							"Yes, I mind",
+							"Yes, a lot",
+							"Yes, please"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-requests-5",
+						"text": "Could I have the bill, please?",
+						"translation": "Mogu li dobiti račun, molim?",
+						"focus": "have",
+						"distractors": [
+							"to have",
+							"having",
+							"had"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-requests-6",
+						"text": "Would you help me carry these boxes?",
+						"translation": "Bi li mi pomogao nositi ove kutije?",
+						"focus": "help",
+						"distractors": [
+							"to help",
+							"helping",
+							"helped"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-requests-7",
+						"text": "I was wondering if you could lend me twenty pounds.",
+						"translation": "Pitao sam se bi li mi možda mogao posuditi dvadeset funti.",
+						"focus": "if",
+						"distractors": [
+							"that",
+							"what",
+							"because"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "Give me the book, give it to me",
+			"lesson": {
+				"id": "a2-two-objects",
+				"level": "a2",
+				"title": "Dva objekta: give me the book, give it to me",
+				"summary": "Glagoli kao give, send, show, tell, buy, bring i lend često imaju dva objekta: She gave me a present ili She gave a present to me. Ako je stvar zamjenica, kaže se give it to me. Explain, describe i say ispred osobe uvijek trebaju to: Explain it to me.",
+				"pattern": [
+					"glagol + osoba + stvar: She gave me a present.",
+					"glagol + stvar + to / for + osoba: She gave a present to me. Give it to me.",
+					"explain, describe, say + stvar + to + osoba: Explain it to me. (ne: Explain me)"
+				],
+				"body": [
+					"Neki glagoli imaju dva objekta, kao u hrvatskom dati, poslati ili pokazati: osobu koja nešto dobiva (u hrvatskom dativ, komu?) i stvar (akuzativ, što?). Hrvatski to pokazuje padežnim nastavcima, pa je red riječi slobodan: Dao sam mami cvijeće i Cvijeće sam dao mami znače isto. Engleske imenice nemaju padežnih nastavaka, pa to pokazuju red riječi ili prijedlog to. Postoje dva reda. Ili osoba prva, bez prijedloga: She gave me a present (Dala mi je poklon). Ili stvar prva, a osoba s to: She gave a present to me. Tako se ponašaju give (dati), send (poslati), show (pokazati), tell (reći, ispričati), bring (donijeti), lend (posuditi nekome), pay (platiti), offer (ponuditi) i write (napisati): Can you lend me your pen? ili Can you lend your pen to me? (Možeš li mi posuditi olovku?). Kod buy (kupiti), get (nabaviti), make (napraviti) i cook (skuhati) stoji for umjesto to: He bought me a coffee ili He bought a coffee for me (Kupio mi je kavu). Drugi red biraš osobito kad je osoba naglašena ili duga: I sent the photos to everyone in the family (Poslao sam fotografije cijeloj obitelji).",
+					"Ako je stvar zamjenica, dakle it ili them, u britanskom standardnom engleskom stoji odmah iza glagola, a osoba dolazi iza nje s to: Give it to me (Daj mi to), I'll send them to you tomorrow (Poslat ću ti ih sutra). Give me it čut ćeš u nekim krajevima Engleske, ali u standardnom jeziku i na ispitima kažeš give it to me. Usporedi: Can you give me the keys? (Možeš li mi dati ključeve?), ali Can you give them to me? (Možeš li mi ih dati?). Pazi i na lend: hrvatsko posuditi ima dva značenja, a engleski za njih ima dvije riječi. Lend je posuditi nekome (Can you lend me your umbrella?), a borrow posuditi od nekoga (Can I borrow your umbrella?).",
+					"Neki glagoli dopuštaju samo red s to, iako ih hrvatski upotrebljava kao dati: explain (objasniti), describe (opisati), say (reći) i suggest (predložiti). Can you explain the rule to me? (Možeš li mi objasniti pravilo?), a ne Can you explain me the rule; Explain it to me, a ne Explain me it. Hrvatsko objasni mi lako navodi na explain me, pa je to jedna od najčešćih pogrešaka. Važna je i razlika između tell i say, koji oba znače reći. Tell ima osobu izravno kao objekt: She told me the news (Rekla mi je novost), Tell me your name (Reci mi kako se zoveš). Say kao objekt ima ono što je rečeno, a osobu, ako je uopće ima, s to: She said hello to me (Pozdravila me, doslovno rekla mi je bok), What did he say? (Što je rekao?). Dakle ne She said me, nego She told me ili She said to me."
+				],
+				"words": [
+					"give",
+					"send",
+					"show",
+					"tell",
+					"lend",
+					"explain",
+					"describe",
+					"say"
+				],
+				"examples": [
+					{
+						"id": "a2-two-objects-1",
+						"text": "My grandmother gave me a lovely scarf for my birthday.",
+						"translation": "Baka mi je za rođendan poklonila prekrasan šal.",
+						"focus": "me",
+						"distractors": [
+							"to me",
+							"for me",
+							"I"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-two-objects-2",
+						"text": "Those are my keys. Can you give them to me, please?",
+						"translation": "To su moji ključevi. Možeš li mi ih dati, molim te?",
+						"focus": "them to me",
+						"distractors": [
+							"to me them",
+							"they to me",
+							"them at me"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-two-objects-3",
+						"text": "Could you explain this word to me?",
+						"translation": "Možeš li mi objasniti ovu riječ?",
+						"focus": "to me",
+						"distractors": [
+							"me",
+							"at me",
+							"with me"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-two-objects-4",
+						"text": "She told me a funny story about her dog.",
+						"translation": "Ispričala mi je smiješnu priču o svom psu.",
+						"focus": "told",
+						"distractors": [
+							"said",
+							"explained",
+							"described"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-two-objects-5",
+						"text": "He said goodbye to everyone and left.",
+						"translation": "Pozdravio se sa svima i otišao.",
+						"focus": "said",
+						"distractors": [
+							"told",
+							"spoke",
+							"talked"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-two-objects-6",
+						"text": "I'll send you the photos tonight.",
+						"translation": "Večeras ću ti poslati fotografije.",
+						"focus": "you",
+						"distractors": [
+							"to you",
+							"for you",
+							"your"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-two-objects-7",
+						"text": "Dad bought a new bike for my brother.",
+						"translation": "Tata je mojem bratu kupio novi bicikl.",
+						"focus": "for",
+						"distractors": [
+							"to",
+							"at"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-two-objects-8",
+						"text": "Can you lend me your umbrella?",
+						"translation": "Možeš li mi posuditi kišobran?",
+						"focus": "lend",
+						"distractors": [
+							"borrow",
+							"explain",
+							"describe"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "Verbs with -ing or to: enjoy doing, want to do",
+			"lesson": {
+				"id": "a2-ing-or-to",
+				"level": "a2",
+				"title": "Glagoli s -ing ili to: enjoy doing, want to do",
+				"summary": "Iza nekih glagola stoji oblik na -ing (enjoy, finish, mind, stop, suggest, avoid, keep), iza drugih to + osnovni oblik (want, decide, hope, plan, need, learn, agree, promise, refuse). Like i love mogu imati oba. Za svrhu stoji to, iza prijedloga -ing.",
+				"pattern": [
+					"enjoy, finish, mind, stop, suggest, avoid, keep + -ing: I enjoy cooking.",
+					"want, decide, hope, plan, need, learn, agree, promise, refuse + to: I want to go.",
+					"svrha: to (I came to learn); iza prijedloga: -ing (interested in learning)"
+				],
+				"body": [
+					"Kad iza glagola dolazi drugi glagol, prvi određuje oblik drugoga. U hrvatskom iza glagola uglavnom stoji infinitiv (Odlučio sam ostati; Prestao sam pušiti) ili da + prezent (Predložila je da idemo). U engleskom iza nekih glagola stoji to + osnovni oblik, a iza drugih oblik na -ing, i to je najbolje učiti zajedno s glagolom. S -ing stoje enjoy (uživati, rado nešto raditi), finish (završiti), mind (imati nešto protiv), stop (prestati), suggest (predložiti), avoid (izbjegavati) i keep (stalno nešto raditi, nastaviti): I enjoy cooking (Rado kuham, uživam u kuhanju), Have you finished eating? (Jesi li gotov s jelom?), He keeps calling me (Stalno me zove), She suggested going by train (Predložila je da idemo vlakom). Tipične su pogreške I enjoy to cook i She suggested to go. Stop + to znači nešto drugo: zaustaviti se da bi se nešto učinilo (We stopped to buy petrol, Stali smo da natočimo gorivo).",
+					"S to + osnovni oblik stoje want (htjeti), decide (odlučiti), hope (nadati se), plan (planirati), need (trebati, morati), learn (učiti, naučiti), agree (pristati), promise (obećati) i refuse (odbiti): We decided to stay at home (Odlučili smo ostati kod kuće), I'm learning to drive (Učim voziti), He refused to pay (Odbio je platiti), She promised to call (Obećala je da će nazvati). Like (voljeti, sviđati se) i love (voljeti, obožavati) u britanskom engleskom imaju oba oblika, gotovo bez razlike: I like swimming i I like to swim oba znače Volim plivati. Would like (htio bih, željela bih) uvijek ima to: I'd like to book a table (Htio bih rezervirati stol).",
+					"Još dva pravila. Kad kažeš zašto nešto radiš, uzimaš samo to, kao hrvatsko da ili kako bi: I came to London to learn English (Došao sam u London da naučim engleski). Ne for to learn i ne for learning, iako hrvatsko radi učenja ili za učenje navodi na for; za svrhu se for upotrebljava samo ispred imenice: I came here for a holiday (Došao sam ovamo na odmor). Iza prijedloga kao što su in, at, of, about, for, without, before ili after uvijek stoji oblik na -ing: I'm interested in learning Spanish (Zanima me učenje španjolskog), She's good at drawing (Dobro crta), Thanks for helping (Hvala na pomoći), He left without saying goodbye (Otišao je, a da se nije pozdravio)."
+				],
+				"words": [
+					"enjoy",
+					"finish",
+					"avoid",
+					"keep",
+					"suggest",
+					"want",
+					"decide",
+					"hope",
+					"promise",
+					"refuse"
+				],
+				"examples": [
+					{
+						"id": "a2-ing-or-to-1",
+						"text": "I really enjoy walking in the countryside.",
+						"translation": "Stvarno uživam u šetnjama u prirodi.",
+						"focus": "walking",
+						"distractors": [
+							"to walk",
+							"walk",
+							"walked"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ing-or-to-2",
+						"text": "We've decided to sell our car.",
+						"translation": "Odlučili smo prodati auto.",
+						"focus": "to sell",
+						"distractors": [
+							"selling",
+							"sell",
+							"for selling"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ing-or-to-3",
+						"text": "Have you finished cleaning the kitchen?",
+						"translation": "Jesi li završio s čišćenjem kuhinje?",
+						"focus": "cleaning",
+						"distractors": [
+							"to clean",
+							"clean",
+							"cleaned"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ing-or-to-4",
+						"text": "I came to Britain to improve my English.",
+						"translation": "Došao sam u Britaniju da poboljšam svoj engleski.",
+						"focus": "to improve",
+						"distractors": [
+							"for improve",
+							"for to improve",
+							"for improving"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ing-or-to-5",
+						"text": "She's interested in learning Japanese.",
+						"translation": "Zanima je učenje japanskog.",
+						"focus": "learning",
+						"distractors": [
+							"to learn",
+							"learn",
+							"learned"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ing-or-to-6",
+						"text": "He promised to phone me after the meeting.",
+						"translation": "Obećao je da će me nazvati nakon sastanka.",
+						"focus": "to phone",
+						"distractors": [
+							"phoning",
+							"phone",
+							"for phoning"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ing-or-to-7",
+						"text": "She keeps forgetting her keys.",
+						"translation": "Stalno zaboravlja ključeve.",
+						"focus": "forgetting",
+						"distractors": [
+							"to forget",
+							"forget",
+							"forgot"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ing-or-to-8",
+						"text": "Try to avoid driving in the rush hour.",
+						"translation": "Pokušaj izbjegavati vožnju u vrijeme najveće prometne gužve.",
+						"focus": "driving",
+						"distractors": [
+							"to drive",
+							"drive",
+							"drove"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "something, anybody, nobody",
+			"lesson": {
+				"id": "a2-somebody-nobody",
+				"level": "a2",
+				"title": "something, anybody, nobody: riječi sa some-, any-, no- i every-",
+				"summary": "Some-, any-, no- i every- spajaju se s -body ili -one (osobe), -thing (stvari) i -where (mjesta). Engleska rečenica ima samo jednu niječnicu: nisam vidio nikoga je I didn't see anybody ili I saw nobody. Everybody ima glagol u jednini, a pridjev stoji iza: something nice.",
+				"pattern": [
+					"some- / any- / no- / every- + body, one, thing, where",
+					"I didn't see anybody. = I saw nobody. (nikad: I didn't see nobody)",
+					"Everybody is here. Something nice."
+				],
+				"body": [
+					"Ove riječi sastoje se od dva dijela. Prvi je some (neki, nešto), any (bilo koji, u pitanjima i niječnim rečenicama), no (nijedan, nikakav) ili every (svaki, svi); drugi je -body ili -one za osobe, -thing za stvari i -where za mjesta. Somebody i someone oba znače netko, anything znači bilo što, a iza not ništa, nowhere znači nigdje, everything sve, everywhere svugdje. -body i -one znače isto. Kao kod some i any vrijedi: some- u običnim izjavnim rečenicama (There's somebody at the door, Netko je na vratima), any- u pitanjima i iza not (Is anybody there? Ima li koga?; I can't find my glasses anywhere, Nigdje ne mogu naći naočale). U ponudama i molbama obično stoji some-: Would you like something to drink? (Želiš li nešto popiti?).",
+					"Ovo je za hrvatske govornike najvažnije pravilo: engleska rečenica ima samo jednu niječnicu. U hrvatskom je dvostruka niječnica obavezna (Nisam vidio nikoga, Nitko nije došao, Ništa ne znam), a u standardnom engleskom je pogrešna. Ili niječeš glagol s not i uzimaš any-: I didn't see anybody (Nisam vidio nikoga). Ili glagol ostavljaš potvrdnim i uzimaš no-: I saw nobody. Oboje znači isto; oblik s not i any- češći je u razgovoru. I didn't see nobody je pogrešno, iako ćeš to čuti u pjesmama i dijalektu. Isto vrijedi za ostale riječi: I don't know anything ili I know nothing (Ništa ne znam), nikad I don't know nothing. Ako je niječna riječ subjekt na početku rečenice, uvijek stoji no-, a glagol ostaje potvrdan: Nobody called (Nitko nije nazvao), a ne Nobody didn't call ni Anybody didn't call.",
+					"Everybody i everyone (svatko, svi) imaju glagol u jednini, iako hrvatski kaže svi su: Everybody is here (Svi su tu), Everyone knows that (To svatko zna). Ne Everybody are here. Isto vrijedi za somebody, nobody i everything: Everything is ready (Sve je spremno), Nobody likes him (Nitko ga ne voli). Pridjev stoji iza ovih riječi, a ne ispred: something nice (nešto lijepo), somewhere warm (negdje gdje je toplo), nothing new (ništa novo). Hrvatski tu ima isti red, pa ti to neće biti teško; samo pazi da pridjev ostane pridjev, bez -ly, iako lijepo u nešto lijepo zvuči kao prilog: something interesting, a ne something interestingly. Isto je s else (drugi, još): somebody else (netko drugi), nothing else (ništa drugo)."
+				],
+				"words": [
+					"something",
+					"anybody",
+					"nobody",
+					"everybody",
+					"somewhere",
+					"everywhere",
+					"nothing",
+					"anything"
+				],
+				"examples": [
+					{
+						"id": "a2-somebody-nobody-1",
+						"text": "I knocked, but nobody opened the door.",
+						"translation": "Pokucao sam, ali nitko nije otvorio vrata.",
+						"focus": "nobody",
+						"distractors": [
+							"anybody",
+							"not anybody"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-somebody-nobody-2",
+						"text": "I didn't see anybody at the party.",
+						"translation": "Na zabavi nisam vidio nikoga.",
+						"focus": "anybody",
+						"distractors": [
+							"nobody",
+							"no one"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-somebody-nobody-3",
+						"text": "Everybody is waiting for you.",
+						"translation": "Svi te čekaju.",
+						"focus": "is",
+						"distractors": [
+							"are",
+							"were",
+							"am"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-somebody-nobody-4",
+						"text": "Let's go somewhere warm for our holiday this year.",
+						"translation": "Idemo ove godine na odmor negdje gdje je toplo.",
+						"focus": "somewhere warm",
+						"distractors": [
+							"warm somewhere",
+							"somewhere warmly",
+							"warm anywhere"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-somebody-nobody-5",
+						"text": "I'm hungry. I'd like something to eat.",
+						"translation": "Gladan sam. Htio bih nešto pojesti.",
+						"focus": "something",
+						"distractors": [
+							"anything",
+							"nothing",
+							"somewhere"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-somebody-nobody-6",
+						"text": "I've looked everywhere, but I can't find my phone.",
+						"translation": "Svugdje sam tražio, ali ne mogu naći mobitel.",
+						"focus": "everywhere",
+						"distractors": [
+							"anywhere",
+							"everything",
+							"nowhere"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-somebody-nobody-7",
+						"text": "There's nothing interesting on TV tonight.",
+						"translation": "Večeras na televiziji nema ništa zanimljivog.",
+						"focus": "nothing interesting",
+						"distractors": [
+							"interesting nothing",
+							"nothing interested",
+							"anything interesting"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "myself, yourself and each other",
+			"lesson": {
+				"id": "a2-reflexive",
+				"level": "a2",
+				"title": "myself, yourself i each other: povratne zamjenice",
+				"summary": "Myself, yourself, himself itd. stoje kad su subjekt i objekt ista osoba (I cut myself) ili za naglasak (I did it myself); by myself znači sam, bez drugih. Each other znači jedan drugoga. Mnogi glagoli koji su u hrvatskom povratni, sa se, u engleskom nisu: relax, meet, remember, hurry.",
+				"pattern": [
+					"myself, yourself, himself, herself, itself, ourselves, yourselves, themselves",
+					"I cut myself. I did it myself. I live by myself (= sam). They love each other.",
+					"bez zamjenice: relax, feel, meet, remember, hurry, sit down, get dressed"
+				],
+				"body": [
+					"Povratne zamjenice završavaju na -self (jednina) ili -selves (množina): myself, yourself (ti), himself, herself, itself, ourselves, yourselves (vi), themselves. Hrvatski za sva lica ima jedno sebe ili se; engleski ima posebnu riječ za svako lice, pa moraš paziti tko je subjekt. Trebaju ti kad je objekt ista osoba kao subjekt: I cut myself (Porezao sam se), She taught herself Italian (Sama je naučila talijanski), Help yourselves! (Poslužite se!), Enjoy yourself! (Dobro se zabavi!). Hisself i theirselves ne postoje; točno je himself i themselves.",
+					"Osim toga, ove zamjenice naglašavaju da netko nešto radi sam, bez pomoći: I painted the kitchen myself (Sam sam obojio kuhinju), Did you make this cake yourself? (Jesi li sama ispekla ovaj kolač?). By myself, by yourself itd. znači sam, bez društva: She lives by herself (Živi sama), I don't like eating by myself (Ne volim jesti sam). Each other znači jedan drugoga, međusobno, kad dvije ili više osoba nešto rade jedna drugoj: They love each other (Vole se), We write to each other every week (Pišemo si svaki tjedan). Usporedi: They looked at themselves in the mirror (Pogledali su se u ogledalo, svatko sebe) i They looked at each other (Pogledali su jedno drugo). U hrvatskom je oboje se; u engleskom moraš birati.",
+					"Najveća zamka: mnogi glagoli koji su u hrvatskom povratni, sa se ili si, u engleskom nemaju zamjenicu. Među njima su relax (opustiti se), feel (osjećati se), meet (naći se, sastati se), remember (sjećati se), hurry (žuriti se), sit down (sjesti), get dressed (obući se), change (presvući se), worry (brinuti se) i concentrate (koncentrirati se). Dakle I feel tired (Osjećam se umorno), a ne I feel myself tired; Let's meet at six (Nađimo se u šest), a ne Let's meet us; Hurry up! (Požuri!); Do you remember me? (Sjećaš li me se?). I prati se i brijati se obično su samo wash i shave: I washed and got dressed (Oprao sam se i obukao). Povratna zamjenica uz ove glagole zvuči pogrešno ili barem jako naglašeno, zato hrvatsko se nemoj automatski prevoditi s myself ili yourself."
+				],
+				"words": [
+					"myself",
+					"yourself",
+					"himself",
+					"ourselves",
+					"themselves",
+					"relax",
+					"meet",
+					"remember",
+					"hurry"
+				],
+				"examples": [
+					{
+						"id": "a2-reflexive-1",
+						"text": "Be careful with that knife. Don't cut yourself!",
+						"translation": "Pazi s tim nožem. Nemoj se porezati!",
+						"focus": "yourself",
+						"distractors": [
+							"you",
+							"your",
+							"itself"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-2",
+						"text": "My son is only five, but he can get dressed by himself.",
+						"translation": "Moj sin ima tek pet godina, ali već se može sam obući.",
+						"focus": "himself",
+						"distractors": [
+							"hisself",
+							"him",
+							"itself"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-3",
+						"text": "Let's meet outside the cinema at eight.",
+						"translation": "Nađimo se u osam ispred kina.",
+						"focus": "meet",
+						"distractors": [
+							"meet us",
+							"meet ourselves"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-4",
+						"text": "Anna and Tom phone each other every evening.",
+						"translation": "Anna i Tom svake večeri telefoniraju jedno drugome.",
+						"focus": "each other",
+						"distractors": [
+							"themselves",
+							"theirselves"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-5",
+						"text": "Did you make this cake yourself? It's delicious!",
+						"translation": "Jesi li sama ispekla ovaj kolač? Izvrstan je!",
+						"focus": "yourself",
+						"distractors": [
+							"you",
+							"by you",
+							"your"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-6",
+						"text": "We really enjoyed ourselves at the wedding.",
+						"translation": "Na vjenčanju smo se stvarno dobro zabavili.",
+						"focus": "ourselves",
+						"distractors": [
+							"us",
+							"ourself",
+							"ourselfs"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-7",
+						"text": "Hurry up, or we'll miss the train!",
+						"translation": "Požuri, inače ćemo zakasniti na vlak!",
+						"focus": "Hurry up",
+						"distractors": [
+							"Hurry you up",
+							"Hurry yourself up"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-8",
+						"text": "I can't remember his name.",
+						"translation": "Ne mogu se sjetiti njegova imena.",
+						"focus": "remember",
+						"distractors": [
+							"remember me",
+							"remember myself",
+							"remind"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Who called you? Who did you call?",
+			"lesson": {
+				"id": "a2-subject-questions",
+				"level": "a2",
+				"title": "Who called you? Who did you call? Pitanja o subjektu i o objektu",
+				"summary": "Kad who ili what pita za subjekt, nema do, a glagol zadržava svoj oblik: Who lives here? What happened? Kad pita za objekt, trebaš do, does ili did: Who do you know here? Which i how many ponašaju se jednako.",
+				"pattern": [
+					"subjekt: Who / What + glagol...? Who lives here? What happened?",
+					"objekt: Who / What + do / does / did + subjekt + osnovni oblik? Who did you call?",
+					"Which / How many jednako: How many people came? How many people did you invite?"
+				],
+				"body": [
+					"U engleskom pitanju u present simpleu i past simpleu obično trebaš do, does ili did: What do you want? (Što želiš?), Where did she go? (Kamo je otišla?). Postoji važna iznimka: kad je who (tko) ili what (što) sam subjekt, dakle pita za onoga tko nešto radi ili za ono što se događa, nema do. Tada red riječi ostaje kao u izjavnoj rečenici, a glagol ima svoj normalan oblik: Who lives here? (Tko ovdje živi?) – Sarah lives here. What happened? (Što se dogodilo?) – Something terrible happened. Who wants a cup of tea? (Tko želi šalicu čaja?). Iza who i what kao subjekta glagol je u jednini, dakle s -s u present simpleu: Who knows the answer?, a ne Who know. Who does live here? i What did happen? su pogrešni, osim kad se does ili did posebno naglašava.",
+					"Kad who ili what pita za objekt, dakle za osobu ili stvar na koju je radnja usmjerena, trebaš do, does ili did kao inače: Who did you call? (Koga si nazvao?) – I called my brother. What did you see? (Što si vidio?), Who do you know here? (Koga ovdje poznaješ?). Usporedi: Who called you? (Tko te nazvao?) – Anna called me; Who did you call? (Koga si nazvao?) – I called Anna. U hrvatskom razliku pokazuje padež, tko i koga. U engleskom oboje glasi who, pa samo did i red riječi pokazuju što se misli; zato ovdje red riječi ne smiješ mijenjati slobodno kao u hrvatskom. Kod what ti ni hrvatski ne pomaže, jer je što i subjekt i objekt: Što se dogodilo? i Što si vidio? Službeni oblik whom (koga) u svakodnevnom govoru jedva ćeš čuti.",
+					"Which (koji) + imenica i how many (koliko) + imenica ponašaju se jednako. Kao subjekt bez do: Which bus goes to the airport? (Koji autobus vozi do zračne luke?), How many people came to the party? (Koliko je ljudi došlo na zabavu?). Kao objekt s do: Which bus do you take? (Kojim autobusom ideš?), How many people did you invite? (Koliko si ljudi pozvao?). Zato se uvijek pitaj: je li upitna riječ onaj tko nešto radi? Onda nema do."
+				],
+				"words": [
+					"who",
+					"what",
+					"which",
+					"happen",
+					"live",
+					"call"
+				],
+				"examples": [
+					{
+						"id": "a2-subject-questions-1",
+						"text": "Who lives in that big house on the corner?",
+						"translation": "Tko živi u onoj velikoj kući na uglu?",
+						"focus": "lives",
+						"distractors": [
+							"does live",
+							"live",
+							"living"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-subject-questions-2",
+						"text": "What happened to your arm?",
+						"translation": "Što ti se dogodilo s rukom?",
+						"focus": "happened",
+						"distractors": [
+							"did happen",
+							"did it happen",
+							"happen"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-subject-questions-3",
+						"text": "Who did you invite to your party?",
+						"translation": "Koga si pozvao na svoju zabavu?",
+						"focus": "did you invite",
+						"distractors": [
+							"you invited",
+							"did you invited",
+							"you did invite"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-subject-questions-4",
+						"text": "Who told you about the new restaurant?",
+						"translation": "Tko ti je rekao za novi restoran?",
+						"focus": "told",
+						"distractors": [
+							"did tell",
+							"did you tell",
+							"tell"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-subject-questions-5",
+						"text": "Which train goes to Manchester?",
+						"translation": "Koji vlak vozi za Manchester?",
+						"focus": "goes",
+						"distractors": [
+							"does go",
+							"go",
+							"does it go"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-subject-questions-6",
+						"text": "How many people came to the meeting?",
+						"translation": "Koliko je ljudi došlo na sastanak?",
+						"focus": "came",
+						"distractors": [
+							"did come",
+							"did they come",
+							"comes"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-subject-questions-7",
+						"text": "What do you usually have for breakfast?",
+						"translation": "Što obično jedeš za doručak?",
+						"focus": "do",
+						"distractors": [
+							"does",
+							"are",
+							"is"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-subject-questions-8",
+						"text": "Who knows the answer?",
+						"translation": "Tko zna odgovor?",
+						"focus": "knows",
+						"distractors": [
+							"know",
+							"does know",
+							"do know"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "too, enough and very",
+			"lesson": {
+				"id": "a2-too-enough",
+				"level": "a2",
+				"title": "too, enough i very: previše, dovoljno i vrlo",
+				"summary": "Too znači pre- ili previše i pokazuje problem (too expensive, preskup), a very znači samo vrlo. Enough stoji iza pridjeva (old enough), ali ispred imenice (enough money). Too much i too many stoje ispred imenica. Iza njih može doći for + osoba ili to + osnovni oblik.",
+				"pattern": [
+					"too + pridjev: too hot (problem); very + pridjev: very hot (samo vrlo)",
+					"pridjev + enough: old enough; enough + imenica: enough money",
+					"too much + nebrojivo, too many + množina; too heavy for me to carry"
+				],
+				"body": [
+					"Too znači pre-, previše, dakle više nego što je dobro. Gotovo uvijek pokazuje problem: This coffee is too hot (Ova kava je prevruća), ne mogu je piti. Very znači vrlo, jako i kaže samo da je nešto izraženo, bez problema: This coffee is very hot (Ova kava je jako vruća), možda baš kako treba. Ne brkaj ih, osobito kad nešto hvališ (u hrvatskom žargonu čuje se previše dobro u smislu odlično, ali u engleskom to ne ide): It was very nice (Bilo je jako lijepo), a ne It was too nice, jer bi to značilo da je bilo previše lijepo, i zvuči čudno. Too na kraju rečenice druga je riječ i znači također: I'm tired too (I ja sam umoran).",
+					"Enough (dovoljno) stoji iza pridjeva ili priloga, ali ispred imenice. U hrvatskom dovoljno stoji ispred pridjeva (dovoljno star), pa te lako navede na enough old; u engleskom je samo old enough: She isn't old enough to drive (Nije dovoljno stara da vozi), You aren't speaking loudly enough (Ne govoriš dovoljno glasno). Ispred imenice: We haven't got enough money (Nemamo dovoljno novca), Are there enough chairs? (Ima li dovoljno stolica?). Not enough često je ljubazniji način od too: The room isn't big enough (Soba nije dovoljno velika) umjesto The room is too small (Soba je premala).",
+					"Ispred imenice previše se kaže too much ili too many, kao kod much i many: too much sugar (previše šećera), too much noise (previše buke), ali too many people (previše ljudi), too many mistakes (previše pogrešaka). Hrvatsko previše jedna je riječ za oboje, pa se pitaj: mogu li to brojiti? Bez imenice: You eat too much (Previše jedeš). Iza too i enough može doći za koga je nešto problem i što se može ili ne može učiniti: for + osoba i to + osnovni oblik. The box is too heavy to carry (Kutija je preteška za nošenje), This bag is too heavy for me to carry (Ova torba mi je preteška za nošenje), The water is warm enough to swim in (Voda je dovoljno topla za kupanje). Subjekt se na kraju ne ponavlja kao objekt it: The tea is too hot to drink, a ne too hot to drink it, iako hrvatski kaže prevruć je da bih ga pio."
+				],
+				"words": [
+					"too",
+					"enough",
+					"very",
+					"much",
+					"many"
+				],
+				"examples": [
+					{
+						"id": "a2-too-enough-1",
+						"text": "I can't drink this tea. It's too hot.",
+						"translation": "Ne mogu piti ovaj čaj. Prevruć je.",
+						"focus": "too",
+						"distractors": [
+							"too much",
+							"enough",
+							"much"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-too-enough-2",
+						"text": "Thank you for dinner. It was very good.",
+						"translation": "Hvala na večeri. Bila je jako dobra.",
+						"focus": "very",
+						"distractors": [
+							"too",
+							"enough",
+							"too much"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-too-enough-3",
+						"text": "My little brother isn't old enough to go to school.",
+						"translation": "Moj mlađi brat još nije dovoljno star da ide u školu.",
+						"focus": "old enough",
+						"distractors": [
+							"enough old",
+							"old too",
+							"very old"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-too-enough-4",
+						"text": "We haven't got enough chairs for everyone.",
+						"translation": "Nemamo dovoljno stolica za sve.",
+						"focus": "enough chairs",
+						"distractors": [
+							"chairs enough",
+							"too chairs",
+							"very chairs"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-too-enough-5",
+						"text": "There were too many people on the bus.",
+						"translation": "U autobusu je bilo previše ljudi.",
+						"focus": "many",
+						"distractors": [
+							"much",
+							"more",
+							"lot"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-too-enough-6",
+						"text": "Don't put too much salt in the soup.",
+						"translation": "Nemoj stavljati previše soli u juhu.",
+						"focus": "much",
+						"distractors": [
+							"many",
+							"lot",
+							"more"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-too-enough-7",
+						"text": "This suitcase is too heavy for me to carry.",
+						"translation": "Ovaj kovčeg mi je pretežak za nošenje.",
+						"focus": "for me",
+						"distractors": [
+							"me",
+							"to me",
+							"for I"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

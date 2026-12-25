@@ -1,0 +1,1502 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "I have been waiting for an hour",
+			"lesson": {
+				"id": "b1-perfect-continuous",
+				"level": "b1",
+				"title": "Present perfect continuous: I have been waiting",
+				"summary": "have/has been + -ing opisuje radnju koja je počela u prošlosti i traje do sada ili je upravo prestala i ostavila trag. S for, since i How long...? stoji tamo gdje hrvatski kaže od ili već s prezentom: čekam od deset, I've been waiting since ten.",
+				"pattern": [
+					"have/has + been + glagol-ing: I've been waiting, she's been working",
+					"for + trajanje (for an hour), since + trenutak (since ten o'clock); How long have you been...?",
+					"koliko je gotovo: I've written ten emails; koliko dugo: I've been writing emails all morning"
+				],
+				"body": [
+					"Present perfect continuous tvoriš od have ili has, zatim been i glagola s nastavkom -ing: I have been waiting, skraćeno I've been waiting (čekam već neko vrijeme); she has been working, skraćeno she's been working (ona već neko vrijeme radi). Koristiš ga za radnju koja je počela u prošlosti i traje sve do sada. Tu hrvatski govornici najčešće griješe: hrvatski kaže Čekam od deset sati, u prezentu, a engleski tako ne može. I'm waiting since ten o'clock ili I wait since ten o'clock nije točno; točno je I've been waiting since ten o'clock. Čim neko razdoblje traje do sada, engleski traži perfektni oblik. Isto vrijedi za Već dva sata učim: I've been studying for two hours.",
+					"Hrvatsko od ima u ovom značenju dva engleska prijevoda. for (već, tijekom) stoji ispred trajanja: for twenty minutes (već dvadeset minuta), for two years (već dvije godine), for ages (cijelu vječnost). since (od, otkad) stoji ispred trenutka u kojem je radnja počela: since ten o'clock, since 2019, since Monday, since I was a child (otkad sam bio dijete). Dakle We've been living in Bristol for two years (živimo u Bristolu već dvije godine), a ne since two years ni from two years; from znači od samo kad slijedi i do: from Monday to Friday (od ponedjeljka do petka). Pripadajuće pitanje je How long...? (koliko dugo, otkad): How long have you been learning English? (koliko dugo već učiš engleski?). Nije How long do you learn English?, to je doslovni prijevod s hrvatskoga.",
+					"Oblik odgovara i kad je radnja upravo prestala, a rezultat se još vidi ili osjeća: I'm hot. I've been running. (vruće mi je, trčao sam), My hands are dirty because I've been working in the garden (ruke su mi prljave jer sam radio u vrtu). Tu je važna sama radnja, a ne gotov rezultat. Kad želiš reći koliko si nečega napravio ili koliko puta, uzimaš običan present perfect: I've written ten emails this morning (jutros sam napisao deset e-mailova), ali I've been writing emails all morning (cijelo jutro pišem e-mailove). S brojem ili količinom dakle have + particip, s trajanjem kao all morning (cijelo jutro) ili for hours (satima) trajni oblik. Nemoj to miješati s glagolskim vidom: nesvršeni glagol nije automatski continuous. Engleski ne bira prema vidu, nego prema tome govoriš li o trajanju ili o količini.",
+					"Glagoli stanja (stative verbs) kao know (znati, poznavati), like (sviđati se), belong (pripadati), believe (vjerovati), own (posjedovati) i be (biti) nemaju trajni oblik, ni ovdje. Kaže se I've known Sarah for ten years (Saru poznajem već deset godina), nikada I've been knowing Sarah, a pogotovo ne I know Sarah since ten years, iako hrvatski i tu ima prezent."
+				],
+				"examples": [
+					{
+						"id": "b1-perfect-continuous-1",
+						"text": "I've been waiting for the bus since ten o'clock.",
+						"translation": "Čekam autobus od deset sati.",
+						"focus": "I've been waiting",
+						"distractors": [
+							"I'm waiting",
+							"I wait",
+							"I was waiting"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-continuous-2",
+						"text": "How long have you been learning English?",
+						"translation": "Koliko dugo već učiš engleski?",
+						"focus": "have you been learning",
+						"distractors": [
+							"do you learn",
+							"you have been learning",
+							"have you learning"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-continuous-3",
+						"text": "We've been living in Bristol for two years.",
+						"translation": "Živimo u Bristolu već dvije godine.",
+						"focus": "for",
+						"distractors": [
+							"since",
+							"from",
+							"during"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-continuous-4",
+						"text": "She's been working at the hospital since 2019.",
+						"translation": "Radi u bolnici od 2019.",
+						"focus": "since",
+						"distractors": [
+							"for",
+							"from",
+							"in"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-continuous-5",
+						"text": "It's been raining since lunchtime, so the grass is wet.",
+						"translation": "Kiša pada od podneva pa je trava mokra.",
+						"focus": "It's been raining",
+						"distractors": [
+							"It's raining",
+							"It rains",
+							"It was raining"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-continuous-6",
+						"text": "I've written ten emails this morning.",
+						"translation": "Jutros sam napisao deset e-mailova.",
+						"focus": "written",
+						"distractors": [
+							"been writing",
+							"wrote",
+							"writing"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-continuous-7",
+						"text": "How many cups of coffee have you drunk today?",
+						"translation": "Koliko si šalica kave danas popio?",
+						"focus": "have you drunk",
+						"distractors": [
+							"have you been drinking",
+							"do you drink",
+							"have you drank"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-continuous-8",
+						"text": "I've known Sarah for ten years.",
+						"translation": "Saru poznajem već deset godina.",
+						"focus": "I've known",
+						"distractors": [
+							"I know",
+							"I've been knowing",
+							"I'm knowing"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"wait",
+					"since",
+					"for",
+					"how",
+					"long",
+					"rain",
+					"know"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Past perfect: I had already left",
+			"lesson": {
+				"id": "b1-past-perfect",
+				"level": "b1",
+				"title": "Past perfect: I had already left",
+				"summary": "had + particip prošli (past participle) pokazuje da se nešto dogodilo prije nekog drugog trenutka u prošlosti: When we arrived, the film had started. Kad radnje pričaš redom kojim su se dogodile, dovoljan je past simple.",
+				"pattern": [
+					"had + particip: I had left, she had already eaten, they hadn't seen it",
+					"When we arrived, the film had already started. By the time..., before, after, already",
+					"had been + -ing (za prepoznavanje): She was tired because she had been working all day."
+				],
+				"body": [
+					"Past perfect tvoriš od had i participa prošlog (past participle, treći oblik glagola): I had left (bio sam otišao), she had eaten (bila je pojela), skraćeno I'd left, she'd eaten; niječno hadn't, u pitanju Had you...? Oblik had isti je za sva lica. Hrvatski ima pluskvamperfekt (bio sam otišao), ali ga u govoru rijetko koristi i obično sve kaže perfektom. Engleski je tu precizniji: kad već pričaš o prošlosti i osvrćeš se na nešto što se dogodilo još ranije, treba ti past perfect. When we got to the cinema, the film had already started (kad smo stigli u kino, film je već bio počeo). Prvo je počeo film, onda smo mi stigli. U hrvatskom na redoslijed često upozorava samo riječ već, u engleskom to radi had.",
+					"Usporedi: When we got to the cinema, the film started (kad smo stigli, film je počeo, točno u tom trenutku) i the film had started (film je već trajao). Tipični pratioci su already (već), by the time (do trenutka kad, dok), before (prije nego što) i after (nakon što): By the time the police arrived, the thieves had escaped (dok je policija stigla, lopovi su već bili pobjegli); I didn't recognise him because he had grown a beard (nisam ga prepoznao jer je bio pustio bradu).",
+					"Kad radnje pričaš redom kojim su se dogodile, past perfect ti ne treba, dovoljan je past simple: I got up, had a shower and left the house (ustao sam, istuširao se i izašao iz kuće). Past perfect nije ni oblik kojim nešto zvuči još prošlije. Bez drugog, kasnijeg trenutka u prošlosti kažeš jednostavno I went to Spain last summer (prošlog ljeta išao sam u Španjolsku), a ne I had gone to Spain last summer. Ni svršeni vid nije razlog za past perfect: otišao sam, napisao sam i pojeo sam obično su past simple ili present perfect.",
+					"Postoji i past perfect continuous, had been + -ing, za radnju koja je trajala do nekog trenutka u prošlosti: She was tired because she had been working all day (bila je umorna jer je cijeli dan radila); I had been waiting for an hour when the bus finally came (čekao sam već sat vremena kad je autobus napokon došao). Dovoljno je da taj oblik prepoznaš i razumiješ."
+				],
+				"examples": [
+					{
+						"id": "b1-past-perfect-1",
+						"text": "When we got to the cinema, the film had already started.",
+						"translation": "Kad smo stigli u kino, film je već bio počeo.",
+						"focus": "had",
+						"distractors": [
+							"has",
+							"have",
+							"is"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-perfect-2",
+						"text": "I got up, had a shower and left the house.",
+						"translation": "Ustao sam, istuširao se i izašao iz kuće.",
+						"focus": "left",
+						"distractors": [
+							"had left",
+							"have left",
+							"leave"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-perfect-3",
+						"text": "By the time the police arrived, the thieves had escaped.",
+						"translation": "Dok je policija stigla, lopovi su već bili pobjegli.",
+						"focus": "had escaped",
+						"distractors": [
+							"have escaped",
+							"has escaped",
+							"escape"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-perfect-4",
+						"text": "I didn't recognise him because he had grown a beard.",
+						"translation": "Nisam ga prepoznao jer je bio pustio bradu.",
+						"focus": "had grown",
+						"distractors": [
+							"had grew",
+							"have grown",
+							"grows"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-perfect-5",
+						"text": "I wasn't hungry because I had already eaten.",
+						"translation": "Nisam bio gladan jer sam već jeo.",
+						"focus": "eaten",
+						"distractors": [
+							"ate",
+							"eat",
+							"eating"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-perfect-6",
+						"text": "Had you ever been to London before you moved there?",
+						"translation": "Jesi li ikad bio u Londonu prije nego što si se onamo preselio?",
+						"focus": "Had",
+						"distractors": [
+							"Have",
+							"Did",
+							"Were"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-perfect-7",
+						"text": "She was tired because she had been working all day.",
+						"translation": "Bila je umorna jer je cijeli dan radila.",
+						"focus": "had been working",
+						"distractors": [
+							"has been working",
+							"have been working",
+							"is working"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-perfect-8",
+						"text": "I went to Spain last summer.",
+						"translation": "Prošlog ljeta išao sam u Španjolsku.",
+						"focus": "went",
+						"distractors": [
+							"had gone",
+							"have gone",
+							"had been"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"already",
+					"before",
+					"after",
+					"time",
+					"arrive",
+					"start",
+					"escape"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "will be doing and will have done",
+			"lesson": {
+				"id": "b1-future-forms",
+				"level": "b1",
+				"title": "Future continuous i future perfect: I'll be flying, I'll have finished",
+				"summary": "will be + -ing (future continuous) opisuje što će u nekom trenutku u budućnosti upravo biti u tijeku, a služi i za uljudno pitanje o planovima. will have + particip (future perfect) kaže što će do nekog trenutka u budućnosti biti gotovo, obično s by.",
+				"pattern": [
+					"will be + glagol-ing: This time tomorrow I'll be flying. Will you be using the car?",
+					"will have + particip: By June I'll have finished my course.",
+					"by + trenutak (najkasnije do) prema until + trenutak (do, cijelo vrijeme)"
+				],
+				"body": [
+					"Future continuous tvoriš od will be i glagola s -ing: I'll be flying (tada ću biti u letu), we'll be having dinner (tada ćemo baš večerati). Opisuje radnju koja će u određenom trenutku u budućnosti biti u tijeku: This time tomorrow I'll be lying on a beach (sutra u ovo vrijeme ležat ću na plaži); Don't phone at eight, we'll be having dinner (nemoj zvati u osam, tad ćemo večerati). Hrvatski tu ima futur nesvršenog glagola ili čak prezent, ali nesvršeni vid nije isto što i continuous: engleski trajni oblik bira jer je radnja u tom trenutku usred trajanja. Odgovara i za dulja razdoblja: In ten years' time we'll be living in the countryside (za deset godina živjet ćemo na selu).",
+					"Future continuous vrlo se često koristi kao uljudno pitanje o planovima: Will you be using the car this evening? (trebaš li večeras auto?). Pitanje zvuči neutralno jer samo želi znati što je ionako planirano. Will you use the car? može zvučati kao molba ili zahtjev. Tako pitaju i prodavači i konobari: Will you be paying by card? (plaćate li karticom?). Engleski ima samo jedan you za ti, vi i Vi, pa uljudnost ne nosi zamjenica, nego upravo ovakav oblik glagola.",
+					"Future perfect tvoriš od will have i participa prošlog: I'll have finished (završit ću, bit će gotovo). Kaže da će nešto biti gotovo prije nekog trenutka u budućnosti ili najkasnije tada: By June I'll have finished my course (do lipnja ću završiti tečaj); The film will have started by the time we get there (dok stignemo, film će već početi). Uz njega gotovo uvijek stoji by + trenutak (najkasnije do): by Friday (do petka), by the end of the year (do kraja godine), by the time we get there (dok stignemo). Hrvatski tu obično ima futur svršenog glagola, a engleski traži will have + particip.",
+					"Pazi na do: hrvatski ima jednu riječ, engleski dvije. by znači najkasnije do, dakle kad će nešto biti gotovo: I'll have saved enough money by the end of the year (do kraja godine uštedjet ću dovoljno novca). until (ili till) znači do u smislu koliko dugo nešto traje: I'll be working until six (radit ću do šest). I'll have saved enough money until the end of the year tipična je pogreška. Pomaže pitanje: kad će biti gotovo? Onda by. Dokle traje? Onda until."
+				],
+				"examples": [
+					{
+						"id": "b1-future-forms-1",
+						"text": "This time tomorrow I'll be lying on a beach.",
+						"translation": "Sutra u ovo vrijeme ležat ću na plaži.",
+						"focus": "I'll be lying",
+						"distractors": [
+							"I lie",
+							"I'll lying",
+							"I'll be lie"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-future-forms-2",
+						"text": "Don't phone at eight – we'll be having dinner.",
+						"translation": "Nemoj zvati u osam, tad ćemo večerati.",
+						"focus": "be having",
+						"distractors": [
+							"having",
+							"be have",
+							"been having"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-future-forms-3",
+						"text": "Will you be using the car this evening?",
+						"translation": "Trebaš li večeras auto?",
+						"focus": "Will you be using",
+						"distractors": [
+							"Will you using",
+							"Do you use",
+							"Will you be use"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-future-forms-4",
+						"text": "By June I'll have finished my course.",
+						"translation": "Do lipnja ću završiti tečaj.",
+						"focus": "have finished",
+						"distractors": [
+							"has finished",
+							"finished",
+							"have finish"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-future-forms-5",
+						"text": "The film will have started by the time we get there.",
+						"translation": "Dok stignemo, film će već početi.",
+						"focus": "will have started",
+						"distractors": [
+							"has started",
+							"had started",
+							"will has started"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-future-forms-6",
+						"text": "I'll have saved enough money by the end of the year.",
+						"translation": "Do kraja godine uštedjet ću dovoljno novca.",
+						"focus": "by",
+						"distractors": [
+							"until",
+							"till",
+							"since"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-future-forms-7",
+						"text": "I'll be working until six, so let's meet at seven.",
+						"translation": "Radit ću do šest, pa se nađimo u sedam.",
+						"focus": "until",
+						"distractors": [
+							"by",
+							"since"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-future-forms-8",
+						"text": "In ten years' time, we'll be living in the countryside.",
+						"translation": "Za deset godina živjet ćemo na selu.",
+						"focus": "we'll be living",
+						"distractors": [
+							"we live",
+							"we'll living",
+							"we're living"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"tomorrow",
+					"by",
+					"until",
+					"finish",
+					"use"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "If I had more time, I would...",
+			"lesson": {
+				"id": "b1-second-conditional",
+				"level": "b1",
+				"title": "Second conditional: If I had more time, I would...",
+				"summary": "if + past simple, zatim would + osnovni oblik: tako govoriš o situacijama koje sada nisu istinite ili su malo vjerojatne. If I won the lottery, I'd travel. U if-rečenici nema would; za savjet se kaže If I were you...",
+				"pattern": [
+					"If + past simple, would + osnovni oblik: If I had more time, I would learn the piano.",
+					"If I were you, I'd... (da sam na tvom mjestu, ja bih...); could/might umjesto would",
+					"vjerojatno: If it rains, we'll stay. malo vjerojatno: If I won, I'd buy..."
+				],
+				"body": [
+					"Second conditional (druga pogodbena rečenica) govori o situacijama koje u sadašnjosti nisu istinite ili su u budućnosti malo vjerojatne. Ima dva dijela: if-rečenicu (ako, kad bi, da) s past simple i glavnu rečenicu s would i osnovnim oblikom glagola: If I won the lottery, I'd buy a house by the sea (kad bih dobio na lotu, kupio bih kuću na moru). I'd je skraćeno od I would. Iako glagol u if-rečenici izgleda kao prošlo vrijeme (won, had, knew), riječ je o sadašnjosti ili budućnosti: If she had more time, she would learn to play the piano (da ima više vremena, naučila bi svirati klavir; ali nema ga).",
+					"Hrvatski govornici ovdje najčešće griješe tako da would stave u oba dijela, jer hrvatski kondicional ima bih i u kad bih i u kupio bih. Na engleskom je If I would have more time pogrešno. Pravilo je strogo: u pogodbenoj rečenici would ide u glavnu rečenicu, a ne iza if; samo u uljudnim izrazima kao if you would like (ako želiš) stoji ondje. Dakle I'd help you if I knew the answer (pomogao bih ti da znam odgovor), a ne if I would know. Primijeti i da hrvatski s da često ima prezent (da znam), a engleski past simple (knew). Redoslijed dijelova je slobodan; kad if-rečenica stoji prva, obično slijedi zarez. Umjesto would u glavnoj rečenici može stajati could (mogao bih) ili might (možda bih): If we lived nearer, we could visit you more often (kad bismo živjeli bliže, mogli bismo vas češće posjećivati).",
+					"Za savjet se kaže If I were you, I'd... (da sam na tvom mjestu, ja bih...): If I were you, I'd take the job (da sam na tvom mjestu, prihvatio bih taj posao). Oblik were ovdje stoji za sva lica, i iza I, he, she i it; u govoru čuješ i If I was you, ali nauči were. Kako biraš između first i second conditional? Prema vjerojatnosti. If it rains tomorrow, we'll stay at home (ako sutra bude padala kiša, ostat ćemo kod kuće) sasvim je moguće, dakle if + prezent i will. If I won the lottery, I'd travel (kad bih dobio na lotu, putovao bih) teško da će se dogoditi, dakle if + past simple i would. Hrvatska razlika između ako i kad bih otprilike odgovara toj razlici."
+				],
+				"examples": [
+					{
+						"id": "b1-second-conditional-1",
+						"text": "If I won the lottery, I'd buy a house by the sea.",
+						"translation": "Kad bih dobio na lotu, kupio bih kuću na moru.",
+						"focus": "won",
+						"distractors": [
+							"would win",
+							"win",
+							"will win"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-second-conditional-2",
+						"text": "If I were you, I'd take the job.",
+						"translation": "Da sam na tvom mjestu, prihvatio bih taj posao.",
+						"focus": "were",
+						"distractors": [
+							"am",
+							"would be",
+							"will be"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-second-conditional-3",
+						"text": "If she had more time, she would learn to play the piano.",
+						"translation": "Da ima više vremena, naučila bi svirati klavir.",
+						"focus": "had",
+						"distractors": [
+							"would have",
+							"has",
+							"will have"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-second-conditional-4",
+						"text": "If we lived nearer, we could visit you more often.",
+						"translation": "Kad bismo živjeli bliže, mogli bismo vas češće posjećivati.",
+						"focus": "could",
+						"distractors": [
+							"can",
+							"will"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-second-conditional-5",
+						"text": "What would you do if you lost your job?",
+						"translation": "Što bi učinio kad bi ostao bez posla?",
+						"focus": "would you do",
+						"distractors": [
+							"will you do",
+							"do you do",
+							"you would do"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-second-conditional-6",
+						"text": "I'd help you if I knew the answer.",
+						"translation": "Pomogao bih ti da znam odgovor.",
+						"focus": "knew",
+						"distractors": [
+							"would know",
+							"know",
+							"will know"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-second-conditional-7",
+						"text": "They'd be happier if they didn't work so much.",
+						"translation": "Bili bi sretniji kad ne bi toliko radili.",
+						"focus": "didn't work",
+						"distractors": [
+							"wouldn't work",
+							"don't work",
+							"won't work"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-second-conditional-8",
+						"text": "If it rains tomorrow, we'll stay at home.",
+						"translation": "Ako sutra bude padala kiša, ostat ćemo kod kuće.",
+						"focus": "we'll stay",
+						"distractors": [
+							"we'd stay",
+							"we stayed",
+							"we would have stayed"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"if",
+					"would",
+					"could",
+					"might",
+					"lottery",
+					"win"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "If I had known, I would have come",
+			"lesson": {
+				"id": "b1-third-conditional",
+				"level": "b1",
+				"title": "Third conditional: If I had known, I would have come",
+				"summary": "if + past perfect, zatim would have + particip: tako govoriš o prošlosti koja je mogla teći drukčije, često sa žaljenjem. If I had left earlier, I wouldn't have missed the train. U if-rečenici nikad ne stoji would have.",
+				"pattern": [
+					"If + had + particip, would have + particip: If I had known, I would have come.",
+					"could have / might have umjesto would have: She might have passed if she had studied.",
+					"u govoru: If I'd known, I'd have come (I'd = I had u if-rečenici, I would u glavnoj)"
+				],
+				"body": [
+					"Third conditional (treća pogodbena rečenica) govori o prošlosti, i to o nečemu što se nije dogodilo: zamišljaš da je bilo drukčije. Zato često izražava žaljenje ili prigovor. U if-rečenici stoji past perfect (had + particip), a u glavnoj would have + particip: If I had left earlier, I wouldn't have missed the train (da sam ranije krenuo, ne bih propustio vlak). U stvarnosti sam krenuo prekasno i propustio vlak. Hrvatski za to obično ima običan kondicional (ne bih propustio), rjeđe kondicional prošli (ne bih bio propustio), a prošlost pokazuje tek da sam krenuo. Engleski je jasan: zamišljena prošlost u glavnoj rečenici uvijek traži have i particip, najčešće would have (rjeđe could have ili might have, vidi dalje).",
+					"Kao i kod second conditional, would ne ide u if-rečenicu. Hrvatsko kad me ne bi bio nazvao navodi na If he wouldn't have called me, a to je pogrešno. Točno je If he hadn't called me, I would have forgotten (da me nije nazvao, zaboravio bih). U glavnoj rečenici umjesto would have može stajati could have (mogao bih, mogli bismo) ili might have (možda bih): We could have gone to the beach if it hadn't rained (mogli smo otići na plažu da nije padala kiša); She might have passed the exam if she had studied harder (možda bi položila ispit da je više učila).",
+					"U govoru se gotovo sve skraćuje: If I'd known you were coming, I'd have baked a cake (da sam znao da dolaziš, ispekao bih kolač). Prvi I'd je I had, drugi I would; koji je koji, otkriva sljedeća riječ: iza I had dolazi particip (known), iza I would dolazi have. Usporedi sa second conditional, koji govori o sadašnjosti: If I had more money, I would travel more (da imam više novca, više bih putovao; ali nemam ga) prema If I had had more money, I would have travelled more (da sam tada imao više novca, više bih putovao). Na hrvatskom glavna rečenica u oba slučaja glasi isto, više bih putovao; engleski razliku pokazuje i u glavnoj rečenici."
+				],
+				"examples": [
+					{
+						"id": "b1-third-conditional-1",
+						"text": "If I had left earlier, I wouldn't have missed the train.",
+						"translation": "Da sam ranije krenuo, ne bih propustio vlak.",
+						"focus": "had left",
+						"distractors": [
+							"would have left",
+							"have left",
+							"left"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-third-conditional-2",
+						"text": "If you'd told me, I would have helped you.",
+						"translation": "Da si mi rekao, pomogao bih ti.",
+						"focus": "would have helped",
+						"distractors": [
+							"will have helped",
+							"had helped",
+							"would helped"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-third-conditional-3",
+						"text": "We could have gone to the beach if it hadn't rained.",
+						"translation": "Mogli smo otići na plažu da nije padala kiša.",
+						"focus": "hadn't rained",
+						"distractors": [
+							"wouldn't have rained",
+							"didn't rain",
+							"hasn't rained"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-third-conditional-4",
+						"text": "If I'd known you were coming, I'd have baked a cake.",
+						"translation": "Da sam znao da dolaziš, ispekao bih kolač.",
+						"focus": "I'd known",
+						"distractors": [
+							"I would have known",
+							"I'd know",
+							"I've known"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-third-conditional-5",
+						"text": "She might have passed the exam if she had studied harder.",
+						"translation": "Možda bi položila ispit da je više učila.",
+						"focus": "might have passed",
+						"distractors": [
+							"might pass",
+							"might passed",
+							"may passed"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-third-conditional-6",
+						"text": "If he hadn't called me, I would have forgotten.",
+						"translation": "Da me nije nazvao, zaboravio bih.",
+						"focus": "hadn't",
+						"distractors": [
+							"wouldn't have",
+							"didn't",
+							"hasn't"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-third-conditional-7",
+						"text": "What would you have done if you had lost your passport?",
+						"translation": "Što bi učinio da si izgubio putovnicu?",
+						"focus": "would you have done",
+						"distractors": [
+							"will you have done",
+							"did you do",
+							"had you done"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-third-conditional-8",
+						"text": "If I had more money, I would travel more.",
+						"translation": "Da imam više novca, više bih putovao.",
+						"focus": "would travel",
+						"distractors": [
+							"will travel",
+							"travel",
+							"would travelled"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"if",
+					"would",
+					"could",
+					"might",
+					"know",
+					"miss"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "unless, in case and the zero conditional",
+			"lesson": {
+				"id": "b1-zero-conditional-unless",
+				"level": "b1",
+				"title": "Zero conditional, unless i in case",
+				"summary": "if + prezent, prezent (zero conditional) za opće istine: If you heat ice, it melts. unless znači osim ako, in case znači za slučaj da (kao mjera opreza), a as long as i provided that znače pod uvjetom da.",
+				"pattern": [
+					"If/When + prezent, prezent: If you heat ice, it melts.",
+					"unless = if not: I won't go unless you come. in case = za svaki slučaj: in case it rains",
+					"as long as / provided (that) = pod uvjetom da: as long as you bring it back"
+				],
+				"body": [
+					"Zero conditional (nulta pogodbena rečenica) opisuje opće istine, prirodne zakone i stvari koje se uvijek događaju: kad se dogodi jedno, slijedi drugo. U oba dijela stoji present simple: If you heat ice, it melts (ako zagriješ led, otopi se). Umjesto if ovdje možeš reći i when (kad, uvijek kad), a da se značenje ne promijeni: When you mix red and yellow, you get orange (kad pomiješaš crvenu i žutu, dobiješ narančastu). you ovdje znači bilo tko, kao hrvatsko ti u općim istinama. Pazi na subjekt: hrvatski kaže samo otopi se, a engleski ga ne izostavlja, pa treba it melts. Razlika prema first conditional je u tome što nije riječ o jednoj određenoj situaciji, nego o nečemu što vrijedi uvijek.",
+					"unless znači if not (ako ne, osim ako): I won't go unless you come with me (neću ići ako ne pođeš sa mnom). Iza unless glagol je potvrdan, jer je ne već sadržan u unless: You can't come in unless you have a ticket (ne možeš ući ako nemaš ulaznicu). Zato nikad unless you don't have: to bi bila dvostruka negacija, kakvu hrvatski voli, a engleski ne. Kao i iza if, i iza unless za budućnost stoji prezent, a ne will.",
+					"in case (za slučaj da, za svaki slučaj) nije sinonim za if, iako se oba izraza na hrvatski mogu prevesti s ako ili u slučaju da. in case navodi mjeru opreza: nešto radiš sada da budeš spreman ako se nešto dogodi. Take an umbrella in case it rains (ponesi kišobran za slučaj da padne kiša) znači: ponesi ga u svakom slučaju, odmah. if pak znači: tek kad se to dogodi. I'll call you if I hear anything (nazvat ću te ako nešto čujem) znači: samo ću tada nazvati. Pazi i na oblik: in case + rečenica (in case it rains), ali in case of + imenica (in case of fire, u slučaju požara), nikad in case of it rains.",
+					"as long as i provided (that) znače pod uvjetom da, sve dok: navodiš uvjet koji mora biti ispunjen. You can borrow my bike as long as you bring it back tomorrow (možeš posuditi moj bicikl pod uvjetom da ga sutra vratiš); We'll do the walk provided that the weather is good (ići ćemo na tu šetnju pod uvjetom da bude lijepo vrijeme). provided that zvuči malo formalnije, as long as je u svakodnevnom govoru češći. I iza njih stoji prezent."
+				],
+				"examples": [
+					{
+						"id": "b1-zero-conditional-unless-1",
+						"text": "If you heat ice, it melts.",
+						"translation": "Ako zagriješ led, otopi se.",
+						"focus": "melts",
+						"distractors": [
+							"melted",
+							"would melt",
+							"melting"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-zero-conditional-unless-2",
+						"text": "When you mix red and yellow, you get orange.",
+						"translation": "Kad pomiješaš crvenu i žutu, dobiješ narančastu.",
+						"focus": "get",
+						"distractors": [
+							"got",
+							"would get",
+							"getting"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-zero-conditional-unless-3",
+						"text": "I won't go unless you come with me.",
+						"translation": "Neću ići ako ne pođeš sa mnom.",
+						"focus": "unless",
+						"distractors": [
+							"except",
+							"without",
+							"if not"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-zero-conditional-unless-4",
+						"text": "You can't come in unless you have a ticket.",
+						"translation": "Ne možeš ući ako nemaš ulaznicu.",
+						"focus": "unless",
+						"distractors": [
+							"without",
+							"except",
+							"in case"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-zero-conditional-unless-5",
+						"text": "Take an umbrella in case it rains.",
+						"translation": "Ponesi kišobran za slučaj da padne kiša.",
+						"focus": "in case",
+						"distractors": [
+							"in case of",
+							"unless",
+							"so that"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-zero-conditional-unless-6",
+						"text": "I'll call you if I hear anything.",
+						"translation": "Nazvat ću te ako nešto čujem.",
+						"focus": "if",
+						"distractors": [
+							"in case",
+							"in case of",
+							"as long"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-zero-conditional-unless-7",
+						"text": "You can borrow my bike as long as you bring it back tomorrow.",
+						"translation": "Možeš posuditi moj bicikl pod uvjetom da ga sutra vratiš.",
+						"focus": "as long as",
+						"distractors": [
+							"unless",
+							"in case",
+							"as soon"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-zero-conditional-unless-8",
+						"text": "We'll do the walk provided that the weather is good.",
+						"translation": "Ići ćemo na tu šetnju pod uvjetom da bude lijepo vrijeme.",
+						"focus": "provided that",
+						"distractors": [
+							"unless",
+							"in case",
+							"in case of"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"unless",
+					"case",
+					"provided",
+					"long",
+					"heat",
+					"melt",
+					"umbrella"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "The passive: It was built in 1900",
+			"lesson": {
+				"id": "b1-passive",
+				"level": "b1",
+				"title": "Pasiv: It was built in 1900",
+				"summary": "Pasiv tvoriš od be + particip prošli: English is spoken here, The bridge was built in 1900. Koristiš ga kad je vršitelj radnje nepoznat, jasan ili nevažan; by ga navodi samo kad je to važno.",
+				"pattern": [
+					"am/is/are + particip: English is spoken here. was/were + particip: It was built in 1900.",
+					"by + vršitelj, samo kad je važan: This picture was painted by my grandmother.",
+					"pitanja: Where was it made? Are these vegetables grown locally?"
+				],
+				"body": [
+					"Pasiv (the passive) tvoriš od oblika glagola be i participa prošlog (past participle): English is spoken here (ovdje se govori engleski), The bridge was built in 1900 (most je sagrađen 1900. godine). Hrvatski pasiv ima biti + trpni pridjev (sagrađen je), pa ti je engleski oblik zapravo blizak. Vrijeme je sadržano u be: u aktivu kažeš People speak English here (present simple), u pasivu English is spoken here, također present simple; od They built the bridge in 1900 (past simple) nastaje The bridge was built in 1900. Particip ostaje uvijek isti.",
+					"Hrvatski umjesto pasiva vrlo često koristi riječ se ili treće lice množine: ovdje se govori engleski, ukrali su mi auto. Engleski nema takvo se, nego uzima pasiv: English is spoken here, a ne English speaks here. Pasiv biraš kad je važnije što se događa nego tko to radi: jer vršitelj nije poznat (My car was stolen last night, sinoć su mi ukrali auto), jer je jasan (Breakfast is served from seven to ten, doručak se poslužuje od sedam do deset, naravno u hotelu) ili jer je nevažan. Kad ipak želiš navesti vršitelja, koristiš by (od, od strane): This picture was painted by my grandmother (ovu je sliku naslikala moja baka). Ne from i ne of, iako hrvatski kaže od. Kad je vršitelj u središtu pozornosti, prirodniji je aktiv: My grandmother painted this picture.",
+					"U pitanju stavljaš oblik be ispred subjekta, bez do: Where was your jacket made? (gdje je napravljena tvoja jakna?), Are these vegetables grown locally? (uzgaja li se ovo povrće ovdje u okolici?). U niječnoj rečenici not ide iza be: It wasn't built in 1900 (nije sagrađen 1900.). Pazi i na rod: most je u hrvatskom muškog roda, ali stvari su u engleskom it, pa The bridge... It was built. Pasiv s drugim vremenima i modalnim glagolima dolazi u sljedećoj lekciji."
+				],
+				"examples": [
+					{
+						"id": "b1-passive-1",
+						"text": "English is spoken all over the world.",
+						"translation": "Engleski se govori u cijelom svijetu.",
+						"focus": "is spoken",
+						"distractors": [
+							"speaks",
+							"is speaking",
+							"spoke"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-2",
+						"text": "The bridge was built in 1900.",
+						"translation": "Most je sagrađen 1900. godine.",
+						"focus": "was built",
+						"distractors": [
+							"built",
+							"is built",
+							"was build"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-3",
+						"text": "Where was your jacket made?",
+						"translation": "Gdje je napravljena tvoja jakna?",
+						"focus": "was",
+						"distractors": [
+							"did",
+							"has",
+							"were"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-4",
+						"text": "This picture was painted by my grandmother.",
+						"translation": "Ovu je sliku naslikala moja baka.",
+						"focus": "by",
+						"distractors": [
+							"from",
+							"of",
+							"through"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-5",
+						"text": "My grandmother painted this picture.",
+						"translation": "Moja je baka naslikala ovu sliku.",
+						"focus": "painted",
+						"distractors": [
+							"was painted",
+							"is painted",
+							"painting"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-6",
+						"text": "My car was stolen last night.",
+						"translation": "Sinoć su mi ukrali auto.",
+						"focus": "was stolen",
+						"distractors": [
+							"stole",
+							"was stealing",
+							"is stolen"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-7",
+						"text": "Breakfast is served from seven to ten.",
+						"translation": "Doručak se poslužuje od sedam do deset.",
+						"focus": "is served",
+						"distractors": [
+							"serves",
+							"is serving",
+							"was serve"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-8",
+						"text": "Are these vegetables grown locally?",
+						"translation": "Uzgaja li se ovo povrće ovdje u okolici?",
+						"focus": "grown",
+						"distractors": [
+							"grow",
+							"growed",
+							"grew"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"build",
+					"speak",
+					"by",
+					"make",
+					"steal",
+					"serve"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "The passive with other tenses and modals",
+			"lesson": {
+				"id": "b1-passive-forms",
+				"level": "b1",
+				"title": "Pasiv u drugim vremenima i s modalnim glagolima",
+				"summary": "Pasiv ide sa svakim vremenom: has been sold, is being repaired, will be finished, must be done, can be seen. Kod dvaju objekata subjekt obično postaje osoba: I was given a prize. U govoru i get: got stolen. I još: I was born, nikad I am born.",
+				"pattern": [
+					"has been sold, is being repaired, will be finished, must be done, can be seen",
+					"dva objekta: They gave me a prize. postaje I was given a prize.",
+					"u govoru: My bike got stolen. rođenje: I was born in 1990."
+				],
+				"body": [
+					"U pasivu je vrijeme uvijek sadržano u be, a iza njega slijedi particip prošli. Tako dobivaš svako vrijeme: present perfect has/have been + particip (Our house has been sold, naša je kuća prodana), present continuous am/is/are being + particip (My car is being repaired, auto mi se upravo popravlja), budućnost will be + particip (The work will be finished by Friday, posao će biti gotov do petka). Iza modalnih glagola be stoji u osnovnom obliku: must be signed (mora biti potpisan), can be seen (može se vidjeti, vidi se), should be done (trebalo bi to napraviti). Pazi na sitne razlike: is being repaired s being, has been sold s been; is been repaired ili has being sold ne postoje. Hrvatski ovdje često ima se ili samo pridjev (prodana je), pa pazi da ne izostaviš been ili being.",
+					"Glagoli s dva objekta kao give (dati), send (poslati), offer (ponuditi), show (pokazati) i tell (reći, ispričati) imaju u engleskom posebnost: subjekt pasivne rečenice obično postaje osoba. Od They gave me a prize (dali su mi nagradu) nastaje I was given a prize (dobio sam nagradu). Hrvatski to ne može, kod nas osoba ostaje u dativu: dodijeljena mi je nagrada. Engleske imenice nemaju padeže (ostaci su samo kod zamjenica, kao I i me), pa ono što je u hrvatskom dativ (meni, joj) u engleskom pasivu postaje subjekt (I, she): She was offered the job (ponudili su joj posao). A prize was given to me također je moguće, ali zvuči formalnije.",
+					"U govornom engleskom umjesto be često čuješ get, osobito kod nečega neočekivanog ili neugodnog: My bike got stolen (ukrali su mi bicikl), He got hurt (ozlijedio se). U pisanim tekstovima radije koristi be. I jedan oblik u kojem učenici često griješe: o rođenju govoriš pasivom u prošlom vremenu, I was born in 1990 (rođen sam 1990.). Hrvatsko rođen sam zvuči kao sadašnjost pa navodi na I am born, ali to je pogrešno; rođenje je događaj u prošlosti. Dakle i Where were you born? (gdje si rođen?)."
+				],
+				"examples": [
+					{
+						"id": "b1-passive-forms-1",
+						"text": "Our house has been sold.",
+						"translation": "Naša je kuća prodana.",
+						"focus": "has been sold",
+						"distractors": [
+							"is been sold",
+							"has being sold",
+							"have been sold"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-forms-2",
+						"text": "My car is being repaired at the moment.",
+						"translation": "Auto mi se trenutačno popravlja.",
+						"focus": "is being repaired",
+						"distractors": [
+							"is repairing",
+							"is been repaired",
+							"being repaired"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-forms-3",
+						"text": "The work will be finished by Friday.",
+						"translation": "Posao će biti gotov do petka.",
+						"focus": "will be finished",
+						"distractors": [
+							"will finished",
+							"will being finished",
+							"is finishing"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-forms-4",
+						"text": "This form must be signed by both parents.",
+						"translation": "Ovaj obrazac moraju potpisati oba roditelja.",
+						"focus": "must be signed",
+						"distractors": [
+							"must signed",
+							"must sign",
+							"must be sign"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-forms-5",
+						"text": "The castle can be seen from the motorway.",
+						"translation": "Dvorac se vidi s autoceste.",
+						"focus": "can be seen",
+						"distractors": [
+							"can see",
+							"can be see",
+							"can seen"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-forms-6",
+						"text": "I was given a prize for my essay.",
+						"translation": "Za svoj sastav dobio sam nagradu.",
+						"focus": "was given",
+						"distractors": [
+							"was gave",
+							"was give",
+							"is given"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-forms-7",
+						"text": "My bike got stolen outside the station.",
+						"translation": "Ukrali su mi bicikl ispred kolodvora.",
+						"focus": "got stolen",
+						"distractors": [
+							"got stole",
+							"got stealing",
+							"was steal"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-forms-8",
+						"text": "I was born in 1990.",
+						"translation": "Rođen sam 1990. godine.",
+						"focus": "was born",
+						"distractors": [
+							"am born",
+							"have been born",
+							"born"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"sell",
+					"repair",
+					"give",
+					"born",
+					"get",
+					"must"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Reported speech: She said she was tired",
+			"lesson": {
+				"id": "b1-reported-statements",
+				"level": "b1",
+				"title": "Neupravni govor: She said she was tired",
+				"summary": "U neupravnom govoru vrijeme se iza glagola u prošlom vremenu pomiče jedan korak unatrag: am postaje was, will postaje would, have done postaje had done, can postaje could. say stoji bez osobe, tell s osobom: She said that..., She told me that...",
+				"pattern": [
+					"She said (that) she was tired. She told me (that) she was tired.",
+					"am/is postaje was, will postaje would, can postaje could, have done/did postaje had done",
+					"today postaje that day, tomorrow postaje the next day, here postaje there, this postaje that"
+				],
+				"body": [
+					"Neupravnim govorom (reported speech) prenosiš što je netko rekao. Dva najvažnija glagola su say i tell; oba znače reći, ali se drukčije koriste. say stoji bez osobe: She said (that) she was tired (rekla je da je umorna). tell uvijek traži osobu kojoj nešto kažeš: She told me (that) she was tired (rekla mi je da je umorna). She said me i She told that su pogrešni. Hrvatsko rekla mi je navodi na said me, ali me ide samo uz tell. Ako uz say ipak želiš navesti osobu, trebaš prijedlog to (komu): She said to me..., ali to je rjeđe. that (da) možeš izostaviti iza say i tell, a u govoru se to najčešće i radi.",
+					"Hrvatski u neupravnom govoru zadržava vrijeme izvornog iskaza: Umorna sam postaje Rekla je da je umorna. Engleski pomiče vrijeme: kad je glagol govorenja u prošlom vremenu (said, told), vrijeme izrečenoga pomiče se jedan korak u prošlost (backshift). Od I'm tired nastaje she said she was tired, od I will call you she said she would call me, od I can't come he said he couldn't come, a od I have lost my keys i I lost my keys he said he had lost his keys (rekao je da je izgubio ključeve). Ovo je hrvatskim govornicima najteži dio, jer was tired zvuči kao bila je umorna, a misli se je umorna. Ako je izrečeno još uvijek istina, vrijeme smiješ zadržati, osobito kod općih istina: The teacher told us that the Earth goes round the Sun (učiteljica nam je rekla da se Zemlja okreće oko Sunca).",
+					"Budući da su se vrijeme i mjesto promijenili, mijenjaju se i riječi za njih, kao i u hrvatskom: today (danas) postaje that day (toga dana), tomorrow (sutra) postaje the next day ili the following day (sljedećeg dana), next week (sljedeći tjedan) postaje the following week (tjedan poslije), yesterday (jučer) postaje the day before (dan prije), here (ovdje) postaje there (ondje), this (ovaj) postaje that (onaj), now (sada) postaje then (tada). Jackova rečenica I'm starting a new job next week (sljedeći tjedan počinjem raditi na novom poslu) mjesec dana poslije glasi Jack said he was starting a new job the following week."
+				],
+				"examples": [
+					{
+						"id": "b1-reported-statements-1",
+						"text": "She said that she was tired.",
+						"translation": "Rekla je da je umorna.",
+						"focus": "said",
+						"distractors": [
+							"told",
+							"say",
+							"said me"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-statements-2",
+						"text": "He told me he was leaving the next morning.",
+						"translation": "Rekao mi je da sljedećeg jutra odlazi.",
+						"focus": "was",
+						"distractors": [
+							"is",
+							"were",
+							"has"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-statements-3",
+						"text": "Anna said she would call me, but she never did.",
+						"translation": "Anna je rekla da će me nazvati, ali nikad nije nazvala.",
+						"focus": "would",
+						"distractors": [
+							"will",
+							"shall",
+							"can"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-statements-4",
+						"text": "Tom said he had lost his keys the day before.",
+						"translation": "Tom je rekao da je dan prije izgubio ključeve.",
+						"focus": "had lost",
+						"distractors": [
+							"has lost",
+							"have lost",
+							"loses"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-statements-5",
+						"text": "Last week Mark told me he couldn't come to the party, but in the end he came.",
+						"translation": "Prošli mi je tjedan Mark rekao da ne može doći na zabavu, ali na kraju je ipak došao.",
+						"focus": "couldn't",
+						"distractors": [
+							"can't",
+							"won't",
+							"doesn't"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-statements-6",
+						"text": "The teacher told us that the Earth goes round the Sun.",
+						"translation": "Učiteljica nam je rekla da se Zemlja okreće oko Sunca.",
+						"focus": "goes",
+						"distractors": [
+							"go",
+							"going",
+							"gone"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-statements-7",
+						"text": "Last year Jack said he was starting a new job the following week.",
+						"translation": "Prošle je godine Jack rekao da tjedan poslije počinje raditi na novom poslu.",
+						"focus": "the following week",
+						"distractors": [
+							"next week",
+							"last week"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-statements-8",
+						"text": "Yesterday Lucy told me that she was moving to Edinburgh.",
+						"translation": "Jučer mi je Lucy rekla da se seli u Edinburgh.",
+						"focus": "told me",
+						"distractors": [
+							"said me",
+							"told to me"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"say",
+					"tell",
+					"that",
+					"next",
+					"following"
+				]
+			}
+		}
+	]
+}

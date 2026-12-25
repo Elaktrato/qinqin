@@ -1,0 +1,1393 @@
+{
+	"level": {
+		"id": "b2"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Mixed conditionals",
+			"lesson": {
+				"id": "b2-mixed-conditionals",
+				"level": "b2",
+				"title": "Mješovite pogodbene rečenice: If I had studied, I would be...",
+				"summary": "U mješovitoj pogodbenoj rečenici dva dijela pripadaju različitim vremenima: uvjet u prošlosti s posljedicom u sadašnjosti ili trajan, sadašnji uvjet s posljedicom u prošlosti. Vrijeme svakog dijela određuje njegov oblik.",
+				"pattern": [
+					"If + past perfect, would + osnovni oblik: If I had taken the job, I would live in London now.",
+					"If + past simple, would have + particip: If I spoke French, I would have applied.",
+					"formalno: If you were to / If you should + osnovni oblik: If you should need help, call me."
+				],
+				"body": [
+					"Već poznaješ dvije nestvarne pogodbene rečenice (conditionals): If I had more money, I would buy a car (da imam više novca, kupio bih auto) govori o sadašnjosti, a If I had left earlier, I would have caught the train (da sam ranije krenuo, stigao bih na vlak) o prošlosti. U stvarnom životu uvjet i posljedica često pripadaju različitim vremenima. Tada miješaš ta dva obrasca i svaki dio rečenice dobiva oblik koji odgovara njegovu vremenu. Takve se rečenice zovu mixed conditionals (mješovite pogodbene rečenice).",
+					"Najčešći je slučaj uvjet u prošlosti s posljedicom koja vrijedi i danas: If I had studied medicine, I would be a doctor now (da sam studirala medicinu, sada bih bila liječnica). Dio s if stoji u past perfectu (had + particip), jer je studij u prošlosti; glavna rečenica ima would + osnovni oblik glagola, jer je riječ o sadašnjosti. Riječi poput now (sada) ili today (danas) često ti pokazuju da se glavna rečenica odnosi na sadašnjost. Obrnuti je slučaj uvjet koji vrijedi općenito (i tada i sada) s posljedicom u prošlosti: If I spoke French, I would have applied for the job (da govorim francuski, prijavio bih se za taj posao). Ne govorim francuski, ni tada ni sada, pa dio s if stoji u past simpleu, a glavna rečenica ima would have + particip.",
+					"Hrvatski ti ovdje pomaže samo napola. U dijelu s uvjetom razlika postoji: da imam (sada) odgovara engleskom past simpleu, a da sam imao (tada) engleskom past perfectu. No u glavnoj rečenici hrvatski za oboje obično ima isti kondicional, kupio bih i stigao bih; kondicional prošli (bio bih stigao) danas se rijetko čuje. Engleski tu razliku uvijek pokazuje: would + osnovni oblik za sada, would have + particip za tada. Zato se za svaki dio rečenice zapitaj na koje se vrijeme odnosi. Pazi i na dvije tipične pogreške. Prvo, u dijelu s if nema would za uvjet: ne If I would have known, nego If I had known (da sam znao). Would iza if dolazi uglavnom u uljudnim molbama i ponudama poput If you would follow me (ako biste pošli za mnom). Drugo, would have + particip ne ide uz now: If I had saved money, I would be rich now (da sam štedio, sada bih bio bogat), a ne I would have been rich now.",
+					"U formalnom engleskom u dijelu s if naći ćeš i were to i should. If you were to lose your passport, what would you do? (kad bi izgubio putovnicu, što bi učinio?) namjerno prikazuje mogućnost kao zamišljenu. If you should have any questions (ako slučajno budete imali pitanja) čini uvjet opreznijim i uljudnijim; iza toga često slijedi molba ili imperativ. Te oblike prije svega trebaš prepoznati, primjerice u pismima i službenim tekstovima."
+				],
+				"examples": [
+					{
+						"id": "b2-mixed-conditionals-1",
+						"text": "If I had studied medicine, I would be a doctor now.",
+						"translation": "Da sam studirala medicinu, sada bih bila liječnica.",
+						"focus": "would be",
+						"distractors": [
+							"will be",
+							"had been",
+							"am"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-mixed-conditionals-2",
+						"text": "If she weren't so shy, she would have spoken to him at the party last night.",
+						"translation": "Da nije tako sramežljiva, sinoć bi na zabavi razgovarala s njim.",
+						"focus": "would have spoken",
+						"distractors": [
+							"would speak",
+							"will have spoken",
+							"had spoken"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-mixed-conditionals-3",
+						"text": "If I spoke French, I would have applied for the job in Paris.",
+						"translation": "Da govorim francuski, prijavio bih se za taj posao u Parizu.",
+						"focus": "spoke",
+						"distractors": [
+							"speak",
+							"would speak",
+							"will speak"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-mixed-conditionals-4",
+						"text": "If we had left earlier this morning, we wouldn't be stuck in this traffic now.",
+						"translation": "Da smo jutros ranije krenuli, sada ne bismo stajali u ovoj gužvi.",
+						"focus": "had left",
+						"distractors": [
+							"left",
+							"would have left",
+							"have left"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-mixed-conditionals-5",
+						"text": "If I had won the lottery last year, I wouldn't be working here now.",
+						"translation": "Da sam prošle godine dobio na lotu, sada ne bih radio ovdje.",
+						"focus": "wouldn't be working",
+						"distractors": [
+							"won't be working",
+							"wouldn't have worked",
+							"am not working"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-mixed-conditionals-6",
+						"text": "If you were to lose your passport, what would you do?",
+						"translation": "Kad bi izgubio putovnicu, što bi učinio?",
+						"focus": "were to",
+						"distractors": [
+							"would",
+							"will"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-mixed-conditionals-7",
+						"text": "If you should have any questions, please contact our office.",
+						"translation": "Ako slučajno budete imali pitanja, molimo vas da se obratite našem uredu.",
+						"focus": "should",
+						"distractors": [
+							"would",
+							"shall"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"if",
+					"would",
+					"should",
+					"study",
+					"apply"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Never have I seen...: inversion",
+			"lesson": {
+				"id": "b2-inversion",
+				"level": "b2",
+				"title": "Inverzija za naglasak: Never have I seen...",
+				"summary": "Kad niječni ili ograničavajući prilog poput never, rarely ili not only stoji na početku rečenice, red riječi je kao u pitanju: pomoćni glagol ispred subjekta. To zvuči naglašeno i formalno. Isti obrat imaju i uvjeti bez if: Had I known...",
+				"pattern": [
+					"Never / Rarely / Seldom + pomoćni glagol + subjekt + glagol: Never have I seen such a mess.",
+					"No sooner had I... than / Hardly had I... when / Not until... did I...",
+					"Had I known... / Should you need... / Were it not for... (uvjet bez if)"
+				],
+				"body": [
+					"U običnoj engleskoj izjavnoj rečenici subjekt stoji ispred glagola: I have never seen such a beautiful sunset (nikad nisam vidio tako lijep zalazak sunca). Ako želiš posebno naglasiti never (nikad), možeš ga staviti na početak rečenice. Tada, međutim, zamijeniš mjesta subjektu i pomoćnom glagolu, kao u upitnoj rečenici: Never have I seen such a beautiful sunset. Taj se obrat zove inversion (inverzija). Zvuči naglašeno i svečano i javlja se ponajprije u pisanom engleskom, u govorima i u pripovijedanju; u svakodnevnom razgovoru radije ćeš reći I've never seen...",
+					"Ako nema pomoćnog glagola, trebaš do, does ili did, kao u pitanjima: Rarely does she complain (rijetko se žali), Not only did he forget my birthday (ne samo da mi je zaboravio rođendan). Inverzija dolazi iza never, rarely (rijetko), seldom (rijetko), little (malo, jedva), not only... but also (ne samo... nego i), under no circumstances (ni pod kojim uvjetima), only then (tek tada) i not until (tek kad). Kod not until ne obrćeš rečenicu s until, nego tek glavnu rečenicu iza nje: Not until I got home did I realise (tek kad sam stigao kući, shvatio sam). Zapamti dva stalna para: No sooner had we arrived than it started to rain (tek što smo stigli, počela je kiša) s than, ali Hardly had I sat down when the phone rang (tek što sam sjeo, zazvonio je telefon) s when.",
+					"Hrvatskim govornicima ovdje smetaju dvije navike. Prva je slobodan red riječi: na hrvatskom možeš reći i Nikad nisam vidio i Nisam nikad vidio, a glagol ostaje isti. Engleski nakon never na početku traži upravo ovaj obrat, i to samo pomoćnog glagola: glavni glagol ostaje iza subjekta. Never I have seen i Never saw I such a thing su pogrešni; točno je Never have I seen ili Never did I see such a thing. Druga je dvostruka negacija: hrvatski kaže nikad nisam, a engleski never sam niječe rečenicu, pa iza njega ne dolazi not. Iza običnog priloga poput yesterday (jučer) nema inverzije: Yesterday I saw Tom.",
+					"I uvjet može stajati bez if ako na početak staviš had, should ili were: Had I known about the strike (da sam znao za štrajk) znači If I had known about the strike. Should you need help (zatrebate li pomoć) znači If you should need help, a Were it not for your help (da nije tvoje pomoći, bez tvoje pomoći) znači If it were not for your help. Hrvatski ima sličan obrat u rečenicama poput Zatrebate li pomoć, javite se. Takve su rečenice tipične za formalna pisma i poslovne tekstove."
+				],
+				"examples": [
+					{
+						"id": "b2-inversion-1",
+						"text": "Never have I seen such a beautiful sunset.",
+						"translation": "Nikad nisam vidio tako lijep zalazak sunca.",
+						"focus": "have I",
+						"distractors": [
+							"I have",
+							"I did",
+							"I"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-inversion-2",
+						"text": "Rarely does she complain about her job.",
+						"translation": "Rijetko se žali na svoj posao.",
+						"focus": "does she",
+						"distractors": [
+							"she does",
+							"she",
+							"is she"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-inversion-3",
+						"text": "Not only did he forget my birthday, but he also lost the present I gave him.",
+						"translation": "Ne samo da mi je zaboravio rođendan, nego je izgubio i poklon koji sam mu dala.",
+						"focus": "did he",
+						"distractors": [
+							"he",
+							"he did",
+							"has he"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-inversion-4",
+						"text": "No sooner had we arrived than it started to rain.",
+						"translation": "Tek što smo stigli, počela je padati kiša.",
+						"focus": "had we",
+						"distractors": [
+							"we had",
+							"we",
+							"did we"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-inversion-5",
+						"text": "Hardly had I sat down when the phone rang.",
+						"translation": "Tek što sam sjeo, zazvonio je telefon.",
+						"focus": "when",
+						"distractors": [
+							"than",
+							"then"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-inversion-6",
+						"text": "Under no circumstances should you open this door.",
+						"translation": "Ni pod kojim uvjetima ne bi smio otvoriti ova vrata.",
+						"focus": "should you",
+						"distractors": [
+							"you should",
+							"you must",
+							"you"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-inversion-7",
+						"text": "Not until I got home did I realise I had lost my keys.",
+						"translation": "Tek kad sam stigao kući, shvatio sam da sam izgubio ključeve.",
+						"focus": "did I realise",
+						"distractors": [
+							"I realised",
+							"I did realise",
+							"had I realise"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-inversion-8",
+						"text": "Had I known about the strike, I would have taken the train.",
+						"translation": "Da sam znao za štrajk, otišao bih vlakom.",
+						"focus": "Had I known",
+						"distractors": [
+							"I had known",
+							"Did I know",
+							"Would I know"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"never",
+					"rarely",
+					"seldom",
+					"hardly",
+					"circumstance"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "It was Tom who...: cleft sentences",
+			"lesson": {
+				"id": "b2-cleft-sentences",
+				"level": "b2",
+				"title": "Rascijepljene rečenice za naglasak: It was Tom who...",
+				"summary": "Rascijepljenom rečenicom (cleft sentence) ističeš jedan dio: It was Tom who broke it, What I need is a holiday, All I want is some sleep. Na hrvatskom je često dovoljan naglasak ili red riječi; engleski umjesto toga preoblikuje rečenicu.",
+				"pattern": [
+					"It is / It was + istaknuti dio + who / that...: It was Tom who broke it.",
+					"What + subjekt + glagol + is / was...: What I need is a holiday.",
+					"All I want is... / The reason why... / The place where..."
+				],
+				"body": [
+					"Na hrvatskom dio rečenice ističeš naglaskom ili redom riječi: Prozor je razbio Tom, a ne Ana, ili Toma sam vidio, a ne Marka. Hrvatski red riječi je slobodan, a engleski stalan: subjekt, glagol, objekt. Zato engleski rečenicu radije podijeli na dva dijela. To se zove cleft sentence (rascijepljena rečenica). Najjednostavniji oblik je it is ili it was + istaknuti dio + who ili that: It was Tom who broke the window, not Anna (Tom je bio taj koji je razbio prozor, a ne Ana). Ne izostavljaj it: na hrvatskom kažeš Bio je to Tom, ali engleska rečenica mora imati subjekt, pa nikad Was Tom who... Za osobe uzimaš who ili that, za sve ostalo that: It was in Paris that they first met (upravo su se u Parizu prvi put sreli). Which je ovdje kod stvari rijedak, a iza oznake mjesta ili vremena poput in Paris pogrešan; what nikad ne ide.",
+					"Drugi oblik počinje s what (ono što) i ono važno stavlja na kraj: What I need is a long holiday (ono što mi treba jest dug odmor). What happened was that the car broke down (dogodilo se sljedeće: auto se pokvario) najavljuje objašnjenje. Dio s what je subjekt u jednini, pa obično slijedi is ili was. Hrvatsko ono što ili što moglo bi te povući prema that ili which, ali na engleskom na tom mjestu ide samo what.",
+					"Slično radi all (sve što): All I want is some sleep (sve što želim jest malo sna). Pazi, ovdje se nikad ne kaže all what, iako hrvatsko sve što na to navodi; točno je All I want ili All that I want. I the reason why (razlog zašto) te the place where (mjesto gdje) ističu nešto: The reason why I left was the noise (razlog zbog kojeg sam otišao bila je buka). Iza the reason stoji why ili that, nikad because, iako hrvatski kaže razlog je to što ili jer. Kad govoriš, istaknuti dio jasno naglasi: It was TOM who broke it. Tako sugovornik odmah čuje što je važno."
+				],
+				"examples": [
+					{
+						"id": "b2-cleft-sentences-1",
+						"text": "It was Tom who broke the window, not Anna.",
+						"translation": "Tom je bio taj koji je razbio prozor, a ne Ana.",
+						"focus": "who",
+						"distractors": [
+							"which",
+							"what"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-cleft-sentences-2",
+						"text": "What I need is a long holiday.",
+						"translation": "Ono što mi treba jest dug odmor.",
+						"focus": "What",
+						"distractors": [
+							"That",
+							"Which",
+							"It"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-cleft-sentences-3",
+						"text": "All I want is some sleep.",
+						"translation": "Sve što želim jest malo sna.",
+						"focus": "All",
+						"distractors": [
+							"All what",
+							"Everything what",
+							"What all"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-cleft-sentences-4",
+						"text": "What happened was that the car broke down on the motorway.",
+						"translation": "Dogodilo se sljedeće: auto se pokvario na autocesti.",
+						"focus": "What happened",
+						"distractors": [
+							"That happened",
+							"It happened",
+							"Which happened"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-cleft-sentences-5",
+						"text": "It was in Paris that they first met.",
+						"translation": "Upravo su se u Parizu prvi put sreli.",
+						"focus": "that",
+						"distractors": [
+							"which",
+							"what",
+							"when"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-cleft-sentences-6",
+						"text": "The reason why I left was the noise.",
+						"translation": "Razlog zbog kojeg sam otišao bila je buka.",
+						"focus": "why",
+						"distractors": [
+							"because",
+							"what",
+							"for"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-cleft-sentences-7",
+						"text": "The place where we stayed was right next to the beach.",
+						"translation": "Mjesto gdje smo odsjeli bilo je odmah uz plažu.",
+						"focus": "where",
+						"distractors": [
+							"what",
+							"which",
+							"who"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"reason",
+					"place",
+					"need",
+					"happen",
+					"want"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Participle clauses: Having finished, she left",
+			"lesson": {
+				"id": "b2-participle-clauses",
+				"level": "b2",
+				"title": "Participske rečenice: Walking home..., Having finished..., Built in 1890...",
+				"summary": "Participska rečenica skraćuje zavisnu rečenicu: Walking home (dok sam išao kući), Having finished the report (nakon što je završila izvještaj), Built in 1890 (sagrađena 1890.). Subjekt mora biti isti kao u glavnoj rečenici.",
+				"pattern": [
+					"-ing: istodobno ili razlog: Walking home, I met Tom. Not knowing what to do, I waited.",
+					"Having + particip: prije toga: Having finished the report, she went home.",
+					"particip (pasiv): Built in 1890, the house needs a new roof."
+				],
+				"body": [
+					"Umjesto When I was walking home, I met an old friend (dok sam išao kući, sreo sam starog prijatelja) možeš kraće reći: Walking home, I met an old friend. Takav dio rečenice bez subjekta i bez sprezanog glagola zove se participle clause (participska rečenica). Oblik na -ing opisuje radnju koja se događa istodobno s glavnom radnjom ili razlog: Feeling tired, he went to bed early (budući da je bio umoran, rano je otišao spavati). Hrvatski ima vrlo sličan alat, glagolski prilog sadašnji: idući kući, osjećajući se umorno. Niječnica stoji naprijed: Not knowing what to do, I waited (ne znajući što da radim, čekao sam), nikad Don't knowing. Na hrvatskom glagolski prilog u govoru zvuči knjiški; engleska participska rečenica također pripada više pisanom jeziku, pa ćeš je naći u pripovijedanju, izvještajima i novinama.",
+					"Ako se radnja dogodila prije glavne radnje, uzimaš having + past participle (particip prošli): Having finished the report, she went home (završivši izvještaj, otišla je kući). To odgovara hrvatskom glagolskom prilogu prošlom (završivši, napisavši). Ako dio rečenice ima pasivno značenje, stoji sam particip: Built in 1890, the house needs a new roof (kući, sagrađenoj 1890., treba novi krov). Kuću je netko sagradio, ona sama nije ništa gradila, zato nije Building in 1890 ni Having built. Isto tako Written in simple English, the book is ideal for beginners (napisana jednostavnim engleskim, knjiga je idealna za početnike).",
+					"Najvažnije pravilo: participska rečenica ima isti subjekt kao glavna rečenica. Walking to the station, I was caught in the rain (na putu do kolodvora uhvatila me kiša) je točno, jer ja hodam i ja pokisnem. Walking to the station, the rain started je pogrešno, jer bi tada kiša išla na kolodvor. Profesori engleskog to zovu dangling participle (viseći particip). Isto pravilo vrijedi i za hrvatski glagolski prilog, ali se u govoru često krši; na engleskom se takva pogreška odmah primijeti i zvuči smiješno. Ako subjekti nisu isti, upotrijebi običnu zavisnu rečenicu: While I was walking to the station, it started to rain (dok sam išao na kolodvor, počela je kiša)."
+				],
+				"examples": [
+					{
+						"id": "b2-participle-clauses-1",
+						"text": "Walking home, I met an old friend.",
+						"translation": "Idući kući, sreo sam starog prijatelja.",
+						"focus": "Walking",
+						"distractors": [
+							"Walk",
+							"Walked",
+							"To walk"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-participle-clauses-2",
+						"text": "Not knowing what to do, I waited by the phone.",
+						"translation": "Ne znajući što da radim, čekao sam pokraj telefona.",
+						"focus": "Not knowing",
+						"distractors": [
+							"Knowing not",
+							"Don't knowing",
+							"No knowing"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-participle-clauses-3",
+						"text": "Having finished the report, she went home.",
+						"translation": "Nakon što je završila izvještaj, otišla je kući.",
+						"focus": "Having finished",
+						"distractors": [
+							"Have finished",
+							"Had finished",
+							"Having finish"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-participle-clauses-4",
+						"text": "Built in 1890, the house needs a new roof.",
+						"translation": "Kuća je sagrađena 1890. i treba joj novi krov.",
+						"focus": "Built",
+						"distractors": [
+							"Building",
+							"Having built",
+							"Builds"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-participle-clauses-5",
+						"text": "Feeling tired, he went to bed early.",
+						"translation": "Budući da je bio umoran, rano je otišao spavati.",
+						"focus": "Feeling",
+						"distractors": [
+							"Felt",
+							"Feel",
+							"To feel"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-participle-clauses-6",
+						"text": "Walking to the station, I was caught in the rain.",
+						"translation": "Na putu do kolodvora uhvatila me kiša.",
+						"focus": "I was caught in the rain",
+						"distractors": [
+							"the rain started",
+							"it started to rain",
+							"the rain caught"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-participle-clauses-7",
+						"text": "Written in simple English, the book is ideal for beginners.",
+						"translation": "Budući da je napisana jednostavnim engleskim, knjiga je idealna za početnike.",
+						"focus": "Written",
+						"distractors": [
+							"Writing",
+							"Wrote",
+							"Having written"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"walk",
+					"finish",
+					"build",
+					"write",
+					"feel"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "The man sitting there, the book written by",
+			"lesson": {
+				"id": "b2-reduced-relatives",
+				"level": "b2",
+				"title": "Skraćene odnosne rečenice: the woman standing there, a book written in 1900",
+				"summary": "Mnoge se odnosne rečenice mogu skratiti: the woman standing by the door (koja upravo stoji kod vrata), a book written in 1900 (koja je napisana 1900.), the first person to arrive (koja je stigla prva). Kod jednokratne, završene radnje u aktivnom značenju to s -ing ne ide.",
+				"pattern": [
+					"imenica + -ing (aktiv): the woman standing by the door = who is standing",
+					"imenica + particip (pasiv): a book written in 1900 = which was written",
+					"the first / the last / the only + imenica + to-infinitiv: the first person to arrive"
+				],
+				"body": [
+					"Odnosna rečenica s who ili which i glagolom be često se može skratiti. Od the woman who is standing by the door (žena koja stoji kod vrata) nastaje the woman standing by the door: izostaviš who is i zadržiš oblik na -ing. To ide i kad odnosna rečenica ima običan glagol koji opisuje stanje ili nešto trajno: a box containing old letters (kutija sa starim pismima) znači a box which contains old letters. Isto tako passengers travelling to Leeds (putnici koji putuju u Leeds) znači passengers who are travelling to Leeds. Ako odnosna rečenica ima pasivno značenje, ostaje samo past participle (particip prošli): a book written in 1900 (knjiga napisana 1900.) umjesto a book which was written in 1900, cars made in this factory (automobili proizvedeni u ovoj tvornici).",
+					"Hrvatski takav pridjev s dopunom može staviti i ispred i iza imenice: u ovoj tvornici proizvedeni automobili ili automobili proizvedeni u ovoj tvornici. Engleski je stroži: particip s dopunom poput in this factory uvijek stoji iza imenice, the cars made in this factory, a nikad the in this factory made cars. Ispred imenice smije stajati samo particip bez takve dopune, najviše s kratkim prilogom ispred sebe, kao a broken window (razbijen prozor) ili a recently built house (nedavno sagrađena kuća).",
+					"Iza the first (prvi), the last (posljednji), the only (jedini) i često iza superlativa stoji to-infinitiv: Neil Armstrong was the first person to walk on the moon (Neil Armstrong bio je prvi čovjek koji je hodao po Mjesecu). To zamjenjuje cijelu odnosnu rečenicu who walked on the moon. Hrvatski ovdje ima koji + perfekt, pa lako izleti the first person walked; točno je to walk ili, punom rečenicom, who walked.",
+					"Oblikom na -ing ne možeš skratiti aktivnu odnosnu rečenicu o jednokratnoj, završenoj radnji koja se dogodila prije glavne radnje. The man who stole my bike was arrested (uhićen je čovjek koji mi je ukrao bicikl) ostaje takva; the man stealing my bike značilo bi da ga upravo krade. Ni kad je odnosna zamjenica objekt, nema participa: the film that I saw yesterday (film koji sam jučer gledao) možeš skratiti samo na the film I saw yesterday."
+				],
+				"examples": [
+					{
+						"id": "b2-reduced-relatives-1",
+						"text": "The woman standing by the door is my aunt.",
+						"translation": "Žena koja stoji kod vrata moja je teta.",
+						"focus": "standing",
+						"distractors": [
+							"stands",
+							"is standing",
+							"to stand"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-reduced-relatives-2",
+						"text": "She gave me a book written by her grandfather.",
+						"translation": "Dala mi je knjigu koju je napisao njezin djed.",
+						"focus": "written",
+						"distractors": [
+							"writing",
+							"wrote",
+							"was written"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-reduced-relatives-3",
+						"text": "Neil Armstrong was the first person to walk on the moon.",
+						"translation": "Neil Armstrong bio je prvi čovjek koji je hodao po Mjesecu.",
+						"focus": "to walk",
+						"distractors": [
+							"walked",
+							"who walk",
+							"walk"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-reduced-relatives-4",
+						"text": "Passengers travelling to Leeds should change at York.",
+						"translation": "Putnici koji putuju u Leeds trebaju presjesti u Yorku.",
+						"focus": "travelling",
+						"distractors": [
+							"travelled",
+							"travel",
+							"who travelling"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-reduced-relatives-5",
+						"text": "The cars made in this factory are sold all over Europe.",
+						"translation": "Automobili proizvedeni u ovoj tvornici prodaju se po cijeloj Europi.",
+						"focus": "made",
+						"distractors": [
+							"making",
+							"make",
+							"are made"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-reduced-relatives-6",
+						"text": "The only person to help me was my neighbour.",
+						"translation": "Jedina osoba koja mi je pomogla bila je moja susjeda.",
+						"focus": "to help",
+						"distractors": [
+							"helped",
+							"who help",
+							"help"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-reduced-relatives-7",
+						"text": "The man who stole my bike last week was arrested yesterday.",
+						"translation": "Čovjek koji mi je prošlog tjedna ukrao bicikl uhićen je jučer.",
+						"focus": "who stole",
+						"distractors": [
+							"stealing",
+							"stolen",
+							"stole"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"stand",
+					"write",
+					"first",
+					"only",
+					"travel",
+					"make"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "It is said that...: reporting with the passive",
+			"lesson": {
+				"id": "b2-passive-reporting",
+				"level": "b2",
+				"title": "Prenošenje u pasivu: It is said that..., He is said to be...",
+				"summary": "Gdje hrvatski kaže priča se, smatra se ili navodno, engleski uzima pasiv: It is said that he is rich ili He is said to be rich (navodno je bogat). Za prošlost stoji infinitiv perfekta: is believed to have been built.",
+				"pattern": [
+					"It is said / believed / thought / expected + that + rečenica: It is said that the hotel is haunted.",
+					"subjekt + is said / believed + to + infinitiv: He is said to be very rich.",
+					"prošlost: to have + particip: The castle is believed to have been built in 1200."
+				],
+				"body": [
+					"U vijestima i stručnim tekstovima često se želi reći što se općenito tvrdi ili pretpostavlja, a da se ne kaže tko to tvrdi. Hrvatski za to ima kaže se, priča se, smatra se ili navodno. Engleski upotrebljava pasiv s glagolima kao što su say (reći), believe (vjerovati), think (misliti), expect (očekivati), report (izvijestiti), know (znati) i consider (smatrati). Prvi oblik počinje s it: It is said that the hotel is haunted (priča se da u hotelu ima duhova), It is believed that the fire was started deliberately (vjeruje se da je požar namjerno podmetnut). Hrvatsko priča se nema subjekta, ali engleska rečenica ga mora imati, pa ovdje uvijek stoji it, nikad there ni one, a ni rečenica bez subjekta poput Is said that...",
+					"Drugi oblik osobu ili stvar čini subjektom i dodaje to-infinitiv: He is said to be very rich (navodno je jako bogat), Prices are expected to rise again next year (očekuje se da će cijene sljedeće godine opet porasti). To je najbolji prijevod hrvatskog navodno. Iza toga ne može doći rečenica s that: ne He is said that he is rich. Ako je riječ o nečemu prošlom, uzimaš perfect infinitive (infinitiv perfekta), to have + particip: The suspect is thought to have left the country (smatra se da je osumnjičenik napustio zemlju). U pasivu on glasi to have been + particip: The castle is believed to have been built in 1200 (vjeruje se da je dvorac sagrađen 1200. godine).",
+					"U svakodnevnom govoru čut ćeš be supposed to u istom značenju: The film is supposed to be very good (kažu da je film jako dobar), dakle prema onome što se priča. U govoru se d u supposed gotovo izgubi, ali se uvijek piše: supposed to, nikad suppose to. Ostali oblici zvuče prilično formalno i pripadaju vijestima, izvještajima i turističkim vodičima; u razgovoru radije reci People say... (ljudi kažu) ili Apparently... (navodno, čini se)."
+				],
+				"examples": [
+					{
+						"id": "b2-passive-reporting-1",
+						"text": "It is said that the hotel is haunted.",
+						"translation": "Priča se da u hotelu ima duhova.",
+						"focus": "said",
+						"distractors": [
+							"say",
+							"told",
+							"spoken"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-passive-reporting-2",
+						"text": "He is said to be very rich.",
+						"translation": "Navodno je jako bogat.",
+						"focus": "to be",
+						"distractors": [
+							"being",
+							"is",
+							"that he is"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-passive-reporting-3",
+						"text": "The castle is believed to have been built in 1200.",
+						"translation": "Vjeruje se da je dvorac sagrađen 1200. godine.",
+						"focus": "to have been built",
+						"distractors": [
+							"to be built",
+							"to have built",
+							"that it was built"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-passive-reporting-4",
+						"text": "Prices are expected to rise again next year.",
+						"translation": "Očekuje se da će cijene sljedeće godine opet porasti.",
+						"focus": "are expected to",
+						"distractors": [
+							"are expected that",
+							"expect to",
+							"are expecting to"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-passive-reporting-5",
+						"text": "The suspect is thought to have left the country last week.",
+						"translation": "Smatra se da je osumnjičenik prošlog tjedna napustio zemlju.",
+						"focus": "to have left",
+						"distractors": [
+							"to leave",
+							"that he left",
+							"having left"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-passive-reporting-6",
+						"text": "It is believed that the fire was started deliberately.",
+						"translation": "Vjeruje se da je požar namjerno podmetnut.",
+						"focus": "It",
+						"distractors": [
+							"There",
+							"One",
+							"That"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-passive-reporting-7",
+						"text": "The film is supposed to be very good.",
+						"translation": "Kažu da je film jako dobar.",
+						"focus": "supposed",
+						"distractors": [
+							"suppose",
+							"supposing"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"say",
+					"believe",
+					"think",
+					"expect",
+					"suppose",
+					"report"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "was going to, would, was about to",
+			"lesson": {
+				"id": "b2-future-in-past",
+				"level": "b2",
+				"title": "Budućnost iz perspektive prošlosti: was going to, would, was about to",
+				"summary": "Kad pričaš o prošlosti, will postaje would, am going to postaje was going to, a am about to postaje was about to. Was going to često opisuje planove od kojih nije bilo ništa: I was going to call you, but...",
+				"pattern": [
+					"was / were going to + osnovni oblik: plan u prošlosti (često neostvaren)",
+					"would + osnovni oblik: She knew she would be late. Tom said he would help.",
+					"was / were about to (upravo htjeti): We were about to leave. formalno: He was to become..."
+				],
+				"body": [
+					"Ponekad u pričanju stojiš u prošlosti i odande gledaš naprijed. Tada oblike za budućnost pomakneš jedan korak unatrag. Will postaje would: She knew she would be late (znala je da će zakasniti). Am going to postaje was going to: I thought it was going to rain (mislio sam da će padati kiša). Am about to (upravo ću, samo što nisam) postaje was about to: We were about to leave when it started to snow (upravo smo htjeli krenuti kad je počeo padati snijeg). Ti se oblici zovu future in the past (budućnost u prošlosti).",
+					"Za hrvatske govornike tu je glavna zamka. Hrvatski u zavisnoj rečenici zadržava futur: znala je da će zakasniti, rekao je da će pomoći, mislio sam da će padati kiša. Engleski vrijeme pomiče unatrag, pa je She knew she will be late pogrešno; točno je She knew she would be late. Kad god glavna rečenica stoji u prošlosti (knew, thought, said), a na hrvatskom bi rekao će, provjeri trebaš li would ili was going to.",
+					"Posebno je korisno was going to za planove od kojih nije bilo ništa: I was going to call you, but my battery ran out (htio sam te nazvati, ali mi se ispraznila baterija). Hrvatski ovdje kaže htio sam ili namjeravao sam; will je ovdje pogrešno. I wanted to call you također je točno, ali naglašava želju, dok was going to pokazuje čvrst plan. They were going to get married in June, but they split up (trebali su se vjenčati u lipnju, ali su prekinuli).",
+					"I u neupravnom govoru will prelazi u would: Tom said he would help us move, but he never turned up (Tom je rekao da će nam pomoći pri selidbi, ali se nikad nije pojavio). Ako obećanje još vrijedi, smiješ zadržati will; ako je stvar već prošla, kao ovdje, ide samo would. Was to u formalnom, pripovjednom engleskom izražava ono što se poslije doista dogodilo, često poput sudbine: He was to become president ten years later (deset godina poslije postat će predsjednik). Hrvatski tu često ima pripovjedni futur ili bilo mu je suđeno: Domovinu više nikad neće vidjeti."
+				],
+				"examples": [
+					{
+						"id": "b2-future-in-past-1",
+						"text": "I was going to call you, but my battery ran out.",
+						"translation": "Htio sam te nazvati, ali mi se ispraznila baterija.",
+						"focus": "was going to",
+						"distractors": [
+							"will",
+							"am going to",
+							"would have"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-future-in-past-2",
+						"text": "When she missed the bus, she knew she would be late for the meeting.",
+						"translation": "Kad je propustila autobus, znala je da će zakasniti na sastanak.",
+						"focus": "would",
+						"distractors": [
+							"will",
+							"is going to",
+							"shall"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-future-in-past-3",
+						"text": "We were about to leave when it started to snow.",
+						"translation": "Upravo smo htjeli krenuti kad je počeo padati snijeg.",
+						"focus": "were about to",
+						"distractors": [
+							"are about to",
+							"were about",
+							"will"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-future-in-past-4",
+						"text": "He was to become president ten years later.",
+						"translation": "Deset godina poslije postat će predsjednik.",
+						"focus": "was to",
+						"distractors": [
+							"is to",
+							"was going",
+							"has to"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-future-in-past-5",
+						"text": "Tom said he would help us move, but he never turned up.",
+						"translation": "Tom je rekao da će nam pomoći pri selidbi, ali se nikad nije pojavio.",
+						"focus": "would",
+						"distractors": [
+							"will",
+							"is going to",
+							"shall"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-future-in-past-6",
+						"text": "I thought it was going to rain, so I took an umbrella.",
+						"translation": "Mislio sam da će padati kiša, pa sam uzeo kišobran.",
+						"focus": "was going to",
+						"distractors": [
+							"is going to",
+							"will",
+							"goes to"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-future-in-past-7",
+						"text": "They were going to get married in June, but they split up.",
+						"translation": "Trebali su se vjenčati u lipnju, ali su prekinuli.",
+						"focus": "were going to",
+						"distractors": [
+							"are going to",
+							"will",
+							"were going"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"go",
+					"about",
+					"would",
+					"become",
+					"plan"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "needn't have, had better, be supposed to",
+			"lesson": {
+				"id": "b2-modals-advanced",
+				"level": "b2",
+				"title": "Modalni glagoli za napredne: needn't have, had better, be supposed to",
+				"summary": "Needn't have done znači: učinio si to, ali nije bilo potrebno. Had better je hitan savjet ili upozorenje. Be supposed to opisuje očekivanja i pravila, be bound to i be likely to vjerojatnost, a would rather sklonost.",
+				"pattern": [
+					"needn't have + particip (učinjeno, ali nepotrebno) / didn't need to + osnovni oblik (nepotrebno)",
+					"had better ('d better) + osnovni oblik: You'd better hurry. / be supposed to: We're supposed to...",
+					"be bound to / be likely to + osnovni oblik; would rather + osnovni oblik; would rather + osoba + past"
+				],
+				"body": [
+					"Needn't have + particip kaže da je netko učinio nešto što uopće nije bilo potrebno: You needn't have brought a present (nisi trebao donijeti poklon), kažeš kad poklon već stoji na stolu. Didn't need to + osnovni oblik kaže samo da nešto nije bilo potrebno, i obično se to onda nije ni učinilo: We didn't need to queue, so we went straight in (nismo morali čekati u redu, pa smo odmah ušli). Hrvatski za oboje često ima isto nije trebalo ili nisam morao, pa se zapitaj je li se to ipak dogodilo. Ako jest, needn't have.",
+					"Had better, gotovo uvijek skraćeno u 'd better, hitan je savjet, često s upozorenjem: You'd better hurry, or you'll miss the bus (bolje ti je da požuriš, inače ćeš propustiti autobus). Jači je od should (trebao bi) i odnosi se na sada ili uskoro, iako u njemu stoji had. Iza njega dolazi osnovni oblik bez to: ne better to hurry, iako hrvatski kaže bolje da požuriš. Niječni oblik glasi You'd better not... Be supposed to (trebati, po dogovoru ili pravilu) opisuje ono što se očekuje ili je pravilo, a često i to da u stvarnosti ide drukčije: We're supposed to be at the station by six (trebali bismo biti na kolodvoru do šest).",
+					"Be bound to (sigurno, zajamčeno) i be likely to (vjerojatno) govore koliko je nešto sigurno: It's bound to rain at the weekend (za vikend će sigurno padati kiša), She's likely to be late again (vjerojatno će opet zakasniti). Ovdje je likely pridjev uz be; probably (vjerojatno) je naprotiv prilog i ne može stajati s to: She'll probably be late. Hrvatski za oboje ima vjerojatno, pa pazi na oblik: be likely to ili will probably.",
+					"Would rather, skraćeno 'd rather (radije), izražava sklonost, a iza njega stoji osnovni oblik bez to: I'd rather stay at home tonight (večeras bih radije ostao kod kuće). Kad je riječ o tome što bi netko drugi trebao učiniti, slijedi osoba i past simple, iako se misli na sadašnjost: I'd rather you didn't tell anyone (radije bih da nikome ne kažeš). Hrvatski ovdje ima da + prezent, a engleski past simple, pa ne reci I'd rather you don't tell ni I'd rather you not to tell."
+				],
+				"examples": [
+					{
+						"id": "b2-modals-advanced-1",
+						"text": "You needn't have brought a present, but thank you!",
+						"translation": "Nisi trebao donijeti poklon, ali hvala!",
+						"focus": "needn't have brought",
+						"distractors": [
+							"mustn't have brought",
+							"needn't brought",
+							"don't need brought"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-modals-advanced-2",
+						"text": "You'd better hurry, or you'll miss the bus.",
+						"translation": "Bolje ti je da požuriš, inače ćeš propustiti autobus.",
+						"focus": "better hurry",
+						"distractors": [
+							"better to hurry",
+							"better hurried",
+							"better hurrying"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-modals-advanced-3",
+						"text": "We're supposed to be at the station by six.",
+						"translation": "Trebali bismo biti na kolodvoru do šest.",
+						"focus": "supposed to",
+						"distractors": [
+							"suppose to",
+							"supposed",
+							"supposing to"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-modals-advanced-4",
+						"text": "It's bound to rain at the weekend.",
+						"translation": "Za vikend će sigurno padati kiša.",
+						"focus": "bound to",
+						"distractors": [
+							"bound",
+							"binding to",
+							"bound for"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-modals-advanced-5",
+						"text": "I'd rather stay at home tonight.",
+						"translation": "Večeras bih radije ostao kod kuće.",
+						"focus": "stay",
+						"distractors": [
+							"to stay",
+							"staying",
+							"stayed"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-modals-advanced-6",
+						"text": "I'd rather you didn't tell anyone.",
+						"translation": "Radije bih da nikome ne kažeš.",
+						"focus": "didn't tell",
+						"distractors": [
+							"not to tell",
+							"wouldn't tell",
+							"to not tell"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-modals-advanced-7",
+						"text": "She's likely to be late again.",
+						"translation": "Vjerojatno će opet zakasniti.",
+						"focus": "likely to",
+						"distractors": [
+							"likely",
+							"probably to",
+							"likely that"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-modals-advanced-8",
+						"text": "We didn't need to queue, so we went straight in.",
+						"translation": "Nismo morali čekati u redu, pa smo odmah ušli.",
+						"focus": "didn't need to",
+						"distractors": [
+							"needn't",
+							"mustn't",
+							"hadn't to"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"need",
+					"better",
+					"suppose",
+					"bound",
+					"likely",
+					"rather"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "It's time we left, as if he knew",
+			"lesson": {
+				"id": "b2-unreal-past",
+				"level": "b2",
+				"title": "Nestvarna prošlost: It's time we left, as if he knew",
+				"summary": "Iza it's time, would rather, as if, suppose i if only često stoji past simple, iako je riječ o sadašnjosti: on pokazuje da nešto nije stvarno tako. Iza if only, as if i suppose u brižljivom stilu stoji were za sva lica.",
+				"pattern": [
+					"It's (high) time + subjekt + past simple: It's time we went home.",
+					"would rather / would sooner + osoba + past: I'd sooner you didn't smoke.",
+					"as if / as though, suppose, if only + past: He talks as if he knew everything."
+				],
+				"body": [
+					"Past simple već poznaješ iz rečenica poput If I had more time (da imam više vremena): ondje govori o sadašnjosti i pokazuje da nešto nije stvarno. Ta unreal past (nestvarna prošlost) stoji i iza nekih stalnih izraza. It's time ili it's high time + subjekt + past simple kaže da bi se nešto trebalo dogoditi sada i da je zapravo već kasno: It's time we went home (vrijeme je da idemo kući), It's high time you found a job (krajnje je vrijeme da nađeš posao). Hrvatski tu ima da + prezent, pa je lako reći It's time we go; na engleskom je točno went. Bez subjekta ide i It's time to go (vrijeme je za polazak).",
+					"Iza would rather i would sooner (radije) + osoba također stoji past simple: I'd sooner you didn't smoke in the car (radije bih da ne pušiš u autu). As if i as though (kao da) s past simpleom opisuju nešto što nije istina: He talks as if he knew everything (govori kao da sve zna), a ne zna sve. Ako bi to ipak moglo biti istina, stoji obično vrijeme: It looks as if it's going to rain (izgleda kao da će padati kiša), i vjerojatno će uskoro doista padati. Hrvatski u oba slučaja kaže kao da i ne mijenja vrijeme (kao da sve zna, kao da će padati kiša); na engleskom odlučuje može li to biti istina. Hrvatsko kao da prevodi se s as if, nikad s like if.",
+					"Suppose ili supposing (pretpostavimo da) s past simpleom zamišlja mogućnost: Suppose you lost your job, what would you do? (pretpostavimo da izgubiš posao, što bi učinio?). If only (da barem, kad bi barem) izražava želju koja se sada ne ostvaruje: If only I had more time! (da barem imam više vremena!). U brižljivom, osobito pisanom stilu za sva lica stoji were umjesto was: If only she were here (da je barem ovdje). U razgovoru ćeš čuti i was. Za stanje iza if only ne stoji would: ne If only I would have more time. If only + would postoji samo kad želiš da netko nešto učini: If only he would listen! (kad bi barem slušao!)"
+				],
+				"examples": [
+					{
+						"id": "b2-unreal-past-1",
+						"text": "It's time we went home.",
+						"translation": "Vrijeme je da idemo kući.",
+						"focus": "went",
+						"distractors": [
+							"will go",
+							"have gone",
+							"are going"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-unreal-past-2",
+						"text": "I'd sooner you didn't smoke in the car.",
+						"translation": "Radije bih da ne pušiš u autu.",
+						"focus": "didn't smoke",
+						"distractors": [
+							"not to smoke",
+							"won't smoke",
+							"wouldn't smoke"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-unreal-past-3",
+						"text": "He talks as if he knew everything.",
+						"translation": "Govori kao da sve zna.",
+						"focus": "knew",
+						"distractors": [
+							"would know",
+							"has known",
+							"is knowing"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-unreal-past-4",
+						"text": "It looks as if it's going to rain.",
+						"translation": "Izgleda kao da će padati kiša.",
+						"focus": "as if",
+						"distractors": [
+							"like if",
+							"as when",
+							"how if"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-unreal-past-5",
+						"text": "If only I had more time!",
+						"translation": "Da barem imam više vremena!",
+						"focus": "had",
+						"distractors": [
+							"have",
+							"would have",
+							"will have"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-unreal-past-6",
+						"text": "Suppose you lost your job, what would you do?",
+						"translation": "Pretpostavimo da izgubiš posao, što bi učinio?",
+						"focus": "lost",
+						"distractors": [
+							"will lose",
+							"would lose",
+							"have lost"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-unreal-past-7",
+						"text": "If only she were here!",
+						"translation": "Da je barem ovdje!",
+						"focus": "were",
+						"distractors": [
+							"is",
+							"be",
+							"would be"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-unreal-past-8",
+						"text": "It's high time you found a job.",
+						"translation": "Krajnje je vrijeme da nađeš posao.",
+						"focus": "found",
+						"distractors": [
+							"will find",
+							"have found",
+							"would find"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"time",
+					"rather",
+					"sooner",
+					"suppose",
+					"only"
+				]
+			}
+		}
+	]
+}

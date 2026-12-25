@@ -1,0 +1,1448 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 10,
+			"label": "Reported questions and commands",
+			"lesson": {
+				"id": "b1-reported-questions",
+				"level": "b1",
+				"title": "Prenošenje pitanja i naredbi: She asked where I lived",
+				"summary": "Preneseno pitanje ima red riječi izjavne rečenice i nema do: She asked where I lived. Pitanja na koja se odgovara s da ili ne uvodiš s if ili whether. Molbe i naredbe prenosiš s asked/told somebody (not) to + glagol.",
+				"pattern": [
+					"asked + upitna riječ + subjekt + glagol: She asked where I lived.",
+					"asked + if/whether + subjekt + glagol: He asked if I was coming.",
+					"told/asked + osoba + (not) to + glagol: She told me not to be late."
+				],
+				"body": [
+					"Kad prenosiš tuđe pitanje (reported question, preneseno pitanje), pitanje postaje izjavna rečenica. Izravno pitanje Where do you live? (Gdje živiš?) postaje She asked me where I lived (Pitala me gdje živim). Mijenjaju se tri stvari: subjekt opet stoji ispred glagola, pomoćni glagol do, does ili did nestaje, a na kraju nema upitnika. Uz to dolazi i pomak vremena (backshift), koji poznaješ iz prenesenih izjava: nakon asked (pitao je, pitala je) vrijeme se obično pomiče korak unatrag, pa live postaje lived, have seen postaje had seen, will postaje would. Hrvatski tu zadržava prezent (pitala me gdje živim), pa je pomak lako zaboraviti. Još je češća zamka red riječi: She asked me where did I live je pogrešno, iako se ponekad čuje u razgovoru. U zavisnoj rečenici engleski uvijek drži običan red: subjekt, glagol, objekt.",
+					"Kod pitanja s upitnom riječi (what što, where gdje, when kada, why zašto, how kako, who tko) upitna riječ ostaje: They asked us what time the train left (Pitali su nas u koliko sati polazi vlak). Pitanja na koja se odgovara s da ili ne nemaju upitnu riječ; tada umećeš if ili whether, a oba znače li: Are you coming to the party? (Dolaziš li na zabavu?) postaje He asked if I was coming to the party ili He asked whether I was coming. Whether zvuči malo službenije. Hrvatski li stoji iza glagola (dolazim li), a engleski if ili whether stoji na početku zavisne rečenice, ispred subjekta. That (da) ovdje nikad ne ide, jer uvodi izjave, a ne pitanja.",
+					"Molbe i naredbe ne prenosiš s that, nego s told (rekao je, naredio je) ili asked (zamolio je) + osoba + to + osnovni oblik glagola: Please close the window (Molim te, zatvori prozor) postaje She asked me to close the window (Zamolila me da zatvorim prozor), a Rest for a few days (Odmaraj se nekoliko dana) postaje The doctor told me to rest for a few days. Niječni oblik je not to: Don't be late (Nemoj zakasniti) postaje My mum told me not to be late. Hrvatski ovdje kaže da + prezent (rekla mi je da ne kasnim), ali engleski ne trpi that I rest; tu stoji to + glagol. Pazi: nakon say (reći) ne stoji osoba s to; She said me to close the window je pogrešno. I drugi glagoli sažimaju ono što je netko rekao i stoje s to + osnovni oblik: offer (ponuditi: He offered to carry my bag), promise (obećati: She promised to call), refuse (odbiti: They refused to pay). Advise (savjetovati) kao i tell traži osobu: He advised me to wait (Savjetovao mi je da pričekam)."
+				],
+				"examples": [
+					{
+						"id": "b1-reported-questions-1",
+						"text": "She asked me where I lived.",
+						"translation": "Pitala me gdje živim.",
+						"focus": "where I lived",
+						"distractors": [
+							"where did I live",
+							"where I did live",
+							"where do I live"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-2",
+						"text": "He asked if I was coming to the party.",
+						"translation": "Pitao je dolazim li na zabavu.",
+						"focus": "if",
+						"distractors": [
+							"that",
+							"what",
+							"do"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-3",
+						"text": "They asked us what time the train left.",
+						"translation": "Pitali su nas u koliko sati polazi vlak.",
+						"focus": "the train left",
+						"distractors": [
+							"did the train leave",
+							"left the train"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-4",
+						"text": "I asked her whether she had seen the film.",
+						"translation": "Pitao sam je je li pogledala taj film.",
+						"focus": "she had seen",
+						"distractors": [
+							"had she seen",
+							"did she see"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-5",
+						"text": "The doctor told me to rest for a few days.",
+						"translation": "Liječnik mi je rekao da se nekoliko dana odmaram.",
+						"focus": "to rest",
+						"distractors": [
+							"rest",
+							"resting",
+							"that I rest"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-6",
+						"text": "My mum told me not to be late.",
+						"translation": "Mama mi je rekla da ne kasnim.",
+						"focus": "not to be",
+						"distractors": [
+							"don't be",
+							"not be",
+							"to be not"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-7",
+						"text": "She asked me to close the window.",
+						"translation": "Zamolila me da zatvorim prozor.",
+						"focus": "asked",
+						"distractors": [
+							"said",
+							"suggested"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-8",
+						"text": "He offered to carry my bag.",
+						"translation": "Ponudio se da mi ponese torbu.",
+						"focus": "to carry",
+						"distractors": [
+							"carrying",
+							"that he carries",
+							"carry"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ask",
+					"tell",
+					"whether",
+					"if",
+					"offer",
+					"promise",
+					"refuse",
+					"advise"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Could you tell me where the station is?",
+			"lesson": {
+				"id": "b1-indirect-questions",
+				"level": "b1",
+				"title": "Uljudna neizravna pitanja: Could you tell me where the station is?",
+				"summary": "S Could you tell me...?, Do you know...? ili I wonder... pitanje postaje uljudnije. Nakon toga slijedi red riječi izjavne rečenice bez do: Do you know what time it is? Pitanja na koja se odgovara s da ili ne uvodiš s if ili whether.",
+				"pattern": [
+					"Could you tell me / Do you know + upitna riječ + subjekt + glagol?",
+					"Do you know + if/whether + subjekt + glagol?",
+					"I wonder / I'd like to know + ... + točka umjesto upitnika"
+				],
+				"body": [
+					"Izravno pitanje poput Where is the station? (Gdje je kolodvor?) točno je, ali prema nepoznatoj osobi zvuči prilično kratko. Britanci zato pitanja rado umataju u uvod: Could you tell me...? (Biste li mi mogli reći...?), Do you know...? (Znate li...?), Have you any idea...? (Imate li pojma...?) ili Do you happen to know...? (Znate li možda...?). To je neizravno pitanje (indirect question). Pravo pitanje pritom postaje zavisna rečenica, a u njoj vrijedi red riječi izjavne rečenice: subjekt ispred glagola, bez do, does ili did. Where is the station? postaje Could you tell me where the station is?, a How much does this jacket cost? (Koliko košta ova jakna?) postaje Can you tell me how much this jacket costs? (Možete li mi reći koliko košta ova jakna?). Glagol tako opet dobiva svoj -s ili oblik prošlog vremena, jer pomoćnog glagola više nema. Usput: engleski ima samo jedan you, pa Could you tell me vrijedi i za ti i za Vi; uljudnost nosi could, a ne zamjenica.",
+					"Ovdje je najčešća pogreška: Do you know what time is it? ili Can you tell me where does she live? Pitanje je već u Do you know ili Can you tell me; drugi put se red riječi ne mijenja. Točno je Do you know what time it is? (Znaš li koliko je sati?). Hrvatski upitnu rečenicu gradi s li ili intonacijom, pa si englesku inverziju (is it, does she) morao posebno naučiti, a sad je lako preneseš i tamo gdje joj nije mjesto. U zavisnoj rečenici subjekt uvijek stoji ispred glagola, baš kao u izjavi: it is, she lives. Kod pitanja na koja se odgovara s da ili ne nema upitne riječi, pa umećeš if ili whether (li): Is the bank open on Saturdays? (Radi li banka subotom?) postaje Do you know if the bank is open on Saturdays?",
+					"Upitnik stavljaš samo kad je cijela rečenica pitanje. Do you know where she lives? (Znaš li gdje živi?) jest pitanje; I don't know where she lives (Ne znam gdje živi) i I wonder if she's coming (Pitam se dolazi li) izjave su i završavaju točkom. Isto vrijedi za I'd like to know why the flight was cancelled (Htio bih znati zašto je let otkazan). Takve rečenice s I wonder (pitam se) ili I'd like to know (htio bih znati) često su skrivena pitanja i zvuče posebno uljudno, jer nikoga izravno ne tjeraju na odgovor."
+				],
+				"examples": [
+					{
+						"id": "b1-indirect-questions-1",
+						"text": "Could you tell me where the station is?",
+						"translation": "Biste li mi mogli reći gdje je kolodvor?",
+						"focus": "the station is",
+						"distractors": [
+							"is the station",
+							"does the station"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indirect-questions-2",
+						"text": "Do you know what time it is?",
+						"translation": "Znaš li koliko je sati?",
+						"focus": "it is",
+						"distractors": [
+							"is it",
+							"it does"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indirect-questions-3",
+						"text": "I wonder if she's coming tonight.",
+						"translation": "Pitam se dolazi li ona večeras.",
+						"focus": "if",
+						"distractors": [
+							"what",
+							"is"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indirect-questions-4",
+						"text": "Can you tell me how much this jacket costs?",
+						"translation": "Možete li mi reći koliko košta ova jakna?",
+						"focus": "this jacket costs",
+						"distractors": [
+							"does this jacket cost",
+							"costs this jacket"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indirect-questions-5",
+						"text": "Do you know if the bank is open on Saturdays?",
+						"translation": "Znate li radi li banka subotom?",
+						"focus": "the bank is",
+						"distractors": [
+							"is the bank",
+							"does the bank"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indirect-questions-6",
+						"text": "I'd like to know why the flight was cancelled.",
+						"translation": "Htio bih znati zašto je let otkazan.",
+						"focus": "the flight was",
+						"distractors": [
+							"was the flight",
+							"did the flight"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indirect-questions-7",
+						"text": "Where does Tom live? – Sorry, I don't know where he lives.",
+						"translation": "Gdje živi Tom? – Žao mi je, ne znam gdje živi.",
+						"focus": "he lives",
+						"distractors": [
+							"does he live",
+							"lives he"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indirect-questions-8",
+						"text": "I wonder where I left my keys.",
+						"translation": "Pitam se gdje sam ostavio ključeve.",
+						"focus": "I left",
+						"distractors": [
+							"did I leave",
+							"left I"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"wonder",
+					"know",
+					"idea",
+					"whether",
+					"if",
+					"tell"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Question tags: It's cold, isn't it?",
+			"lesson": {
+				"id": "b1-question-tags",
+				"level": "b1",
+				"title": "Upitni dodaci: It's cold, isn't it?",
+				"summary": "Question tag je kratko zar ne? ili je li? na kraju rečenice. Na potvrdnu rečenicu dolazi niječni dodatak, na niječnu potvrdni; ponavlja pomoćni glagol rečenice ili uzima do/does/did: You're coming, aren't you? She doesn't eat meat, does she?",
+				"pattern": [
+					"potvrdna rečenica + niječni tag: It's cold, isn't it? You've got a car, haven't you?",
+					"niječna rečenica + potvrdni tag: She doesn't eat meat, does she?",
+					"posebni slučajevi: I'm late, aren't I? Let's go, shall we?"
+				],
+				"body": [
+					"Gdje u hrvatskom samo dodaš zar ne?, je li? ili ne?, engleski koristi question tag (upitni dodatak), i to vrlo često, osobito u britanskom engleskom. To nije stalna formula, nego se svaki put gradi iz rečenice: uzmeš pomoćni glagol rečenice (be, have, can, will, should...) i odgovarajuću zamjenicu. Ako je rečenica potvrdna, tag je niječan: You're coming tomorrow, aren't you? (Dolaziš sutra, zar ne?), You can swim, can't you? (Znaš plivati, je li?), You've got a car, haven't you? (Imaš auto, zar ne?). Ako je rečenica niječna, tag je potvrdan: She doesn't eat meat, does she? (Ona ne jede meso, zar ne?), Tom isn't here yet, is he? (Tom još nije ovdje, je li?). Tipična pogreška hrvatskih govornika jest jedan dodatak za sve, kao isn't it? ili no?, po uzoru na naše zar ne?; u engleskom to zvuči pogrešno. Zamjenica u tagu mora odgovarati subjektu: za stvari je to it, za ljude he, she ili they.",
+					"Ako rečenica nema pomoćni glagol, dakle kod punoznačnih glagola u present simpleu i past simpleu, uzimaš do, does ili did: You live near here, don't you? (Živiš blizu, zar ne?), They went to Spain last summer, didn't they? (Prošlog su ljeta išli u Španjolsku, zar ne?). Dva posebna slučaja moraš zapamtiti. Uz I am ide aren't I, a ne am not I: I'm late, aren't I? (Kasnim, zar ne?). A nakon Let's (hajdemo) stoji shall we: Let's go for a walk, shall we? (Hajdemo u šetnju, može?).",
+					"Intonacija odlučuje što misliš. Sa silaznom intonacijom očekuješ slaganje; to zapravo nije pitanje, nego poziv na razgovor: It's cold today, isn't it? (Danas je hladno, zar ne?) Tom rečenicom Britanci rado započinju razgovor o vremenu, a očekivani odgovor je Yes, it's freezing (Da, ledeno je). S uzlaznom intonacijom stvarno pitaš jer nisi siguran: You've got a car, haven't you? s uzlaznim tonom znači otprilike Ti imaš auto, ili se varam? Na tag odgovaraš kratkim odgovorom: Yes, I have (Da, imam) ili No, I haven't (Ne, nemam)."
+				],
+				"examples": [
+					{
+						"id": "b1-question-tags-1",
+						"text": "It's cold today, isn't it?",
+						"translation": "Danas je hladno, zar ne?",
+						"focus": "isn't it",
+						"distractors": [
+							"doesn't it",
+							"isn't this",
+							"no"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-question-tags-2",
+						"text": "You're coming tomorrow, aren't you?",
+						"translation": "Dolaziš sutra, zar ne?",
+						"focus": "aren't you",
+						"distractors": [
+							"don't you",
+							"isn't it"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-question-tags-3",
+						"text": "She doesn't eat meat, does she?",
+						"translation": "Ona ne jede meso, zar ne?",
+						"focus": "does she",
+						"distractors": [
+							"doesn't she",
+							"is she",
+							"isn't it"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-question-tags-4",
+						"text": "I'm late, aren't I?",
+						"translation": "Kasnim, zar ne?",
+						"focus": "aren't I",
+						"distractors": [
+							"am not I",
+							"isn't I",
+							"don't I"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-question-tags-5",
+						"text": "Let's go for a walk, shall we?",
+						"translation": "Hajdemo u šetnju, može?",
+						"focus": "shall we",
+						"distractors": [
+							"will we",
+							"do we",
+							"don't we"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-question-tags-6",
+						"text": "You've got a car, haven't you?",
+						"translation": "Imaš auto, zar ne?",
+						"focus": "haven't you",
+						"distractors": [
+							"don't you",
+							"isn't it"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-question-tags-7",
+						"text": "They went to Spain last summer, didn't they?",
+						"translation": "Prošlog su ljeta išli u Španjolsku, zar ne?",
+						"focus": "didn't they",
+						"distractors": [
+							"weren't they",
+							"haven't they",
+							"don't they"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-question-tags-8",
+						"text": "You can swim, can't you?",
+						"translation": "Znaš plivati, je li?",
+						"focus": "can't you",
+						"distractors": [
+							"don't you",
+							"isn't it"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"tag",
+					"do",
+					"be",
+					"have",
+					"shall"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "So do I, neither can she",
+			"lesson": {
+				"id": "b1-so-neither",
+				"level": "b1",
+				"title": "Slaganje sa So do I i Neither have I",
+				"summary": "Za i ja koristiš so + pomoćni glagol + subjekt (So do I, So was she), za ni ja neither ili nor + pomoćni glagol + subjekt (Neither have I). Pomoćni glagol ravna se prema prvoj rečenici. U razgovoru idu i Me too i Me neither.",
+				"pattern": [
+					"potvrdno: so + pomoćni glagol + subjekt: I'm tired. – So am I.",
+					"niječno: neither/nor + pomoćni glagol + subjekt: I haven't. – Neither have I.",
+					"neslaganje: Oh, I am. / Oh, I don't."
+				],
+				"body": [
+					"Kad se slažeš s onim što je netko rekao i želiš reći da vrijedi i za tebe ili nekog drugog, na hrvatskom jednostavno kažeš i ja. Na engleskom za to gradiš malu inverziju: so + pomoćni glagol + subjekt. I'm really tired. – So am I (Baš sam umoran. – I ja). We were at the concert last night. – So was I (Sinoć smo bili na koncertu. – I ja). Ako u prvoj rečenici nema pomoćnog glagola, uzimaš do, does ili did: I love Italian food. – So do I (Obožavam talijansku hranu. – I ja). My parents live in the country. – So does my sister (Moji roditelji žive na selu. – I moja sestra). Pomoćni glagol, dakle, mora odgovarati prvoj rečenici i novom subjektu: So does my sister, ali So do I. Red riječi je obrnut, subjekt stoji na kraju: So am I, a ne So I am (to znači nešto drugo, iznenađeno priznanje: pa da, stvarno jesam).",
+					"Za ni ja uzimaš neither (izgovor ˈnaɪðə ili ˈniːðə) ili malo službenije nor, opet s pomoćnim glagolom i subjektom: I haven't seen that film. – Neither have I (Nisam gledao taj film. – Ni ja). She can't drive, and neither can her sister (Ona ne zna voziti, a ni njezina sestra). Glas ð je zvučni th, s jezikom između zuba; nije ni d ni z. Glagol iza neither je potvrdan, jer neither već nosi nijekanje. Tu je zamka za hrvatske govornike: u hrvatskom je dvostruka negacija pravilo (ni ja nisam, nitko ništa ne zna), a u engleskom se nijekanje izriče samo jednom, pa je Neither haven't I pogrešno. Česta je pogreška i So have I nakon niječne rečenice; to ide samo nakon potvrdne.",
+					"U govoru često čuješ kratke oblike Me too (i ja) i Me neither (ni ja): I don't like coffee. – Me neither (Ne volim kavu. – Ni ja). Me too nakon niječne rečenice je pogrešno, a Me also kao odgovor ne kaže se nikad. U američkom engleskom razgovorno se čuje i Me either. Kad se ne slažeš, proturječiš sa subjekt + pomoćni glagol, obično s Oh ispred i naglašenim pomoćnim glagolom: I'm not hungry. – Oh, I am (Nisam gladan. – A ja jesam). I love horror films. – Oh, I don't (Obožavam horore. – A ja ne). Na kraju rečenice pomoćni glagol ne smije biti skraćen: Oh, I am, nikad Oh, I'm."
+				],
+				"examples": [
+					{
+						"id": "b1-so-neither-1",
+						"text": "I love Italian food. – So do I.",
+						"translation": "Obožavam talijansku hranu. – I ja.",
+						"focus": "do",
+						"distractors": [
+							"am",
+							"love",
+							"does"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-so-neither-2",
+						"text": "I'm really tired. – So am I.",
+						"translation": "Baš sam umoran. – I ja.",
+						"focus": "am",
+						"distractors": [
+							"do",
+							"have",
+							"is"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-so-neither-3",
+						"text": "I haven't seen that film. – Neither have I.",
+						"translation": "Nisam gledao taj film. – Ni ja.",
+						"focus": "Neither have I",
+						"distractors": [
+							"So have I",
+							"Neither I have",
+							"Neither do I"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-so-neither-4",
+						"text": "She can't drive, and neither can her sister.",
+						"translation": "Ona ne zna voziti, a ni njezina sestra.",
+						"focus": "neither can her sister",
+						"distractors": [
+							"neither her sister can",
+							"so can her sister",
+							"neither does her sister"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-so-neither-5",
+						"text": "We were at the concert last night. – So was I.",
+						"translation": "Sinoć smo bili na koncertu. – I ja.",
+						"focus": "was",
+						"distractors": [
+							"were",
+							"did",
+							"am"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-so-neither-6",
+						"text": "I don't like coffee. – Me neither.",
+						"translation": "Ne volim kavu. – Ni ja.",
+						"focus": "neither",
+						"distractors": [
+							"too",
+							"also"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-so-neither-7",
+						"text": "I'm not hungry. – Oh, I am. I'm starving.",
+						"translation": "Nisam gladan. – A ja jesam. Umirem od gladi.",
+						"focus": "I am",
+						"distractors": [
+							"I'm",
+							"so am I",
+							"neither am I"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-so-neither-8",
+						"text": "My parents live in the country. – So does my sister.",
+						"translation": "Moji roditelji žive na selu. – I moja sestra.",
+						"focus": "does",
+						"distractors": [
+							"do",
+							"lives",
+							"is"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"so",
+					"neither",
+					"nor",
+					"too"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Non-defining relative clauses: my brother, who lives in Leeds",
+			"lesson": {
+				"id": "b1-relative-non-defining",
+				"level": "b1",
+				"title": "Odnosne rečenice s usputnom informacijom: my brother, who lives in Leeds",
+				"summary": "Non-defining relative clause dodaje usputnu informaciju i odvaja se zarezima. Počinje s who, which, whose, where ili when, nikad s that, a odnosna riječ ne smije otpasti. Which se može odnositi na cijelu rečenicu.",
+				"pattern": [
+					"imenica + , who/which/whose/where/when + dodatak + , ...: My brother, who lives in Leeds, is a nurse.",
+					"rečenica + , which + ...: He passed, which surprised everybody.",
+					"službeno: prijedlog + whom/which: the manager, to whom I spoke"
+				],
+				"body": [
+					"U engleskom postoje dvije vrste odnosnih rečenica (relative clauses). Određujuće (defining relative clauses) već poznaješ: one kažu na koga ili na što misliš, kao u the man who lives next door (čovjek koji živi u susjedstvu). Neodređujuće (non-defining relative clauses) samo dodaju usputnu informaciju o nekome tko je već jasno određen: My brother, who lives in Leeds, is a nurse (Moj brat, koji živi u Leedsu, medicinski je tehničar). Ako odnosnu rečenicu izostaviš, rečenica ostaje potpuna i razumljiva. Te se rečenice uvijek odvajaju zarezima (na kraju rečenice dovoljan je jedan), a u govoru radiš male stanke. I hrvatski pravopis odvaja zarezima samo odnosnu rečenicu koja dodaje podatak, a onu koja određuje na koga misliš piše bez zareza (čovjek koji živi u susjedstvu); u svakodnevnom pisanju to se često ne poštuje, ali u engleskom zarezi stvarno mijenjaju značenje. My sister who lives in Spain bez zareza znači da imaš više sestara i misliš na onu u Španjolskoj; My sister, who lives in Spain, sa zarezima znači da imaš jednu sestru i usput spominješ gdje živi.",
+					"Odnosne riječi su who (koji, koja) za osobe, which (koji, koja, koje) za stvari i životinje, whose (čiji, čija, čije) za posjedovanje, where (gdje) za mjesta i when (kada) za vrijeme: We stayed at the Grand Hotel, which was right by the sea (Odsjeli smo u hotelu Grand, koji je bio odmah uz more). Anna, whose husband is a chef, runs a small café (Anna, čiji je muž kuhar, vodi mali kafić). We went back to York, where we first met (Vratili smo se u York, gdje smo se upoznali). I'll see you on Friday, when I'm back from Paris (Vidimo se u petak, kad se vratim iz Pariza). Hrvatski koji, koja, koje ima rod i padež, a engleski bira samo između who za ljude i which za sve ostalo: hotel je u hrvatskom on, ali u engleskom dobiva which, ne who. Dva pravila razlikuju ove rečenice od određujućih: that ovdje nikad nije moguć, a odnosna riječ nikad ne smije otpasti, ni kad je objekt: Mr Hall, who I met yesterday, teaches maths (Gospodin Hall, kojeg sam jučer upoznao, predaje matematiku). Ne miješaj whose s who's (who is), koji zvuči isto.",
+					"Which se može odnositi i na cijelu prethodnu rečenicu, gdje u hrvatskom kažeš što: He passed his driving test, which surprised everybody (Položio je vozački ispit, što je sve iznenadilo). Hrvatsko što lako zavede na what; u engleskom je to pogrešno. U službenom engleskom za osobe kao objekt stoji whom umjesto who, osobito odmah iza prijedloga: The manager, to whom I spoke on Monday, was very helpful (Voditelj, s kojim sam razgovarao u ponedjeljak, bio je vrlo uslužan). U svakodnevnom govoru prijedlog radije stavljaš na kraj i uzimaš who: The manager, who I spoke to on Monday, was very helpful. Iza prijedloga ide samo whom ili which (ili whose + imenica: in whose house, u čijoj kući), nikad who ili that."
+				],
+				"examples": [
+					{
+						"id": "b1-relative-non-defining-1",
+						"text": "My brother, who lives in Leeds, is a nurse.",
+						"translation": "Moj brat, koji živi u Leedsu, medicinski je tehničar.",
+						"focus": "who",
+						"distractors": [
+							"that",
+							"which",
+							"what"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-non-defining-2",
+						"text": "We stayed at the Grand Hotel, which was right by the sea.",
+						"translation": "Odsjeli smo u hotelu Grand, koji je bio odmah uz more.",
+						"focus": "which",
+						"distractors": [
+							"that",
+							"what",
+							"where"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-non-defining-3",
+						"text": "He passed his driving test, which surprised everybody.",
+						"translation": "Položio je vozački ispit, što je sve iznenadilo.",
+						"focus": "which",
+						"distractors": [
+							"what",
+							"that",
+							"it"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-non-defining-4",
+						"text": "Anna, whose husband is a chef, runs a small café.",
+						"translation": "Anna, čiji je muž kuhar, vodi mali kafić.",
+						"focus": "whose",
+						"distractors": [
+							"who's",
+							"who",
+							"her"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-non-defining-5",
+						"text": "We went back to York, where we first met.",
+						"translation": "Vratili smo se u York, gdje smo se upoznali.",
+						"focus": "where",
+						"distractors": [
+							"which",
+							"that",
+							"when"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-non-defining-6",
+						"text": "I'll see you on Friday, when I'm back from Paris.",
+						"translation": "Vidimo se u petak, kad se vratim iz Pariza.",
+						"focus": "when",
+						"distractors": [
+							"that",
+							"which",
+							"where"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-non-defining-7",
+						"text": "Mr Hall, who I met yesterday, teaches maths.",
+						"translation": "Gospodin Hall, kojeg sam jučer upoznao, predaje matematiku.",
+						"focus": "who",
+						"distractors": [
+							"that",
+							"what"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-non-defining-8",
+						"text": "The manager, to whom I spoke on Monday, was very helpful.",
+						"translation": "Voditelj, s kojim sam razgovarao u ponedjeljak, bio je vrlo uslužan.",
+						"focus": "whom",
+						"distractors": [
+							"who",
+							"that",
+							"which"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"who",
+					"which",
+					"whose",
+					"where",
+					"when",
+					"whom"
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "must be, might be, can't be",
+			"lesson": {
+				"id": "b1-deduction-present",
+				"level": "b1",
+				"title": "Pretpostavke o sadašnjosti: must be, might be, can't be",
+				"summary": "S must kažeš da si siguran da nešto jest, a s can't da si siguran da nije (ne mustn't). Might, may i could znače možda. Iza njih stoji osnovni oblik, često be ili be + -ing: He must be working.",
+				"pattern": [
+					"must + osnovni oblik: sigurno jest: You must be tired.",
+					"can't + osnovni oblik: sigurno nije: That can't be Tom.",
+					"might/may/could + osnovni oblik, i be + -ing: He might be at the gym. He must be working."
+				],
+				"body": [
+					"Modalni glagoli (modal verbs) must, can't, might, may i could ne izriču samo obvezu ili sposobnost, nego i koliko si siguran u neku pretpostavku. Must znači: iz okolnosti zaključujem da je tako. You've been travelling all day. You must be tired (Cijeli si dan na putu. Sigurno si umoran). He's got a huge house. He must earn a lot of money (Ima ogromnu kuću. Mora da puno zarađuje). Hrvatski tu kaže sigurno ili mora da. Might, may i could znače možda, mogao bi: Someone's at the door. It might be the postman (Netko je na vratima. Možda je poštar). She could be in the garden (Možda je u vrtu). U tom značenju can ne ide: It can be the postman je pogrešno, iako hrvatski kaže može biti poštar.",
+					"Suprotno od must ovdje nije mustn't, nego can't (ne može biti): That can't be Tom. He's in Australia this week (To ne može biti Tom. Ovaj je tjedan u Australiji). She can't be hungry. She's just had lunch (Ne može biti gladna. Upravo je ručala). Mustn't znači ne smiješ i izriče zabranu, pa ne paše uz pretpostavku. Kad si siguran da nešto nije istina, reci can't, baš kao što na hrvatskom kažeš ne može biti. Ako samo nisi siguran, uzimaš might not ili may not (možda nije): He might not be at home (Možda nije kod kuće).",
+					"Iza modalnog glagola stoji osnovni oblik, najčešće be. Kad je riječ o nečemu što se upravo događa, uzimaš be + -ing: Don't phone him now. He must be working (Nemoj ga sad zvati. Sigurno upravo radi). He must work razumjelo bi se ovdje kao obveza (mora raditi). Hrvatski u oba slučaja može reći radi, jer nesvršeni vid ne pokazuje traje li radnja baš sada; engleski tu razliku izriče oblikom be working. Isto tako: She might be sleeping (Možda spava), They can't be waiting for us (Sigurno nas ne čekaju). Običan osnovni oblik ide za pretpostavke o stanjima i navikama: He must earn a lot of money. Pretpostavke o prošlosti (must have been) dolaze u posebnoj lekciji."
+				],
+				"examples": [
+					{
+						"id": "b1-deduction-present-1",
+						"text": "You've been travelling all day. You must be tired.",
+						"translation": "Cijeli si dan na putu. Sigurno si umoran.",
+						"focus": "must",
+						"distractors": [
+							"mustn't",
+							"can't"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-deduction-present-2",
+						"text": "That can't be Tom. He's in Australia this week.",
+						"translation": "To ne može biti Tom. Ovaj je tjedan u Australiji.",
+						"focus": "can't",
+						"distractors": [
+							"mustn't",
+							"must",
+							"doesn't have to"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-deduction-present-3",
+						"text": "Someone's at the door. I'm not sure, but it might be the postman.",
+						"translation": "Netko je na vratima. Nisam siguran, ali možda je poštar.",
+						"focus": "might",
+						"distractors": [
+							"must",
+							"can",
+							"mustn't"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-deduction-present-4",
+						"text": "Don't phone him now. He must be working.",
+						"translation": "Nemoj ga sad zvati. Sigurno upravo radi.",
+						"focus": "be working",
+						"distractors": [
+							"be work",
+							"working",
+							"is working"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-deduction-present-5",
+						"text": "I don't know where Lisa is. She could be in the garden.",
+						"translation": "Ne znam gdje je Lisa. Možda je u vrtu.",
+						"focus": "could",
+						"distractors": [
+							"can",
+							"mustn't"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-deduction-present-6",
+						"text": "He's got a huge house and three cars. He must earn a lot of money.",
+						"translation": "Ima ogromnu kuću i tri automobila. Mora da puno zarađuje.",
+						"focus": "must",
+						"distractors": [
+							"can't",
+							"mustn't"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-deduction-present-7",
+						"text": "She can't be hungry. She's just had lunch.",
+						"translation": "Ne može biti gladna. Upravo je ručala.",
+						"focus": "can't",
+						"distractors": [
+							"mustn't",
+							"must not to",
+							"doesn't must"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"must",
+					"might",
+					"may",
+					"could",
+					"can"
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "must have, should have, could have",
+			"lesson": {
+				"id": "b1-modals-past",
+				"level": "b1",
+				"title": "Modalni glagoli i prošlost: must have, should have, could have",
+				"summary": "Modalni glagol + have + particip prošli gleda unatrag: must have, can't have, might have i could have za pretpostavke (She must have forgotten), should have i shouldn't have za kritiku i žaljenje (You should have told me), could have i za ono što je bilo moguće, ali se nije dogodilo.",
+				"pattern": [
+					"must/can't/might have + particip: pretpostavka o prošlosti",
+					"should/shouldn't have + particip: kritika ili žaljenje",
+					"could have + particip: moguće, ali se nije dogodilo; u govoru should've, nikad should of"
+				],
+				"body": [
+					"Modalni glagoli nemaju vlastiti prošli oblik za pretpostavke. Kad želiš govoriti o prošlosti, iza modalnog glagola stavljaš have i particip prošli (past participle, treći oblik, kao gone, seen, forgotten). Za pretpostavke vrijede iste razine sigurnosti kao u sadašnjosti. Must have znači: siguran sam da je bilo tako. Emma isn't here yet. She must have got lost (Emme još nema. Sigurno se izgubila). Can't have znači: to se nije moglo dogoditi. He can't have seen us. He didn't even say hello (Nije nas mogao vidjeti. Nije nas ni pozdravio). Might have, may have i could have znače: možda se dogodilo. They might have missed the train (Možda su zakasnili na vlak). Hrvatski tu jednostavno kaže sigurno ili možda + perfekt, a engleski sigurnost izriče modalnim glagolom. Kao i u sadašnjosti, mustn't have je ovdje pogrešno; suprotno od must have je can't have.",
+					"Should have + particip izriče da bi nešto bilo ispravno, ali se nije dogodilo. To je kritika drugih ili žaljenje zbog sebe: You should have told me you were ill (Trebao si mi reći da si bolestan). I shouldn't have eaten so much cake (Nisam trebao pojesti toliko kolača). Hrvatski kaže trebao si + infinitiv, a engleski uz should uvijek treba have i particip: should have eaten, a ne should have eat ili should have ate. Ni should told bez have nije moguće.",
+					"Could have + particip može reći i da je nešto bilo moguće, ali se nije dogodilo: We could have walked, but we took a taxi (Mogli smo ići pješice, ali uzeli smo taksi). Hrvatsko mogli smo za propuštenu mogućnost dakle odgovara could have, a ne samo could. U govoru se have gotovo uvijek skraćuje: should've, could've, must've, izgovoreno otprilike ˈʃʊdəv, ˈkʊdəv, ˈmʌstəv; ə je kratki nenaglašeni samoglasnik kojeg u hrvatskom nema. Budući da to zvuči kao should of, čak i izvorni govornici ponekad napišu should of; to je ipak uvijek pogrešno. Piše se should have ili should've."
+				],
+				"examples": [
+					{
+						"id": "b1-modals-past-1",
+						"text": "Emma isn't here yet. She must have got lost.",
+						"translation": "Emme još nema. Sigurno se izgubila.",
+						"focus": "must have got",
+						"distractors": [
+							"must got",
+							"must have get",
+							"must be got"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-modals-past-2",
+						"text": "You should have told me you were ill.",
+						"translation": "Trebao si mi reći da si bolestan.",
+						"focus": "should have",
+						"distractors": [
+							"should of",
+							"should had",
+							"had should"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-modals-past-3",
+						"text": "He can't have seen us. He didn't even say hello.",
+						"translation": "Nije nas mogao vidjeti. Nije nas ni pozdravio.",
+						"focus": "can't have seen",
+						"distractors": [
+							"can't saw",
+							"can't seen",
+							"can't had seen"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-modals-past-4",
+						"text": "We could have walked, but we took a taxi.",
+						"translation": "Mogli smo ići pješice, ali uzeli smo taksi.",
+						"focus": "could have walked",
+						"distractors": [
+							"could walked",
+							"can have walked",
+							"could has walked"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-modals-past-5",
+						"text": "I shouldn't have eaten so much cake.",
+						"translation": "Nisam trebao pojesti toliko kolača.",
+						"focus": "shouldn't have eaten",
+						"distractors": [
+							"shouldn't have ate",
+							"shouldn't had eaten",
+							"mustn't have eaten"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-modals-past-6",
+						"text": "They might have missed the train. Let's wait a bit longer.",
+						"translation": "Možda su zakasnili na vlak. Pričekajmo još malo.",
+						"focus": "might have missed",
+						"distractors": [
+							"might missed",
+							"might have miss",
+							"may missed"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-modals-past-7",
+						"text": "The lights are on. Somebody must have forgotten to switch them off.",
+						"translation": "Svjetla su upaljena. Netko ih je sigurno zaboravio ugasiti.",
+						"focus": "must have",
+						"distractors": [
+							"must",
+							"can have",
+							"must has"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"must",
+					"should",
+					"could",
+					"might",
+					"have"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "I wish I had more time",
+			"lesson": {
+				"id": "b1-wish",
+				"level": "b1",
+				"title": "Želje i žaljenje: I wish I had more time",
+				"summary": "Iza I wish ili If only vrijeme se pomiče unatrag: past simple za želje o sadašnjosti (I wish I knew), past perfect za žaljenje o prošlosti (I wish I hadn't said that), would za ljutnju na druge (I wish you would stop). I wish I could... znači da barem mogu...",
+				"pattern": [
+					"sadašnjost: I wish / If only + past simple: I wish I knew. I wish I could swim.",
+					"prošlost: I wish / If only + past perfect: I wish I hadn't said that.",
+					"ljutnja na druge: I wish + osoba + would: I wish you would stop."
+				],
+				"body": [
+					"S I wish (volio bih da, da barem) ili jačim If only (kad bi barem) izražavaš da bi stvarnost trebala biti drukčija. Hrvatski za to ima da barem ili volio bih da + prezent (volio bih da znam), a engleski pomiče vrijeme korak unatrag. Kad je riječ o sadašnjosti, stoji past simple: I wish I knew the answer (Da barem znam odgovor). If only we had more time! (Da barem imamo više vremena!). Za sposobnosti uzimaš could: I wish I could speak Japanese (Volio bih da znam japanski). Tipična je pogreška sadašnji oblik, kao u I wish I know, jer i hrvatski tu ima prezent (da barem znam); iza wish za želje o sadašnjosti uvijek stoji prošli oblik. Iza I i he/she/it u službenijem engleskom stoji were: I wish I were taller (Volio bih da sam viši). U svakodnevnom govoru jednako često čuješ was: I wish I was taller.",
+					"Kad žališ zbog nečeg što se već dogodilo, vrijeme se pomiče još dalje, u past perfect (had + particip prošli): I wish I hadn't said that (Da to barem nisam rekao). If only I had listened to my mother! (Da sam barem poslušao majku!). Hrvatski tu ima perfekt (da sam barem poslušao), a engleski had + particip, ne would have. I wish I would have listened čuje se, ali smatra se pogrešnim. Razlika između sadašnjosti i prošlosti u engleskom se jasno vidi na glagolu: I wish I knew za sada, I wish I had known (da sam barem znao) za ono što je bilo.",
+					"I wish + osoba + would koristiš kad ti smeta tuđe ponašanje i želiš da se promijeni: I wish you would stop interrupting me (Da me barem prestaneš prekidati). To često zvuči prilično iznervirano. Ide i za vrijeme: I wish it would stop raining (Da barem prestane kiša). Kao u It's raining (pada kiša), engleski i ovdje treba subjekt it. S I kao subjektom would ne paše, jer vlastito ponašanje možeš promijeniti; tada kažeš I wish I could. Za želje koje nekome upućuješ za budućnost uzimaš hope (nadati se): I hope you have a good time (Nadam se da ćeš se dobro zabaviti), a ne I wish you have a good time. Hrvatsko želim ti zavodi na wish, ali uz wish tada stoji imenica: I wish you a happy birthday (Želim ti sretan rođendan)."
+				],
+				"examples": [
+					{
+						"id": "b1-wish-1",
+						"text": "I wish I knew the answer.",
+						"translation": "Da barem znam odgovor.",
+						"focus": "knew",
+						"distractors": [
+							"know",
+							"would know",
+							"will know"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-wish-2",
+						"text": "I wish I hadn't said that.",
+						"translation": "Da to barem nisam rekao.",
+						"focus": "hadn't said",
+						"distractors": [
+							"didn't say",
+							"wouldn't say",
+							"haven't said"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-wish-3",
+						"text": "I wish you would stop interrupting me.",
+						"translation": "Da me barem prestaneš prekidati.",
+						"focus": "would stop",
+						"distractors": [
+							"will stop",
+							"stop",
+							"are stopping"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-wish-4",
+						"text": "If only we had more time!",
+						"translation": "Da barem imamo više vremena!",
+						"focus": "had",
+						"distractors": [
+							"have",
+							"would have",
+							"will have"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-wish-5",
+						"text": "I wish I could speak Japanese.",
+						"translation": "Volio bih da znam japanski.",
+						"focus": "could",
+						"distractors": [
+							"can",
+							"would can",
+							"will"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-wish-6",
+						"text": "I wish I were taller.",
+						"translation": "Volio bih da sam viši.",
+						"focus": "were",
+						"distractors": [
+							"am",
+							"will be",
+							"would be"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-wish-7",
+						"text": "If only I had listened to my mother!",
+						"translation": "Da sam barem poslušao majku!",
+						"focus": "had listened",
+						"distractors": [
+							"have listened",
+							"would have listened",
+							"will listen"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-wish-8",
+						"text": "I wish it wasn't raining.",
+						"translation": "Da barem ne pada kiša.",
+						"focus": "wasn't raining",
+						"distractors": [
+							"isn't raining",
+							"won't rain",
+							"doesn't rain"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"wish",
+					"if",
+					"only",
+					"would",
+					"could"
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "I want you to come",
+			"lesson": {
+				"id": "b1-verb-object-to",
+				"level": "b1",
+				"title": "Glagol + objekt + to: I want you to come",
+				"summary": "Iza want, ask, tell, expect, would like, allow, advise i remind slijedi objekt + to + osnovni oblik: I want you to help me, a ne I want that you help me. Make i let imaju osnovni oblik bez to (She made me laugh), a help ide s to i bez njega.",
+				"pattern": [
+					"want/ask/tell/expect/allow/advise/remind/would like + objekt + to + osnovni oblik",
+					"make/let + objekt + osnovni oblik: She made me laugh. They let us go.",
+					"help + objekt + (to) + osnovni oblik; be allowed to + osnovni oblik"
+				],
+				"body": [
+					"Kad želiš da netko drugi nešto učini, na hrvatskom kažeš želim da mi pomogneš. Na engleskom za to nema rečenice s that, nego kratka konstrukcija: want + osoba + to + osnovni oblik. I want you to help me (Želim da mi pomogneš). Would you like me to open the window? (Da otvorim prozor?, doslovno: Želiš li da otvorim prozor?). I want that you help me jedna je od najčešćih pogrešaka hrvatskih učenika, jer doslovno prati da + prezent, a Britancima odmah zvuči pogrešno. Osoba stoji kao objekt, dakle me, him, her, us, them (mene, njega, nju, nas, njih), a ne I ili he.",
+					"Jednako funkcioniraju mnogi glagoli kojima nekoga navodiš na nešto: ask (zamoliti: She asked me to lock the door), tell (reći, narediti: He told us to wait), expect (očekivati: We expect you to be on time), allow (dopustiti: They don't allow people to smoke here), advise (savjetovati: The doctor advised me to drink more water) i remind (podsjetiti: Can you remind me to buy some milk?, Možeš li me podsjetiti da kupim mlijeko?). Hrvatski u svim tim slučajevima ima da + prezent (zamolila me da zaključam vrata), a engleski uvijek objekt + to + glagol. U pasivu dopustiti glasi be allowed to: We aren't allowed to use our mobiles in class (Na nastavi ne smijemo koristiti mobitele). To je uobičajen prijevod za smjeti kad je riječ o dopuštenju.",
+					"Dva važna glagola nemaju to: make (natjerati, navesti) i let (pustiti, dopustiti). The film made me cry (Film me rasplakao). My parents didn't let me stay out late (Roditelji mi nisu dopuštali da ostajem vani dokasna). Made me to cry i let me to stay su pogrešni. Iza help (pomoći) možeš staviti to ili ga izostaviti; bez to je u svakodnevnom govoru češće: Could you help me carry these bags? (Možeš li mi pomoći nositi ove torbe?) ili help me to carry. Pazi: let znači samo dopustiti. Kad nešto ne radiš sam nego to za tebe napravi netko drugi, primjerice frizer, ne kažeš let, nego uzimaš posebnu konstrukciju s have, koja dolazi u drugoj lekciji."
+				],
+				"examples": [
+					{
+						"id": "b1-verb-object-to-1",
+						"text": "I want you to help me.",
+						"translation": "Želim da mi pomogneš.",
+						"focus": "you to help",
+						"distractors": [
+							"that you help",
+							"you help",
+							"you helping"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-verb-object-to-2",
+						"text": "My parents didn't let me stay out late.",
+						"translation": "Roditelji mi nisu dopuštali da ostajem vani dokasna.",
+						"focus": "let me stay",
+						"distractors": [
+							"let me to stay",
+							"let me staying",
+							"let that I stay"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-verb-object-to-3",
+						"text": "The film made me cry.",
+						"translation": "Film me rasplakao.",
+						"focus": "made me cry",
+						"distractors": [
+							"made me to cry",
+							"made me crying",
+							"made that I cry"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-verb-object-to-4",
+						"text": "She asked me to lock the door.",
+						"translation": "Zamolila me da zaključam vrata.",
+						"focus": "to lock",
+						"distractors": [
+							"lock",
+							"that I lock",
+							"locking"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-verb-object-to-5",
+						"text": "Can you remind me to buy some milk?",
+						"translation": "Možeš li me podsjetiti da kupim mlijeko?",
+						"focus": "to buy",
+						"distractors": [
+							"buy",
+							"buying",
+							"that I buy"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-verb-object-to-6",
+						"text": "Would you like me to open the window?",
+						"translation": "Želiš li da otvorim prozor?",
+						"focus": "me to open",
+						"distractors": [
+							"that I open",
+							"me open",
+							"I open"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-verb-object-to-7",
+						"text": "We aren't allowed to use our mobiles in class.",
+						"translation": "Na nastavi ne smijemo koristiti mobitele.",
+						"focus": "allowed to use",
+						"distractors": [
+							"allowed use",
+							"allowed using",
+							"let to use"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-verb-object-to-8",
+						"text": "Could you help me carry these bags?",
+						"translation": "Možeš li mi pomoći nositi ove torbe?",
+						"focus": "carry",
+						"distractors": [
+							"carrying",
+							"carried",
+							"for carry"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"want",
+					"ask",
+					"tell",
+					"expect",
+					"allow",
+					"advise",
+					"remind",
+					"make",
+					"let",
+					"help"
+				]
+			}
+		}
+	]
+}
