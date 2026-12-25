@@ -13,46 +13,35 @@ type ipaStats struct {
 }
 
 // taughtIPA is the IPA of the taught variety an entry gives (French: the standard of France). English Wiktionary's
-// pronunciation templates list the standard first and tag the other regions' lines (Quebec, Louisiana, Belgium), so
-// the reading is the first phonemic transcription (/…/) that no tag gives to the other regions, one tagged with the
-// taught variety as a whole coming before an untagged one; only without any, the first phonetic one ([…]; bonjour's
-// narrow [bõ.ʒuə̯ʁ] tagged France gives way to the untagged /bɔ̃.ʒuʁ/). A transcription
-// of one region of the taught variety (Paris, Toulouse, Southern France) or one tagged dialectal is left out. One reading: the others are
-// other accents.
+// pronunciation templates list the standard first and tag the other regions' lines (Quebec, Louisiana, Belgium) and
+// later variants (a register, a traditional /pɑt/), so the reading is the first phonemic transcription (/…/, not a
+// liaison form) in the source's order that no tag gives to the other regions; only without any, the first phonetic one
+// ([…]; bonjour's narrow [bõ.ʒuə̯ʁ] gives way to /bɔ̃.ʒuʁ/). A transcription of one region of the taught variety
+// (Paris, Toulouse, Southern France) or one tagged dialectal is left out. One reading: the others are other accents.
 func (l *language) taughtIPA(sounds []kSound, st *ipaStats) []string {
-	var taught, plain []string
+	var kept []string
 	other := false
 	for _, s := range sounds {
 		ipa := packkit.CleanText(s.IPA)
 		if ipa == "" || strings.Contains(ipa, "…") || l.regionalSound(s.Tags) {
 			continue
 		}
-		switch l.tagVariety(s.Tags, s.RawTags) {
-		case l.Other:
+		if l.tagVariety(s.Tags, s.RawTags) == l.Other {
 			other = true
 			continue
-		case l.Taught:
-			taught = append(taught, ipa)
-		default:
-			plain = append(plain, ipa)
 		}
+		kept = append(kept, ipa)
 	}
 	// A liaison form (tous: /tuz‿/) gives way to the word's own reading when there is one.
-	phonemic := func(x string) bool { return strings.HasPrefix(x, "/") && !strings.HasSuffix(x, "‿/") }
 	ipa := ""
-	for _, list := range [][]string{taught, plain} {
-		if i := slices.IndexFunc(list, phonemic); i >= 0 && ipa == "" {
-			ipa = list[i]
-		}
-	}
-	for _, list := range [][]string{taught, plain} {
-		if i := slices.IndexFunc(list, func(x string) bool { return strings.HasPrefix(x, "/") }); i >= 0 && ipa == "" {
-			ipa = list[i]
-		}
-	}
-	for _, list := range [][]string{taught, plain} {
-		if len(list) > 0 && ipa == "" {
-			ipa = list[0]
+	for _, ok := range []func(string) bool{
+		func(x string) bool { return strings.HasPrefix(x, "/") && !strings.HasSuffix(x, "‿/") },
+		func(x string) bool { return strings.HasPrefix(x, "/") },
+		func(string) bool { return true },
+	} {
+		if i := slices.IndexFunc(kept, ok); i >= 0 {
+			ipa = kept[i]
+			break
 		}
 	}
 	switch {

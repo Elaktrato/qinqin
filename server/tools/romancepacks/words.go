@@ -589,8 +589,15 @@ func (lx *lexicon) addGerman(e kEntry) {
 		for _, h := range lx.byWord[target.spelling] {
 			if h.spelling == "" && h.pos == target.pos {
 				target = h
+				// German Wiktionary's own spelling line ("reformierte Rechtschreibung (1990) von oignon") says nothing
+				// on the headword.
+				senses = slices.DeleteFunc(senses, func(s sense) bool { return spellingLineRe.MatchString(s.gloss) })
 				break
 			}
+		}
+		if len(senses) == 0 {
+			lx.st.deDropped++
+			return
 		}
 	}
 	if target == nil {
@@ -605,6 +612,10 @@ func (lx *lexicon) addGerman(e kEntry) {
 		}
 	}
 }
+
+// spellingLineRe is a German sense that only names another spelling ("Nebenform von", "reformierte Rechtschreibung
+// (1990) von").
+var spellingLineRe = regexp.MustCompile(`(?i)(schreibung|schreibweise|nebenform|variante)\b[^:]*\bvon\b`)
 
 // only is the one candidate ok holds for, nil for none or several.
 func (lx *lexicon) only(cands []*lemma, ok func(*lemma) bool) *lemma {

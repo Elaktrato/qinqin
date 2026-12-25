@@ -169,6 +169,10 @@ var preferenceRe = regexp.MustCompile(`(?i)\b(chiefly|more common|mainly|especia
 func (l *language) dropPreferenceLabels(e *kEntry) {
 	pref := false
 	for _, h := range e.HeadTemplates {
+		// A region qualifying one gender of the noun head (légume: "m,f<q:Louisiana>") is no label of the senses.
+		if g, _ := h.Args["1"].(string); h.Name == l.NounHead && strings.Contains(g, "<q:") {
+			pref = true
+		}
 		if h.Name != "tlb" {
 			continue
 		}

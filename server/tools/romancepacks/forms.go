@@ -295,7 +295,7 @@ func formsFile(lx *lexicon, st *formsStats) []byte {
 	}
 	var rows []formRow
 	seen := map[string]bool{}
-	hasForm := map[string]bool{} // form, lemma and part of speech of the rows written
+	hasForm := map[string]bool{} // form, lemma and part of speech of the entries' own rows (tables, contractions)
 	write := func(r formRow) {
 		r.form = norm.NFC.String(strings.TrimSpace(r.form))
 		if !formWordOK(r.form) {
@@ -307,17 +307,14 @@ func formsFile(lx *lexicon, st *formsStats) []byte {
 			return
 		}
 		seen[line] = true
-		hasForm[r.form+"\t"+r.lemma+"\t"+r.pos] = true
 		rows = append(rows, r)
 		st.rows++
 	}
-	hasTable := map[string]bool{}
 	for _, l := range lx.lemmas {
 		if l.spelling != "" && (l.variety != "" || len(l.forms) == 0) || !formWordOK(l.word) {
 			continue
 		}
 		if len(l.forms) > 0 {
-			hasTable[l.word+"|"+l.pos] = true
 			switch l.pos {
 			case "verb":
 				st.verbs++
@@ -354,8 +351,11 @@ func formsFile(lx *lexicon, st *formsStats) []byte {
 			}
 		}
 	}
-	// The form pages: a form of a word of the words pack of the same part of speech, unless the word's table already gives
-	// its forms (a verb's conjugation; a noun's plural).
+	// The form pages: a form of a word of the words pack of the same part of speech, unless the word's own rows give
+	// that form already (a verb's conjugation; a noun's plural); every sense of a page that names the word is written.
+	for _, r := range rows {
+		hasForm[r.form+"\t"+r.lemma+"\t"+r.pos] = true
+	}
 	words := map[string]bool{}
 	for _, l := range lx.lemmas {
 		if l.spelling == "" {
@@ -389,7 +389,7 @@ func formsFile(lx *lexicon, st *formsStats) []byte {
 			}
 			tags := lx.lang.pageTags(p.pos, of)
 			if hasForm[p.word+"\t"+of.word+"\t"+p.pos] {
-				continue // the word's own table gave the form already
+				continue // the word's own rows gave the form already
 			}
 			before := st.rows
 			write(formRow{form: p.word, lemma: of.word, pos: p.pos, tags: tags})
