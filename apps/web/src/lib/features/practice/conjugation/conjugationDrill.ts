@@ -11,7 +11,7 @@ import { enabledFamilies, isConjugationFamily, tableLanguage } from '#lib/exerci
 import { loadKoreanDrillData } from '../grammarData/korean';
 import type { VerbClass } from '../politeForms/conjugate';
 import { drillAppliesTo } from '../applies';
-import { drillGloss, loadRomanceDrillData, romanceSkipped } from '../grammarData/romance';
+import { drillGloss, loadRomanceDrillData, romanceVerbSkipped } from '../grammarData/romance';
 import type { DrillContext, DrillDef, DrillItem } from '../types';
 import Question from './Question.svelte';
 import { CONJUGATION_DRILL, conjugationItems, drillEntryIds, type ConjugationItemData } from './items';
@@ -33,14 +33,15 @@ async function tableLanguageItems({ session, workspace, history }: DrillContext)
 	const families = enabledFamilies(workspace.settings, language);
 	const ids = drillEntryIds(history);
 	if (families.length === 0 || ids.length === 0) return [];
-	// Portuguese and Spanish leave out the verbs their verb-form drill leaves out (said of no person: chover).
+	// Portuguese, Spanish and Italian leave out the verbs their verb-form drill leaves out (said of no person: chover;
+	// an Italian pronominal verb: chiamarsi).
 	const romance = await loadRomanceDrillData(language);
 	const bases = await loadEntryBases(session.caches.entryBases, ids);
 	const words = new Map<number, TableWord>();
 	for (const id of ids) {
 		const base = bases.get(id);
 		if (base === undefined) continue;
-		if (romance !== null && romanceSkipped(romance, 'verb-forms', base.written)) continue;
+		if (romance !== null && romanceVerbSkipped(romance, base.written)) continue;
 		const word = tableWord(id, base, language, families, drillGloss(language, base.glosses));
 		if (word !== null) words.set(id, word);
 	}

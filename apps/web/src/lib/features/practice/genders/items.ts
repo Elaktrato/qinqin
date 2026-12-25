@@ -31,7 +31,10 @@ export interface GenderItemData {
 	language: string;
 	/** The genders offered, in order (Russian's three, Portuguese's and Spanish's two). */
 	genders: Gender[];
-	/** Each offered gender's definite article (Portuguese o, a; Spanish el, la), shown as its choice; empty: the gender's name. */
+	/**
+	 * Each offered gender's article (Portuguese o, a; Spanish el, la; Italian il, la or un, un' by the noun's first sound),
+	 * shown as its choice; empty: the gender's name.
+	 */
 	articles: Partial<Record<Gender, string>>;
 }
 
@@ -40,6 +43,8 @@ export interface GenderOptions {
 	language: string;
 	genders: readonly Gender[];
 	articles: Partial<Record<Gender, string>>;
+	/** The articles of one noun, when they depend on it (Italian il or la, lo or la, un or un'); else `articles`. */
+	articlesOf?: (written: string) => Partial<Record<Gender, string>>;
 	/** Whether the word, or its entry of this gender, is left out (the entry: Spanish el agua by its IPA). */
 	skipped: (written: string, gender: Gender, base: EntryBaseRow) => boolean;
 }
@@ -79,7 +84,7 @@ export function genderItems(
 				gloss: drillGloss(opts.language, base.glosses),
 				language: opts.language,
 				genders: [...opts.genders],
-				articles: { ...opts.articles }
+				articles: opts.articlesOf ? opts.articlesOf(base.written) : { ...opts.articles }
 			}
 		});
 	}

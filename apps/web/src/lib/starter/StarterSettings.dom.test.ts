@@ -72,7 +72,7 @@ describe('Settings → Study → Starter mode (#214)', () => {
 	});
 
 	it('says so for a language without stages and offers no switch', () => {
-		open('it');
+		open('nl');
 		expect(screen.getByText("Starter mode isn't available for this language yet.")).toBeTruthy();
 		expect(screen.queryByTestId('starter-enabled')).toBeNull();
 	});
