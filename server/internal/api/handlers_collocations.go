@@ -121,6 +121,11 @@ func (s *dictAPI) handleCollocationDrillWords(w http.ResponseWriter, r *http.Req
 		writeInternal(w, r, err)
 		return
 	}
+	packs, err := collocations.List(ctx, s.db)
+	if err != nil {
+		writeInternal(w, r, err)
+		return
+	}
 	out := collocationDrillAnswer{Words: []collocationDrillWord{}}
 	pools := map[string][]collocations.Row{}
 	seen := map[int64]bool{}
@@ -129,7 +134,7 @@ func (s *dictAPI) handleCollocationDrillWords(w http.ResponseWriter, r *http.Req
 			continue
 		}
 		seen[e.ID] = true
-		found, ok, err := collocations.Lookup(ctx, s.db, e.Language, e.Headword())
+		found, ok, err := collocations.LookupIn(ctx, s.db, packs, e.Language, e.Headword())
 		if err != nil {
 			writeInternal(w, r, err)
 			return

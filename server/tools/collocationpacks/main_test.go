@@ -103,8 +103,9 @@ func TestGermanFromWortkombinationen(t *testing.T) {
 			"Kaffee|Kaffee trinken|trinken", "Kaffee|Tasse Kaffee|Tasse", "Frage|eine Frage beantworten|beantworten",
 			"Hund|bissiger Hund|bissiger", "Angst|Angst machen|machen", "leer|leere Flasche|Flasche", "Geld|Geld verdienen|verdienen",
 			"trinken|Kaffee trinken|Kaffee", "treffen|Entscheidung treffen|Entscheidung",
+			"Wahl|eine Wahl treffen|treffen", "Wahl|eine freie Wahl|freie", "Wahl|eine geheime Wahl|geheime",
 		},
-		[]string{"Kaffee|Kaffee english|english", "Wilhelmshaven|in Wilhelmshaven wohnen|wohnen", "X|X y|y"})
+		[]string{"Kaffee|Kaffee english|english", "Wilhelmshaven|in Wilhelmshaven wohnen|wohnen", "X|X y|y", "Wahl|eine Wahl schwere|schwere"})
 	for _, r := range got {
 		if strings.ContainsAny(r, "[]{}'()") {
 			t.Errorf("markup left in %q", r)

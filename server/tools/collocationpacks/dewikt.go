@@ -61,6 +61,11 @@ type dePage struct {
 type deItem struct {
 	text, partner, surface, head string
 	bare                         bool
+	// linked: the partner is a link; ending is what the phrase writes after the link ("e" in [[falsch]]e). A bare
+	// partner borrows only the phrase of a linked partner with its ending, so a list mixing verbs and adjectives
+	// (Entscheidung [[treffen]], [[schwer]]e) never writes "Entscheidung schwere".
+	linked bool
+	ending string
 }
 
 // deRow is a phrase found under a word, with its partner's lemma (the link target, to list the phrase under the
@@ -176,15 +181,16 @@ func deLineRows(title, line string, ex *extraction) []deRow {
 }
 
 // nearestFrame is the index of the item a bare partner at i borrows its phrase from: the nearest one before it with
-// the word, else the nearest after it, else -1.
+// the word and a linked partner of the same ending, else the nearest such after it, else -1.
 func nearestFrame(items []deItem, i int) int {
+	fits := func(j int) bool { return !items[j].bare && items[j].linked && items[j].ending == items[i].ending }
 	for j := i - 1; j >= 0; j-- {
-		if !items[j].bare {
+		if fits(j) {
 			return j
 		}
 	}
 	for j := i + 1; j < len(items); j++ {
-		if !items[j].bare {
+		if fits(j) {
 			return j
 		}
 	}
@@ -192,7 +198,7 @@ func nearestFrame(items []deItem, i int) int {
 }
 
 // deLink is a linked partner candidate: its target and its text in the phrase.
-type deLink struct{ lemma, surface string }
+type deLink struct{ lemma, surface, ending string }
 
 // deParseItem reads one item, or says why it is none.
 func deParseItem(title, part string) (deItem, string) {
@@ -226,7 +232,7 @@ func deParseItem(title, part string) (deItem, string) {
 		}
 		surface := shown + sm[3]
 		if !deFunctionWords[strings.ToLower(surface)] && !deFunctionWords[strings.ToLower(target)] && target != title {
-			links = append(links, deLink{target, surface})
+			links = append(links, deLink{target, surface, sm[3]})
 		}
 		return surface
 	})
@@ -246,7 +252,7 @@ func deParseItem(title, part string) (deItem, string) {
 	}
 	if head == "" {
 		if len(links) == 1 && len(words) == 1 && isWord(links[0].surface) {
-			return deItem{text: text, partner: links[0].lemma, surface: links[0].surface, bare: true}, ""
+			return deItem{text: text, partner: links[0].lemma, surface: links[0].surface, bare: true, ending: links[0].ending}, ""
 		}
 		return deItem{}, "no word in it"
 	}
@@ -259,7 +265,7 @@ func deParseItem(title, part string) (deItem, string) {
 		if !slices.Contains(words, l.surface) || l.surface == head || strings.Count(text, l.surface) != 1 || !isWord(l.surface) {
 			return deItem{}, "the partner not one word of it"
 		}
-		return deItem{text: text, partner: l.lemma, surface: l.surface, head: head}, ""
+		return deItem{text: text, partner: l.lemma, surface: l.surface, head: head, linked: true, ending: l.ending}, ""
 	case 0:
 		var rest []string
 		for _, w := range words {

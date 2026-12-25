@@ -185,11 +185,19 @@ func Lookup(ctx context.Context, sqlDB *sql.DB, language, word string) (Found, b
 	if word == "" {
 		return Found{}, false, nil
 	}
-	language = lang.Primary(language)
 	all, err := List(ctx, sqlDB)
 	if err != nil {
 		return Found{}, false, err
 	}
+	return LookupIn(ctx, sqlDB, all, language, word)
+}
+
+// LookupIn is Lookup among installed packs already listed (List), for a caller that looks up many words.
+func LookupIn(ctx context.Context, sqlDB *sql.DB, all []PackInfo, language, word string) (Found, bool, error) {
+	if word == "" {
+		return Found{}, false, nil
+	}
+	language = lang.Primary(language)
 	var mine []PackInfo
 	for _, p := range all {
 		if p.Language == language {
@@ -197,7 +205,7 @@ func Lookup(ctx context.Context, sqlDB *sql.DB, language, word string) (Found, b
 		}
 	}
 	for _, byKey := range []bool{false, true} {
-		if byKey && caseMatters[language] {
+		if byKey && (caseMatters[language] || Key(word) == word) {
 			break
 		}
 		for _, p := range mine {
