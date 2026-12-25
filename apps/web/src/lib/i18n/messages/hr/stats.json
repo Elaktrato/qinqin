@@ -267,7 +267,7 @@
 	"stats.year.records.value": "{when} · {value}",
 	"stats.year.stat.days": "Dani učenja",
 	"stats.year.stat.known": "Poznate riječi",
-	"stats.year.stat.knownGain": "{count, plural, one {+{n} ove godine} few {+{n} ove godine} other {+{n} ove godine}}",
+	"stats.year.stat.knownGain": "{count, plural, one {+{n} u {year}.} few {+{n} u {year}.} other {+{n} u {year}.}}",
 	"stats.year.stat.newCards": "Nove kartice",
 	"stats.year.stat.reading": "Čitanje",
 	"stats.year.stat.reviews": "Ponavljanja",

@@ -101,11 +101,12 @@
 	"stats.week.title": "Title of the page with the summary of one study week, reached from Progress.",
 	"stats.year.chart.perDay": "Accessible name of the year chart; {metric} is one of stats.year.metric.* (\"Time\", \"Reviews\").",
 	"stats.year.grain.label": "Label of the choice of column size of the year chart: one column per day, week or month.",
-	"stats.year.hardest.value": "{again} is how often the word was graded Again (the study.grade.again button), # the reviews of it this year.",
+	"stats.year.hardest.value": "{again} is how often the word was graded Again (the study.grade.again button), {n} the reviews of it in the year.",
 	"stats.year.headline": "Your year's headline: days with any study or reading, and the time studied and read, e.g. \"143 days studied · 61 h 20 min\".",
 	"stats.year.hours.tip": "A study moment is one review, practice answer, lesson, drill answer, course step or reading session; {hour} is an hour of the day (\"09:00\").",
 	"stats.year.link": "Progress → Overview, a link to the year in review; {year} is the current year (\"2026\").",
 	"stats.year.metric.label": "Label of the choice of measure the charts of Your year show (time, reviews, new cards, reading, points).",
 	"stats.year.records.value": "A record's day, week or month and its value, e.g. \"12 Mar · 230 reviews\".",
+	"stats.year.stat.knownGain": "How many more words are known at the end of the year shown (now while it runs) than at its start; {year} is that year (\"2026\").",
 	"stats.year.tip": "One column or day of a chart in words; {when} is a day, week (stats.year.weekOf) or month, {value} a value with its unit (\"41 reviews\", \"1 h 05 min\")."
 }

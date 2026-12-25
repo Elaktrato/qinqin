@@ -87,7 +87,8 @@ export function axisText(buckets: readonly YearBucket[], i: number, grain: YearG
 
 /** hourName: an hour of the day in the locale's form ("09", "9 AM"). */
 export function hourName(hour: number): string {
-	return formatTime(Date.UTC(2000, 0, 1, hour), { hour: 'numeric', timeZone: 'UTC' });
+	// A fixed instant at that hour in UTC, written in UTC: only the hour's form is wanted, never a day.
+	return formatTime(`2000-01-01T${String(hour).padStart(2, '0')}:00:00Z`, { hour: 'numeric', timeZone: 'UTC' });
 }
 
 /** tickStep: the unit a measure's chart scale rounds to (a minute or an hour for time, 1 for counts). */

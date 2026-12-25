@@ -9,6 +9,8 @@ import { fetchActivity, type ActivityCell } from '#lib/api/stats.ts';
 import { contextForData } from '#lib/studycore/currentContext.ts';
 import { loadStudyHistory } from '#lib/studycore/data.ts';
 import { activeWeights } from '#lib/studycore/readModel.ts';
+import { isValidReview } from '#lib/studycore/scheduler.ts';
+import { readSeconds } from '#lib/stats/readingTime.ts';
 import { timelinesFor } from '#lib/weekly/replay.ts';
 import { knownInYear, type KnownInYear } from './knownInYear';
 import { yearReview, type YearReview } from './yearReview';
@@ -101,12 +103,20 @@ export async function loadYear(
 		inProgress: review.inProgress
 	});
 
+	// The same study items and reading yearReview counts, so an offered year never opens empty for want of them.
+	const mine = <T extends { workspaceId?: number }>(items: readonly T[] | undefined): T[] =>
+		(items ?? []).filter((item) => item.workspaceId === workspaceId);
 	const stamps = [
-		...own.map((r) => Date.parse(r.ts)),
-		...data.grammarRuns.filter((r) => r.workspaceId === workspaceId).map((r) => r.at),
-		...(data.drillAnswers ?? []).filter((a) => a.workspaceId === workspaceId).map((a) => a.at),
-		...(data.courseSteps ?? []).filter((s) => s.workspaceId === workspaceId).map((s) => s.at),
-		...events.filter((e) => e.type === 'read').map((e) => Date.parse(e.ts))
+		...mine(data.reviews)
+			.filter(isValidReview)
+			.map((r) => Date.parse(r.ts)),
+		...mine(data.practice)
+			.filter(isValidReview)
+			.map((p) => Date.parse(p.ts)),
+		...mine(data.grammarRuns).map((r) => r.at),
+		...mine(data.drillAnswers).map((a) => a.at),
+		...mine(data.courseSteps).map((s) => s.at),
+		...events.filter((e) => e.type === 'read' && readSeconds(e.payload) > 0).map((e) => Date.parse(e.ts))
 	].filter((ms) => Number.isFinite(ms) && ms <= now);
 	const oldest = stamps.reduce<number | null>((min, ms) => (min === null || ms < min ? ms : min), null);
 	const firstYear = Math.min(year, oldest === null ? year : Number(day.dayOf(oldest).slice(0, 4)));

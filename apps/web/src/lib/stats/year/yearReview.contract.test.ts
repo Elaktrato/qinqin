@@ -105,7 +105,7 @@ describe('Your year (docs/contracts/stats/year.json)', () => {
 			}
 			if (series !== undefined) {
 				const metric = series.metric as YearMetric;
-				const today = studyDay([]).today(Date.parse(c.now));
+				const today = studyDay(c.zone === 'UTC' ? [] : [{ zone: c.zone, from: null }]).today(Date.parse(c.now));
 				expect(autoGrain(review)).toBe(series.autoGrain);
 				if (series.weeks) expect(yearBuckets(review, metric, 'week', today)).toEqual(series.weeks);
 				if (series.months) expect(yearBuckets(review, metric, 'month', today)).toEqual(series.months);

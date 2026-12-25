@@ -121,7 +121,11 @@
 							label={t('stats.year.stat.known')}
 							change={gain > 0
 								? {
-										text: t('stats.year.stat.knownGain', { count: gain, n: formatNumber(gain) }),
+										text: t('stats.year.stat.knownGain', {
+											count: gain,
+											n: formatNumber(gain),
+											year: String(r.year)
+										}),
 										direction: 'up'
 									}
 								: undefined}

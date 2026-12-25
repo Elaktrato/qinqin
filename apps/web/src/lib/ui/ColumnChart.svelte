@@ -3,9 +3,10 @@
 	// year of days, scaled to a nice top value with its top and middle ticks, an optional dashed average, the best
 	// column in the accent and the current one outlined. Pointing at, tapping or arrowing through the chart picks a
 	// column; the line above the chart says the picked column in words (its `tip`), so touch screens read values too.
-	// Without a pick it says `caption`. The chart is a slider over its columns: ArrowLeft and ArrowRight move the pick,
-	// Home and End jump, Escape clears it; its value text is the line, so a screen reader reads each column. Under the chart, the columns' `axis` texts
-	// (give one every few columns; '' for none).
+	// Without a pick it says `caption`. The chart is a slider over its columns: ArrowRight/ArrowUp and ArrowLeft/
+	// ArrowDown move the pick, Home and End jump, Escape clears it; its value text is the line, so a screen reader reads
+	// each column (unpicked, its value is the best column). A pick follows its column's key, not its place. Under the
+	// chart, the columns' `axis` texts (give one every few columns; '' for none).
 	//
 	// API: <ColumnChart columns label caption format average? height? step? />
 	//   columns  { key, value, tip, axis?, current? }[] — oldest first; tip says the column in words ("March: 4 h")
@@ -44,7 +45,8 @@
 		step?: number;
 	} = $props();
 
-	let picked = $state<number | null>(null);
+	// The picked column's key, so a pick never moves to another column when the columns change.
+	let pickedKey = $state<string | null>(null);
 	let plot: HTMLElement | undefined = $state();
 
 	const top = $derived(niceTop(Math.max(0, ...columns.map((c) => c.value)), step));
@@ -55,7 +57,14 @@
 		});
 		return best;
 	});
-	const pick = $derived(picked !== null && picked < columns.length ? picked : null);
+	const pick = $derived.by(() => {
+		if (pickedKey === null) return null;
+		const i = columns.findIndex((c) => c.key === pickedKey);
+		return i < 0 ? null : i;
+	});
+	const setPick = (i: number | null): void => {
+		pickedKey = i === null ? null : (columns[i]?.key ?? null);
+	};
 	const line = $derived(pick === null ? caption : columns[pick].tip);
 	const dense = $derived(columns.length > 60);
 	const pct = (v: number): number => (Math.max(0, Math.min(v, top)) / top) * 90;
@@ -70,7 +79,7 @@
 
 	function onpointer(event: PointerEvent): void {
 		const i = indexAt(event.clientX);
-		if (i !== null) picked = i;
+		if (i !== null) setPick(i);
 	}
 
 	function onkeydown(event: KeyboardEvent): void {
@@ -78,18 +87,20 @@
 		if (n === 0) return;
 		const from = pick ?? (bestIndex >= 0 ? bestIndex : n - 1);
 		let next: number | null = null;
-		if (event.key === 'ArrowRight') next = pick === null ? from : Math.min(n - 1, from + 1);
-		else if (event.key === 'ArrowLeft') next = pick === null ? from : Math.max(0, from - 1);
+		if (event.key === 'ArrowRight' || event.key === 'ArrowUp')
+			next = pick === null ? from : Math.min(n - 1, from + 1);
+		else if (event.key === 'ArrowLeft' || event.key === 'ArrowDown')
+			next = pick === null ? from : Math.max(0, from - 1);
 		else if (event.key === 'Home') next = 0;
 		else if (event.key === 'End') next = n - 1;
 		else if (event.key === 'Escape' && pick !== null) {
-			picked = null;
+			setPick(null);
 			event.preventDefault();
 			return;
 		}
 		if (next === null) return;
 		event.preventDefault();
-		picked = next;
+		setPick(next);
 	}
 </script>
 
@@ -101,7 +112,7 @@
 		aria-label={label}
 		aria-valuemin={columns.length === 0 ? 0 : 1}
 		aria-valuemax={columns.length}
-		aria-valuenow={pick === null ? undefined : pick + 1}
+		aria-valuenow={(pick ?? (bestIndex >= 0 ? bestIndex : columns.length - 1)) + 1}
 		aria-valuetext={line}
 		tabindex="0"
 		style:height="{height}px"
@@ -111,7 +122,7 @@
 			if (e.pointerType === 'mouse' || e.buttons > 0) onpointer(e);
 		}}
 		onpointerleave={(e) => {
-			if (e.pointerType === 'mouse') picked = null;
+			if (e.pointerType === 'mouse') setPick(null);
 		}}
 		{onkeydown}
 	>

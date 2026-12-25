@@ -11,10 +11,9 @@ import { addCards } from '../support/study';
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 
 test('the year in review counts the days, and its chart and calendar switch and read', async ({ page, learner }) => {
-	// Reviews on today's and earlier days of this calendar year only (the days before Jan 1 belong to last year).
+	// Reviews on today's and earlier days of this month only, so the month's column holds all three on any date.
 	const now = new Date();
-	const dayOfYear = Math.floor((now.getTime() - Date.UTC(now.getUTCFullYear(), 0, 1)) / 86_400_000);
-	const back = (n: number) => Math.min(n, Math.max(0, dayOfYear - 1));
+	const back = (n: number) => Math.min(n, now.getUTCDate() - 1);
 	await addCards(learner, 'ja', [
 		{ kind: 'vocab', written: '学校', reviewedDaysAgo: back(2), answerMs: 20_000 },
 		{ kind: 'vocab', written: '本', reviewedDaysAgo: back(1), answerMs: 30_000 },

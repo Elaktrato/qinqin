@@ -1,8 +1,9 @@
 <script lang="ts">
 	// The year day by day (Progress → Your year): one column a week, Monday on top, each day shaded by the picked
 	// measure relative to the year's best day (yearSeries.ts yearCalendar), a vacation day hatched, a day still to come
-	// empty. Pointing at or tapping a day says it in the line above; the grid is a slider over the days (Up and Down
-	// a day, Left and Right a week, Escape clears) whose value text is that line.
+	// empty. Pointing at, tapping or dragging across the grid picks the day under the finger and says it in the line
+	// above; the grid is a slider over the days (Right and Up a day later, Left and Down a day earlier, Page Up and
+	// Page Down a week, Home and End the first and the last counted day, Escape clears) whose value text is that line.
 	import { t } from '#lib/i18n/index.ts';
 	import { formatWeekday } from '#lib/i18n/format.ts';
 	import type { CalendarCell } from './yearSeries';
@@ -25,6 +26,8 @@
 	const byDate = $derived(new Map(cells.map((c) => [c.date, c])));
 	const current = $derived(picked === null ? null : (byDate.get(picked) ?? null));
 	const line = $derived(current === null ? caption : tip(current));
+	/** The last counted day (today while the year runs): where a first key press starts. */
+	const lastCounted = $derived(cells.filter((c) => c.level !== null).at(-1) ?? cells[cells.length - 1]);
 
 	function tip(cell: CalendarCell): string {
 		const day = `${formatWeekday(cell.date, 'short')} ${dayName(cell.date)}`;
@@ -40,33 +43,54 @@
 		})
 	);
 
+	/** The days of the year in order; a pick walks them. */
 	function move(days: number): void {
 		const list = cells;
 		if (list.length === 0) return;
-		const from = picked === null ? null : list.findIndex((c) => c.date === picked);
-		if (from === null || from < 0) {
-			const counted = list.filter((c) => c.level !== null);
-			picked = (counted[counted.length - 1] ?? list[0]).date;
+		const from = picked === null ? -1 : list.findIndex((c) => c.date === picked);
+		if (from < 0) {
+			picked = lastCounted.date;
 			return;
 		}
 		picked = list[Math.max(0, Math.min(list.length - 1, from + days))].date;
 	}
 
 	function onkeydown(event: KeyboardEvent): void {
-		const steps: Record<string, number> = { ArrowDown: 1, ArrowUp: -1, ArrowRight: 7, ArrowLeft: -7 };
+		const steps: Record<string, number> = {
+			ArrowRight: 1,
+			ArrowUp: 1,
+			ArrowLeft: -1,
+			ArrowDown: -1,
+			PageUp: 7,
+			PageDown: -7
+		};
 		if (event.key in steps) {
 			event.preventDefault();
 			move(steps[event.key]);
+		} else if (event.key === 'Home' || event.key === 'End') {
+			event.preventDefault();
+			const list = cells;
+			if (list.length > 0) picked = (event.key === 'Home' ? list[0] : lastCounted).date;
 		} else if (event.key === 'Escape' && picked !== null) {
 			event.preventDefault();
 			picked = null;
 		}
 	}
 
+	let grid: HTMLElement | undefined = $state();
+
+	/** The day under the pointer, from its place in the grid (weeks across, Monday to Sunday down), gaps included. */
 	function pointAt(event: PointerEvent): void {
-		const target = (event.target as HTMLElement | null)?.closest('[data-date]');
-		const date = target?.getAttribute('data-date');
-		if (date) picked = date;
+		if (grid === undefined || weeks.length === 0) return;
+		const box = grid.getBoundingClientRect();
+		if (box.width <= 0 || box.height <= 0) return;
+		const w = Math.max(
+			0,
+			Math.min(weeks.length - 1, Math.floor(((event.clientX - box.left) / box.width) * weeks.length))
+		);
+		const d = Math.max(0, Math.min(6, Math.floor(((event.clientY - box.top) / box.height) * 7)));
+		const cell = weeks[w][d];
+		if (cell !== null) picked = cell.date;
 	}
 </script>
 
@@ -79,13 +103,14 @@
 			aria-label={label}
 			aria-valuemin={cells.length === 0 ? 0 : 1}
 			aria-valuemax={cells.length}
-			aria-valuenow={current === null ? undefined : cells.indexOf(current) + 1}
+			aria-valuenow={cells.indexOf(current ?? lastCounted) + 1}
 			aria-valuetext={line}
 			tabindex="0"
 			style:--weeks={weeks.length}
+			bind:this={grid}
 			onpointerdown={pointAt}
 			onpointermove={(e) => {
-				if (e.pointerType === 'mouse') pointAt(e);
+				if (e.pointerType === 'mouse' || e.buttons > 0) pointAt(e);
 			}}
 			{onkeydown}
 		>
@@ -98,7 +123,6 @@
 							class="cell l{cell.level ?? 'x'}"
 							class:vacation={cell.vacation}
 							class:picked={cell.date === picked}
-							data-date={cell.date}
 							aria-hidden="true"
 						></span>
 					{/if}
@@ -139,7 +163,7 @@
 		grid-template-rows: repeat(7, 1fr);
 		grid-template-columns: repeat(var(--weeks), minmax(0, 1fr));
 		gap: calc(var(--space-1) / 4);
-		touch-action: pan-x pan-y;
+		touch-action: pan-y;
 		border-radius: calc(var(--radius) * 0.3);
 	}
 	.grid:focus-visible {

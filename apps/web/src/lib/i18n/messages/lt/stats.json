@@ -267,7 +267,7 @@
 	"stats.year.records.value": "{when} · {value}",
 	"stats.year.stat.days": "Mokymosi dienos",
 	"stats.year.stat.known": "Išmokti žodžiai",
-	"stats.year.stat.knownGain": "{count, plural, one {+{n} šiais metais} few {+{n} šiais metais} many {+{n} šiais metais} other {+{n} šiais metais}}",
+	"stats.year.stat.knownGain": "{count, plural, one {+{n} per {year} m.} few {+{n} per {year} m.} many {+{n} per {year} m.} other {+{n} per {year} m.}}",
 	"stats.year.stat.newCards": "Naujos kortelės",
 	"stats.year.stat.reading": "Skaitymas",
 	"stats.year.stat.reviews": "Kartojimai",

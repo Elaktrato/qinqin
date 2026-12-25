@@ -267,7 +267,7 @@
 	"stats.year.records.value": "{when} · {value}",
 	"stats.year.stat.days": "학습한 날",
 	"stats.year.stat.known": "아는 단어",
-	"stats.year.stat.knownGain": "{count, plural, other {올해 +{n}}}",
+	"stats.year.stat.knownGain": "{count, plural, other {{year}년에 +{n}}}",
 	"stats.year.stat.newCards": "새 카드",
 	"stats.year.stat.reading": "읽기",
 	"stats.year.stat.reviews": "복습",

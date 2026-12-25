@@ -267,7 +267,7 @@
 	"stats.year.records.value": "{when} · {value}",
 	"stats.year.stat.days": "学習した日",
 	"stats.year.stat.known": "既知語",
-	"stats.year.stat.knownGain": "{count, plural, other {今年 +{n}}}",
+	"stats.year.stat.knownGain": "{count, plural, other {{year}年に +{n}}}",
 	"stats.year.stat.newCards": "新しいカード",
 	"stats.year.stat.reading": "読書",
 	"stats.year.stat.reviews": "復習",

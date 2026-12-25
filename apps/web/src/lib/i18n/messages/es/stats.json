@@ -267,7 +267,7 @@
 	"stats.year.records.value": "{when} · {value}",
 	"stats.year.stat.days": "Días de estudio",
 	"stats.year.stat.known": "Palabras conocidas",
-	"stats.year.stat.knownGain": "{count, plural, one {+{n} este año} many {+{n} este año} other {+{n} este año}}",
+	"stats.year.stat.knownGain": "{count, plural, one {+{n} en {year}} many {+{n} en {year}} other {+{n} en {year}}}",
 	"stats.year.stat.newCards": "Tarjetas nuevas",
 	"stats.year.stat.reading": "Lectura",
 	"stats.year.stat.reviews": "Repasos",

@@ -22,7 +22,7 @@
 	<section aria-labelledby="year-known-heading">
 		<SectionHeading id="year-known-heading" text={t('stats.year.known.heading')}>
 			{#snippet actions()}<span class="meta">
-					{t('stats.year.stat.knownGain', { count: gain, n: formatNumber(gain) })}
+					{t('stats.year.stat.knownGain', { count: gain, n: formatNumber(gain), year: String(review.year) })}
 				</span>{/snippet}
 		</SectionHeading>
 		<TrendLine

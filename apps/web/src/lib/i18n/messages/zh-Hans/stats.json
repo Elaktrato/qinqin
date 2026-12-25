@@ -267,7 +267,7 @@
 	"stats.year.records.value": "{when} · {value}",
 	"stats.year.stat.days": "学习天数",
 	"stats.year.stat.known": "熟词",
-	"stats.year.stat.knownGain": "{count, plural, other {今年 +{n}}}",
+	"stats.year.stat.knownGain": "{count, plural, other {{year} 年 +{n}}}",
 	"stats.year.stat.newCards": "新卡片",
 	"stats.year.stat.reading": "阅读",
 	"stats.year.stat.reviews": "复习",

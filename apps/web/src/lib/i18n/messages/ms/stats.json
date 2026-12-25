@@ -267,7 +267,7 @@
 	"stats.year.records.value": "{when} · {value}",
 	"stats.year.stat.days": "Hari belajar",
 	"stats.year.stat.known": "Perkataan diketahui",
-	"stats.year.stat.knownGain": "{count, plural, other {+{n} tahun ini}}",
+	"stats.year.stat.knownGain": "{count, plural, other {+{n} pada {year}}}",
 	"stats.year.stat.newCards": "Kad baharu",
 	"stats.year.stat.reading": "Bacaan",
 	"stats.year.stat.reviews": "Ulang kaji",
