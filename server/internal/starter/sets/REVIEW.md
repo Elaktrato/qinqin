@@ -631,16 +631,17 @@ first meaning, false friends, non-standard Croatian). The builder adjudicated.
 
 **What the review changed.** `glossDe`: watch → Armbanduhr, run → rennen. `glossHr`: run → trčati, watch → ručni sat,
 tree → stablo (drvo), hand → ruka (šaka). The numbers eight to ten and the colours spread out. Added: cup and lorry
-(163 words). Kept: hear (the German reviewer wanted read instead, but no picture for read exists in the packs).
+(163 words). Kept: hear (the German reviewer wanted read instead, but the only picture for read in the packs, the open book, is already book's).
 
 **Meanings fixed in the packs.** Many first meanings named the wrong thing: German dog "der Rüde", train "die
 Schleppe" (and Croatian "šlep"), Croatian biscuit "biskvit", Serbian forms such as hljeb and kafa first, and English
 definitions that led with the wrong sense (duck's caving passage, hotel's town house, train's back of a dress). They
-became 160 lines in `server/tools/englishpacks/gloss-overrides.tsv` (a separate pull request, "fix(englishpacks)",
+became 163 lines in `server/tools/englishpacks/gloss-overrides.tsv` (a separate pull request, "fix(englishpacks)",
 which also fixed how the build orders Wiktionary's translation tables); fridge got its German meaning, trousers and
 glasses their Croatian ones that way.
 
 **Follow-ups** (data work, not set changes; the full reviews are the teachers' notes): chips (en-words has no British
 `chip|noun` line for "chips", so the word is out); IPA gaps (cow, mobile phone, railway station and police officer have
 no IPA; two is /tu/, four is in brackets, hat /hat/, dress /dɹes/, city /sɪtɪ/); pejorative and colloquial meanings
-still after the first word of some meaning lines (das Weib under woman, pare under money).
+still after the first word of some meaning lines (das Weib under woman, pare under money); moon's first English
+definition is "any natural satellite of a planet".

@@ -112,7 +112,7 @@ apart): the server takes the live word entry with that key first; without a key,
 it, it resolves the form and reading with the starter-deck rule (a kana row takes the kana-only word first), falls back to the
 **character entry** of a single hanzi (CC-CEDICT's one-character lines are character entries), leaves out a word no
 installed dictionary has and an entry an earlier word already took. `picture` is the picture the word is expected to
-have in an images pack (`target` is the mapping's target when it is not the form: a Japanese `j:<ent_seq>` key, or a ru-words, pt-words, enwiktionary-ms-en, ko-words, lt-words or lt-words-ai key, such as `krdict:18779` or `katė|noun`); a Go
+have in an images pack (`target` is the mapping's target when it is not the form: a Japanese `j:<ent_seq>` key, or a ru-words, pt-words, enwiktionary-ms-en, ko-words, lt-words, lt-words-ai or en-words key, such as `krdict:18779`, `katė|noun` or `cat|noun`); a Go
 test checks every promise against the committed mapping in `scripts/images/<pack>/map.tsv`. `humanReviewed: false`
 says no person has read the set yet; a shipped set with `false` names its review in `attribution` (the shipped ones:
 "reviewed by agents acting as native-speaker teachers, not yet by a person", #275, checked by `TestShippedSets`), and the
