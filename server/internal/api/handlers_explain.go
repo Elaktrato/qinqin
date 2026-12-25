@@ -87,7 +87,7 @@ func (s *studyAPI) handleExplainSentence(w http.ResponseWriter, r *http.Request)
 			return
 		}
 	}
-	lessons, err := explain.LessonsFor(r.Context(), s.db, in.Language, in.ExplanationLanguage, sentence)
+	lessons, err := explain.LessonsFor(r.Context(), s.db, in.Language, key.ExplanationLanguage, sentence)
 	if err != nil {
 		writeInternal(w, r, err)
 		return

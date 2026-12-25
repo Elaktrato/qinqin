@@ -25,7 +25,7 @@ the saved answer), the per-user AI limits of every AI call (`rate_limited`, `in_
   `explanationLanguages` (`../journal/entries.json`); missing or `""` is `en`, an unlisted one 400. The web sends the
   workspace's journal explanation language.
 - **Saved answers.** One answer is kept per user, language, explanation language (`""` counts as `en`) and sentence.
-  When one is kept the route answers it with `saved: true` and calls no provider; `again: true` asks the provider
+  When one is kept the route answers it with `saved: true` and calls no provider (also after the key was removed or the AI switched off: it is the learner's own); `again: true` asks the provider
   anew and replaces it (`saved: false`). `createdAt` (RFC 3339, UTC) is when it was written. Deleting the account
   deletes them; a personal export leaves them out (a cache).
 - **Only the sentence is sent** to the provider, with its language, the explanation language and the titles of the

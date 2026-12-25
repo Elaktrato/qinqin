@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { untrack } from 'svelte';
 	// The book reader (#418): the state, data and effects live in BookReader (bookReader.svelte.ts) and its parts;
 	// this view keeps the context reads, the route's props, `$props.id()` and the markup.
 	import { t } from '#lib/i18n/index.ts';
@@ -38,6 +39,11 @@
 		language: () => reader.book?.language ?? '',
 		textLang: () => reader.textLang,
 		workspaceId: () => reader.studyWorkspaceId
+	});
+	// Another book closes an open explanation: it belongs to the book it was asked in.
+	$effect(() => {
+		void id;
+		untrack(() => explainer.close());
 	});
 </script>
 

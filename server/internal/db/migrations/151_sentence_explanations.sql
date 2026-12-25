@@ -1,6 +1,6 @@
 -- Explain this sentence (docs/contracts/explain/): the answer the learner's AI provider wrote for one sentence of the
 -- Reader, saved so asking again costs nothing. One row per user, language of the sentence, explanation language
--- and sentence (trimmed, as the client sent it); answer is the cleaned answer as JSON (translation, words, grammar
+-- and sentence (white space folded to single spaces and trimmed); answer is the cleaned answer as JSON (translation, words, grammar
 -- with the lesson links as written; links to lessons that are no longer installed are dropped when read). provider
 -- and model name what wrote it.
 CREATE TABLE sentence_explanations (
