@@ -4,8 +4,8 @@ The German meanings of French words from [German Wiktionary](https://de.wiktiona
 
 - Licence: CC BY-SA 4.0 (see LICENSE)
 - Credit: German Wiktionary contributors (https://de.wiktionary.org), via kaikki.org's wiktextract extract (https://kaikki.org)
-- German Wiktionary extract: https://kaikki.org/dewiktionary/Französisch/ (3819 bytes, sha256 adf50bce86094bc39c4cc2a797f41607241861dee568610d1dafe88d2ff114a7)
+- German Wiktionary extract: https://kaikki.org/dewiktionary/Französisch/ (4152 bytes, sha256 1158912eced0c1a70d1b0ea74c730f6c0c094da0af91706311a7472d336eaf68)
 - German Wiktionary extract of German entries (their translation tables): https://kaikki.org/dewiktionary/Deutsch/ (1451 bytes, sha256 bc5e5d554420d9eed03c0f0f72266cf7589886bf998c029bf73ec3c68900be26)
-- 11 words with 19 senses, and 2 other spellings with the line naming their headword
+- 12 words with 21 senses, and 2 other spellings with the line naming their headword
 - of these words, 1 with 1 senses from the German word's translations (German Wiktionary's translation tables of German words, read the other way round), for words with no meaning of their own
 - Built by server/tools/romancepacks (docs/wiki/Data-and-licences.md).

@@ -42,17 +42,18 @@ func (lx *lexicon) addGerman(e kEntry) {
 	}
 	if len(cands) == 0 {
 		// German Wiktionary names some parts of speech otherwise (le: Artikel, English article; y: Adverb, English
-		// pronoun; premier: Numerale, English adjective).
+		// pronoun; premier: Numerale, English adjective; million: Substantiv, English numeral).
 		for _, l := range lx.byWord[e.Word] {
 			if slices.Contains(posKin[pos], l.pos) {
 				cands = append(cands, l)
 			}
 		}
 	}
-	// A page of no word class (a phrase, an abbreviation) joins the word's one entry, unless another German page made
+	// A page of no word class (a phrase, an abbreviation, a page tagged phrase: en berne) joins the word's one entry, unless another German page made
 	// it (les: Artikel, then Pronomen); a noun, verb, adjective or adverb page of a word English has only in another
 	// class makes its own entry (enceinte: the adjective "schwanger", English only the noun).
-	if len(cands) == 0 && len(lx.byWord[e.Word]) == 1 && !lx.byWord[e.Word][0].fromGerman && !slices.Contains(wordClasses, pos) {
+	if len(cands) == 0 && len(lx.byWord[e.Word]) == 1 && !lx.byWord[e.Word][0].fromGerman &&
+		(!slices.Contains(wordClasses, pos) || slices.Contains(e.Tags, "phrase")) {
 		cands = lx.byWord[e.Word]
 	}
 	var target *lemma
@@ -181,6 +182,6 @@ var wordClasses = []string{"noun", "verb", "adjective", "adverb"}
 // part of speech.
 var posKin = map[string][]string{
 	"determiner": {"article", "adjective"}, "article": {"determiner"},
-	"adjective": {"determiner", "numeral"}, "numeral": {"adjective", "determiner"},
-	"noun": {"name"}, "name": {"noun"}, "adverb": {"pronoun", "interjection", "preposition"},
+	"adjective": {"determiner", "numeral"}, "numeral": {"adjective", "determiner", "noun"},
+	"noun": {"name", "numeral"}, "name": {"noun"}, "adverb": {"pronoun", "interjection", "preposition"},
 }

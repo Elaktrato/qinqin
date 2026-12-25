@@ -2,33 +2,33 @@
 
 ## Read
 
-- English Wiktionary: https://kaikki.org/dictionary/French/ (85741 bytes, sha256 0dcbdd8b7f2602de5c82d5fbe529ba3db2d516350388e8247052b8e9f1a62297)
-- German Wiktionary: https://kaikki.org/dewiktionary/Französisch/ (3819 bytes, sha256 adf50bce86094bc39c4cc2a797f41607241861dee568610d1dafe88d2ff114a7)
-- English extract: 46 lines (1 unreadable), 1 of other languages, 1 letters, affixes or symbols, 43 French entries read
+- English Wiktionary: https://kaikki.org/dictionary/French/ (85970 bytes, sha256 136437f599b4d70dceee2c41462acb1093ca6f023cb3ca7afbeda4f52696c3d1)
+- German Wiktionary: https://kaikki.org/dewiktionary/Französisch/ (4152 bytes, sha256 1158912eced0c1a70d1b0ea74c730f6c0c094da0af91706311a7472d336eaf68)
+- English extract: 47 lines (1 unreadable), 1 of other languages, 1 letters, affixes or symbols, 44 French entries read
 - first unreadable lines of the English extract: line 45 (): unexpected end of JSON input
-- German extract: 11 lines (0 unreadable), 0 of other languages, 0 letters, affixes or symbols, 11 French entries read
-- form pages (the form index's): 6, of which entries too (pronoun forms, female nouns, comparatives): 1; English pages with meanings: 34
+- German extract: 12 lines (0 unreadable), 0 of other languages, 0 letters, affixes or symbols, 12 French entries read
+- form pages (the form index's): 6, of which entries too (pronoun forms, female nouns, comparatives): 1; English pages with meanings: 35
 - other-spelling pages: 5 (alternative spelling 1, common 2, misspelling 1, post-1990 spelling 1)
 - other spellings linked to a headword: 2; to one the extract lacks (kept as entries with their line): 0; misspellings left out: 1
-- sense labels read: de common 18, en common 103, en regional 12
-- German pages: joined to an entry 9 (by gender among homographs 2, by IPA 0), new entries 2, without a meaning 0
+- sense labels read: de common 20, en common 104, en regional 12
+- German pages: joined to an entry 10 (by gender among homographs 2, by IPA 0), new entries 2, without a meaning 0
 
 ## fr-words
 
-- entries: 39 (common 36, common (a spelling) 2, regional 1); keys over 100 characters left out: 0
-- IPA of France: 37 entries; only a regional pronunciation (none written): 0; none: 0
-- grammar: 37; conjugations: 8 (with their auxiliary: 8)
+- entries: 40 (common 37, common (a spelling) 2, regional 1); keys over 100 characters left out: 0
+- IPA of France: 38 entries; only a regional pronunciation (none written): 0; none: 0
+- grammar: 38; conjugations: 8 (with their auxiliary: 8)
 - tenses with fewer than six persons (kept, the cells empty): 7; regional forms left out of the tables: 0; verb forms with a space left out: 0; later tables read only for the form index: 1; one-word forms with pronouns indexed: 0
 - form tags read (the most common): verb|conditional,plural,third-person 8; verb|conditional,singular,third-person 8; verb|future,indicative,plural,third-person 8; verb|future,indicative,singular,third-person 8; verb|gerund,participle,present 8; verb|historic,indicative,past,plural,third-person 8; verb|historic,indicative,past,singular,third-person 8; verb|imperfect,indicative,plural,third-person 8; verb|imperfect,indicative,singular,third-person 8; verb|imperfect,plural,subjunctive,third-person 8; verb|imperfect,singular,subjunctive,third-person 8; verb|indicative,plural,present,third-person 8; verb|indicative,present,singular,third-person 8; verb|participle,past 8; verb|plural,present,subjunctive,third-person 8; verb|present,singular,subjunctive,third-person 8; verb|conditional,first-person,plural 7; verb|conditional,first-person,singular 7; verb|conditional,plural,second-person 7; verb|conditional,second-person,singular 7; verb|first-person,future,indicative,plural 7; verb|first-person,future,indicative,singular 7; verb|first-person,historic,indicative,past,plural 7; verb|first-person,historic,indicative,past,singular 7; verb|first-person,imperative,plural 7; verb|first-person,imperfect,indicative,plural 7; verb|first-person,imperfect,indicative,singular 7; verb|first-person,imperfect,plural,subjunctive 7; verb|first-person,imperfect,singular,subjunctive 7; verb|first-person,indicative,plural,present 7
 
 ## enwiktionary-fr-en
 
-- words with meanings: 37 (115 senses); other spellings with their line: 2; entries without a meaning: 0
+- words with meanings: 38 (116 senses); other spellings with their line: 2; entries without a meaning: 0
 - senses left out: over 300 characters 0, past 32 0
 
 ## dewiktionary-fr-de
 
-- words with meanings: 11 (19 senses); other spellings with their line: 2; entries without a meaning: 26
+- words with meanings: 12 (21 senses); other spellings with their line: 2; entries without a meaning: 26
 - senses left out: over 300 characters 0, past 32 0
 
 ## enwiktionary-fr-en: the fill from English Wiktionary's English entries' translation tables
