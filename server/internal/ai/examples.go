@@ -7,6 +7,8 @@ import (
 	"strings"
 
 	"github.com/anthropics/anthropic-sdk-go/v2"
+
+	"qinqin/internal/lang"
 )
 
 // AI example sentences on demand (#186): one provider call writes example
@@ -162,7 +164,7 @@ func (Fake) Examples(_ context.Context, c Credentials, r ExamplesRequest) (Examp
 	w := r.Word
 	type s = ExampleSentence
 	var out []ExampleSentence
-	switch primary, _, _ := strings.Cut(r.Language, "-"); primary {
+	switch lang.Primary(r.Language) {
 	case "zh":
 		out = []ExampleSentence{
 			s{"我喜欢" + w + "。", "wǒ xǐhuan …", "I like it (fake 1)."},

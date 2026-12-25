@@ -7,6 +7,8 @@ import (
 	"strings"
 
 	"github.com/anthropics/anthropic-sdk-go/v2"
+
+	"qinqin/internal/lang"
 )
 
 // The conversation partner (#185): one provider call per turn answers the
@@ -194,7 +196,7 @@ func (f Fake) Converse(ctx context.Context, c Credentials, r ConverseRequest) (C
 		anns = rev.Annotations
 	}
 	reply := "¡Hola! ¿Qué tal tu día?"
-	switch primary, _, _ := strings.Cut(r.Language, "-"); primary {
+	switch lang.Primary(r.Language) {
 	case "zh":
 		reply = "你好！你今天去学校了吗？"
 	case "ja":

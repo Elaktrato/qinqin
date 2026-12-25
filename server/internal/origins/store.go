@@ -9,9 +9,9 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
-	"strings"
 
 	"qinqin/internal/dbx"
+	"qinqin/internal/lang"
 	"qinqin/internal/pack"
 )
 
@@ -86,7 +86,7 @@ func Import(ctx context.Context, sqlDB *sql.DB, p pack.Pack) (Result, error) {
 		return Result{}, fmt.Errorf("import origins pack %s: %w", m.ID, err)
 	}
 	defer tx.Rollback()
-	language, _, _ := strings.Cut(strings.ToLower(m.Language), "-")
+	language := lang.Primary(m.Language)
 	_, changed, err := pack.UpsertRegistry(ctx, tx, pack.Registry{Table: "origin_packs", PackID: m.ID, Stamp: pack.Now(),
 		Columns: pack.ManifestColumns(m, pack.Column{Name: "language", Value: language}, pack.Column{Name: "content_hash", Value: hash})})
 	if err != nil {
@@ -179,7 +179,7 @@ func Lookup(ctx context.Context, sqlDB *sql.DB, language string, chars []string)
 	for _, p := range packs {
 		byID[p.PackID] = p
 	}
-	primary, _, _ := strings.Cut(strings.ToLower(language), "-")
+	primary := lang.Primary(language)
 	args := make([]any, 0, len(chars)+1)
 	for _, c := range chars {
 		args = append(args, c)
@@ -218,7 +218,7 @@ var sections = map[string]string{"zh": "Chinese", "ja": "Japanese", "ko": "Korea
 // (docs/contracts/origins/, contract 74): Chinese for zh, Japanese for ja,
 // Korean for ko, Vietnamese for vi, else Translingual.
 func Section(language string) string {
-	primary, _, _ := strings.Cut(strings.ToLower(language), "-")
+	primary := lang.Primary(language)
 	if s, ok := sections[primary]; ok {
 		return s
 	}

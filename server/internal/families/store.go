@@ -15,6 +15,7 @@ import (
 	"strings"
 
 	"qinqin/internal/dbx"
+	"qinqin/internal/lang"
 	"qinqin/internal/pack"
 )
 
@@ -105,7 +106,7 @@ func Import(ctx context.Context, sqlDB *sql.DB, p pack.Pack) (Result, error) {
 		return Result{}, fmt.Errorf("import family pack %s: %w", m.ID, err)
 	}
 	defer tx.Rollback()
-	language, _, _ := strings.Cut(strings.ToLower(m.Language), "-")
+	language := lang.Primary(m.Language)
 	_, changed, err := pack.UpsertRegistry(ctx, tx, pack.Registry{Table: "family_packs", PackID: m.ID, Stamp: pack.Now(),
 		Columns: pack.ManifestColumns(m, pack.Column{Name: "language", Value: language}, pack.Column{Name: "content_hash", Value: hash})})
 	if err != nil {
@@ -210,7 +211,7 @@ func Lookup(ctx context.Context, sqlDB *sql.DB, language, word string) ([]Family
 	if word == "" {
 		return out, nil
 	}
-	language, _, _ = strings.Cut(strings.ToLower(language), "-")
+	language = lang.Primary(language)
 	all, err := List(ctx, sqlDB)
 	if err != nil {
 		return nil, err

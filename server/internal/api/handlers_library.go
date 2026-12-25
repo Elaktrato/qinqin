@@ -72,8 +72,7 @@ func epubLanguage(tag string) string {
 	if !ok {
 		return ""
 	}
-	primary, _, _ := strings.Cut(code, "-")
-	return primary
+	return lang.Primary(code)
 }
 
 // handleUploadBook serves POST /api/library/upload: the multipart

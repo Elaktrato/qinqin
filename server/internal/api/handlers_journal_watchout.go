@@ -4,10 +4,10 @@ import (
 	"errors"
 	"net/http"
 	"slices"
-	"strings"
 
 	"qinqin/internal/grammar"
 	"qinqin/internal/journal"
+	"qinqin/internal/lang"
 	"qinqin/internal/workspaces"
 )
 
@@ -46,7 +46,7 @@ func (s *studyAPI) handleJournalWatchOut(w http.ResponseWriter, r *http.Request)
 		writeInternal(w, r, err)
 		return
 	}
-	if primarySubtag(language) != primarySubtag(view.Pack.Language) {
+	if lang.Primary(language) != lang.Primary(view.Pack.Language) {
 		writeJSON(w, http.StatusOK, answer)
 		return
 	}
@@ -73,10 +73,4 @@ func (s *studyAPI) handleJournalWatchOut(w http.ResponseWriter, r *http.Request)
 		}
 	}
 	writeJSON(w, http.StatusOK, answer)
-}
-
-// primarySubtag is a language code's first subtag, lower case (zh-Hant: zh).
-func primarySubtag(code string) string {
-	p, _, _ := strings.Cut(strings.ToLower(strings.TrimSpace(code)), "-")
-	return p
 }

@@ -4,6 +4,8 @@ import (
 	"strings"
 
 	"golang.org/x/text/unicode/norm"
+
+	"qinqin/internal/lang"
 )
 
 // HasUnits reports whether text has at least one unit to compare (a
@@ -15,7 +17,7 @@ func HasUnits(text string) bool { return len(units(text)) > 0 }
 // text written only in Han; for Japanese, kana. A reading that does not
 // fit would make Compare fall back to the written form.
 func ReadingFits(language, text, reading string) bool {
-	switch baseLanguage(language) {
+	switch lang.Primary(language) {
 	case "zh":
 		_, ok := zhUnits(units(text), reading)
 		return ok
@@ -26,10 +28,6 @@ func ReadingFits(language, text, reading string) bool {
 	return false
 }
 
-func baseLanguage(language string) string {
-	return strings.ToLower(strings.SplitN(language, "-", 2)[0])
-}
-
 // SpellNumbers writes the digit runs of heard as Han numerals (25 → 二十五)
 // for Chinese and Japanese, so a recogniser that writes numbers as digits
 // still matches a target written in Han. heard is left as it is when target
@@ -37,8 +35,8 @@ func baseLanguage(language string) string {
 // more than four digits or with a leading zero (a code, a year said digit
 // by digit: no one way to say it).
 func SpellNumbers(language, target, heard string) string {
-	lang := baseLanguage(language)
-	if lang != "zh" && lang != "ja" || strings.IndexFunc(norm.NFKC.String(target), isDigit) >= 0 {
+	base := lang.Primary(language)
+	if base != "zh" && base != "ja" || strings.IndexFunc(norm.NFKC.String(target), isDigit) >= 0 {
 		return heard
 	}
 	heard = norm.NFKC.String(heard)
@@ -46,7 +44,7 @@ func SpellNumbers(language, target, heard string) string {
 	// target says it so, a leading 2 is written 两 (2个 → 两个, 2000 → 两千).
 	liang := ""
 	for _, form := range []string{"两", "兩"} {
-		if lang == "zh" && strings.Contains(target, form) {
+		if base == "zh" && strings.Contains(target, form) {
 			liang = form
 		}
 	}
@@ -62,7 +60,7 @@ func SpellNumbers(language, target, heard string) string {
 			i += len(string(r))
 			continue
 		}
-		b.WriteString(spellRun(lang, heard[i:j], liang))
+		b.WriteString(spellRun(base, heard[i:j], liang))
 		i = j
 	}
 	return b.String()
@@ -75,9 +73,9 @@ var hanDigits = []string{"零", "一", "二", "三", "四", "五", "六", "七",
 // spellRun is one digit run as Han numerals, or the run itself when it is
 // longer than four digits or has a leading zero; liang, when set, is how a
 // leading 2 is written.
-func spellRun(lang, run, liang string) string {
+func spellRun(base, run, liang string) string {
 	if run == "0" {
-		if lang == "zh" {
+		if base == "zh" {
 			return "零"
 		}
 		return run
@@ -94,14 +92,14 @@ func spellRun(lang, run, liang string) string {
 			zero = true
 			continue
 		}
-		if zero && lang == "zh" {
+		if zero && base == "zh" {
 			b.WriteString("零") // 一百零一
 		}
 		zero = false
 		place := places[k]
 		// No 一 before 十 at the start (十五), and none before 十, 百 or 千
 		// anywhere in Japanese (千百十).
-		bare := d == 1 && place != "" && (lang == "ja" || k == 0 && place == "十")
+		bare := d == 1 && place != "" && (base == "ja" || k == 0 && place == "十")
 		switch {
 		case bare:
 		case liang != "" && k == 0 && d == 2 && place != "十":
