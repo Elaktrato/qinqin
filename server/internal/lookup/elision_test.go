@@ -232,14 +232,21 @@ const enWords = `{"entries": [
  {"written": "did", "kind": "word", "glosses": ["past of do"]},
  {"written": "don", "kind": "word", "glosses": ["to put on"]},
  {"written": "t", "kind": "word", "glosses": ["the letter t"]},
- {"written": "students", "kind": "word", "glosses": ["more than one student"]}
+ {"written": "students", "kind": "word", "glosses": ["more than one student"]},
+ {"written": "ai", "kind": "word", "glosses": ["a sloth"]},
+ {"written": "rock", "kind": "word", "glosses": ["a stone"]},
+ {"written": "roll", "kind": "word", "glosses": ["to turn over"]},
+ {"written": "well", "kind": "word", "glosses": ["in a good way"]},
+ {"written": "known", "kind": "word", "glosses": ["past participle of know"]}
 ]}`
 
 // TestContractionParts: English cuts a contraction before its apostrophe, the
 // apostrophe kept with the clitic (it + 's, we + 'll), n't before its n (did,
 // and no part for n't, which en-words lacks); a contraction en-words has whole
 // stays one (don't, never don + t), and a closing apostrophe is dropped
-// (students'). A lookup at the apostrophe of it's answers 's.
+// (students'); n't comes off a verb only (no ai of ain't), a piece after an
+// apostrophe that is no clitic is read without it (roll of rock'n'roll), and
+// a hyphen cuts nothing. A lookup at the apostrophe of it's answers 's.
 func TestContractionParts(t *testing.T) {
 	sqlDB := dbtest.Open(t)
 	importPack(t, sqlDB, pack.Manifest{
@@ -262,6 +269,12 @@ func TestContractionParts(t *testing.T) {
 		{"We’ll", []part{{0, 2, "we"}, {2, 5, "'ll"}}},
 		{"didn't", []part{{0, 3, "did"}}},
 		{"students'", []part{{0, 8, "students"}}},
+		// n't comes off a verb only: ain't is no ai + n't
+		{"ain't", nil},
+		// a piece after an apostrophe that is no clitic is read without it
+		{"rock'n'roll", []part{{0, 4, "rock"}, {7, 11, "roll"}}},
+		// English cuts at no hyphen
+		{"well-known", nil},
 	} {
 		runes := []rune(c.text)
 		start, end := lookup.WordSpan("en", runes, 0)

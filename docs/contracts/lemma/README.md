@@ -245,8 +245,10 @@ vowel with an apostrophe joined to the next word (*l'uomo*, *dell'acqua*, *c'è*
   a run of several pieces (*aujourd'hui* of *qu'aujourd'hui*) is read when the lookup asks for it.
 - **English contractions** (`elision` on the English profile too): English cuts the other way. The pieces start at
   each apostrophe between two letters, the apostrophe kept with the piece after it, as en-words writes the clitics
-  (*it* | *'s*, *we* | *'ll*, *they* | *'ve*), and *n't* is cut before its *n* (*did* | *n't*; en-words has no *n't*,
-  so *didn't* gives *did* alone). A contraction en-words has whole is found whole first (*don't*, *can't*,
+  (*it* | *'s*, *we* | *'ll*, *they* | *'ve*), and *n't* is cut before its *n* when a verb that takes it is left
+  (*did* | *n't*; en-words has no *n't*, so *didn't* gives *did* alone; *ain't* and *shan't* are not cut). A piece
+  after an apostrophe that is no clitic is also read without it (*roll* of *rock'n'roll*, *Brien* of *O'Brien*).
+  English cuts at no hyphen: a hyphenated word no entry has stays unmatched, as before. A contraction en-words has whole is found whole first (*don't*, *can't*,
   *o'clock*), and a closing apostrophe is dropped as above (*students'*). A lookup at such an apostrophe answers the
   piece it starts (*'s*), so the web sends the offset of the apostrophe itself; at a closing apostrophe it answers
   the piece it ends.

@@ -222,7 +222,7 @@ func (s Service) Parts(ctx context.Context, l Lang, runes []rune, start, end int
 	}
 	// A word with an apostrophe or a hyphen of a language with elision
 	// (l'uomo, po', dit-il): its pieces.
-	if lang.ProfileOf(l.Code).Elision && strings.ContainsFunc(word, func(r rune) bool { return apostrophe(r) || joiner(r) }) {
+	if lang.ProfileOf(l.Code).Elision && strings.ContainsFunc(word, func(r rune) bool { return apostrophe(r) || joiner(r) && !contracts(l.Code) }) {
 		return s.elidedParts(ctx, l, runes, start, end, kinds)
 	}
 	// A language whose profile reads no compounds (Portuguese, #735) keeps
@@ -285,8 +285,10 @@ const maxElidedPieces = 6
 // English (contractions) cuts the other way: before an apostrophe between two
 // letters, the apostrophe kept with the piece after it, as en-words writes
 // the clitics ('s, 'll, 've, 'm of it's, we'll, they've, I'm), and n't before
-// its n (did | n't of didn't). A contraction en-words has whole (don't,
-// can't, o'clock) is found whole before the pieces are read.
+// its n when a verb that takes it is left (did | n't of didn't; ain't and
+// shan't are not cut, ntStems). A contraction en-words has whole (don't,
+// can't, o'clock) is found whole before the pieces are read. English cuts at
+// no hyphen: a hyphenated word no entry has stays unmatched, as before.
 func pieceBounds(runes []rune, start, end int, contractions bool) (starts, ends []int) {
 	starts = []int{start}
 	for i := start + 1; i < end; i++ {
@@ -294,13 +296,18 @@ func pieceBounds(runes []rune, start, end int, contractions bool) (starts, ends 
 		case contractions && apostrophe(runes[i]) && wordRune(runes[i-1]) && i+1 < end && wordRune(runes[i+1]):
 			cut := i
 			if (runes[i+1] == 't' || runes[i+1] == 'T') && (i+2 == end || !wordRune(runes[i+2])) &&
-				(runes[i-1] == 'n' || runes[i-1] == 'N') && i-1 > starts[len(starts)-1] {
+				(runes[i-1] == 'n' || runes[i-1] == 'N') {
+				// n't goes off a verb that takes it (did of didn't); ain't, shan't, can't and won't, whose
+				// stem is no word, are read whole or not at all (no ai, sha, ca or wo)
+				if !ntStems[strings.ToLower(string(runes[starts[len(starts)-1]:i-1]))] {
+					continue
+				}
 				cut = i - 1
 			}
 			ends, starts = append(ends, cut), append(starts, cut)
 		case !contractions && apostrophe(runes[i-1]) && wordRune(runes[i]):
 			ends, starts = append(ends, i), append(starts, i)
-		case joiner(runes[i]) && wordRune(runes[i-1]) && i+1 < end && wordRune(runes[i+1]):
+		case !contractions && joiner(runes[i]) && wordRune(runes[i-1]) && i+1 < end && wordRune(runes[i+1]):
 			ends, starts = append(ends, i), append(starts, i+1)
 		}
 	}
@@ -361,6 +368,18 @@ func (s Service) elidedParts(ctx context.Context, l Lang, runes []rune, start, e
 					i, found = j+1, true
 					break
 				}
+				// An English piece after an apostrophe that is no clitic (roll of rock'n'roll, am of ma'am,
+				// Brien of O'Brien) is also read without it.
+				if contracts(l.Code) && i == j && apostrophe(runes[from]) && e-from > 1 {
+					if got, err = s.LookupIn(ctx, l, string(runes[from+1:e]), 0, kinds); err != nil {
+						return nil, err
+					}
+					if whole := ofLength(got, e-from-1); len(whole) > 0 {
+						parts = append(parts, Part{Start: from + 1, End: e, Results: shifted(whole, from+1)})
+						i, found = j+1, true
+						break
+					}
+				}
 			}
 		}
 		if !found {
@@ -409,6 +428,11 @@ func PieceOffset(code string, runes []rune, offset int) int {
 	}
 	return offset
 }
+
+// ntStems are the English verbs n't is cut off (didn't: did | n't, pieceBounds).
+var ntStems = map[string]bool{"do": true, "does": true, "did": true, "is": true, "are": true, "was": true, "were": true,
+	"has": true, "have": true, "had": true, "could": true, "would": true, "should": true, "must": true, "need": true,
+	"might": true, "dare": true, "ought": true, "may": true}
 
 // contracts reports whether the language writes contractions whose clitic
 // starts at the apostrophe (English it's, we'll, didn't), the other way round
