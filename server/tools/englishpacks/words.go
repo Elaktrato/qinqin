@@ -788,4 +788,3 @@ func dictionary(lx *lexicon) []dictLine {
 	}
 	return out
 }
-
