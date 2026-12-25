@@ -420,7 +420,8 @@ The same three drills for an Italian workspace (standard Italian), built from th
 - **Noun gender** shows a noun you study and two buttons with the articles it would take: **il** or **la**, **lo** or
   **la** before s + consonant, z, gn and the like (lo studente), and **un** or **un'** where both definite articles
   would be l' (acqua). After the answer the noun is shown with its article (l'acqua, lo studente). Loanwords that
-  begin with h, w, y, k, j or x and nouns beginning with ps, pn or gn are not asked, as their article varies; nor are
+  begin with h, w, y, k, j or x, nouns beginning with ps, pn or gn and abbreviations (SMS, said l'SMS) are not
+  asked, as their article varies; nor are
   nouns used only in the plural (soldi), nouns whose gender changes the meaning (il fine, la fine), person nouns used
   for both sexes (il or la medico), months and words the dictionary also lists as nouns (lunga).
 - **Plurals** shows a noun you study whose plural is not just -o to -i, -a to -e or -e to -i, with its article

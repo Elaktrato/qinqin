@@ -41,7 +41,8 @@ Four reviews: the gender sample in two halves, the plural sample and the verb sa
   carter, martin, percento, dubito, frattempo), month and holiday names (agosto, aprile, ottobre, Pasqua), the article
   una, est and ovest, and archaic or vulgar senses.
   Loanwords beginning with h, w, y, k, j or x and nouns beginning with ps, pn or gn are left out by the code
-  (`italianArticleUnsure`): usage of their article varies (lo/il pneumatico, un hotel).
+  (`italianArticleUnsure`): usage of their article varies (lo/il pneumatico, un hotel); so are abbreviations and
+  initialisms (SMS is l'SMS, by its letter names; code review round 3).
 - **Plurals**: the drill asks a noun whose plural is not just -o → -i, -a → -e or -e → -i: -co/-go (amici, laghi),
   -ca/-ga (amiche), -cia/-gia (camicie, spiagge), -io (zii, studi), masculine -a (problemi), irregular plurals
   (uomini, uova, with le), and nouns that do not change (città, film), which the dictionary lists without a plural.

@@ -171,8 +171,8 @@ s + consonant, z, gn, ps, pn, x, y and i + vowel) or l' (before a vowel or h + v
 elided article is joined to the noun without a space (l'amico).
 
 - **`genders`** (Italian): the choices are the two definite articles the noun would take (il and la, lo and la), or
-  un and un' where both would be l' (acqua). A noun beginning with h, w, y, k, j, x, ps, pn or gn is never asked (its
-  article varies). The meaning shown in the three Italian drills is the first gloss whose leading labels say neither
+  un and un' where both would be l' (acqua). A noun beginning with h, w, y, k, j, x, ps, pn or gn, or not written
+  in letters only, or with two capitals (SMS, read by its letter names: l'SMS) is never asked (its article varies). The meaning shown in the three Italian drills is the first gloss whose leading labels say neither
   archaic, obsolete nor dated, or the first gloss when every one does.
 - **`plurals`** (Italian): a noun with gender `m` or `f`, not `plural-only`, written in letters only, exactly one
   plural (or none, for a noun ending in an accented vowel or a consonant, which is its own plural: città, film), whose
@@ -186,7 +186,7 @@ elided article is joined to the noun without a space (l'amico).
   rule's forms (uomini, uova): the regular plural and the singular. Never the entry's plural, feminine or feminine
   plural as a wrong choice (the singular may be one), at most four and at least three. The plural's article follows
   the plural's first sound, feminine for a masculine noun in -o whose plural ends in -a (l'uovo, le uova; il
-  capolinea keeps i capilinea). A noun whose article varies (h, w, y, k, j, x, ps, pn, gn) is not asked here either.
+  capolinea keeps i capilinea). A noun whose article varies (h, w, y, k, j, x, ps, pn, gn, two capitals) is not asked here either.
   Uncountable nouns, which the dictionary also lists without a plural, are left out only by the skip list, which is
   made by hand and not complete.
 - **`verb-forms`** (Italian): as Spanish, with the six persons; a verb whose infinitive does not end in -re (a

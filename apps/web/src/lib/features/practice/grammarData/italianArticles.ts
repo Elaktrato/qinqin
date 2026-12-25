@@ -22,10 +22,13 @@ function onset(word: string): 'vowel' | 'lo' | 'other' {
 /**
  * italianArticleUnsure: a noun whose article the first-sound rule does not settle (teachers' round 1): loanwords that
  * begin with h, w, y, k, j or x (l'hotel or lo hotel, il or lo whisky) and nouns that begin with ps, pn or gn, which
- * speech often gives il (il pneumatico). The drills leave them out.
+ * speech often gives il (il pneumatico); and a word that is not letters only or has two capitals, an abbreviation or
+ * initialism read by its letter names or in full (l'SMS, not lo SMS). The drills leave them out.
  */
 export function italianArticleUnsure(word: string): boolean {
-	return /^(?:[hwykjx]|ps|pn|gn)/u.test(word.normalize('NFC').toLowerCase());
+	const w = word.normalize('NFC');
+	if (!/^\p{L}+$/u.test(w) || /\p{Lu}.*\p{Lu}/u.test(w)) return true;
+	return /^(?:[hwykjx]|ps|pn|gn)/u.test(w.toLowerCase());
 }
 
 /** italianDefinite: the definite article of a noun of this gender (il, lo, l', la; i, gli, le). */
