@@ -80,7 +80,7 @@
 			return {
 				key: String(i),
 				value,
-				tip: t('stats.year.weekdays.tip', { day: name, value: metricText(shown, value) }),
+				tip: t('stats.year.weekdays.tip', { day: name, value: metricText(shown, value, true) }),
 				axis: formatWeekday(addDays(monday, i), 'short')
 			};
 		})
@@ -89,7 +89,7 @@
 		weekdays[strongest] > 0
 			? t('stats.year.weekdays.caption', {
 					day: formatWeekday(addDays(monday, strongest), 'long'),
-					value: metricText(shown, weekdays[strongest])
+					value: metricText(shown, weekdays[strongest], true)
 				})
 			: t('stats.year.chart.none')
 	);

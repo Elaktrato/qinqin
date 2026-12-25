@@ -32,9 +32,9 @@ export function grainName(grain: YearGrain): string {
 	}
 }
 
-/** metricText: a value of a measure in words ("1 h 05 min", "41 reviews"). */
-export function metricText(metric: YearMetric, value: number): string {
-	const count = Math.round(value);
+/** metricText: a value of a measure in words ("1 h 05 min", "41 reviews"); an average keeps one decimal ("0.3 reviews"). */
+export function metricText(metric: YearMetric, value: number, average = false): string {
+	const count = average ? Math.round(value * 10) / 10 : Math.round(value);
 	switch (metric) {
 		case 'time':
 		case 'reading':
@@ -91,8 +91,9 @@ export function hourName(hour: number): string {
 	return formatTime(`2000-01-01T${String(hour).padStart(2, '0')}:00:00Z`, { hour: 'numeric', timeZone: 'UTC' });
 }
 
-/** tickStep: the unit a measure's chart scale rounds to (a minute or an hour for time, 1 for counts). */
+/** tickStep: the unit a measure's chart scale rounds to (a minute or an hour for time, 1 for counts). Above 50 min
+ * the scale rounds to hours: minutes would round 51 to 59 min up to 100 min, a top written as 1.7 h. */
 export function tickStep(metric: YearMetric, max: number): number {
 	if (metric !== 'time' && metric !== 'reading') return 1;
-	return max >= 3600 ? 3600 : 60;
+	return max > 3000 ? 3600 : 60;
 }

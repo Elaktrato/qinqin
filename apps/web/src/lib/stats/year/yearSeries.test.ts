@@ -4,6 +4,7 @@ import { yearReview, type YearReview } from './yearReview';
 import { autoGrain, metricsOf, metricValue, spanStart, yearBuckets, yearCalendar } from './yearSeries';
 import { dayPart, recallByMonth } from './yearHabits';
 import { yearHref, yearParam } from './loadYear';
+import { metricText, tickStep } from './yearText';
 
 const day = studyDay([]);
 
@@ -109,5 +110,18 @@ describe('the year in the URL', () => {
 		expect(yearParam('20x5', '2026-12-25')).toBe(2026);
 		expect(yearHref(2026, '2026-12-25')).toBe('/stats/year');
 		expect(yearHref(2025, '2026-12-25')).toBe('/stats/year?year=2025');
+	});
+});
+
+describe('yearText', () => {
+	it('rounds a time scale to hours above 50 minutes, so its top is never an odd number of hours', () => {
+		expect(tickStep('time', 3000)).toBe(60);
+		expect(tickStep('time', 3540)).toBe(3600);
+		expect(tickStep('reviews', 3540)).toBe(1);
+	});
+
+	it('keeps one decimal of an average count, so a small average does not read 0', () => {
+		expect(metricText('reviews', 1 / 3, true)).toBe('0.3 reviews');
+		expect(metricText('reviews', 1 / 3)).toBe('0 reviews');
 	});
 });
