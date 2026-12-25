@@ -70,7 +70,7 @@ func runLevels(args []string, out io.Writer) error {
 	fs := flag.NewFlagSet("levels", flag.ContinueOnError)
 	fs.SetOutput(out)
 	var c levelsConfig
-	fs.StringVar(&c.language, "language", "pt", "the language: pt (European Portuguese) es (the Spanish of Spain, #207) or it (standard Italian)")
+	fs.StringVar(&c.language, "language", "pt", "the language: pt (European Portuguese) es (the Spanish of Spain, #207), it (standard Italian) or fr (the French of France)")
 	fs.StringVar(&c.words, "words", "", "the words pack (pt-words, es-words: a directory with dictionary.json)")
 	fs.StringVar(&c.frequency, "frequency", "", "the frequency pack (pt-frequency, es-frequency: a directory with manifest.json and freq.csv), as this tool writes it")
 	fs.StringVar(&c.glosses, "glosses", "", "the English meanings pack (a directory with glosses.json): the fill passes over rude words; optional")

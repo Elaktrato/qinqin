@@ -1,0 +1,10 @@
+{
+  "id": "fr-words",
+  "name": "French words (test)",
+  "version": "fixture",
+  "type": "dictionary",
+  "language": "fr",
+  "license": "CC0 1.0",
+  "attribution": "qinqin test fixtures",
+  "format": "json"
+}

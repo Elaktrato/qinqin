@@ -67,6 +67,9 @@ type Rules struct {
 	// l'). Another Romance language of server/tools/romancepacks adds its
 	// own section and command the same way (italian.go: romanceLicence and the other shared texts).
 	Italian *FiledRules `json:"italian,omitempty"`
+	// French are the rules of the French packs, built by the french command
+	// (french.go) the same way as the Italian ones.
+	French *FiledRules `json:"french,omitempty"`
 
 	sum string // SHA-256 of the file, recorded in ATTRIBUTION.md
 }
@@ -132,6 +135,25 @@ type FiledRules struct {
 	// "volume"; настоящее: the adjective настоящий, not the noun "the
 	// present"; #842). A word with one reading is filed as before.
 	PreferLemmas map[string]string `json:"preferLemmas,omitempty"`
+	// StandardFirst: a form of several words is never filed under a regional
+	// word or another spelling of a word (attr variety or spelling) when a
+	// standard word has it too (French: a is avoir's, not the regional
+	// pronoun a; connais is connaître's, not connaitre's).
+	StandardFirst bool `json:"standardFirst,omitempty"`
+	// RareLemmas maps a rare lemma to the common one whose forms it shares:
+	// a form of both is the common one's (French saurer → savoir: saura,
+	// saurais; verrer → voir).
+	RareLemmas map[string]string `json:"rareLemmas,omitempty"`
+	// VerbHeadwordFirst: a form that is a verb's own headword (an infinitive:
+	// dire, voir) is the verb's, not a noun or adverb written alike, unless
+	// preferReadings names another part of speech for it.
+	VerbHeadwordFirst bool `json:"verbHeadwordFirst,omitempty"`
+	// CommonShare: a word that starts a sentence and is written with a
+	// capital in at most this share of its sightings inside sentences (seen
+	// nameMinCount times) is the common word, not a name written alike
+	// (French Cette, the determiner, not the town); 0 leaves such a word to
+	// the name rows.
+	CommonShare float64 `json:"commonShare,omitempty"`
 	// PreferReadings: a word written so (lower case) that still has several
 	// readings is filed under the one of the part of speech named, when it
 	// has one (Spanish más: the adverb, not the conjunction of mathematics;
@@ -202,6 +224,14 @@ func (r *FiledRules) check(name string) error {
 		return fmt.Errorf("%s: reviewWords must be at least 1", name)
 	case len(r.Packs) == 0:
 		return fmt.Errorf("%s: no packs", name)
+	}
+	if r.CommonShare < 0 || r.CommonShare >= r.NameShare {
+		return fmt.Errorf("%s: commonShare must be at least 0 and below nameShare", name)
+	}
+	for rare, common := range r.RareLemmas {
+		if rare == "" || common == "" || rare == common {
+			return fmt.Errorf("%s: rareLemmas %q: %q: need two different lemmas", name, rare, common)
+		}
 	}
 	for w, lemma := range r.PreferLemmas {
 		if w == "" || lemma == "" || w != strings.ToLower(w) || w == lemma {
@@ -592,6 +622,17 @@ func (r Rules) check() error {
 		}
 		if r.Italian.Variety != nil || r.Italian.Context != nil || len(r.Italian.HeldWords) > 0 {
 			return fmt.Errorf("italian: the variety filter, the context rules and heldWords are Portuguese and Spanish only")
+		}
+	}
+	if r.French != nil {
+		if err := r.French.check("french"); err != nil {
+			return err
+		}
+		if r.French.Tatoeba != "fra" {
+			return fmt.Errorf("french: tatoeba must be fra")
+		}
+		if r.French.Variety != nil || r.French.Context != nil || len(r.French.HeldWords) > 0 {
+			return fmt.Errorf("french: the variety filter, the context rules and heldWords are Portuguese and Spanish only")
 		}
 	}
 	for _, code := range sortedKeys(r.Languages) {

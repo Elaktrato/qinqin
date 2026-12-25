@@ -22,3 +22,5 @@ hand-written samples.
   keys, not copied from the Basic Korean Dictionary). The test leads the words with the shipped
   `plugins/data/ko-lemma` rules.
 - `spanish/`: the hand-made files of the Spanish packs (#207); its own README says what is there.
+- `italian/` and `french/`: the files of the Italian and French packs; their own READMEs say what is there and under
+  which licence.

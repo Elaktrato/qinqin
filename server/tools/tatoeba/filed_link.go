@@ -52,6 +52,7 @@ type wordIndex struct {
 	nominal   map[string]nominal     // written + "\t" + pos → a noun's or adjective's gender and number (Portuguese)
 	packs     []string               // "<id> <version>" of each words pack
 	language  string
+	joined    map[string]bool // keys of the forms written with a hyphen or an apostrophe (French: joinPieces)
 }
 
 // loadWords reads the dictionary.json of each words pack (ru-words, and
@@ -218,6 +219,16 @@ type wordToken struct {
 	// rules lead it to (chama-se: chama; dar-lhe-ei: darei), set by the
 	// build of a language with clitic rules.
 	verbForms []string
+	// verbFirst: the first piece of a French word joined by hyphens to a
+	// pronoun after it (laisse-moi: laisse), a verb when it can be one
+	// (joinPieces).
+	verbFirst bool
+	// pronounPiece: a pronoun after that verb (laisse-moi: moi; dis-le: le,
+	// not the article), a pronoun when it can be one.
+	pronounPiece bool
+	// imperative: that verb before an object pronoun (suis-moi, vis-la), an
+	// imperative: rows tagged impr when it has any (suivre's suis, not être's).
+	imperative bool
 }
 
 // splitWords splits a sentence into its words: runs of letters and
@@ -305,6 +316,14 @@ func (n *nameCounts) isName(t wordToken, share float64, minCount int) bool {
 	return all >= minCount && float64(n.capital[t.key]) >= share*float64(all)
 }
 
+// common reports a word written with a capital in at most share of its
+// sightings inside sentences, seen at least minCount times; never when share
+// is 0 (commonShare unset).
+func (n *nameCounts) common(t wordToken, share float64, minCount int) bool {
+	all := n.all[t.key]
+	return share > 0 && all >= minCount && float64(n.capital[t.key]) <= share*float64(all)
+}
+
 // linkKind is what the filing found for one word of a sentence.
 type linkKind int
 
@@ -369,8 +388,12 @@ func (l *wordLinker) linkRows(t wordToken) ([]formRow, linkKind) {
 		if rows = slices.DeleteFunc(slices.Clone(rows), func(r formRow) bool { return !proper(r) || abbreviation(r) }); len(rows) == 0 {
 			return nil, linkName
 		}
-	} else if common := slices.DeleteFunc(slices.Clone(rows), proper); !t.capital && len(common) > 0 {
-		rows = common // вера written small is the word, not the name Вера
+	} else if common := slices.DeleteFunc(slices.Clone(rows), proper); len(common) > 0 &&
+		(!t.capital || t.start && l.names.common(t, l.rules.CommonShare, l.rules.NameMinCount)) {
+		// вера written small is the word, not the name Вера; so is a word
+		// that starts a sentence and is nearly always written small inside
+		// sentences (commonShare: French Cette, not the town Cette).
+		rows = common
 	}
 	if !allCaps(t.text) {
 		// Ti, Se, So at the start of a sentence are ti, se, so, never the
@@ -421,6 +444,11 @@ type pair struct{ lemma, pos string }
 func (l *wordLinker) link(toks []wordToken, i int) (entryWord, linkKind, []string) {
 	t := toks[i]
 	rows, how := l.linkRows(t)
+	if t.imperative {
+		if impr := slices.DeleteFunc(slices.Clone(rows), func(r formRow) bool { return !slices.Contains(strings.Split(r.tags, ","), "impr") }); len(impr) > 0 {
+			rows = impr
+		}
+	}
 	if how != linkFiled {
 		return entryWord{}, how, nil
 	}
@@ -435,6 +463,27 @@ func (l *wordLinker) link(toks []wordToken, i int) (entryWord, linkKind, []strin
 		return pairs
 	}
 	pairs := pairsOf(rows)
+	if len(l.rules.RareLemmas) > 0 && len(pairs) > 1 {
+		// A rare verb whose forms a common one shares (saurer: saura, saurais)
+		// never takes them from it.
+		pairs = slices.DeleteFunc(pairs, func(p pair) bool {
+			common, rare := l.rules.RareLemmas[p.lemma]
+			return rare && slices.ContainsFunc(pairs, func(q pair) bool { return q.lemma == common })
+		})
+	}
+	if toks[i].verbFirst && slices.ContainsFunc(pairs, func(p pair) bool { return p.pos == "verb" }) {
+		pairs = slices.DeleteFunc(pairs, func(p pair) bool { return p.pos != "verb" })
+	}
+	if toks[i].pronounPiece && slices.ContainsFunc(pairs, func(p pair) bool { return p.pos == "pronoun" }) {
+		pairs = slices.DeleteFunc(pairs, func(p pair) bool { return p.pos != "pronoun" })
+	}
+	if l.rules.StandardFirst && len(pairs) > 1 {
+		// A regional word or another spelling (French a, the regional elle;
+		// connaitre beside connaître) never takes a form a standard word has.
+		if std := slices.DeleteFunc(slices.Clone(pairs), l.secondary); len(std) > 0 {
+			pairs = std
+		}
+	}
 	ambiguous := func() (entryWord, linkKind, []string) {
 		var lemmas []string
 		for _, p := range pairs {
@@ -503,8 +552,16 @@ func (l *wordLinker) link(toks []wordToken, i int) (entryWord, linkKind, []strin
 	if len(pairs) > 1 && l.table != nil {
 		pairs = l.rankFirst(rows, pairs)
 	} else {
+		named := false
 		if len(pairs) > 1 {
-			pairs, _ = preferred(pairs)
+			pairs, named = preferred(pairs)
+		}
+		if l.rules.VerbHeadwordFirst && !named && len(pairs) > 1 {
+			// An infinitive is the verb's (dire, voir), not a noun or adverb
+			// written alike, unless preferReadings says otherwise.
+			if inf := slices.DeleteFunc(slices.Clone(pairs), func(p pair) bool { return p.pos != "verb" || strings.ToLower(p.lemma) != written }); len(inf) > 0 {
+				pairs = inf
+			}
 		}
 		if len(pairs) > 1 {
 			if same := slices.DeleteFunc(slices.Clone(pairs), func(p pair) bool { return strings.ToLower(p.lemma) != written }); len(same) > 0 {
@@ -607,4 +664,19 @@ func preferPOS[T any](xs []T, order []string, pos func(T) string) []T {
 		}
 	}
 	return xs
+}
+
+// secondary: every entry of the pair is a regional word or another spelling of
+// a word (attr variety or spelling), never the standard word (standardFirst).
+func (l *wordLinker) secondary(p pair) bool {
+	ws := l.words.byLemma[p.lemma+"\t"+p.pos]
+	if len(ws) == 0 {
+		return false
+	}
+	for _, w := range ws {
+		if w.variety == "" && w.spelling == "" {
+			return false
+		}
+	}
+	return true
 }

@@ -5,6 +5,14 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## French hyphenated words and the œ ligature (contract 323)
+
+- **`lemma/README.md`** "Elided words": in a language with `elision` a word no entry matches whole is also cut at each
+  hyphen between two letters, the hyphen in neither piece (*dit-il*: *dit* + *il*; *qu'est-ce*: *qu'* + *est* + *ce*;
+  *peut-être*, an entry, stays whole). Italian words with a hyphen are read the same way.
+- **`languages/diacritics.json`**: `strip` writes the ligatures œ, Œ, æ, Æ as oe, Oe, ae, Ae, so *coeur* finds *cœur*
+  and a typed *soeur* is *sœur* with a slip. New `strip` and `formFold` cases (fr).
+
 ## English Starter words and an English course (contract 322)
 
 - **`starter/stages.json`**: `thresholds`, `finalStage` and `stages` gain `en` (English) with Russian's three stages;

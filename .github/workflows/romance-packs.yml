@@ -10,7 +10,7 @@ name: romance-packs
 # entries and English Wiktionary's English entries). The teacher review's meaning fixes
 # (tools/romancepacks/gloss-overrides-<code>.tsv) are applied to the meaning packs. When
 # server/tools/ptfrequency/<code>/pin.json pins the language's FrequencyWords list, it then builds <code>-frequency and
-# <code>-levels (tools/ptfrequency), and when tools/tatoeba has a command for the language (italian; french to come),
+# <code>-levels (tools/ptfrequency), and when tools/tatoeba has a command for the language (italian, french),
 # <code>-sentences-tatoeba-en and -de from Tatoeba's exports (CC BY 2.0 FR, read from the downloads page at build time);
 # each of those steps is skipped, and says so in the summary, otherwise. It records each extract's URL, size and
 # SHA-256, the Wiktionary edition's licence page (read at build time; the run stops when it names no CC BY-SA licence)
