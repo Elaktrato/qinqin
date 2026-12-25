@@ -2,6 +2,7 @@ package main
 
 import (
 	"encoding/json"
+	"fmt"
 	"io"
 	"os"
 	"path/filepath"
@@ -700,5 +701,32 @@ func TestLevels(t *testing.T) {
 	if err := run([]string{"levels", "--frequency", filepath.Join(out, idFrequency), "--words", filepath.Join(out, idWords),
 		"--placements", place, "--version", "2026-12-25", "--out", dir}, io.Discard); err == nil {
 		t.Error("a placement naming no en-words word was accepted")
+	}
+}
+
+// TestCapSenses: a long first page keeps its first meanings, and the first meaning of a later page (flat, an
+// apartment) stays in place of its last ones; one page is cut as it comes.
+func TestCapSenses(t *testing.T) {
+	var senses [][]string
+	var pages []int
+	for i := range maxSenses + 5 {
+		senses = append(senses, []string{fmt.Sprint("level ", i)})
+		pages = append(pages, 0)
+	}
+	senses = append(senses, []string{"apartment"}, []string{"rooms"})
+	pages = append(pages, 1, 1)
+	st := &meaningStats{dropped: map[string]int{}}
+	got := capSenses(senses, pages, st)
+	if len(got) != maxSenses || got[0][0] != "level 0" || got[maxSenses-2][0] != fmt.Sprint("level ", maxSenses-2) || got[maxSenses-1][0] != "apartment" {
+		t.Errorf("capSenses kept %v", got)
+	}
+	if st.cut != 7 {
+		t.Errorf("cut = %d, want 7", st.cut)
+	}
+	if got := capSenses(senses, nil, &meaningStats{}); len(got) != maxSenses || got[maxSenses-1][0] != fmt.Sprint("level ", maxSenses-1) {
+		t.Errorf("one page: kept %v", got)
+	}
+	if got := capSenses(senses[:3], pages[:3], &meaningStats{}); len(got) != 3 {
+		t.Errorf("short list cut to %v", got)
 	}
 }
