@@ -35,7 +35,9 @@ type freqStats struct {
 var contractionParts = map[string]string{
 	"don": "do", "didn": "do", "doesn": "do", "isn": "be", "wasn": "be", "aren": "be", "weren": "be",
 	"haven": "have", "hasn": "have", "hadn": "have", "wouldn": "would", "couldn": "could", "shouldn": "should",
-	"mustn": "must", "needn": "need",
+	"mustn": "must", "needn": "need", "shan": "shall", "ain": "be",
+	// won't: won, t. The list's won is mostly won't, not the past of win.
+	"won": "will",
 }
 
 // freqForm is what a lower-case form of the list stands for: the headwords spelled so, in the case that wins (to,
@@ -44,8 +46,8 @@ type freqForm struct {
 	heads, of []string
 }
 
-// caseRank orders the spellings of one lower-case form: lower case, then a capital first letter (January), then
-// anything else (TO, IT). The list is in lower case, and its "to" is the word, not the initialism.
+// caseRank orders the spellings of one lower-case form that weigh the same (spellingWeight): lower case, then a
+// capital first letter (January), then anything else (TO, IT).
 func caseRank(w string) int {
 	switch {
 	case w == strings.ToLower(w):
@@ -73,12 +75,17 @@ func freqTargets(lx *lexicon) map[string]*freqForm {
 		}
 		return l.word
 	}
+	// The list is in lower case: of the spellings of one form, the one with the most German and Croatian translation
+	// lines takes its count (English, not the billiards spin english; to, not the initialism TO; March and march
+	// by their tables), the case order breaking a tie.
 	spellings := map[string][]string{}
+	weight := map[string]int{}
 	for _, l := range lx.lemmas {
 		k := strings.ToLower(l.word)
 		if !slices.Contains(spellings[k], l.word) {
 			spellings[k] = append(spellings[k], l.word)
 		}
+		weight[l.word] += len(l.translations)
 	}
 	// The list splits a negative contraction at its apostrophe (don't: don, t): the first part counts for its verb,
 	// not for the headword spelled so (to don a coat).
@@ -92,7 +99,9 @@ func freqTargets(lx *lexicon) map[string]*freqForm {
 		if _, ok := contractionParts[k]; ok {
 			continue
 		}
-		best := slices.MinFunc(spellings[k], func(a, b string) int { return cmp.Compare(caseRank(a), caseRank(b)) })
+		best := slices.MinFunc(spellings[k], func(a, b string) int {
+			return cmp.Or(cmp.Compare(weight[b], weight[a]), cmp.Compare(caseRank(a), caseRank(b)))
+		})
 		if k == "i" {
 			best = "I"
 		}

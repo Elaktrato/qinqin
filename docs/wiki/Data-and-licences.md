@@ -920,14 +920,17 @@ German or Croatian line:
 - `en-frequency` (language-only, type `frequency`): FrequencyWords' list (OpenSubtitles 2018, CC BY-SA 4.0), each
   form's count added to its headword through `en-forms` (*went* to *go*) and an American spelling's to its British
   headword (*color* to *colour*); a form of several words is shared among them by how often each word's own forms
-  occur, and a form that is a headword of its own keeps at least half of its count (*people*, *left*). The list splits
-  negative contractions (*don't*: *don*, *t*); their first part counts for its verb (*do*). The Top 500/1000/2000
+  occur, and a form that is a headword of its own keeps at least half of its count (*people*, *left*). The list is in
+  lower case: of the spellings of one form, the one with the most German and Croatian translation lines takes it
+  (*English*, not the billiards spin *english*; *to*, not the initialism *TO*). The list splits negative contractions
+  (*don't*: *don*, *t*); their first part counts for its verb (*do*; *won*, mostly from *won't*, for *will*). The Top 500/1000/2000
   decks leave out the words labelled `US`, as Portuguese leaves out Brazilian ones.
 - `en-sentences-tatoeba-de` and `en-sentences-tatoeba-hr` (`go run ./tools/tatoeba english`): Tatoeba's English
   sentences with German or Croatian translations, filed under `en-words` through `en-forms`. Most English words have
   entries of several parts of speech (*house*, a noun and a verb): the `english` rules of
   `server/tools/tatoeba/rules.json` name the reading of the most frequent ones and file the rest under the verb when a
-  word has one.
+  word has one. A negative contraction is read as its verb (*don't*: *do*, *won't*: *will*), and the other clitics
+  after an apostrophe are no word (*I'm*: *I*, *Tom's*: *Tom*).
 
 **Building them** (maintainers): label a pull request `english-packs` (or run the `english-packs` workflow by hand
 once it is on the default branch). It downloads the extracts named on `https://kaikki.org/dictionary/English/` and

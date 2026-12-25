@@ -20,5 +20,8 @@
 {"written": "big", "key": "big|adjective", "kind": "word", "pos": ["adjective"]},
 {"written": "house", "key": "house|noun", "kind": "word", "pos": ["noun"]},
 {"written": "child", "key": "child|noun", "kind": "word", "pos": ["noun"]},
-{"written": "go", "key": "go|verb", "kind": "word", "pos": ["verb"]}
+{"written": "go", "key": "go|verb", "kind": "word", "pos": ["verb"]},
+{"written": "do", "key": "do|verb", "kind": "word", "pos": ["verb"]},
+{"written": "don", "key": "don|verb", "kind": "word", "pos": ["verb"]},
+{"written": "s", "key": "s|noun", "kind": "word", "pos": ["noun"]}
 ]}

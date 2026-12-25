@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"io"
+	"strings"
 	"text/template"
 	"unicode"
 )
@@ -24,12 +25,13 @@ const englishUsage = `  go run ./tools/tatoeba english --sentences eng.tsv --sen
 
 var englishLang = &filedLang{
 	code: "en", name: "English", issue: "English plan",
-	section:     func(r Rules) *FiledRules { return r.English },
-	letter:      func(c rune) bool { return unicode.Is(unicode.Latin, c) },
-	headwords:   true,
-	licence:     enLicence,
-	attribution: enAttribution(),
-	notice:      enNotice, licenceText: enLicenceText, attributionTemplate: enAttributionTemplate,
+	section:      func(r Rules) *FiledRules { return r.English },
+	letter:       func(c rune) bool { return unicode.Is(unicode.Latin, c) },
+	headwords:    true,
+	contractions: true,
+	licence:      enLicence,
+	attribution:  enAttribution(),
+	notice:       enNotice, licenceText: enLicenceText, attributionTemplate: enAttributionTemplate,
 }
 
 func runEnglish(args []string, log io.Writer) error {
@@ -137,3 +139,45 @@ its contributors.
   the filing were made by a program and may contain errors.
 - Contents: {{.Sentences}} sentences under {{.Groups}} words.
 `))
+
+// negatives are the negative contractions with the verb form each stands for
+// (don't: do, won't: will); the n't is dropped, as the form index has no
+// contractions.
+var negatives = map[string]string{
+	"don't": "do", "doesn't": "does", "didn't": "did", "isn't": "is", "aren't": "are", "wasn't": "was",
+	"weren't": "were", "haven't": "have", "hasn't": "has", "hadn't": "had", "won't": "will", "wouldn't": "would",
+	"can't": "can", "couldn't": "could", "shouldn't": "should", "mustn't": "must", "needn't": "need", "shan't": "shall",
+	"ain't": "be",
+}
+
+// clitics are the endings after an apostrophe that are no word of their own
+// for the filing: I'm, you're, we've, she'll, he'd, Tom's.
+var clitics = map[string]bool{"s": true, "m": true, "re": true, "ve": true, "ll": true, "d": true}
+
+// contraction reads an English word rs[i:j] followed by an apostrophe and a
+// clitic: a negative contraction as its verb form (don't: do), a word with
+// another clitic as the word alone (I'm: I). end is where the reading stops
+// (after the clitic); ok is false for any other apostrophe (o'clock).
+func contraction(rs []rune, i, j int) (read string, end int, ok bool) {
+	if j+1 >= len(rs) || rs[j] != '\'' && rs[j] != '’' || !unicode.IsLetter(rs[j+1]) {
+		return "", j, false
+	}
+	k := j + 1
+	for k < len(rs) && unicode.IsLetter(rs[k]) {
+		k++
+	}
+	word, clitic := string(rs[i:j]), strings.ToLower(string(rs[j+1:k]))
+	if clitic == "t" {
+		if v, ok := negatives[strings.ToLower(word)+"'t"]; ok {
+			if unicode.IsUpper(rs[i]) {
+				v = strings.ToUpper(v[:1]) + v[1:]
+			}
+			return v, k, true
+		}
+		return "", j, false
+	}
+	if clitics[clitic] {
+		return word, k, true
+	}
+	return "", j, false
+}

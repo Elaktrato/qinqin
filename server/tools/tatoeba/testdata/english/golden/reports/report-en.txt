@@ -1,10 +1,10 @@
 Tatoeba English sentences (English plan), downloaded 2026-12-25, version tatoeba@2026-12-25+qinqin@fixture
-rules SHA-256 e0a2401bc98fd8c8ca525144244b18e50f212d85e7d29c3eb2cdf4ce6fa140fb, max 5 per word, 4 to 200 characters
+rules SHA-256 0abdcfab5d3dd71b533b217fd41d369005d0fe204a819fe0ec0e9e2b27929d1a, max 5 per word, 4 to 200 characters
 words: en-words fixture; form index: en-forms fixture (10 rows read)
 licence statement as read: These files are released under CC BY 2.0 FR. A part of our sentences are also available under CC0 1.0.
 
 en-sentences-tatoeba-de (translations: deu)
-  sentences read (eng): 8, past the text filters: 4
+  sentences read (eng): 10, past the text filters: 6
   dropped:
     orphan (no owner): 0
     owner not native (nativeOnly): 0
@@ -19,10 +19,10 @@ en-sentences-tatoeba-de (translations: deu)
     words the form index does not know: 0
     no word that files: 0
     skip list (teacher review): 0
-  bundled: 4 sentences under 13 words (17 sentence rows after import)
+  bundled: 6 sentences under 14 words (22 sentence rows after import)
 
 en-sentences-tatoeba-hr (translations: hrv)
-  sentences read (eng): 8, past the text filters: 2
+  sentences read (eng): 10, past the text filters: 2
   dropped:
     orphan (no owner): 0
     owner not native (nativeOnly): 0
@@ -32,7 +32,7 @@ en-sentences-tatoeba-hr (translations: hrv)
     control characters in the text: 0
     length out of bounds: 0
     deny word: 0
-    no usable translation: 5
+    no usable translation: 7
     near duplicate: 0
     words the form index does not know: 0
     no word that files: 0
@@ -40,7 +40,7 @@ en-sentences-tatoeba-hr (translations: hrv)
   bundled: 2 sentences under 10 words (12 sentence rows after import)
 
 filing (each word of the sentences past the text filters):
-  filed under one word: 24 (100.0%)
+  filed under one word: 29 (100.0%)
   names (not filed): 0 (0.0%)
   forms of several words (not filed): 0 (0.0%)
   lemmas with several entries of their part of speech (not filed): 0 (0.0%)

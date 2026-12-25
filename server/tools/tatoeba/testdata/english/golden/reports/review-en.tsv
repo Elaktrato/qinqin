@@ -2,24 +2,29 @@ rank	key	word	id	text	de	hr
 1	be|verb	be	9000006	He is big.	Er ist groß.	
 1	be|verb	be	9000001	I am reading a book.	Ich lese ein Buch.	Čitam knjigu.
 1	be|verb	be	9000005	The cat is in a big house.		Mačka je u velikoj kući.
-2	a|article	a	9000001	I am reading a book.	Ich lese ein Buch.	Čitam knjigu.
-2	a|article	a	9000005	The cat is in a big house.		Mačka je u velikoj kući.
-3	big|adjective	big	9000006	He is big.	Er ist groß.	
-3	big|adjective	big	9000005	The cat is in a big house.		Mačka je u velikoj kući.
-4	book|noun	book	9000001	I am reading a book.	Ich lese ein Buch.	Čitam knjigu.
-4	book|noun	book	9000002	He reads an old book.	Er liest ein altes Buch.	
-5	he|pronoun	he	9000006	He is big.	Er ist groß.	
-5	he|pronoun	he	9000002	He reads an old book.	Er liest ein altes Buch.	
-6	read|verb	read	9000001	I am reading a book.	Ich lese ein Buch.	Čitam knjigu.
-6	read|verb	read	9000002	He reads an old book.	Er liest ein altes Buch.	
-7	the|article	the	9000008	The children went home.	Die Kinder gingen nach Hause.	
-7	the|article	the	9000005	The cat is in a big house.		Mačka je u velikoj kući.
-8	I|pronoun	I	9000001	I am reading a book.	Ich lese ein Buch.	Čitam knjigu.
+2	big|adjective	big	9000010	He's big.	Er ist groß.	
+2	big|adjective	big	9000006	He is big.	Er ist groß.	
+2	big|adjective	big	9000005	The cat is in a big house.		Mačka je u velikoj kući.
+3	he|pronoun	he	9000010	He's big.	Er ist groß.	
+3	he|pronoun	he	9000006	He is big.	Er ist groß.	
+3	he|pronoun	he	9000002	He reads an old book.	Er liest ein altes Buch.	
+4	read|verb	read	9000009	I don't read.	Ich lese nicht.	
+4	read|verb	read	9000001	I am reading a book.	Ich lese ein Buch.	Čitam knjigu.
+4	read|verb	read	9000002	He reads an old book.	Er liest ein altes Buch.	
+5	I|pronoun	I	9000009	I don't read.	Ich lese nicht.	
+5	I|pronoun	I	9000001	I am reading a book.	Ich lese ein Buch.	Čitam knjigu.
+6	a|article	a	9000001	I am reading a book.	Ich lese ein Buch.	Čitam knjigu.
+6	a|article	a	9000005	The cat is in a big house.		Mačka je u velikoj kući.
+7	book|noun	book	9000001	I am reading a book.	Ich lese ein Buch.	Čitam knjigu.
+7	book|noun	book	9000002	He reads an old book.	Er liest ein altes Buch.	
+8	the|article	the	9000008	The children went home.	Die Kinder gingen nach Hause.	
+8	the|article	the	9000005	The cat is in a big house.		Mačka je u velikoj kući.
 9	an|article	an	9000002	He reads an old book.	Er liest ein altes Buch.	
 10	cat|noun	cat	9000005	The cat is in a big house.		Mačka je u velikoj kući.
 11	child|noun	child	9000008	The children went home.	Die Kinder gingen nach Hause.	
-12	go|verb	go	9000008	The children went home.	Die Kinder gingen nach Hause.	
-13	home|adverb	home	9000008	The children went home.	Die Kinder gingen nach Hause.	
-14	house|noun	house	9000005	The cat is in a big house.		Mačka je u velikoj kući.
-15	in|preposition	in	9000005	The cat is in a big house.		Mačka je u velikoj kući.
-16	old|adjective	old	9000002	He reads an old book.	Er liest ein altes Buch.	
+12	do|verb	do	9000009	I don't read.	Ich lese nicht.	
+13	go|verb	go	9000008	The children went home.	Die Kinder gingen nach Hause.	
+14	home|adverb	home	9000008	The children went home.	Die Kinder gingen nach Hause.	
+15	house|noun	house	9000005	The cat is in a big house.		Mačka je u velikoj kući.
+16	in|preposition	in	9000005	The cat is in a big house.		Mačka je u velikoj kući.
+17	old|adjective	old	9000002	He reads an old book.	Er liest ein altes Buch.	
