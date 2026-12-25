@@ -1577,6 +1577,12 @@ au lieu de	B1	phrases
 au fond	B1	phrases
 avoir lieu	B1	phrases
 y compris	B1	phrases
+sans cesse	B1	phrases
+quant à	B1	phrases
+à travers	B1	phrases
+faire semblant	B1	phrases
+auprès de	B1	phrases
+lors de	B1	phrases
 # B2: words the subtitle counts put too low (genre and police shows, informal speech)
 dollar	B2	genre
 capitaine	B2	genre
@@ -1605,6 +1611,7 @@ bagnole	B2	informal
 gueule	B2	informal
 foirer	B2	informal
 taré	B2	informal
+tandis que	B2	phrases
 
 # Kept out of every level: elided pieces, contractions, forms whose word is the card, phrases, spellings, names, English, regional and vulgar words, in the order of fr-frequency
 j'	-	elided form; je is the card
@@ -1983,3 +1990,18 @@ solder	-	rare verb; its count is solde and soldes
 rider	-	rare verb; its count is ride (wrinkle) and the English rider
 écosser	-	rare verb; its count is Écosse (Scotland) and écossais
 pâque	-	its count is Pâques (Easter); Pâques is the card
+cesse	-	only in sans cesse (the noun is dated); sans cesse is the card
+quant	-	only in quant à; quant à is the card
+travers	-	mostly in à travers and de travers; à travers is the card
+semblant	-	mostly in faire semblant; faire semblant is the card
+auprès	-	the adverb is archaic; auprès de is the card
+lors	-	literary alone; lors de is the card
+tandis	-	the entry is archaic and poetic; tandis que is the card
+lesquels	-	plural form; lequel is the card
+conclusions	-	the entry's sense is EU law (opinion); conclusion is the card
+zombie	-	alternative spelling; zombi is the card
+soûl	-	the entry is a cross-reference (alternative spelling of saoul); saoul is the card
+waouh	-	interjection, subtitle noise
+hot	-	English
+merdique	-	vulgar
+gonzesse	-	vulgar, derogatory
