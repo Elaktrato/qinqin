@@ -398,6 +398,7 @@
 	"flashcards.optimise.trainSmall": "Data sedikit, jadi inilah angka yang boleh dipercayai. Pada ulang kaji anda yang lebih awal, yang digunakan untuk penyesuaian: log loss {before} → {after}.",
 	"flashcards.optimise.training": "Melatih… {percent} %",
 	"flashcards.optimise.usable": "{count, plural, other {# ulang kaji boleh digunakan untuk penyesuaian.}}",
+	"flashcards.print.basesWaiting": "{count, plural, other {Bacaan dan maksud bagi # perkataan masih dimuatkan. Tunggu sebentar, atau cetak tanpanya.}}",
 	"flashcards.print.blank": "Biarkan kosong",
 	"flashcards.print.blankMeaning": "Maksud",
 	"flashcards.print.blankNone": "Tiada",

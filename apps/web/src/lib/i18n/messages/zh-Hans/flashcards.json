@@ -387,6 +387,7 @@
 	"flashcards.optimise.trainSmall": "数据较少，应以此数值为准。较早的复习（已用于拟合）：对数损失 {before} → {after}。",
 	"flashcards.optimise.training": "训练中… {percent}%",
 	"flashcards.optimise.usable": "{count, plural, other {# 次复习可用于拟合。}}",
+	"flashcards.print.basesWaiting": "{count, plural, other {还有 # 个单词的读音和释义正在加载。请稍等，或直接打印。}}",
 	"flashcards.print.blank": "留空",
 	"flashcards.print.blankMeaning": "释义",
 	"flashcards.print.blankNone": "不留空",

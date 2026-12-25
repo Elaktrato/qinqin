@@ -33,8 +33,18 @@
 		const target = document.createElement('div');
 		target.className = 'print-root';
 		document.body.appendChild(target);
-		const props = untrack(() => ({ rows, language, onclose: () => onclose() }));
-		const view = mount(PrintView, { target, props, context: contextOf(app) });
+		// Live props: the rows fill in while the words' readings and meanings arrive (the caller's entry bases).
+		const props = {
+			get rows() {
+				return rows;
+			},
+			get language() {
+				return language;
+			},
+			onclose: () => onclose()
+		};
+		// Untracked: the view's own reads of the rows must not re-run this effect (and mount it again).
+		const view = untrack(() => mount(PrintView, { target, props, context: contextOf(app) }));
 		return () => {
 			void unmount(view);
 			target.remove();

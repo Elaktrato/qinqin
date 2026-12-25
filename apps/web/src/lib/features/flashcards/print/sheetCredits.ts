@@ -32,7 +32,8 @@ export interface Credits {
 /** dictionaryCredits: the installed dictionaries of `language` (its primary subtag). */
 export function dictionaryCredits(list: readonly Dictionary[], language: string): Credits {
 	const lang = primaryLanguage(language);
-	const mine = list.filter((d) => primaryLanguage(d.language) === lang);
+	// A dictionary from before pack management has no language: it may give this one's meanings too.
+	const mine = list.filter((d) => d.language === '' || primaryLanguage(d.language) === lang);
 	const sources = [...new Set(mine.filter((d) => !d.local).map(credit))];
 	return { sources, local: mine.some((d) => d.local === true) };
 }

@@ -398,6 +398,7 @@
 	"flashcards.optimise.trainSmall": "Wenig Daten, daher ist diese Zahl maßgeblich. Bei deinen früheren Wiederholungen, die zum Anpassen verwendet wurden: Log Loss {before} → {after}.",
 	"flashcards.optimise.training": "Wird trainiert… {percent} %",
 	"flashcards.optimise.usable": "{count, plural, one {# Wiederholung kann zum Anpassen verwendet werden.} other {# Wiederholungen können zum Anpassen verwendet werden.}}",
+	"flashcards.print.basesWaiting": "{count, plural, one {Bei # Wort fehlen noch Lesung und Bedeutung. Warte kurz oder drucke es ohne.} other {Bei # Wörtern fehlen noch Lesung und Bedeutung. Warte kurz oder drucke sie ohne.}}",
 	"flashcards.print.blank": "Leer lassen",
 	"flashcards.print.blankMeaning": "Die Bedeutungen",
 	"flashcards.print.blankNone": "Nichts",

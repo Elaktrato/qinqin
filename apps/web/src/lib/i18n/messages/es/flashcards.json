@@ -387,6 +387,7 @@
 	"flashcards.optimise.trainSmall": "Pocos datos, así que este es el número fiable. En tus repasos anteriores, que se usaron para el ajuste: pérdida logarítmica {before} → {after}.",
 	"flashcards.optimise.training": "Entrenando… {percent} %",
 	"flashcards.optimise.usable": "{count, plural, one {# repaso se puede usar para el ajuste.} many {# de repasos se pueden usar para el ajuste.} other {# repasos se pueden usar para el ajuste.}}",
+	"flashcards.print.basesWaiting": "{count, plural, one {A # palabra aún le faltan la lectura y el significado. Espera un momento o imprímela sin ellos.} many {A # palabras aún les faltan la lectura y el significado. Espera un momento o imprímelas sin ellos.} other {A # palabras aún les faltan la lectura y el significado. Espera un momento o imprímelas sin ellos.}}",
 	"flashcards.print.blank": "Dejar en blanco",
 	"flashcards.print.blankMeaning": "Los significados",
 	"flashcards.print.blankNone": "Nada",

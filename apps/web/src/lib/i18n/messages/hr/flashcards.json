@@ -387,6 +387,7 @@
 	"flashcards.optimise.trainSmall": "Malo podataka, pa je ovo broj kojem treba vjerovati. Na tvojim ranijim ponavljanjima, korištenima za prilagodbu: log loss {before} → {after}.",
 	"flashcards.optimise.training": "Treniranje… {percent} %",
 	"flashcards.optimise.usable": "{count, plural, one {Za prilagodbu se može koristiti # ponavljanje.} few {Za prilagodbu se mogu koristiti # ponavljanja.} other {Za prilagodbu se može koristiti # ponavljanja.}}",
+	"flashcards.print.basesWaiting": "{count, plural, one {# riječ još čeka čitanje i značenje. Pričekaj trenutak ili je ispiši bez njih.} few {# riječi još čekaju čitanje i značenje. Pričekaj trenutak ili ih ispiši bez njih.} other {# riječi još čeka čitanje i značenje. Pričekaj trenutak ili ih ispiši bez njih.}}",
 	"flashcards.print.blank": "Ostavi prazno",
 	"flashcards.print.blankMeaning": "Značenja",
 	"flashcards.print.blankNone": "Ništa",

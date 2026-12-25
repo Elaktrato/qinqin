@@ -44,6 +44,12 @@ describe('dictionaryCredits', () => {
 		});
 	});
 
+	it('names a dictionary with no language (from before pack management) too', () => {
+		expect(dictionaryCredits([dict({ name: 'Old', language: '', attribution: '' })], 'ja').sources).toEqual([
+			'Old (CC BY-SA 4.0)'
+		]);
+	});
+
 	it("never names a user's own dictionary, but says one may have given meanings", () => {
 		expect(dictionaryCredits([dict({ local: true, name: 'My Yomitan' })], 'zh')).toEqual({
 			sources: [],

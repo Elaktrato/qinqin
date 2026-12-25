@@ -398,6 +398,7 @@
 	"flashcards.optimise.trainSmall": "データが少ないため、こちらの数値を目安にしてください。推定に使った以前の復習：対数損失 {before} → {after}。",
 	"flashcards.optimise.training": "トレーニング中… {percent}%",
 	"flashcards.optimise.usable": "{count, plural, other {推定に使える復習は#回です。}}",
+	"flashcards.print.basesWaiting": "{count, plural, other {#語の読みと意味をまだ読み込んでいます。少し待つか、そのまま印刷してください。}}",
 	"flashcards.print.blank": "空欄にする",
 	"flashcards.print.blankMeaning": "意味",
 	"flashcards.print.blankNone": "なし",

@@ -52,6 +52,8 @@
 	const writingFits = $derived(writingSheetFits(language));
 	const words = $derived(wordLines(rows));
 	const lines = $derived(words.lines);
+	// Rows whose reading and meaning have not arrived yet (the caller loads them in the background).
+	const unbased = $derived(rows.filter((r) => !r.based).length);
 	const writing = $derived(writingFits ? writingChars(rows) : { chars: [], truncated: false });
 	const lang = $derived(studyLang(language));
 
@@ -215,6 +217,9 @@
 		<p class="hint" role="status">
 			{strokesBusy ? t('flashcards.print.loading', { done: strokes.size, total: writing.chars.length }) : ''}
 		</p>
+		{#if kind === 'words' && unbased > 0}
+			<p class="hint">{t('flashcards.print.basesWaiting', { count: unbased })}</p>
+		{/if}
 		{#if kind === 'words' && words.truncated}
 			<p class="hint">{t('flashcards.print.wordsTruncated', { count: lines.length })}</p>
 		{/if}

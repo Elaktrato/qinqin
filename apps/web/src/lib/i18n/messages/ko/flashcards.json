@@ -398,6 +398,7 @@
 	"flashcards.optimise.trainSmall": "데이터가 적어서 이 수치가 더 믿을 만해요. 학습에 쓴 이전 복습: log loss {before} → {after}",
 	"flashcards.optimise.training": "학습하는 중… {percent} %",
 	"flashcards.optimise.usable": "{count, plural, other {학습에 쓸 수 있는 복습: #회}}",
+	"flashcards.print.basesWaiting": "{count, plural, other {단어 #개의 읽기와 뜻을 아직 불러오는 중입니다. 잠시 기다리거나 그대로 인쇄하세요.}}",
 	"flashcards.print.blank": "비워 두기",
 	"flashcards.print.blankMeaning": "뜻",
 	"flashcards.print.blankNone": "없음",

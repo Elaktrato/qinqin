@@ -139,6 +139,27 @@ describe('the print view', () => {
 		expect(big.querySelectorAll('.row')).toHaveLength(2);
 	});
 
+	it('fills in the readings and meanings that arrive after it opened', async () => {
+		ctx = testContext();
+		const ws = { id: 1, language: 'zh', name: 'zh', settings: {}, updatedAt: 't' } as Workspace;
+		ctx.session.workspaces.set({ list: [ws], current: ws });
+		const early = [{ ...row(2, '大', null, []), based: false }];
+		const { rerender } = render(ExportDialog, {
+			props: { open: true, rows: early, workspaceId: 1, generalDeck: 'General' },
+			context: ctx.context
+		});
+		await fireEvent.click(screen.getByRole('radio', { name: /Print or save as PDF/ }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Open the print view' }));
+		const view = screen.getByRole('dialog', { name: 'Print a sheet' });
+		expect(within(view).getByText(/1 word is still waiting for its reading and meaning/)).toBeTruthy();
+		expect(within(view).queryByText('big')).toBeNull();
+		await rerender({ open: true, rows: [row(2, '大', 'dà', ['big'])], workspaceId: 1, generalDeck: 'General' });
+		expect(within(view).getByText('big')).toBeTruthy();
+		expect(within(view).queryByText(/still waiting/)).toBeNull();
+		// The same view: not opened a second time.
+		expect(document.querySelectorAll('.print-root')).toHaveLength(1);
+	});
+
 	it('has no writing sheet for a language written in letters', async () => {
 		const view = await open('de');
 		expect(within(view).queryByRole('tab', { name: 'Writing sheet' })).toBeNull();

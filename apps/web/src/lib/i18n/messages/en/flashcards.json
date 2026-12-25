@@ -398,6 +398,7 @@
 	"flashcards.optimise.trainSmall": "Little data, so this is the number to trust. On your earlier reviews, which were used for fitting: log loss {before} → {after}.",
 	"flashcards.optimise.training": "Training… {percent} %",
 	"flashcards.optimise.usable": "{count, plural, one {# review can be used for fitting.} other {# reviews can be used for fitting.}}",
+	"flashcards.print.basesWaiting": "{count, plural, one {# word is still waiting for its reading and meaning. Wait a moment, or print it without.} other {# words are still waiting for their reading and meaning. Wait a moment, or print them without.}}",
 	"flashcards.print.blank": "Leave blank",
 	"flashcards.print.blankMeaning": "The meanings",
 	"flashcards.print.blankNone": "Nothing",

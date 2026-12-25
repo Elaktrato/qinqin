@@ -398,6 +398,7 @@
 	"flashcards.optimise.trainSmall": "Duomenų mažai, todėl pasitikėkite šiuo skaičiumi. Ankstesniuose jūsų kartojimuose, kurie buvo naudoti pritaikymui: log loss {before} → {after}.",
 	"flashcards.optimise.training": "Mokoma… {percent} %",
 	"flashcards.optimise.usable": "{count, plural, one {Pritaikymui galima naudoti # kartojimą.} few {Pritaikymui galima naudoti # kartojimus.} many {Pritaikymui galima naudoti # kartojimo.} other {Pritaikymui galima naudoti # kartojimų.}}",
+	"flashcards.print.basesWaiting": "{count, plural, one {# žodžio tarimas ir reikšmė dar įkeliami. Palaukite arba spausdinkite be jų.} few {# žodžių tarimas ir reikšmės dar įkeliami. Palaukite arba spausdinkite be jų.} many {# žodžio tarimas ir reikšmės dar įkeliami. Palaukite arba spausdinkite be jų.} other {# žodžių tarimas ir reikšmės dar įkeliami. Palaukite arba spausdinkite be jų.}}",
 	"flashcards.print.blank": "Palikti tuščia",
 	"flashcards.print.blankMeaning": "Reikšmes",
 	"flashcards.print.blankNone": "Nieko",
