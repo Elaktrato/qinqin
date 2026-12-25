@@ -140,6 +140,15 @@ describe('lessonLinks', () => {
 		});
 	});
 
+	it('falls back when the named pack is installed but lacks the lesson', () => {
+		const en = { packId: 'de-grammar-en', lessons: [{ id: 'a1-haben', title: 'haben' }] };
+		expect(lessonLinks([en, ...packs])('de-grammar-en:a1-sein')).toEqual({
+			pack: 'de-grammar-hr',
+			lesson: 'a1-sein',
+			title: 'sein (hr)'
+		});
+	});
+
 	it('keeps the ref as written when no pack has the lesson', () => {
 		expect(lessonLinks(packs)('de-grammar-en:gone')).toEqual({ pack: 'de-grammar-en', lesson: 'gone' });
 		expect(lessonLinks([])('ja-grammar:n1-x')).toEqual({ pack: 'ja-grammar', lesson: 'n1-x' });

@@ -263,13 +263,12 @@ export interface LessonLink {
 
 /**
  * lessonLinks: a resolver of a question's `tests.grammar` ref ("<pack>:<lessonId>") against the installed grammar packs
- * of the language. The named pack's lesson when it is installed; else the same lesson id in another installed pack (a
- * German exam names de-grammar-en, a learner may have de-grammar-hr instead); else the ref as written, untitled.
+ * of the language. The named pack's lesson when that pack holds it; else the same lesson id in another installed pack (a
+ * German exam names de-grammar-en, a learner may have de-grammar-hr instead, or an older de-grammar-en without it); else the ref as written, untitled.
  */
 export function lessonLinks(
 	packs: readonly { packId: string; lessons?: readonly { id: string; title: string }[] }[]
 ): (ref: string) => LessonLink {
-	const installed = new Set(packs.map((p) => p.packId));
 	const titles = new Map<string, string>();
 	const byLesson = new Map<string, LessonLink>();
 	for (const p of packs) {
@@ -284,7 +283,6 @@ export function lessonLinks(
 		const lesson = ref.slice(at + 1);
 		const title = titles.get(ref);
 		if (title !== undefined) return { pack, lesson, title };
-		if (!installed.has(pack)) return byLesson.get(lesson) ?? { pack, lesson };
-		return { pack, lesson };
+		return byLesson.get(lesson) ?? { pack, lesson };
 	};
 }

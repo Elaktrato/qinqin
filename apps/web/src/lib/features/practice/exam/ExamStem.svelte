@@ -4,12 +4,11 @@
 	// word of a low HSK paper, and a gap: its brackets printed as on a Japanese or Chinese paper, a blank line in a
 	// Latin-script one (stem.ts).
 	import { getLanguage, t } from '#lib/i18n/index.ts';
-	import { stemPieces } from './stem';
+	import { printsGaps, stemPieces } from './stem';
 
 	let { text, lang, size = 'l' }: { text: string; lang: string; size?: 'l' | 'm' | 'inline' } = $props();
 	const pieces = $derived(stemPieces(text));
-	// Japanese, Chinese and Korean papers print a gap as its brackets; others draw a blank line.
-	const printedGaps = $derived(/^(ja|zh|ko)\b/u.test(lang));
+	const printedGaps = $derived(printsGaps(lang));
 </script>
 
 {#snippet body()}
@@ -19,7 +18,7 @@
 					{t('practice.exam.run.underlined')}
 				</span>{#each stemPieces(p.text) as q, k (k)}{#if q.kind === 'ruby'}<ruby>
 							{q.text}<rt>{q.reading}</rt>
-						</ruby>{:else if q.kind === 'text'}{q.text}{/if}{/each}<span
+						</ruby>{:else if q.kind === 'text' || q.kind === 'gap'}{q.text}{/if}{/each}<span
 					class="visually-hidden"
 					lang={getLanguage()}
 				>

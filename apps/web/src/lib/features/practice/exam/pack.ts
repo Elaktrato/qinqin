@@ -4,7 +4,8 @@
 export const SECTIONS = ['vocab', 'grammar', 'reading', 'writing'] as const;
 export type Section = (typeof SECTIONS)[number];
 
-/** How a report scores an exam of the paper: as the JLPT (two parts on 0–60) or as the HSK (sections on 0–100). */
+/** How a report scores an exam of the paper: as the JLPT (two parts on 0–60), as the HSK (sections on 0–100) or as a
+ * CEFR exam (vocabulary, grammar and reading, each on 0–100). */
 export type Scoring = 'jlpt' | 'hsk' | 'cefr';
 
 /** scoringOf reads a pack's or an event's scoring: an absent or unknown one is the JLPT's. */

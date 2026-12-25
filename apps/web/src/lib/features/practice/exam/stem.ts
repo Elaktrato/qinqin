@@ -21,6 +21,9 @@ export const plainText = (text: string): string => text.replace(RUBY, '$1');
 /** rubyReading is the pinyin of the words of a choice or option, word by word; empty when it has none. */
 export const rubyReading = (text: string): string => [...text.matchAll(RUBY)].map((m) => m[2]).join(' ');
 
+/** printsGaps: whether a paper in the language prints a gap as its brackets (Japanese, Chinese, Korean), not a blank line. */
+export const printsGaps = (lang: string): boolean => /^(ja|zh|ko)\b/u.test(lang);
+
 /** stemPieces splits a stem or a paragraph into its pieces. */
 export function stemPieces(text: string): StemPiece[] {
 	return text

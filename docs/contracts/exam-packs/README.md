@@ -8,7 +8,7 @@ or grammar lesson it tests, and the paper the level's exam follows. A practice e
 collection at random, type by type, as many as the paper asks; a reading text and its questions are one item, so
 they are always drawn together and shown on one screen. There is no listening part.
 
-Nothing in a pack is taken from a JLPT or HSK paper, a preparation book or other published material
+Nothing in a pack is taken from a JLPT, HSK or other exam paper, a preparation book or other published material
 (`plugins/data/ja-exam-n1/AUTHORING.md`, `plugins/data/ja-exam-n2/AUTHORING.md`, `plugins/data/ja-exam-n3/AUTHORING.md`, `plugins/data/ja-exam-n4/AUTHORING.md`, `plugins/data/ja-exam-n5/AUTHORING.md`, `plugins/data/zh-exam-hsk1/AUTHORING.md` to `plugins/data/zh-exam-hsk6/AUTHORING.md`, `plugins/data/de-exam-a1/AUTHORING.md`).
 
 ## Authored files and the build
@@ -230,7 +230,7 @@ What the build writes and the server imports (type `exam`, format `exam-json`, o
  "items": […]}
 ```
 
-An HSK pack's paper also writes `scoring` and `choices`:
+A pack whose paper is not scored as the JLPT (HSK, CEFR) also writes `scoring` and `choices`:
 
 ```json
 {"version": 1, "language": "zh", "level": "hsk3",
@@ -244,7 +244,7 @@ above holds, unknown members included (also a null member or one spelled in anot
 ## Routes
 
 - `GET /api/exam-packs?language=` (public): the installed exam packs of a language, by pack id, each with its credits,
-  `hash`, `level`, `minutes`, `shortMinutes`, `scoring` (`jlpt` or `hsk`) and `types` (the paper's types in exam order: `type`, `section`, `items`,
+  `hash`, `level`, `minutes`, `shortMinutes`, `scoring` (`jlpt`, `hsk` or `cefr`) and `types` (the paper's types in exam order: `type`, `section`, `items`,
   `short`, `instruction`, and `available`, the items the pack holds of the type).
 - `GET /api/exam-packs/{id}` (signed in): the same pack and its `items` as exam.json writes them, answers and
   explanations included. 404 for an unknown pack.

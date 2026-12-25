@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { plainText, rubyReading, stemPieces, textBlocks } from './stem';
+import { plainText, printsGaps, rubyReading, stemPieces, textBlocks } from './stem';
 
 describe('stemPieces', () => {
 	it('splits underlines, blanks and numbered blanks from the text', () => {
@@ -74,5 +74,12 @@ describe('textBlocks', () => {
 			},
 			{ kind: 'paragraph', lines: ['後書き'] }
 		]);
+	});
+});
+
+describe('printsGaps', () => {
+	it('prints the brackets on Japanese, Chinese and Korean papers only', () => {
+		for (const lang of ['ja', 'zh', 'zh-Hant', 'ko']) expect(printsGaps(lang)).toBe(true);
+		for (const lang of ['de', 'hr', 'en']) expect(printsGaps(lang)).toBe(false);
 	});
 });
