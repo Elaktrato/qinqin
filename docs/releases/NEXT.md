@@ -26,7 +26,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **French as a study language (first step).** A French workspace reads its texts word by word with the French flag
   and a voice of France, and a lookup of an elided word reads each piece: *l'homme* gives *l'* (the) and *homme* (man),
   *qu'il* gives *qu'* and *il*, while *aujourd'hui* stays one word. The Reader's free libraries list Project Gutenberg's French books. The French dictionaries (about 107,000 words with
-  France's pronunciation, verb tables, English and German meanings) follow as data packs.
+  France's pronunciation, verb tables, English and German meanings, and a form index that leads *allait* to *aller*)
+  install under Server admin → Packs; a word used only in Quebec, Canada, Louisiana, Belgium, Switzerland or Africa is labelled regional.
 - **Phrasebook.** Courses has a **Phrasebook** for each study language: about 300 travel sentences in 14 situations
   (from the pharmacy and the train station to allergies and emergencies), each with its reading, its meaning, audio
   and a **Show this** button that fills the screen in large type for the person you talk to. It works offline once
@@ -43,9 +44,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   day, week or month (tap a column to read it), your weekly rhythm, every day of the year shaded, when in the day you
   study, how you answered, your hardest words, records and most read books. It fits a few weeks of data too.
 - **Listen first in the Reader.** The new eye button beside **Read aloud** reads a chapter to you with the text
-  blurred, then you show the text when you are ready, so any book or graded story becomes listening practice. Graded
-  readers in Chinese and German now end each chapter with three questions about it, in the text's language with an
-  English translation on tap, checked on your device without an AI key (more languages to follow).
+  blurred, then you show the text when you are ready, so any book or graded story becomes listening practice. Every
+  graded reader (all nine languages that have them) now ends each chapter with three questions about it, in the
+  text's language with an English translation on tap, checked on your device without an AI key.
 - **Similar words.** Words with a similar meaning that are easy to mix up, side by side: 知道 · 认识, 知る · 分かる,
   wissen · kennen, ser · estar, say · tell and about a hundred more pairs in Chinese, Japanese, German (explained in
   Croatian too), Spanish, Portuguese, Russian, Korean, English, Lithuanian and Malay. A new Practice drill asks which

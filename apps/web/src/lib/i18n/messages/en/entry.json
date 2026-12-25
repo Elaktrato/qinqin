@@ -387,6 +387,7 @@
 	"entry.word.partner.perfective": "perfective:",
 	"entry.word.pluralOnly": "plural only",
 	"entry.word.singularOnly": "singular only",
+	"entry.word.spelling.for": "for <word>{word}</word>",
 	"entry.word.spelling.inBritain": "in Britain: <word>{word}</word>",
 	"entry.word.spelling.inPortugal": "in Portugal: <word>{word}</word>",
 	"entry.word.spelling.inSpain": "in Spain: <word>{word}</word>",
@@ -402,6 +403,8 @@
 	"entry.word.variety.oldSpelling": "old spelling",
 	"entry.word.variety.otherSpelling": "other spelling",
 	"entry.word.variety.pre1990": "spelling before the 1990 agreement",
+	"entry.word.variety.regional": "regional",
+	"entry.word.variety.regionalSpelling": "regional form",
 	"entry.wordsWith.hanjaLabel": "Words written with {char} in Hanja",
 	"entry.wordsWith.label": "Words starting with {char}",
 	"entry.wordsWith.title": "Words"

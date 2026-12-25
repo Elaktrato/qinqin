@@ -225,6 +225,7 @@
 	"entry.word.partner.perfective": "Before the links to an imperfective verb's perfective partners (сказа́ть for говори́ть), in the line under the headword.",
 	"entry.word.pluralOnly": "A noun without a singular (но́жницы).",
 	"entry.word.singularOnly": "A noun without a plural (молоко́).",
+	"entry.word.spelling.for": "Word page, after the regional form label: the word this regional form stands for (Quebec y for il), linked to its entry. Keep the <word> tags and {word}.",
 	"entry.word.spelling.inBritain": "Word page, after the American spelling label: the British headword, linked to its entry. Keep the <word> tags and {word}.",
 	"entry.word.spelling.inPortugal": "After 'Brazilian spelling' under a headword (#745): the spelling used in Portugal; <word> is the Portuguese word, a link to its entry.",
 	"entry.word.spelling.inSpain": "Word page, after the Latin American spelling label: the headword Spain uses, linked to its entry. Keep the <word> tags and {word}.",
@@ -240,6 +241,8 @@
 	"entry.word.variety.oldSpelling": "Word page, the line under a Spanish headword: a spelling the Real Academia Española no longer uses (zebra for cebra), followed by \"today: …\". A short label, no full stop.",
 	"entry.word.variety.otherSpelling": "Label of a Portuguese entry that is another accepted spelling of a word (#745), in the line under the headword; followed by entry.word.spelling.usual.",
 	"entry.word.variety.pre1990": "Label of a Portuguese entry that is a spelling from before the 1990 spelling agreement (#745: acção for ação), in the line under the headword (lower case, like the gender names there; \"agreement\", not the year: Portugal applied it from about 2009, the ja and de reviewers); followed by entry.word.spelling.today.",
+	"entry.word.variety.regional": "Word page, the line under a French headword: the word is used only in some regions (Quebec, Canada, Louisiana, Belgium, Switzerland, Africa), not in the French of France the app teaches. A short label, lower case, no full stop.",
+	"entry.word.variety.regionalSpelling": "Word page, the line under a French headword: this entry is a regional form of another word (Quebec y for il), followed by entry.word.spelling.for. A short label, lower case, no full stop.",
 	"entry.wordsWith.hanjaLabel": "Accessible name of the list of Korean words whose Hanja (Chinese characters) include the character {char}, on a Hanja character page.",
 	"entry.wordsWith.label": "Accessible name of the list of words beginning with the character {char}.",
 	"entry.wordsWith.title": "Section heading on a character entry: words that start with the character."

@@ -39,6 +39,65 @@
      "reading": "",
      "meaning": "in turn (Awak pula? = and you?)"
     }
+   ],
+   "questions": [
+    {
+     "question": "Di mana Aisyah tinggal?",
+     "meaning": "Where does Aisyah live?",
+     "options": [
+      {
+       "text": "Di Kuala Lumpur.",
+       "meaning": "In Kuala Lumpur."
+      },
+      {
+       "text": "Di Petaling Jaya.",
+       "meaning": "In Petaling Jaya."
+      },
+      {
+       "text": "Di Ipoh.",
+       "meaning": "In Ipoh."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Apa yang Aisyah belajar?",
+     "meaning": "What does Aisyah study?",
+     "options": [
+      {
+       "text": "Bahasa Inggeris dan bahasa Tamil.",
+       "meaning": "English and Tamil."
+      },
+      {
+       "text": "Bahasa Inggeris dan bahasa Cina.",
+       "meaning": "English and Chinese."
+      },
+      {
+       "text": "Bahasa Cina dan bahasa Arab.",
+       "meaning": "Chinese and Arabic."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Apa yang mereka mahu buat?",
+     "meaning": "What do they want to do?",
+     "options": [
+      {
+       "text": "Makan nasi lemak bersama.",
+       "meaning": "Eat nasi lemak together."
+      },
+      {
+       "text": "Main bola sepak bersama.",
+       "meaning": "Play football together."
+      },
+      {
+       "text": "Belajar bahasa Cina bersama.",
+       "meaning": "Study Chinese together."
+      }
+     ],
+     "answer": 2
+    }
    ]
   },
   {
@@ -60,6 +119,65 @@
      "word": "nasi lemak",
      "reading": "",
      "meaning": "rice cooked in coconut milk, a common breakfast"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Apa kerja ayah Hafiz?",
+     "meaning": "What is Hafiz's father's job?",
+     "options": [
+      {
+       "text": "Guru.",
+       "meaning": "A teacher."
+      },
+      {
+       "text": "Doktor.",
+       "meaning": "A doctor."
+      },
+      {
+       "text": "Pemandu.",
+       "meaning": "A driver."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Di mana ibu Hafiz bekerja?",
+     "meaning": "Where does Hafiz's mother work?",
+     "options": [
+      {
+       "text": "Di sekolah.",
+       "meaning": "At a school."
+      },
+      {
+       "text": "Di kedai roti.",
+       "meaning": "At a bakery."
+      },
+      {
+       "text": "Di hospital.",
+       "meaning": "At a hospital."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Apa yang adik Hafiz suka buat?",
+     "meaning": "What does Hafiz's younger sibling like to do?",
+     "options": [
+      {
+       "text": "Membaca buku.",
+       "meaning": "Read books."
+      },
+      {
+       "text": "Makan nasi lemak.",
+       "meaning": "Eat nasi lemak."
+      },
+      {
+       "text": "Bermain dengan kucing.",
+       "meaning": "Play with the cat."
+      }
+     ],
+     "answer": 2
     }
    ]
   },
@@ -93,6 +211,65 @@
      "reading": "",
      "meaning": "\"pulled\" milk tea"
     }
+   ],
+   "questions": [
+    {
+     "question": "Apa yang pelanggan makan?",
+     "meaning": "What does the customer eat?",
+     "options": [
+      {
+       "text": "Roti canai dan telur goreng.",
+       "meaning": "Roti canai and a fried egg."
+      },
+      {
+       "text": "Nasi lemak dan telur goreng.",
+       "meaning": "Nasi lemak and a fried egg."
+      },
+      {
+       "text": "Roti canai dan kari ayam.",
+       "meaning": "Roti canai and chicken curry."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Apa yang pelanggan minum?",
+     "meaning": "What does the customer drink?",
+     "options": [
+      {
+       "text": "Kopi.",
+       "meaning": "Coffee."
+      },
+      {
+       "text": "Teh tarik.",
+       "meaning": "Teh tarik (pulled tea)."
+      },
+      {
+       "text": "Air oren.",
+       "meaning": "Orange juice."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Berapa harga semuanya?",
+     "meaning": "How much is everything?",
+     "options": [
+      {
+       "text": "Lima ringgit.",
+       "meaning": "Five ringgit."
+      },
+      {
+       "text": "Sepuluh ringgit.",
+       "meaning": "Ten ringgit."
+      },
+      {
+       "text": "Tujuh ringgit.",
+       "meaning": "Seven ringgit."
+      }
+     ],
+     "answer": 2
+    }
    ]
   },
   {
@@ -119,6 +296,65 @@
      "word": "payung",
      "reading": "",
      "meaning": "umbrella"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Kenapa Mei Ling berlari ke kedai?",
+     "meaning": "Why did Mei Ling run to the shop?",
+     "options": [
+      {
+       "text": "Hujan turun dan dia tiada payung.",
+       "meaning": "It rained and she had no umbrella."
+      },
+      {
+       "text": "Dia lapar dan mahu makan.",
+       "meaning": "She was hungry and wanted to eat."
+      },
+      {
+       "text": "Dia mahu membeli buku.",
+       "meaning": "She wanted to buy a book."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Apa yang nenek itu beri kepada Mei Ling?",
+     "meaning": "What did the old woman give Mei Ling?",
+     "options": [
+      {
+       "text": "Air sejuk.",
+       "meaning": "Cold water."
+      },
+      {
+       "text": "Teh panas.",
+       "meaning": "Hot tea."
+      },
+      {
+       "text": "Sebuah payung.",
+       "meaning": "An umbrella."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Bila hujan berhenti?",
+     "meaning": "When did the rain stop?",
+     "options": [
+      {
+       "text": "Selepas lima minit.",
+       "meaning": "After five minutes."
+      },
+      {
+       "text": "Selepas dua jam.",
+       "meaning": "After two hours."
+      },
+      {
+       "text": "Selepas setengah jam.",
+       "meaning": "After half an hour."
+      }
+     ],
+     "answer": 2
     }
    ]
   },
@@ -149,6 +385,65 @@
      "reading": "",
      "meaning": "umbrella"
     }
+   ],
+   "questions": [
+    {
+     "question": "Apa itu Kuala Lumpur?",
+     "meaning": "What is Kuala Lumpur?",
+     "options": [
+      {
+       "text": "Bandar paling besar di Malaysia.",
+       "meaning": "The biggest city in Malaysia."
+      },
+      {
+       "text": "Kampung kecil di Malaysia.",
+       "meaning": "A small village in Malaysia."
+      },
+      {
+       "text": "Pulau di Malaysia.",
+       "meaning": "An island in Malaysia."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Bagaimana makanan di Kuala Lumpur?",
+     "meaning": "What is the food like in Kuala Lumpur?",
+     "options": [
+      {
+       "text": "Sedap tetapi mahal.",
+       "meaning": "Tasty but expensive."
+      },
+      {
+       "text": "Sedap dan tidak mahal.",
+       "meaning": "Tasty and not expensive."
+      },
+      {
+       "text": "Tidak sedap dan mahal.",
+       "meaning": "Not tasty and expensive."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Bila hujan selalu turun?",
+     "meaning": "When does it often rain?",
+     "options": [
+      {
+       "text": "Pada waktu pagi.",
+       "meaning": "In the morning."
+      },
+      {
+       "text": "Pada waktu malam.",
+       "meaning": "At night."
+      },
+      {
+       "text": "Pada waktu petang.",
+       "meaning": "In the afternoon."
+      }
+     ],
+     "answer": 2
+    }
    ]
   },
   {
@@ -176,6 +471,65 @@
      "word": "kawan sepejabat",
      "reading": "",
      "meaning": "colleague (from the same office)"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Di mana Amir meninggalkan telefonnya?",
+     "meaning": "Where did Amir leave his phone?",
+     "options": [
+      {
+       "text": "Di dalam bas.",
+       "meaning": "On the bus."
+      },
+      {
+       "text": "Di rumah.",
+       "meaning": "At home."
+      },
+      {
+       "text": "Di kedai kopi.",
+       "meaning": "At the coffee shop."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Kenapa Amir sangat risau?",
+     "meaning": "Why was Amir very worried?",
+     "options": [
+      {
+       "text": "Telefon itu sangat mahal.",
+       "meaning": "The phone was very expensive."
+      },
+      {
+       "text": "Semua gambar dan nombor kawannya ada di situ.",
+       "meaning": "All his photos and friends' numbers were on it."
+      },
+      {
+       "text": "Dia memerlukan telefon itu untuk mesyuarat.",
+       "meaning": "He needed the phone for a meeting."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Apa yang Amir beli untuk lelaki itu?",
+     "meaning": "What did Amir buy for the man?",
+     "options": [
+      {
+       "text": "Sepinggan nasi lemak.",
+       "meaning": "A plate of nasi lemak."
+      },
+      {
+       "text": "Secawan teh dan kuih.",
+       "meaning": "A cup of tea and a cake."
+      },
+      {
+       "text": "Secawan kopi dan mi goreng.",
+       "meaning": "A cup of coffee and fried noodles."
+      }
+     ],
+     "answer": 2
     }
    ]
   },
@@ -222,6 +576,65 @@
      "word": "sijil",
      "reading": "",
      "meaning": "certificate (sijil cuti sakit: sick note)"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Sejak bila pesakit sakit kepala dan sakit tekak?",
+     "meaning": "Since when has the patient had a headache and a sore throat?",
+     "options": [
+      {
+       "text": "Sejak tiga hari yang lalu.",
+       "meaning": "Since three days ago."
+      },
+      {
+       "text": "Sejak seminggu yang lalu.",
+       "meaning": "Since a week ago."
+      },
+      {
+       "text": "Sejak lima hari yang lalu.",
+       "meaning": "Since five days ago."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Apa kata doktor tentang penyakitnya?",
+     "meaning": "What does the doctor say about the illness?",
+     "options": [
+      {
+       "text": "Encik demam denggi.",
+       "meaning": "You have dengue fever."
+      },
+      {
+       "text": "Encik selesema.",
+       "meaning": "You have a cold."
+      },
+      {
+       "text": "Encik sakit perut.",
+       "meaning": "You have a stomach ache."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Apa nasihat doktor?",
+     "meaning": "What is the doctor's advice?",
+     "options": [
+      {
+       "text": "Pergi kerja esok.",
+       "meaning": "Go to work tomorrow."
+      },
+      {
+       "text": "Datang semula esok.",
+       "meaning": "Come back tomorrow."
+      },
+      {
+       "text": "Berehat di rumah dua hari.",
+       "meaning": "Rest at home for two days."
+      }
+     ],
+     "answer": 2
     }
    ]
   },
@@ -279,6 +692,65 @@
      "reading": "",
      "meaning": "as (menyebut X sebagai Y: to call X Y)"
     }
+   ],
+   "questions": [
+    {
+     "question": "Bila Hari Raya Aidilfitri datang?",
+     "meaning": "When does Hari Raya Aidilfitri come?",
+     "options": [
+      {
+       "text": "Selepas sebulan berpuasa.",
+       "meaning": "After a month of fasting."
+      },
+      {
+       "text": "Sebelum bulan Ramadan.",
+       "meaning": "Before the month of Ramadan."
+      },
+      {
+       "text": "Pada awal tahun baru.",
+       "meaning": "At the start of the new year."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Apa itu “balik kampung”?",
+     "meaning": "What is \"balik kampung\"?",
+     "options": [
+      {
+       "text": "Pergi bercuti ke luar negara.",
+       "meaning": "Going on holiday abroad."
+      },
+      {
+       "text": "Pulang dari bandar ke kampung.",
+       "meaning": "Going back from the city to the village."
+      },
+      {
+       "text": "Berpindah ke bandar.",
+       "meaning": "Moving to the city."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Kenapa kanak-kanak suka Hari Raya?",
+     "meaning": "Why do children like Hari Raya?",
+     "options": [
+      {
+       "text": "Mereka tidak perlu ke sekolah.",
+       "meaning": "They don't have to go to school."
+      },
+      {
+       "text": "Mereka boleh tidur lewat.",
+       "meaning": "They can stay up late."
+      },
+      {
+       "text": "Mereka mendapat duit raya.",
+       "meaning": "They get Raya money."
+      }
+     ],
+     "answer": 2
+    }
    ]
   },
   {
@@ -307,6 +779,65 @@
      "word": "kuali",
      "reading": "",
      "meaning": "wok"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Bila hari jadi ayah?",
+     "meaning": "When is father's birthday?",
+     "options": [
+      {
+       "text": "Hari Sabtu.",
+       "meaning": "On Saturday."
+      },
+      {
+       "text": "Hari Ahad.",
+       "meaning": "On Sunday."
+      },
+      {
+       "text": "Hari Jumaat.",
+       "meaning": "On Friday."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Apa hadiah untuk ayah?",
+     "meaning": "What is the present for father?",
+     "options": [
+      {
+       "text": "Buku masakan.",
+       "meaning": "A cookbook."
+      },
+      {
+       "text": "Kuali baru.",
+       "meaning": "A new wok."
+      },
+      {
+       "text": "Baju baru.",
+       "meaning": "A new shirt."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Siapa yang akan buat kek?",
+     "meaning": "Who will make the cake?",
+     "options": [
+      {
+       "text": "Kakak.",
+       "meaning": "The older sister."
+      },
+      {
+       "text": "Kedai kek.",
+       "meaning": "The cake shop."
+      },
+      {
+       "text": "Mak.",
+       "meaning": "Mum."
+      }
+     ],
+     "answer": 2
     }
    ]
   },
@@ -342,6 +873,65 @@
      "reading": "",
      "meaning": "famous"
     }
+   ],
+   "questions": [
+    {
+     "question": "Bagaimana Siti dan adiknya pergi ke Ipoh?",
+     "meaning": "How did Siti and her younger sibling go to Ipoh?",
+     "options": [
+      {
+       "text": "Dengan kereta api.",
+       "meaning": "By train."
+      },
+      {
+       "text": "Dengan bas.",
+       "meaning": "By bus."
+      },
+      {
+       "text": "Dengan kereta.",
+       "meaning": "By car."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Siapa menunggu mereka di stesen?",
+     "meaning": "Who was waiting for them at the station?",
+     "options": [
+      {
+       "text": "Ibu mereka.",
+       "meaning": "Their mother."
+      },
+      {
+       "text": "Nenek mereka.",
+       "meaning": "Their grandmother."
+      },
+      {
+       "text": "Pak cik mereka.",
+       "meaning": "Their uncle."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Apa yang mereka minum di kedai kopi?",
+     "meaning": "What did they drink at the coffee shop?",
+     "options": [
+      {
+       "text": "Teh tarik.",
+       "meaning": "Teh tarik."
+      },
+      {
+       "text": "Air kelapa.",
+       "meaning": "Coconut water."
+      },
+      {
+       "text": "Kopi putih.",
+       "meaning": "White coffee."
+      }
+     ],
+     "answer": 2
+    }
    ]
   },
   {
@@ -370,6 +960,65 @@
        "reading": "niaga",
        "meaning": "to trade"
       }
+     ],
+     "questions": [
+      {
+       "question": "Bagaimana Aiman dan Sara pergi ke Melaka?",
+       "meaning": "How did Aiman and Sara go to Melaka?",
+       "options": [
+        {
+         "text": "Dengan bas.",
+         "meaning": "By bus."
+        },
+        {
+         "text": "Dengan kereta api.",
+         "meaning": "By train."
+        },
+        {
+         "text": "Dengan kereta.",
+         "meaning": "By car."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Kenapa Melaka terkenal?",
+       "meaning": "Why is Melaka famous?",
+       "options": [
+        {
+         "text": "Ada banyak pantai yang cantik dan bersih.",
+         "meaning": "It has many beautiful, clean beaches."
+        },
+        {
+         "text": "Kapal dari banyak negara datang berniaga.",
+         "meaning": "Ships from many countries came to trade."
+        },
+        {
+         "text": "Ada gunung yang tinggi dan sejuk.",
+         "meaning": "It has a high, cool mountain."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Apa yang mereka buat dahulu apabila sampai?",
+       "meaning": "What did they do first when they arrived?",
+       "options": [
+        {
+         "text": "Makan tengah hari.",
+         "meaning": "Have lunch."
+        },
+        {
+         "text": "Pergi ke pasar malam.",
+         "meaning": "Go to the night market."
+        },
+        {
+         "text": "Berehat di hotel.",
+         "meaning": "Rest at the hotel."
+        }
+       ],
+       "answer": 2
+      }
      ]
     },
     {
@@ -385,6 +1034,65 @@
        "word": "beca",
        "reading": "beca",
        "meaning": "trishaw"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Apa warna bangunan lama di pusat bandar?",
+       "meaning": "What colour are the old buildings in the town centre?",
+       "options": [
+        {
+         "text": "Merah.",
+         "meaning": "Red."
+        },
+        {
+         "text": "Putih.",
+         "meaning": "White."
+        },
+        {
+         "text": "Kuning.",
+         "meaning": "Yellow."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Siapa membuat Stadthuys?",
+       "meaning": "Who built the Stadthuys?",
+       "options": [
+        {
+         "text": "Orang Portugis.",
+         "meaning": "The Portuguese."
+        },
+        {
+         "text": "Orang Belanda.",
+         "meaning": "The Dutch."
+        },
+        {
+         "text": "Orang Inggeris.",
+         "meaning": "The British."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Apa warna bunga pada beca yang mereka naik?",
+       "meaning": "What colour were the flowers on the trishaw they rode?",
+       "options": [
+        {
+         "text": "Kuning.",
+         "meaning": "Yellow."
+        },
+        {
+         "text": "Putih.",
+         "meaning": "White."
+        },
+        {
+         "text": "Merah jambu.",
+         "meaning": "Pink."
+        }
+       ],
+       "answer": 2
       }
      ]
     },
@@ -408,6 +1116,65 @@
        "reading": "sate",
        "meaning": "satay"
       }
+     ],
+     "questions": [
+      {
+       "question": "Bila Jalan Jonker menjadi pasar malam?",
+       "meaning": "When does Jonker Street become a night market?",
+       "options": [
+        {
+         "text": "Pada hujung minggu.",
+         "meaning": "At weekends."
+        },
+        {
+         "text": "Setiap malam.",
+         "meaning": "Every night."
+        },
+        {
+         "text": "Pada hari Isnin.",
+         "meaning": "On Mondays."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Apa yang pelik tentang nasi ayam itu?",
+       "meaning": "What was unusual about the chicken rice?",
+       "options": [
+        {
+         "text": "Nasinya berwarna biru.",
+         "meaning": "The rice was blue."
+        },
+        {
+         "text": "Nasinya bulat seperti bola.",
+         "meaning": "The rice was round like balls."
+        },
+        {
+         "text": "Nasinya sangat pedas.",
+         "meaning": "The rice was very spicy."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Kenapa nasinya bulat, kata pak cik itu?",
+       "meaning": "Why is the rice round, according to the seller?",
+       "options": [
+        {
+         "text": "Supaya nampak cantik dan menarik.",
+         "meaning": "So that it looks pretty and attractive."
+        },
+        {
+         "text": "Supaya murah dan cepat dimasak.",
+         "meaning": "So that it's cheap and quick to cook."
+        },
+        {
+         "text": "Supaya senang dimakan dan tidak cepat sejuk.",
+         "meaning": "So that it's easy to eat and doesn't get cold quickly."
+        }
+       ],
+       "answer": 2
+      }
      ]
     },
     {
@@ -430,6 +1197,65 @@
        "word": "layang-layang",
        "reading": "layang-layang",
        "meaning": "kite"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Apa yang berlaku apabila Aiman membeli air?",
+       "meaning": "What happened when Aiman bought a drink?",
+       "options": [
+        {
+         "text": "Sara hilang.",
+         "meaning": "Sara disappeared."
+        },
+        {
+         "text": "Sara jatuh.",
+         "meaning": "Sara fell."
+        },
+        {
+         "text": "Sara menangis.",
+         "meaning": "Sara cried."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Apa yang Sara sedang lihat?",
+       "meaning": "What was Sara watching?",
+       "options": [
+        {
+         "text": "Seorang lelaki memasak sate.",
+         "meaning": "A man cooking satay."
+        },
+        {
+         "text": "Seorang lelaki tua membuat layang-layang.",
+         "meaning": "An old man making kites."
+        },
+        {
+         "text": "Seorang wanita menjual baju.",
+         "meaning": "A woman selling clothes."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Apa yang Aiman beli untuk Sara?",
+       "meaning": "What did Aiman buy for Sara?",
+       "options": [
+        {
+         "text": "Sebuah anak patung.",
+         "meaning": "A doll."
+        },
+        {
+         "text": "Sebuah beca mainan.",
+         "meaning": "A toy trishaw."
+        },
+        {
+         "text": "Sebuah layang-layang kecil.",
+         "meaning": "A small kite."
+        }
+       ],
+       "answer": 2
       }
      ]
     },
@@ -461,6 +1287,65 @@
        "word": "terbenam",
        "reading": "terbenam",
        "meaning": "set (of the sun)"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Apa yang ada di atas Bukit St. Paul?",
+       "meaning": "What is on top of St. Paul's Hill?",
+       "options": [
+        {
+         "text": "Gereja lama tanpa bumbung.",
+         "meaning": "An old church without a roof."
+        },
+        {
+         "text": "Masjid lama yang besar.",
+         "meaning": "A big old mosque."
+        },
+        {
+         "text": "Hotel baru yang tinggi.",
+         "meaning": "A tall new hotel."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Apa yang mereka buat pada petang itu?",
+       "meaning": "What did they do that afternoon?",
+       "options": [
+        {
+         "text": "Mereka naik bot.",
+         "meaning": "They took a boat."
+        },
+        {
+         "text": "Mereka melihat matahari terbenam.",
+         "meaning": "They watched the sunset."
+        },
+        {
+         "text": "Mereka pergi ke pasar malam.",
+         "meaning": "They went to the night market."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Apa kata Aiman tentang lain kali?",
+       "meaning": "What does Aiman say about next time?",
+       "options": [
+        {
+         "text": "Sara perlu tidur awal.",
+         "meaning": "Sara must go to bed early."
+        },
+        {
+         "text": "Sara perlu bawa wang sendiri.",
+         "meaning": "Sara must bring her own money."
+        },
+        {
+         "text": "Sara tidak boleh hilang lagi.",
+         "meaning": "Sara must not get lost again."
+        }
+       ],
+       "answer": 2
       }
      ]
     }
@@ -532,6 +1417,65 @@
      "reading": "",
      "meaning": "calm"
     }
+   ],
+   "questions": [
+    {
+     "question": "Di mana Farid mula bekerja?",
+     "meaning": "Where did Farid start working?",
+     "options": [
+      {
+       "text": "Di syarikat komputer di Pulau Pinang.",
+       "meaning": "At a computer company in Penang."
+      },
+      {
+       "text": "Di bank di Kuala Lumpur.",
+       "meaning": "At a bank in Kuala Lumpur."
+      },
+      {
+       "text": "Di sekolah di Pulau Pinang.",
+       "meaning": "At a school in Penang."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Kenapa Farid bangun awal?",
+     "meaning": "Why did Farid get up early?",
+     "options": [
+      {
+       "text": "Rumahnya jauh dari pejabat.",
+       "meaning": "His house is far from the office."
+      },
+      {
+       "text": "Dia tidak mahu lambat.",
+       "meaning": "He didn't want to be late."
+      },
+      {
+       "text": "Dia mahu bersenam dahulu.",
+       "meaning": "He wanted to exercise first."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Apa yang membuat Farid berasa lebih tenang?",
+     "meaning": "What made Farid feel calmer?",
+     "options": [
+      {
+       "text": "Panggilan daripada ibunya.",
+       "meaning": "A call from his mother."
+      },
+      {
+       "text": "Makan tengah hari yang sedap.",
+       "meaning": "A tasty lunch."
+      },
+      {
+       "text": "Cerita seorang rakan sekerja yang lebih tua.",
+       "meaning": "An older colleague's story."
+      }
+     ],
+     "answer": 2
+    }
    ]
   },
   {
@@ -579,6 +1523,65 @@
      "word": "mesin basuh",
      "reading": "",
      "meaning": "washing machine"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Berapa sewa bilik itu sebulan?",
+     "meaning": "How much is the room per month?",
+     "options": [
+      {
+       "text": "Lima ratus ringgit.",
+       "meaning": "Five hundred ringgit."
+      },
+      {
+       "text": "Tiga ratus ringgit.",
+       "meaning": "Three hundred ringgit."
+      },
+      {
+       "text": "Lapan ratus ringgit.",
+       "meaning": "Eight hundred ringgit."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Kenapa pemanggil memerlukan internet yang laju?",
+     "meaning": "Why does the caller need fast internet?",
+     "options": [
+      {
+       "text": "Dia suka menonton filem.",
+       "meaning": "They like watching films."
+      },
+      {
+       "text": "Dia bekerja dari rumah.",
+       "meaning": "They work from home."
+      },
+      {
+       "text": "Dia seorang pelajar.",
+       "meaning": "They are a student."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Bila pemanggil boleh datang tengok bilik?",
+     "meaning": "When can the caller come to see the room?",
+     "options": [
+      {
+       "text": "Esok pagi.",
+       "meaning": "Tomorrow morning."
+      },
+      {
+       "text": "Hujung minggu ini.",
+       "meaning": "This weekend."
+      },
+      {
+       "text": "Malam ini pukul lapan.",
+       "meaning": "Tonight at eight."
+      }
+     ],
+     "answer": 2
     }
    ]
   },
@@ -638,6 +1641,65 @@
      "reading": "",
      "meaning": "memory"
     }
+   ],
+   "questions": [
+    {
+     "question": "Apa gelaran durian di Malaysia?",
+     "meaning": "What is the durian called in Malaysia?",
+     "options": [
+      {
+       "text": "Raja buah.",
+       "meaning": "The king of fruits."
+      },
+      {
+       "text": "Ratu buah.",
+       "meaning": "The queen of fruits."
+      },
+      {
+       "text": "Buah emas.",
+       "meaning": "The golden fruit."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Kenapa durian tidak dibenarkan di banyak hotel?",
+     "meaning": "Why is durian not allowed in many hotels?",
+     "options": [
+      {
+       "text": "Ia terlalu mahal.",
+       "meaning": "It is too expensive."
+      },
+      {
+       "text": "Baunya sangat kuat.",
+       "meaning": "Its smell is very strong."
+      },
+      {
+       "text": "Ia terlalu berat.",
+       "meaning": "It is too heavy."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Bila musim durian biasanya?",
+     "meaning": "When is the durian season usually?",
+     "options": [
+      {
+       "text": "Pada awal tahun.",
+       "meaning": "At the start of the year."
+      },
+      {
+       "text": "Pada akhir tahun.",
+       "meaning": "At the end of the year."
+      },
+      {
+       "text": "Pada pertengahan tahun.",
+       "meaning": "In the middle of the year."
+      }
+     ],
+     "answer": 2
+    }
    ]
   },
   {
@@ -680,6 +1742,65 @@
      "word": "halaman",
      "reading": "",
      "meaning": "yard, garden"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Apa yang mereka beri kepada nenek pada hari jadinya?",
+     "meaning": "What did they give grandma on her birthday?",
+     "options": [
+      {
+       "text": "Sebuah telefon pintar.",
+       "meaning": "A smartphone."
+      },
+      {
+       "text": "Sebuah komputer.",
+       "meaning": "A computer."
+      },
+      {
+       "text": "Sebuah televisyen.",
+       "meaning": "A television."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Apa reaksi nenek pada mulanya?",
+     "meaning": "How did grandma react at first?",
+     "options": [
+      {
+       "text": "Dia sangat gembira.",
+       "meaning": "She was very happy."
+      },
+      {
+       "text": "Dia tidak berminat langsung.",
+       "meaning": "She wasn't interested at all."
+      },
+      {
+       "text": "Dia terus pandai menggunakannya.",
+       "meaning": "She knew how to use it straight away."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Apa yang nenek hantar sekarang?",
+     "meaning": "What does grandma send now?",
+     "options": [
+      {
+       "text": "Resipi masakan.",
+       "meaning": "Recipes."
+      },
+      {
+       "text": "Surat melalui pos.",
+       "meaning": "Letters by post."
+      },
+      {
+       "text": "Gambar bunga di halamannya.",
+       "meaning": "Photos of the flowers in her garden."
+      }
+     ],
+     "answer": 2
     }
    ]
   },
@@ -730,6 +1851,65 @@
      "reading": "",
      "meaning": "bright"
     }
+   ],
+   "questions": [
+    {
+     "question": "Di negeri mana batik sangat terkenal?",
+     "meaning": "In which states is batik especially famous?",
+     "options": [
+      {
+       "text": "Kelantan dan Terengganu.",
+       "meaning": "Kelantan and Terengganu."
+      },
+      {
+       "text": "Johor dan Melaka.",
+       "meaning": "Johor and Melaka."
+      },
+      {
+       "text": "Sabah dan Sarawak.",
+       "meaning": "Sabah and Sarawak."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Apa yang digunakan untuk melukis corak dengan tangan?",
+     "meaning": "What is used to draw patterns by hand?",
+     "options": [
+      {
+       "text": "Cat minyak.",
+       "meaning": "Oil paint."
+      },
+      {
+       "text": "Lilin panas.",
+       "meaning": "Hot wax."
+      },
+      {
+       "text": "Pensel warna.",
+       "meaning": "Coloured pencils."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Corak apa yang biasa pada batik Malaysia?",
+     "meaning": "Which patterns are common on Malaysian batik?",
+     "options": [
+      {
+       "text": "Manusia dan haiwan.",
+       "meaning": "People and animals."
+      },
+      {
+       "text": "Rumah dan kapal.",
+       "meaning": "Houses and ships."
+      },
+      {
+       "text": "Bunga dan daun.",
+       "meaning": "Flowers and leaves."
+      }
+     ],
+     "answer": 2
+    }
    ]
   },
   {
@@ -772,6 +1952,65 @@
        "reading": "jahat",
        "meaning": "evil"
       }
+     ],
+     "questions": [
+      {
+       "question": "Ke mana Priya menjemput Nurul?",
+       "meaning": "Where did Priya invite Nurul?",
+       "options": [
+        {
+         "text": "Ke rumahnya di Klang.",
+         "meaning": "To her home in Klang."
+        },
+        {
+         "text": "Ke rumahnya di Ipoh.",
+         "meaning": "To her home in Ipoh."
+        },
+        {
+         "text": "Ke kuil di Kuala Lumpur.",
+         "meaning": "To a temple in Kuala Lumpur."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Apa yang diraikan pada Deepavali?",
+       "meaning": "What is celebrated at Deepavali?",
+       "options": [
+        {
+         "text": "Tahun baru.",
+         "meaning": "The new year."
+        },
+        {
+         "text": "Kemenangan cahaya atas kegelapan.",
+         "meaning": "Light's victory over darkness."
+        },
+        {
+         "text": "Musim menuai.",
+         "meaning": "The harvest."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Apa yang Nurul perlu bawa?",
+       "meaning": "What does Nurul need to bring?",
+       "options": [
+        {
+         "text": "Kuih untuk keluarga Priya.",
+         "meaning": "Cakes for Priya's family."
+        },
+        {
+         "text": "Hadiah untuk ibu Priya.",
+         "meaning": "A present for Priya's mother."
+        },
+        {
+         "text": "Perut yang kosong.",
+         "meaning": "An empty stomach."
+        }
+       ],
+       "answer": 2
+      }
      ]
     },
     {
@@ -808,6 +2047,65 @@
        "word": "kagum",
        "reading": "kagum",
        "meaning": "amazed"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Apa itu kolam di rumah Priya?",
+       "meaning": "What is the kolam at Priya's house?",
+       "options": [
+        {
+         "text": "Gambar bunga di atas lantai.",
+         "meaning": "A flower picture on the floor."
+        },
+        {
+         "text": "Kolam ikan di hadapan rumah.",
+         "meaning": "A fish pond in front of the house."
+        },
+        {
+         "text": "Lampu kecil di pintu.",
+         "meaning": "Small lights at the door."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Kolam dibuat daripada apa?",
+       "meaning": "What is the kolam made of?",
+       "options": [
+        {
+         "text": "Bunga dan daun.",
+         "meaning": "Flowers and leaves."
+        },
+        {
+         "text": "Beras dan serbuk berwarna.",
+         "meaning": "Rice and coloured powder."
+        },
+        {
+         "text": "Pasir dan batu.",
+         "meaning": "Sand and stones."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Apa yang berlaku kepada kolam itu nanti?",
+       "meaning": "What happens to the kolam later?",
+       "options": [
+        {
+         "text": "Ia disimpan untuk tahun depan.",
+         "meaning": "It is kept for next year."
+        },
+        {
+         "text": "Hujan membasuhnya.",
+         "meaning": "The rain washes it away."
+        },
+        {
+         "text": "Burung dan semut makan berasnya.",
+         "meaning": "Birds and ants eat the rice."
+        }
+       ],
+       "answer": 2
       }
      ]
     },
@@ -846,6 +2144,65 @@
        "reading": "rangup",
        "meaning": "crispy"
       }
+     ],
+     "questions": [
+      {
+       "question": "Kenapa Nurul terharu?",
+       "meaning": "Why was Nurul touched?",
+       "options": [
+        {
+         "text": "Puan Lakshmi membeli daging halal untuknya.",
+         "meaning": "Puan Lakshmi bought halal meat for her."
+        },
+        {
+         "text": "Priya memberinya hadiah.",
+         "meaning": "Priya gave her a present."
+        },
+        {
+         "text": "Puan Lakshmi memberinya sari.",
+         "meaning": "Puan Lakshmi gave her a sari."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Apa itu murukku?",
+       "meaning": "What is murukku?",
+       "options": [
+        {
+         "text": "Kari kambing.",
+         "meaning": "Mutton curry."
+        },
+        {
+         "text": "Kuih yang rangup.",
+         "meaning": "A crunchy snack."
+        },
+        {
+         "text": "Nasi beriani.",
+         "meaning": "Biryani rice."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Bila Puan Lakshmi mula membuat kuih?",
+       "meaning": "When did Puan Lakshmi start making the snacks?",
+       "options": [
+        {
+         "text": "Sehari sebelum Deepavali.",
+         "meaning": "A day before Deepavali."
+        },
+        {
+         "text": "Seminggu sebelum Deepavali.",
+         "meaning": "A week before Deepavali."
+        },
+        {
+         "text": "Dua minggu sebelum Deepavali.",
+         "meaning": "Two weeks before Deepavali."
+        }
+       ],
+       "answer": 2
+      }
      ]
     },
     {
@@ -877,6 +2234,65 @@
        "word": "kurung",
        "reading": "",
        "meaning": "baju kurung (traditional Malay dress)"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Apa yang Encik Raju beri kepada kanak-kanak?",
+       "meaning": "What did Encik Raju give the children?",
+       "options": [
+        {
+         "text": "Sampul ungu berisi wang.",
+         "meaning": "Purple envelopes with money."
+        },
+        {
+         "text": "Sampul hijau berisi wang.",
+         "meaning": "Green envelopes with money."
+        },
+        {
+         "text": "Kotak berisi kuih.",
+         "meaning": "Boxes of snacks."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Siapa tetamu di rumah Priya?",
+       "meaning": "Who were the guests at Priya's house?",
+       "options": [
+        {
+         "text": "Pelancong dan wartawan dari luar negara.",
+         "meaning": "Tourists and journalists from abroad."
+        },
+        {
+         "text": "Jiran, kawan dan keluarga dari jauh.",
+         "meaning": "Neighbours, friends and family from far away."
+        },
+        {
+         "text": "Guru dan murid dari sekolah Priya.",
+         "meaning": "Teachers and pupils from Priya's school."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Menurut Encik Raju, apa yang sama pada setiap hari raya?",
+       "meaning": "According to Encik Raju, what is the same at every festival?",
+       "options": [
+        {
+         "text": "Hadiah dan sampul wang untuk kanak-kanak.",
+         "meaning": "Presents and money envelopes for children."
+        },
+        {
+         "text": "Baju baru dan pelita di sekeliling rumah.",
+         "meaning": "New clothes and lamps around the house."
+        },
+        {
+         "text": "Perasaannya: keluarga, makanan dan kawan-kawan.",
+         "meaning": "The feeling: family, food and friends."
+        }
+       ],
+       "answer": 2
       }
      ]
     },
@@ -915,6 +2331,65 @@
        "word": "ketupat",
        "reading": "ketupat",
        "meaning": "ketupat (rice cake in woven palm leaves)"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Pelita itu dibuat daripada apa?",
+       "meaning": "What are the lamps made of?",
+       "options": [
+        {
+         "text": "Tanah liat.",
+         "meaning": "Clay."
+        },
+        {
+         "text": "Kaca.",
+         "meaning": "Glass."
+        },
+        {
+         "text": "Kertas.",
+         "meaning": "Paper."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Apa yang Puan Lakshmi beri kepada Nurul?",
+       "meaning": "What did Puan Lakshmi give Nurul?",
+       "options": [
+        {
+         "text": "Sehelai sari.",
+         "meaning": "A sari."
+        },
+        {
+         "text": "Sebuah bekas penuh kuih.",
+         "meaning": "A container full of snacks."
+        },
+        {
+         "text": "Sebuah pelita.",
+         "meaning": "A lamp."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Apa janji Nurul kepada dirinya?",
+       "meaning": "What did Nurul promise herself?",
+       "options": [
+        {
+         "text": "Dia akan belajar memasak kari.",
+         "meaning": "She will learn to cook curry."
+        },
+        {
+         "text": "Dia akan datang setiap Deepavali.",
+         "meaning": "She will come every Deepavali."
+        },
+        {
+         "text": "Dia akan mengajar Priya membuat ketupat.",
+         "meaning": "She will teach Priya to make ketupat."
+        }
+       ],
+       "answer": 2
       }
      ]
     }
@@ -968,6 +2443,65 @@
        "reading": "teruja",
        "meaning": "excited"
       }
+     ],
+     "questions": [
+      {
+       "question": "Hakim akan mengajar apa?",
+       "meaning": "What will Hakim teach?",
+       "options": [
+        {
+         "text": "Bahasa Inggeris.",
+         "meaning": "English."
+        },
+        {
+         "text": "Bahasa Melayu.",
+         "meaning": "Malay."
+        },
+        {
+         "text": "Matematik.",
+         "meaning": "Maths."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Di mana Hakim akan mengajar?",
+       "meaning": "Where will Hakim teach?",
+       "options": [
+        {
+         "text": "Di sebuah bandar besar di Sabah.",
+         "meaning": "In a big town in Sabah."
+        },
+        {
+         "text": "Di sebuah kampung kecil di Sabah.",
+         "meaning": "In a small village in Sabah."
+        },
+        {
+         "text": "Di sebuah sekolah di Ipoh.",
+         "meaning": "At a school in Ipoh."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Apa yang Hakim mahu lihat sendiri?",
+       "meaning": "What does Hakim want to see for himself?",
+       "options": [
+        {
+         "text": "Laut di Kota Kinabalu.",
+         "meaning": "The sea at Kota Kinabalu."
+        },
+        {
+         "text": "Hutan hujan di Sarawak.",
+         "meaning": "The rainforest in Sarawak."
+        },
+        {
+         "text": "Gunung Kinabalu.",
+         "meaning": "Mount Kinabalu."
+        }
+       ],
+       "answer": 2
+      }
      ]
     },
     {
@@ -999,6 +2533,65 @@
        "reading": "ibunda",
        "meaning": "mother (bahasa ibunda: mother tongue)"
       }
+     ],
+     "questions": [
+      {
+       "question": "Bagaimana Hakim pergi dari Kota Kinabalu ke sekolah?",
+       "meaning": "How did Hakim travel from Kota Kinabalu to the school?",
+       "options": [
+        {
+         "text": "Dengan van.",
+         "meaning": "By van."
+        },
+        {
+         "text": "Dengan bas.",
+         "meaning": "By bus."
+        },
+        {
+         "text": "Dengan kapal terbang.",
+         "meaning": "By plane."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Berapa orang murid di sekolah itu?",
+       "meaning": "How many pupils are at the school?",
+       "options": [
+        {
+         "text": "Kira-kira tiga puluh.",
+         "meaning": "About thirty."
+        },
+        {
+         "text": "Kira-kira seratus.",
+         "meaning": "About a hundred."
+        },
+        {
+         "text": "Kira-kira lima ratus.",
+         "meaning": "About five hundred."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Bahasa Inggeris ialah bahasa yang keberapa bagi murid?",
+       "meaning": "Which language is English for the pupils?",
+       "options": [
+        {
+         "text": "Bahasa pertama.",
+         "meaning": "Their first language."
+        },
+        {
+         "text": "Bahasa kedua.",
+         "meaning": "Their second language."
+        },
+        {
+         "text": "Bahasa ketiga.",
+         "meaning": "Their third language."
+        }
+       ],
+       "answer": 2
+      }
      ]
     },
     {
@@ -1023,6 +2616,65 @@
        "word": "menjerit",
        "reading": "jerit",
        "meaning": "to shout"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Apa masalah Hakim pada minggu pertama?",
+       "meaning": "What was Hakim's problem in the first week?",
+       "options": [
+        {
+         "text": "Murid diam dan tidak menjawab.",
+         "meaning": "The pupils were silent and didn't answer."
+        },
+        {
+         "text": "Murid selalu lambat.",
+         "meaning": "The pupils were always late."
+        },
+        {
+         "text": "Murid bising dalam kelas.",
+         "meaning": "The pupils were noisy in class."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Apa yang Hakim bawa ke kelas?",
+       "meaning": "What did Hakim bring to class?",
+       "options": [
+        {
+         "text": "Gitar.",
+         "meaning": "A guitar."
+        },
+        {
+         "text": "Bola.",
+         "meaning": "A ball."
+        },
+        {
+         "text": "Buku cerita.",
+         "meaning": "Storybooks."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Apa perkataan Inggeris pertama yang Jenny sebut?",
+       "meaning": "What was the first English word Jenny said?",
+       "options": [
+        {
+         "text": "“Book”.",
+         "meaning": "\"Book\"."
+        },
+        {
+         "text": "“Teacher”.",
+         "meaning": "\"Teacher\"."
+        },
+        {
+         "text": "“Ball”.",
+         "meaning": "\"Ball\"."
+        }
+       ],
+       "answer": 2
       }
      ]
     },
@@ -1066,6 +2718,65 @@
        "reading": "tari",
        "meaning": "dance"
       }
+     ],
+     "questions": [
+      {
+       "question": "Apa itu Pesta Kaamatan?",
+       "meaning": "What is the Kaamatan festival?",
+       "options": [
+        {
+         "text": "Pesta menuai.",
+         "meaning": "A harvest festival."
+        },
+        {
+         "text": "Pesta tahun baru.",
+         "meaning": "A new year festival."
+        },
+        {
+         "text": "Pesta perkahwinan.",
+         "meaning": "A wedding festival."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Apa yang Hakim tolak dengan sopan?",
+       "meaning": "What did Hakim politely refuse?",
+       "options": [
+        {
+         "text": "Sayur hutan.",
+         "meaning": "Jungle vegetables."
+        },
+        {
+         "text": "Minuman tradisional daripada beras.",
+         "meaning": "A traditional rice drink."
+        },
+        {
+         "text": "Nasi dan ikan.",
+         "meaning": "Rice and fish."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Kenapa semua orang ketawa melihat Hakim?",
+       "meaning": "Why did everyone laugh watching Hakim?",
+       "options": [
+        {
+         "text": "Dia jatuh semasa menari.",
+         "meaning": "He fell while dancing."
+        },
+        {
+         "text": "Dia memakai baju yang lucu.",
+         "meaning": "He wore funny clothes."
+        },
+        {
+         "text": "Dia tidak pandai menari.",
+         "meaning": "He couldn't dance well."
+        }
+       ],
+       "answer": 2
+      }
      ]
     },
     {
@@ -1088,6 +2799,65 @@
        "word": "darjah",
        "reading": "darjah",
        "meaning": "school year (in primary school)"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Berapa lama Hakim sudah mengajar di sekolah itu?",
+       "meaning": "How long has Hakim been teaching at the school?",
+       "options": [
+        {
+         "text": "Tiga tahun.",
+         "meaning": "Three years."
+        },
+        {
+         "text": "Setahun.",
+         "meaning": "One year."
+        },
+        {
+         "text": "Lima tahun.",
+         "meaning": "Five years."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Apa yang Jenny tulis dalam kad?",
+       "meaning": "What did Jenny write in the card?",
+       "options": [
+        {
+         "text": "Selamat jalan, cikgu. Jaga diri.",
+         "meaning": "Goodbye, teacher. Take care."
+        },
+        {
+         "text": "Terima kasih, cikgu. Tolong tinggal di sini.",
+         "meaning": "Thank you, teacher. Please stay here."
+        },
+        {
+         "text": "Kami akan rindu cikgu. Jumpa lagi.",
+         "meaning": "We will miss you, teacher. See you again."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Apa keputusan Hakim?",
+       "meaning": "What did Hakim decide?",
+       "options": [
+        {
+         "text": "Berpindah ke Ipoh.",
+         "meaning": "To move to Ipoh."
+        },
+        {
+         "text": "Berhenti menjadi guru.",
+         "meaning": "To stop being a teacher."
+        },
+        {
+         "text": "Tinggal setahun lagi di Sabah.",
+         "meaning": "To stay another year in Sabah."
+        }
+       ],
+       "answer": 2
       }
      ]
     }
