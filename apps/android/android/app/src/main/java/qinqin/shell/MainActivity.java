@@ -60,6 +60,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(SpeechPlugin.class);
         registerPlugin(FilesPlugin.class);
         registerPlugin(SharePlugin.class);
+        registerPlugin(PrintPlugin.class);
         registerPlugin(NotificationsPlugin.class);
         registerUpdater();
         super.onCreate(savedInstanceState);

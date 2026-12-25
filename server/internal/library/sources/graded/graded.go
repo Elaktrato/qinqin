@@ -78,14 +78,17 @@ type Text struct {
 	Chapters   []Chapter `json:"chapters,omitempty"`
 	Names      []string  `json:"names"`
 	Glosses    []Gloss   `json:"glosses"`
+	// Questions about a short text (questions.go); a story keeps them in its chapters.
+	Questions []Question `json:"questions,omitempty"`
 }
 
 // Chapter is one chapter of a story: read in one sitting, held to the story's level on its own with its own
 // glosses.
 type Chapter struct {
-	Title      string   `json:"title"`
-	Paragraphs []string `json:"paragraphs"`
-	Glosses    []Gloss  `json:"glosses"`
+	Title      string     `json:"title"`
+	Paragraphs []string   `json:"paragraphs"`
+	Glosses    []Gloss    `json:"glosses"`
+	Questions  []Question `json:"questions,omitempty"`
 }
 
 // Story reports whether a text is a story in chapters.
@@ -96,7 +99,7 @@ func (t Text) Parts() []Chapter {
 	if t.Story() {
 		return t.Chapters
 	}
-	return []Chapter{{Title: t.Title, Paragraphs: t.Paragraphs, Glosses: t.Glosses}}
+	return []Chapter{{Title: t.Title, Paragraphs: t.Paragraphs, Glosses: t.Glosses, Questions: t.Questions}}
 }
 
 // AllParagraphs are a text's paragraphs, chapter after chapter.
@@ -215,8 +218,8 @@ func (f *File) checkText(t *Text) error {
 		if t.Kind != KindStory {
 			return fmt.Errorf("kind %q: only a story has chapters", t.Kind)
 		}
-		if len(t.Paragraphs) > 0 || len(t.Glosses) > 0 {
-			return errors.New("a story keeps its paragraphs and glosses in its chapters")
+		if len(t.Paragraphs) > 0 || len(t.Glosses) > 0 || len(t.Questions) > 0 {
+			return errors.New("a story keeps its paragraphs, glosses and questions in its chapters")
 		}
 		if len(t.Chapters) < minChapters || len(t.Chapters) > maxChapters {
 			return fmt.Errorf("chapters: %d, want %d to %d", len(t.Chapters), minChapters, maxChapters)
@@ -275,18 +278,8 @@ func (f *File) checkPart(c Chapter) error {
 		if strings.TrimSpace(p) != p || p == "" || utf8.RuneCountInString(p) > maxParagraphRunes {
 			return fmt.Errorf("paragraph %q is empty, padded or longer than %d characters", short(p), maxParagraphRunes)
 		}
-		for _, r := range p {
-			if unicode.IsControl(r) {
-				return fmt.Errorf("paragraph %q has a control character", short(p))
-			}
-			switch {
-			case !words && r < utf8.RuneSelf && (unicode.IsLetter(r) || unicode.IsDigit(r)):
-				return fmt.Errorf("paragraph %q has Latin letters or digits", short(p))
-			case words && unicode.IsDigit(r):
-				return fmt.Errorf("paragraph %q has digits", short(p))
-			case words && unicode.IsLetter(r) && !lang.FitsScript(f.Language, string(r)):
-				return fmt.Errorf("paragraph %q has a letter outside the language's script", short(p))
-			}
+		if problem := f.scriptProblem(p); problem != "" {
+			return fmt.Errorf("paragraph %q has %s", short(p), problem)
 		}
 	}
 	if len(c.Glosses) > maxGlosses {
@@ -304,7 +297,27 @@ func (f *File) checkPart(c Chapter) error {
 		}
 		glossed[g.Word] = true
 	}
-	return nil
+	return f.checkQuestions(c.Questions)
+}
+
+// scriptProblem says what a paragraph, question or option has that the language's text may not ("" when nothing):
+// a control character; in Chinese and Japanese ASCII letters or digits; in a word language digits or a letter outside
+// its script.
+func (f *File) scriptProblem(s string) string {
+	words := WordLanguage(f.Language)
+	for _, r := range s {
+		switch {
+		case unicode.IsControl(r):
+			return "a control character"
+		case !words && r < utf8.RuneSelf && (unicode.IsLetter(r) || unicode.IsDigit(r)):
+			return "Latin letters or digits"
+		case words && unicode.IsDigit(r):
+			return "digits"
+		case words && unicode.IsLetter(r) && !lang.FitsScript(f.Language, string(r)):
+			return "a letter outside the language's script"
+		}
+	}
+	return ""
 }
 
 // plain: not empty, not padded, at most n runes, no control characters.

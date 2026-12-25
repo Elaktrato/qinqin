@@ -12,6 +12,7 @@ import (
 	"qinqin/internal/lemmaforms"
 	"qinqin/internal/lemmapack"
 	"qinqin/internal/pack"
+	"qinqin/internal/phrasebooks"
 	"qinqin/internal/themes"
 )
 
@@ -102,6 +103,10 @@ func ReviewUpload(ctx context.Context, sqlDB *sql.DB, p pack.Pack) (UploadReview
 		}
 	case pack.TypeExam:
 		if _, _, err := exampacks.CheckPack(p); err != nil {
+			return rv, err
+		}
+	case pack.TypePhrasebook:
+		if _, _, err := phrasebooks.CheckPack(p); err != nil {
 			return rv, err
 		}
 	}

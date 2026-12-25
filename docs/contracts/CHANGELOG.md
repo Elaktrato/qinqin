@@ -5,12 +5,83 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Explain this sentence (contract 320)
+## Explain this sentence (contract 318)
 
 - **`explain/README.md`** (new): `POST /api/reader/explain {language, sentence, explanationLanguage?, again?}` answers
   a sentence's translation, its words (reading, meaning, role) and grammar points linked to installed lessons, written
   by the learner's AI key and saved per user, language, explanation language and sentence; a saved answer comes back
   with `saved: true` and no provider call, `again: true` asks anew.
+
+## French (contract 317)
+
+- **`languages/profiles.json`**: an **`fr`** profile (the French of France: Latin script, read word by word, folding
+  `diacritics`, gender from the grammar attr, IPA, no compounds, translation exercises) with **`elision`** true:
+  *l'homme* is read as *l'* and *homme*, *qu'il* as *qu'* and *il*, while *aujourd'hui* stays whole. Resolve cases
+  `fr`, `fr-CA`, `FR_fr`.
+- **`offline/search.json`**: the `fr` case (*maison*) now has the capitalised spelling and prefixes of a profiled Latin
+  language (*Maison*), as Go's `lang.WrittenSpellings` and `lang.WrittenPrefixes` give them.
+- **`library/import.json`**: a text's chapter heading may be French *Chapitre* with a number (*Chapitre 1*, *CHAPITRE
+  IV*, *Chapitre 5 : La fin*, the colon after a space, a no-break space or a narrow no-break space as French writes
+  it; the other languages' headings keep their rule). New case.
+- `GET /api/sources`: Project Gutenberg lists `fr` among its languages (the French books of its catalogue).
+
+## Phrasebooks (contract 316)
+
+- **New `docs/contracts/phrasebooks/`**: the `phrasebook` pack type (format `phrasebook-json`, registry
+  `phrasebook_packs`, migration 151; `pack.json`): phrases of one language by situation, each with its reading, its
+  translations, an optional note and `hear`, and an optional tip per situation; the situation ids of
+  `situations.json`; `GET /api/phrasebooks?language=` (public, credits, hash, phrase count) and
+  `GET /api/phrasebooks/{id}` (signed in, every phrase), both kept by the service worker for offline use.
+  **`packages/pack-types.json`** gains `phrasebook`.
+
+## German drills: cases, adjective endings, separable verbs, word order (contract 315)
+
+- **`drills/drills.json`**: the registry gains `cases`, `adjective-endings`, `separable-verbs` and `word-order`
+  (German, `drills/README.md`, "Grammar drills"); **`events/activity.json`** a count rule for each, and
+  **`notebook/notebook.json`** puts them in the `grammar` group. **`languages/profiles.json`**: German's
+  `grammarDrills` are `cases`, `adjective-endings`, `plurals`, `separable-verbs` and `word-order` (German joins the
+  plural drill, by its article line). `word-order` answers are mode `order`.
+
+## TOPIK-style practice exams (contract 314)
+
+- **`exam-packs/README.md`**: a fourth scoring, `topik`: a paper of reading types only, scored right ÷ questions × 100
+  and read as the TOPIK level the score reaches (TOPIK I: level 1 from 40, level 2 from 70; TOPIK II: level 3 from 40,
+  4 from 50, 5 from 64, 6 from 77; the real marks scaled to the reading points). Eight new reading types for the
+  Korean papers: `topic`, `blank` (one gap), `similar-meaning` (one underline), `main-idea`, `sentence-sequence`,
+  `insert-sentence`, `headline` (texts with questions) and `cloze-long` (numbered blanks). The pack list and the `exam`
+  event carry `"scoring": "topik"`; a TOPIK paper marks its choices ①–④. **`exam-packs/items.json`**: cases for the
+  new types. First pack: `ko-exam-topik1`.
+
+## German practice exams: CEFR scoring and notices to match (contract 313)
+
+- **`exam-packs/README.md`**: a paper's `scoring` may be **`cefr`** (vocabulary, grammar and reading, each section
+  out of 100, a pass at 60% of the sections taken; no writing section; choices marked a, b, c), and an exam event
+  writes it like `hsk`. The new bank type **`match-texts`** (reading: short notices or ads, and situations that each
+  fit one of them). A gap `（　　）` is drawn as a blank line outside Japanese, Chinese and Korean stems.
+  **`exam-packs/items.json`**: a valid `match-texts` case and two refused ones. The first such pack is `de-exam-a1`.
+
+## The `print` bridge feature (contract 312)
+
+- **`version/version.json`**: the server's `bridge.features` gains **`print`**: the web app prints a page (the
+  printable sheets, the practice exam report) through the shell's `QinqinPrint` plugin, since the Android WebView
+  ignores `window.print()`. The level stays 1; a shell without it warns `shellOutdated` (missing `print`) on its
+  first-run screen, and the web app's Print says the app cannot print.
+
+## Your year (contract 311)
+
+- **`stats/year.json`** (new): Progress → Your year counts one calendar year of a workspace from the local history,
+  the reader's `read` events and the activity cells: the active days, the totals, reviews by grade and card kind,
+  study moments by hour, the longest streak inside the year, the hardest words, the most read books, points by
+  activity type, the records, and the chart series (a measure by day, week or month, its weekday average, the default
+  grain). `stats/README.md` "Your year" has the rule. In-app only; no route changes.
+
+## Graded readers: questions about each chapter (contract 310)
+
+- **`graded/README.md`**: a short text or a story chapter may carry `questions`: none or 2–5 multiple-choice
+  questions `{question, meaning, options: [{text, meaning}], answer}` in the text's language and script with short
+  English meanings, graded on the device. **`graded/format.json`**: cases for valid questions and every refusal.
+  **`graded/catalogue.json`**: each entry gains **`questions`**, a list per chapter (empty where a chapter has none).
+  The Reader shows them under the chapter and offers **Listen first** (the chapter read aloud with its text hidden).
 
 ## Similar-words drill (contract 309)
 
@@ -30,6 +101,7 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   word a lookup sends (the web's `lookupWindow`, the server's `WordSpan`), and a word no entry matches whole is read as
   its pieces up to each apostrophe, the apostrophe kept with the piece before it as the dictionary writes it (`l'` +
   `uomo`); segmentation gives each piece as a token. Elsewhere an apostrophe still ends a word.
+
 ## Starter decks skip English words of North America (contract 307)
 
 - **`frequency/starter-variety.json`** (`frequency/README.md`, "Variety"): the attr `variety` value `US` (an English word

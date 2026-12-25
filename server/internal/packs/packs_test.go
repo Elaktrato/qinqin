@@ -81,6 +81,14 @@ func examPack(t *testing.T) pack.Pack {
 	return buildPack(t, "exam", "es-exam", "Spanish exam", "CC-BY-4.0", "exam-json", map[string]string{"exam.json": esExam})
 }
 
+// esPhrasebook is a small phrasebook.json in the format of docs/contracts/phrasebooks/.
+const esPhrasebook = `{"version":1,"language":"es","translations":["en"],"situations":[` +
+	`{"id":"essentials","phrases":[{"text":"Hola.","reading":"","translation":{"en":"Hello."}}]}]}`
+
+func phrasebookPack(t *testing.T) pack.Pack {
+	return buildPack(t, "phrasebook", "es-phrasebook", "Spanish phrasebook", "CC-BY-SA-4.0", "phrasebook-json", map[string]string{"phrasebook.json": esPhrasebook})
+}
+
 func formsPack(t *testing.T) pack.Pack {
 	return buildPack(t, "lemma-forms", "es-forms", "Word forms", "CC0-1.0", "forms-tsv", map[string]string{"forms.tsv": esForms})
 }

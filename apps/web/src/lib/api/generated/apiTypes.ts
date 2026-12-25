@@ -1215,6 +1215,10 @@ export interface ApiAnswers {
 	'GET /api/origin-packs': OriginPackBody[];
 	'GET /api/packages': DatapkgCatalogue;
 	'GET /api/people/{id}': PersonAnswer;
+	'GET /api/phrasebooks': {
+		packs: PhrasebookPackBody[];
+	};
+	'GET /api/phrasebooks/{id}': PhrasebookBody;
 	'GET /api/pitch-packs': PitchPackBody[];
 	'GET /api/problem-reports': {
 		reports: OwnReport[];
@@ -4152,7 +4156,15 @@ export interface GradedEntry {
 	chapters: number;
 	names: string[];
 	glosses: Gloss[];
+	questions: GradedQuestion[][];
 	humanReviewed: boolean;
+}
+
+export interface GradedQuestion {
+	question: string;
+	meaning: string;
+	options: Option[];
+	answer: number;
 }
 
 export interface GradedRef {
@@ -5049,6 +5061,11 @@ export interface OffsiteView {
 	runs: RunRecord[];
 }
 
+export interface Option {
+	text: string;
+	meaning: string;
+}
+
 export interface OriginAnswer {
 	origin: OriginBody | null;
 }
@@ -5263,6 +5280,43 @@ export interface PersonSpent {
 	name: string;
 	spent: Spent;
 	limits: Effective;
+}
+
+export interface Phrase {
+	text: string;
+	reading: string;
+	translation: Record<string, string>;
+	note?: Record<string, string>;
+	hear?: boolean;
+}
+
+export interface PhrasebookBody {
+	packId: string;
+	name: string;
+	version: string;
+	language: string;
+	license: string;
+	attribution: string;
+	notice: string;
+	hash: string;
+	mark: string;
+	translations: string[];
+	phrases: number;
+	situations: Situation[];
+}
+
+export interface PhrasebookPackBody {
+	packId: string;
+	name: string;
+	version: string;
+	language: string;
+	license: string;
+	attribution: string;
+	notice: string;
+	hash: string;
+	mark: string;
+	translations: string[];
+	phrases: number;
 }
 
 export interface PictureJSON {
@@ -6159,6 +6213,12 @@ export interface SharednotesGroupRef {
 export interface SharednotesPerson {
 	userId: number;
 	username: string;
+}
+
+export interface Situation {
+	id: string;
+	tip?: Record<string, string>;
+	phrases: Phrase[];
 }
 
 export interface SkippedRow {

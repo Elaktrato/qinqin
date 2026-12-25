@@ -9,10 +9,11 @@ describe('initialUploadLanguage', () => {
 		expect(initialUploadLanguage('de-AT')).toBe('de');
 		expect(initialUploadLanguage('en-GB')).toBe('en');
 		expect(initialUploadLanguage('it')).toBe('it');
+		expect(initialUploadLanguage('fr')).toBe('fr');
 	});
 
 	it('otherwise detects from the file', () => {
-		expect(initialUploadLanguage('fr')).toBe('');
+		expect(initialUploadLanguage('nl')).toBe('');
 		expect(initialUploadLanguage(null)).toBe('');
 	});
 });

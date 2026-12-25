@@ -1681,6 +1681,18 @@
 			"owner": "shared"
 		},
 		{
+			"pattern": "GET /api/phrasebooks",
+			"access": "public",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/phrasebooks/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "server"
+		},
+		{
 			"pattern": "GET /api/pitch-packs",
 			"access": "public",
 			"token": null,

@@ -13,9 +13,10 @@ import (
 // Portugal's usage and spelling, not Brazil's. Spanish likewise is Spain's (#207,
 // Spanish plan §1): vosotros and Spain's words, not Latin America's. Malay is
 // Malaysia's Standard Malay (#210): close to Indonesian, but its words and
-// spellings differ (wang, not uang; boleh, not bisa).
+// spellings differ (wang, not uang; boleh, not bisa). French is France's (the variety
+// taught), not Quebec's.
 var languageNames = map[string]string{
-	"en": "English", "de": "German", "fr": "French", "es": "Spanish (Spain)", "hr": "Croatian", "it": "Italian",
+	"en": "English", "de": "German", "fr": "French (France)", "es": "Spanish (Spain)", "hr": "Croatian", "it": "Italian",
 	"pt": "European Portuguese", "nl": "Dutch", "ru": "Russian", "ja": "Japanese", "ko": "Korean",
 	"ms": "Malay (Standard Malay of Malaysia, not Indonesian)", "lt": "Lithuanian",
 	"zh": "Chinese", "zh-Hans": "Chinese (Simplified)", "zh-Hant": "Chinese (Traditional)",

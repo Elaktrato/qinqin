@@ -174,6 +174,14 @@ chosen and written by the project and is under CC BY-SA 4.0, with the `NOTICE` b
 i). It copies no dictionary or textbook. Reviewed by agents acting as native-speaker teachers, not yet by a person
 (`REVIEW-ko.md` beside it).
 
+### The German drills' data: CC BY-SA 4.0
+
+The data of the German drills (`apps/web/src/lib/features/practice/grammarData/de.json`: the case frames, the adjective
+phrases, the separable and inseparable verbs with the parts of their sentences, and the word-order sentences with
+their English and Croatian translations) is chosen and written by the project and is under CC BY-SA 4.0, with the
+`NOTICE` beside it and the credit in the file (rule i). It copies no dictionary or textbook. Reviewed by agents acting
+as native German teachers, not yet by a person (`REVIEW-de.md` beside it).
+
 ### The sound-pair drill's data: CC BY-SA 4.0
 
 The data of the sound-pair drill (`apps/web/src/lib/features/practice/soundPairs/*.json`: per language the contrasts

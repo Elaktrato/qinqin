@@ -72,10 +72,10 @@ describe('flagFor', () => {
 	it('gives English a letter badge too: it is spoken in many states', () => {
 		expect([flagFor('en'), flagFor('en-GB'), flagFor('EN_us')]).toEqual(['en', 'en', 'en']);
 		expect([flagFor('it'), flagFor('it-CH')]).toEqual(['it', 'it']);
+		expect([flagFor('fr'), flagFor('fr-CA')]).toEqual(['fr', 'fr']);
 	});
 	it('shows a globe for anything else', () => {
 		expect(flagFor('jp')).toBe('globe');
-		expect(flagFor('fr')).toBe('globe');
 		expect(flagFor('')).toBe('globe');
 	});
 });

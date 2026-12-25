@@ -215,6 +215,15 @@ unverified facts marked unverified) must stay the same in both places.
   official HSK exam: scores are estimates. Written by an AI model and checked by AI agents acting as native-speaker
   teachers and as test takers: blind solvers matched the key on every question. Version 1.0 holds 648 questions,
   about 18 full exams. It **has not been reviewed by a native speaker**.
+- **Korean practice exam (≈ TOPIK I)** (`ko-exam-topik1`, type `exam`; bundled): practice-exam questions for the
+  reading part of TOPIK I (levels 1 and 2, #659) and the exam's layout (`paper.json`), **written for qinqin by the
+  project and released under CC BY-SA 4.0** (credit: "qinqin contributors, CC BY-SA 4.0",
+  https://github.com/Elaktrato/qinqin; `plugins/data/ko-exam-topik1`, with `LICENSE`, `ATTRIBUTION.md` and
+  `AUTHORING.md`). It follows the kinds of questions of the TOPIK I reading paper; no question, text or instruction is
+  taken from a TOPIK paper, a preparation book or other published material. Not an official TOPIK exam: scores are
+  estimates. Written by an AI model and checked by AI agents acting as native-speaker teachers and as test takers:
+  blind solvers matched the key on every question. Version 0.1 holds 200 questions, about five full exams. It **has
+  not been reviewed by a native speaker**.
 - **Chinese practice exam (≈ HSK 6)** (`zh-exam-hsk6`, type `exam`; bundled): practice-exam questions for the
   reading part of level 6 of the new HSK (HSK 3.0, #659; cloze texts, sentences to put into a text and long texts), and the exam's layout (`paper.json`),
   **written for qinqin by the project and released under CC BY-SA 4.0** (credit: "qinqin contributors, CC BY-SA 4.0",
@@ -224,6 +233,24 @@ unverified facts marked unverified) must stay the same in both places.
   official HSK exam: scores are estimates. Written by an AI model and checked by AI agents acting as native-speaker
   teachers and as test takers: blind solvers matched the key on every question. Version 1.0 holds 712 questions,
   about 17 full exams. It **has not been reviewed by a native speaker**.
+- **German practice exam (≈ A1)** (`de-exam-a1`, type `exam`; bundled): practice-exam questions for German at about
+  CEFR level A1 (#659; words and grammar in sentences and a short text, short messages, notices matched to situations
+  and a longer text), and the exam's layout (`paper.json`), **written for qinqin by the project and released under
+  CC BY-SA 4.0** (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/de-exam-a1`, with `LICENSE`, `ATTRIBUTION.md` and `AUTHORING.md`). It follows the kinds of tasks of
+  common A1 German exams; no question, text or instruction is taken from an exam paper, a model test, a preparation
+  book or other published material, and the pack is not connected with the Goethe-Institut, telc, ÖSD or any other
+  exam provider. Not an official exam: scores are estimates. Written by an AI model and checked by AI agents acting as
+  native-speaker teachers and as test takers. It **has not been reviewed by a native speaker**.
+- **German practice exam (≈ A2)** (`de-exam-a2`, type `exam`; bundled): practice-exam questions for German at about
+  CEFR level A2 (#659; words and grammar in sentences and a short text, short messages, notices matched to situations
+  and a longer text), and the exam's layout (`paper.json`), **written for qinqin by the project and released under
+  CC BY-SA 4.0** (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/de-exam-a2`, with `LICENSE`, `ATTRIBUTION.md` and `AUTHORING.md`). It follows the kinds of tasks of
+  common A2 German exams; no question, text or instruction is taken from an exam paper, a model test, a preparation
+  book or other published material, and the pack is not connected with the Goethe-Institut, telc, ÖSD or any other
+  exam provider. Not an official exam: scores are estimates. Written by an AI model and checked by AI agents acting as
+  native-speaker teachers and as test takers. It **has not been reviewed by a native speaker**.
 - **Njemačka gramatika na hrvatskom (≈ A1–B2)** (`de-grammar-hr`, type `grammar`; bundled): German grammar
   lessons explained in Croatian, for Croatian speakers, in four levels (≈ A1 to B2), each grammar point taught with
   4–8 example sentences, Croatian translations and exercise answers, **written for qinqin by an AI model (Claude,
@@ -461,6 +488,51 @@ unverified facts marked unverified) must stay the same in both places.
   under CC BY-SA 4.0** (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin;
   `plugins/data/ms-culture` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). Its words are looked up in
   the installed Malay dictionary; no level list is copied. **Reviewed by agents acting as native-speaker teachers, not yet by a person**.
+- **Japanese phrasebook** (`ja-phrasebook`, type `phrasebook`; bundled): useful Japanese phrases for travellers in 14 situations with
+  translations into English, notes and local tips, **written for qinqin by the project and released under CC BY-SA 4.0**
+  (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/ja-phrasebook` with
+  `LICENSE` and `ATTRIBUTION.md`); many phrases come from `ja-travel`. **Reviewed by agents acting as native-speaker
+  teachers, not yet by a person**.
+- **Chinese phrasebook** (`zh-phrasebook`, type `phrasebook`; bundled): useful Chinese phrases for travellers in 14 situations with
+  translations into English, notes and local tips, **written for qinqin by the project and released under CC BY-SA 4.0**
+  (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/zh-phrasebook` with
+  `LICENSE` and `ATTRIBUTION.md`); many phrases come from `zh-travel`. **Reviewed by agents acting as native-speaker
+  teachers, not yet by a person**.
+- **Spanish phrasebook** (`es-phrasebook`, type `phrasebook`; bundled): useful Spanish phrases for travellers in 14 situations with
+  translations into English and German, notes and local tips, **written for qinqin by the project and released under CC BY-SA 4.0**
+  (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/es-phrasebook` with
+  `LICENSE` and `ATTRIBUTION.md`); many phrases come from `es-travel`. **Reviewed by agents acting as native-speaker
+  teachers, not yet by a person**.
+- **German phrasebook** (`de-phrasebook`, type `phrasebook`; bundled): useful German phrases for travellers in 14 situations with
+  translations into English and Croatian, notes and local tips, **written for qinqin by the project and released under CC BY-SA 4.0**
+  (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/de-phrasebook` with
+  `LICENSE` and `ATTRIBUTION.md`); many phrases come from `de-travel`. **Reviewed by agents acting as native-speaker
+  teachers, not yet by a person**.
+- **Korean phrasebook** (`ko-phrasebook`, type `phrasebook`; bundled): useful Korean phrases for travellers in 14 situations with
+  translations into English and German, notes and local tips, **written for qinqin by the project and released under CC BY-SA 4.0**
+  (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/ko-phrasebook` with
+  `LICENSE` and `ATTRIBUTION.md`); many phrases come from `ko-travel`. **Reviewed by agents acting as native-speaker
+  teachers, not yet by a person**.
+- **European Portuguese phrasebook** (`pt-phrasebook`, type `phrasebook`; bundled): useful European Portuguese phrases for travellers in 14 situations with
+  translations into English and German, notes and local tips, **written for qinqin by the project and released under CC BY-SA 4.0**
+  (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/pt-phrasebook` with
+  `LICENSE` and `ATTRIBUTION.md`); many phrases come from `pt-travel`. **Reviewed by agents acting as native-speaker
+  teachers, not yet by a person**.
+- **Russian phrasebook** (`ru-phrasebook`, type `phrasebook`; bundled): useful Russian phrases for travellers in 14 situations with
+  translations into English and German, notes and local tips, **written for qinqin by the project and released under CC BY-SA 4.0**
+  (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/ru-phrasebook` with
+  `LICENSE` and `ATTRIBUTION.md`); many phrases come from `ru-travel`. **Reviewed by agents acting as native-speaker
+  teachers, not yet by a person**.
+- **Lithuanian phrasebook** (`lt-phrasebook`, type `phrasebook`; bundled): useful Lithuanian phrases for travellers in 14 situations with
+  translations into English, notes and local tips, **written for qinqin by the project and released under CC BY-SA 4.0**
+  (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/lt-phrasebook` with
+  `LICENSE` and `ATTRIBUTION.md`); many phrases come from `lt-travel`. **Reviewed by agents acting as native-speaker
+  teachers, not yet by a person**.
+- **Malay phrasebook** (`ms-phrasebook`, type `phrasebook`; bundled): useful Malay phrases for travellers in 14 situations with
+  translations into English, notes and local tips, **written for qinqin by the project and released under CC BY-SA 4.0**
+  (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/ms-phrasebook` with
+  `LICENSE` and `ATTRIBUTION.md`); many phrases come from `ms-travel`. **Reviewed by agents acting as native-speaker
+  teachers, not yet by a person**.
 - **Russian course (≈ A1–B1)** (`ru-course`, type `course`; bundled, #725): the course skeleton (a start section on
   reading Cyrillic, stress, reading rules, hard and soft consonants and first phrases; sections ≈ A1–B1, units,
   themes, the placement of the `ru-grammar` lessons, checkpoints), the start section's notes and checks and the
@@ -734,6 +806,18 @@ and the number drill's counters with the system they take (native or Sino-Korean
 **project chose and wrote it** (CC BY-SA 4.0, credit "qinqin contributors, CC BY-SA 4.0"); it copies no dictionary or
 textbook: the frames, word lists and forms are written from the rules of Korean grammar. **Reviewed by agents acting as native-speaker teachers, not yet by a person** (two rounds by the authoring agent acting as a Seoul teacher, then an independent teacher agent and an independent code review) (notes: `grammarData/REVIEW-ko.md`); `humanReviewed` stays `false`. Credited on the Sources
 page under Practice.
+
+## Practice: the German drills
+
+`apps/web/src/lib/features/practice/grammarData/de.json` (bundled in the web app, loaded when a drill needs it) is the
+data of the German drills: the case drill's sentence frames and the nouns it leaves out or never asks in the plural,
+the adjective-ending drill's frames and phrases, the separable-verb drill's verbs with the parts of their sentences and
+their English and Croatian meanings, and the word-order drill's sentences in blocks with English and Croatian
+translations. The **project chose and wrote it** (CC BY-SA 4.0, credit "qinqin contributors, CC BY-SA 4.0"); it
+copies no dictionary or textbook. The case and plural drills read each noun's article line and table at run time from
+the installed dictionary, which keeps its own licence. **Reviewed by agents acting as native German teachers (one
+teaching English speakers, one Croatian speakers), not yet by a person** (notes: `grammarData/REVIEW-de.md`);
+`humanReviewed` stays `false`. Credited on the Sources page under Practice.
 
 ## Practice: the sound pairs
 
@@ -1190,6 +1274,7 @@ Licences read on 2026-12-23 from each source's own pages and files.
 | **Malay course** (`ms-course`) | project | The course ≈ A1–B1 with its sounds-and-spelling start; titles, notes and text translations in English; no level-list words (the server fills units from `ms-levels`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin; reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md`) | #210 (bundled) |
 | **Malay for travellers** (`ms-travel`, committed in `plugins/data/ms-travel`) | project | A specialised travel course beside `ms-course`: 12 units from the airport to complaints, with local tips for Malaysia, its own words looked up in the installed Malay dictionary, sentences to build and dialogues with English translations; written by an AI model, reviewed by agents acting as native-speaker teachers and an adjudicator, not yet by a person (`REVIEW.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin | specialised course (bundled) |
 | **Malaysian culture** (`ms-culture`, committed in `plugins/data/ms-culture`) | project | A specialised culture course beside `ms-course`: 12 units on people, everyday life and the country of Malaysia, its own words looked up in the installed Malay dictionary, sentences to build and reading texts with English translations; written by an AI model, reviewed by agents acting as native-speaker teachers and an adjudicator, not yet by a person (`REVIEW.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin | specialised course (bundled) |
+| **Malay phrasebook** (`ms-phrasebook`, committed in `plugins/data/ms-phrasebook`) | project | About 300 travel phrases in 14 situations for the Phrasebook page, each with its English translation, from the travel course's phrases and new ones; written by an AI model, reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 (qinqin contributors) | written for qinqin | phrasebook (bundled) |
 
 - **Wordnet Bahasa** (https://wn-msa.sourceforge.net/, MIT licence, via the Open Multilingual Wordnet's
   `wns/msa/wn-data-zsm.tab`) and **Princeton WordNet 3.0** (WordNet licence, via NLTK's data) are read only to give the
@@ -1244,6 +1329,7 @@ never pinned.
 | **Russian course** (`ru-course`) | project | The course ≈ A1–B1 with its Cyrillic start section; titles, notes and text translations in English and German | CC BY-SA 4.0 (qinqin contributors) | written for qinqin | R16 #725 |
 | **Travel Russian** (`ru-travel`, committed in `plugins/data/ru-travel`) | project | A specialised travel course beside `ru-course`: 12 units from the airport to complaints, with local tips for Russian-speaking cities, its own words looked up in the installed Russian dictionary, sentences to build and dialogues with English and German translations; written by an AI model, reviewed by agents acting as native-speaker teachers and an adjudicator, not yet by a person (`REVIEW.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin | specialised course (bundled) |
 | **Russian culture** (`ru-culture`, committed in `plugins/data/ru-culture`) | project | A specialised culture course beside `ru-course`: 12 units on people, everyday life and the country of Russia, its own words looked up in the installed Russian dictionary, sentences to build and reading texts with English and German translations; written by an AI model, reviewed by agents acting as native-speaker teachers and an adjudicator, not yet by a person (`REVIEW.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin | specialised course (bundled) |
+| **Russian phrasebook** (`ru-phrasebook`, committed in `plugins/data/ru-phrasebook`) | project | About 300 travel phrases in 14 situations for the Phrasebook page, each with its English and German translation, from the travel course's phrases and new ones; written by an AI model, reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 (qinqin contributors) | written for qinqin | phrasebook (bundled) |
 | **Russian theme decks** (`ru-decks`) | project | Eight project-chosen decks of `ru-words` entries by key (survival words, numbers, family, food and drink, verbs of motion, 100 common aspect pairs, false friends for German and for English speakers), a `decks` pack (`plugins/data/ru-decks`, built from `server/tools/russianpacks/theme-decks.json`; not a levels pack, ruling R17.1); their stress and meanings are shown from `ru-words` and the meaning packs, whose glosses for these words the review corrected in `gloss-overrides.tsv` | CC BY-SA 4.0 (qinqin contributors; the selection, titles and notes) | written for qinqin; reviewed by agents acting as native-speaker teachers and native German and English speakers, not yet by a person | R17 #726 |
 | **Lingua Libre recordings** (`commons-audio-ru`) | local-only | Word recordings for `ru-words`, each file's licence checked; never in git or a release | per file (as Commons states each) | `lingualibre.org`, `commons.wikimedia.org` | R18 #727 |
 
@@ -1515,6 +1601,7 @@ the one below, and a local-only pack is never pinned.
 | **Portuguese course** (`pt-course`) | project | The course ≈ A1–B1 with its sounds-and-spelling start; titles, notes and text translations in English and German | CC BY-SA 4.0 (qinqin contributors) | written for qinqin; reviewed by agents acting as native-speaker teachers and native German editors, not yet by a person | P16 #749 (bundled) |
 | **Travel Portuguese (Portugal)** (`pt-travel`, committed in `plugins/data/pt-travel`) | project | A specialised travel course beside `pt-course`: 12 units from the airport to complaints, with local tips for Portugal, its own words looked up in the installed Portuguese dictionary, sentences to build and dialogues with English and German translations; written by an AI model, reviewed by agents acting as native-speaker teachers and an adjudicator, not yet by a person (`REVIEW.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin | specialised course (bundled) |
 | **Portuguese culture** (`pt-culture`, committed in `plugins/data/pt-culture`) | project | A specialised culture course beside `pt-course`: 12 units on people, everyday life and the country of Portugal, its own words looked up in the installed Portuguese dictionary, sentences to build and reading texts with English and German translations; written by an AI model, reviewed by agents acting as native-speaker teachers and an adjudicator, not yet by a person (`REVIEW.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin | specialised course (bundled) |
+| **Portuguese phrasebook** (`pt-phrasebook`, committed in `plugins/data/pt-phrasebook`) | project | About 300 travel phrases in 14 situations for the Phrasebook page, each with its English and German translation, from the travel course's phrases and new ones; written by an AI model, reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 (qinqin contributors) | written for qinqin | phrasebook (bundled) |
 | **Portuguese forms of address and paperwork** (`pt-paperwork`, committed in `plugins/data/pt-paperwork`) | project | A specialised culture course beside `pt-course`: 12 units on tu, você and o senhor, letters, and the offices, papers and contracts of everyday life in Portugal, its own words looked up in the installed Portuguese dictionary, sentences to build and reading texts with English and German translations; written by an AI model, reviewed by agents acting as native-speaker teachers and an adjudicator, not yet by a person (`REVIEW.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin | specialised course (bundled) |
 | **Portuguese theme decks** (`pt-decks`) | project | Eight decks of `pt-words` entries by key: survival words and phrases, numbers and time, family, food and drink and the café, Portugal and Brazil (61 pairs), forms of address, false friends for English and for German speakers; their pronunciation and meanings come from the installed Wiktionary packs, with these words' meanings corrected in `server/tools/portuguesepacks/gloss-overrides.tsv` | CC BY-SA 4.0 (qinqin contributors; the selection, titles and notes) | written for qinqin | P17 #750 (bundled: `plugins/data/pt-decks`; reviewed by agents acting as native European Portuguese teachers and native German and English speakers, `REVIEW.md`) |
 | **Lingua Libre recordings** (`commons-audio-pt`) | local-only | Word recordings by speakers from Portugal, each file's licence checked; never in git or a release | per file (as Commons states each) | `lingualibre.org`, `commons.wikimedia.org` | P18 #751 |
@@ -1662,7 +1749,7 @@ owner's local session, which record what they read)
 
 Korean as a study language with English meanings (German meanings written by an AI, Spanish from the same dictionary):
 the plan is `docs/superpowers/plans/2026-12-22-korean-plan.md` (#209; its §3 is the survey this section records). The
-standard taught is South Korea's (표준어, 한글 맞춤법). **Bundled (committed):** `ko-lemma` (`plugins/data/ko-lemma`, K3), the Hanja packs `ko-hanja-chars` and `ko-hanja` (K9), the grammar packs `ko-grammar` and `ko-grammar-de` (K14, above), the theme decks `ko-decks` (`plugins/data/ko-decks`, K17) and the course `ko-course` (`plugins/data/ko-course`, K16, above). **Remote packs** (pinned in `plugins/data/remote-packs.tsv`, data release `data-2026-12-23`): `ko-words`, `krdict-en`, `krdict-es`, `ko-words-wiktionary`, `enwiktionary-ko-en`, `ko-frequency`, `ko-levels`, `ko-sentences-tatoeba-en` and `ko-sentences-tatoeba-de`, and the AI German meanings `ko-de-ai` (data release `data-2026-12-24`, like the refreshed `krdict-en` and `krdict-es`). The rows below are the
+standard taught is South Korea's (표준어, 한글 맞춤법). **Bundled (committed):** `ko-lemma` (`plugins/data/ko-lemma`, K3), the Hanja packs `ko-hanja-chars` and `ko-hanja` (K9), the grammar packs `ko-grammar` and `ko-grammar-de` (K14, above), the theme decks `ko-decks` (`plugins/data/ko-decks`, K17) and the course `ko-course` (`plugins/data/ko-course`, K16, above) and the practice exam `ko-exam-topik1` (`plugins/data/ko-exam-topik1`, "Korean practice exam (≈ TOPIK I)" above). **Remote packs** (pinned in `plugins/data/remote-packs.tsv`, data release `data-2026-12-23`): `ko-words`, `krdict-en`, `krdict-es`, `ko-words-wiktionary`, `enwiktionary-ko-en`, `ko-frequency`, `ko-levels`, `ko-sentences-tatoeba-en` and `ko-sentences-tatoeba-de`, and the AI German meanings `ko-de-ai` (data release `data-2026-12-24`, like the refreshed `krdict-en` and `krdict-es`). The rows below are the
 packs and their licences as read on 2026-12-22; every licence is read again from the source's own page when it is
 pinned, and the pin, the pack's `LICENSE`, `ATTRIBUTION.md` and manifest notice say what it read. The rules of the
 Russian and Portuguese packs apply: **one language pair per dictionary pack** (ko→en, ko→es or ko→de; sentence packs one
@@ -1755,7 +1842,9 @@ pinned.
 | **Korean course** (`ko-course`, committed in `plugins/data/ko-course`) | project | The course from Hangul to the intermediate level: a start section that opens the Hangul trainer, 20 beginner and 30 intermediate units with the `ko-grammar` lessons and a reading text each, titles, notes and translations in English and German; no level-list words (the server fills the units from `ko-levels`); written by an AI model; reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin | K16 |
 | **Travel Korean** (`ko-travel`, committed in `plugins/data/ko-travel`) | project | A specialised travel course beside `ko-course`: 12 units from the airport to complaints, with local tips for Korea, its own words looked up in the installed Korean dictionary, sentences to build and dialogues with English and German translations; written by an AI model, reviewed by agents acting as native-speaker teachers and an adjudicator, not yet by a person (`REVIEW.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin | specialised course (bundled) |
 | **Korean culture** (`ko-culture`, committed in `plugins/data/ko-culture`) | project | A specialised culture course beside `ko-course`: 12 units on people, everyday life and the country of South Korea, its own words looked up in the installed Korean dictionary, sentences to build and reading texts with English and German translations; written by an AI model, reviewed by agents acting as native-speaker teachers and an adjudicator, not yet by a person (`REVIEW.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin | specialised course (bundled) |
+| **Korean phrasebook** (`ko-phrasebook`, committed in `plugins/data/ko-phrasebook`) | project | About 300 travel phrases in 14 situations for the Phrasebook page, each with its English and German translation, from the travel course's phrases and new ones; written by an AI model, reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 (qinqin contributors) | written for qinqin | phrasebook (bundled) |
 | **Korean theme decks** (`ko-decks`, committed in `plugins/data/ko-decks`) | project | Eight ready-made decks of `ko-words` entries by key (`krdict:<id>`, so homographs stay apart): survival words and phrases, numbers and counters, family and forms of address, food and the restaurant, 57 irregular verbs, particles, loanwords and Konglish, false friends for English and German speakers (404 words); titles and notes in English and German; pronunciation and meanings come from the installed krdict packs (the deck words whose English equivalent is only a romanization, or misled, get a meaning in `server/tools/koreanpacks/overrides.tsv`). Drafted by an AI model, then **reviewed by agents acting as native-speaker teachers, not yet by a person** (`REVIEW.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin from `server/tools/koreanpacks/theme-decks.json`; `go run ./tools/koreanpacks decks --words <build>/ko-words` checks every key | K17 |
+| **Korean practice exam (≈ TOPIK I)** (`ko-exam-topik1`, committed in `plugins/data/ko-exam-topik1`) | project | Practice-exam questions in the style of the reading part of TOPIK I (levels 1–2): 640 questions, about sixteen full exams, written by an AI model for qinqin and checked by agents acting as native-speaker teachers and blind test takers, not yet by a person; none taken from a TOPIK paper or book (`ATTRIBUTION.md`, `AUTHORING.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin | #659 |
 | **Korean recordings** (`commons-audio-ko`) | local-only | Recordings of Korean words | per file | Lingua Libre on Wikimedia Commons; local-only, never in git or a release | — |
 
 **Considered and not used**
@@ -1803,6 +1892,7 @@ and its CEFR word lists, the DLKŽ and LKŽ dictionaries, the Kirčiuoklis accen
 | **Lithuanian course** (`lt-course`, committed in `plugins/data/lt-course`) | course (committed, not pinned) | The course ≈ A1–B1 with its sounds-and-spelling start; titles, notes and text translations in English; no level-list words (the server fills units from `lt-levels`). Written by an AI model, reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin |
 | **Travel Lithuanian** (`lt-travel`, committed in `plugins/data/lt-travel`) | project | A specialised travel course beside `lt-course`: 12 units from the airport to complaints, with local tips for Lithuania, its own words looked up in the installed Lithuanian dictionary, sentences to build and dialogues with English translations; written by an AI model, reviewed by agents acting as native-speaker teachers and an adjudicator, not yet by a person (`REVIEW.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin |
 | **Lithuanian culture** (`lt-culture`, committed in `plugins/data/lt-culture`) | project | A specialised culture course beside `lt-course`: 12 units on people, everyday life and the country of Lithuania, its own words looked up in the installed Lithuanian dictionary, sentences to build and reading texts with English translations; written by an AI model, reviewed by agents acting as native-speaker teachers and an adjudicator, not yet by a person (`REVIEW.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin |
+| **Lithuanian phrasebook** (`lt-phrasebook`, committed in `plugins/data/lt-phrasebook`) | project | About 300 travel phrases in 14 situations for the Phrasebook page, each with its English translation, from the travel course's phrases and new ones; written by an AI model, reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 (qinqin contributors) | written for qinqin |
 
 The AI-written packs are kept apart from Wiktionary's (a choice of 2026-12-23), each labelled AI-written in its name
 and notice, so a server can leave them out. Nobody has checked their lines one by one. The first nine are built by
@@ -1868,6 +1958,7 @@ kept)
 | `es-course` | the course from the first sounds to ≈ B1 (plan S7; bundled: `plugins/data/es-course`, `REVIEW.md`): a sounds-and-spelling start that opens the `es-grammar` sounds lessons, 42 units in ≈ A1–B1 with themes, the `es-grammar` lessons and a reading text set in Spain with English and German translations, and a skip list of 128 forms; no level-list words (each server fills the units from `es-levels`); drafted by an AI model, reviewed by agents acting as native-speaker teachers of the Spanish of Spain and an adjudicator, not yet by a person | CC BY-SA 4.0 (qinqin contributors) | written for qinqin |
 | `es-travel` | a specialised travel course beside `es-course` (bundled: `plugins/data/es-travel`, `REVIEW.md`): 12 units from the airport to complaints, with local tips for Spain, its own words looked up in the installed Spanish dictionary, sentences to build and dialogues with English and German translations; written for qinqin, reviewed by agents acting as native-speaker teachers of the Spanish of Spain and an adjudicator, not yet by a person | CC BY-SA 4.0 (qinqin contributors) | written for qinqin |
 | `es-culture` | a specialised culture course beside `es-course` (bundled: `plugins/data/es-culture`, `REVIEW.md`): 12 units on people, everyday life and the country of Spain, its own words looked up in the installed Spanish dictionary, sentences to build and reading texts with English and German translations; written for qinqin, reviewed by agents acting as native-speaker teachers of the Spanish of Spain and an adjudicator, not yet by a person | CC BY-SA 4.0 (qinqin contributors) | written for qinqin |
+| `es-phrasebook` | about 300 travel phrases in 14 situations for the Phrasebook page (bundled: `plugins/data/es-phrasebook`), each with its English and German translation, from the travel course's phrases and new ones; written for qinqin, reviewed by agents acting as native-speaker teachers of the Spanish of Spain, not yet by a person | CC BY-SA 4.0 (qinqin contributors) | written for qinqin |
 
 ## French
 
