@@ -72,8 +72,8 @@ answer and counts nowhere.
 source (goals, the weekly summary): `tone-pairs` (#180, items and rules in `tones/pairs.json`), `conjugation`
 (#178, `conjugation/`), `measure-words`, `counters`, `counter-readings` (#179, `counters/`), `look-alikes` (#228,
 `lookalikes/`), `translation` (#307, `translation/`), `sentence-dictation` (`dictation/`), `hear-tones` and `hear-pitch` (contract 211, below), `sound-pairs` (contract 302, "Sound pairs" below), `similar-words` (contract 309, "Similar words" below), `articles` (German der/die/das), `genders`, `aspect-pairs` and
-`case-endings` (Russian, #722, "Grammar drills" below), `plurals` (also German) and `verb-forms` (Portuguese, #746, and Spanish,
-#207, "Grammar drills"), `affixes` and `classifiers` (Malay, "Grammar drills"), `particles`, `polite-forms` and `number-readings` (Korean, #209, "Grammar drills"), `cases`, `adjective-endings`, `separable-verbs` and `word-order` (German, "Grammar drills"). Go `drills.IDs` and the web's `DRILL_IDS`
+`case-endings` (Russian, #722, "Grammar drills" below), `plurals` (also German) and `verb-forms` (Portuguese, #746, Spanish,
+#207, and Italian, "Grammar drills"), `affixes` and `classifiers` (Malay, "Grammar drills"), `particles`, `polite-forms` and `number-readings` (Korean, #209, "Grammar drills"), `cases`, `adjective-endings`, `separable-verbs` and `word-order` (German, "Grammar drills"). Go `drills.IDs` and the web's `DRILL_IDS`
 (`lib/studycore/drills.ts`) must equal it (both decode the fixture).
 
 ### Adding a drill
@@ -162,6 +162,29 @@ the spec's, or whose frames do not name exactly the spec's persons, is not used.
   lapices, lápizes), never one of the entry's own forms, at most four and at least three, so a noun whose plural is
   just -es (ciudad, tren) is not asked.
 - **`verb-forms`** (Spanish): as Portuguese, with the six persons; the choices are up to six forms.
+
+**Italian (standard Italian)** lists the same three, read by the same parser with its own spec. Its drill data
+(`grammarData/it.json`) holds `m`: il, i; `f`: la, le, the present, the imperfect and the future with a frame for each
+of six persons (`1s` … `3p`: io, tu, lui/lei, noi, voi, loro) and the same skip lists. The articles the drills show
+come from the noun's first sound (`grammarData/italianArticles.ts`), the file's being only the fallback: il, lo (before
+s + consonant, z, gn, ps, pn, x, y and i + vowel) or l' (before a vowel or h + vowel), la or l'; i, gli or le. An
+elided article is joined to the noun without a space (l'amico).
+
+- **`genders`** (Italian): the choices are the two definite articles the noun would take (il and la, lo and la), or
+  un and un' where both would be l' (acqua). A noun beginning with h, w, y, k, j, x, ps, pn or gn is never asked (its
+  article varies). The meaning shown in the three Italian drills is the first gloss whose leading labels say neither
+  archaic, obsolete nor dated, or the first gloss when every one does.
+- **`plurals`** (Italian): a noun with gender `m` or `f`, exactly one plural (or none, for a noun ending in an accented
+  vowel or a consonant, which is its own plural: città, film), no space or hyphen, whose plural is not just -o or -e
+  to -i nor -a to -e. The choices are the plural and the learner's other spellings of its ending, keeping the gender:
+  -co/-go: -ci, -chi, then the singular; -ca/-ga: -che, -ce, then the singular and -chie; -cia/-gia: -cie, -ce, then
+  the singular; -io: -i, -ii, then the singular; a masculine noun in -a: -i, -e, then the singular; a noun that does
+  not change: the word, -i and -e with the accent dropped (città, citti, citte), then the plain spelling; a consonant
+  ending: the word, -s, -i; any other noun whose plural is none of the rule's forms (uomini, uova): the regular plural
+  and the singular. Never one of the entry's own forms, at most four and at least three. The plural's article follows
+  the plural's first sound, feminine for a masculine noun whose plural ends in -a (l'uovo, le uova).
+- **`verb-forms`** (Italian): as Spanish, with the six persons; a pronominal verb (an infinitive ending in -rsi,
+  -rci, -rne, -rla, -rle, -rlo, -rsene, -rcene, -rsela, -rcela, -rvela) is never asked, here or in `conjugation`.
 
 **Malay** lists `affixes` and `classifiers`, two drills of the project's own data (`grammarData/ms.json`: per verb
 root its sentences, each with one gap `___`, the form that fills it and exactly three that do not, all four different,

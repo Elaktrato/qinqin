@@ -23,11 +23,17 @@ export const verbFormsDrill: DrillDef = {
 	get description() {
 		return t('practice.verbForms.description');
 	},
-	// A Spanish workspace's description names its own endings, persons and tenses (#207).
-	describe: (language) =>
-		primaryLanguage(language) === 'es'
-			? t('practice.verbForms.descriptionEs')
-			: t('practice.verbForms.description'),
+	// A Spanish or Italian workspace's description names its own persons and tenses (#207, Italian plan I6).
+	describe: (language) => {
+		switch (primaryLanguage(language)) {
+			case 'es':
+				return t('practice.verbForms.descriptionEs');
+			case 'it':
+				return t('practice.verbForms.descriptionIt');
+			default:
+				return t('practice.verbForms.description');
+		}
+	},
 	appliesTo: drillAppliesTo(VERB_FORMS_DRILL),
 	items: async ({ session, workspace, history }): Promise<DrillItem[]> => {
 		const ids = studiedNounIds(history, false);

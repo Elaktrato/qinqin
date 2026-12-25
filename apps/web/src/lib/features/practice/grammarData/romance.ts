@@ -1,17 +1,20 @@
-// The data of the Romance-language grammar drills, European Portuguese (#746, Portuguese plan P9) and the Spanish of
-// Spain (#207, Spanish plan S6; docs/contracts/drills/README.md, "Grammar drills"): the definite articles of each
-// gender (the gender drill's choices, o and a or el and la, and the plural drill's os and as or los and las), the tenses
+// The data of the Romance-language grammar drills, European Portuguese (#746, Portuguese plan P9), the Spanish of
+// Spain (#207, Spanish plan S6) and standard Italian (Italian plan I6; docs/contracts/drills/README.md, "Grammar
+// drills"): the definite articles of each gender (the gender drill's choices, o and a or el and la, and the plural
+// drill's os and as or los and las; Italian picks them by the noun's first sound, italianArticles.ts), the tenses
 // the verb drill asks and one cue per tense and person (`___` the gap), and the words the drills leave out (in all of
-// them or in one). One parser reads both files; a language's spec says which persons its verb drill teaches (Portuguese
-// leaves out vós, Spain's Spanish teaches vosotros). Written for the project (CC BY-SA 4.0) and reviewed by agents acting as
-// native teachers (REVIEW-pt.md, REVIEW-es.md). A file with a problem is never used: the drills then have no items. The
-// words, genders, plurals and tables come from the installed pt-words or es-words at run time.
+// them or in one). One parser reads every file; a language's spec says which persons its verb drill teaches (Portuguese
+// leaves out vós, Spain's Spanish teaches vosotros, Italian voi). Written for the project (CC BY-SA 4.0) and reviewed by
+// agents acting as native teachers (REVIEW-pt.md, REVIEW-es.md, REVIEW-it.md). A file with a problem is never used: the
+// drills then have no items. The words, genders, plurals and tables come from the installed pt-words, es-words or
+// it-words at run time.
 
 import { primaryLanguage } from '#lib/languages/primary.ts';
 import type { EntryBaseRow } from '#lib/api/types.ts';
 import type { Tense } from '#lib/entry/inflection.ts';
 import { wordGrammarOf } from '#lib/entry/wordGrammar.ts';
 import { GAP } from './drillData';
+import { italianArticleUnsure, italianDefinite, italianGenderArticles } from './italianArticles';
 
 /** The drills a skip list names. */
 export type RomanceDrill = 'genders' | 'plurals' | 'verb-forms';
@@ -25,7 +28,7 @@ export type RomanceGender = (typeof ROMANCE_GENDERS)[number];
 export type RomancePerson = '1s' | '2s' | '3s' | '1p' | '2p' | '3p';
 
 /** The tenses a verb drill file may name (teacher review: the A1–B1 tenses). */
-const VERB_TENSES = ['present', 'preterite', 'imperfect'] as const;
+const VERB_TENSES = ['present', 'preterite', 'imperfect', 'future'] as const;
 export type RomanceTense = (typeof VERB_TENSES)[number] & Tense;
 
 /** What a language's file must hold. */
@@ -44,6 +47,15 @@ export interface RomanceSpec {
 	 * both articles for a person, so the gender drill does not ask it (Spanish teachers' round 1, REVIEW-es.md).
 	 */
 	sameFormFeminine: boolean;
+	/**
+	 * The article of a noun when the language picks it by the noun's first sound (Italian il, lo, l'; italianArticles.ts);
+	 * without one, the file's article of the gender.
+	 */
+	articleOf?: (word: string, gender: RomanceGender, plural: boolean) => string;
+	/** The two articles the gender drill offers for a noun, when they depend on the noun (Italian il or la, un or un'). */
+	genderArticlesOf?: (word: string) => Record<RomanceGender, string>;
+	/** Whether a noun's article is not settled by the rule (Italian loanwords, ps-, pn-, gn-): the drills leave it out. */
+	articleUnsure?: (word: string) => boolean;
 }
 
 /** Portuguese: eu, tu, ele, nós, eles (vós is not taught, #745). */
@@ -59,6 +71,17 @@ export const ES_SPEC: RomanceSpec = {
 	persons: ['1s', '2s', '3s', '1p', '2p', '3p'],
 	stressedAArticle: true,
 	sameFormFeminine: true
+};
+
+/** Standard Italian: io, tu, lui, noi, voi, loro; the article by the noun's first sound (Italian plan I6). */
+export const IT_SPEC: RomanceSpec = {
+	language: 'it',
+	persons: ['1s', '2s', '3s', '1p', '2p', '3p'],
+	stressedAArticle: false,
+	sameFormFeminine: true,
+	articleOf: italianDefinite,
+	genderArticlesOf: italianGenderArticles,
+	articleUnsure: italianArticleUnsure
 };
 
 export interface RomanceDrillData {
@@ -77,6 +100,12 @@ export interface RomanceDrillData {
 	skip: { all: Set<string> } & Record<RomanceDrill, Set<string>>;
 	/** Each gender's definite article, singular and plural (o, os; a, as / el, los; la, las). */
 	articles: Record<RomanceGender, { singular: string; plural: string }>;
+	/** The spec's article of a noun by its first sound (Italian), if any. */
+	articleOf?: RomanceSpec['articleOf'];
+	/** The spec's gender-drill articles of a noun (Italian), if any. */
+	genderArticlesOf?: RomanceSpec['genderArticlesOf'];
+	/** The spec's nouns whose article the rule does not settle (Italian), if any. */
+	articleUnsure?: RomanceSpec['articleUnsure'];
 	/** The tenses the verb drill asks, in the order of the file. */
 	verbTenses: RomanceTense[];
 	/** Per tense and person (the spec's persons), one cue with one gap. */
@@ -167,8 +196,22 @@ export function parseRomanceDrillData(raw: unknown, spec: RomanceSpec): RomanceD
 		sameFormFeminine: spec.sameFormFeminine,
 		skip,
 		articles,
+		...(spec.articleOf ? { articleOf: spec.articleOf } : {}),
+		...(spec.genderArticlesOf ? { genderArticlesOf: spec.genderArticlesOf } : {}),
+		...(spec.articleUnsure ? { articleUnsure: spec.articleUnsure } : {}),
 		...verbs
 	};
+}
+
+/** romanceArticle: a noun's definite article, singular or plural: the spec's by its first sound, else the file's. */
+export function romanceArticle(
+	data: Pick<RomanceDrillData, 'articles' | 'articleOf'>,
+	word: string,
+	gender: RomanceGender,
+	plural: boolean
+): string {
+	if (data.articleOf) return data.articleOf(word, gender, plural);
+	return plural ? data.articles[gender].plural : data.articles[gender].singular;
 }
 
 /**
@@ -184,6 +227,19 @@ export function romanceSkipped(
 	const key = romanceKey(written);
 	if (data.skip.all.has(key) || data.skip[drill].has(key)) return true;
 	return detail !== undefined && data.skip[drill].has(`${key}:${romanceKey(detail)}`);
+}
+
+/** The endings of an Italian pronominal verb: an infinitive with si, ne, ci, la or their pairs joined (Italian plan I6). */
+const ITALIAN_PRONOMINAL = /r(?:si|ci|ne|la|le|lo|sene|cene|sela|cela|vela)$/u;
+
+/**
+ * romanceVerbSkipped: whether the verb-form and conjugation drills leave out a verb: the skip lists, and an Italian
+ * pronominal verb (chiamarsi, andarsene, metterci), whose table holds the bare forms (chiamo) that the cue io ___
+ * would teach without mi; its plain verb is asked instead (teachers' round 1).
+ */
+export function romanceVerbSkipped(data: Pick<RomanceDrillData, 'skip' | 'language'>, written: string): boolean {
+	if (romanceSkipped(data, 'verb-forms', written)) return true;
+	return data.language === 'it' && ITALIAN_PRONOMINAL.test(written.normalize('NFC').toLowerCase());
 }
 
 /**
@@ -267,18 +323,25 @@ export function notForSpain(gloss: string): boolean {
 
 /**
  * drillGloss: the meaning a drill shows under a word: its first one; for Spanish the first one not labelled archaic,
- * obsolete, dated or of a region outside Spain (tomar, curar), or the first one when all are; '' without any.
+ * obsolete, dated or of a region outside Spain (tomar, curar), for Italian the first one not labelled archaic, obsolete
+ * or dated, or the first one when all are; '' without any.
  */
 export function drillGloss(language: string, glosses: readonly string[] | undefined): string {
 	const all = glosses ?? [];
-	const pick = primaryLanguage(language) === 'es' ? all.find((g) => !notForSpain(g)) : undefined;
+	const p = primaryLanguage(language);
+	const pick =
+		p === 'es'
+			? all.find((g) => !notForSpain(g))
+			: p === 'it'
+				? all.find((g) => !OLD.test(leadingLabels(g)))
+				: undefined;
 	return pick ?? all[0] ?? '';
 }
 
-/** isRomanceDrillLanguage: whether a workspace language has a file of these drills (Portuguese, Spanish). */
+/** isRomanceDrillLanguage: whether a workspace language has a file of these drills (Portuguese, Spanish, Italian). */
 export function isRomanceDrillLanguage(language: string): boolean {
 	const p = primaryLanguage(language);
-	return p === 'pt' || p === 'es';
+	return p === 'pt' || p === 'es' || p === 'it';
 }
 
 /** loadRomanceDrillData: the grammar drills' data for a workspace language, or null for another language. */
@@ -288,6 +351,8 @@ export async function loadRomanceDrillData(language: string): Promise<RomanceDri
 			return parseRomanceDrillData((await import('./pt.json')).default, PT_SPEC);
 		case 'es':
 			return parseRomanceDrillData((await import('./es.json')).default, ES_SPEC);
+		case 'it':
+			return parseRomanceDrillData((await import('./it.json')).default, IT_SPEC);
 		default:
 			return null;
 	}

@@ -65,7 +65,7 @@ describe('the drill registry', () => {
 	});
 
 	it('offers the conjugation drill in Japanese, Korean and the languages with conjugation tables', () => {
-		for (const language of ['ja', 'ko', 'de', 'es', 'pt', 'ru', 'lt', 'ru-RU', 'ko-KR']) {
+		for (const language of ['ja', 'ko', 'de', 'es', 'pt', 'ru', 'lt', 'it', 'ru-RU', 'ko-KR']) {
 			expect(DRILL_LANGUAGES.conjugation(language)).toBe(true);
 		}
 		for (const language of ['zh', 'ms', 'nl']) expect(DRILL_LANGUAGES.conjugation(language)).toBe(false);
