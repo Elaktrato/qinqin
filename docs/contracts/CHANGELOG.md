@@ -8,8 +8,9 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 ## English contractions in the Reader and English news feeds (contract 325)
 
 - **`languages/profiles.json`**: `en` has `elision` `true`. An English word-mode lookup keeps an apostrophe between
-  letters in the word and reads a contraction no entry matches whole as its parts, cut before the apostrophe (*it* +
-  *'s*, *we* + *'ll*, *did* + *n't*); a lookup at that apostrophe answers the part it starts, so a client sends the
+  letters in the word and reads a contraction no entry matches whole as its parts, cut only before its clitics (*it* +
+  *'s*, *we* + *'ll*: `s`, `ll`, `ve`, `m`, `re`, `d`; *n't* before the *n* of a verb that takes it, *did* + *n't*), never
+  at a hyphen; a lookup at that apostrophe answers the part it starts, so a client sends the
   apostrophe's own offset there (`lemma/README.md`, "Elided words").
 - **Suggested feeds** (`GET /api/library/feeds/suggested`): English ones (BBC Learning English's 6 Minute English, BBC
   News).

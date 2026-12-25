@@ -111,8 +111,10 @@ type Profile struct {
 	// it, as the dictionary writes it (l', dell'); a last apostrophe no entry
 	// keeps is dropped; a hyphen between letters cuts such a word too, in
 	// neither piece (French dit-il: dit and il) (lemma/README.md, "Elided
-	// words"). English has it for its contractions, cut the other way: the
-	// apostrophe starts the clitic (it + 's, we + 'll, did + n't).
+	// words"). English has it for its contractions, cut the other way and only
+	// before its clitics ('s, 'll, 've, 'm, 're, 'd, the apostrophe starting
+	// the clitic; n't before the n of a verb that takes it: did + n't), never
+	// at a hyphen; a lookup at a clitic's apostrophe answers the clitic.
 	Elision bool `json:"elision"`
 }
 

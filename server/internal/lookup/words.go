@@ -69,7 +69,8 @@ func plainApostrophes(s string) string {
 //
 // In a language with elision (lang.Profile.Elision) an apostrophe after an
 // alphabetic letter is in word mode too: it is part of the word (l' of
-// l'uomo), and a lookup there answers the piece it ends.
+// l'uomo), and a lookup there answers the piece it ends (in English the
+// clitic it starts, 's of it's: PieceOffset).
 func WordMode(language string, runes []rune, offset int) bool {
 	if offset < 0 || offset >= len(runes) {
 		return false
