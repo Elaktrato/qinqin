@@ -5,7 +5,7 @@ import { DEFAULT_LISTEN_PREFS, loadListenPrefs, saveListenPrefs } from './listen
 describe('listen prefs', () => {
 	it('round-trips the choices', () => {
 		const storage = memoryStorage();
-		const prefs = { pause: 8, repeatWord: true, sentences: true, length: 10 };
+		const prefs = { pause: 8, repeatWord: true, sentences: true, length: 10, newWords: 5 };
 		saveListenPrefs(storage, prefs);
 		expect(loadListenPrefs(storage)).toEqual(prefs);
 	});
@@ -15,7 +15,10 @@ describe('listen prefs', () => {
 		expect(loadListenPrefs(null)).toEqual(DEFAULT_LISTEN_PREFS);
 		storage.setItem('qinqin.listen.prefs', '{not json');
 		expect(loadListenPrefs(storage)).toEqual(DEFAULT_LISTEN_PREFS);
-		storage.setItem('qinqin.listen.prefs', JSON.stringify({ pause: 4, repeatWord: 'yes', length: 1000 }));
+		storage.setItem(
+			'qinqin.listen.prefs',
+			JSON.stringify({ pause: 4, repeatWord: 'yes', length: 1000, newWords: 4 })
+		);
 		expect(loadListenPrefs(storage)).toEqual(DEFAULT_LISTEN_PREFS);
 	});
 

@@ -226,6 +226,50 @@ describe('the lesson player (#222)', () => {
 		);
 	});
 
+	it('records the first review of a card a word already had but never reviewed (Listen hands-free)', async () => {
+		const waiting = {
+			id: 'c-vocab-102',
+			kind: 'vocab' as const,
+			entryId: 102,
+			deckIds: ['general'],
+			createdAt: ''
+		};
+		const reviewed = {
+			id: 'c-vocab-103',
+			kind: 'vocab' as const,
+			entryId: 101,
+			deckIds: ['general'],
+			createdAt: ''
+		};
+		const h = scriptDone();
+		vi.mocked(loadStudyHistory).mockResolvedValue({
+			...h,
+			cards: [waiting, reviewed],
+			reviews: [
+				{
+					id: 'r',
+					workspaceId: 7,
+					device: 'web',
+					ts: '2026-11-28T08:00:00Z',
+					type: 'review',
+					payload: { cardId: 'c-vocab-103', mode: 'vocab', grade: 3 }
+				}
+			]
+		} as never);
+		render(LessonPlayer, {
+			props: { route: { view: 'lesson', course: 'zh-test', unit: 'hello', lesson: 'words-1' } },
+			context: ctx.context
+		});
+		await fireEvent.click(await screen.findByRole('button', { name: 'Start lesson' }));
+		await screen.findByLabelText('New word');
+		await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+		await answerAll();
+		await screen.findByRole('heading', { level: 1, name: 'Lesson done' });
+		// The created card and the waiting one; the reviewed card keeps its schedule.
+		expect(vi.mocked(recordFirstReviews).mock.calls[0][2].map((c) => c.id)).toEqual(['c-vocab-101', 'c-vocab-102']);
+	});
+
 	it('a learner of traditional characters sees them, but the cards keep the words as stored', async () => {
 		vi.mocked(scriptConverter).mockResolvedValueOnce((text: string) => text.replaceAll('谢', '謝'));
 		vi.mocked(loadStudyHistory).mockResolvedValue(scriptDone());

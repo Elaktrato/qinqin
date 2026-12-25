@@ -163,7 +163,8 @@ Every lesson ends with a summary: how many you got right the first time and the 
 A finished word lesson adds a card for each new word to a deck named after the course, and its first review is the
 lesson's check (Good when you got the word right every time, Hard otherwise). So course words never wait behind the
 daily limit for new cards, and from then on they come up in your normal reviews. A word that already had a card
-keeps it. If a lesson is finished offline, it counts at once; its cards are added when you are back online from the
+keeps it; when that card was never reviewed (a word **Listen hands-free** introduced, a Starter word not studied
+yet), the lesson's check is its first review too. If a lesson is finished offline, it counts at once; its cards are added when you are back online from the
 course page (**Add these as cards** under the word count).
 
 ## Unit tests and section exams
