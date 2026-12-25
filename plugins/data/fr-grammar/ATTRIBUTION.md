@@ -32,7 +32,7 @@ per level and their order are qinqin's own; the levels are estimates ("≈ A1" t
   corrections accepted). Regional forms (the Belgian and Swiss septante and
   nonante) and features of casual speech (the dropped ne, on for nous, quand tu arrives for the future) are named in the
   explanations, never taught as the norm.
-- **IPA readings.** Every sounds-and-spelling example and some grammar examples have a broad IPA transcription of
+- **IPA readings.** Every sounds-and-spelling example has a broad IPA transcription of
   standard French between slashes, as the fr-words dictionary writes it: the nasal vowels with the combining tilde
   (ɑ̃ ɛ̃ ɔ̃ œ̃), un /œ̃/ and pâte /pɑt/ as the dictionaries give them (the lessons say that most speakers now say /ɛ̃/
   and /a/), the uvular ʁ, the liaison mark ‿ (les‿amis /lez‿ami/), no stress or length marks. The builder accepts only

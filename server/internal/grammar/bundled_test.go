@@ -841,9 +841,9 @@ func TestBundledItalianGrammarPacks(t *testing.T) {
 
 // TestBundledFrenchGrammarPacks checks the committed French packs: fr-grammar (explained in English) and
 // fr-grammar-de (explained in German), by the rules of checkBundledGrammarPair; ten sounds lessons, and the IPA of
-// the French of France, which writes no c, h, q or x (y is the vowel of tu).
+// the French of France, which writes no c, g, h, q, r or x (ɡ and ʁ instead; y is the vowel of tu).
 func TestBundledFrenchGrammarPacks(t *testing.T) {
-	checkBundledGrammarPair(t, "fr", "fr-grammar", "fr-grammar-de", "sounds,a1,a2,b1", 10, "chqx")
+	checkBundledGrammarPair(t, "fr", "fr-grammar", "fr-grammar-de", "sounds,a1,a2,b1", 10, "cghqrx")
 	checkSameExamples(t, "fr-grammar", "fr-grammar-de")
 }
 
