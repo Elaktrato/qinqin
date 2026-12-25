@@ -133,7 +133,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **English as a study language (first step).** An English workspace now has an EN badge and prefers a British voice,
   and is ready to read words whole, show IPA with the answer and find café when you type cafe once English
   dictionaries are installed. British
-  English is taught; American spellings and pronunciations will be shown with a US label. The course follows.
+  English is taught; American spellings and pronunciations will be shown with a US label.
 - **Starter words for German.** A German workspace gets the Starter set: 161 everyday words with pictures (die
   Katze, das Brot, der Bahnhof, schlafen...), each shown first with its picture and, for a noun, its article, then with
   the picture as a hint, then as a normal card. It works with English or Croatian meanings. Chosen for qinqin and

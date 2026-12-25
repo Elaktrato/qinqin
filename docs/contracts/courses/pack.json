@@ -5513,6 +5513,81 @@
    "error": "not into English"
   },
   {
+   "name": "an English course's text translation has no regional English either (en-GB)",
+   "course": {
+    "version": 1,
+    "language": "en",
+    "title": {
+     "en": "English"
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Start"
+      },
+      "units": [
+       {
+        "id": "hello",
+        "title": {
+         "en": "Hello",
+         "de": "Hallo"
+        },
+        "test": false,
+        "text": {
+         "title": "Hello",
+         "body": "Hello! How are you?",
+         "translation": {
+          "de": "Hallo! Wie geht es dir?",
+          "en-GB": "Hello! How are you?"
+         }
+        },
+        "notes": [
+         {
+          "id": "hi",
+          "title": {
+           "en": "Saying hello"
+          },
+          "pages": [
+           {
+            "body": {
+             "en": "Say hello.",
+             "de": "Sag hallo."
+            },
+            "examples": [
+             {
+              "text": "Hello!",
+              "reading": "",
+              "translation": {
+               "de": "Hallo!"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "build": [
+         {
+          "tiles": [
+           "How",
+           "are",
+           "you?"
+          ],
+          "translation": {
+           "hr": "Kako si?"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "error": "not into English"
+  },
+  {
    "name": "an English course's example translation has no English",
    "course": {
     "version": 1,

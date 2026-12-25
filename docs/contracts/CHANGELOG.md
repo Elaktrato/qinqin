@@ -13,9 +13,10 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - The server's Starter sets gain `starter-en` (163 words of British English, each naming its `en-words` key, with a
   German and a Croatian review gloss).
 - **`courses/pack.json`**: an English course (`language` `en`) translates its texts, examples and sentences to build
-  into other languages only: such a translation has no `en` and at least one other language (four new cases). A
-  client with an English interface shows no translation there; a sentence to build takes its first translation as
-  the prompt.
+  into other languages only: such a translation has no `en` and at least one other language (no `en-…` either; five
+  new cases). A client shows the translation in the interface language, else none (an English interface, or one the
+  course is not translated into, sees the English alone); a sentence to build takes its first translation as the
+  prompt.
 
 ## Words that go together (contract 321)
 

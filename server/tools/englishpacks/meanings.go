@@ -178,9 +178,9 @@ func tableSenses(l *lemma, lang string, st *meaningStats) ([][]string, []int) {
 }
 
 // capSenses cuts a word's meanings to maxSenses. When the word merges several pages (Wiktionary's etymologies: flat,
-// level ground, and flat, an apartment) and the cut would drop a later page's first meaning, that meaning stays in
-// place of the first page's last ones: a long first page must not hide the everyday sense of another. pages is each
-// meaning's page (nil: one page).
+// level ground, and flat, an apartment), every later page's first meaning stays (a quarter of the cap at most) and the
+// other meanings fill the rest in their order, so the cut takes the last unprotected meanings of any page: a long first
+// page must not hide the everyday sense of another. pages is each meaning's page (nil: one page).
 func capSenses(senses [][]string, pages []int, st *meaningStats) [][]string {
 	if len(senses) <= maxSenses {
 		return senses
