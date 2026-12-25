@@ -94,7 +94,9 @@ describe('SayingsPage', () => {
 				: { total: 0, kinds: [], sayings: [] }
 		);
 		const view = open('Elefant');
-		expect(await view.findByText('No sayings match')).toBeTruthy();
+		// The note, and the live region that tells a screen reader.
+		expect(await view.findAllByText('No sayings match')).toHaveLength(2);
+		expect(document.querySelector('[aria-live="polite"]')?.textContent).toBe('No sayings match');
 		expect(getSayings).toHaveBeenCalledWith({ language: 'de', q: 'Elefant', kind: null });
 		await fireEvent.input(view.getByTestId('sayings-search'), { target: { value: '' } });
 		expect(await view.findByText('nicht die Bohne')).toBeTruthy();
@@ -103,9 +105,39 @@ describe('SayingsPage', () => {
 	it('says when the language has no sayings, and asks for a workspace without one', async () => {
 		getSayings.mockResolvedValue({ total: 0, kinds: [], sayings: [] });
 		const view = open();
-		expect(await view.findByText('No sayings for this language yet')).toBeTruthy();
+		expect(await view.findAllByText('No sayings for this language yet')).toHaveLength(2);
 		cleanup();
 		const none = open('', null);
 		expect(none.queryByTestId('sayings-search')).toBeNull();
+	});
+
+	it('counts the kinds of the current search in the tabs, and keeps the chosen kind’s tab when none match', async () => {
+		getSayings.mockImplementation(async (arg?: { q: string; kind: string | null }) => {
+			if ((arg?.q ?? '') === '') return { total: 3, kinds, sayings: [saying('nicht die Bohne')] };
+			if (arg?.kind === 'proverb') return { total: 0, kinds: [{ kind: 'idiom', count: 1 }], sayings: [] };
+			return { total: 1, kinds: [{ kind: 'idiom', count: 1 }], sayings: [saying('nicht die Bohne')] };
+		});
+		const view = open();
+		await fireEvent.click(await view.findByRole('tab', { name: 'Proverb (1)' }));
+		await fireEvent.input(view.getByTestId('sayings-search'), { target: { value: 'Bohne' } });
+		expect(await view.findByRole('tab', { name: 'Proverb (0)' })).toBeTruthy();
+		expect(view.getByRole('tab', { name: 'Idiom (1)' })).toBeTruthy();
+	});
+
+	it('drops a Show more answer that arrives after the search changed', async () => {
+		let release: (p: Page) => void = () => {};
+		getSayings.mockImplementation(async (arg?: { q: string; offset?: number }) => {
+			if (arg?.offset) return new Promise<Page>((r) => (release = r));
+			if ((arg?.q ?? '') === '') return { total: 2, kinds, sayings: [saying('nicht die Bohne')] };
+			return { total: 1, kinds, sayings: [saying('Ende gut, alles gut')] };
+		});
+		const view = open();
+		await fireEvent.click(await view.findByRole('button', { name: 'Show more' }));
+		await fireEvent.input(view.getByTestId('sayings-search'), { target: { value: 'Ende' } });
+		await view.findByText('Ende gut, alles gut');
+		release({ total: 2, kinds, sayings: [saying('auf der Hand liegen')] });
+		await new Promise((r) => setTimeout(r, 0));
+		expect(view.queryByText('auf der Hand liegen')).toBeNull();
+		expect(view.getAllByTestId('saying')).toHaveLength(1);
 	});
 });

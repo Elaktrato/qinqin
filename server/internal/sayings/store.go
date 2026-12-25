@@ -299,9 +299,10 @@ func Search(ctx context.Context, sqlDB *sql.DB, q Query) (Page, error) {
 
 // Containing is up to limit of a language's sayings that use word (README
 // "An entry's sayings"): a word of a Chinese or Japanese saying is any run
-// of its characters, so 蛇 finds 画蛇添足; elsewhere it is a whole word by
-// Key, so Kind finds "das Kind mit dem Bade ausschütten" but not
-// "Kindergarten". The not rude first, then in pack order.
+// of its characters, so 蛇 finds 画蛇添足 (a Japanese word only with a
+// kanji); a Korean word starts a word (말 finds 말이 씨가 된다); elsewhere it
+// is a whole word by Key, so Kind finds "das Kind mit dem Bade ausschütten"
+// but not "Kindergarten". The not rude first, then in pack order.
 func Containing(ctx context.Context, sqlDB *sql.DB, language, word string, limit int) ([]Item, error) {
 	language = lang.Primary(language)
 	key := Key(strings.TrimSpace(word))
@@ -309,8 +310,18 @@ func Containing(ctx context.Context, sqlDB *sql.DB, language, word string, limit
 		return []Item{}, nil
 	}
 	cond, arg := `instr(s.words, ?) > 0`, " "+key+" "
-	if language == "zh" || language == "ja" {
+	switch language {
+	case "zh":
 		cond, arg = `instr(s.text || ' ' || s.variants, ?) > 0`, key
+	case "ja":
+		// A kana-only headword (の, する) is in too many sayings to say anything: only a word with a kanji is looked for.
+		if !strings.ContainsFunc(key, func(r rune) bool { return unicode.Is(unicode.Han, r) }) {
+			return []Item{}, nil
+		}
+		cond, arg = `instr(s.text || ' ' || s.variants, ?) > 0`, key
+	case "ko":
+		// Korean writes particles and endings onto the word (말이, 말을): the headword starts a word.
+		arg = " " + key
 	}
 	return scanItems(sqlDB.QueryContext(ctx, `SELECT `+itemColumns+` FROM sayings s JOIN saying_packs p ON p.pack_id = s.pack_id
 		WHERE p.language = ? AND p.deleted_at IS NULL AND `+cond+` AND s.text != ?

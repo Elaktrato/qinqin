@@ -25,8 +25,12 @@
 	let page = $state<SayingsPage | null>(null);
 	let loadError = $state('');
 	let loadingMore = $state(false);
-	// The counts of every kind before any search: the tabs keep them while a search narrows the list.
+	// How many of each kind match the search (of any kind): the tabs. They stay while the next page loads.
 	let kindsOf = $state<SayingsPage['kinds']>([]);
+	// Which load a "Show more" answer belongs to: an answer from before the search, kind or language changed is dropped.
+	let generation = 0;
+	// The language the kind tab was chosen for: another workspace language starts on All again.
+	let kindLanguage: string | null = null;
 
 	$effect(() => {
 		const q = typed.trim();
@@ -36,17 +40,27 @@
 
 	$effect(() => {
 		const lang = language;
+		if (lang === kindLanguage) return;
+		kindLanguage = lang;
+		kind = 'all';
+		kindsOf = [];
+	});
+
+	$effect(() => {
+		const lang = language;
 		const q = query;
 		const k = kind;
+		generation++;
 		page = null;
 		loadError = '';
+		loadingMore = false;
 		if (lang === null) return;
 		let live = true;
 		getSayings({ language: lang, q, kind: k === 'all' ? null : k }).then(
 			(p) => {
 				if (!live) return;
 				page = p;
-				if (q === '' && k === 'all') kindsOf = p.kinds;
+				kindsOf = p.kinds;
 			},
 			(err) => {
 				if (live) loadError = errorText(err, t('search.sayings.loadFailed'));
@@ -59,6 +73,7 @@
 
 	async function more() {
 		if (page === null || language === null) return;
+		const asked = generation;
 		loadingMore = true;
 		try {
 			const next = await getSayings({
@@ -67,24 +82,39 @@
 				kind: kind === 'all' ? null : kind,
 				offset: page.sayings.length
 			});
+			if (asked !== generation || page === null) return;
 			const seen = new Set(page.sayings.map((s) => s.id));
 			page = { ...next, sayings: [...page.sayings, ...next.sayings.filter((s: Saying) => !seen.has(s.id))] };
 		} catch (err) {
-			loadError = errorText(err, t('search.sayings.loadFailed'));
+			if (asked === generation) loadError = errorText(err, t('search.sayings.loadFailed'));
 		} finally {
-			loadingMore = false;
+			if (asked === generation) loadingMore = false;
 		}
 	}
 
+	// The chosen kind keeps its tab (with 0) when a search finds none of it, so the person can see it and leave it.
+	const kindTabs = $derived(
+		kind !== 'all' && !kindsOf.some((k) => k.kind === kind) ? [...kindsOf, { kind, count: 0 }] : kindsOf
+	);
 	const tabs = $derived([
 		{ id: 'all', label: t('search.sayings.kind.all') },
-		...(kindsOf.length > 1
-			? kindsOf.map((k) => ({
+		...(kindTabs.length > 1 || kind !== 'all'
+			? kindTabs.map((k) => ({
 					id: k.kind,
 					label: t('search.sayings.kindCount', { kind: t(KIND_LABELS[k.kind]), count: k.count })
 				}))
 			: [])
 	]);
+	// What the always-present live region says once a list arrives: how many match, or that none do.
+	const announced = $derived(
+		page === null
+			? ''
+			: page.sayings.length > 0
+				? t('search.sayings.count', { count: page.total })
+				: query === '' && kind === 'all'
+					? t('search.sayings.none')
+					: t('search.sayings.noMatch')
+	);
 	const credits = $derived([
 		...new Map((page?.sayings ?? []).filter((s) => s.source !== '').map((s) => [s.source, s.license])).entries()
 	]);
@@ -114,6 +144,7 @@
 		{/if}
 	</div>
 
+	<p class="visually-hidden" aria-live="polite">{announced}</p>
 	{#if loadError !== ''}
 		<StateNote kind="error" text={loadError} />
 	{:else if page === null}
@@ -125,7 +156,7 @@
 			<StateNote kind="empty" title={t('search.sayings.noMatch')} text={t('search.sayings.noMatchText')} />
 		{/if}
 	{:else}
-		<p class="count" aria-live="polite">{t('search.sayings.count', { count: page.total })}</p>
+		<p class="count">{t('search.sayings.count', { count: page.total })}</p>
 		<div class="list">
 			{#each page.sayings as saying (saying.id)}
 				<SayingCard {saying} {language} />
