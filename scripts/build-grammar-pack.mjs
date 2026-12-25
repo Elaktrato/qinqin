@@ -144,7 +144,7 @@ export const ES_DE_LEVELS = [
 	{ id: 'b1', name: 'Stufe B1 · Zusammenhängend sprechen', schemeLevel: 'B1', rows: 28 }
 ];
 
-// The English packs' levels (E5): estimates, without a badge (en-levels names A1–B2 words, not grammar). The first,
+// The English packs' levels (E5): estimates, without a badge. The first,
 // sounds, holds the pronunciation lessons. en-grammar-de explains them in German, en-grammar-hr in Croatian, under the
 // same lesson ids and with the same English examples.
 export const EN_DE_LEVELS = [
@@ -288,7 +288,9 @@ const EN_HR_SOURCE = 'English grammar explained in Croatian, for Croatian speake
 // has its IPA, and no lesson of another level carries that tag). The Malay pack
 // takes the same members, with ipaCheck (its own IPA symbols, checkMsIpa). The Lithuanian pack takes statedOrder and
 // soundsLevel (its two sounds lessons have no IPA, as the pack has no readings) and adds accents (#206: no acute, grave or tilde in an example's text, a distractor, a key word or a pattern line,
-// since Lithuanian is written without them; it has no readings). Any pack's
+// since Lithuanian is written without them; it has no readings). The English packs (E5) take the Malay members with
+// ipaCheck checkEnIpa (the British IPA of the en-words dictionary) and latin; en-hr adds twin and sameExamples (its
+// lessons keep en-grammar-de's level, tags, key words and examples, all but the translation and the review metadata). Any pack's
 // lesson may carry topic tags (the contract's lowercase ids). The Korean packs add pron (a reading is optional and,
 // when given, is the sentence's standard pronunciation in Hangul where it differs from the spelling, checked by
 // checkPron) and use freeOrder (Korean word order before the verb is free). The twins do not name each other
@@ -511,7 +513,8 @@ export const PACKS = {
 		latin: true,
 		statedOrder: true,
 		soundsLevel: 'sounds',
-		twin: 'en-grammar-de'
+		twin: 'en-grammar-de',
+		sameExamples: true
 	},
 	lt: {
 		dir: 'lt-grammar',
@@ -985,13 +988,34 @@ function json(value) {
 	return `${JSON.stringify(value, null, 2)}\n`;
 }
 
+// The example fields a sameExamples pack shares with its twin, as lessons.json keeps them: everything but the
+// translation and the review metadata (contrast, kinds), which lessons.json does not keep.
+const SHARED_EXAMPLE_FIELDS = ['id', 'text', 'focus', 'distractors', 'reading', 'noOrder'];
+
+// sameAsTwin fails unless lesson keeps twin's level, tags, key words and examples (SHARED_EXAMPLE_FIELDS).
+function sameAsTwin(lesson, twin, twinName) {
+	if (!twin?.examples) fail(`${lesson.id}: the lessons of ${twinName} are needed with their examples`);
+	const same = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+	for (const field of ['level', 'tags', 'words']) {
+		if (!same(lesson[field], twin[field])) fail(`${lesson.id}.${field}: differs from ${twinName}`);
+	}
+	if (lesson.examples.length !== twin.examples.length) fail(`${lesson.id}: ${lesson.examples.length} examples, ${twinName} has ${twin.examples.length}`);
+	lesson.examples.forEach((e, i) => {
+		for (const field of SHARED_EXAMPLE_FIELDS) {
+			if (!same(e[field], twin.examples[i][field])) fail(`${lesson.id}.examples[${i}].${field}: differs from ${twinName}`);
+		}
+	});
+}
+
 // buildGrammarPack reads the authored fragments in LEVELS order, validates
 // them against the schema and the pack's content rules, and — unless
 // check — writes lessons.json and COVERAGE.md. It returns the covered row
 // count and the lesson count.
 //
-// For a pack with a twin, twinLessons is the set of lesson ids of the twin (main reads them from its
-// lessons.json): every lesson must be one of them.
+// For a pack with a twin, twinLessons holds the lesson ids of the twin (a Set, or a Map from id to lesson; main
+// reads them from its lessons.json): every lesson must be one of them. A pack with sameExamples (en-hr) needs the
+// Map: each of its lessons must keep the twin's level, tags, key words and examples (SHARED_EXAMPLE_FIELDS), so a
+// fix to the English of one pack cannot miss the other.
 export async function buildGrammarPack({
 	authoredDir,
 	outDir,
@@ -1045,6 +1069,7 @@ export async function buildGrammarPack({
 	if (pack.twin) {
 		for (const { lesson } of lessons) {
 			if (!twinLessons.has(lesson.id)) fail(`${lesson.id}: ${pack.twin} has no lesson ${JSON.stringify(lesson.id)}`);
+			if (pack.sameExamples) sameAsTwin(lesson, twinLessons.get(lesson.id), pack.twin);
 		}
 	}
 	applyDiagrams(await readDiagrams(authoredDir), lessons);
@@ -1098,7 +1123,7 @@ async function main(argv) {
 	let twinLessons;
 	if (pack.twin) {
 		const twin = JSON.parse(await readFile(join(root, 'plugins', 'data', pack.twin, 'lessons.json'), 'utf8'));
-		twinLessons = new Set(twin.lessons.map((l) => l.id));
+		twinLessons = new Map(twin.lessons.map((l) => [l.id, l]));
 	}
 	const result = await buildGrammarPack({ authoredDir, outDir, pack, check, complete, twinLessons });
 	console.log(`${result.rows} rows, ${result.lessons} lessons`);

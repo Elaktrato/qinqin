@@ -806,7 +806,7 @@
 							"don't can",
 							"not can"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -918,7 +918,7 @@
 							"Not let's go",
 							"Let's not to go"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": true,
 						"kinds": [
 							"similar",
@@ -1014,7 +1014,7 @@
 							"to snow",
 							"snowwing"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -1031,7 +1031,7 @@
 							"I driving",
 							"I'm driveing"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": true,
 						"kinds": [
 							"similar",
@@ -1212,7 +1212,7 @@
 							"knock",
 							"is knock"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -1547,7 +1547,7 @@
 							"at the work",
 							"by work"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -1632,7 +1632,7 @@
 							"of",
 							"to"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",

@@ -101,7 +101,7 @@
 							"not was listening"
 						],
 						"contrast": false,
-						"noOrder": false,
+						"noOrder": true,
 						"kinds": [
 							"similar",
 							"clearly-wrong"
@@ -783,7 +783,7 @@
 							"go to rain"
 						],
 						"contrast": false,
-						"noOrder": false,
+						"noOrder": true,
 						"kinds": [
 							"similar",
 							"clearly-wrong"
@@ -851,7 +851,7 @@
 							"go to fall"
 						],
 						"contrast": false,
-						"noOrder": false,
+						"noOrder": true,
 						"kinds": [
 							"similar",
 							"clearly-wrong"
@@ -868,7 +868,7 @@
 							"I'm going learn"
 						],
 						"contrast": true,
-						"noOrder": false,
+						"noOrder": true,
 						"kinds": [
 							"similar",
 							"clearly-wrong"

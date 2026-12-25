@@ -865,12 +865,31 @@ for (const [name, mutate, message] of [
 	});
 }
 
-test('the en-hr pack teaches only lessons of en-grammar-de', async () => {
-	const { error } = await ruBuild(enFragment(), PACKS['en-hr'], { twinLessons: new Set(['l1']) });
+// twinOf is en-grammar-de's lesson l1 as lessons.json keeps it (no contrast, no kinds), after mutate.
+const twinOf = (mutate = (e) => e) => {
+	const { examples, ...rest } = enFragment().rows[0].lesson;
+	return new Map([['l1', { ...rest, examples: examples.map(({ contrast, kinds, ...e }) => mutate(e)) }]]);
+};
+
+test('the en-hr pack teaches only lessons of en-grammar-de, with the same English', async () => {
+	const { error } = await ruBuild(enFragment(), PACKS['en-hr'], { twinLessons: twinOf() });
 	assert.equal(error, '');
-	const missing = await ruBuild(enFragment(), PACKS['en-hr'], { twinLessons: new Set(['other']) });
+	const missing = await ruBuild(enFragment(), PACKS['en-hr'], { twinLessons: new Map([['other', {}]]) });
 	assert.match(missing.error, /l1: en-grammar-de has no lesson "l1"/);
+	const translation = await ruBuild(enFragment(), PACKS['en-hr'], { twinLessons: twinOf((e) => ({ ...e, translation: 'prijevod' })) });
+	assert.equal(translation.error, '');
 });
+
+for (const [field, mutate] of [
+	['text', (e) => ({ ...e, text: e.text.replace('London', 'Leeds') })],
+	['distractors', (e) => ({ ...e, distractors: [...e.distractors].reverse() })],
+	['noOrder', (e) => ({ ...e, noOrder: !e.noOrder })]
+]) {
+	test(`the en-hr pack refuses an example whose ${field} differs from en-grammar-de`, async () => {
+		const { error } = await ruBuild(enFragment(), PACKS['en-hr'], { twinLessons: twinOf(mutate) });
+		assert.match(error, new RegExp(`l1\\.examples\\[0\\]\\.${field}: differs from en-grammar-de`));
+	});
+}
 
 test('checkEnIpa takes the British IPA of the English dictionary', () => {
 	assert.equal(checkEnIpa('/ðə ˈkæt sæt ɒn ðə mæt/'), '');

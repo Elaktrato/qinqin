@@ -89,8 +89,6 @@ export const PROJECT_PACKS = [
 	'ms-grammar',
 	'ms-course',
 	'lt-grammar',
-	'en-grammar-de',
-	'en-grammar-hr',
 	'lt-decks',
 	'lt-course',
 	'pt-decks',
@@ -143,7 +141,9 @@ export const PROJECT_PACKS = [
 	'pt-course',
 	'es-course',
 	'qinqin',
-	'qinqin-extras'
+	'qinqin-extras',
+	'en-grammar-de',
+	'en-grammar-hr'
 ];
 export const PROJECT_CREDIT = 'qinqin contributors, CC BY-SA 4.0';
 
