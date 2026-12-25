@@ -448,6 +448,49 @@ func TestSenseOrder(t *testing.T) {
 	if want := []string{"Sohn", "Adoptivsohn", "Wortspiel"}; !slices.Equal(got, want) {
 		t.Errorf("son: senseOrder = %v, want %v", got, want)
 	}
+	order := func(e kEntry) []string {
+		var out []string
+		for _, tr := range senseOrder(e) {
+			out = append(out, tr.Word)
+		}
+		return out
+	}
+	for _, c := range []struct {
+		name string
+		e    kEntry
+		want []string
+	}{
+		{"a label already at the first sense: nothing moves", kEntry{
+			Senses:       []kSense{{Glosses: []string{"A female child."}}, {Glosses: []string{"A young woman."}, Translations: []kTranslation{{Code: "de", Word: "junge Frau"}}}},
+			Translations: []kTranslation{{Code: "de", Word: "Frau", Sense: "woman"}, {Code: "de", Word: "Mädchen", Sense: "female child"}},
+		}, []string{"Mädchen", "junge Frau", "Frau"}},
+		{"the first sense has its own table: nothing moves", kEntry{
+			Senses:       []kSense{{Glosses: []string{"A female child."}, Translations: []kTranslation{{Code: "de", Word: "Mädchen"}}}},
+			Translations: []kTranslation{{Code: "de", Word: "Kind", Sense: "child (colloquial)"}},
+		}, []string{"Mädchen", "Kind"}},
+		{"a tie: the first label in page order moves", kEntry{
+			Senses:       []kSense{{Glosses: []string{"A small, bright light."}}},
+			Translations: []kTranslation{{Code: "de", Word: "Licht", Sense: "light source lamp"}, {Code: "de", Word: "Glanz", Sense: "bright shine glow"}},
+			// both labels name too few of the sense's words to be matched there, and each shares one
+		}, []string{"Licht", "Glanz"}},
+		{"a label matched to a sense without a table of its own stays there", kEntry{
+			Senses: []kSense{
+				{Glosses: []string{"(archaic) A small wooden box."}},
+				{Glosses: []string{"A container for letters."}},
+				{Glosses: []string{"A small shop selling sweets."}},
+			},
+			Translations: []kTranslation{{Code: "de", Word: "Briefkasten", Sense: "container for letters"}, {Code: "de", Word: "Laden", Sense: "small shop selling sweets"}},
+		}, []string{"Briefkasten", "Laden"}},
+	} {
+		if got := order(c.e); !slices.Equal(got, c.want) {
+			t.Errorf("%s: senseOrder = %v, want %v", c.name, got, c.want)
+		}
+	}
+	for _, label := range []string{"blue-coloured — See also navy blue", "blue-coloured – see also navy", "blue-coloured - see also navy", "blue-coloured (see also navy)", "blue-coloured; see also navy"} {
+		if w := labelWords(label); w["see"] || w["navy"] || !w["blue"] || !w["coloured"] {
+			t.Errorf("%q: label words %v", label, w)
+		}
+	}
 	// blue: a label's "see also" names other entries, not the sense, so the label is matched without it.
 	if i, _ := labelSense([]kSense{{Glosses: []string{"Depressed, sad."}}, {Glosses: []string{"Of a blue hue."}}}, "blue-coloured — see also dark blue, light blue, navy blue, sky blue"); i != 1 {
 		t.Errorf("blue: label at sense %d, want 1", i)
