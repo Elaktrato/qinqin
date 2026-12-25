@@ -895,7 +895,7 @@ German or Croatian line:
   a strong form before a weak one (*would* /wʊd/, not /wəd/); regional accents never),
   the American IPA as the attr `ipaUS` when it differs (a word Wiktionary gives only an American IPA has only `ipaUS`; a
   part of speech without sounds takes those of another part of speech of the word), its part of speech (a word's main
-  part of speech comes first, by its senses and German and Croatian lines, with a short list in `words.go` for a few
+  part of speech comes first, by its senses and German and Croatian lines, with a short list in `order.go` for a few
   frequent words such as *well* the adverb: a lookup or starter deck row without a part of speech takes it), and the attrs
   `variety` (`US`: an American spelling or a word used only in North America) and `spelling` (the British headword of an American spelling:
   *color* leads to *colour*). Where Wiktionary keeps a word's meanings on its American spelling (*color*, with

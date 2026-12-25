@@ -138,7 +138,7 @@ func freqTargets(lx *lexicon) map[string]*freqForm {
 		}
 		// The list's count of a first name (john, harry, eric) is the name's, not a rare word's spelled so; a word
 		// with a few German and Croatian lines (tom, ray, will, hope) keeps it.
-		if lx.names[k] && best == k && lines[k] < minNameLines {
+		if lx.names[k] && best == k && lines[headOf(l)] < minNameLines {
 			best = ""
 		}
 		// A single letter other than a and I is list noise (l for a misread I, o, c), not the letter's name.
