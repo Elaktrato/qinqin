@@ -191,17 +191,21 @@ func (lg *language) verbForm(f kForm) string {
 	return form
 }
 
-// auxiliary is the auxiliary a compound infinitive row names, without a pronominal verb's pronoun; "" for another
+// auxiliary is the auxiliary a compound infinitive row names (or the bare first auxiliary of a verb taking both), without a pronominal verb's pronoun; "" for another
 // form.
 func (lg *language) auxiliary(f kForm) string {
 	if !slices.Contains(f.Tags, "infinitive") || !slices.Contains(f.Tags, "multiword-construction") {
 		return ""
 	}
-	m := auxiliaryRe.FindStringSubmatch(packkit.CleanText(f.Form))
-	if m == nil {
-		return ""
+	text := packkit.CleanText(f.Form)
+	if m := auxiliaryRe.FindStringSubmatch(text); m != nil {
+		return lg.verbForm(kForm{Form: m[1]})
 	}
-	return lg.verbForm(kForm{Form: m[1]})
+	// A verb taking either auxiliary splits the row: "avoir", then "être + past participle" (passer).
+	if aux := lg.verbForm(kForm{Form: text}); aux != "" && !strings.ContainsAny(aux, " +") {
+		return aux
+	}
+	return ""
 }
 
 // conjugation is a verb's conjugation attr: each tense with the persons the source gives, the imperatives, the gerund,

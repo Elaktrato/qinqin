@@ -363,7 +363,8 @@ func formsFile(lx *lexicon, st *formsStats) []byte {
 		}
 	}
 	// participleOf leads a past participle of a verb's table to its verbs: a page of an agreeing participle (French
-	// rentrée, livrés: "feminine singular of rentré") names the participle, which is no word of its own.
+	// rentrée, livrés: "feminine singular of rentré"; an adjective page, dessinée) names the participle, which is no
+	// word of its own.
 	participleOf := map[string][]string{}
 	for _, r := range rows {
 		if r.pos == "verb" && len(r.tags) > 0 && r.tags[0] == gParticiple && !slices.Contains(participleOf[r.form], r.lemma) {
@@ -373,7 +374,7 @@ func formsFile(lx *lexicon, st *formsStats) []byte {
 	for _, p := range lx.formPages {
 		for _, of := range p.of {
 			k := of.word + "|" + p.pos
-			if verbs := participleOf[of.word]; !words[k] && p.pos == "verb" && len(verbs) > 0 {
+			if verbs := participleOf[of.word]; !words[k] && (p.pos == "verb" || p.pos == "adjective") && len(verbs) > 0 {
 				if ng := numberGender(of.tags); len(ng) > 0 {
 					for _, v := range verbs {
 						before := st.rows

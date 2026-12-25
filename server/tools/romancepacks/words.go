@@ -542,6 +542,15 @@ func (lx *lexicon) addGerman(e kEntry) {
 			cands = append(cands, l)
 		}
 	}
+	if len(cands) == 0 {
+		// German Wiktionary names some parts of speech otherwise (le: Artikel, English article; y: Adverb, English
+		// pronoun; premier: Numerale, English adjective).
+		for _, l := range lx.byWord[e.Word] {
+			if slices.Contains(posKin[pos], l.pos) {
+				cands = append(cands, l)
+			}
+		}
+	}
 	if len(cands) == 0 && len(lx.byWord[e.Word]) == 1 {
 		cands = lx.byWord[e.Word]
 	}
@@ -668,20 +677,28 @@ func (lg *language) germanLabelled(g, variety string, raw []string) string {
 // senses in one language.
 type glossLine = packkit.GlossLine
 
+// posKin are the parts of speech a German page's part of speech may stand for when the word has no entry of its own
+// part of speech.
+var posKin = map[string][]string{
+	"determiner": {"article", "adjective"}, "article": {"determiner"},
+	"adjective": {"determiner", "numeral"}, "numeral": {"adjective", "determiner"},
+	"noun": {"name"}, "name": {"noun"}, "adverb": {"pronoun", "interjection", "preposition"},
+}
+
 // meaningStats counts one meaning pack.
 type meaningStats struct {
 	words, senses, spellings, none, long, cut int
 }
 
 // spellingGloss is the one line of another spelling's entry: what it is and its headword. The language's
-// SpellingNames name it by its variety, else by the kind its page gave (post-1990 spelling), else as an alternative
-// spelling.
+// SpellingNames name it by the kind its page gave (post-1990 spelling, dated spelling), else by its variety, else as
+// an alternative spelling.
 func (lg *language) spellingGloss(l *lemma, lang string) string {
 	names := lg.SpellingNames[lang]
-	if n, ok := names[l.variety]; ok && l.variety != "" {
+	if n, ok := names[l.spellingKind]; ok && l.spellingKind != "" {
 		return n + " " + l.spelling
 	}
-	if n, ok := names[l.spellingKind]; ok {
+	if n, ok := names[l.variety]; ok && l.variety != "" {
 		return n + " " + l.spelling
 	}
 	return names[""] + " " + l.spelling

@@ -4,8 +4,8 @@ The English meanings of French words from [English Wiktionary](https://en.wiktio
 
 - Licence: CC BY-SA 4.0 (see LICENSE)
 - Credit: English Wiktionary contributors (https://en.wiktionary.org), via kaikki.org's wiktextract extract (https://kaikki.org)
-- English Wiktionary extract: https://kaikki.org/dictionary/French/ (78795 bytes, sha256 ed99988f3c87f115c54a761ef85b67ce3bf58d7cdbb908acc36bb6d5889c4762)
+- English Wiktionary extract: https://kaikki.org/dictionary/French/ (85741 bytes, sha256 0dcbdd8b7f2602de5c82d5fbe529ba3db2d516350388e8247052b8e9f1a62297)
 - English Wiktionary extract of English entries (their translation tables): https://kaikki.org/dictionary/English/ (635 bytes, sha256 fd90c68b529c28351066ab0f0bbb8dcbdd6dd0ac14225507ab7455b28e06ef76)
-- 36 words with 112 senses, and 2 other spellings with the line naming their headword
+- 37 words with 115 senses, and 2 other spellings with the line naming their headword
 - of these words, 2 with 2 senses from the English word's translations (English Wiktionary's translation tables of English words, read the other way round), for words with no meaning of their own
 - Built by server/tools/romancepacks (docs/wiki/Data-and-licences.md).

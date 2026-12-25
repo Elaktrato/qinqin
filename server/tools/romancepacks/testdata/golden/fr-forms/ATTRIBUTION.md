@@ -4,7 +4,7 @@ French word forms with their dictionary form, part of speech and grammemes: the 
 
 - Licence: CC BY-SA 4.0 (see LICENSE)
 - Credit: English Wiktionary contributors (https://en.wiktionary.org), via kaikki.org's wiktextract extract (https://kaikki.org); German Wiktionary contributors (https://de.wiktionary.org), via kaikki.org's wiktextract extract (https://kaikki.org)
-- English Wiktionary extract: https://kaikki.org/dictionary/French/ (78795 bytes, sha256 ed99988f3c87f115c54a761ef85b67ce3bf58d7cdbb908acc36bb6d5889c4762)
+- English Wiktionary extract: https://kaikki.org/dictionary/French/ (85741 bytes, sha256 0dcbdd8b7f2602de5c82d5fbe529ba3db2d516350388e8247052b8e9f1a62297)
 - German Wiktionary extract: https://kaikki.org/dewiktionary/Französisch/ (3819 bytes, sha256 adf50bce86094bc39c4cc2a797f41607241861dee568610d1dafe88d2ff114a7)
-- 337 forms of 27 lemmas (56 grammeme lists): 7 verbs, 19 nouns and adjectives, 2 contractions
+- 385 forms of 28 lemmas (56 grammeme lists): 8 verbs, 19 nouns and adjectives, 2 contractions
 - Built by server/tools/romancepacks (docs/wiki/Data-and-licences.md).
