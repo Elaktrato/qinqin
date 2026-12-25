@@ -256,6 +256,21 @@ export function wholeExam(_r: ExamRecord, s: ExamScore): boolean {
 	return !s.partOnly;
 }
 
+/**
+ * The types whose missed questions make no sense without their text in the report: the text holds the blanks the
+ * questions fill, or the sentences and places (가)–(라), ㉠–㉣ the choices name.
+ */
+const PASSAGE_IN_REPORT: ReadonlySet<string> = new Set([
+	'text-grammar',
+	'cloze',
+	'cloze-long',
+	'passage-sentences',
+	'sentence-sequence',
+	'insert-sentence'
+]);
+
+export const passageInReport = (type: string): boolean => PASSAGE_IN_REPORT.has(type);
+
 /** The results per question type, in the order the exam had them. */
 export function byType(r: ExamRecord): { type: string; section: Section; right: number; total: number }[] {
 	const out: { type: string; section: Section; right: number; total: number }[] = [];

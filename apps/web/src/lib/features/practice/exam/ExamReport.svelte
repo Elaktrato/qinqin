@@ -34,15 +34,16 @@
 	import ExamStem from './ExamStem.svelte';
 	import { choiceMark, examTitle, markStyle, sectionLabel, typeLabel } from './labels';
 	import {
-		COMBINED_MAX,
-		HSK_PART_MAX,
-		PART_MAX,
-		PART_MINIMUM,
 		byType,
+		COMBINED_MAX,
 		explanationOf,
+		HSK_PART_MAX,
 		missedGrammar,
 		missedQuestions,
 		missedWords,
+		PART_MAX,
+		PART_MINIMUM,
+		passageInReport,
 		scoreExam,
 		type Missed
 	} from './report';
@@ -460,7 +461,7 @@
 						{#if openQ[m.q.id] || paper}
 							{@const why = explanationOf(m.q, installed.get(m.q.id), getLanguage())}
 							<div class="detail">
-								{#if m.item.texts.length > 0 && (m.item.type === 'text-grammar' || m.item.type === 'cloze' || m.item.type === 'cloze-long' || m.item.type === 'passage-sentences' || m.q.stem.trim() === '')}
+								{#if m.item.texts.length > 0 && (passageInReport(m.item.type) || m.q.stem.trim() === '')}
 									<ExamPassage texts={m.item.texts} {lang} />
 								{/if}
 								{#if m.q.stem.trim()}<ExamStem
