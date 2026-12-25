@@ -1,7 +1,9 @@
 <script lang="ts">
 	// A word (or character) introduced in a lesson (#222, Ruling 13; v0.11.0 LessonWord board, #360): the kicker, its
 	// reading in the accent as the workspace's romanisation setting allows (#284), the form large, its gloss and the
-	// device voice; a single character also shows its origin (#230), without links out of the lesson.
+	// device voice; a single character also shows its origin (#230), without links out of the lesson. A word with a
+	// picture shows it above, as a Starter card does (#212; nothing when the Pictures aid is off or no pack maps it).
+	import EntryPicture from '#lib/aids/EntryPicture.svelte';
 	import CharacterOrigin from '#lib/aids/CharacterOrigin.svelte';
 	import PlayButton from '#lib/components/PlayButton.svelte';
 	import { readingLang, studyLang, type ScriptVariant } from '#lib/i18n/lang.ts';
@@ -29,6 +31,7 @@
 <section class="word" aria-label={heading}>
 	<p class="kicker">{heading}</p>
 	<div class="card">
+		{#if word.entryId > 0}{#key word.entryId}<EntryPicture entryId={word.entryId} size={7} />{/key}{/if}
 		{#if reading}<p class="reading" lang={readingTag(reading, language)}>{reading}</p>{/if}
 		{#if bopomofo}<p class="reading" lang={readingLang('bopomofo', language)}>{bopomofo}</p>{/if}
 		<p class="form" lang={studyLang(language, { variant }) ?? language}>{word.form}</p>

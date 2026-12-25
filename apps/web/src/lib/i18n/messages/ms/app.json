@@ -88,6 +88,8 @@
 	"app.home.start.known": "Saya sudah tahu sedikit",
 	"app.home.start.knownSub": "Tandakan tahap sebagai sudah diketahui.",
 	"app.home.start.later": "Bukan sekarang",
+	"app.home.start.next": "Belajar {level} seterusnya",
+	"app.home.start.nextSub": "Perkataan {scheme} {level}, tahap selepas yang anda tahu.",
 	"app.home.start.starter": "Mula dengan perkataan paling berguna",
 	"app.home.start.starterSub": "Dek kecil untuk bermula, dalam mod Permulaan.",
 	"app.home.start.title": "Bagaimana anda mahu bermula?",

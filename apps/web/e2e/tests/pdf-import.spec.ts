@@ -10,7 +10,7 @@ import type { Page } from '@playwright/test';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from '../support/fixtures';
 import { PHONE, expectNoSidewaysScroll } from '../support/layout';
-import { msg } from '../support/messages';
+import { msg, msgPattern } from '../support/messages';
 import { pointAt } from '../support/pointer';
 
 // As in vertical-text.spec.ts: no transition moves the vertical column while it is pointed at.
@@ -93,7 +93,7 @@ test('a Chinese PDF with a text layer: one chapter per page, looked up, its page
 	await expect(page.getByText(msg('reader.pdf.pageNote'))).toBeVisible();
 
 	// The next page is the next chapter.
-	await page.getByRole('link', { name: msg('reader.book.nextChapter') }).click();
+	await page.getByRole('link', { name: msgPattern('reader.book.nextChapterOf') }).click();
 	await expect(page.getByRole('heading', { level: 2, name: 'p. 2' })).toBeVisible();
 	await expect(page.getByText('你好，我们一起学习吧。')).toBeVisible();
 });

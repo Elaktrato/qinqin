@@ -95,7 +95,7 @@
 	"reader.book.highlightsLoading": "하이라이트를 아직 불러오는 중이에요.",
 	"reader.book.loading": "책을 불러오는 중…",
 	"reader.book.loadingChapter": "장을 불러오는 중…",
-	"reader.book.nextChapter": "다음 장",
+	"reader.book.nextChapterOf": "다음 장 ({count}장 중 {n}장)",
 	"reader.book.original": "원문",
 	"reader.book.photo.alt": "이 텍스트를 읽어 낸 사진",
 	"reader.book.photo.hide": "사진 숨기기",

@@ -129,7 +129,8 @@ default; unknown members ignored. Written one family at a time by merge patch (`
 ## Table languages
 
 In a German, Spanish, Portuguese, Russian or Lithuanian workspace the drill needs no server: the client reads the
-learner's studied verbs from `POST /api/entries/bases` and their `conjugation` attr (`inflection/tables.json`). A
+learner's studied verbs from `POST /api/entries/bases` and their `conjugation` attr (`inflection/tables.json`). Every language drills the studied words first, then up to 500
+words marked known without a card, in the order they were marked. A
 **family** is a tense, its **forms** the tense's persons (the Russian past's genders and plural), and the item key is
 `<entryId>:<tense>` (`5678:preterite`). The workspace-settings key `conjugation.families` names tenses there, with its
 own defaults per language (`tables.json` `families`); a workspace has one language, so the Japanese family ids never

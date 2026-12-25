@@ -1,6 +1,8 @@
 package main
 
 import (
+	"bytes"
+	"os"
 	"strings"
 	"testing"
 )
@@ -127,5 +129,38 @@ func TestEnglishFirsts(t *testing.T) {
 	}
 	if _, err := readFirsts("ja\tyes\nja\tno\n"); err == nil {
 		t.Error("a word twice: no error")
+	}
+}
+
+// TestEnglishConjugation: English Wiktionary's conjugation rows (kaikki.org's
+// forms of gehen) become the table of the word's first line, in the cells
+// dewiktionary-hr writes: no Konjunktiv I, pluperfect or future.
+func TestEnglishConjugation(t *testing.T) {
+	src, err := os.ReadFile("testdata/enwiktionary-gehen.jsonl")
+	if err != nil {
+		t.Fatal(err)
+	}
+	raws, order, _, err := readEnglish(bytes.NewReader(src))
+	if err != nil {
+		t.Fatal(err)
+	}
+	words, forms, err := enOrder(raws, order, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	lines, st := englishLines(words, order, forms, nil)
+	if len(lines) == 0 || st.tables != 1 {
+		t.Fatalf("lines %d, tables %d", len(lines), st.tables)
+	}
+	want := `{"auxiliary":["sein"],"imperative":{"2p":["geht"],"2s":["geh","gehe"]},"participle":["gegangen"],` +
+		`"past":{"1p":["gingen"],"1s":["ging"],"2p":["gingt"],"2s":["gingst"],"3p":["gingen"],"3s":["ging"]},` +
+		`"perfect":{"1p":["sind gegangen"],"1s":["bin gegangen"],"2p":["seid gegangen"],"2s":["bist gegangen"],"3p":["sind gegangen"],"3s":["ist gegangen"]},` +
+		`"present":{"1p":["gehen"],"1s":["gehe"],"2p":["geht"],"2s":["gehst"],"3p":["gehen"],"3s":["geht"]},` +
+		`"subjunctive-ii":{"1p":["gingen"],"1s":["ginge"],"2p":["ginget","gingt"],"2s":["gingest","gingst"],"3p":["gingen"],"3s":["ginge"]}}`
+	if got := lines[0].Attrs[attrConjugation]; got != want {
+		t.Errorf("conjugation:\n got %s\nwant %s", got, want)
+	}
+	if len(lines) > 1 && lines[1].Attrs != nil {
+		t.Errorf("a later line carries attrs: %v", lines[1].Attrs)
 	}
 }

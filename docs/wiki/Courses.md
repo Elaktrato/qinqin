@@ -12,7 +12,9 @@ each. A server without a course for your language says so.
 - **Base course** first: the language's course along its levels (the courses below).
 - **Specialised courses** after it: shorter courses for one situation or use that mix words, grammar, notes and
   dialogues, such as keigo and business Japanese. They have units and unit tests but no levelled sections, so no
-  section exams and no placement. Each says on its card what it is for and when to start it.
+  section exams and no placement. Every unit is open from the start, so you can go straight to the one you need
+  (the pharmacy unit of a travel course before a trip); inside a unit the lessons still come in order. Each says on
+  its card what it is for and when to start it.
 
 A card shows the course's picture, its title, its one line and where you are (how many units are done, or **Start**).
 Until a course has a picture, its card shows a word for it in large type (敬語, or the language's own name) on a soft

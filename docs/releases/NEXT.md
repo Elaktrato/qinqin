@@ -395,6 +395,23 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   bundled pack `zh-sentences-tatoeba-chars` (Tatoeba sentences of `zh-sentences-tatoeba` filed under 1,390 characters).
   They still get one Writing card each, and no Reverse, Listening, Dictation or Speaking card.
 
+- **After "I know up to N4", the next step.** Home now offers the next level's words (JLPT N3, HSK 3...) and your
+  place in the course to a learner who told Setup which levels they know, instead of the course from its first sounds.
+  Practice exams open at the level after the one you know (or your last exam's), not at N1.
+- **Specialised courses open every unit.** Travel, culture and business courses no longer lock their units in order:
+  a traveller can go straight to "The pharmacy". Base courses keep their order.
+- **Pictures on new words in courses**, as on Starter cards, when the Pictures aid is on and a picture pack maps the
+  word.
+- **Graded stories in the Reader**: a labelled "Next chapter (2 of 5)" button, and each chapter's harder words in a
+  fold-out list under its title.
+- **der, die, das in the Reader's popup.** A German noun's headword shows its article (das Abteil, der/das Gehalt).
+- **Conjugation for every German learner and for known words.** The conjugation drill also asks about the words you
+  marked known (up to 500), not only the ones on cards. The English-meaning German dictionary (`enwiktionary-de-en`)
+  is built with each verb's conjugation table (10,429 verbs), so German with English meanings gets the drill without
+  the Croatian dictionary once that pack is updated.
+- **Practice exam report**: "Words to add" leaves out the words you marked known and shows a word already on a card
+  as added.
+
 ## Fixes
 
 - A word you marked known (by hand or by declaring a level in Setup) says **Known** under its ring on the word

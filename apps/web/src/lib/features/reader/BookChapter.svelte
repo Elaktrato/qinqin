@@ -3,7 +3,11 @@
 	// links under it, and the room under a vertical column for the phone sheet.
 	import { t } from '#lib/i18n/index.ts';
 	import type { Chapter } from '#lib/api/types.ts';
-	import { IconButton } from '#lib/ui/index.ts';
+	import { Button, IconButton } from '#lib/ui/index.ts';
+	import { gradedCatalogue } from '#lib/api/library.ts';
+	import type { GradedText } from '#lib/api/types.ts';
+	import GlossList from './graded/GlossList.svelte';
+	import { chapterGlosses } from './graded/catalogue';
 	import BookPhoto from './BookPhoto.svelte';
 	import ComprehensionCheck from './ComprehensionCheck.svelte';
 	import { passageOf } from './comprehension';
@@ -27,6 +31,33 @@
 		content: { n: number; data: Chapter };
 		chapterTitleId: string;
 	} = $props();
+
+	// A graded reader (#231) lists the words above its level at the top of each chapter: the chapter's own, from the
+	// catalogue's glosses of the text. Quiet on any failure: the text reads the same without it.
+	let graded = $state.raw<GradedText | null>(null);
+	$effect(() => {
+		const book = reader.book;
+		graded = null;
+		if (book?.source !== 'graded' || !book.language) return;
+		let stale = false;
+		gradedCatalogue(book.language).then(
+			(texts) => {
+				if (!stale) graded = texts.find((x) => x.id === book.sourceId) ?? null;
+			},
+			() => {}
+		);
+		return () => {
+			stale = true;
+		};
+	});
+	const glosses = $derived(
+		graded === null
+			? []
+			: chapterGlosses(
+					graded.glosses,
+					content.data.paragraphs.map((p) => p.map((run) => run.text).join(''))
+				)
+	);
 </script>
 
 {#snippet chapterNav()}
@@ -42,12 +73,9 @@
 			{/if}
 			{#if chapter < reader.chapterCount - 1}
 				<span class="next">
-					<IconButton
-						href={bookHref(id, chapter + 1)}
-						label={t('reader.book.nextChapter')}
-						icon="forward"
-						placement="above"
-					/>
+					<Button href={bookHref(id, chapter + 1)}>
+						{t('reader.book.nextChapterOf', { n: chapter + 2, count: reader.chapterCount })}
+					</Button>
 				</span>
 			{/if}
 		</nav>
@@ -78,6 +106,12 @@
 		{chapterTitle(content.data.title, content.n)}
 	</h2>
 	{#if content.n === 0 && !reader.display.vertical}<BookPhoto bookId={id} />{/if}
+	{#if glosses.length > 0 && graded !== null}
+		<details class="graded-words">
+			<summary>{t('reader.graded.newWords', { count: glosses.length })}</summary>
+			<GlossList {glosses} language={graded.language} />
+		</details>
+	{/if}
 	<ChapterText
 		paragraphs={reader.paragraphs}
 		display={reader.display.settings}
@@ -168,6 +202,11 @@
 		justify-content: space-between;
 		gap: var(--space-3);
 		margin: var(--space-4) 0;
+	}
+
+	.graded-words {
+		margin: 0 0 var(--space-4);
+		color: var(--readable-muted);
 	}
 
 	.read-next-link {

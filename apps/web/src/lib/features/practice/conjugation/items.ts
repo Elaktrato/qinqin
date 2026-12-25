@@ -45,6 +45,28 @@ export function studiedEntryIds(history: Pick<StudyHistory, 'cards' | 'reviews'>
 	return [...first.entries()].sort((a, b) => (a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : a[0] - b[0])).map(([id]) => id);
 }
 
+/** Words marked known the drill takes at most, after the studied ones (each one is a base to load). */
+export const KNOWN_CAP = 500;
+
+/**
+ * drillEntryIds: the words the drill asks about: the studied ones (studiedEntryIds), then the words marked known
+ * without a card (Setup's "I know up to N4"), at most KNOWN_CAP of them in the order they were marked.
+ */
+export function drillEntryIds(history: Pick<StudyHistory, 'cards' | 'reviews' | 'known'>): number[] {
+	const studied = studiedEntryIds(history);
+	const seen = new Set(studied);
+	const out = [...studied];
+	let taken = 0;
+	for (const id of history.known ?? []) {
+		if (taken === KNOWN_CAP) break;
+		if (seen.has(id)) continue;
+		seen.add(id);
+		out.push(id);
+		taken++;
+	}
+	return out;
+}
+
 /** questionOf: the form and the direction of the next question of a word × family, from the item's answers. */
 export function questionOf(
 	word: ConjugationWord,
