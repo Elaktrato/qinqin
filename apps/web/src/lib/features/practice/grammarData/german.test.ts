@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import de from './de.json';
 import { CASE_SLOTS, meaningLanguage, parseGermanDrillData, WORD_ORDER_RULES } from './german';
+import { dativePlural } from './germanNouns';
 
 const copy = () => JSON.parse(JSON.stringify(de)) as Record<string, unknown> & typeof de;
 
@@ -45,5 +46,19 @@ describe('parseGermanDrillData', () => {
 		expect(meaningLanguage('hr')).toBe('hr');
 		expect(meaningLanguage('de')).toBe('en');
 		expect(meaningLanguage('en')).toBe('en');
+	});
+});
+
+describe('dativePlural', () => {
+	it('adds -n after -e, -el and -er only', () => {
+		expect(['Hunde', 'Vögel', 'Kinder', 'Frauen', 'Autos', 'Praktika', 'Fräulein'].map(dativePlural)).toEqual([
+			'Hunden',
+			'Vögeln',
+			'Kindern',
+			'Frauen',
+			'Autos',
+			'Praktika',
+			'Fräulein'
+		]);
 	});
 });

@@ -6,8 +6,8 @@
 //
 // The noun's form comes from its declension table where the dictionary has one (dem Jungen, des Hauses, den Häusern):
 // the table's first form, whose article must be the one the case and gender make. Without a table the singular is the
-// written form, the dative plural the line's plural with -n added (Hunden; not after -n or -s), and the genitive is
-// never asked (its -s or -es is the table's). A masculine or neuter noun whose plural is the word plus -(e)n (Junge,
+// written form, the dative plural the line's plural with -n added after -e, -el or -er (Hunden; not Frauen, Autos,
+// Praktika), and the genitive is never asked (its -s or -es is the table's). A masculine or neuter noun whose plural is the word plus -(e)n (Junge,
 // Student, Herz) may change in the singular too, so without a table it is asked only in the dative plural. A noun
 // whose line names no plural and takes die (die Milch, or the plural-only die Leute: the line cannot tell) is asked
 // without a table only in the accusative, where both take die. Nouns of the drill data's plural-only list are asked

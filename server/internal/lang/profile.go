@@ -69,7 +69,10 @@ type Profile struct {
 	// and "classifiers" (a noun's counting word); Korean's are "particles"
 	// (이/가, 은/는 or 을/를 in a short frame), "polite-forms" (a verb's
 	// polite present or past from its class) and "number-readings" (a
-	// number with a counter, native or Sino-Korean), #209. Empty elsewhere.
+	// number with a counter, native or Sino-Korean), #209; German's are
+	// "cases" (der, die, das, den, dem or des in a frame),
+	// "adjective-endings", "plurals" (by German plural patterns),
+	// "separable-verbs" and "word-order". Empty elsewhere.
 	GrammarDrills []string `json:"grammarDrills"`
 	// Clitics are the object pronouns a clitic rule can take off a verb
 	// joined to it by a hyphen (Portuguese, #741: chama-se, fazê-lo,

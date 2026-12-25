@@ -78,8 +78,11 @@ export function germanNoun(base: Pick<EntryBaseRow, 'written' | 'readings' | 'at
 	};
 }
 
-/** dativePlural: the dative plural of a plural by rule: an -n added unless it ends in -n or -s (Hunden, Frauen, Autos). */
-export const dativePlural = (plural: string): string => (/[ns]$/u.test(plural) ? plural : `${plural}n`);
+/**
+ * dativePlural: the dative plural of a plural by rule: an -n added after -e, -el or -er (Hunden, Vögeln, Kindern),
+ * else the plural itself (Frauen, Autos, Praktika).
+ */
+export const dativePlural = (plural: string): string => (/(?:e|el|er)$/u.test(plural) ? `${plural}n` : plural);
 
 /**
  * mayChangeInSingular: a masculine or neuter noun whose plural is the word plus -n or -en (Junge, Jungen; Student,
