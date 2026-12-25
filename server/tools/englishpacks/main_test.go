@@ -675,3 +675,30 @@ func TestAIMeanings(t *testing.T) {
 		t.Errorf("gaps.tsv lacks well|noun with its numbered definitions:\n%s", b)
 	}
 }
+
+func TestLevels(t *testing.T) {
+	out := buildFixture(t)
+	place := filepath.Join(t.TempDir(), "placements.tsv")
+	if err := os.WriteFile(place, []byte("# test\nhouse\tA2\ngo\tA1\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	dir := t.TempDir()
+	if err := run([]string{"levels", "--frequency", filepath.Join(out, idFrequency), "--words", filepath.Join(out, idWords),
+		"--placements", place, "--version", "2026-12-25", "--out", dir}, io.Discard); err != nil {
+		t.Fatal(err)
+	}
+	b, err := os.ReadFile(filepath.Join(dir, idLevels, "levels.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(b), `"go"`) || !strings.Contains(string(b), `"house"`) {
+		t.Errorf("levels.json lacks go or house: %s", b)
+	}
+	if err := os.WriteFile(place, []byte("zorblefluxes\tB1\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := run([]string{"levels", "--frequency", filepath.Join(out, idFrequency), "--words", filepath.Join(out, idWords),
+		"--placements", place, "--version", "2026-12-25", "--out", dir}, io.Discard); err == nil {
+		t.Error("a placement naming no en-words word was accepted")
+	}
+}
