@@ -7,7 +7,8 @@
 	// for both genders says so), and leads with its variety: a word or spelling of Brazil, or a spelling from before 1990,
 	// with the headword of Portugal it names linked to its entry (variety.ts). A Spanish word (#207) does the same with
 	// es-words' forms and a word or spelling of Latin America or an old spelling, an English word with a word or spelling
-	// of North America and, last, its American IPA where it differs from the British one (en-words' attr ipaUS). A language whose gender aid is not
+	// of North America and, last, its American IPA where it differs from the British one (en-words' attr ipaUS), and a
+	// French word with a regional label, a regional form naming the word it stands for. A language whose gender aid is not
 	// `grammar` (German: its article line) or a word without grammar or variety draws nothing.
 	import { genderOf } from '#lib/aids/genders.ts';
 	import { useVisualAids } from '#lib/aids/useAids.ts';
@@ -56,7 +57,9 @@
 		oldSpelling: () => t('entry.word.variety.oldSpelling'),
 		otherSpelling: () => t('entry.word.variety.otherSpelling'),
 		northAmerica: () => t('entry.word.variety.northAmerica'),
-		americanSpelling: () => t('entry.word.variety.americanSpelling')
+		americanSpelling: () => t('entry.word.variety.americanSpelling'),
+		regional: () => t('entry.word.variety.regional'),
+		regionalSpelling: () => t('entry.word.variety.regionalSpelling')
 	};
 	/** The American IPA of an English word, where it differs from the British reading. */
 	const ipaUS = $derived(attrs?.ipaUS?.trim() || null);
@@ -148,7 +151,9 @@
 						? 'entry.word.spelling.inSpain'
 						: variety.label === 'americanSpelling'
 							? 'entry.word.spelling.inBritain'
-							: 'entry.word.spelling.inPortugal'
+							: variety.label === 'regionalSpelling'
+								? 'entry.word.spelling.for'
+								: 'entry.word.spelling.inPortugal'
 	);
 	let spellingLink = $state<string | null>(null);
 	$effect(() => {

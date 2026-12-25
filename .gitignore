@@ -68,6 +68,7 @@ test-results/
 /plugins/data/de-sentences-tatoeba-hr/
 /plugins/data/dewiktionary-en-de/
 /plugins/data/dewiktionary-es-de/
+/plugins/data/dewiktionary-fr-de/
 /plugins/data/dewiktionary-hr/
 /plugins/data/dewiktionary-lt-de/
 /plugins/data/dewiktionary-pt-de/
@@ -78,6 +79,7 @@ test-results/
 /plugins/data/enwiktionary-en-en/
 /plugins/data/enwiktionary-en-hr/
 /plugins/data/enwiktionary-es-en/
+/plugins/data/enwiktionary-fr-en/
 /plugins/data/enwiktionary-ko-en/
 /plugins/data/enwiktionary-lt-en/
 /plugins/data/enwiktionary-ms-en/
@@ -90,6 +92,8 @@ test-results/
 /plugins/data/es-sentences-tatoeba-de/
 /plugins/data/es-sentences-tatoeba-en/
 /plugins/data/es-words/
+/plugins/data/fr-forms/
+/plugins/data/fr-words/
 /plugins/data/glyph-forms/
 /plugins/data/handedict/
 /plugins/data/ja-glosses-openjlpt/

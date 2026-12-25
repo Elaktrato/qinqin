@@ -414,7 +414,7 @@
 	"reader.library.retry": "다시 시도",
 	"reader.library.switch": "이 워크스페이스로 전환",
 	"reader.library.unknownAuthor": "작가 미상",
-	"reader.library.unsupported": "리더는 중국어, 일본어, 한국어, 독일어, 러시아어, 포르투갈어, 스페인어, 리투아니아어, 말레이어, 영어, 이탈리아어 책을 지원해요. 책을 추가하려면 이 중 한 언어의 워크스페이스로 전환하세요.",
+	"reader.library.unsupported": "리더는 중국어, 일본어, 한국어, 독일어, 러시아어, 포르투갈어, 스페인어, 리투아니아어, 말레이어, 영어, 이탈리아어, 프랑스어 책을 지원해요. 책을 추가하려면 이 중 한 언어의 워크스페이스로 전환하세요.",
 	"reader.library.videoSub": "동영상 · {name}",
 	"reader.listen.end": "장을 다 읽었어요",
 	"reader.listen.hidden": "듣는 동안 본문을 숨겨요.",
@@ -724,7 +724,7 @@
 	"reader.words.undo": "실행 취소",
 	"reader.words.undone": "실행 취소됨: 더 이상 아는 단어로 표시되지 않아요",
 	"reader.words.unmatched": "{count, plural, other {사전에 없는 구간 #개}}",
-	"reader.words.unsupported": "단어 수 세기는 중국어, 일본어, 한국어, 독일어, 러시아어, 포르투갈어, 스페인어, 리투아니아어, 말레이어, 영어, 이탈리아어 책에서만 할 수 있어요",
+	"reader.words.unsupported": "단어 수 세기는 중국어, 일본어, 한국어, 독일어, 러시아어, 포르투갈어, 스페인어, 리투아니아어, 말레이어, 영어, 이탈리아어, 프랑스어 책에서만 할 수 있어요",
 	"reader.words.wholeBook": "책 전체",
 	"reader.words.wordsOf": "범위"
 }

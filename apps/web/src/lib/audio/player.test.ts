@@ -239,6 +239,8 @@ describe('deviceVoiceFor', () => {
 		expect(deviceVoiceFor('en', [v('en-US'), v('en-GB')])?.lang).toBe('en-GB');
 		expect(deviceVoiceFor('en', [v('en-US'), v('en-AU')])?.lang).toBe('en-US');
 		expect(deviceVoiceFor('it', [v('it-CH'), v('it-IT')])?.lang).toBe('it-IT');
+		expect(deviceVoiceFor('fr', [v('fr-CA'), v('fr-FR')])?.lang).toBe('fr-FR');
+		expect(deviceVoiceFor('fr', [v('fr-CA')])?.lang).toBe('fr-CA');
 	});
 	it('otherVariantVoice: the voice that would speak is of another variety than the one taught (#735)', () => {
 		expect(otherVariantVoice('pt', [v('pt-BR'), v('en-GB')])).toBe(true);
