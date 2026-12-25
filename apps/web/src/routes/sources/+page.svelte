@@ -10,8 +10,9 @@
 	import type { ComponentPack, Dictionary, FrequencyPack, LemmaPack, Scheme, StrokePack } from '#lib/api/types.ts';
 	import { getComponentPacks, getLemmaPacks } from '#lib/api/components.ts';
 	import { getGlyphFormPacks, getOriginPacks, type GlyphFormPack, type OriginPack } from '#lib/api/origins.ts';
-	import { getFamilyPacks, type FamilyPack } from '#lib/api/families.ts';
+	import { getFamilyPacks } from '#lib/api/families.ts';
 	import { getSayingPacks, type SayingPack } from '#lib/api/sayings.ts';
+	import { getCollocationPacks } from '#lib/api/collocations.ts';
 	import { getPitchPacks, type PitchPack } from '#lib/api/pitch.ts';
 	import { getStrokePacks } from '#lib/api/packages.ts';
 	import { imagePacks, type ImagePackInfo } from '#lib/api/images.ts';
@@ -26,6 +27,7 @@
 	import PackTableView from '#lib/sources/PackTableView.svelte';
 	import PackNotes from '#lib/sources/PackNotes.svelte';
 	import OptionalPackSection from '#lib/sources/OptionalPackSection.svelte';
+	import { optionalPacks } from '#lib/sources/optionalPacks.svelte.ts';
 	import CreditList from '#lib/sources/CreditList.svelte';
 	import { listSentencePacks, type SentencePack } from '#lib/api/packs.ts';
 	import { getThemes, type ThemesAnswer } from '#lib/api/themes.ts';
@@ -37,6 +39,7 @@
 		pitchSection,
 		familiesSection,
 		sayingsSection,
+		collocationsSection,
 		creditView,
 		fontsSection,
 		packTable,
@@ -213,20 +216,9 @@
 		}
 	}
 
-	// The Word families section exists only while a word family pack is installed.
-	let familyPacks = $state<FamilyPack[]>([]);
-	let familiesError = $state('');
-	const familiesView = $derived(familiesSection(familyPacks, familiesError));
-
-	async function loadFamilies(): Promise<void> {
-		familiesError = '';
-		try {
-			familyPacks = await getFamilyPacks();
-		} catch (err) {
-			familyPacks = [];
-			familiesError = message(err, t('sources.error.families'));
-		}
-	}
+	// The Word families and Words that go together sections exist only while a pack of theirs is installed.
+	const families = optionalPacks(getFamilyPacks, familiesSection, () => t('sources.error.families'));
+	const collocations = optionalPacks(getCollocationPacks, collocationsSection, () => t('sources.error.collocations'));
 
 	// The Sayings and idioms section exists only while a saying pack is installed.
 	let sayingPacks = $state<SayingPack[]>([]);
@@ -372,8 +364,9 @@
 		loadOrigins();
 		loadGlyphForms();
 		loadPitch();
-		loadFamilies();
+		void families.load();
 		loadSayings();
+		void collocations.load();
 		loadLemma();
 		loadStrokes();
 		loadImages();
@@ -488,9 +481,9 @@
 	<OptionalPackSection
 		title={t('sources.families.title')}
 		headingId="sources-families"
-		view={familiesView}
-		error={familiesError}
-		onretry={loadFamilies}
+		view={families.view}
+		error={families.error}
+		onretry={families.load}
 	/>
 
 	<OptionalPackSection
@@ -499,6 +492,14 @@
 		view={sayingsView}
 		error={sayingsError}
 		onretry={loadSayings}
+	/>
+
+	<OptionalPackSection
+		title={t('sources.collocations.title')}
+		headingId="sources-collocations"
+		view={collocations.view}
+		error={collocations.error}
+		onretry={collocations.load}
 	/>
 
 	<OptionalPackSection

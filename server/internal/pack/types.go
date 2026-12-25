@@ -86,6 +86,11 @@ const (
 	// their meanings (sayings.jsonl, docs/contracts/sayings/). It builds no
 	// data package: the server lists them when they are asked for.
 	TypeSayings = "sayings"
+	// TypeCollocations is a collocation pack: a word's typical partners in
+	// short phrases (collocations.tsv, docs/contracts/collocations/). It
+	// builds no data package: the server reads it when an entry's
+	// collocations or the collocation drill's words are asked for.
+	TypeCollocations = "collocations"
 )
 
 // LexiconPackage is the data package type built from the dictionaries: one
@@ -186,6 +191,7 @@ var All = []Descriptor{
 	{Type: TypeFamilies, Registry: "family_packs", Languages: One, Uploadable: true, Format: FormatFamiliesTSV},
 	{Type: TypePhrasebook, Registry: "phrasebook_packs", Languages: One, Uploadable: true, Format: FormatPhrasebookJSON},
 	{Type: TypeSayings, Registry: "saying_packs", Languages: One, Uploadable: true, Format: FormatSayingsJSONL},
+	{Type: TypeCollocations, Registry: "collocation_packs", Languages: One, Uploadable: true, Format: FormatCollocationsTSV},
 }
 
 // NotLocal is the condition, after a WHERE, that leaves the type's local

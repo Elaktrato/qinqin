@@ -65,6 +65,7 @@ var IDs = []string{
 	"adjective-endings",  // a German adjective's ending after der, ein or no article
 	"separable-verbs",    // the right sentence with a German separable or inseparable verb
 	"word-order",         // a German sentence's blocks put in order
+	"collocations",       // the partner of a word in a typical phrase (eine Entscheidung ___, ___电话)
 }
 
 var idPattern = regexp.MustCompile(`^[a-z][a-z0-9]*(-[a-z0-9]+)*$`)

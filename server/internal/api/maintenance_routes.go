@@ -257,9 +257,11 @@ var maintenanceClasses = map[string]maintClass{
 	"GET /api/entries/{id}/families":                               mRead,
 	"GET /api/entries/{id}/sayings":                                mRead,
 	"GET /api/sayings":                                             mRead,
+	"GET /api/entries/{id}/collocations":                           mRead,
 	"GET /api/entries/{id}/pitch":                                  mRead,
 	"POST /api/entries/bases":                                      mRead, // looks up the bases of the words sent
 	"POST /api/drills/conjugation/words":                           mRead, // looks up words for the drill
+	"POST /api/drills/collocations/words":                          mRead, // looks up words for the drill
 	"POST /api/drills/measure-words/words":                         mRead, // looks up words for the drill
 	"GET /api/drills/counters":                                     mRead,
 	"POST /api/entries/frequency-ranks":                            mRead, // looks up frequency ranks
@@ -318,6 +320,7 @@ var maintenanceClasses = map[string]maintClass{
 	"GET /api/pitch-packs":                                  mRead,
 	"GET /api/family-packs":                                 mRead,
 	"GET /api/saying-packs":                                 mRead,
+	"GET /api/collocation-packs":                            mRead,
 	"GET /api/frequency-packs/{id}/top":                     mRead,
 	"GET /api/deck-packs":                                   mRead,
 	"GET /api/deck-packs/{id}":                              mRead,

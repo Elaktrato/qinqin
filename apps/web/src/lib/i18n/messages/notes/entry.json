@@ -1,4 +1,9 @@
 {
+	"entry.collocations.credit": "Entry page, Words that go together: credit line under the phrases; {name} is the data pack name, {license} its licence (CC BY-SA 4.0).",
+	"entry.collocations.fewer": "Entry page, Words that go together: button that hides the extra phrases again.",
+	"entry.collocations.more": "Entry page, Words that go together: button that shows the remaining phrases.",
+	"entry.collocations.title": "Entry page section heading: typical phrases the word is used in, its usual partners (collocations: eine Entscheidung treffen, 打电话).",
+	"entry.collocations.total": "Entry page, Words that go together: how many phrases the data has for the word in all (more than are shown).",
 	"entry.corrections.actionFailed": "Error after withdrawing a suggestion failed (#333).",
 	"entry.corrections.applied": "Accessible name of the list of corrections applied to the entry (#333).",
 	"entry.corrections.correctedGroup": "Tag on a meaning a group's approved correction changed or added (#333).",

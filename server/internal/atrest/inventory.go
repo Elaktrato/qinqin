@@ -103,6 +103,8 @@ var Inventory = []Entry{
 	{"pitch_accents", "key", NotSecret, "a pitch-accent pack row's lookup key: the reading in hiragana (#182), not a key"},
 	{"family_links", "word_key", NotSecret, "a word family link's match key: the word in lower case, not a key"},
 	{"family_links", "parent_key", NotSecret, "a word family link's match key: the source word in lower case, not a key"},
+	{"collocations", "word_key", NotSecret, "a collocation's match key: the word in lower case, not a key"},
+	{"collocations", "partner_key", NotSecret, "a collocation's match key: the partner in lower case, not a key"},
 	{"lemma_forms", "key", NotSecret, "a form index row's lookup key: the folded word form (#716), not a key"},
 	{"auth_settings", "password_min_length", NotSecret, "the password policy's minimum length (#316), a number"},
 	{"inactivity_policy", "exempt_token_holders", NotSecret, "whether holders of an access token are exempt from the inactive account policy (#341), a flag"},

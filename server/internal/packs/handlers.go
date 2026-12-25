@@ -7,6 +7,7 @@ import (
 	"slices"
 
 	"qinqin/internal/audio"
+	"qinqin/internal/collocations"
 	"qinqin/internal/components"
 	"qinqin/internal/courses"
 	"qinqin/internal/deckpacks"
@@ -420,6 +421,19 @@ var handlers = []handler{
 		},
 		uninstall: func(ctx context.Context, sqlDB *sql.DB, packID string, _ options) error {
 			return sayings.Uninstall(ctx, sqlDB, packID)
+		},
+	},
+	{
+		typ: pack.TypeCollocations,
+		importPack: func(ctx context.Context, sqlDB *sql.DB, pk pack.Pack, _ options) (string, error) {
+			r, err := collocations.Import(ctx, sqlDB, pk)
+			if err != nil {
+				return "", err
+			}
+			return fmt.Sprintf("%d collocations", r.Rows), nil
+		},
+		uninstall: func(ctx context.Context, sqlDB *sql.DB, packID string, _ options) error {
+			return collocations.Uninstall(ctx, sqlDB, packID)
 		},
 	},
 }

@@ -76,6 +76,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   for word, what it means, examples and where it comes from, searchable and ready to add to a deck. Entry pages show
   the sayings that use the word. From English Wiktionary (CC BY-SA 4.0); run `qinqin seed` once after the update to
   install the saying packs.
+- **Words that go together.** Chinese, Japanese and German entries show the word's typical phrases (打电话,
+  電話を切る, *eine Entscheidung treffen*) with the partner in bold, and Practice gets a drill that hides one part of
+  a phrase and asks for it. The phrases come from Wiktionary and JMdict (CC BY-SA 4.0). Run `qinqin seed` once after
+  the update (Docker: `docker compose exec qinqin qinqin seed`) to install the collocation packs.
 - **English word frequency and example sentences.** The pack `en-frequency` (from FrequencyWords, CC BY-SA 4.0) ranks
   English words for the new-card order and the Top 500/1000/2000 starter decks, which leave out words of North
   America only; Tatoeba's English sentences with German or Croatian translations (CC BY 2.0 FR) come as

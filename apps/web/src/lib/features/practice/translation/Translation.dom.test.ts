@@ -112,7 +112,8 @@ function open(language = 'zh', exercise: typeof EXERCISE = EXERCISE) {
 	ctx = testContext({
 		routes: {
 			'GET /api/drills/counters': { counters: [] },
-			'POST /api/drills/measure-words/words': { words: [], pools: {} }
+			'POST /api/drills/measure-words/words': { words: [], pools: {} },
+			'POST /api/drills/collocations/words': { words: [] }
 		}
 	});
 	const ex = parseExercise(exercise) as Exercise;

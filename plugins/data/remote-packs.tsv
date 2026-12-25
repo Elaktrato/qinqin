@@ -5,6 +5,7 @@
 # meanings (- for English): fetch --languages and --meanings download only the chosen languages' packs.
 # id	version	bytes	sha256	url	language	gloss
 cedict	2026-11-11	3991846	d966dd56e159365476b3ce14d55c5dc8b3edf50e9d9e7eb6d99040e24872c8a2	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-15/cedict.zip	zh	-
+de-collocations	2026-12-25	2006698	99f5a9addd9a5f29636f9a11754d59ce1c1b8e599916ccd2cd951f0c099bcfa4	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-25/de-collocations.zip	de	-
 de-families	2026-12-24	441292	d6a735ab1ecc6a82ce977a896c28cf16e6895cb75f8c73938270731b1092d1fd	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-24/de-families.zip	de	-
 de-frequency	2026-12-22	822790	30e0fb492e343b18561a795a2ac6731dbbc6b863743e9fa69070b85ea2771583	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-22/de-frequency.zip	de	-
 de-hr-ai	2026-12-24	1884125	a812861e627dac45aa7420952f56a2a332a40c8babdbaf8885102d7c0de16afb	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-24.5/de-hr-ai.zip	de	hr
@@ -51,6 +52,7 @@ it-levels	frequencywords@525f9b5+kaikki-2026-12-25+qinqin@c78da39c9+levels@66e69
 it-sentences-tatoeba-de	tatoeba@2026-12-25+qinqin@798284d06	1501294	2eded4348567ea5c16047c33a99d6180a955a0564721b491e0ef9eddd63efa02	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-25/it-sentences-tatoeba-de.zip	it	de
 it-sentences-tatoeba-en	tatoeba@2026-12-25+qinqin@798284d06	3495200	1ce4439e1af574475069fea8ad28c53c44e300958336fa63fd253b45d068bcf9	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-25/it-sentences-tatoeba-en.zip	it	-
 it-words	kaikki-2026-12-25+qinqin@c78da39c9	4601910	22ff8e76c11123ccff4c0c41b4dbf4aabd1945560dc46f8239067af2a1358062	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-25/it-words.zip	it	-
+ja-collocations	2026-11-11	287704	cf03f50691137636f6e2850ca89ac047f8e77eea16a818e35f242172ef0c9126	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-25/ja-collocations.zip	ja	-
 ja-glosses-openjlpt	openjlpt@0d1d341+fixes@7e43b6c	179247	69ce3007584a32e1d766e36d9a9f4082195525aced6c7460e6cc05f8ec73d7d5	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-15/ja-glosses-openjlpt.zip	ja	-
 ja-sayings	2026-12-25	108246	69267b02630145a5ff4387f1af3cbc484af775f12a9421f053a6482f642b8f6b	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-25/ja-sayings.zip	ja	-
 ja-sentences-openjlpt	openjlpt@0d1d341	896532	76fa10fcb21025925549282a9cc7e417d042ee281b6757d6ddd7414e9e9090f6	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-15/ja-sentences-openjlpt.zip	ja	-
@@ -108,5 +110,6 @@ ru-words-wiktionary	openrussian@50e210c+kaikki@2026-12-23+qinqin@b25ee3730	10542
 unidic-pitch	2.1.2	1422587	0b4b4e898eeb161f0fd84c9d2c854cfb807f10b18cf5f084ba5df7da0b08f16b	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-15/unidic-pitch.zip	ja	-
 unihan	2026-11-11	8342704	e4b0f9d20609c781c5a6dc96515d19a6c18a6110d8103d5b8db5954072dc39a8	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-15/unihan.zip	zh	-
 wiktionary-pitch	2026-12-01	388385	75e590b45617215a307db391a3520af6ecf1eac98851a13e00d218fd9631a490	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-15/wiktionary-pitch.zip	ja	-
+zh-collocations	2026-12-25	288894	c668c88de9232d5527c03231f6693ecdc84d0b5bce18aa60e359bb075d357655	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-25/zh-collocations.zip	zh	-
 zh-sayings	2026-12-25	549568	889049ed6d602c700662d20d79a7a1e1c2efecf20cd5e68651b1ad8ad1b04892	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-25/zh-sayings.zip	zh	-
 zh-sentences-tatoeba	2026-11-21	4275413	0852b31b44a1193211c8d966953c14ff53b67c84ead91617b9dbef879ad4638e	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-15/zh-sentences-tatoeba.zip	zh	-

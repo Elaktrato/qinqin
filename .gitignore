@@ -61,6 +61,7 @@ test-results/
 # The remote packs (#421): zips on `data-*` releases, pinned in plugins/data/remote-packs.tsv and unpacked here by
 # `make data`; never committed (scripts/remote-packs.test.mjs keeps this list equal to the pinned one).
 /plugins/data/cedict/
+/plugins/data/de-collocations/
 /plugins/data/de-families/
 /plugins/data/de-frequency/
 /plugins/data/de-hr-ai/
@@ -107,14 +108,15 @@ test-results/
 /plugins/data/it-sentences-tatoeba-de/
 /plugins/data/it-sentences-tatoeba-en/
 /plugins/data/it-words/
+/plugins/data/ja-collocations/
 /plugins/data/ja-glosses-openjlpt/
 /plugins/data/ja-sayings/
 /plugins/data/ja-sentences-openjlpt/
 /plugins/data/ja-sentences-tatoeba/
 /plugins/data/jiten-frequency/
-/plugins/data/jmdict/
 /plugins/data/jmdict-de/
 /plugins/data/jmdict-es/
+/plugins/data/jmdict/
 /plugins/data/kanjidic2/
 /plugins/data/kanjivg-components/
 /plugins/data/ko-de-ai/
@@ -123,20 +125,20 @@ test-results/
 /plugins/data/ko-sayings/
 /plugins/data/ko-sentences-tatoeba-de/
 /plugins/data/ko-sentences-tatoeba-en/
-/plugins/data/ko-words/
 /plugins/data/ko-words-wiktionary/
+/plugins/data/ko-words/
 /plugins/data/krdict-en/
 /plugins/data/krdict-es/
 /plugins/data/lt-de-ai/
 /plugins/data/lt-en-ai/
-/plugins/data/lt-forms/
 /plugins/data/lt-forms-ai/
+/plugins/data/lt-forms/
 /plugins/data/lt-frequency/
 /plugins/data/lt-sayings/
 /plugins/data/lt-sentences-tatoeba-de/
 /plugins/data/lt-sentences-tatoeba-en/
-/plugins/data/lt-words/
 /plugins/data/lt-words-ai/
+/plugins/data/lt-words/
 /plugins/data/ms-en-ai/
 /plugins/data/ms-forms/
 /plugins/data/ms-frequency/
@@ -159,14 +161,18 @@ test-results/
 /plugins/data/ru-sayings/
 /plugins/data/ru-sentences-tatoeba-de/
 /plugins/data/ru-sentences-tatoeba-en/
-/plugins/data/ru-words/
 /plugins/data/ru-words-wiktionary/
+/plugins/data/ru-words/
 /plugins/data/unidic-pitch/
 /plugins/data/unihan/
 /plugins/data/wiktionary-pitch/
+/plugins/data/zh-collocations/
 /plugins/data/zh-sayings/
 /plugins/data/zh-sentences-tatoeba/
 # Pack state of `go run ./tools/datapacks` (#421): which pinned zip each fetched pack came from.
 /plugins/data/.fetched/
 # Its work folders, beside the pack root (removed when it ends; left behind only by a killed run).
 /plugins/.datapacks-*/
+
+# A local go build of a data tool
+/server/tools/collocationpacks/collocationpacks

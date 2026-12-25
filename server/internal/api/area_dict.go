@@ -49,6 +49,8 @@ func (s *dictAPI) routes() []route {
 		{"GET /api/entries/{id}/sayings", s.handleEntrySayings, accUser, nil, noTok, ownServer},
 		// The sayings and idioms page: a language's sayings; signed in, no tokens.
 		{"GET /api/sayings", s.handleListSayings, accUser, nil, noTok, ownServer},
+		// The words that go together: signed in, like the word families; no tokens.
+		{"GET /api/entries/{id}/collocations", s.handleEntryCollocations, accUser, nil, noTok, ownServer},
 		// The pitch accent of an entry's readings (#182): signed in, like the origin. A read token
 		// too (#504), so the browser add-on's lookup popup draws the pitch-accent lines; dictionary
 		// data like the entry itself, the same for every user.
@@ -59,6 +61,8 @@ func (s *dictAPI) routes() []route {
 		// The measure-word and counter drills (#179): their nouns, and the counters' readings; no tokens.
 		{"POST /api/drills/measure-words/words", s.handleMeasureWordsWords, accUser, nil, noTok, ownServer},
 		{"GET /api/drills/counters", s.handleCounterReadings, accUser, nil, noTok, ownServer},
+		// The collocation drill: its words, their phrases and choices; no tokens.
+		{"POST /api/drills/collocations/words", s.handleCollocationDrillWords, accUser, nil, noTok, ownServer},
 		{"POST /api/entries/frequency-ranks", s.handleFrequencyRanks, accUser, nil, noTok, ownServer},
 		{"PUT /api/entries/{id}", s.handlePutEntry, accUser, nil, tokWriteAny, ownSelf},
 		{"POST /api/entries/{id}/sentences", s.handleAddSentence, accUser, nil, tokWriteAny, ownSelf},
@@ -100,6 +104,7 @@ func (s *dictAPI) routes() []route {
 		// The word family packs' credits (the Sources page): public, like the pitch packs'.
 		{"GET /api/family-packs", s.handleListFamilyPacks, accPublic, nil, noTok, ownServer},
 		{"GET /api/saying-packs", s.handleListSayingPacks, accPublic, nil, noTok, ownServer},
+		{"GET /api/collocation-packs", s.handleListCollocationPacks, accPublic, nil, noTok, ownServer},
 		{"GET /api/frequency-packs/{id}/top", s.handleFrequencyTop, accUser, nil, noTok, ownServer},
 		// Deck packs (#726): the ready-made theme decks; the list is public (credits), the words signed in.
 		{"GET /api/deck-packs", s.handleListDeckPacks, accPublic, nil, noTok, ownServer},

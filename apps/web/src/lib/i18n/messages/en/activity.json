@@ -15,6 +15,8 @@
 	"activity.source.drill.cases.label": "German cases",
 	"activity.source.drill.classifiers.count": "{count, plural, one {{n} counting word answer} other {{n} counting word answers}}",
 	"activity.source.drill.classifiers.label": "Counting words",
+	"activity.source.drill.collocations.count": "{count, plural, one {{n} phrase answer} other {{n} phrase answers}}",
+	"activity.source.drill.collocations.label": "Words that go together",
 	"activity.source.drill.conjugation.count": "{count, plural, one {{n} conjugation answer} other {{n} conjugation answers}}",
 	"activity.source.drill.conjugation.label": "Conjugation drill",
 	"activity.source.drill.counterReadings.count": "{count, plural, one {{n} counter-reading answer} other {{n} counter-reading answers}}",

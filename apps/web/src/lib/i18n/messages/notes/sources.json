@@ -1,5 +1,6 @@
 {
 	"sources.audio.aiVoice": "On the Sources page under Audio: how AI voices (#301) are made and that they are never redistributed.",
+	"sources.collocations.title": "Sources page section heading for the collocation data packs (words that go together).",
 	"sources.core.pdfjs": "Sources page, under pdf.js: what it does in the app and the licences of the parts the app ships. Keep the licence names in English.",
 	"sources.core.topicLabelsKo": "Sources page, under qinqin Korean topic labels: how the Korean topic labels were made and their licence. Keep the dictionary's name (Basic Korean Dictionary, 한국어기초사전 in Korean), the institute's name and the licence name CC BY-SA 2.0 KR; say plainly that they are suggested labels, only checked in samples by agents acting as Korean teachers, not yet by a person.",
 	"sources.credit.deGrammarDrills": "Sources page, credit of the German drill data (CC BY-SA 4.0). Keep the drill names consistent with their titles.",
@@ -11,6 +12,7 @@
 	"sources.credit.similarWords": "Credit on the Sources page under Practice for the similar-words data.",
 	"sources.credit.soundPairs": "Sources page, under Practice: the notice of the sound-pair drill's own data (contrasts and word sets), credited to the project; reviewed by AI agents acting as native teachers, not yet by a human.",
 	"sources.dictionaries.hint": "<code> wraps a command; keep it untranslated.",
+	"sources.error.collocations": "Sources page: the list of collocation packs failed to load.",
 	"sources.error.families": "Sources page: the list of word family packs failed to load.",
 	"sources.error.glyphForms": "Error on the Sources page when the list of historical-forms packs fails to load (#312).",
 	"sources.error.origins": "Sources page: the list of character origin packs failed to load.",
