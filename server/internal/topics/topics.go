@@ -248,7 +248,7 @@ func (f *File) TopicsFor(form, reading string) []string {
 }
 
 // TopicsForKey returns the topics of a dictionary entry by its key (zh: the simplified form; ja: `j:<ent_seq>`; ru:
-// `<stressed form>|<part of speech>`; pt and es: `<headword>|<part of speech>`, `|<n>` for a numbered homograph; ms: the written word; ko: `krdict:<id>`, one Basic Korean Dictionary entry): every label row of the key, the word row first, then the sense rows in sense
+// `<stressed form>|<part of speech>`; pt and es: `<headword>|<part of speech>`, `|<n>` for a numbered homograph; ms: the written word; ko: `krdict:<id>`, one Basic Korean Dictionary entry; lt and en: `<word>|<part of speech>`): every label row of the key, the word row first, then the sense rows in sense
 // order; each topic once. The course fill rule (#221) reads the labels this way, since it starts from entries, not
 // from a list's forms. Nil when no row matches.
 func (f *File) TopicsForKey(key string) []string {

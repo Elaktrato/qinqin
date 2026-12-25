@@ -854,6 +854,13 @@ Wiktionary (Wiktionary contributors) and OpenMoji, as each file's `attribution` 
   `enwiktionary-lt-en` (or `lt-en-ai`, marked AI); the batches keep only the words and the answers. No picture hints.
   Reviewers: `lt-labeller`, two Lithuanian teacher agents and an adjudicator (`scripts/topics/reviewers.json`;
   `scripts/topics/lt/REVIEW.md`).
+- **English** (read 2026-12-25): the 3,514 words of A1–B1 of the `en-levels` placements
+  (`server/tools/englishpacks/levels-placements.tsv`, from FrequencyWords' English list, CC BY-SA 4.0; used only to
+  choose the words), each keyed by the `en-words` entry its form resolves to (`<word>|<part of speech>`; English
+  Wiktionary via kaikki.org, CC BY-SA 4.0), and labelled as whole words for a course of British English. The agents
+  read the English definitions of `enwiktionary-en-en`; the batches keep only the words and the answers. No picture
+  hints. Reviewers: `en-labeller`, two British teacher agents and an adjudicator (`scripts/topics/reviewers.json`;
+  `scripts/topics/en/REVIEW.md`).
 - **Korean** (#209, read 2026-12-23): the 11,613 beginner and intermediate entries of `ko-words` (the Basic Korean
   Dictionary's own learner levels, 한국어기초사전, NIKL, export of 2026-06-19, CC BY-SA 2.0 KR), each keyed by its
   entry key (`krdict:<id>`, `krdict:<id>/<written>` for a phrase, `krdict:<id>/<n>` past the 100-character key limit; homographs apart: 사과 the apple and the apology) and
