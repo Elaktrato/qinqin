@@ -182,6 +182,14 @@ project and is under CC BY-SA 4.0, with the `NOTICE` beside it and the credit in
 dictionary or textbook. Reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md` beside
 it).
 
+### The similar-words data: CC BY-SA 4.0
+
+The data of the similar-words drill (`apps/web/src/lib/features/practice/similarWords/*.json`: per language groups of
+words with a similar meaning, their glosses, a note on when to use which and example sentences) is chosen and written
+by the project and is under CC BY-SA 4.0, with the `NOTICE` beside it and the credit in each file (rule i). It copies
+no dictionary or textbook. Reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md`
+beside it).
+
 ### The topic labels: CC BY-SA 4.0
 
 The topic labels of words (`server/internal/topics/labels/zh.json`, `ja.json` (#220), `ru.json` (#723), `de.json`, `pt.json` (#747), `es.json` (#207), `ms.json` (#210), `ko.json` (#209) and `lt.json` (#206)) are written for the project

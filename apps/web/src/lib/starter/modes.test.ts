@@ -34,7 +34,8 @@ describe('study modes (Setup step 4)', () => {
 			'drill:look-alikes',
 			'drill:translation',
 			'drill:sentence-dictation',
-			'drill:hear-tones'
+			'drill:hear-tones',
+			'drill:similar-words'
 		]);
 		const ja = keys(['ja']).filter((k) => k.startsWith('drill:'));
 		expect(ja).toEqual([
@@ -45,7 +46,8 @@ describe('study modes (Setup step 4)', () => {
 			'drill:translation',
 			'drill:sentence-dictation',
 			'drill:hear-pitch',
-			'drill:sound-pairs'
+			'drill:sound-pairs',
+			'drill:similar-words'
 		]);
 		// Spanish has conjugation (its verbs' tables), translation (#207), sentence dictation and its grammar drills (#207,
 		// Spanish plan S6); a language without a profile lists no drill.
@@ -54,6 +56,7 @@ describe('study modes (Setup step 4)', () => {
 			'drill:translation',
 			'drill:sentence-dictation',
 			'drill:sound-pairs',
+			'drill:similar-words',
 			'drill:genders',
 			'drill:plurals',
 			'drill:verb-forms'
@@ -62,6 +65,7 @@ describe('study modes (Setup step 4)', () => {
 		expect(keys(['ms']).filter((k) => k.startsWith('drill:'))).toEqual([
 			'drill:translation',
 			'drill:sentence-dictation',
+			'drill:similar-words',
 			'drill:affixes',
 			'drill:classifiers'
 		]);
@@ -113,7 +117,8 @@ describe('study modes (Setup step 4)', () => {
 			'look-alikes': false,
 			translation: true,
 			'sentence-dictation': false,
-			'hear-tones': false
+			'hear-tones': false,
+			'similar-words': true
 		});
 		expect(choice.drills('ja')).toEqual({
 			conjugation: false,
@@ -123,7 +128,8 @@ describe('study modes (Setup step 4)', () => {
 			translation: true,
 			'sentence-dictation': false,
 			'hear-pitch': false,
-			'sound-pairs': false
+			'sound-pairs': false,
+			'similar-words': true
 		});
 	});
 

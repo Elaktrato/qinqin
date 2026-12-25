@@ -1,0 +1,559 @@
+{
+	"version": 1,
+	"license": "CC-BY-SA-4.0",
+	"attribution": "Groups of words with a similar meaning: the groups, glosses, notes and example sentences, written for this project and reviewed by agents acting as native teachers, not yet by a person (REVIEW.md). Credit: qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin).",
+	"humanReviewed": false,
+	"language": "ru",
+	"groups": [
+		{
+			"id": "znat-umet-moch",
+			"words": [
+				{
+					"text": "знать",
+					"gloss": {
+						"en": "to know (a fact, a person, a language)"
+					}
+				},
+				{
+					"text": "уметь",
+					"gloss": {
+						"en": "can, to know how to (a learned skill)"
+					}
+				},
+				{
+					"text": "мочь",
+					"gloss": {
+						"en": "can, to be able to (in the circumstances); may"
+					}
+				}
+			],
+			"note": {
+				"en": "знать is knowing facts, people or a language. уметь is a skill you have learned: плавать, читать. мочь is being able to right now or being allowed: я не могу прийти, я занят."
+			},
+			"examples": [
+				{
+					"text": "Я не ___, где он живёт.",
+					"word": "знать",
+					"fill": "знаю",
+					"meaning": {
+						"en": "I don't know where he lives."
+					}
+				},
+				{
+					"text": "Ты ___ плавать? — Да, меня папа научил.",
+					"word": "уметь",
+					"fill": "умеешь",
+					"meaning": {
+						"en": "Can you swim? – Yes, my dad taught me."
+					}
+				},
+				{
+					"text": "Я не ___ прийти завтра, я занят.",
+					"word": "мочь",
+					"fill": "могу",
+					"meaning": {
+						"en": "I can't come tomorrow, I'm busy."
+					}
+				},
+				{
+					"text": "Она ___ три языка.",
+					"word": "знать",
+					"fill": "знает",
+					"meaning": {
+						"en": "She knows three languages."
+					}
+				},
+				{
+					"text": "Мой сын уже ___ читать.",
+					"word": "уметь",
+					"fill": "умеет",
+					"meaning": {
+						"en": "My son can already read."
+					}
+				}
+			]
+		},
+		{
+			"id": "uchit-uchitsya-izuchat",
+			"words": [
+				{
+					"text": "учить",
+					"gloss": {
+						"en": "to learn (memorise: words, a poem); to teach"
+					}
+				},
+				{
+					"text": "учиться",
+					"gloss": {
+						"en": "to study (be a student somewhere); to learn (a skill)"
+					}
+				},
+				{
+					"text": "изучать",
+					"gloss": {
+						"en": "to study (a subject in depth)"
+					}
+				}
+			],
+			"note": {
+				"en": "учить takes what you memorise (учить слова) or whom you teach. учиться is being a student (учиться в университете) or learning to do something (учиться плавать); it takes no direct object. изучать is studying a subject seriously: изучать историю, учёные изучают климат."
+			},
+			"examples": [
+				{
+					"text": "Я каждый день ___ новые слова.",
+					"word": "учить",
+					"fill": "учу",
+					"meaning": {
+						"en": "I learn new words every day."
+					}
+				},
+				{
+					"text": "Мой брат ___ в университете.",
+					"word": "учиться",
+					"fill": "учится",
+					"meaning": {
+						"en": "My brother is a university student."
+					}
+				},
+				{
+					"text": "Учёные ___ климат Арктики.",
+					"word": "изучать",
+					"fill": "изучают",
+					"meaning": {
+						"en": "Scientists are studying the Arctic climate."
+					}
+				},
+				{
+					"text": "Она хорошо ___ в школе.",
+					"word": "учиться",
+					"fill": "учится",
+					"meaning": {
+						"en": "She does well at school."
+					}
+				}
+			]
+		},
+		{
+			"id": "idti-ekhat",
+			"words": [
+				{
+					"text": "идти",
+					"gloss": {
+						"en": "to go (on foot)"
+					}
+				},
+				{
+					"text": "ехать",
+					"gloss": {
+						"en": "to go (by vehicle)"
+					}
+				}
+			],
+			"note": {
+				"en": "идти is going on foot (and is used for rain, films and time). ехать is going by car, bus, train or bike. Both are for one trip in one direction."
+			},
+			"examples": [
+				{
+					"text": "Я ___ в магазин пешком.",
+					"word": "идти",
+					"fill": "иду",
+					"meaning": {
+						"en": "I'm walking to the shop."
+					}
+				},
+				{
+					"text": "Завтра мы ___ в Москву на поезде.",
+					"word": "ехать",
+					"fill": "едем",
+					"meaning": {
+						"en": "Tomorrow we're going to Moscow by train."
+					}
+				},
+				{
+					"text": "Куда ты ___ на машине?",
+					"word": "ехать",
+					"fill": "едешь",
+					"meaning": {
+						"en": "Where are you driving to?"
+					}
+				},
+				{
+					"text": "Дети ___ в школу через парк.",
+					"word": "идти",
+					"fill": "идут",
+					"meaning": {
+						"en": "The children are walking to school through the park."
+					}
+				}
+			]
+		},
+		{
+			"id": "sprashivat-prosit",
+			"words": [
+				{
+					"text": "спрашивать",
+					"gloss": {
+						"en": "to ask (a question)"
+					}
+				},
+				{
+					"text": "просить",
+					"gloss": {
+						"en": "to ask (for something), to request"
+					}
+				}
+			],
+			"note": {
+				"en": "спрашивать is asking a question; the topic takes о. просить is asking someone to do or give something."
+			},
+			"examples": [
+				{
+					"text": "Он часто ___ меня о работе.",
+					"word": "спрашивать",
+					"fill": "спрашивает",
+					"meaning": {
+						"en": "He often asks me about work."
+					}
+				},
+				{
+					"text": "Я ___ тебя мне помочь.",
+					"word": "просить",
+					"fill": "прошу",
+					"meaning": {
+						"en": "I'm asking you to help me."
+					}
+				},
+				{
+					"text": "Студенты ___ преподавателя об экзамене.",
+					"word": "спрашивать",
+					"fill": "спрашивают",
+					"meaning": {
+						"en": "The students are asking the teacher about the exam."
+					}
+				},
+				{
+					"text": "Мама всегда ___ нас не опаздывать.",
+					"word": "просить",
+					"fill": "просит",
+					"meaning": {
+						"en": "Mum always asks us not to be late."
+					}
+				}
+			]
+		},
+		{
+			"id": "potomu-chto-poetomu",
+			"words": [
+				{
+					"text": "потому что",
+					"gloss": {
+						"en": "because (gives the reason)"
+					}
+				},
+				{
+					"text": "поэтому",
+					"gloss": {
+						"en": "so, that's why (gives the result)"
+					}
+				}
+			],
+			"note": {
+				"en": "потому что comes before the reason: …, потому что был болен. поэтому comes before the result: Я был болен, поэтому не пришёл."
+			},
+			"examples": [
+				{
+					"text": "Я не пришёл, ___ был болен.",
+					"word": "потому что",
+					"meaning": {
+						"en": "I didn't come because I was ill."
+					}
+				},
+				{
+					"text": "Я был болен, ___ не пришёл.",
+					"word": "поэтому",
+					"meaning": {
+						"en": "I was ill, so I didn't come."
+					}
+				},
+				{
+					"text": "Мы остались дома, ___ шёл дождь.",
+					"word": "потому что",
+					"meaning": {
+						"en": "We stayed at home because it was raining."
+					}
+				},
+				{
+					"text": "Шёл дождь, ___ мы остались дома.",
+					"word": "поэтому",
+					"meaning": {
+						"en": "It was raining, so we stayed at home."
+					}
+				}
+			]
+		},
+		{
+			"id": "eshche-uzhe",
+			"words": [
+				{
+					"text": "ещё",
+					"gloss": {
+						"en": "still; yet (with не)"
+					}
+				},
+				{
+					"text": "уже",
+					"gloss": {
+						"en": "already; (with не) no longer"
+					}
+				}
+			],
+			"note": {
+				"en": "ещё is something still going on, or (ещё не) not yet happened. уже is something that has already happened."
+			},
+			"examples": [
+				{
+					"text": "Ты ___ здесь? Я думал, ты ушёл.",
+					"word": "ещё",
+					"meaning": {
+						"en": "You're still here? I thought you'd left."
+					}
+				},
+				{
+					"text": "___ поздно, пора домой.",
+					"word": "уже",
+					"fill": "Уже",
+					"meaning": {
+						"en": "It's late already, time to go home."
+					}
+				},
+				{
+					"text": "Я ___ не обедал.",
+					"word": "ещё",
+					"meaning": {
+						"en": "I haven't had lunch yet."
+					}
+				},
+				{
+					"text": "Поезд ___ ушёл.",
+					"word": "уже",
+					"meaning": {
+						"en": "The train has already left."
+					}
+				}
+			]
+		},
+		{
+			"id": "smotret-videt",
+			"words": [
+				{
+					"text": "смотреть",
+					"gloss": {
+						"en": "to look (at), to watch"
+					}
+				},
+				{
+					"text": "видеть",
+					"gloss": {
+						"en": "to see"
+					}
+				}
+			],
+			"note": {
+				"en": "смотреть is looking or watching on purpose: смотреть фильм, смотреть на доску. видеть is seeing: something comes into view, or your eyes work."
+			},
+			"examples": [
+				{
+					"text": "Вечером я ___ телевизор.",
+					"word": "смотреть",
+					"fill": "смотрю",
+					"meaning": {
+						"en": "In the evening I watch TV."
+					}
+				},
+				{
+					"text": "Ты не ___ мои очки?",
+					"word": "видеть",
+					"fill": "видел",
+					"meaning": {
+						"en": "Have you seen my glasses?"
+					}
+				},
+				{
+					"text": "Я плохо ___ без очков.",
+					"word": "видеть",
+					"fill": "вижу",
+					"meaning": {
+						"en": "I can't see well without my glasses."
+					}
+				},
+				{
+					"text": "___ на доску!",
+					"word": "смотреть",
+					"fill": "Смотрите",
+					"meaning": {
+						"en": "Look at the board!"
+					}
+				}
+			]
+		},
+		{
+			"id": "esli-li",
+			"words": [
+				{
+					"text": "если",
+					"gloss": {
+						"en": "if (a condition)"
+					}
+				},
+				{
+					"text": "ли",
+					"gloss": {
+						"en": "whether, if (an open question)"
+					}
+				}
+			],
+			"note": {
+				"en": "если sets a condition: Если будет дождь, … ли turns a clause into a yes-or-no question inside a sentence and comes right after the word asked about: Не знаю, придёт ли он."
+			},
+			"examples": [
+				{
+					"text": "___ будет дождь, мы останемся дома.",
+					"word": "если",
+					"fill": "Если",
+					"meaning": {
+						"en": "If it rains, we'll stay at home."
+					}
+				},
+				{
+					"text": "Я не знаю, придёт ___ он.",
+					"word": "ли",
+					"meaning": {
+						"en": "I don't know whether he'll come."
+					}
+				},
+				{
+					"text": "Спроси, есть ___ у них хлеб.",
+					"word": "ли",
+					"meaning": {
+						"en": "Ask whether they have bread."
+					}
+				},
+				{
+					"text": "___ хочешь, пойдём вместе.",
+					"word": "если",
+					"fill": "Если",
+					"meaning": {
+						"en": "If you like, let's go together."
+					}
+				}
+			]
+		},
+		{
+			"id": "vremya-raz",
+			"words": [
+				{
+					"text": "время",
+					"gloss": {
+						"en": "time (an amount of time)"
+					}
+				},
+				{
+					"text": "раз",
+					"gloss": {
+						"en": "time (one occasion)"
+					}
+				}
+			],
+			"note": {
+				"en": "время is time as an amount: у меня нет времени. раз is one occasion: два раза, в следующий раз."
+			},
+			"examples": [
+				{
+					"text": "У меня нет ___.",
+					"word": "время",
+					"fill": "времени",
+					"meaning": {
+						"en": "I don't have time."
+					}
+				},
+				{
+					"text": "Я был в Париже два ___.",
+					"word": "раз",
+					"fill": "раза",
+					"meaning": {
+						"en": "I've been to Paris twice."
+					}
+				},
+				{
+					"text": "Сколько ___ ты здесь живёшь?",
+					"word": "время",
+					"fill": "времени",
+					"meaning": {
+						"en": "How long have you lived here?"
+					}
+				},
+				{
+					"text": "В следующий ___ приходи пораньше.",
+					"word": "раз",
+					"meaning": {
+						"en": "Next time come a bit earlier."
+					}
+				}
+			]
+		},
+		{
+			"id": "klast-stavit",
+			"words": [
+				{
+					"text": "класть",
+					"gloss": {
+						"en": "to put, to lay (flat)"
+					}
+				},
+				{
+					"text": "ставить",
+					"gloss": {
+						"en": "to put, to stand (upright)"
+					}
+				}
+			],
+			"note": {
+				"en": "Russian chooses the verb by how the thing ends up. класть is laying something flat: a book, a phone, keys in a bag. ставить is standing it upright: a vase, a bottle, a chair, and also a car in a garage."
+			},
+			"examples": [
+				{
+					"text": "Я всегда ___ ключи в сумку.",
+					"word": "класть",
+					"fill": "кладу",
+					"meaning": {
+						"en": "I always put the keys in my bag."
+					}
+				},
+				{
+					"text": "Он ___ машину в гараж.",
+					"word": "ставить",
+					"fill": "ставит",
+					"meaning": {
+						"en": "He puts the car in the garage."
+					}
+				},
+				{
+					"text": "Не ___ телефон на кровать.",
+					"word": "класть",
+					"fill": "клади",
+					"meaning": {
+						"en": "Don't put your phone on the bed."
+					}
+				},
+				{
+					"text": "Я ___ цветы в вазу.",
+					"word": "ставить",
+					"fill": "ставлю",
+					"meaning": {
+						"en": "I'm putting the flowers in a vase."
+					}
+				}
+			]
+		}
+	]
+}
