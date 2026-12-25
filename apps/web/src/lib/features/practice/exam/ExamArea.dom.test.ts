@@ -8,7 +8,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()) }));
 vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
-	loadStudyHistory: vi.fn()
+	loadStudyHistory: vi.fn(),
+	getStudyData: vi.fn()
 }));
 vi.mock('./running', async (importOriginal) => ({
 	...(await importOriginal<typeof import('./running')>()),
@@ -17,13 +18,14 @@ vi.mock('./running', async (importOriginal) => ({
 vi.mock('./api', async (importOriginal) => ({
 	...(await importOriginal<typeof import('./api')>()),
 	listExamPacks: vi.fn(),
-	getExamPack: vi.fn()
+	getExamPack: vi.fn(),
+	resolveExamWords: vi.fn()
 }));
 
 import type { StudyEventBody } from '#lib/api/types.ts';
-import { loadStudyHistory } from '#lib/studycore/data.ts';
+import { getStudyData, loadStudyHistory } from '#lib/studycore/data.ts';
 import { goto } from '$app/navigation';
-import { getExamPack, listExamPacks } from './api';
+import { getExamPack, listExamPacks, resolveExamWords } from './api';
 import ExamArea from './ExamArea.svelte';
 import type { ExamPackInfo } from './pack';
 import { examStorage, type RunningExam } from './running';
@@ -73,6 +75,8 @@ beforeEach(() => {
 	ctx = testContext();
 	recorded = [];
 	vi.mocked(loadStudyHistory).mockResolvedValue({ examEvents: [] } as never);
+	vi.mocked(getStudyData).mockResolvedValue({ decks: [], cards: [], known: [] } as never);
+	vi.mocked(resolveExamWords).mockImplementation(async (_l, words) => words.map(() => null));
 	vi.mocked(listExamPacks).mockResolvedValue([]);
 	vi.mocked(getExamPack).mockReset().mockResolvedValue(null);
 	vi.mocked(examStorage).mockReturnValue(localStorage);
@@ -252,7 +256,8 @@ describe('the practice exam area', () => {
 			shortMinutes: 30,
 			types: []
 		});
-		vi.mocked(listExamPacks).mockResolvedValue([info('ja-exam-n1', 'n1'), info('ja-exam-n2', 'n2')]);
+		// The home opens on the easiest level (./level.ts), listed first here so the keeping starts with it.
+		vi.mocked(listExamPacks).mockResolvedValue([info('ja-exam-n2', 'n2'), info('ja-exam-n1', 'n1')]);
 		const answer = new Map<string, () => void>();
 		vi.mocked(getExamPack).mockImplementation(
 			(id) =>
@@ -263,15 +268,15 @@ describe('the practice exam area', () => {
 		);
 		render(ExamArea, { props: { workspace, route: { view: 'exam' } }, context: ctx.context });
 		// The home's pack: the screen and the keeping share one fetch.
-		await waitFor(() => expect(answer.has('ja-exam-n1')).toBe(true));
+		await waitFor(() => expect(answer.has('ja-exam-n2')).toBe(true));
 		await Promise.resolve();
 		expect(vi.mocked(getExamPack)).toHaveBeenCalledTimes(1);
-		answer.get('ja-exam-n1')?.();
-		await waitFor(() => expect(answer.has('ja-exam-n2')).toBe(true));
 		answer.get('ja-exam-n2')?.();
+		await waitFor(() => expect(answer.has('ja-exam-n1')).toBe(true));
+		answer.get('ja-exam-n1')?.();
 		await Promise.resolve();
 		await Promise.resolve();
-		expect(vi.mocked(getExamPack).mock.calls.map(([id]) => id)).toEqual(['ja-exam-n1', 'ja-exam-n2']);
+		expect(vi.mocked(getExamPack).mock.calls.map(([id]) => id)).toEqual(['ja-exam-n2', 'ja-exam-n1']);
 	});
 
 	it('keeps the other levels without fetching an unreadable home pack again', async () => {
@@ -289,15 +294,16 @@ describe('the practice exam area', () => {
 			shortMinutes: 30,
 			types: []
 		});
-		vi.mocked(listExamPacks).mockResolvedValue([info('ja-exam-n1'), info('ja-exam-n2'), info('ja-exam-n3')]);
+		// The home's pack is the easiest level (./level.ts), N3 here.
+		vi.mocked(listExamPacks).mockResolvedValue([info('ja-exam-n3'), info('ja-exam-n2'), info('ja-exam-n1')]);
 		vi.mocked(getExamPack).mockImplementation(async (id) =>
-			id === 'ja-exam-n1' ? null : ({ ...info(id), hash: '', items: [] } as never)
+			id === 'ja-exam-n3' ? null : ({ ...info(id), hash: '', items: [] } as never)
 		);
 		render(ExamArea, { props: { workspace, route: { view: 'exam' } }, context: ctx.context });
-		await waitFor(() => expect(vi.mocked(getExamPack)).toHaveBeenCalledWith('ja-exam-n3'));
+		await waitFor(() => expect(vi.mocked(getExamPack)).toHaveBeenCalledWith('ja-exam-n1'));
 		expect(await screen.findByText(/could not be read/)).toBeTruthy();
 		await Promise.resolve();
-		expect(vi.mocked(getExamPack).mock.calls.filter(([id]) => id === 'ja-exam-n1')).toHaveLength(1);
+		expect(vi.mocked(getExamPack).mock.calls.filter(([id]) => id === 'ja-exam-n3')).toHaveLength(1);
 	});
 
 	// A full exam's event is over the size cap with its explanations, so it is kept without them.
@@ -330,6 +336,48 @@ describe('the practice exam area', () => {
 			await open();
 			expect(await screen.findByText('A task.')).toBeTruthy();
 			expect(vi.mocked(getExamPack)).toHaveBeenCalledExactlyOnceWith('ja-exam-n1');
+		});
+
+		it('leaves the words the learner knows out of Words to add and shows a carded word as added', async () => {
+			const { startedAt: _s, flagged: _f, translated: _t, instructions: _i, ...rest } = exam(NOW);
+			const q = (id: string, form: string) => ({
+				id,
+				stem: `${form}（　　）`,
+				choices: ['a', 'b', 'c', 'd'],
+				answer: 0,
+				explanation: { en: 'Kept.' },
+				tests: { word: { form } }
+			});
+			const items = ['漢字', '祭り', '暇'].map((form, i) => ({
+				...rest.items[0],
+				id: `n1-context-000${i + 1}`,
+				questions: [q(`n1-context-000${i + 1}`, form)]
+			}));
+			vi.mocked(loadStudyHistory).mockResolvedValue({
+				examEvents: [
+					{
+						id: 'R1',
+						ts: new Date(NOW).toISOString(),
+						type: 'exam',
+						payload: { ...rest, seconds: 60, items, answers: {} }
+					}
+				]
+			} as never);
+			vi.mocked(resolveExamWords).mockResolvedValue([
+				{ id: 11, written: '漢字', reading: 'かんじ', gloss: 'kanji' },
+				{ id: 12, written: '祭り', reading: 'まつり', gloss: 'festival' },
+				{ id: 13, written: '暇', reading: 'ひま', gloss: 'free time' }
+			]);
+			vi.mocked(getStudyData).mockResolvedValue({
+				decks: [],
+				cards: [{ id: 'c', kind: 'vocab', entryId: 12 }],
+				known: [11]
+			} as never);
+			ctx.session.workspaces.set({ list: [workspace], current: workspace });
+			render(ExamArea, { props: { workspace, route: { view: 'examReport', id: 'R1' } }, context: ctx.context });
+			expect(await screen.findByRole('button', { name: /Add 暇/ })).toBeTruthy();
+			await waitFor(() => expect(screen.queryByText('漢字')).toBeNull());
+			expect((screen.getByRole('button', { name: /祭り/ }) as HTMLButtonElement).disabled).toBe(true);
 		});
 
 		it('does not load the pack when the event has its explanations', async () => {
