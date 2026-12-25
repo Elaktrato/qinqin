@@ -289,6 +289,16 @@ unverified facts marked unverified) must stay the same in both places.
   the choice and order of points are qinqin's own and the levels are estimates. Every lesson was **reviewed by agents
   acting as native Spanish teachers from Spain** (and the German pack also by agents acting as native German
   speakers) in rounds until no blocking point was left; **not yet by a person**; errors are possible.
+- **Italian grammar (≈ A1–B1)** (`it-grammar`, type `grammar`; bundled): 9 sounds-and-spelling lessons (tagged
+  `pronunciation`: the sounds of standard Italian, how they are written and the IPA symbols the app uses) and 91
+  grammar points in three levels (≈ A1 33, A2 30, B1 28), explained in English, each taught with example sentences,
+  translations and exercise answers, and a broad IPA transcription of standard Italian where the sound teaches
+  something, **written for qinqin by an AI model (Claude, Anthropic) and released under CC BY-SA 4.0** (credit:
+  "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/it-grammar` with `LICENSE`,
+  `ATTRIBUTION.md` and `REVIEW.md`). The Italian is standard Italian; regional forms appear only in the explanations,
+  labelled. The CEFR publishes no grammar list and no CILS, CELI or PLIDA material was used: the choice and order of
+  points are qinqin's own and the levels are estimates. Every lesson was **reviewed by agents acting as native
+  teachers of Italian** in three rounds, the last with no findings; **not yet by a person**; errors are possible.
 - **Japanese grammar points (OpenJLPT)** (`ja-grammar-openjlpt`, type `grammar`; bundled): the 526 grammar points of
   [OpenJLPT](https://github.com/evanclan/OpenJLPT) (N5 81, N4 98, N3 101, N2 123, N1 123), release 0.3.0, commit
   `0d1d3410bec90bd4098a7c72de820543cb4f707c`, `data/json/grammar/n5.json` … `n1.json` (SHA-256 pinned in

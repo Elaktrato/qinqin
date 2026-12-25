@@ -7,6 +7,8 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import {
 	DE_LEVELS,
+	IT_DE_LEVELS,
+	IT_LEVELS,
 	JA_LEVELS,
 	LEVELS,
 	LT_LEVELS,
@@ -21,6 +23,7 @@ import {
 	RU_LEVELS,
 	buildGrammarPack,
 	checkIpa,
+	checkItIpa,
 	checkPron,
 	checkMsIpa,
 	checkStress,
@@ -805,3 +808,24 @@ for (const [name, mutate, message] of [
 		assert.match(error, message);
 	});
 }
+
+// The Italian packs: it-grammar explained in English and its German twin it-grammar-de, the standard Italian IPA.
+test('the it packs are it-grammar and its twin it-grammar-de with a sounds level and the Italian IPA', () => {
+	assert.equal(PACKS.it.dir, 'it-grammar');
+	assert.equal(PACKS['it-de'].dir, 'it-grammar-de');
+	assert.equal(PACKS['it-de'].twin, 'it-grammar');
+	assert.deepEqual(
+		IT_LEVELS.map((l) => l.id),
+		['sounds', 'a1', 'a2', 'b1']
+	);
+	assert.deepEqual(
+		IT_DE_LEVELS.map((l) => [l.id, l.rows]),
+		IT_LEVELS.map((l) => [l.id, l.rows])
+	);
+	assert.equal(PACKS.it.soundsLevel, 'sounds');
+	assert.equal(PACKS.it.ipaCheck, checkItIpa);
+	assert.equal(checkItIpa('/ˈpalla/'), '');
+	assert.equal(checkItIpa('/ˈfiʎʎo ˈpitt͡sa ˈkjɛsa/'), '');
+	assert.match(checkItIpa('/ˈcasa/'), /"c" is not a symbol/);
+	assert.match(checkItIpa('palla'), /between slashes/);
+});

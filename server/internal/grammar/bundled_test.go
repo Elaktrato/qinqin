@@ -822,3 +822,47 @@ func TestBundledLithuanianGrammar(t *testing.T) {
 		t.Fatalf("ListPacks = %d packs, %v", len(packs), err)
 	}
 }
+
+// The committed it-grammar pack: Italian explained in English, the
+// sounds-and-spelling level first, every sounds example with its IPA, no badge
+// on any level, and it imports.
+func TestBundledItalianGrammar(t *testing.T) {
+	dir := filepath.Join("..", "..", "..", "plugins", "data", "it-grammar")
+	pk, err := pack.LoadPack(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if pk.Manifest.ID != "it-grammar" || pk.Manifest.Language != "it" || pk.Manifest.License != "CC-BY-SA-4.0" || pk.Manifest.Gloss() != "en" {
+		t.Fatalf("manifest: %+v", pk.Manifest)
+	}
+	data, err := grammar.ReadData(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(data.Levels) != 4 || data.Levels[0].ID != "sounds" || len(data.Lessons) < 90 {
+		t.Fatalf("%d levels (first %q), %d lessons", len(data.Levels), data.Levels[0].ID, len(data.Lessons))
+	}
+	for _, lv := range data.Levels {
+		if len(lv.SchemeLevels) != 0 {
+			t.Errorf("level %s has a badge: %+v", lv.ID, lv.SchemeLevels)
+		}
+	}
+	for _, l := range data.Lessons {
+		if l.Level != "sounds" {
+			continue
+		}
+		for _, ex := range l.Examples {
+			if !strings.HasPrefix(ex.Reading, "/") {
+				t.Errorf("%s: %s has no IPA reading", l.ID, ex.ID)
+			}
+		}
+	}
+	sqlDB := dbtest.Open(t)
+	if _, err := grammar.Import(t.Context(), sqlDB, pk); err != nil {
+		t.Fatal(err)
+	}
+	packs, err := grammar.ListPacks(t.Context(), sqlDB, "it")
+	if err != nil || len(packs) != 1 || len(packs[0].Lessons) != len(data.Lessons) {
+		t.Fatalf("ListPacks = %d packs, %v", len(packs), err)
+	}
+}

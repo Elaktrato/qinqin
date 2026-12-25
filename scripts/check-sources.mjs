@@ -89,6 +89,7 @@ export const PROJECT_PACKS = [
 	'ms-grammar',
 	'ms-course',
 	'lt-grammar',
+	'it-grammar',
 	'lt-decks',
 	'lt-course',
 	'pt-decks',
