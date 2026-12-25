@@ -117,6 +117,16 @@ func buildLevels(c levelsConfig, out io.Writer) error {
 	if err != nil {
 		return err
 	}
+	// FrequencyWords is lower-case, so a capitalised word (Greek, Indian, Ms) takes its lower-case form's rank when that
+	// ranks it higher: its own count is only what en-frequency's capitalised forms gathered.
+	for _, p := range ps {
+		lower := strings.ToLower(p.Word)
+		if r, ok := ranks[lower]; ok && lower != p.Word {
+			if own, ok := ranks[p.Word]; !ok || r < own {
+				ranks[p.Word] = r
+			}
+		}
+	}
 	var unknown []string
 	unranked := 0
 	for _, p := range ps {

@@ -434,7 +434,6 @@ free	A1
 fact	B1
 pass	A2
 later	A1
-dr.	A2
 yours	A2
 dance	A1
 fast	A1
@@ -1117,7 +1116,6 @@ however	A2
 skin	A2
 lift	A2
 extra	A2
-ms.	A2
 devil	B2
 cup	A1
 restaurant	A1
@@ -1338,7 +1336,7 @@ sport	A1
 universe	B1
 bright	A2
 birth	B1
-indian	A2
+Indian	A2
 Dr	A2
 nowhere	B1
 ugly	A2
@@ -1585,7 +1583,7 @@ witch	B1
 temple	B1
 obvious	B1
 crush	B2
-christian	B1
+Christian	B1
 worst	A2
 goodness	B2
 quarter	A2
@@ -2240,7 +2238,7 @@ appeal	B2
 slam	B2
 bush	B1
 dancer	A2
-greek	A2
+Greek	A2
 element	B1
 cent	A2
 gross	B2
@@ -3414,7 +3412,7 @@ distress	B2
 amateur	B1
 eleven	A1
 rag	B2
-ms	A2
+Ms	A2
 fur	B1
 teenage	B1
 elect	B1

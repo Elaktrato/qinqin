@@ -28,5 +28,7 @@ words most teachers would agree were placed wrongly:
 | B2 | 81 (1 to B1, 80 dropped as C1 or beyond) |
 | dropped | 6 brought back (*no-one*, *pants* as the British clothes word, *written*, *Greek*, *found*, *being*) |
 
-The result is 6,027 words: ≈ A1 557, ≈ A2 1,053, ≈ B1 1,885, ≈ B2 2,532. A word can be a level off; corrections are
+Afterwards the lower-case forms of capitalised words were corrected (*Greek*, *Indian*, *Christian* and *Ms*: the
+frequency list writes every word in lower case, and *greek* is another entry) and the abbreviations *dr.* and *ms.*
+(*Dr* and *Ms* stay) dropped. The result is 6,025 words: ≈ A1 557, ≈ A2 1,051, ≈ B1 1,885, ≈ B2 2,532. A word can be a level off; corrections are
 welcome. Rebuild the pack after editing the placements (`docs/wiki/Data-and-licences.md`, `en-levels`).

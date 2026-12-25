@@ -73,7 +73,7 @@ func TestBundledLevelPacks(t *testing.T) {
 			[]string{"not the official Goethe-Institut levels", "(https://github.com/hermitdave/FrequencyWords)", "not yet by a person"}},
 		// qinqin's own estimate (server/tools/englishpacks levels): every
 		// word placed by hand, ordered by en-frequency.
-		{"en-levels", "English levels, estimated (not an official CEFR list)", "en", "word", []string{"≈ A1", "≈ A2", "≈ B1", "≈ B2"}, 6027,
+		{"en-levels", "English levels, estimated (not an official CEFR list)", "en", "word", []string{"≈ A1", "≈ A2", "≈ B1", "≈ B2"}, 6025,
 			"CC BY-SA 4.0", []string{"ATTRIBUTION.md", "LICENSE"},
 			[]string{"not an official CEFR list", "(https://github.com/hermitdave/FrequencyWords)", "not yet by a person"}},
 		// qinqin's own estimate (server/tools/lithuanianpacks levels): every
