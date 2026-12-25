@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { tick } from 'svelte';
+	import { tick, untrack } from 'svelte';
 	import { t } from '#lib/i18n/index.ts';
 	import { ActionBar, type IconName } from '#lib/ui/index.ts';
 	import { copyText } from './copySelection';
@@ -27,8 +27,9 @@
 		void spanKey;
 		status = '';
 		notice = '';
-		// A selection low on the screen scrolls up above the bar.
-		if (bar) lookup.keepWordAbove(bar.getBoundingClientRect().top);
+		// A new selection low on the screen scrolls up above the bar, once: the page stays free to scroll on.
+		const el = bar;
+		if (el) untrack(() => lookup.keepWordAbove(el.getBoundingClientRect().top));
 	});
 
 	$effect(() => {
@@ -38,7 +39,6 @@
 		const keep = (): void => {
 			const top = bar?.getBoundingClientRect().top ?? window.innerHeight;
 			root.style.setProperty('--lookup-sheet-space', `${Math.max(0, window.innerHeight - top)}px`);
-			lookup.keepWordAbove(top);
 		};
 		keep();
 		const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(keep) : null;

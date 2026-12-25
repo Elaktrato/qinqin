@@ -66,6 +66,15 @@ describe('PickedBar', () => {
 		expect(button('Listen')).toBeTruthy();
 	});
 
+	it('scrolls the selection above the bar once, not again when the screen resizes', async () => {
+		const lookup = show();
+		await tick();
+		expect(lookup.keepWordAbove).toHaveBeenCalledOnce();
+		window.dispatchEvent(new Event('resize'));
+		await tick();
+		expect(lookup.keepWordAbove).toHaveBeenCalledOnce();
+	});
+
 	it('Look up opens the lookup', async () => {
 		const lookup = show();
 		await fireEvent.click(button('Look up'));

@@ -115,6 +115,27 @@ describe('a touch selection', () => {
 		expect(ctl.picked).toBeNull();
 	});
 
+	it('a selection the bar press clears only after its release (Android) keeps the bar', async () => {
+		const bar = document.createElement('div');
+		bar.dataset.pickedBar = '';
+		document.body.append(bar);
+		press('touch');
+		await select();
+		bar.dispatchEvent(
+			new PointerEvent('pointerdown', { bubbles: true, pointerId: 1, pointerType: 'touch', isPrimary: true })
+		);
+		clock += 600;
+		bar.dispatchEvent(
+			new PointerEvent('pointerup', { bubbles: true, pointerId: 1, pointerType: 'touch', isPrimary: true })
+		);
+		clock += 200;
+		window.getSelection()!.removeAllRanges();
+		document.dispatchEvent(new Event('selectionchange'));
+		clock += 250;
+		await vi.advanceTimersByTimeAsync(300);
+		expect(ctl.picked).not.toBeNull();
+	});
+
 	it('a press outside the bar with nothing selected closes it', async () => {
 		const bar = document.createElement('div');
 		bar.dataset.pickedBar = '';

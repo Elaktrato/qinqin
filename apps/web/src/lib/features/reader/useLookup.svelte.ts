@@ -220,10 +220,12 @@ export class LookupController implements PopupHost {
 				this.closeTop();
 			} else if (this.picked && !isImeKey(e) && isCloseKey(e)) {
 				e.preventDefault();
+				if (inPicked(document.activeElement)) this.wordParagraph()?.focus(); // not lost with the bar
 				this.dismissPicked();
 			}
 			// A keyboard selection (Shift+arrow, Ctrl+A) opens a lookup; keys on the bar itself select nothing.
-			if (!isCloseKey(e) && !inPicked(e.target)) this.#touchSelecting = false;
+			const selects = e.shiftKey || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'a');
+			if (selects && !inPicked(e.target)) this.#touchSelecting = false;
 			this.popups.key(e);
 		};
 		const onDown = (e: PointerEvent) => {
