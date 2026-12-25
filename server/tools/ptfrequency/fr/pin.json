@@ -1,0 +1,10 @@
+{
+  "note": "FrequencyWords' French list the fr-frequency pack is built from. OpenSubtitles 2018 subtitles from France, Quebec and elsewhere together: regional words keep their rank, and fr-words' variety regional keeps them out of the Top decks and the levels. Downloaded from raw.githubusercontent.com at this commit (the one the Portuguese, Spanish and Italian lists are pinned at); go run ./tools/ptfrequency --language fr checks its size and SHA-256 before it builds. Read on 2026-12-25 from github.com: README.md says \"MIT License for code. CC-by-sa-4.0 for content.\"; the list is content (OpenSubtitles 2018).",
+  "repository": "https://github.com/hermitdave/FrequencyWords",
+  "commit": "525f9b560de45753a5ea01069454e72e9aa541c6",
+  "path": "content/2018/fr/fr_full.txt",
+  "bytes": 10161151,
+  "sha256": "dda23c3025fc195b3a7996af26371dcf3abd1aa2cd7218dbbb7c92a49780ab0c",
+  "licence": "CC BY-SA 4.0",
+  "licenceRead": "2026-12-25"
+}

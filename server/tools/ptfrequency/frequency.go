@@ -373,6 +373,9 @@ type formCount struct {
 type freqStats struct {
 	lines, bad                        int
 	exact, respelled, listed, clitic  int
+	pieces                            int
+	piecesCount                       int64
+	piecesExamples                    []string
 	unmapped                          int
 	exactCount, respelledCount        int64
 	listedCount, cliticCount          int64
@@ -431,6 +434,9 @@ func (ix *index) resolve(form string, sp spellings) ([]int, string) {
 		if hs := ix.wordsOf(h); len(hs) > 0 {
 			return hs, "clitic"
 		}
+	}
+	if ws := ix.hyphenPieces(form, sp); len(ws) > 0 {
+		return ws, "pieces"
 	}
 	return nil, ""
 }
@@ -493,6 +499,12 @@ func (ix *index) rank(r io.Reader, stop stoplist, sp spellings, br brazilian, st
 			st.cliticCount += n
 			if len(st.cliticExamples) < maxExamples {
 				st.cliticExamples = append(st.cliticExamples, form+" → "+ix.words[ws[0]].written)
+			}
+		case "pieces":
+			st.pieces++
+			st.piecesCount += n
+			if len(st.piecesExamples) < maxExamples {
+				st.piecesExamples = append(st.piecesExamples, form)
 			}
 		default:
 			st.unmapped++
@@ -714,6 +726,9 @@ func frequencyReport(c config, pin listPin, ix *index, stop stoplist, st freqSta
 	fmt.Fprintf(&b, "- %s counted for today's word: %d (%s%%): %s\n", lg.oldWords, st.respelled, pct(st.respelledCount), strings.Join(st.respelledExamples, ", "))
 	fmt.Fprintf(&b, "- forms spellings.tsv leads to a word: %d (%s%%)\n", st.listed, pct(st.listedCount))
 	fmt.Fprintf(&b, "- verbs with clitic pronouns counted for the verb: %d (%s%%): %s\n", st.clitic, pct(st.cliticCount), strings.Join(st.cliticExamples, ", "))
+	if lg.hyphenPieces {
+		fmt.Fprintf(&b, "- hyphenated forms counted for the words of their pieces (hyphen.go): %d (%s%%): %s\n", st.pieces, pct(st.piecesCount), strings.Join(st.piecesExamples, ", "))
+	}
 	fmt.Fprintf(&b, "- listed forms kept out by the stoplist: %d (%s)\n", len(st.stoppedForms), strings.Join(st.stoppedForms, ", "))
 	fmt.Fprintf(&b, "- listed forms of a stoplisted name, kept out (a lower-case word written alike takes no name's count): %d (%s)\n", len(st.stoppedNames), first(st.stoppedNames, 40))
 	fmt.Fprintf(&b, "- entries that are a form of another word and take no count of their own (formentries.go; their form counts for that word): %s; the most frequent: %s\n", ix.formEntryCounts(), first(st.formEntries, 80))
