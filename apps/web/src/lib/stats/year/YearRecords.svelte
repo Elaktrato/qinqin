@@ -17,6 +17,13 @@
 
 	let shape = $state<'bar' | 'pie'>('bar');
 
+	// The counted days of a week: never before Jan 1 or after the last counted date.
+	const weekFrom = (monday: string): string => (monday < review.from ? review.from : monday);
+	const weekTo = (monday: string): string => {
+		const sunday = addDays(monday, 6);
+		return sunday > review.last ? review.last : sunday;
+	};
+
 	const rows = $derived.by(() => {
 		const r = review.records;
 		const out: { key: string; label: string; value: string }[] = [];
@@ -38,7 +45,10 @@
 				key: 'week',
 				label: t('stats.year.records.bestWeek'),
 				value: value(
-					formatDayRange(r.bestWeek.key, addDays(r.bestWeek.key, 6), { day: 'numeric', month: 'short' }),
+					formatDayRange(weekFrom(r.bestWeek.key), weekTo(r.bestWeek.key), {
+						day: 'numeric',
+						month: 'short'
+					}),
 					formatDuration(r.bestWeek.value)
 				)
 			});

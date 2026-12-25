@@ -4,7 +4,7 @@
 	// column in the accent and the current one outlined. Pointing at, tapping or arrowing through the chart picks a
 	// column; the line above the chart says the picked column in words (its `tip`), so touch screens read values too.
 	// Without a pick it says `caption`. The chart is a slider over its columns: ArrowRight/ArrowUp and ArrowLeft/
-	// ArrowDown move the pick, Home and End jump, Escape clears it; its value text is the line, so a screen reader reads
+	// ArrowDown move the pick (Page Up and Page Down by 7), Home and End jump, Escape clears it; its value text is the line, so a screen reader reads
 	// each column (unpicked, its value is the best column). A pick follows its column's key, not its place. Under the
 	// chart, the columns' `axis` texts (give one every few columns; '' for none).
 	//
@@ -85,12 +85,18 @@
 	function onkeydown(event: KeyboardEvent): void {
 		const n = columns.length;
 		if (n === 0) return;
+		// Unpicked, the slider reports the best column: the keys move from there.
 		const from = pick ?? (bestIndex >= 0 ? bestIndex : n - 1);
+		const steps: Record<string, number> = {
+			ArrowRight: 1,
+			ArrowUp: 1,
+			ArrowLeft: -1,
+			ArrowDown: -1,
+			PageUp: 7,
+			PageDown: -7
+		};
 		let next: number | null = null;
-		if (event.key === 'ArrowRight' || event.key === 'ArrowUp')
-			next = pick === null ? from : Math.min(n - 1, from + 1);
-		else if (event.key === 'ArrowLeft' || event.key === 'ArrowDown')
-			next = pick === null ? from : Math.max(0, from - 1);
+		if (event.key in steps) next = Math.max(0, Math.min(n - 1, from + steps[event.key]));
 		else if (event.key === 'Home') next = 0;
 		else if (event.key === 'End') next = n - 1;
 		else if (event.key === 'Escape' && pick !== null) {

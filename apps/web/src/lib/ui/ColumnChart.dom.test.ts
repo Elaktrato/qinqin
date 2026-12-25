@@ -20,12 +20,15 @@ describe('ColumnChart', () => {
 		const line = container.querySelector('.readout')!;
 		expect(line.textContent).toBe('Best day: Tue, 8');
 		expect(slider.getAttribute('aria-valuetext')).toBe('Best day: Tue, 8');
-		// The first arrow starts at the best column, the next ones move.
-		await fireEvent.keyDown(slider, { key: 'ArrowRight' });
-		expect(line.textContent).toBe('Tue: 8');
+		// Unpicked, the slider reports the best column; the arrows move from it.
 		expect(slider.getAttribute('aria-valuenow')).toBe('2');
 		await fireEvent.keyDown(slider, { key: 'ArrowRight' });
 		expect(slider.getAttribute('aria-valuetext')).toBe('Wed: 0');
+		expect(slider.getAttribute('aria-valuenow')).toBe('3');
+		await fireEvent.keyDown(slider, { key: 'ArrowLeft' });
+		expect(line.textContent).toBe('Tue: 8');
+		await fireEvent.keyDown(slider, { key: 'PageUp' });
+		expect(line.textContent).toBe('Wed: 0');
 		await fireEvent.keyDown(slider, { key: 'Home' });
 		expect(line.textContent).toBe('Mon: 2');
 		await fireEvent.keyDown(slider, { key: 'Escape' });

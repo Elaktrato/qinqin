@@ -1,6 +1,6 @@
 // The one read of Progress → Your year: the workspace's study history (shared cache), its event log (the reader's
-// `read` events), one activity window of the year (Jan 1 to the last counted date, at most 366 days) and the library's
-// book titles. The activity and the titles are extras: offline the year shows without points or book names. The rules
+// `read` events), one activity window of the year (Jan 1 to the last counted date, at most 366 days), one of the 366
+// days before it (whether there was earlier work) and the library's book titles. The activity and the titles are extras: offline the year shows without points or book names. The rules
 // are yearReview.ts and knownInYear.ts; this module only gathers their input.
 
 import type { Session } from '#lib/context/session.svelte.ts';
@@ -12,6 +12,7 @@ import { activeWeights } from '#lib/studycore/readModel.ts';
 import { isValidReview } from '#lib/studycore/scheduler.ts';
 import { readSeconds } from '#lib/stats/readingTime.ts';
 import { timelinesFor } from '#lib/weekly/replay.ts';
+import { addDays } from '#lib/time/studyDay.ts';
 import { knownInYear, type KnownInYear } from './knownInYear';
 import { yearReview, type YearReview } from './yearReview';
 
@@ -64,16 +65,24 @@ export async function loadYear(
 	const end = `${year}-12-31`;
 	const last = end < today ? end : today;
 
-	const [events, activity, titles] = await Promise.all([
+	// The 366 days before Jan 1 (the longest window the route serves): only whether points exist there matters, for
+	// work that is in the activity cells alone (a journal entry, script practice, an exam). null when unreadable.
+	const before = fetchActivity(addDays(from, -366), addDays(from, -1), workspaceId).then(
+		(response) =>
+			(response.cells ?? []).filter((c) => c.workspace === workspaceId && c.points > 0).map((c) => c.day),
+		() => null
+	);
+	const [events, activity, titles, earlierDays] = await Promise.all([
 		session.events.load(workspaceId, { force: opts.force }).catch(() => []),
 		fetchActivity(from, last, workspaceId).then(
 			(response): { cells: ActivityCell[] } => ({ cells: response.cells ?? [] }),
 			() => null
 		),
-		titlesOf()
+		titlesOf(),
+		before
 	]);
 
-	const review = yearReview({
+	const counted = yearReview({
 		year,
 		now,
 		day,
@@ -89,6 +98,11 @@ export async function loadYear(
 		vacation: ctx.vacation,
 		activity
 	});
+	// Points before the year (or none known, offline) mean the learner may not have begun in it.
+	const review =
+		counted.beganThisYear && (earlierDays === null || earlierDays.length > 0)
+			? { ...counted, beganThisYear: false }
+			: counted;
 
 	const own = data.reviews.filter((r) => r.workspaceId === workspaceId);
 	const known = knownInYear({
@@ -119,7 +133,15 @@ export async function loadYear(
 		...events.filter((e) => e.type === 'read' && readSeconds(e.payload) > 0).map((e) => Date.parse(e.ts))
 	].filter((ms) => Number.isFinite(ms) && ms <= now);
 	const oldest = stamps.reduce<number | null>((min, ms) => (min === null || ms < min ? ms : min), null);
-	const firstYear = Math.min(year, oldest === null ? year : Number(day.dayOf(oldest).slice(0, 4)));
+	const oldestPoints = (earlierDays ?? []).reduce<string | null>(
+		(min, d) => (min === null || d < min ? d : min),
+		null
+	);
+	const firstYear = Math.min(
+		year,
+		oldest === null ? year : Number(day.dayOf(oldest).slice(0, 4)),
+		oldestPoints === null ? year : Number(oldestPoints.slice(0, 4))
+	);
 
 	return { workspaceId, today, review, known, firstYear, titles };
 }

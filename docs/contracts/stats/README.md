@@ -168,7 +168,9 @@ is stored. Web: `lib/stats/year/` (`yearReview.ts`, `yearSeries.ts`, `yearHabits
   learner's day rule (`study-day/`) are left out.
 - **Active days** have a valid review, a practice answer, a grammar lesson run, a drill answer, a course step, tracked
   reading (a `read` event worth more than 0 s) or more than 0 points. The **first** active day starts the charts.
-  **Began this year**: there is an active day and no study item or reading before Jan 1.
+  **Began this year**: there is an active day and no study item or reading before Jan 1; a client that reads the
+  activity cells also needs the 366 days before Jan 1 to hold no points (and when it cannot read them, says nothing).
+  The oldest year offered is the earliest of the study items, the reading and those earlier points.
 - **Hours**: each study item and read event adds one to the hour of the learner's day it starts in (its instant minus
   the start of its learner day, `dayStart`). A **morning** learner has at least half of at least 10 moments from 04:00
   to before 12:00, an **evening** learner from 18:00 to before 04:00, anyone else studies all day.
@@ -182,7 +184,8 @@ is stored. Web: `lib/stats/year/` (`yearReview.ts`, `yearSeries.ts`, `yearHabits
 - **Books**: reading seconds per book id (`bookIdOf`, null without one), most first, at most 5. **Mix**: points per
   activity type, most first, then by name.
 - **Records**: the day with the most reviews; the day, the week (Monday's date, `weekly/` weeks) and the month with
-  the most time (study and reading seconds). A record needs a value above 0; the first of equal values wins.
+  the most time (study and reading seconds). A record needs a value above 0; the first of equal values wins. A week is
+  shown by its counted days (never before Jan 1 or after the last counted date).
 - **Series**: a measure (`time` = study + reading seconds, `reviews`, `newCards`, `reading`, `points`) summed by day,
   week or month, from the bucket of the first active day to the last counted day; a bucket never starts before Jan 1.
   Without a pick the grain is days for a span (first active day to last day) of up to 45 days, weeks up to 180,
