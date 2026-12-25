@@ -232,7 +232,8 @@ Hunde`); its `declension` attr, where there is one, has cells with their article
   dative plural den); the choices are always der, die, das, den, dem, des. With a table the noun's form is the case's
   first cell, whose article must be the right one; without one the singular is the written form, the dative plural the
   line's plural with -n unless it ends in -n or -s, the genitive is not asked, nor a singular case of a masculine or
-  neuter noun whose plural is the word plus -n or -en (der Junge, die Jungen), nor the dative of a die noun whose line
+  neuter noun whose plural is the word plus -n or -en (der Junge, die Jungen) or that ends in -e and names no plural
+  (der Glaube), nor the dative of a die noun whose line
   names no plural (die Milch; die Leute). A `pluralOnly` noun, or one whose table has no singular, is asked only in the
   dative plural; a `noPlural` noun never in it. The frame is the case's frames at the item's answers modulo their
   number. `given` is the article picked.
@@ -246,7 +247,8 @@ Hunde`); its `declension` attr, where there is one, has cells with their article
   choices are the stem with -e, -en, -er, -es, -em. `given` is the form picked.
 - **`plurals`** (German): a German noun with a plural on its line, not `noPlural`, `pluralOnly` or in the plural skip
   list. The choices are the plural and the forms the other patterns make, in this order: a feminine noun -nen (after
-  -in), -(e)n, umlaut + -e, -e, -s, the word; a noun in -er, -el, -en, -chen or -lein the word, umlaut, -n, -s; another
+  -in), -(e)n, umlaut + -e, -e, -s, the word; a noun in -er, -el, -en, -chen or -lein the word, umlaut, -n
+  (after -er or -el; -en after -lein), -s; another
   noun in -e: -n, -s, the word; another masculine -e, umlaut + -e, -en, umlaut + -er, -er, -s; another neuter -e,
   umlaut + -er, -er, -s, -en, umlaut + -e (the umlaut on the last vowel before a consonant once -e, -er, -el or -en is
   set aside; none where that vowel is no a, o, u, au or aa). Never one of the table's nominative plurals; at most four,

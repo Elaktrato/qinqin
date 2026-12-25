@@ -84,9 +84,11 @@ export const dativePlural = (plural: string): string => (/[ns]$/u.test(plural) ?
 /**
  * mayChangeInSingular: a masculine or neuter noun whose plural is the word plus -n or -en (Junge, Jungen; Student,
  * Studenten; Herz, Herzen): it may take -(e)n in the singular too (dem Jungen, den Studenten, dem Herzen), which only
- * a declension table tells. Without one such a noun is asked in no singular case.
+ * a declension table tells. So may one in -e whose line names no plural (der Glaube, dem Glauben). Without a table
+ * such a noun is asked in no singular case.
  */
 export const mayChangeInSingular = (noun: GermanNoun): boolean =>
 	noun.gender !== 'f' &&
-	noun.plural !== '' &&
-	(noun.plural === `${noun.written}n` || noun.plural === `${noun.written}en`);
+	(noun.plural === ''
+		? noun.written.endsWith('e')
+		: noun.plural === `${noun.written}n` || noun.plural === `${noun.written}en`);

@@ -71,6 +71,11 @@
 		onAnswer({ mode: ORDER_MODE, grade: isRight(data, blocks) ? 3 : 1, extra: { given: blocks.join(GIVEN_JOIN) } });
 	}
 
+	function clear(): void {
+		placing = { question: data.question, placed: [] };
+		void focusAfter();
+	}
+
 	function unplace(i: number): void {
 		if (done) return;
 		placing = { question: data.question, placed: placed.filter((p) => p !== i) };
@@ -116,7 +121,7 @@
 		{/each}
 	</div>
 	{#if !done && placed.length > 0}
-		<Button onclick={() => (placing = { question: data.question, placed: [] })}>
+		<Button onclick={clear}>
 			{t('practice.wordOrder.clear')}
 		</Button>
 	{/if}

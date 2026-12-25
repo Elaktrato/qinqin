@@ -44,7 +44,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   languages, with the natural voice or the AI voice. Croatian, Lithuanian, Malay and Korean have no such voice yet and
   keep the AI or device voice.
 - **More German drills.** Practice gains five German drills: **Cases** (your nouns in short sentences: für den
-  Hund, mit dem Hund, wegen des Hundes), **Plurals** (der Hund → die Hunde, against Hünde, Hunden, Hunder),
+  Hund, mit dem Hund, wegen des Hundes), **Plurals** (der Hund → die Hunde, against Hünde, Hunden, Hünder),
   **Adjective endings** (mit einem guten Freund, kalter Kaffee), **Separable verbs** (Ich rufe dich morgen an, not
   Ich anrufe dich; with dass and in the perfect, and verbs like verstehen that never split) and **Word order** (tap
   the blocks of a sentence into order: the verb second, at the end after weil and dass, A1 to B1). Meanings and

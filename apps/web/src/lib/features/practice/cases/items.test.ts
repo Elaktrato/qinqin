@@ -37,9 +37,10 @@ const see = deBase(8, 'See', 'der/die See, die Seen');
 const januar = deBase(9, 'Januar', 'der Januar, die Januare');
 const reis = deBase(10, 'Reis', 'der Reis, die Reise');
 const frau = deBase(11, 'Frau', 'die Frau, die Frauen');
+const glaube = deBase(12, 'Glaube', 'der Glaube');
 
 const bases = new Map(
-	[hund, haus, junge, jungeTable, milch, leute, auto, see, januar, reis, frau].map((b) => [b.id, b])
+	[hund, haus, junge, jungeTable, milch, leute, auto, see, januar, reis, frau, glaube].map((b) => [b.id, b])
 );
 const items = (ids: number[]) => casesItems(ids, bases, data, []);
 const byKey = (ids: number[]) => new Map(items(ids).map((i) => [i.key, i.data as CasesItemData]));
@@ -65,6 +66,8 @@ describe('casesItems', () => {
 	it('asks a noun that may take -n in the singular only with its table', () => {
 		expect([...byKey([3]).keys()]).toEqual(['3:dative-plural']);
 		expect(byKey([4]).get('4:accusative')).toMatchObject({ answer: 'den', form: 'Jungen' });
+		// der Glaube names no plural, yet takes -n in the singular (dem Glauben).
+		expect([...byKey([12]).keys()]).toEqual([]);
 	});
 
 	it('asks die nouns without a plural only in the accusative, plural-only nouns in the dative plural', () => {

@@ -293,8 +293,8 @@ question is an item with its own schedule; a right answer is Good, a wrong one A
   Jungen) whose singular may change, are asked only where the dictionary has the noun's whole table (the German
   dictionary with Croatian meanings). Months and a few other nouns that make odd sentences are left out, and mass
   nouns (Reis, Milch) are never asked in the plural. After the answer the case is named.
-- **Plurals** asks the plural of a German noun you study (der Hund → die ___) among four forms. The wrong ones are what
-  the other German plural patterns would make (Hünde, Hunden, Hunder): -e, -er, -en, -s, an umlaut or no change.
+- **Plurals** asks the plural of a German noun you study (der Hund → die ___) among three or four forms. The wrong ones are what
+  the other German plural patterns would make (Hünde, Hunden, Hünder): -e, -er, -en, -s, an umlaut or no change.
 - **Adjective endings** asks an adjective's form before a noun (Was ist mit einem ___ Freund?, gut) among -e, -en,
   -er, -es and -em. It covers der, ein (meine in the plural) and no article, the nominative, accusative and dative,
   every gender and the plural: 36 items, each with a few phrases in turn.
