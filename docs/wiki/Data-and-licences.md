@@ -60,6 +60,8 @@ which the image downloads and checks when it is built):
 | Spanish theme decks (Spain) (`es-decks`) | Eight ready-made decks (survival words and phrases, numbers and time, family, food and drink and the bar, Spain and Latin America, forms of address, false friends for English and for German speakers), chosen for qinqin from the Wiktionary-based `es-words`; their pronunciation and meanings come from the installed packs; drafted by an AI model, reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 |
 | Malay course (≈ A1–B1) (`ms-course`) | A beginner course for the Malay of Malaysia: a sounds-and-spelling start, then ≈ A1–B1 units with reading texts and English translations; the units' words come from `ms-levels` on your server; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 |
 | Lithuanian grammar (≈ A1–B1) (`lt-grammar`) | Grammar lessons for Standard Lithuanian explained in English, a sounds-and-spelling level (letters, stress), then ≈ A1 to B1, written for qinqin by an AI model; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 |
+| Italian grammar (≈ A1–B1) (`it-grammar`) | Grammar lessons for standard Italian ≈ A1 to B1 explained in English, with nine sounds-and-spelling lessons in IPA, written for qinqin by an AI model; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 |
+| Italienische Grammatik auf Deutsch (≈ A1–B1) (`it-grammar-de`) | The same Italian grammar points explained in German, for German speakers; reviewed by agents acting as native-speaker teachers and native German speakers, not yet by a person | CC BY-SA 4.0 |
 | Lithuanian theme decks (`lt-decks`) | Seven ready-made decks (survival words and phrases, numbers and time, family and people, food and drink, home and town, everyday verbs, describing words in pairs), chosen for qinqin from the Lithuanian dictionaries; their accents and meanings come from the installed Lithuanian packs; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 |
 | Lithuanian course (≈ A1–B1) (`lt-course`) | A beginner course for Standard Lithuanian: a sounds-and-spelling start, then ≈ A1–B1 units with reading texts and English translations; the units' words come from `lt-levels` on your server; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 |
 | Englische Grammatik auf Deutsch (britisch, ≈ A1–B2) (`en-grammar-de`) | Grammar lessons for British English explained in German, for German speakers: seven sounds lessons with British IPA, then ≈ A1 to B2, written for qinqin by an AI model; reviewed by agents acting as British teachers of English and native German speakers, not yet by a person | CC BY-SA 4.0 |
@@ -935,8 +937,12 @@ German or Croatian line:
   gloss language; a definition over 300 characters is shortened to its first sentences or clauses, at most 32 per
   word) and the German and Croatian meanings, keyed to the `en-words` entries. The German and Croatian
   words come from English Wiktionary's translation tables, by sense ("(to move) gehen, fahren"), in the order of the senses (a table Wiktionary keeps for the whole
-  page stands at the sense its label names: *man*'s "adult male human" first); a word with no German
-  line there takes German Wiktionary's meanings. The Croatian lines are the Serbo-Croatian ones in Latin script,
+  page stands at the sense its label names, its "see also" left out: *man*'s "adult male human" first; when the first,
+  everyday sense has no German or Croatian table, the page's German or Croatian table whose label shares the most
+  words with it (not counting generic words such as *person*) stands there: *son*'s "a male person in relation to his
+  parents" before the adopted son's, *green*'s "having green as its colour" before "unripe"; the first sense is the
+  first the words keep, not an obsolete, archaic, rare or other dated one, nor a form or spelling of another word,
+  and the tables of the senses before it come right after its own); a word with no German line there takes German Wiktionary's meanings. The Croatian lines are the Serbo-Croatian ones in Latin script,
   without the tone marks (*kȕća*: *kuća*) and without the lines marked Serbian, Bosnian or ekavian (*smjer*, not
   *smer*). The teacher review's meaning fixes go in `server/tools/englishpacks/gloss-overrides.tsv`, applied by the
   build as Portuguese's are.

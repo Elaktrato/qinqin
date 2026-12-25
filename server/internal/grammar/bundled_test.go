@@ -830,3 +830,31 @@ func TestBundledLithuanianGrammar(t *testing.T) {
 		t.Fatalf("ListPacks = %d packs, %v", len(packs), err)
 	}
 }
+
+// TestBundledItalianGrammarPacks checks the committed Italian packs: it-grammar (explained in English) and
+// it-grammar-de (explained in German), by the rules of checkBundledGrammarPair; nine sounds lessons, and the IPA of
+// standard Italian, which writes no c, h, q, x or y.
+func TestBundledItalianGrammarPacks(t *testing.T) {
+	checkBundledGrammarPair(t, "it", "it-grammar", "it-grammar-de", "sounds,a1,a2,b1", 9, "chqxy")
+	// The translation changes only the explanations: the examples and their exercises are the same.
+	read := func(id string) grammar.Data {
+		data, err := grammar.ReadData(filepath.Join("..", "..", "..", "plugins", "data", id))
+		if err != nil {
+			t.Fatal(err)
+		}
+		return data
+	}
+	en, de := read("it-grammar"), read("it-grammar-de")
+	for i, l := range de.Lessons {
+		if len(l.Examples) != len(en.Lessons[i].Examples) {
+			t.Errorf("%s: %d examples in it-grammar-de, %d in it-grammar", l.ID, len(l.Examples), len(en.Lessons[i].Examples))
+			continue
+		}
+		for j, e := range l.Examples {
+			o := en.Lessons[i].Examples[j]
+			if e.ID != o.ID || e.Text != o.Text || e.Reading != o.Reading || e.Focus != o.Focus || e.NoOrder != o.NoOrder || !slices.Equal(e.Distractors, o.Distractors) {
+				t.Errorf("%s: example %s differs from it-grammar's", l.ID, e.ID)
+			}
+		}
+	}
+}
