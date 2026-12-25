@@ -1,6 +1,7 @@
 package main
 
 import (
+	"slices"
 	"strings"
 	"testing"
 )
@@ -20,7 +21,10 @@ const frenchDict = `{"entries":[
 {"written":"là","key":"là|adverb","pos":["adverb"]},
 {"written":"dire","key":"dire|verb","pos":["verb"],"attrs":{"conjugation":"{\"imperative\":{\"2s\":[\"dis\"]}}"}},
 {"written":"le","key":"le|article","pos":["article"]},
-{"written":"le","key":"le|pronoun","pos":["pronoun"]}
+{"written":"le","key":"le|pronoun","pos":["pronoun"]},
+{"written":"garder","key":"garder|verb","pos":["verb"],"attrs":{"conjugation":"{\"imperative\":{\"2s\":[\"garde\"]}}"}},
+{"written":"garde","key":"garde|noun","pos":["noun"]},
+{"written":"à","key":"à|preposition","pos":["preposition"]}
 ]}`
 
 // TestFrenchHyphenPieces: a hyphenated form that is no word counts for the words of its pieces (avez-vous: avoir and
@@ -48,6 +52,10 @@ func TestFrenchHyphenPieces(t *testing.T) {
 		if got[w] != want {
 			t.Errorf("%s: count %d, want %d (rows %v)", w, got[w], want, got)
 		}
+	}
+	// garde-à-vous: the pronoun is not right after garde, so garde keeps the noun.
+	if g := ix.hyphenGroups("garde-à-vous", spellings{}); len(g) != 3 || !slices.ContainsFunc(g[0], func(i int) bool { return ix.words[i].key == "garde|noun" }) {
+		t.Errorf("garde-à-vous: groups %v, want garde|noun in the first", g)
 	}
 	if g := ix.hyphenGroups("dis-le", spellings{}); len(g) != 2 || len(g[1]) != 1 || ix.words[g[1][0]].key != "le|pronoun" {
 		t.Errorf("dis-le: groups %v, want le|pronoun alone in the second", g)

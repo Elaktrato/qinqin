@@ -72,8 +72,9 @@ func TestFrenchTexts(t *testing.T) {
 // the adjective est (eastern) or the noun été (summer) written alike (preferLemmas), and a form of a standard word
 // and of another spelling of it under the standard word (standardFirst: connais is connaître's, not connaitre's); une is the article's, monde the noun's, minutes
 // minute's (a noun before a verb), parents the noun's, the infinitive dire the verb's
-// (verbHeadwordFirst), saurais savoir's, not the rare saurer's (rareLemmas), and laisse before -moi the verb's
-// (verbFirst).
+// (verbHeadwordFirst), saurais savoir's, not the rare saurer's (rareLemmas), laisse before -moi the verb's
+// (verbFirst), suis before -moi the imperative's (suivre, not être), and garde of garde-à-vous the noun's: the
+// pronoun is not right after it.
 func TestFrenchLinks(t *testing.T) {
 	rr, err := loadRules("rules.json")
 	if err != nil {
@@ -109,6 +110,10 @@ func TestFrenchLinks(t *testing.T) {
 	add("laisser", "verb", "", "")
 	add("laisse", "noun", "", "")
 	add("moi", "pronoun", "", "")
+	add("suivre", "verb", "", "")
+	add("garde", "noun", "", "")
+	add("garder", "verb", "", "")
+	add("vous", "pronoun", "", "")
 	forms := &formIndex{byKey: map[string][]formRow{
 		"a":       {{form: "a", lemma: "avoir", pos: "verb"}},
 		"est":     {{form: "est", lemma: "être", pos: "verb"}},
@@ -117,6 +122,8 @@ func TestFrenchLinks(t *testing.T) {
 		"une":     {{form: "une", lemma: "un", pos: "article"}},
 		"saurais": {{form: "saurais", lemma: "savoir", pos: "verb"}, {form: "saurais", lemma: "saurer", pos: "verb"}},
 		"laisse":  {{form: "laisse", lemma: "laisser", pos: "verb"}},
+		"suis":    {{form: "suis", lemma: "être", pos: "verb", tags: "VERB,pres,1per,sing"}, {form: "suis", lemma: "suivre", pos: "verb", tags: "VERB,impr,2per,sing"}},
+		"garde":   {{form: "garde", lemma: "garder", pos: "verb", tags: "VERB,impr,2per,sing"}},
 		"minutes": {{form: "minutes", lemma: "minute", pos: "noun"}, {form: "minutes", lemma: "minuter", pos: "verb"}},
 		"parents": {{form: "parents", lemma: "parent", pos: "noun"}, {form: "parents", lemma: "parent", pos: "adjective"}},
 	}}
@@ -131,6 +138,9 @@ func TestFrenchLinks(t *testing.T) {
 		"Il dire.":        {"il|pronoun", "dire|verb"},
 		"Tu saurais.":     {"tu|pronoun", "savoir|verb"},
 		"Laisse-moi.":     {"laisser|verb", "moi|pronoun"},
+		"Suis-moi.":       {"suivre|verb", "moi|pronoun"},
+		"Je suis.":        {"", "être|verb"},
+		"Garde-à-vous.":   {"garde|noun"},
 	} {
 		toks := joinPieces(splitWords(text, frenchLang), frenchLang, words)
 		for i, w := range want {

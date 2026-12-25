@@ -87,6 +87,7 @@ func joinPieces(toks []wordToken, l *filedLang, words *wordIndex) []wordToken {
 			pt := wordToken{text: p, key: lemmaforms.Key(l.code, p), capital: unicode.IsUpper(r), letters: t.letters}
 			if n == 0 {
 				pt.initial, pt.start, pt.pause, pt.verbFirst = t.initial, t.start, t.pause, verbPronoun
+				pt.imperative = verbPronoun && objectPronouns[strings.ToLower(pieces[1])]
 			} else {
 				pt.pronounPiece = verbPronoun && hyphenPronouns[strings.ToLower(p)]
 			}
@@ -141,6 +142,13 @@ var hyphenPronouns = map[string]bool{
 	"je": true, "tu": true, "il": true, "elle": true, "on": true, "nous": true, "vous": true, "ils": true, "elles": true,
 	"le": true, "la": true, "les": true, "lui": true, "leur": true, "moi": true, "toi": true, "y": true, "en": true,
 	"ce": true, "te": true, "t'": true, "m'": true,
+}
+
+// objectPronouns are the hyphenPronouns that follow only an imperative (suis-moi,
+// dis-le, va-t'en; not avez-vous, est-ce, a-t-il).
+var objectPronouns = map[string]bool{
+	"moi": true, "toi": true, "le": true, "la": true, "les": true, "lui": true, "leur": true, "y": true, "en": true,
+	"m'": true, "t'": true,
 }
 
 // loadJoinedForms reads the keys of the forms written with a hyphen or an
