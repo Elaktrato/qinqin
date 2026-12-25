@@ -1,0 +1,2785 @@
+{
+ "version": 1,
+ "language": "ru",
+ "mark": "Разговорник",
+ "translations": [
+  "en",
+  "de"
+ ],
+ "situations": [
+  {
+   "id": "essentials",
+   "tip": {
+    "en": "Здравствуйте is the safe greeting for anyone you don't know; Привет is for friends. Извините both gets attention and apologises. Address strangers with вы.",
+    "de": "Здравствуйте ist die sichere Begrüßung für alle, die man nicht kennt; Привет sagt man unter Freunden. Mit Извините spricht man jemanden an und entschuldigt sich. Fremde siezt man mit вы."
+   },
+   "phrases": [
+    {
+     "text": "Здравствуйте!",
+     "reading": "Здра́вствуйте!",
+     "translation": {
+      "en": "Hello!",
+      "de": "Guten Tag!"
+     },
+     "note": {
+      "en": "Polite, for strangers; friends say Приве́т.",
+      "de": "Höflich, für Fremde; unter Freunden sagt man Приве́т."
+     }
+    },
+    {
+     "text": "Извините.",
+     "reading": "Извини́те.",
+     "translation": {
+      "en": "Excuse me. / Sorry.",
+      "de": "Entschuldigung."
+     },
+     "note": {
+      "en": "To get someone's attention and to apologise.",
+      "de": "Um jemanden anzusprechen und um sich zu entschuldigen."
+     }
+    },
+    {
+     "text": "Пожалуйста.",
+     "reading": "Пожа́луйста.",
+     "translation": {
+      "en": "Please.",
+      "de": "Bitte."
+     },
+     "note": {
+      "en": "Also means 'you're welcome' and 'here you are'.",
+      "de": "Heißt auch „gern geschehen“ und „bitte schön“."
+     }
+    },
+    {
+     "text": "Спасибо!",
+     "reading": "Спаси́бо!",
+     "translation": {
+      "en": "Thank you!",
+      "de": "Danke!"
+     }
+    },
+    {
+     "text": "Большое спасибо!",
+     "reading": "Большо́е спаси́бо!",
+     "translation": {
+      "en": "Thank you very much!",
+      "de": "Vielen Dank!"
+     }
+    },
+    {
+     "text": "Да, пожалуйста.",
+     "reading": "Да, пожа́луйста.",
+     "translation": {
+      "en": "Yes, please.",
+      "de": "Ja, bitte."
+     }
+    },
+    {
+     "text": "Нет, спасибо.",
+     "reading": "Нет, спаси́бо.",
+     "translation": {
+      "en": "No, thank you.",
+      "de": "Nein, danke."
+     }
+    },
+    {
+     "text": "Я не понимаю.",
+     "reading": "Я не понима́ю.",
+     "translation": {
+      "en": "I don't understand.",
+      "de": "Ich verstehe nicht."
+     }
+    },
+    {
+     "text": "Говорите, пожалуйста, медленнее.",
+     "reading": "Говори́те, пожа́луйста, ме́дленнее.",
+     "translation": {
+      "en": "Please speak more slowly.",
+      "de": "Sprechen Sie bitte langsamer."
+     }
+    },
+    {
+     "text": "Повторите, пожалуйста.",
+     "reading": "Повтори́те, пожа́луйста.",
+     "translation": {
+      "en": "Could you repeat that, please?",
+      "de": "Wiederholen Sie das bitte."
+     }
+    },
+    {
+     "text": "Вы говорите по-английски?",
+     "reading": "Вы говори́те по-англи́йски?",
+     "translation": {
+      "en": "Do you speak English?",
+      "de": "Sprechen Sie Englisch?"
+     }
+    },
+    {
+     "text": "Я немного говорю по-русски.",
+     "reading": "Я немно́го говорю́ по-ру́сски.",
+     "translation": {
+      "en": "I speak a little Russian.",
+      "de": "Ich spreche ein bisschen Russisch."
+     }
+    },
+    {
+     "text": "Как это по-русски?",
+     "reading": "Как э́то по-ру́сски?",
+     "translation": {
+      "en": "How do you say this in Russian?",
+      "de": "Wie heißt das auf Russisch?"
+     },
+     "note": {
+      "en": "Point at the thing you mean.",
+      "de": "Zeigen Sie dabei auf das, was Sie meinen."
+     }
+    },
+    {
+     "text": "Напишите, пожалуйста.",
+     "reading": "Напиши́те, пожа́луйста.",
+     "translation": {
+      "en": "Could you write it down, please?",
+      "de": "Schreiben Sie es bitte auf."
+     }
+    },
+    {
+     "text": "Где здесь туалет?",
+     "reading": "Где здесь туале́т?",
+     "translation": {
+      "en": "Where is the toilet?",
+      "de": "Wo ist hier die Toilette?"
+     }
+    },
+    {
+     "text": "Можно?",
+     "reading": "Мо́жно?",
+     "translation": {
+      "en": "May I?",
+      "de": "Darf ich?"
+     },
+     "note": {
+      "en": "Before you take a free seat, open a window or go through.",
+      "de": "Bevor man sich auf einen freien Platz setzt, ein Fenster öffnet oder vorbeigeht."
+     }
+    },
+    {
+     "text": "До свидания!",
+     "reading": "До свида́ния!",
+     "translation": {
+      "en": "Goodbye!",
+      "de": "Auf Wiedersehen!"
+     }
+    },
+    {
+     "text": "Не за что.",
+     "reading": "Не́ за что.",
+     "translation": {
+      "en": "You're welcome.",
+      "de": "Keine Ursache."
+     },
+     "hear": true
+    },
+    {
+     "text": "Ничего страшного.",
+     "reading": "Ничего́ стра́шного.",
+     "translation": {
+      "en": "No problem. / That's all right.",
+      "de": "Macht nichts."
+     },
+     "hear": true
+    },
+    {
+     "text": "Вам помочь?",
+     "reading": "Вам помо́чь?",
+     "translation": {
+      "en": "Can I help you?",
+      "de": "Kann ich Ihnen helfen?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Одну минуточку.",
+     "reading": "Одну́ мину́точку.",
+     "translation": {
+      "en": "Just a moment.",
+      "de": "Einen Moment, bitte."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "transport",
+   "tip": {
+    "en": "In Russia and several neighbouring countries, long-distance train tickets are issued in the passenger's name: have your passport ready when you buy the ticket and when you board.",
+    "de": "In Russland und mehreren Nachbarländern werden Fernzugtickets auf den Namen des Fahrgasts ausgestellt: Halten Sie beim Kauf und beim Einsteigen Ihren Pass bereit."
+   },
+   "phrases": [
+    {
+     "text": "Один билет до Москвы, пожалуйста.",
+     "reading": "Оди́н биле́т до Москвы́, пожа́луйста.",
+     "translation": {
+      "en": "One ticket to Moscow, please.",
+      "de": "Eine Fahrkarte nach Moskau, bitte."
+     }
+    },
+    {
+     "text": "Два билета до Казани, туда и обратно.",
+     "reading": "Два биле́та до Каза́ни, туда́ и обра́тно.",
+     "translation": {
+      "en": "Two return tickets to Kazan.",
+      "de": "Zwei Fahrkarten nach Kasan, hin und zurück."
+     }
+    },
+    {
+     "text": "Сколько стоит билет?",
+     "reading": "Ско́лько сто́ит биле́т?",
+     "translation": {
+      "en": "How much is a ticket?",
+      "de": "Was kostet eine Fahrkarte?"
+     }
+    },
+    {
+     "text": "Во сколько отправляется поезд?",
+     "reading": "Во ско́лько отправля́ется по́езд?",
+     "translation": {
+      "en": "What time does the train leave?",
+      "de": "Wann fährt der Zug ab?"
+     }
+    },
+    {
+     "text": "С какого пути отправляется поезд?",
+     "reading": "С како́го пути́ отправля́ется по́езд?",
+     "translation": {
+      "en": "Which track does the train leave from?",
+      "de": "Von welchem Gleis fährt der Zug ab?"
+     }
+    },
+    {
+     "text": "Этот поезд идёт до Москвы?",
+     "reading": "Э́тот по́езд идёт до Москвы́?",
+     "translation": {
+      "en": "Does this train go to Moscow?",
+      "de": "Fährt dieser Zug nach Moskau?"
+     }
+    },
+    {
+     "text": "Когда следующий поезд?",
+     "reading": "Когда́ сле́дующий по́езд?",
+     "translation": {
+      "en": "When is the next train?",
+      "de": "Wann fährt der nächste Zug?"
+     }
+    },
+    {
+     "text": "Где ближайшая станция метро?",
+     "reading": "Где ближа́йшая ста́нция метро́?",
+     "translation": {
+      "en": "Where is the nearest metro station?",
+      "de": "Wo ist die nächste U-Bahn-Station?"
+     }
+    },
+    {
+     "text": "Один билет на метро, пожалуйста.",
+     "reading": "Оди́н биле́т на метро́, пожа́луйста.",
+     "translation": {
+      "en": "One metro ticket, please.",
+      "de": "Eine Fahrkarte für die U-Bahn, bitte."
+     }
+    },
+    {
+     "text": "Этот автобус идёт в центр?",
+     "reading": "Э́тот авто́бус идёт в центр?",
+     "translation": {
+      "en": "Does this bus go to the centre?",
+      "de": "Fährt dieser Bus ins Zentrum?"
+     }
+    },
+    {
+     "text": "Какой автобус идёт в аэропорт?",
+     "reading": "Како́й авто́бус идёт в аэропо́рт?",
+     "translation": {
+      "en": "Which bus goes to the airport?",
+      "de": "Welcher Bus fährt zum Flughafen?"
+     }
+    },
+    {
+     "text": "Где остановка автобуса?",
+     "reading": "Где остано́вка авто́буса?",
+     "translation": {
+      "en": "Where is the bus stop?",
+      "de": "Wo ist die Bushaltestelle?"
+     }
+    },
+    {
+     "text": "Скажите, пожалуйста, когда мне выходить.",
+     "reading": "Скажи́те, пожа́луйста, когда́ мне выходи́ть.",
+     "translation": {
+      "en": "Please tell me when to get off.",
+      "de": "Sagen Sie mir bitte, wann ich aussteigen muss."
+     }
+    },
+    {
+     "text": "Вы выходите на следующей?",
+     "reading": "Вы выхо́дите на сле́дующей?",
+     "translation": {
+      "en": "Are you getting off at the next stop?",
+      "de": "Steigen Sie an der nächsten aus?"
+     },
+     "note": {
+      "en": "Asked in a crowded bus or metro to get to the door.",
+      "de": "So fragt man in vollen Bussen oder in der U-Bahn, um zur Tür zu kommen."
+     }
+    },
+    {
+     "text": "Где здесь стоянка такси?",
+     "reading": "Где здесь стоя́нка такси́?",
+     "translation": {
+      "en": "Where is the taxi rank?",
+      "de": "Wo ist hier ein Taxistand?"
+     }
+    },
+    {
+     "text": "Отвезите меня, пожалуйста, по этому адресу.",
+     "reading": "Отвези́те меня́, пожа́луйста, по э́тому а́дресу.",
+     "translation": {
+      "en": "Please take me to this address.",
+      "de": "Bringen Sie mich bitte zu dieser Adresse."
+     }
+    },
+    {
+     "text": "Сколько стоит доехать до аэропорта?",
+     "reading": "Ско́лько сто́ит дое́хать до аэропо́рта?",
+     "translation": {
+      "en": "How much is it to the airport?",
+      "de": "Was kostet die Fahrt zum Flughafen?"
+     }
+    },
+    {
+     "text": "Остановите здесь, пожалуйста.",
+     "reading": "Останови́те здесь, пожа́луйста.",
+     "translation": {
+      "en": "Stop here, please.",
+      "de": "Halten Sie bitte hier."
+     }
+    },
+    {
+     "text": "Где регистрация на рейс в Стамбул?",
+     "reading": "Где регистра́ция на рейс в Стамбу́л?",
+     "translation": {
+      "en": "Where is the check-in for the flight to Istanbul?",
+      "de": "Wo ist der Check-in für den Flug nach Istanbul?"
+     }
+    },
+    {
+     "text": "Ваш билет, пожалуйста.",
+     "reading": "Ваш биле́т, пожа́луйста.",
+     "translation": {
+      "en": "Your ticket, please.",
+      "de": "Ihre Fahrkarte, bitte."
+     },
+     "hear": true
+    },
+    {
+     "text": "Ваш вагон седьмой, место двадцать.",
+     "reading": "Ваш ваго́н седьмо́й, ме́сто два́дцать.",
+     "translation": {
+      "en": "Your carriage is number seven, seat twenty.",
+      "de": "Ihr Wagen ist der siebte, Platz zwanzig."
+     },
+     "hear": true
+    },
+    {
+     "text": "Поезд отправляется с пятого пути.",
+     "reading": "По́езд отправля́ется с пя́того пути́.",
+     "translation": {
+      "en": "The train leaves from track five.",
+      "de": "Der Zug fährt von Gleis fünf ab."
+     },
+     "hear": true
+    },
+    {
+     "text": "Осторожно, двери закрываются.",
+     "reading": "Осторо́жно, две́ри закрыва́ются.",
+     "translation": {
+      "en": "Mind the doors, the doors are closing.",
+      "de": "Vorsicht, die Türen schließen."
+     },
+     "note": {
+      "en": "The announcement before a metro train leaves.",
+      "de": "Die Durchsage, bevor eine U-Bahn abfährt."
+     },
+     "hear": true
+    },
+    {
+     "text": "Следующая остановка — конечная.",
+     "reading": "Сле́дующая остано́вка — коне́чная.",
+     "translation": {
+      "en": "The next stop is the last stop.",
+      "de": "Die nächste Haltestelle ist Endstation."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "directions",
+   "tip": {
+    "en": "Пройти means getting there on foot, доехать by transport. Locals often give distances in minutes: пять минут пешком (five minutes on foot).",
+    "de": "Пройти heißt zu Fuß hinkommen, доехать mit einem Verkehrsmittel. Entfernungen nennt man oft in Minuten: пять минут пешком (fünf Minuten zu Fuß)."
+   },
+   "phrases": [
+    {
+     "text": "Извините, вы не подскажете, где метро?",
+     "reading": "Извини́те, вы не подска́жете, где метро́?",
+     "translation": {
+      "en": "Excuse me, could you tell me where the metro is?",
+      "de": "Entschuldigung, können Sie mir sagen, wo die U-Bahn ist?"
+     },
+     "note": {
+      "en": "Вы не подска́жете… is the usual polite way to ask a stranger.",
+      "de": "Вы не подска́жете… ist die übliche höfliche Frage an Fremde."
+     }
+    },
+    {
+     "text": "Как пройти к вокзалу?",
+     "reading": "Как пройти́ к вокза́лу?",
+     "translation": {
+      "en": "How do I get to the station (on foot)?",
+      "de": "Wie komme ich zum Bahnhof (zu Fuß)?"
+     }
+    },
+    {
+     "text": "Как доехать до центра?",
+     "reading": "Как дое́хать до це́нтра?",
+     "translation": {
+      "en": "How do I get to the centre (by transport)?",
+      "de": "Wie komme ich ins Zentrum (mit Bus oder Bahn)?"
+     }
+    },
+    {
+     "text": "Это далеко?",
+     "reading": "Э́то далеко́?",
+     "translation": {
+      "en": "Is it far?",
+      "de": "Ist es weit?"
+     }
+    },
+    {
+     "text": "Можно дойти пешком?",
+     "reading": "Мо́жно дойти́ пешко́м?",
+     "translation": {
+      "en": "Can I walk there?",
+      "de": "Kann man zu Fuß hingehen?"
+     }
+    },
+    {
+     "text": "Сколько туда идти?",
+     "reading": "Ско́лько туда́ идти́?",
+     "translation": {
+      "en": "How long does it take to walk there?",
+      "de": "Wie lange geht man dorthin?"
+     }
+    },
+    {
+     "text": "Покажите, пожалуйста, на карте.",
+     "reading": "Покажи́те, пожа́луйста, на ка́рте.",
+     "translation": {
+      "en": "Please show me on the map.",
+      "de": "Zeigen Sie es mir bitte auf der Karte."
+     }
+    },
+    {
+     "text": "Мне нужно вот сюда.",
+     "reading": "Мне ну́жно вот сюда́.",
+     "translation": {
+      "en": "I need to get here.",
+      "de": "Ich muss hierhin."
+     },
+     "note": {
+      "en": "Point at the address or the map.",
+      "de": "Zeigen Sie dabei auf die Adresse oder die Karte."
+     }
+    },
+    {
+     "text": "Где мы сейчас?",
+     "reading": "Где мы сейча́с?",
+     "translation": {
+      "en": "Where are we now?",
+      "de": "Wo sind wir jetzt?"
+     }
+    },
+    {
+     "text": "Я заблудился.",
+     "reading": "Я заблуди́лся.",
+     "translation": {
+      "en": "I'm lost.",
+      "de": "Ich habe mich verlaufen."
+     },
+     "note": {
+      "en": "A woman says: Я заблуди́лась.",
+      "de": "Eine Frau sagt: Я заблуди́лась."
+     }
+    },
+    {
+     "text": "Налево или направо?",
+     "reading": "Нале́во и́ли напра́во?",
+     "translation": {
+      "en": "Left or right?",
+      "de": "Links oder rechts?"
+     }
+    },
+    {
+     "text": "Это в ту сторону?",
+     "reading": "Э́то в ту сто́рону?",
+     "translation": {
+      "en": "Is it that way?",
+      "de": "Geht es da lang?"
+     }
+    },
+    {
+     "text": "Где здесь банкомат?",
+     "reading": "Где здесь банкома́т?",
+     "translation": {
+      "en": "Where is there an ATM around here?",
+      "de": "Wo gibt es hier einen Geldautomaten?"
+     }
+    },
+    {
+     "text": "Где здесь ближайший магазин?",
+     "reading": "Где здесь ближа́йший магази́н?",
+     "translation": {
+      "en": "Where is the nearest shop?",
+      "de": "Wo ist hier das nächste Geschäft?"
+     }
+    },
+    {
+     "text": "Идите прямо.",
+     "reading": "Иди́те пря́мо.",
+     "translation": {
+      "en": "Go straight on.",
+      "de": "Gehen Sie geradeaus."
+     },
+     "hear": true
+    },
+    {
+     "text": "Поверните налево.",
+     "reading": "Поверни́те нале́во.",
+     "translation": {
+      "en": "Turn left.",
+      "de": "Biegen Sie links ab."
+     },
+     "hear": true
+    },
+    {
+     "text": "Поверните направо на перекрёстке.",
+     "reading": "Поверни́те напра́во на перекрёстке.",
+     "translation": {
+      "en": "Turn right at the crossroads.",
+      "de": "Biegen Sie an der Kreuzung rechts ab."
+     },
+     "hear": true
+    },
+    {
+     "text": "Это рядом, пять минут пешком.",
+     "reading": "Э́то ря́дом, пять мину́т пешко́м.",
+     "translation": {
+      "en": "It's close, five minutes on foot.",
+      "de": "Das ist ganz nah, fünf Minuten zu Fuß."
+     },
+     "hear": true
+    },
+    {
+     "text": "Это далеко, поезжайте на метро.",
+     "reading": "Э́то далеко́, поезжа́йте на метро́.",
+     "translation": {
+      "en": "It's far, take the metro.",
+      "de": "Das ist weit, fahren Sie mit der U-Bahn."
+     },
+     "hear": true
+    },
+    {
+     "text": "Извините, я не местный.",
+     "reading": "Извини́те, я не ме́стный.",
+     "translation": {
+      "en": "Sorry, I'm not from here.",
+      "de": "Tut mir leid, ich bin nicht von hier."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "hotel",
+   "tip": {
+    "en": "Hotels usually ask for your passport at check-in to register your stay; this is normal. Check-out time is called расчётный час.",
+    "de": "Hotels verlangen beim Einchecken meist den Pass, um den Aufenthalt zu registrieren; das ist normal. Die Auscheckzeit heißt расчётный час."
+   },
+   "phrases": [
+    {
+     "text": "Здравствуйте, у меня бронь на имя Мюллер.",
+     "reading": "Здра́вствуйте, у меня́ бронь на и́мя Мю́ллер.",
+     "translation": {
+      "en": "Hello, I have a booking under the name Müller.",
+      "de": "Guten Tag, ich habe eine Reservierung auf den Namen Müller."
+     }
+    },
+    {
+     "text": "У вас есть свободные номера?",
+     "reading": "У вас есть свобо́дные номера́?",
+     "translation": {
+      "en": "Do you have any free rooms?",
+      "de": "Haben Sie freie Zimmer?"
+     }
+    },
+    {
+     "text": "Мне нужен номер на две ночи.",
+     "reading": "Мне ну́жен но́мер на две но́чи.",
+     "translation": {
+      "en": "I need a room for two nights.",
+      "de": "Ich brauche ein Zimmer für zwei Nächte."
+     }
+    },
+    {
+     "text": "Сколько стоит номер за сутки?",
+     "reading": "Ско́лько сто́ит но́мер за су́тки?",
+     "translation": {
+      "en": "How much is a room per night?",
+      "de": "Was kostet ein Zimmer pro Nacht?"
+     }
+    },
+    {
+     "text": "Завтрак включён?",
+     "reading": "За́втрак включён?",
+     "translation": {
+      "en": "Is breakfast included?",
+      "de": "Ist das Frühstück inbegriffen?"
+     }
+    },
+    {
+     "text": "Во сколько завтрак?",
+     "reading": "Во ско́лько за́втрак?",
+     "translation": {
+      "en": "What time is breakfast?",
+      "de": "Wann gibt es Frühstück?"
+     }
+    },
+    {
+     "text": "Какой пароль от вайфая?",
+     "reading": "Како́й паро́ль от вайфа́я?",
+     "translation": {
+      "en": "What's the Wi-Fi password?",
+      "de": "Wie ist das WLAN-Passwort?"
+     }
+    },
+    {
+     "text": "Можно ключ от номера двадцать пять?",
+     "reading": "Мо́жно ключ от но́мера два́дцать пять?",
+     "translation": {
+      "en": "Could I have the key to room twenty-five?",
+      "de": "Kann ich den Schlüssel für Zimmer fünfundzwanzig haben?"
+     }
+    },
+    {
+     "text": "В номере не работает кондиционер.",
+     "reading": "В но́мере не рабо́тает кондиционе́р.",
+     "translation": {
+      "en": "The air conditioning in the room doesn't work.",
+      "de": "Im Zimmer funktioniert die Klimaanlage nicht."
+     }
+    },
+    {
+     "text": "У меня в номере нет горячей воды.",
+     "reading": "У меня́ в но́мере нет горя́чей воды́.",
+     "translation": {
+      "en": "There's no hot water in my room.",
+      "de": "In meinem Zimmer gibt es kein warmes Wasser."
+     }
+    },
+    {
+     "text": "Можно, пожалуйста, ещё одно полотенце?",
+     "reading": "Мо́жно, пожа́луйста, ещё одно́ полоте́нце?",
+     "translation": {
+      "en": "Could I have another towel, please?",
+      "de": "Könnte ich bitte noch ein Handtuch haben?"
+     }
+    },
+    {
+     "text": "Здесь есть лифт?",
+     "reading": "Здесь есть лифт?",
+     "translation": {
+      "en": "Is there a lift?",
+      "de": "Gibt es hier einen Aufzug?"
+     }
+    },
+    {
+     "text": "Во сколько нужно освободить номер?",
+     "reading": "Во ско́лько ну́жно освободи́ть но́мер?",
+     "translation": {
+      "en": "What time is check-out?",
+      "de": "Bis wann muss ich das Zimmer räumen?"
+     }
+    },
+    {
+     "text": "Можно выехать попозже?",
+     "reading": "Мо́жно вы́ехать попо́зже?",
+     "translation": {
+      "en": "Could I check out a bit later?",
+      "de": "Kann ich etwas später auschecken?"
+     }
+    },
+    {
+     "text": "Можно оставить багаж до вечера?",
+     "reading": "Мо́жно оста́вить бага́ж до ве́чера?",
+     "translation": {
+      "en": "Can I leave my luggage here until the evening?",
+      "de": "Kann ich mein Gepäck bis zum Abend hierlassen?"
+     }
+    },
+    {
+     "text": "Я уезжаю, вот ключ.",
+     "reading": "Я уезжа́ю, вот ключ.",
+     "translation": {
+      "en": "I'm checking out, here's the key.",
+      "de": "Ich reise ab, hier ist der Schlüssel."
+     }
+    },
+    {
+     "text": "Ваш паспорт, пожалуйста, для регистрации.",
+     "reading": "Ваш па́спорт, пожа́луйста, для регистра́ции.",
+     "translation": {
+      "en": "Your passport, please, for the registration.",
+      "de": "Ihren Pass bitte, für die Registrierung."
+     },
+     "hear": true
+    },
+    {
+     "text": "Заполните, пожалуйста, анкету.",
+     "reading": "Запо́лните, пожа́луйста, анке́ту.",
+     "translation": {
+      "en": "Please fill in this form.",
+      "de": "Füllen Sie bitte dieses Formular aus."
+     },
+     "hear": true
+    },
+    {
+     "text": "Ваш номер на третьем этаже. Вот ключ.",
+     "reading": "Ваш но́мер на тре́тьем этаже́. Вот ключ.",
+     "translation": {
+      "en": "Your room is on the second floor. Here is the key.",
+      "de": "Ihr Zimmer ist im zweiten Stock. Hier ist der Schlüssel."
+     },
+     "note": {
+      "en": "Floors are counted from the ground floor as the first: третий этаж is the British second floor, the American third.",
+      "de": "Gezählt wird ab dem Erdgeschoss als erstem Stock: третий этаж ist bei uns der zweite Stock."
+     },
+     "hear": true
+    },
+    {
+     "text": "Завтрак с семи до десяти.",
+     "reading": "За́втрак с семи́ до десяти́.",
+     "translation": {
+      "en": "Breakfast is from seven to ten.",
+      "de": "Frühstück gibt es von sieben bis zehn."
+     },
+     "hear": true
+    },
+    {
+     "text": "Расчётный час — в двенадцать.",
+     "reading": "Расчётный час — в двена́дцать.",
+     "translation": {
+      "en": "Check-out is at twelve.",
+      "de": "Auschecken bis zwölf Uhr."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "eating",
+   "tip": {
+    "en": "Tipping is not compulsory; around 10% is usual in restaurants with table service. To call the waiter, say Извините!",
+    "de": "Trinkgeld ist keine Pflicht; in Restaurants mit Bedienung sind etwa 10 % üblich. Die Bedienung ruft man mit Извините!"
+   },
+   "phrases": [
+    {
+     "text": "Столик на двоих, пожалуйста.",
+     "reading": "Сто́лик на двои́х, пожа́луйста.",
+     "translation": {
+      "en": "A table for two, please.",
+      "de": "Einen Tisch für zwei, bitte."
+     }
+    },
+    {
+     "text": "Здесь свободно?",
+     "reading": "Здесь свобо́дно?",
+     "translation": {
+      "en": "Is this seat free?",
+      "de": "Ist hier frei?"
+     }
+    },
+    {
+     "text": "Можно меню, пожалуйста?",
+     "reading": "Мо́жно меню́, пожа́луйста?",
+     "translation": {
+      "en": "May I have the menu, please?",
+      "de": "Kann ich bitte die Speisekarte haben?"
+     }
+    },
+    {
+     "text": "Что вы посоветуете?",
+     "reading": "Что вы посове́туете?",
+     "translation": {
+      "en": "What would you recommend?",
+      "de": "Was empfehlen Sie?"
+     }
+    },
+    {
+     "text": "Мы хотим заказать.",
+     "reading": "Мы хоти́м заказа́ть.",
+     "translation": {
+      "en": "We'd like to order.",
+      "de": "Wir möchten bestellen."
+     }
+    },
+    {
+     "text": "Мне, пожалуйста, вот это.",
+     "reading": "Мне, пожа́луйста, вот э́то.",
+     "translation": {
+      "en": "This one for me, please.",
+      "de": "Für mich bitte das hier."
+     },
+     "note": {
+      "en": "Point at the dish on the menu.",
+      "de": "Zeigen Sie dabei auf das Gericht in der Karte."
+     }
+    },
+    {
+     "text": "Я буду борщ и пельмени.",
+     "reading": "Я бу́ду борщ и пельме́ни.",
+     "translation": {
+      "en": "I'll have borscht and pelmeni.",
+      "de": "Ich nehme Borschtsch und Pelmeni."
+     }
+    },
+    {
+     "text": "Бутылку воды без газа, пожалуйста.",
+     "reading": "Буты́лку воды́ без га́за, пожа́луйста.",
+     "translation": {
+      "en": "A bottle of still water, please.",
+      "de": "Eine Flasche stilles Wasser, bitte."
+     }
+    },
+    {
+     "text": "Мне чай с лимоном, пожалуйста.",
+     "reading": "Мне чай с лимо́ном, пожа́луйста.",
+     "translation": {
+      "en": "Tea with lemon for me, please.",
+      "de": "Für mich einen Tee mit Zitrone, bitte."
+     }
+    },
+    {
+     "text": "Чашку кофе, пожалуйста.",
+     "reading": "Ча́шку ко́фе, пожа́луйста.",
+     "translation": {
+      "en": "A cup of coffee, please.",
+      "de": "Eine Tasse Kaffee, bitte."
+     }
+    },
+    {
+     "text": "Это острое?",
+     "reading": "Э́то о́строе?",
+     "translation": {
+      "en": "Is it spicy?",
+      "de": "Ist das scharf?"
+     }
+    },
+    {
+     "text": "Можно ещё чаю?",
+     "reading": "Мо́жно ещё ча́ю?",
+     "translation": {
+      "en": "Could I have some more tea?",
+      "de": "Könnte ich noch Tee haben?"
+     }
+    },
+    {
+     "text": "Можно с собой?",
+     "reading": "Мо́жно с собо́й?",
+     "translation": {
+      "en": "Can I take it away?",
+      "de": "Kann ich das mitnehmen?"
+     }
+    },
+    {
+     "text": "Счёт, пожалуйста.",
+     "reading": "Счёт, пожа́луйста.",
+     "translation": {
+      "en": "The bill, please.",
+      "de": "Die Rechnung, bitte."
+     }
+    },
+    {
+     "text": "Можно картой?",
+     "reading": "Мо́жно ка́ртой?",
+     "translation": {
+      "en": "Can I pay by card?",
+      "de": "Kann ich mit Karte zahlen?"
+     }
+    },
+    {
+     "text": "Можно раздельный счёт?",
+     "reading": "Мо́жно разде́льный счёт?",
+     "translation": {
+      "en": "Could we pay separately?",
+      "de": "Können wir getrennt zahlen?"
+     }
+    },
+    {
+     "text": "Чаевые включены в счёт?",
+     "reading": "Чаевы́е включены́ в счёт?",
+     "translation": {
+      "en": "Is the tip included in the bill?",
+      "de": "Ist das Trinkgeld in der Rechnung enthalten?"
+     }
+    },
+    {
+     "text": "Сдачи не надо.",
+     "reading": "Сда́чи не на́до.",
+     "translation": {
+      "en": "Keep the change.",
+      "de": "Stimmt so."
+     }
+    },
+    {
+     "text": "Было очень вкусно, спасибо!",
+     "reading": "Бы́ло о́чень вку́сно, спаси́бо!",
+     "translation": {
+      "en": "It was delicious, thank you!",
+      "de": "Es war sehr lecker, danke!"
+     }
+    },
+    {
+     "text": "Вы готовы заказать?",
+     "reading": "Вы гото́вы заказа́ть?",
+     "translation": {
+      "en": "Are you ready to order?",
+      "de": "Möchten Sie bestellen?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Что будете пить?",
+     "reading": "Что бу́дете пить?",
+     "translation": {
+      "en": "What would you like to drink?",
+      "de": "Was möchten Sie trinken?"
+     },
+     "hear": true
+    },
+    {
+     "text": "К сожалению, этого сегодня нет.",
+     "reading": "К сожале́нию, э́того сего́дня нет.",
+     "translation": {
+      "en": "Sorry, we don't have that today.",
+      "de": "Das haben wir heute leider nicht."
+     },
+     "hear": true
+    },
+    {
+     "text": "Здесь или с собой?",
+     "reading": "Здесь и́ли с собо́й?",
+     "translation": {
+      "en": "For here or to take away?",
+      "de": "Zum Hieressen oder zum Mitnehmen?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Наличными или картой?",
+     "reading": "Нали́чными и́ли ка́ртой?",
+     "translation": {
+      "en": "Cash or card?",
+      "de": "Bar oder mit Karte?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Приятного аппетита!",
+     "reading": "Прия́тного аппети́та!",
+     "translation": {
+      "en": "Enjoy your meal!",
+      "de": "Guten Appetit!"
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "diet",
+   "tip": {
+    "en": "Show the phrase full screen to the waiter. With a serious allergy, also ask them to tell the kitchen: Предупредите, пожалуйста, повара.",
+    "de": "Zeigen Sie dem Kellner den Satz im Vollbild. Bei einer schweren Allergie bitten Sie zusätzlich darum, die Küche zu informieren: Предупредите, пожалуйста, повара."
+   },
+   "phrases": [
+    {
+     "text": "У меня аллергия на орехи.",
+     "reading": "У меня́ аллерги́я на оре́хи.",
+     "translation": {
+      "en": "I'm allergic to nuts.",
+      "de": "Ich bin allergisch gegen Nüsse."
+     }
+    },
+    {
+     "text": "У меня аллергия на морепродукты (креветки, крабы, мидии).",
+     "reading": "У меня́ аллерги́я на морепроду́кты (креве́тки, кра́бы, ми́дии).",
+     "translation": {
+      "en": "I'm allergic to shellfish and other seafood (shrimp, crab, mussels).",
+      "de": "Ich bin allergisch gegen Meeresfrüchte (Garnelen, Krebse, Muscheln)."
+     },
+     "note": {
+      "en": "Морепродукты covers shellfish, squid and the like, but not fish; for fish use the next phrase.",
+      "de": "Морепродукты sind Meeresfrüchte wie Garnelen oder Tintenfisch, aber kein Fisch; für Fisch den nächsten Satz nehmen."
+     }
+    },
+    {
+     "text": "У меня аллергия на рыбу.",
+     "reading": "У меня́ аллерги́я на ры́бу.",
+     "translation": {
+      "en": "I'm allergic to fish.",
+      "de": "Ich bin allergisch gegen Fisch."
+     }
+    },
+    {
+     "text": "У меня аллергия на глютен.",
+     "reading": "У меня́ аллерги́я на глюте́н.",
+     "translation": {
+      "en": "I'm allergic to gluten.",
+      "de": "Ich bin allergisch gegen Gluten."
+     }
+    },
+    {
+     "text": "У меня аллергия на молоко и молочные продукты.",
+     "reading": "У меня́ аллерги́я на молоко́ и моло́чные проду́кты.",
+     "translation": {
+      "en": "I'm allergic to milk and dairy products.",
+      "de": "Ich bin allergisch gegen Milch und Milchprodukte."
+     }
+    },
+    {
+     "text": "У меня аллергия на яйца.",
+     "reading": "У меня́ аллерги́я на я́йца.",
+     "translation": {
+      "en": "I'm allergic to eggs.",
+      "de": "Ich bin allergisch gegen Eier."
+     }
+    },
+    {
+     "text": "Это серьёзная аллергия, это опасно для жизни.",
+     "reading": "Э́то серьёзная аллерги́я, э́то опа́сно для жи́зни.",
+     "translation": {
+      "en": "It's a serious allergy; it's life-threatening.",
+      "de": "Das ist eine schwere Allergie, sie ist lebensgefährlich."
+     }
+    },
+    {
+     "text": "В этом блюде есть орехи?",
+     "reading": "В э́том блю́де есть оре́хи?",
+     "translation": {
+      "en": "Does this dish contain nuts?",
+      "de": "Sind in diesem Gericht Nüsse?"
+     }
+    },
+    {
+     "text": "В этом есть молоко или сливки?",
+     "reading": "В э́том есть молоко́ и́ли сли́вки?",
+     "translation": {
+      "en": "Is there milk or cream in this?",
+      "de": "Ist da Milch oder Sahne drin?"
+     }
+    },
+    {
+     "text": "Предупредите, пожалуйста, повара.",
+     "reading": "Предупреди́те, пожа́луйста, по́вара.",
+     "translation": {
+      "en": "Please let the chef know.",
+      "de": "Sagen Sie bitte dem Koch Bescheid."
+     }
+    },
+    {
+     "text": "Я вегетарианец.",
+     "reading": "Я вегетариа́нец.",
+     "translation": {
+      "en": "I'm a vegetarian (a man speaking).",
+      "de": "Ich bin Vegetarier."
+     }
+    },
+    {
+     "text": "Я вегетарианка.",
+     "reading": "Я вегетариа́нка.",
+     "translation": {
+      "en": "I'm a vegetarian (a woman speaking).",
+      "de": "Ich bin Vegetarierin."
+     }
+    },
+    {
+     "text": "Я не ем мясо, рыбу, яйца и молочные продукты.",
+     "reading": "Я не ем мя́со, ры́бу, я́йца и моло́чные проду́кты.",
+     "translation": {
+      "en": "I don't eat meat, fish, eggs or dairy products.",
+      "de": "Ich esse kein Fleisch, keinen Fisch, keine Eier und keine Milchprodukte."
+     },
+     "note": {
+      "en": "The clearest way to say you are vegan. Я вега́н (a woman: Я вега́нка) is understood in big cities, but this sentence leaves no doubt.",
+      "de": "So sagt man am deutlichsten, dass man vegan lebt. Я вега́н (Frauen: Я вега́нка) versteht man in Großstädten, dieser Satz ist aber eindeutig."
+     }
+    },
+    {
+     "text": "Я не ем мясо.",
+     "reading": "Я не ем мя́со.",
+     "translation": {
+      "en": "I don't eat meat.",
+      "de": "Ich esse kein Fleisch."
+     }
+    },
+    {
+     "text": "Я не ем свинину.",
+     "reading": "Я не ем свини́ну.",
+     "translation": {
+      "en": "I don't eat pork.",
+      "de": "Ich esse kein Schweinefleisch."
+     }
+    },
+    {
+     "text": "Я не ем рыбу.",
+     "reading": "Я не ем ры́бу.",
+     "translation": {
+      "en": "I don't eat fish.",
+      "de": "Ich esse keinen Fisch."
+     }
+    },
+    {
+     "text": "Есть что-нибудь вегетарианское?",
+     "reading": "Есть что́-нибудь вегетариа́нское?",
+     "translation": {
+      "en": "Is there anything vegetarian?",
+      "de": "Gibt es etwas Vegetarisches?"
+     }
+    },
+    {
+     "text": "Это блюдо без мяса?",
+     "reading": "Э́то блю́до без мя́са?",
+     "translation": {
+      "en": "Is this dish meat-free?",
+      "de": "Ist dieses Gericht ohne Fleisch?"
+     }
+    },
+    {
+     "text": "Суп на мясном бульоне?",
+     "reading": "Суп на мясно́м бульо́не?",
+     "translation": {
+      "en": "Is the soup made with meat stock?",
+      "de": "Ist die Suppe mit Fleischbrühe gekocht?"
+     },
+     "note": {
+      "en": "Many soups, even vegetable ones, are cooked with meat stock.",
+      "de": "Viele Suppen, auch Gemüsesuppen, werden mit Fleischbrühe gekocht."
+     }
+    },
+    {
+     "text": "Можно это без сыра?",
+     "reading": "Мо́жно э́то без сы́ра?",
+     "translation": {
+      "en": "Could I have this without cheese?",
+      "de": "Kann ich das ohne Käse bekommen?"
+     }
+    },
+    {
+     "text": "Я уточню у повара.",
+     "reading": "Я уточню́ у по́вара.",
+     "translation": {
+      "en": "I'll check with the chef.",
+      "de": "Ich frage in der Küche nach."
+     },
+     "hear": true
+    },
+    {
+     "text": "В соусе есть молоко.",
+     "reading": "В соу́се есть молоко́.",
+     "translation": {
+      "en": "There is milk in the sauce.",
+      "de": "In der Soße ist Milch."
+     },
+     "hear": true
+    },
+    {
+     "text": "Можем приготовить без сыра.",
+     "reading": "Мо́жем пригото́вить без сы́ра.",
+     "translation": {
+      "en": "We can make it without cheese.",
+      "de": "Wir können es ohne Käse zubereiten."
+     },
+     "hear": true
+    },
+    {
+     "text": "Это блюдо вегетарианское.",
+     "reading": "Э́то блю́до вегетариа́нское.",
+     "translation": {
+      "en": "This dish is vegetarian.",
+      "de": "Dieses Gericht ist vegetarisch."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "shopping",
+   "tip": {
+    "en": "Prices in shops are fixed; a little bargaining is fine only at markets. In Russia many cards issued abroad do not work at present: check before you travel and carry enough cash.",
+    "de": "In Geschäften gelten feste Preise; ein wenig handeln kann man nur auf dem Markt. In Russland funktionieren viele im Ausland ausgegebene Karten derzeit nicht: vor der Reise prüfen und genug Bargeld mitnehmen."
+   },
+   "phrases": [
+    {
+     "text": "Сколько это стоит?",
+     "reading": "Ско́лько э́то сто́ит?",
+     "translation": {
+      "en": "How much is this?",
+      "de": "Was kostet das?"
+     }
+    },
+    {
+     "text": "Я просто смотрю, спасибо.",
+     "reading": "Я про́сто смотрю́, спаси́бо.",
+     "translation": {
+      "en": "I'm just looking, thank you.",
+      "de": "Ich schaue mich nur um, danke."
+     }
+    },
+    {
+     "text": "Покажите, пожалуйста, вот это.",
+     "reading": "Покажи́те, пожа́луйста, вот э́то.",
+     "translation": {
+      "en": "Could you show me this one, please?",
+      "de": "Zeigen Sie mir bitte das hier."
+     }
+    },
+    {
+     "text": "Можно примерить?",
+     "reading": "Мо́жно приме́рить?",
+     "translation": {
+      "en": "May I try it on?",
+      "de": "Kann ich das anprobieren?"
+     }
+    },
+    {
+     "text": "Где примерочная?",
+     "reading": "Где приме́рочная?",
+     "translation": {
+      "en": "Where is the fitting room?",
+      "de": "Wo ist die Umkleidekabine?"
+     }
+    },
+    {
+     "text": "У вас есть размер побольше?",
+     "reading": "У вас есть разме́р побо́льше?",
+     "translation": {
+      "en": "Do you have a bigger size?",
+      "de": "Haben Sie das eine Nummer größer?"
+     }
+    },
+    {
+     "text": "У вас есть размер поменьше?",
+     "reading": "У вас есть разме́р поме́ньше?",
+     "translation": {
+      "en": "Do you have a smaller size?",
+      "de": "Haben Sie das eine Nummer kleiner?"
+     }
+    },
+    {
+     "text": "У вас есть другой цвет?",
+     "reading": "У вас есть друго́й цвет?",
+     "translation": {
+      "en": "Do you have another colour?",
+      "de": "Haben Sie das in einer anderen Farbe?"
+     }
+    },
+    {
+     "text": "Я возьму это.",
+     "reading": "Я возьму́ э́то.",
+     "translation": {
+      "en": "I'll take it.",
+      "de": "Ich nehme das."
+     }
+    },
+    {
+     "text": "Можно заплатить картой?",
+     "reading": "Мо́жно заплати́ть ка́ртой?",
+     "translation": {
+      "en": "Can I pay by card?",
+      "de": "Kann ich mit Karte bezahlen?"
+     }
+    },
+    {
+     "text": "И пакет, пожалуйста.",
+     "reading": "И паке́т, пожа́луйста.",
+     "translation": {
+      "en": "And a bag, please.",
+      "de": "Und eine Tüte, bitte."
+     }
+    },
+    {
+     "text": "Можно чек, пожалуйста?",
+     "reading": "Мо́жно чек, пожа́луйста?",
+     "translation": {
+      "en": "Could I have the receipt, please?",
+      "de": "Kann ich bitte den Kassenbon haben?"
+     }
+    },
+    {
+     "text": "Сколько стоят яблоки?",
+     "reading": "Ско́лько сто́ят я́блоки?",
+     "translation": {
+      "en": "How much are the apples?",
+      "de": "Was kosten die Äpfel?"
+     }
+    },
+    {
+     "text": "Дайте, пожалуйста, килограмм помидоров.",
+     "reading": "Да́йте, пожа́луйста, килогра́мм помидо́ров.",
+     "translation": {
+      "en": "A kilo of tomatoes, please.",
+      "de": "Geben Sie mir bitte ein Kilo Tomaten."
+     }
+    },
+    {
+     "text": "Это дорого. Можно подешевле?",
+     "reading": "Э́то до́рого. Мо́жно подеше́вле?",
+     "translation": {
+      "en": "That's expensive. Could it be a bit cheaper?",
+      "de": "Das ist teuer. Geht es etwas billiger?"
+     },
+     "note": {
+      "en": "Only at markets, not in shops.",
+      "de": "Nur auf dem Markt, nicht im Geschäft."
+     }
+    },
+    {
+     "text": "Можно оформить такс-фри?",
+     "reading": "Мо́жно оформи́ть такс-фри́?",
+     "translation": {
+      "en": "Can I get a tax-free form?",
+      "de": "Kann ich eine Tax-free-Bescheinigung bekommen?"
+     },
+     "note": {
+      "en": "Only in shops that display a tax-free sign.",
+      "de": "Nur in Geschäften mit Tax-free-Schild."
+     }
+    },
+    {
+     "text": "Во сколько вы закрываетесь?",
+     "reading": "Во ско́лько вы закрыва́етесь?",
+     "translation": {
+      "en": "What time do you close?",
+      "de": "Wann schließen Sie?"
+     }
+    },
+    {
+     "text": "Где можно поменять деньги?",
+     "reading": "Где мо́жно поменя́ть де́ньги?",
+     "translation": {
+      "en": "Where can I change money?",
+      "de": "Wo kann ich Geld wechseln?"
+     }
+    },
+    {
+     "text": "Вам что-нибудь подсказать?",
+     "reading": "Вам что́-нибудь подсказа́ть?",
+     "translation": {
+      "en": "Can I help you with anything?",
+      "de": "Kann ich Ihnen behilflich sein?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Такого размера нет.",
+     "reading": "Тако́го разме́ра нет.",
+     "translation": {
+      "en": "We don't have that size.",
+      "de": "Diese Größe haben wir nicht."
+     },
+     "hear": true
+    },
+    {
+     "text": "Оплата картой или наличными?",
+     "reading": "Опла́та ка́ртой и́ли нали́чными?",
+     "translation": {
+      "en": "Paying by card or cash?",
+      "de": "Zahlen Sie mit Karte oder bar?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Приложите карту.",
+     "reading": "Приложи́те ка́рту.",
+     "translation": {
+      "en": "Tap your card, please.",
+      "de": "Halten Sie die Karte ans Gerät."
+     },
+     "hear": true
+    },
+    {
+     "text": "Вам пакет нужен?",
+     "reading": "Вам паке́т ну́жен?",
+     "translation": {
+      "en": "Do you need a bag?",
+      "de": "Brauchen Sie eine Tüte?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Чек нужен?",
+     "reading": "Чек ну́жен?",
+     "translation": {
+      "en": "Do you need the receipt?",
+      "de": "Brauchen Sie den Kassenbon?"
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "sightseeing",
+   "tip": {
+    "en": "Many museums close one day a week, often Monday. Coats go to the cloakroom (гардероб). In Orthodox churches women usually cover their hair and men take off their hats.",
+    "de": "Viele Museen haben einen Ruhetag, oft montags. Mäntel gibt man an der Garderobe (гардероб) ab. In orthodoxen Kirchen bedecken Frauen meist das Haar, Männer nehmen die Mütze ab."
+   },
+   "phrases": [
+    {
+     "text": "Во сколько открывается музей?",
+     "reading": "Во ско́лько открыва́ется музе́й?",
+     "translation": {
+      "en": "What time does the museum open?",
+      "de": "Wann öffnet das Museum?"
+     }
+    },
+    {
+     "text": "До какого часа работает музей?",
+     "reading": "До како́го ча́са рабо́тает музе́й?",
+     "translation": {
+      "en": "How late is the museum open?",
+      "de": "Bis wann hat das Museum geöffnet?"
+     }
+    },
+    {
+     "text": "Где можно купить билеты?",
+     "reading": "Где мо́жно купи́ть биле́ты?",
+     "translation": {
+      "en": "Where can I buy tickets?",
+      "de": "Wo kann man Eintrittskarten kaufen?"
+     }
+    },
+    {
+     "text": "Один взрослый билет, пожалуйста.",
+     "reading": "Оди́н взро́слый биле́т, пожа́луйста.",
+     "translation": {
+      "en": "One adult ticket, please.",
+      "de": "Eine Karte für Erwachsene, bitte."
+     }
+    },
+    {
+     "text": "Один взрослый и один детский, пожалуйста.",
+     "reading": "Оди́н взро́слый и оди́н де́тский, пожа́луйста.",
+     "translation": {
+      "en": "One adult and one child, please.",
+      "de": "Einmal Erwachsene und einmal Kind, bitte."
+     }
+    },
+    {
+     "text": "Есть скидка для студентов?",
+     "reading": "Есть ски́дка для студе́нтов?",
+     "translation": {
+      "en": "Is there a student discount?",
+      "de": "Gibt es eine Ermäßigung für Studenten?"
+     }
+    },
+    {
+     "text": "Вход бесплатный?",
+     "reading": "Вход беспла́тный?",
+     "translation": {
+      "en": "Is admission free?",
+      "de": "Ist der Eintritt frei?"
+     }
+    },
+    {
+     "text": "Есть экскурсия на английском?",
+     "reading": "Есть экску́рсия на англи́йском?",
+     "translation": {
+      "en": "Is there a guided tour in English?",
+      "de": "Gibt es eine Führung auf Englisch?"
+     }
+    },
+    {
+     "text": "Когда начинается экскурсия?",
+     "reading": "Когда́ начина́ется экску́рсия?",
+     "translation": {
+      "en": "When does the tour start?",
+      "de": "Wann beginnt die Führung?"
+     }
+    },
+    {
+     "text": "Есть аудиогид на английском?",
+     "reading": "Есть аудиоги́д на англи́йском?",
+     "translation": {
+      "en": "Is there an audio guide in English?",
+      "de": "Gibt es einen Audioguide auf Englisch?"
+     }
+    },
+    {
+     "text": "Здесь можно фотографировать?",
+     "reading": "Здесь мо́жно фотографи́ровать?",
+     "translation": {
+      "en": "May I take photos here?",
+      "de": "Darf man hier fotografieren?"
+     }
+    },
+    {
+     "text": "Вы не могли бы нас сфотографировать?",
+     "reading": "Вы не могли́ бы нас сфотографи́ровать?",
+     "translation": {
+      "en": "Could you take a photo of us?",
+      "de": "Könnten Sie ein Foto von uns machen?"
+     }
+    },
+    {
+     "text": "Можно вас сфотографировать?",
+     "reading": "Мо́жно вас сфотографи́ровать?",
+     "translation": {
+      "en": "May I take a photo of you?",
+      "de": "Darf ich Sie fotografieren?"
+     }
+    },
+    {
+     "text": "Извините, где вход?",
+     "reading": "Извини́те, где вход?",
+     "translation": {
+      "en": "Excuse me, where is the entrance?",
+      "de": "Entschuldigung, wo ist der Eingang?"
+     }
+    },
+    {
+     "text": "Где гардероб?",
+     "reading": "Где гардеро́б?",
+     "translation": {
+      "en": "Where is the cloakroom?",
+      "de": "Wo ist die Garderobe?"
+     }
+    },
+    {
+     "text": "Что ещё здесь стоит посмотреть?",
+     "reading": "Что ещё здесь сто́ит посмотре́ть?",
+     "translation": {
+      "en": "What else is worth seeing here?",
+      "de": "Was sollte man hier noch sehen?"
+     }
+    },
+    {
+     "text": "Музей закрывается в шесть.",
+     "reading": "Музе́й закрыва́ется в шесть.",
+     "translation": {
+      "en": "The museum closes at six.",
+      "de": "Das Museum schließt um sechs."
+     },
+     "hear": true
+    },
+    {
+     "text": "Понедельник — выходной.",
+     "reading": "Понеде́льник — выходно́й.",
+     "translation": {
+      "en": "Monday is the closed day.",
+      "de": "Montag ist Ruhetag."
+     },
+     "hear": true
+    },
+    {
+     "text": "Ваш студенческий, пожалуйста.",
+     "reading": "Ваш студе́нческий, пожа́луйста.",
+     "translation": {
+      "en": "Your student card, please.",
+      "de": "Ihren Studentenausweis, bitte."
+     },
+     "hear": true
+    },
+    {
+     "text": "Куртку надо сдать в гардероб.",
+     "reading": "Ку́ртку на́до сдать в гардеро́б.",
+     "translation": {
+      "en": "You have to leave your jacket at the cloakroom.",
+      "de": "Die Jacke muss man an der Garderobe abgeben."
+     },
+     "hear": true
+    },
+    {
+     "text": "Вот ваш номерок.",
+     "reading": "Вот ваш номеро́к.",
+     "translation": {
+      "en": "Here is your cloakroom tag.",
+      "de": "Hier ist Ihre Garderobenmarke."
+     },
+     "hear": true
+    },
+    {
+     "text": "Фотографировать со вспышкой нельзя.",
+     "reading": "Фотографи́ровать со вспы́шкой нельзя́.",
+     "translation": {
+      "en": "No flash photography.",
+      "de": "Fotografieren mit Blitz ist verboten."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "smalltalk",
+   "tip": {
+    "en": "Russian speakers move from вы to ты only when invited (Давайте на «ты»). Как дела? is a real question and gets a real answer.",
+    "de": "Vom вы zum ты wechselt man erst, wenn es angeboten wird (Давайте на «ты»). Как дела? ist eine echte Frage und bekommt eine echte Antwort."
+   },
+   "phrases": [
+    {
+     "text": "Меня зовут Анна.",
+     "reading": "Меня́ зову́т А́нна.",
+     "translation": {
+      "en": "My name is Anna.",
+      "de": "Ich heiße Anna."
+     }
+    },
+    {
+     "text": "Как вас зовут?",
+     "reading": "Как вас зову́т?",
+     "translation": {
+      "en": "What's your name?",
+      "de": "Wie heißen Sie?"
+     }
+    },
+    {
+     "text": "Очень приятно.",
+     "reading": "О́чень прия́тно.",
+     "translation": {
+      "en": "Nice to meet you.",
+      "de": "Freut mich."
+     }
+    },
+    {
+     "text": "Откуда вы?",
+     "reading": "Отку́да вы?",
+     "translation": {
+      "en": "Where are you from?",
+      "de": "Woher kommen Sie?"
+     }
+    },
+    {
+     "text": "Я из Германии.",
+     "reading": "Я из Герма́нии.",
+     "translation": {
+      "en": "I'm from Germany.",
+      "de": "Ich komme aus Deutschland."
+     }
+    },
+    {
+     "text": "Я учу русский язык.",
+     "reading": "Я учу́ ру́сский язы́к.",
+     "translation": {
+      "en": "I'm learning Russian.",
+      "de": "Ich lerne Russisch."
+     }
+    },
+    {
+     "text": "Я здесь в отпуске.",
+     "reading": "Я здесь в о́тпуске.",
+     "translation": {
+      "en": "I'm here on holiday.",
+      "de": "Ich bin hier im Urlaub."
+     }
+    },
+    {
+     "text": "Я здесь первый раз.",
+     "reading": "Я здесь пе́рвый раз.",
+     "translation": {
+      "en": "I'm here for the first time.",
+      "de": "Ich bin zum ersten Mal hier."
+     }
+    },
+    {
+     "text": "Здесь очень красиво!",
+     "reading": "Здесь о́чень краси́во!",
+     "translation": {
+      "en": "It's beautiful here!",
+      "de": "Hier ist es wunderschön!"
+     }
+    },
+    {
+     "text": "Мне очень нравится ваш город.",
+     "reading": "Мне о́чень нра́вится ваш го́род.",
+     "translation": {
+      "en": "I really like your city.",
+      "de": "Ihre Stadt gefällt mir sehr."
+     }
+    },
+    {
+     "text": "Сегодня хорошая погода.",
+     "reading": "Сего́дня хоро́шая пого́да.",
+     "translation": {
+      "en": "The weather is nice today.",
+      "de": "Heute ist schönes Wetter."
+     }
+    },
+    {
+     "text": "Сегодня очень холодно.",
+     "reading": "Сего́дня о́чень хо́лодно.",
+     "translation": {
+      "en": "It's very cold today.",
+      "de": "Heute ist es sehr kalt."
+     }
+    },
+    {
+     "text": "Что вы посоветуете посмотреть?",
+     "reading": "Что вы посове́туете посмотре́ть?",
+     "translation": {
+      "en": "What would you recommend seeing?",
+      "de": "Was sollte man sich Ihrer Meinung nach ansehen?"
+     }
+    },
+    {
+     "text": "Как у вас дела?",
+     "reading": "Как у вас дела́?",
+     "translation": {
+      "en": "How are you?",
+      "de": "Wie geht es Ihnen?"
+     }
+    },
+    {
+     "text": "А вы чем занимаетесь?",
+     "reading": "А вы чем занима́етесь?",
+     "translation": {
+      "en": "And what do you do?",
+      "de": "Und was machen Sie beruflich?"
+     }
+    },
+    {
+     "text": "Было очень приятно познакомиться!",
+     "reading": "Бы́ло о́чень прия́тно познако́миться!",
+     "translation": {
+      "en": "It was very nice to meet you!",
+      "de": "Es war sehr schön, Sie kennenzulernen!"
+     }
+    },
+    {
+     "text": "Всего доброго!",
+     "reading": "Всего́ до́брого!",
+     "translation": {
+      "en": "All the best!",
+      "de": "Alles Gute!"
+     }
+    },
+    {
+     "text": "Вы хорошо говорите по-русски!",
+     "reading": "Вы хорошо́ говори́те по-ру́сски!",
+     "translation": {
+      "en": "You speak Russian well!",
+      "de": "Sie sprechen gut Russisch!"
+     },
+     "hear": true
+    },
+    {
+     "text": "Как вам наш город?",
+     "reading": "Как вам наш го́род?",
+     "translation": {
+      "en": "How do you like our city?",
+      "de": "Wie gefällt Ihnen unsere Stadt?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Вы первый раз здесь?",
+     "reading": "Вы пе́рвый раз здесь?",
+     "translation": {
+      "en": "Is this your first time here?",
+      "de": "Sind Sie zum ersten Mal hier?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Вы надолго к нам?",
+     "reading": "Вы надо́лго к нам?",
+     "translation": {
+      "en": "Are you here for long?",
+      "de": "Bleiben Sie länger bei uns?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Давайте на «ты»!",
+     "reading": "Дава́йте на «ты»!",
+     "translation": {
+      "en": "Let's drop the formalities!",
+      "de": "Wollen wir uns duzen?"
+     },
+     "note": {
+      "en": "An offer to switch from вы to ты.",
+      "de": "Das Angebot, vom вы zum ты zu wechseln."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "pharmacy",
+   "tip": {
+    "en": "Look for the sign Аптека, often with a green cross. Pharmacists give advice and sell many medicines without a prescription. Some pharmacies are open round the clock (круглосуточно).",
+    "de": "Achten Sie auf das Schild Аптека, oft mit grünem Kreuz. In der Apotheke wird man beraten, viele Medikamente gibt es ohne Rezept. Manche Apotheken haben rund um die Uhr geöffnet (круглосуточно)."
+   },
+   "phrases": [
+    {
+     "text": "У вас есть что-нибудь от головной боли?",
+     "reading": "У вас есть что́-нибудь от головно́й бо́ли?",
+     "translation": {
+      "en": "Do you have something for a headache?",
+      "de": "Haben Sie etwas gegen Kopfschmerzen?"
+     }
+    },
+    {
+     "text": "Мне нужно что-нибудь от простуды.",
+     "reading": "Мне ну́жно что́-нибудь от просту́ды.",
+     "translation": {
+      "en": "I need something for a cold.",
+      "de": "Ich brauche etwas gegen eine Erkältung."
+     }
+    },
+    {
+     "text": "У вас есть что-нибудь от кашля?",
+     "reading": "У вас есть что́-нибудь от ка́шля?",
+     "translation": {
+      "en": "Do you have something for a cough?",
+      "de": "Haben Sie etwas gegen Husten?"
+     }
+    },
+    {
+     "text": "У меня болит горло. Что вы посоветуете?",
+     "reading": "У меня́ боли́т го́рло. Что вы посове́туете?",
+     "translation": {
+      "en": "I have a sore throat. What would you recommend?",
+      "de": "Ich habe Halsschmerzen. Was empfehlen Sie?"
+     }
+    },
+    {
+     "text": "Мне нужно что-нибудь от диареи.",
+     "reading": "Мне ну́жно что́-нибудь от диаре́и.",
+     "translation": {
+      "en": "I need something for diarrhoea.",
+      "de": "Ich brauche etwas gegen Durchfall."
+     }
+    },
+    {
+     "text": "У меня болит живот.",
+     "reading": "У меня́ боли́т живо́т.",
+     "translation": {
+      "en": "I have a stomach ache.",
+      "de": "Ich habe Bauchschmerzen."
+     }
+    },
+    {
+     "text": "У меня насморк.",
+     "reading": "У меня́ на́сморк.",
+     "translation": {
+      "en": "I have a runny nose.",
+      "de": "Ich habe Schnupfen."
+     }
+    },
+    {
+     "text": "Мне нужно что-нибудь от температуры.",
+     "reading": "Мне ну́жно что́-нибудь от температу́ры.",
+     "translation": {
+      "en": "I need something for a fever.",
+      "de": "Ich brauche etwas gegen Fieber."
+     }
+    },
+    {
+     "text": "Мне нужно что-нибудь от аллергии.",
+     "reading": "Мне ну́жно что́-нибудь от аллерги́и.",
+     "translation": {
+      "en": "I need something for an allergy.",
+      "de": "Ich brauche etwas gegen eine Allergie."
+     }
+    },
+    {
+     "text": "Мне нужен пластырь.",
+     "reading": "Мне ну́жен пла́стырь.",
+     "translation": {
+      "en": "I need a plaster.",
+      "de": "Ich brauche ein Pflaster."
+     }
+    },
+    {
+     "text": "Нужен рецепт?",
+     "reading": "Ну́жен реце́пт?",
+     "translation": {
+      "en": "Do I need a prescription?",
+      "de": "Brauche ich ein Rezept?"
+     }
+    },
+    {
+     "text": "Это продаётся без рецепта?",
+     "reading": "Э́то продаётся без реце́пта?",
+     "translation": {
+      "en": "Is this sold without a prescription?",
+      "de": "Gibt es das ohne Rezept?"
+     }
+    },
+    {
+     "text": "Как это принимать?",
+     "reading": "Как э́то принима́ть?",
+     "translation": {
+      "en": "How do I take this?",
+      "de": "Wie nehme ich das ein?"
+     }
+    },
+    {
+     "text": "Сколько раз в день?",
+     "reading": "Ско́лько раз в день?",
+     "translation": {
+      "en": "How many times a day?",
+      "de": "Wie oft am Tag?"
+     }
+    },
+    {
+     "text": "До еды или после еды?",
+     "reading": "До еды́ и́ли по́сле еды́?",
+     "translation": {
+      "en": "Before or after meals?",
+      "de": "Vor oder nach dem Essen?"
+     }
+    },
+    {
+     "text": "Это можно детям?",
+     "reading": "Э́то мо́жно де́тям?",
+     "translation": {
+      "en": "Is this suitable for children?",
+      "de": "Ist das auch für Kinder geeignet?"
+     }
+    },
+    {
+     "text": "У меня аллергия на аспирин.",
+     "reading": "У меня́ аллерги́я на аспири́н.",
+     "translation": {
+      "en": "I'm allergic to aspirin.",
+      "de": "Ich bin allergisch gegen Aspirin."
+     }
+    },
+    {
+     "text": "Принимайте по одной таблетке три раза в день.",
+     "reading": "Принима́йте по одно́й табле́тке три ра́за в день.",
+     "translation": {
+      "en": "Take one tablet three times a day.",
+      "de": "Nehmen Sie dreimal täglich eine Tablette."
+     },
+     "hear": true
+    },
+    {
+     "text": "После еды.",
+     "reading": "По́сле еды́.",
+     "translation": {
+      "en": "After meals.",
+      "de": "Nach dem Essen."
+     },
+     "hear": true
+    },
+    {
+     "text": "Это только по рецепту.",
+     "reading": "Э́то то́лько по реце́пту.",
+     "translation": {
+      "en": "That's prescription only.",
+      "de": "Das ist verschreibungspflichtig."
+     },
+     "hear": true
+    },
+    {
+     "text": "Вам таблетки или сироп?",
+     "reading": "Вам табле́тки и́ли сиро́п?",
+     "translation": {
+      "en": "Tablets or syrup?",
+      "de": "Möchten Sie Tabletten oder Saft?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Если не станет лучше, обратитесь к врачу.",
+     "reading": "Е́сли не ста́нет лу́чше, обрати́тесь к врачу́.",
+     "translation": {
+      "en": "If it doesn't get better, see a doctor.",
+      "de": "Wenn es nicht besser wird, gehen Sie zum Arzt."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "doctor",
+   "tip": {
+    "en": "Carry your passport and your insurance documents: a clinic or hospital may ask for them before treating you.",
+    "de": "Haben Sie Pass und Versicherungsunterlagen dabei: Klinik oder Krankenhaus fragen vor der Behandlung oft danach."
+   },
+   "phrases": [
+    {
+     "text": "Мне нужен врач.",
+     "reading": "Мне ну́жен врач.",
+     "translation": {
+      "en": "I need a doctor.",
+      "de": "Ich brauche einen Arzt."
+     }
+    },
+    {
+     "text": "Мне плохо.",
+     "reading": "Мне пло́хо.",
+     "translation": {
+      "en": "I feel ill.",
+      "de": "Mir geht es schlecht."
+     }
+    },
+    {
+     "text": "У меня болит вот здесь.",
+     "reading": "У меня́ боли́т вот здесь.",
+     "translation": {
+      "en": "It hurts here.",
+      "de": "Es tut hier weh."
+     },
+     "note": {
+      "en": "Point to where it hurts.",
+      "de": "Zeigen Sie dabei auf die Stelle."
+     }
+    },
+    {
+     "text": "У меня температура.",
+     "reading": "У меня́ температу́ра.",
+     "translation": {
+      "en": "I have a fever.",
+      "de": "Ich habe Fieber."
+     }
+    },
+    {
+     "text": "Мне трудно дышать.",
+     "reading": "Мне тру́дно дыша́ть.",
+     "translation": {
+      "en": "I have trouble breathing.",
+      "de": "Ich bekomme schlecht Luft."
+     }
+    },
+    {
+     "text": "Меня тошнит.",
+     "reading": "Меня́ тошни́т.",
+     "translation": {
+      "en": "I feel sick.",
+      "de": "Mir ist übel."
+     }
+    },
+    {
+     "text": "У меня аллергия на пенициллин.",
+     "reading": "У меня́ аллерги́я на пеницилли́н.",
+     "translation": {
+      "en": "I'm allergic to penicillin.",
+      "de": "Ich bin allergisch gegen Penicillin."
+     }
+    },
+    {
+     "text": "У меня диабет.",
+     "reading": "У меня́ диабе́т.",
+     "translation": {
+      "en": "I'm diabetic.",
+      "de": "Ich habe Diabetes."
+     }
+    },
+    {
+     "text": "Я беременна.",
+     "reading": "Я бере́менна.",
+     "translation": {
+      "en": "I'm pregnant.",
+      "de": "Ich bin schwanger."
+     }
+    },
+    {
+     "text": "Я принимаю эти лекарства.",
+     "reading": "Я принима́ю э́ти лека́рства.",
+     "translation": {
+      "en": "I take these medicines.",
+      "de": "Ich nehme diese Medikamente."
+     }
+    },
+    {
+     "text": "У меня есть туристическая страховка.",
+     "reading": "У меня́ есть туристи́ческая страхо́вка.",
+     "translation": {
+      "en": "I have travel insurance.",
+      "de": "Ich habe eine Reisekrankenversicherung."
+     }
+    },
+    {
+     "text": "Здесь есть врач, который говорит по-английски?",
+     "reading": "Здесь есть врач, кото́рый говори́т по-англи́йски?",
+     "translation": {
+      "en": "Is there a doctor here who speaks English?",
+      "de": "Gibt es hier einen Arzt, der Englisch spricht?"
+     }
+    },
+    {
+     "text": "Это серьёзно?",
+     "reading": "Э́то серьёзно?",
+     "translation": {
+      "en": "Is it serious?",
+      "de": "Ist es etwas Ernstes?"
+     }
+    },
+    {
+     "text": "Где ближайшая больница?",
+     "reading": "Где ближа́йшая больни́ца?",
+     "translation": {
+      "en": "Where is the nearest hospital?",
+      "de": "Wo ist das nächste Krankenhaus?"
+     }
+    },
+    {
+     "text": "У меня болит зуб.",
+     "reading": "У меня́ боли́т зуб.",
+     "translation": {
+      "en": "I have toothache.",
+      "de": "Ich habe Zahnschmerzen."
+     }
+    },
+    {
+     "text": "Мне нужен зубной врач.",
+     "reading": "Мне ну́жен зубно́й врач.",
+     "translation": {
+      "en": "I need a dentist.",
+      "de": "Ich brauche einen Zahnarzt."
+     }
+    },
+    {
+     "text": "Мне нужна справка для страховки.",
+     "reading": "Мне нужна́ спра́вка для страхо́вки.",
+     "translation": {
+      "en": "I need a certificate for my insurance.",
+      "de": "Ich brauche eine Bescheinigung für meine Versicherung."
+     }
+    },
+    {
+     "text": "Что вас беспокоит?",
+     "reading": "Что вас беспоко́ит?",
+     "translation": {
+      "en": "What seems to be the problem?",
+      "de": "Was fehlt Ihnen?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Где болит?",
+     "reading": "Где боли́т?",
+     "translation": {
+      "en": "Where does it hurt?",
+      "de": "Wo tut es weh?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Как давно болит?",
+     "reading": "Как давно́ боли́т?",
+     "translation": {
+      "en": "How long has it been hurting?",
+      "de": "Seit wann haben Sie Schmerzen?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Разденьтесь, пожалуйста, до пояса.",
+     "reading": "Разде́ньтесь, пожа́луйста, до по́яса.",
+     "translation": {
+      "en": "Please undress to the waist.",
+      "de": "Machen Sie bitte den Oberkörper frei."
+     },
+     "hear": true
+    },
+    {
+     "text": "У вас есть страховка?",
+     "reading": "У вас есть страхо́вка?",
+     "translation": {
+      "en": "Do you have insurance?",
+      "de": "Haben Sie eine Versicherung?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Вот рецепт.",
+     "reading": "Вот реце́пт.",
+     "translation": {
+      "en": "Here is the prescription.",
+      "de": "Hier ist das Rezept."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "emergency",
+   "tip": {
+    "en": "In Russia 112 is the general emergency number; 101 (fire), 102 (police) and 103 (ambulance) also work. Other countries of the region often use the same or similar numbers: check before you travel. An ambulance is called скорая.",
+    "de": "In Russland ist 112 die allgemeine Notrufnummer; 101 (Feuerwehr), 102 (Polizei) und 103 (Rettungsdienst) funktionieren ebenfalls. Andere Länder der Region haben oft gleiche oder ähnliche Nummern: vor der Reise prüfen. Der Krankenwagen heißt скорая."
+   },
+   "phrases": [
+    {
+     "text": "Помогите!",
+     "reading": "Помоги́те!",
+     "translation": {
+      "en": "Help!",
+      "de": "Hilfe!"
+     }
+    },
+    {
+     "text": "Вызовите скорую!",
+     "reading": "Вы́зовите ско́рую!",
+     "translation": {
+      "en": "Call an ambulance!",
+      "de": "Rufen Sie einen Krankenwagen!"
+     }
+    },
+    {
+     "text": "Вызовите полицию!",
+     "reading": "Вы́зовите поли́цию!",
+     "translation": {
+      "en": "Call the police!",
+      "de": "Rufen Sie die Polizei!"
+     }
+    },
+    {
+     "text": "Пожар!",
+     "reading": "Пожа́р!",
+     "translation": {
+      "en": "Fire!",
+      "de": "Feuer!"
+     }
+    },
+    {
+     "text": "Вызовите пожарных!",
+     "reading": "Вы́зовите пожа́рных!",
+     "translation": {
+      "en": "Call the fire brigade!",
+      "de": "Rufen Sie die Feuerwehr!"
+     }
+    },
+    {
+     "text": "Человеку плохо!",
+     "reading": "Челове́ку пло́хо!",
+     "translation": {
+      "en": "Someone is unwell!",
+      "de": "Hier geht es jemandem schlecht!"
+     }
+    },
+    {
+     "text": "Произошла авария.",
+     "reading": "Произошла́ ава́рия.",
+     "translation": {
+      "en": "There's been an accident.",
+      "de": "Es ist ein Unfall passiert."
+     }
+    },
+    {
+     "text": "Где ближайшее отделение полиции?",
+     "reading": "Где ближа́йшее отделе́ние поли́ции?",
+     "translation": {
+      "en": "Where is the nearest police station?",
+      "de": "Wo ist die nächste Polizeiwache?"
+     }
+    },
+    {
+     "text": "У меня украли сумку.",
+     "reading": "У меня́ укра́ли су́мку.",
+     "translation": {
+      "en": "My bag has been stolen.",
+      "de": "Mir wurde die Tasche gestohlen."
+     }
+    },
+    {
+     "text": "У меня украли телефон.",
+     "reading": "У меня́ укра́ли телефо́н.",
+     "translation": {
+      "en": "My phone has been stolen.",
+      "de": "Mir wurde das Handy gestohlen."
+     }
+    },
+    {
+     "text": "Я потерял паспорт.",
+     "reading": "Я потеря́л па́спорт.",
+     "translation": {
+      "en": "I've lost my passport.",
+      "de": "Ich habe meinen Pass verloren."
+     },
+     "note": {
+      "en": "A woman says: Я потеря́ла па́спорт.",
+      "de": "Eine Frau sagt: Я потеря́ла па́спорт."
+     }
+    },
+    {
+     "text": "Здесь кто-нибудь говорит по-английски?",
+     "reading": "Здесь кто́-нибудь говори́т по-англи́йски?",
+     "translation": {
+      "en": "Does anyone here speak English?",
+      "de": "Spricht hier jemand Englisch?"
+     }
+    },
+    {
+     "text": "Позвоните, пожалуйста, по этому номеру.",
+     "reading": "Позвони́те, пожа́луйста, по э́тому но́меру.",
+     "translation": {
+      "en": "Please call this number.",
+      "de": "Rufen Sie bitte diese Nummer an."
+     }
+    },
+    {
+     "text": "Мне нужна справка из полиции для страховки.",
+     "reading": "Мне нужна́ спра́вка из поли́ции для страхо́вки.",
+     "translation": {
+      "en": "I need a police report for my insurance.",
+      "de": "Ich brauche eine Bescheinigung der Polizei für meine Versicherung."
+     }
+    },
+    {
+     "text": "Мне нужно в посольство.",
+     "reading": "Мне ну́жно в посо́льство.",
+     "translation": {
+      "en": "I need to go to the embassy.",
+      "de": "Ich muss zur Botschaft."
+     }
+    },
+    {
+     "text": "Где бюро находок?",
+     "reading": "Где бюро́ нахо́док?",
+     "translation": {
+      "en": "Where is the lost property office?",
+      "de": "Wo ist das Fundbüro?"
+     }
+    },
+    {
+     "text": "Держите вора!",
+     "reading": "Держи́те во́ра!",
+     "translation": {
+      "en": "Stop, thief!",
+      "de": "Haltet den Dieb!"
+     }
+    },
+    {
+     "text": "Что случилось?",
+     "reading": "Что случи́лось?",
+     "translation": {
+      "en": "What happened?",
+      "de": "Was ist passiert?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Вам нужна помощь?",
+     "reading": "Вам нужна́ по́мощь?",
+     "translation": {
+      "en": "Do you need help?",
+      "de": "Brauchen Sie Hilfe?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Назовите адрес.",
+     "reading": "Назови́те а́дрес.",
+     "translation": {
+      "en": "Tell me the address.",
+      "de": "Nennen Sie die Adresse."
+     },
+     "hear": true
+    },
+    {
+     "text": "Опишите, что произошло.",
+     "reading": "Опиши́те, что произошло́.",
+     "translation": {
+      "en": "Describe what happened.",
+      "de": "Beschreiben Sie, was passiert ist."
+     },
+     "hear": true
+    },
+    {
+     "text": "Ваши документы, пожалуйста.",
+     "reading": "Ва́ши докуме́нты, пожа́луйста.",
+     "translation": {
+      "en": "Your documents, please.",
+      "de": "Ihre Papiere, bitte."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "phone",
+   "tip": {
+    "en": "You usually need your passport to buy a SIM card; the number is registered in your name. In Russia the rules for foreigners have become stricter and may involve extra steps: ask in an operator's own shop.",
+    "de": "Für eine SIM-Karte braucht man in der Regel den Pass; die Nummer wird auf Ihren Namen registriert. In Russland sind die Regeln für Ausländer strenger geworden und können zusätzliche Schritte erfordern: im Laden des Anbieters selbst nachfragen."
+   },
+   "phrases": [
+    {
+     "text": "Мне нужна симка с интернетом.",
+     "reading": "Мне нужна́ си́мка с интерне́том.",
+     "translation": {
+      "en": "I need a SIM card with mobile data.",
+      "de": "Ich brauche eine SIM-Karte mit Internet."
+     }
+    },
+    {
+     "text": "У вас есть eSIM?",
+     "reading": "У вас есть eSIM?",
+     "translation": {
+      "en": "Do you have eSIMs?",
+      "de": "Haben Sie eSIMs?"
+     }
+    },
+    {
+     "text": "Для симки нужен паспорт?",
+     "reading": "Для си́мки ну́жен па́спорт?",
+     "translation": {
+      "en": "Do I need a passport for a SIM card?",
+      "de": "Brauche ich für die SIM-Karte einen Pass?"
+     }
+    },
+    {
+     "text": "Сколько гигабайт в этом тарифе?",
+     "reading": "Ско́лько гигаба́йт в э́том тари́фе?",
+     "translation": {
+      "en": "How many gigabytes does this plan include?",
+      "de": "Wie viele Gigabyte hat dieser Tarif?"
+     }
+    },
+    {
+     "text": "У меня не работает интернет.",
+     "reading": "У меня́ не рабо́тает интерне́т.",
+     "translation": {
+      "en": "My internet isn't working.",
+      "de": "Mein Internet funktioniert nicht."
+     }
+    },
+    {
+     "text": "Здесь есть вайфай?",
+     "reading": "Здесь есть вайфа́й?",
+     "translation": {
+      "en": "Is there Wi-Fi here?",
+      "de": "Gibt es hier WLAN?"
+     }
+    },
+    {
+     "text": "Какой пароль от вайфая?",
+     "reading": "Како́й паро́ль от вайфа́я?",
+     "translation": {
+      "en": "What's the Wi-Fi password?",
+      "de": "Wie ist das WLAN-Passwort?"
+     }
+    },
+    {
+     "text": "Можно здесь зарядить телефон?",
+     "reading": "Мо́жно здесь заряди́ть телефо́н?",
+     "translation": {
+      "en": "May I charge my phone here?",
+      "de": "Kann ich hier mein Handy aufladen?"
+     }
+    },
+    {
+     "text": "Где розетка?",
+     "reading": "Где розе́тка?",
+     "translation": {
+      "en": "Where is a socket?",
+      "de": "Wo ist eine Steckdose?"
+     }
+    },
+    {
+     "text": "У вас есть зарядка?",
+     "reading": "У вас есть заря́дка?",
+     "translation": {
+      "en": "Do you have a charger?",
+      "de": "Haben Sie ein Ladegerät?"
+     }
+    },
+    {
+     "text": "Вызовите мне, пожалуйста, такси.",
+     "reading": "Вы́зовите мне, пожа́луйста, такси́.",
+     "translation": {
+      "en": "Could you call me a taxi, please?",
+      "de": "Rufen Sie mir bitte ein Taxi."
+     }
+    },
+    {
+     "text": "Можно от вас позвонить?",
+     "reading": "Мо́жно от вас позвони́ть?",
+     "translation": {
+      "en": "May I make a call from your phone?",
+      "de": "Darf ich bei Ihnen telefonieren?"
+     }
+    },
+    {
+     "text": "Алло! Вы меня слышите?",
+     "reading": "Алло́! Вы меня́ слы́шите?",
+     "translation": {
+      "en": "Hello! Can you hear me?",
+      "de": "Hallo! Hören Sie mich?"
+     }
+    },
+    {
+     "text": "Здесь плохая связь.",
+     "reading": "Здесь плоха́я связь.",
+     "translation": {
+      "en": "The signal is bad here.",
+      "de": "Hier ist der Empfang schlecht."
+     }
+    },
+    {
+     "text": "Я вам перезвоню.",
+     "reading": "Я вам перезвоню́.",
+     "translation": {
+      "en": "I'll call you back.",
+      "de": "Ich rufe Sie zurück."
+     }
+    },
+    {
+     "text": "Напишите мне сообщение.",
+     "reading": "Напиши́те мне сообще́ние.",
+     "translation": {
+      "en": "Send me a message.",
+      "de": "Schreiben Sie mir eine Nachricht."
+     }
+    },
+    {
+     "text": "Для оформления нужен паспорт.",
+     "reading": "Для оформле́ния ну́жен па́спорт.",
+     "translation": {
+      "en": "You need a passport to register it.",
+      "de": "Für die Anmeldung brauchen Sie einen Pass."
+     },
+     "hear": true
+    },
+    {
+     "text": "Пароль написан на чеке.",
+     "reading": "Паро́ль напи́сан на че́ке.",
+     "translation": {
+      "en": "The password is on the receipt.",
+      "de": "Das Passwort steht auf dem Kassenbon."
+     },
+     "hear": true
+    },
+    {
+     "text": "Вас плохо слышно.",
+     "reading": "Вас пло́хо слы́шно.",
+     "translation": {
+      "en": "I can't hear you well.",
+      "de": "Ich verstehe Sie schlecht."
+     },
+     "hear": true
+    },
+    {
+     "text": "Абонент временно недоступен.",
+     "reading": "Абоне́нт вре́менно недосту́пен.",
+     "translation": {
+      "en": "The number you are calling is unavailable.",
+      "de": "Der Teilnehmer ist vorübergehend nicht erreichbar."
+     },
+     "note": {
+      "en": "The recorded message when a phone is off or out of range.",
+      "de": "Die Bandansage, wenn ein Handy aus oder nicht erreichbar ist."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "problems",
+   "tip": {
+    "en": "Start a complaint with Извините or К сожалению and keep to вы: a calm, polite tone gets the best results.",
+    "de": "Beginnen Sie eine Beschwerde mit Извините oder К сожалению und bleiben Sie beim вы: Ein ruhiger, höflicher Ton bringt am meisten."
+   },
+   "phrases": [
+    {
+     "text": "Вы не могли бы мне помочь?",
+     "reading": "Вы не могли́ бы мне помо́чь?",
+     "translation": {
+      "en": "Could you help me?",
+      "de": "Könnten Sie mir helfen?"
+     }
+    },
+    {
+     "text": "Наш поезд отменили.",
+     "reading": "Наш по́езд отмени́ли.",
+     "translation": {
+      "en": "Our train has been cancelled.",
+      "de": "Unser Zug ist ausgefallen."
+     }
+    },
+    {
+     "text": "На сколько опаздывает поезд?",
+     "reading": "На ско́лько опа́здывает по́езд?",
+     "translation": {
+      "en": "How late is the train?",
+      "de": "Wie viel Verspätung hat der Zug?"
+     }
+    },
+    {
+     "text": "Я опоздал на поезд. Можно поменять билет?",
+     "reading": "Я опозда́л на по́езд. Мо́жно поменя́ть биле́т?",
+     "translation": {
+      "en": "I've missed the train. Can I change my ticket?",
+      "de": "Ich habe den Zug verpasst. Kann ich die Fahrkarte umtauschen?"
+     },
+     "note": {
+      "en": "A woman says: Я опозда́ла…",
+      "de": "Eine Frau sagt: Я опозда́ла…"
+     }
+    },
+    {
+     "text": "Можно перенести бронь на завтра?",
+     "reading": "Мо́жно перенести́ бронь на за́втра?",
+     "translation": {
+      "en": "Can I move my booking to tomorrow?",
+      "de": "Kann ich die Buchung auf morgen verschieben?"
+     }
+    },
+    {
+     "text": "Я хочу отменить бронь.",
+     "reading": "Я хочу́ отмени́ть бронь.",
+     "translation": {
+      "en": "I'd like to cancel my booking.",
+      "de": "Ich möchte meine Buchung stornieren."
+     }
+    },
+    {
+     "text": "Можно вернуть деньги?",
+     "reading": "Мо́жно верну́ть де́ньги?",
+     "translation": {
+      "en": "Can I get a refund?",
+      "de": "Kann ich mein Geld zurückbekommen?"
+     }
+    },
+    {
+     "text": "Извините, мы это не заказывали.",
+     "reading": "Извини́те, мы э́то не зака́зывали.",
+     "translation": {
+      "en": "Excuse me, we didn't order this.",
+      "de": "Entschuldigung, das haben wir nicht bestellt."
+     }
+    },
+    {
+     "text": "Суп холодный.",
+     "reading": "Суп холо́дный.",
+     "translation": {
+      "en": "The soup is cold.",
+      "de": "Die Suppe ist kalt."
+     }
+    },
+    {
+     "text": "Мы ждём уже полчаса.",
+     "reading": "Мы ждём уже́ полчаса́.",
+     "translation": {
+      "en": "We've been waiting for half an hour.",
+      "de": "Wir warten schon eine halbe Stunde."
+     }
+    },
+    {
+     "text": "К сожалению, в счёте ошибка.",
+     "reading": "К сожале́нию, в счёте оши́бка.",
+     "translation": {
+      "en": "Unfortunately there's a mistake in the bill.",
+      "de": "Leider ist in der Rechnung ein Fehler."
+     }
+    },
+    {
+     "text": "В номере очень шумно. Можно другой номер?",
+     "reading": "В но́мере о́чень шу́мно. Мо́жно друго́й но́мер?",
+     "translation": {
+      "en": "The room is very noisy. Could I have another room?",
+      "de": "Das Zimmer ist sehr laut. Kann ich ein anderes bekommen?"
+     }
+    },
+    {
+     "text": "Мне сказали, что завтрак включён.",
+     "reading": "Мне сказа́ли, что за́втрак включён.",
+     "translation": {
+      "en": "I was told breakfast was included.",
+      "de": "Man hat mir gesagt, das Frühstück sei inbegriffen."
+     }
+    },
+    {
+     "text": "Это не работает.",
+     "reading": "Э́то не рабо́тает.",
+     "translation": {
+      "en": "This doesn't work.",
+      "de": "Das funktioniert nicht."
+     }
+    },
+    {
+     "text": "Можно вернуть эту куртку? Вот чек.",
+     "reading": "Мо́жно верну́ть э́ту ку́ртку? Вот чек.",
+     "translation": {
+      "en": "Can I return this jacket? Here's the receipt.",
+      "de": "Kann ich diese Jacke zurückgeben? Hier ist der Kassenbon."
+     }
+    },
+    {
+     "text": "Позовите, пожалуйста, администратора.",
+     "reading": "Позови́те, пожа́луйста, администра́тора.",
+     "translation": {
+      "en": "Could you call the manager, please?",
+      "de": "Holen Sie bitte den Geschäftsführer."
+     }
+    },
+    {
+     "text": "Рейс задерживается на два часа.",
+     "reading": "Рейс заде́рживается на два часа́.",
+     "translation": {
+      "en": "The flight is delayed by two hours.",
+      "de": "Der Flug hat zwei Stunden Verspätung."
+     },
+     "hear": true
+    },
+    {
+     "text": "Поезд отменён.",
+     "reading": "По́езд отменён.",
+     "translation": {
+      "en": "The train is cancelled.",
+      "de": "Der Zug fällt aus."
+     },
+     "hear": true
+    },
+    {
+     "text": "Приносим извинения.",
+     "reading": "Прино́сим извине́ния.",
+     "translation": {
+      "en": "We apologise.",
+      "de": "Wir bitten um Entschuldigung."
+     },
+     "hear": true
+    },
+    {
+     "text": "Сейчас всё исправим.",
+     "reading": "Сейча́с всё испра́вим.",
+     "translation": {
+      "en": "We'll sort it out right away.",
+      "de": "Wir bringen das sofort in Ordnung."
+     },
+     "hear": true
+    },
+    {
+     "text": "Возврат только по чеку.",
+     "reading": "Возвра́т то́лько по че́ку.",
+     "translation": {
+      "en": "Refunds only with a receipt.",
+      "de": "Umtausch nur mit Kassenbon."
+     },
+     "hear": true
+    }
+   ]
+  }
+ ]
+}

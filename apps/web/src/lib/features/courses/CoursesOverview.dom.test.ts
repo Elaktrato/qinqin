@@ -12,6 +12,10 @@ vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyHistory: vi.fn()
 }));
+vi.mock('./phrasebook/data', async (importOriginal) => ({
+	...(await importOriginal<typeof import('./phrasebook/data')>()),
+	listPhrasebooks: vi.fn()
+}));
 vi.mock('./shown', async (importOriginal) => ({
 	...(await importOriginal<typeof import('./shown')>()),
 	courseVoice: vi.fn(async () => false)
@@ -22,6 +26,7 @@ import { loadStudyHistory } from '#lib/studycore/data.ts';
 import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { history } from '#lib/testing/study.ts';
 import CoursesOverview from './CoursesOverview.svelte';
+import { listPhrasebooks } from './phrasebook/data';
 import { testCourse } from './testing/course';
 
 let ctx: TestContext;
@@ -55,6 +60,7 @@ beforeEach(() => {
 	vi.mocked(courses).mockResolvedValue([special, base]);
 	vi.mocked(course).mockImplementation(async (id) => ({ ...testCourse(), id }));
 	vi.mocked(loadStudyHistory).mockResolvedValue(history());
+	vi.mocked(listPhrasebooks).mockResolvedValue([]);
 });
 afterEach(() => {
 	cleanup();
@@ -98,6 +104,33 @@ describe('the courses overview', () => {
 		const card = await screen.findByRole('link', { name: 'Business Chinese' });
 		expect(card.getAttribute('href')).toBe('/courses/zh-business');
 		expect(screen.getByRole('heading', { level: 3, name: 'Business Chinese' })).toBeTruthy();
+	});
+
+	it('shows the phrasebook as a card when the language has one', async () => {
+		vi.mocked(listPhrasebooks).mockResolvedValue([
+			{
+				packId: 'zh-phrasebook',
+				name: 'Chinese phrasebook',
+				language: 'zh',
+				license: 'CC-BY-SA-4.0',
+				attribution: '',
+				hash: 'h',
+				mark: '旅游常用语',
+				phrases: 300
+			}
+		]);
+		render(CoursesOverview, { context: ctx.context });
+		const section = (await screen.findByRole('heading', { name: 'Phrasebook', level: 2 })).closest('section')!;
+		const card = within(section).getByRole('link', { name: 'Phrasebook' });
+		expect(card.getAttribute('href')).toBe('/courses/phrasebook');
+		expect(card.textContent).toContain('旅游常用语');
+		expect(listPhrasebooks).toHaveBeenCalledWith('zh');
+	});
+
+	it('shows no phrasebook card when the language has none', async () => {
+		render(CoursesOverview, { context: ctx.context });
+		await screen.findByRole('heading', { name: 'Specialised courses' });
+		expect(screen.queryByRole('heading', { name: 'Phrasebook' })).toBeNull();
 	});
 
 	it('says so when the language has no course', async () => {

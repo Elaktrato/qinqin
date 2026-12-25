@@ -1,0 +1,2384 @@
+{
+ "version": 1,
+ "language": "ms",
+ "mark": "Buku frasa",
+ "translations": [
+  "en"
+ ],
+ "situations": [
+  {
+   "id": "essentials",
+   "tip": {
+    "en": "Address a man as encik and a woman as puan (or cik for a young woman) instead of saying 'you'. Start a question to a stranger with 'Tumpang tanya' (may I ask) or 'Maaf' (excuse me)."
+   },
+   "phrases": [
+    {
+     "text": "Selamat pagi.",
+     "reading": "",
+     "translation": {
+      "en": "Good morning."
+     },
+     "note": {
+      "en": "Later in the day: selamat tengah hari (midday), selamat petang (afternoon), selamat malam (evening)."
+     }
+    },
+    {
+     "text": "Apa khabar?",
+     "reading": "",
+     "translation": {
+      "en": "How are you?"
+     },
+     "note": {
+      "en": "The usual reply is 'Khabar baik' (I'm fine)."
+     }
+    },
+    {
+     "text": "Terima kasih.",
+     "reading": "",
+     "translation": {
+      "en": "Thank you."
+     }
+    },
+    {
+     "text": "Terima kasih banyak, encik.",
+     "reading": "",
+     "translation": {
+      "en": "Thank you very much, sir."
+     },
+     "note": {
+      "en": "Say puan to a woman."
+     }
+    },
+    {
+     "text": "Maaf.",
+     "reading": "",
+     "translation": {
+      "en": "Sorry. / Excuse me."
+     }
+    },
+    {
+     "text": "Tumpang tanya.",
+     "reading": "",
+     "translation": {
+      "en": "Excuse me, may I ask something?"
+     },
+     "note": {
+      "en": "The polite way to start a question to a stranger."
+     }
+    },
+    {
+     "text": "Tumpang lalu.",
+     "reading": "",
+     "translation": {
+      "en": "Excuse me, may I get past?"
+     },
+     "note": {
+      "en": "Said when squeezing past someone in a crowd or a narrow aisle."
+     }
+    },
+    {
+     "text": "Ya.",
+     "reading": "",
+     "translation": {
+      "en": "Yes."
+     }
+    },
+    {
+     "text": "Tidak, terima kasih.",
+     "reading": "",
+     "translation": {
+      "en": "No, thank you."
+     }
+    },
+    {
+     "text": "Saya tak faham.",
+     "reading": "",
+     "translation": {
+      "en": "I don't understand."
+     },
+     "note": {
+      "en": "Tak is the everyday spoken form of tidak; it is polite. In writing: Saya tidak faham."
+     }
+    },
+    {
+     "text": "Boleh cakap perlahan sikit?",
+     "reading": "",
+     "translation": {
+      "en": "Could you speak a bit more slowly?"
+     }
+    },
+    {
+     "text": "Boleh ulang sekali lagi?",
+     "reading": "",
+     "translation": {
+      "en": "Could you say that again?"
+     }
+    },
+    {
+     "text": "Encik boleh cakap bahasa Inggeris?",
+     "reading": "",
+     "translation": {
+      "en": "Do you speak English, sir?"
+     },
+     "note": {
+      "en": "To a woman: Puan boleh cakap bahasa Inggeris?"
+     }
+    },
+    {
+     "text": "Macam mana nak cakap 'thank you' dalam bahasa Melayu?",
+     "reading": "",
+     "translation": {
+      "en": "How do you say 'thank you' in Malay?"
+     }
+    },
+    {
+     "text": "Apa ini dalam bahasa Melayu?",
+     "reading": "",
+     "translation": {
+      "en": "What is this in Malay?"
+     }
+    },
+    {
+     "text": "Boleh tolong tulis?",
+     "reading": "",
+     "translation": {
+      "en": "Could you write it down, please?"
+     }
+    },
+    {
+     "text": "Di mana tandas?",
+     "reading": "",
+     "translation": {
+      "en": "Where is the toilet?"
+     }
+    },
+    {
+     "text": "Tak apa.",
+     "reading": "",
+     "translation": {
+      "en": "That's all right. / Never mind."
+     }
+    },
+    {
+     "text": "Selamat tinggal.",
+     "reading": "",
+     "translation": {
+      "en": "Goodbye."
+     },
+     "note": {
+      "en": "Said by the person leaving; to someone who leaves you say 'Selamat jalan'."
+     }
+    },
+    {
+     "text": "Jumpa lagi!",
+     "reading": "",
+     "translation": {
+      "en": "See you!"
+     }
+    },
+    {
+     "text": "Sama-sama.",
+     "reading": "",
+     "translation": {
+      "en": "You're welcome."
+     },
+     "hear": true
+    },
+    {
+     "text": "Khabar baik.",
+     "reading": "",
+     "translation": {
+      "en": "I'm fine."
+     },
+     "hear": true
+    },
+    {
+     "text": "Sekejap, ya.",
+     "reading": "",
+     "translation": {
+      "en": "Just a moment."
+     },
+     "hear": true
+    },
+    {
+     "text": "Boleh.",
+     "reading": "",
+     "translation": {
+      "en": "Yes, sure. / That's possible."
+     },
+     "hear": true
+    },
+    {
+     "text": "Tak boleh.",
+     "reading": "",
+     "translation": {
+      "en": "That's not possible. / That's not allowed."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "transport",
+   "tip": {
+    "en": "On the LRT and MRT in Kuala Lumpur you tap a token or a stored-value card in and out at the gates; keep it until you leave the station. With a street taxi, ask for the meter or agree on the fare first; many people book a ride in an e-hailing app instead."
+   },
+   "phrases": [
+    {
+     "text": "Satu tiket sehala ke Ipoh.",
+     "reading": "",
+     "translation": {
+      "en": "One single ticket to Ipoh, please."
+     }
+    },
+    {
+     "text": "Dua tiket pergi balik ke Melaka.",
+     "reading": "",
+     "translation": {
+      "en": "Two return tickets to Melaka, please."
+     }
+    },
+    {
+     "text": "Tiket pergi balik berapa?",
+     "reading": "",
+     "translation": {
+      "en": "How much is a return ticket?"
+     }
+    },
+    {
+     "text": "Kaunter tiket di mana?",
+     "reading": "",
+     "translation": {
+      "en": "Where is the ticket counter?"
+     }
+    },
+    {
+     "text": "Tren ke KL Sentral di platform mana?",
+     "reading": "",
+     "translation": {
+      "en": "Which platform is the train to KL Sentral on?"
+     }
+    },
+    {
+     "text": "Tren seterusnya pukul berapa?",
+     "reading": "",
+     "translation": {
+      "en": "What time is the next train?"
+     }
+    },
+    {
+     "text": "Bas ke Melaka bertolak pukul berapa?",
+     "reading": "",
+     "translation": {
+      "en": "What time does the bus to Melaka leave?"
+     }
+    },
+    {
+     "text": "Bas ini pergi ke Bukit Bintang?",
+     "reading": "",
+     "translation": {
+      "en": "Does this bus go to Bukit Bintang?"
+     }
+    },
+    {
+     "text": "Bas ini berhenti di Seremban?",
+     "reading": "",
+     "translation": {
+      "en": "Does this bus stop at Seremban?"
+     }
+    },
+    {
+     "text": "Perhentian bas di mana?",
+     "reading": "",
+     "translation": {
+      "en": "Where is the bus stop?"
+     }
+    },
+    {
+     "text": "Perjalanan ke Ipoh berapa lama?",
+     "reading": "",
+     "translation": {
+      "en": "How long is the journey to Ipoh?"
+     }
+    },
+    {
+     "text": "Tolong beritahu saya bila sampai di Pasar Seni.",
+     "reading": "",
+     "translation": {
+      "en": "Please tell me when we get to Pasar Seni."
+     }
+    },
+    {
+     "text": "Saya nak tambah nilai kad ini.",
+     "reading": "",
+     "translation": {
+      "en": "I'd like to top up this card."
+     }
+    },
+    {
+     "text": "Encik, teksi ini pakai meter?",
+     "reading": "",
+     "translation": {
+      "en": "Does this taxi use the meter, sir?"
+     }
+    },
+    {
+     "text": "Tolong hantar saya ke hotel ini.",
+     "reading": "",
+     "translation": {
+      "en": "Please take me to this hotel."
+     },
+     "note": {
+      "en": "Show the address on your phone or the hotel card."
+     }
+    },
+    {
+     "text": "Berapa tambang ke lapangan terbang?",
+     "reading": "",
+     "translation": {
+      "en": "How much is the fare to the airport?"
+     }
+    },
+    {
+     "text": "Tolong berhenti di sini.",
+     "reading": "",
+     "translation": {
+      "en": "Please stop here."
+     }
+    },
+    {
+     "text": "Di mana kaunter daftar masuk?",
+     "reading": "",
+     "translation": {
+      "en": "Where is the check-in counter?"
+     }
+    },
+    {
+     "text": "Sehala atau pergi balik?",
+     "reading": "",
+     "translation": {
+      "en": "Single or return?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Kereta api bertolak dari platform tiga.",
+     "reading": "",
+     "translation": {
+      "en": "The train leaves from platform three."
+     },
+     "hear": true
+    },
+    {
+     "text": "Tukar tren di stesen Pasar Seni.",
+     "reading": "",
+     "translation": {
+      "en": "Change trains at Pasar Seni station."
+     },
+     "hear": true
+    },
+    {
+     "text": "Stesen seterusnya, KL Sentral.",
+     "reading": "",
+     "translation": {
+      "en": "Next station, KL Sentral."
+     },
+     "hear": true
+    },
+    {
+     "text": "Encik nak ke mana?",
+     "reading": "",
+     "translation": {
+      "en": "Where would you like to go, sir?"
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "directions",
+   "tip": {
+    "en": "People often give directions by landmarks: lampu isyarat (traffic lights), simpang (junction), masjid (mosque). Pavements can end suddenly and the midday heat is strong, so for more than a short walk a taxi is often easier."
+   },
+   "phrases": [
+    {
+     "text": "Tumpang tanya, stesen LRT di mana?",
+     "reading": "",
+     "translation": {
+      "en": "Excuse me, where is the LRT station?"
+     }
+    },
+    {
+     "text": "Macam mana nak pergi ke Pasar Seni?",
+     "reading": "",
+     "translation": {
+      "en": "How do I get to Pasar Seni?"
+     }
+    },
+    {
+     "text": "Saya nak pergi ke alamat ini.",
+     "reading": "",
+     "translation": {
+      "en": "I want to go to this address."
+     }
+    },
+    {
+     "text": "Jauh tak dari sini?",
+     "reading": "",
+     "translation": {
+      "en": "Is it far from here?"
+     }
+    },
+    {
+     "text": "Boleh jalan kaki ke sana?",
+     "reading": "",
+     "translation": {
+      "en": "Can I walk there?"
+     }
+    },
+    {
+     "text": "Berapa minit jalan kaki?",
+     "reading": "",
+     "translation": {
+      "en": "How many minutes on foot?"
+     }
+    },
+    {
+     "text": "Boleh tunjukkan di peta?",
+     "reading": "",
+     "translation": {
+      "en": "Can you show me on the map?"
+     }
+    },
+    {
+     "text": "Adakah ini jalan ke Masjid Jamek?",
+     "reading": "",
+     "translation": {
+      "en": "Is this the way to Masjid Jamek?"
+     }
+    },
+    {
+     "text": "Saya sesat.",
+     "reading": "",
+     "translation": {
+      "en": "I'm lost."
+     }
+    },
+    {
+     "text": "Di mana pasar raya yang terdekat?",
+     "reading": "",
+     "translation": {
+      "en": "Where is the nearest supermarket?"
+     }
+    },
+    {
+     "text": "Ada ATM dekat sini?",
+     "reading": "",
+     "translation": {
+      "en": "Is there an ATM near here?"
+     }
+    },
+    {
+     "text": "Belok kiri atau kanan?",
+     "reading": "",
+     "translation": {
+      "en": "Do I turn left or right?"
+     }
+    },
+    {
+     "text": "Di sebelah mana?",
+     "reading": "",
+     "translation": {
+      "en": "On which side?"
+     }
+    },
+    {
+     "text": "Terima kasih atas bantuan encik.",
+     "reading": "",
+     "translation": {
+      "en": "Thank you for your help, sir."
+     }
+    },
+    {
+     "text": "Jalan terus, kemudian belok kiri.",
+     "reading": "",
+     "translation": {
+      "en": "Go straight on, then turn left."
+     },
+     "hear": true
+    },
+    {
+     "text": "Belok kanan di lampu isyarat.",
+     "reading": "",
+     "translation": {
+      "en": "Turn right at the traffic lights."
+     },
+     "hear": true
+    },
+    {
+     "text": "Lintas jalan di lampu isyarat.",
+     "reading": "",
+     "translation": {
+      "en": "Cross the road at the traffic lights."
+     },
+     "hear": true
+    },
+    {
+     "text": "Hotel itu di seberang jalan.",
+     "reading": "",
+     "translation": {
+      "en": "The hotel is across the road."
+     },
+     "hear": true
+    },
+    {
+     "text": "Tak jauh, dekat saja.",
+     "reading": "",
+     "translation": {
+      "en": "It's not far, it's close."
+     },
+     "hear": true
+    },
+    {
+     "text": "Lebih kurang lima minit jalan kaki.",
+     "reading": "",
+     "translation": {
+      "en": "About five minutes on foot."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "hotel",
+   "tip": {
+    "en": "Foreign guests pay a tourism tax (cukai pelancongan), a fixed amount per room per night (RM10 for years), usually at the hotel and often on top of the price you booked online. Many hotels also take a refundable deposit at check-in."
+   },
+   "phrases": [
+    {
+     "text": "Saya ada tempahan atas nama Smith.",
+     "reading": "",
+     "translation": {
+      "en": "I have a booking in the name of Smith."
+     }
+    },
+    {
+     "text": "Saya nak daftar masuk.",
+     "reading": "",
+     "translation": {
+      "en": "I'd like to check in."
+     }
+    },
+    {
+     "text": "Ada bilik kosong malam ini?",
+     "reading": "",
+     "translation": {
+      "en": "Is there a free room tonight?"
+     }
+    },
+    {
+     "text": "Sarapan termasuk?",
+     "reading": "",
+     "translation": {
+      "en": "Is breakfast included?"
+     }
+    },
+    {
+     "text": "Sarapan pukul berapa?",
+     "reading": "",
+     "translation": {
+      "en": "What time is breakfast?"
+     }
+    },
+    {
+     "text": "Kata laluan Wi-Fi apa?",
+     "reading": "",
+     "translation": {
+      "en": "What's the Wi-Fi password?"
+     }
+    },
+    {
+     "text": "Daftar keluar pukul berapa?",
+     "reading": "",
+     "translation": {
+      "en": "What time is check-out?"
+     }
+    },
+    {
+     "text": "Saya nak daftar keluar.",
+     "reading": "",
+     "translation": {
+      "en": "I'd like to check out."
+     }
+    },
+    {
+     "text": "Boleh saya daftar keluar lewat?",
+     "reading": "",
+     "translation": {
+      "en": "Could I check out late?"
+     }
+    },
+    {
+     "text": "Boleh saya simpan beg di sini sampai pukul lima?",
+     "reading": "",
+     "translation": {
+      "en": "Can I leave my bag here until five?"
+     }
+    },
+    {
+     "text": "Boleh bayar dengan kad?",
+     "reading": "",
+     "translation": {
+      "en": "Can I pay by card?"
+     }
+    },
+    {
+     "text": "Helo, saya dari bilik 815.",
+     "reading": "",
+     "translation": {
+      "en": "Hello, this is room 815."
+     },
+     "note": {
+      "en": "On the room phone."
+     }
+    },
+    {
+     "text": "Kad kunci saya tak berfungsi.",
+     "reading": "",
+     "translation": {
+      "en": "My key card doesn't work."
+     }
+    },
+    {
+     "text": "Penyaman udara dalam bilik saya rosak.",
+     "reading": "",
+     "translation": {
+      "en": "The air conditioning in my room isn't working."
+     },
+     "note": {
+      "en": "In everyday speech many people say aircond."
+     }
+    },
+    {
+     "text": "Tak ada air panas.",
+     "reading": "",
+     "translation": {
+      "en": "There's no hot water."
+     }
+    },
+    {
+     "text": "Tak ada tuala dalam bilik.",
+     "reading": "",
+     "translation": {
+      "en": "There are no towels in the room."
+     }
+    },
+    {
+     "text": "Tolong hantar tuala ke bilik 512.",
+     "reading": "",
+     "translation": {
+      "en": "Please send towels to room 512."
+     }
+    },
+    {
+     "text": "Boleh saya tengok pasport encik?",
+     "reading": "",
+     "translation": {
+      "en": "May I see your passport, sir?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Ada deposit seratus ringgit.",
+     "reading": "",
+     "translation": {
+      "en": "There's a deposit of a hundred ringgit."
+     },
+     "hear": true
+    },
+    {
+     "text": "Bilik encik di tingkat lima.",
+     "reading": "",
+     "translation": {
+      "en": "Your room is on the fifth floor, sir."
+     },
+     "hear": true
+    },
+    {
+     "text": "Ini kunci bilik puan.",
+     "reading": "",
+     "translation": {
+      "en": "Here is your room key, madam."
+     },
+     "hear": true
+    },
+    {
+     "text": "Sarapan dari pukul tujuh hingga pukul sepuluh pagi.",
+     "reading": "",
+     "translation": {
+      "en": "Breakfast is from seven to ten in the morning."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "eating",
+   "tip": {
+    "en": "Tipping is not expected in Malaysia, and many restaurants already add a service charge to the bill. At hawker stalls and coffee shops you order at the stall and often pay cash or by QR code."
+   },
+   "phrases": [
+    {
+     "text": "Ada meja untuk dua orang?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have a table for two?"
+     }
+    },
+    {
+     "text": "Boleh saya tengok menu?",
+     "reading": "",
+     "translation": {
+      "en": "May I see the menu?"
+     }
+    },
+    {
+     "text": "Apa yang sedap di sini?",
+     "reading": "",
+     "translation": {
+      "en": "What's good here?"
+     },
+     "note": {
+      "en": "The natural way to ask for a recommendation."
+     }
+    },
+    {
+     "text": "Saya nak satu teh tarik kurang manis.",
+     "reading": "",
+     "translation": {
+      "en": "I'd like one teh tarik, less sweet."
+     }
+    },
+    {
+     "text": "Bagi saya dua roti canai.",
+     "reading": "",
+     "translation": {
+      "en": "Two roti canai for me, please."
+     }
+    },
+    {
+     "text": "Saya nak yang ini.",
+     "reading": "",
+     "translation": {
+      "en": "I'd like this one."
+     },
+     "note": {
+      "en": "Point at the dish or the picture on the menu; handy at hawker stalls."
+     }
+    },
+    {
+     "text": "Ini pedas tak?",
+     "reading": "",
+     "translation": {
+      "en": "Is this spicy?"
+     }
+    },
+    {
+     "text": "Jangan pedas sangat, ya.",
+     "reading": "",
+     "translation": {
+      "en": "Not too spicy, please."
+     }
+    },
+    {
+     "text": "Satu air kosong, ya.",
+     "reading": "",
+     "translation": {
+      "en": "A glass of plain water, please."
+     },
+     "note": {
+      "en": "Air suam is warm water, ais kosong is iced water."
+     }
+    },
+    {
+     "text": "Satu kopi O kosong.",
+     "reading": "",
+     "translation": {
+      "en": "One black coffee, no sugar."
+     }
+    },
+    {
+     "text": "Bungkus satu nasi lemak.",
+     "reading": "",
+     "translation": {
+      "en": "One nasi lemak to take away."
+     },
+     "note": {
+      "en": "Many people say tapau instead of bungkus."
+     }
+    },
+    {
+     "text": "Kedai makan ini halal?",
+     "reading": "",
+     "translation": {
+      "en": "Is this restaurant halal?"
+     }
+    },
+    {
+     "text": "Sedap! Terima kasih.",
+     "reading": "",
+     "translation": {
+      "en": "Delicious! Thank you."
+     }
+    },
+    {
+     "text": "Boleh minta bil?",
+     "reading": "",
+     "translation": {
+      "en": "Could I have the bill, please?"
+     }
+    },
+    {
+     "text": "Berapa semua?",
+     "reading": "",
+     "translation": {
+      "en": "How much is it altogether?"
+     }
+    },
+    {
+     "text": "Boleh bayar dengan kad?",
+     "reading": "",
+     "translation": {
+      "en": "Can I pay by card?"
+     }
+    },
+    {
+     "text": "Boleh bayar guna kod QR?",
+     "reading": "",
+     "translation": {
+      "en": "Can I pay by QR code?"
+     }
+    },
+    {
+     "text": "Bang, kira!",
+     "reading": "",
+     "translation": {
+      "en": "The bill, please!"
+     },
+     "note": {
+      "en": "Casual, for a hawker stall or coffee shop; bang is for a young man, kak for a young woman."
+     }
+    },
+    {
+     "text": "Nak minum apa?",
+     "reading": "",
+     "translation": {
+      "en": "What would you like to drink?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Nak makan apa?",
+     "reading": "",
+     "translation": {
+      "en": "What would you like to eat?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Makan sini atau bungkus?",
+     "reading": "",
+     "translation": {
+      "en": "Eat here or take away?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Semua lima belas ringgit.",
+     "reading": "",
+     "translation": {
+      "en": "That's fifteen ringgit altogether."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "diet",
+   "tip": {
+    "en": "Many dishes contain belacan (shrimp paste), ikan bilis (anchovies), oyster sauce or peanuts in the sambal, even when no meat is visible. Vegetarian restaurants (often Indian or Chinese Buddhist) are the easiest choice."
+   },
+   "phrases": [
+    {
+     "text": "Saya alah kepada kacang tanah dan kacang lain seperti badam, gajus dan walnut.",
+     "reading": "",
+     "translation": {
+      "en": "I'm allergic to peanuts and other nuts such as almonds, cashews and walnuts."
+     }
+    },
+    {
+     "text": "Saya alah kepada makanan laut, termasuk udang, ketam, kerang-kerangan, sotong dan belacan.",
+     "reading": "",
+     "translation": {
+      "en": "I'm allergic to seafood, including prawns, crab, shellfish, squid and shrimp paste."
+     }
+    },
+    {
+     "text": "Saya alah kepada gluten. Saya tidak boleh makan apa-apa yang ada gandum, termasuk tepung gandum dan kicap.",
+     "reading": "",
+     "translation": {
+      "en": "I'm allergic to gluten. I can't eat anything with wheat in it, including wheat flour and soy sauce."
+     }
+    },
+    {
+     "text": "Saya alah kepada susu dan hasil tenusu.",
+     "reading": "",
+     "translation": {
+      "en": "I'm allergic to milk and dairy products."
+     }
+    },
+    {
+     "text": "Saya alah kepada telur.",
+     "reading": "",
+     "translation": {
+      "en": "I'm allergic to eggs."
+     }
+    },
+    {
+     "text": "Alahan saya sangat teruk. Sedikit pun boleh membahayakan nyawa saya.",
+     "reading": "",
+     "translation": {
+      "en": "My allergy is very serious. Even a small amount can be life-threatening."
+     }
+    },
+    {
+     "text": "Saya vegetarian. Saya tidak makan daging, ayam, ikan atau makanan laut.",
+     "reading": "",
+     "translation": {
+      "en": "I'm vegetarian. I don't eat meat, chicken, fish or seafood."
+     }
+    },
+    {
+     "text": "Saya vegan. Saya tidak makan apa-apa hasil haiwan, termasuk telur dan susu.",
+     "reading": "",
+     "translation": {
+      "en": "I'm vegan. I don't eat any animal products, including eggs and milk."
+     }
+    },
+    {
+     "text": "Saya tidak makan babi.",
+     "reading": "",
+     "translation": {
+      "en": "I don't eat pork."
+     }
+    },
+    {
+     "text": "Saya tidak makan daging lembu.",
+     "reading": "",
+     "translation": {
+      "en": "I don't eat beef."
+     }
+    },
+    {
+     "text": "Saya tidak makan ikan.",
+     "reading": "",
+     "translation": {
+      "en": "I don't eat fish."
+     }
+    },
+    {
+     "text": "Ada makanan vegetarian?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have vegetarian food?"
+     }
+    },
+    {
+     "text": "Ada kacang dalam makanan ini?",
+     "reading": "",
+     "translation": {
+      "en": "Are there nuts in this food?"
+     }
+    },
+    {
+     "text": "Ada belacan atau udang kering dalam masakan ini?",
+     "reading": "",
+     "translation": {
+      "en": "Is there shrimp paste or dried shrimp in this dish?"
+     }
+    },
+    {
+     "text": "Masakan ini ada ikan bilis atau sos tiram?",
+     "reading": "",
+     "translation": {
+      "en": "Does this dish have anchovies or oyster sauce in it?"
+     }
+    },
+    {
+     "text": "Boleh masak tanpa kacang?",
+     "reading": "",
+     "translation": {
+      "en": "Could you cook it without nuts?"
+     }
+    },
+    {
+     "text": "Saya ada kencing manis. Tolong jangan letak gula.",
+     "reading": "",
+     "translation": {
+      "en": "I'm diabetic. Please don't add sugar."
+     }
+    },
+    {
+     "text": "Saya tak boleh makan pedas.",
+     "reading": "",
+     "translation": {
+      "en": "I can't eat spicy food."
+     }
+    },
+    {
+     "text": "Ada kacang tanah.",
+     "reading": "",
+     "translation": {
+      "en": "It has peanuts in it."
+     },
+     "hear": true
+    },
+    {
+     "text": "Tak ada daging.",
+     "reading": "",
+     "translation": {
+      "en": "There's no meat in it."
+     },
+     "hear": true
+    },
+    {
+     "text": "Saya tanya tukang masak dulu.",
+     "reading": "",
+     "translation": {
+      "en": "I'll ask the cook first."
+     },
+     "hear": true
+    },
+    {
+     "text": "Semua makanan di sini halal.",
+     "reading": "",
+     "translation": {
+      "en": "All the food here is halal."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "shopping",
+   "tip": {
+    "en": "Bargaining is normal at markets and night markets (pasar malam), not in malls or shops with price tags. Small stalls often take only cash or a QR code payment, and many shops charge a small fee for a plastic bag."
+   },
+   "phrases": [
+    {
+     "text": "Berapa harga ini?",
+     "reading": "",
+     "translation": {
+      "en": "How much is this?"
+     }
+    },
+    {
+     "text": "Berapa harga baju ini?",
+     "reading": "",
+     "translation": {
+      "en": "How much is this shirt?"
+     }
+    },
+    {
+     "text": "Saya tengok-tengok dulu.",
+     "reading": "",
+     "translation": {
+      "en": "I'm just looking."
+     }
+    },
+    {
+     "text": "Ada saiz lebih besar?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have a bigger size?"
+     }
+    },
+    {
+     "text": "Ada saiz lebih kecil?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have a smaller size?"
+     }
+    },
+    {
+     "text": "Ada warna lain?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have another colour?"
+     }
+    },
+    {
+     "text": "Boleh saya cuba?",
+     "reading": "",
+     "translation": {
+      "en": "May I try it on?"
+     }
+    },
+    {
+     "text": "Bilik persalinan di mana?",
+     "reading": "",
+     "translation": {
+      "en": "Where is the fitting room?"
+     }
+    },
+    {
+     "text": "Saya ambil yang ini.",
+     "reading": "",
+     "translation": {
+      "en": "I'll take this one."
+     }
+    },
+    {
+     "text": "Mahal sangat, boleh kurang sikit?",
+     "reading": "",
+     "translation": {
+      "en": "That's very expensive, can you go a bit lower?"
+     },
+     "note": {
+      "en": "Only at markets and stalls."
+     }
+    },
+    {
+     "text": "Kalau saya beli dua, berapa?",
+     "reading": "",
+     "translation": {
+      "en": "If I buy two, how much?"
+     }
+    },
+    {
+     "text": "Boleh saya bayar dengan kad kredit?",
+     "reading": "",
+     "translation": {
+      "en": "Can I pay by credit card?"
+     }
+    },
+    {
+     "text": "Boleh minta beg plastik?",
+     "reading": "",
+     "translation": {
+      "en": "Could I have a plastic bag?"
+     }
+    },
+    {
+     "text": "Boleh minta resit?",
+     "reading": "",
+     "translation": {
+      "en": "Could I have a receipt?"
+     }
+    },
+    {
+     "text": "Boleh tukar kalau tak muat?",
+     "reading": "",
+     "translation": {
+      "en": "Can I exchange it if it doesn't fit?"
+     }
+    },
+    {
+     "text": "Tak apa, terima kasih.",
+     "reading": "",
+     "translation": {
+      "en": "Never mind, thank you."
+     }
+    },
+    {
+     "text": "Saiz apa?",
+     "reading": "",
+     "translation": {
+      "en": "What size?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Bilik persalinan di sana.",
+     "reading": "",
+     "translation": {
+      "en": "The fitting room is over there."
+     },
+     "hear": true
+    },
+    {
+     "text": "Tunai sahaja.",
+     "reading": "",
+     "translation": {
+      "en": "Cash only."
+     },
+     "hear": true
+    },
+    {
+     "text": "Ini harga tetap.",
+     "reading": "",
+     "translation": {
+      "en": "This is a fixed price."
+     },
+     "hear": true
+    },
+    {
+     "text": "Nak beg?",
+     "reading": "",
+     "translation": {
+      "en": "Do you want a bag?"
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "sightseeing",
+   "tip": {
+    "en": "Mosques welcome visitors outside prayer times. Cover your arms and legs, take off your shoes, and women cover their hair; many large mosques lend robes and headscarves at the entrance free of charge."
+   },
+   "phrases": [
+    {
+     "text": "Muzium buka pukul berapa?",
+     "reading": "",
+     "translation": {
+      "en": "What time does the museum open?"
+     }
+    },
+    {
+     "text": "Muzium tutup pukul berapa?",
+     "reading": "",
+     "translation": {
+      "en": "What time does the museum close?"
+     }
+    },
+    {
+     "text": "Hari ini buka?",
+     "reading": "",
+     "translation": {
+      "en": "Is it open today?"
+     }
+    },
+    {
+     "text": "Berapa harga tiket masuk?",
+     "reading": "",
+     "translation": {
+      "en": "How much is the entrance ticket?"
+     }
+    },
+    {
+     "text": "Dua tiket dewasa, satu kanak-kanak.",
+     "reading": "",
+     "translation": {
+      "en": "Two adult tickets and one child, please."
+     }
+    },
+    {
+     "text": "Ada diskaun untuk pelajar?",
+     "reading": "",
+     "translation": {
+      "en": "Is there a student discount?"
+     }
+    },
+    {
+     "text": "Masuk percuma untuk kanak-kanak?",
+     "reading": "",
+     "translation": {
+      "en": "Is entry free for children?"
+     }
+    },
+    {
+     "text": "Ada lawatan berpemandu dalam bahasa Inggeris?",
+     "reading": "",
+     "translation": {
+      "en": "Is there a guided tour in English?"
+     }
+    },
+    {
+     "text": "Lawatan seterusnya pukul berapa?",
+     "reading": "",
+     "translation": {
+      "en": "What time is the next tour?"
+     }
+    },
+    {
+     "text": "Di mana pintu masuk?",
+     "reading": "",
+     "translation": {
+      "en": "Where is the entrance?"
+     }
+    },
+    {
+     "text": "Ada peta percuma?",
+     "reading": "",
+     "translation": {
+      "en": "Is there a free map?"
+     }
+    },
+    {
+     "text": "Boleh saya ambil gambar di sini?",
+     "reading": "",
+     "translation": {
+      "en": "May I take photos here?"
+     }
+    },
+    {
+     "text": "Boleh tolong ambil gambar kami?",
+     "reading": "",
+     "translation": {
+      "en": "Could you take a photo of us?"
+     }
+    },
+    {
+     "text": "Adakah masjid ini buka untuk pelancong?",
+     "reading": "",
+     "translation": {
+      "en": "Is this mosque open to tourists?"
+     }
+    },
+    {
+     "text": "Boleh saya pinjam jubah dan tudung?",
+     "reading": "",
+     "translation": {
+      "en": "May I borrow a robe and a headscarf?"
+     }
+    },
+    {
+     "text": "Kasut boleh letak di mana?",
+     "reading": "",
+     "translation": {
+      "en": "Where can I leave my shoes?"
+     }
+    },
+    {
+     "text": "Masuk percuma.",
+     "reading": "",
+     "translation": {
+      "en": "Entry is free."
+     },
+     "hear": true
+    },
+    {
+     "text": "Muzium ini tutup hari Isnin.",
+     "reading": "",
+     "translation": {
+      "en": "This museum is closed on Mondays."
+     },
+     "hear": true
+    },
+    {
+     "text": "Sila tanggalkan kasut.",
+     "reading": "",
+     "translation": {
+      "en": "Please take off your shoes."
+     },
+     "hear": true
+    },
+    {
+     "text": "Puan perlu pakai tudung dan jubah.",
+     "reading": "",
+     "translation": {
+      "en": "You need to wear a headscarf and a robe, madam."
+     },
+     "hear": true
+    },
+    {
+     "text": "Dilarang mengambil gambar.",
+     "reading": "",
+     "translation": {
+      "en": "No photography."
+     },
+     "note": {
+      "en": "Often seen on signs."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "smalltalk",
+   "tip": {
+    "en": "'Dah makan?' (Have you eaten?) is a friendly greeting, not an invitation. Give and take things with your right hand, and point with your thumb rather than your index finger."
+   },
+   "phrases": [
+    {
+     "text": "Selamat berkenalan.",
+     "reading": "",
+     "translation": {
+      "en": "Nice to meet you."
+     }
+    },
+    {
+     "text": "Nama saya Anna.",
+     "reading": "",
+     "translation": {
+      "en": "My name is Anna."
+     }
+    },
+    {
+     "text": "Boleh saya tahu nama encik?",
+     "reading": "",
+     "translation": {
+      "en": "May I ask your name, sir?"
+     }
+    },
+    {
+     "text": "Saya berasal dari Jerman.",
+     "reading": "",
+     "translation": {
+      "en": "I'm from Germany."
+     }
+    },
+    {
+     "text": "Encik orang sini?",
+     "reading": "",
+     "translation": {
+      "en": "Are you from here, sir?"
+     }
+    },
+    {
+     "text": "Saya belajar bahasa Melayu.",
+     "reading": "",
+     "translation": {
+      "en": "I'm learning Malay."
+     }
+    },
+    {
+     "text": "Saya boleh cakap Melayu sikit saja.",
+     "reading": "",
+     "translation": {
+      "en": "I can only speak a little Malay."
+     }
+    },
+    {
+     "text": "Ini kali pertama saya ke Malaysia.",
+     "reading": "",
+     "translation": {
+      "en": "This is my first time in Malaysia."
+     }
+    },
+    {
+     "text": "Saya baru tiga hari di sini.",
+     "reading": "",
+     "translation": {
+      "en": "I've only been here three days."
+     }
+    },
+    {
+     "text": "Saya datang dengan keluarga saya.",
+     "reading": "",
+     "translation": {
+      "en": "I came with my family."
+     }
+    },
+    {
+     "text": "Cantiknya tempat ini!",
+     "reading": "",
+     "translation": {
+      "en": "This place is beautiful!"
+     }
+    },
+    {
+     "text": "Panas sangat hari ini!",
+     "reading": "",
+     "translation": {
+      "en": "It's very hot today!"
+     }
+    },
+    {
+     "text": "Saya suka makanan Malaysia.",
+     "reading": "",
+     "translation": {
+      "en": "I like Malaysian food."
+     }
+    },
+    {
+     "text": "Makanan apa yang sedap di sini?",
+     "reading": "",
+     "translation": {
+      "en": "What food is good here?"
+     }
+    },
+    {
+     "text": "Encik ada cadangan tempat yang menarik?",
+     "reading": "",
+     "translation": {
+      "en": "Can you recommend any interesting places, sir?"
+     }
+    },
+    {
+     "text": "Orang Malaysia sangat ramah.",
+     "reading": "",
+     "translation": {
+      "en": "Malaysians are very friendly."
+     }
+    },
+    {
+     "text": "Encik dari mana?",
+     "reading": "",
+     "translation": {
+      "en": "Where are you from, sir?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Pandai cakap Melayu!",
+     "reading": "",
+     "translation": {
+      "en": "You speak Malay well!"
+     },
+     "note": {
+      "en": "A modest reply: Sikit-sikit saja (just a little)."
+     },
+     "hear": true
+    },
+    {
+     "text": "Dah makan?",
+     "reading": "",
+     "translation": {
+      "en": "Have you eaten?"
+     },
+     "note": {
+      "en": "Reply 'Sudah' (yes) or 'Belum' (not yet)."
+     },
+     "hear": true
+    },
+    {
+     "text": "Dah lama di Malaysia?",
+     "reading": "",
+     "translation": {
+      "en": "Have you been in Malaysia long?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Datang seorang diri?",
+     "reading": "",
+     "translation": {
+      "en": "Did you come on your own?"
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "pharmacy",
+   "tip": {
+    "en": "Pharmacies (farmasi) are easy to find in towns and malls, and pharmacists usually speak English. For anything more than a minor problem, a private clinic (klinik) is quick and not expensive."
+   },
+   "phrases": [
+    {
+     "text": "Di mana farmasi yang terdekat?",
+     "reading": "",
+     "translation": {
+      "en": "Where is the nearest pharmacy?"
+     }
+    },
+    {
+     "text": "Ada ubat sakit kepala?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have something for a headache?"
+     }
+    },
+    {
+     "text": "Ada ubat selesema?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have something for a cold?"
+     }
+    },
+    {
+     "text": "Ada ubat batuk?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have cough medicine?"
+     }
+    },
+    {
+     "text": "Saya perlukan ubat untuk sakit tekak.",
+     "reading": "",
+     "translation": {
+      "en": "I need something for a sore throat."
+     }
+    },
+    {
+     "text": "Ada ubat cirit-birit?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have something for diarrhoea?"
+     }
+    },
+    {
+     "text": "Ada ubat sakit perut?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have something for a stomach ache?"
+     }
+    },
+    {
+     "text": "Ada ubat demam?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have something for a fever?"
+     }
+    },
+    {
+     "text": "Ada losyen penghalau nyamuk?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have mosquito repellent?"
+     }
+    },
+    {
+     "text": "Ada krim untuk gigitan nyamuk?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have a cream for mosquito bites?"
+     }
+    },
+    {
+     "text": "Ada plaster?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have plasters?"
+     }
+    },
+    {
+     "text": "Ubat ini perlu preskripsi?",
+     "reading": "",
+     "translation": {
+      "en": "Do I need a prescription for this?"
+     }
+    },
+    {
+     "text": "Berapa kali sehari saya perlu makan ubat ini?",
+     "reading": "",
+     "translation": {
+      "en": "How many times a day should I take this?"
+     }
+    },
+    {
+     "text": "Sebelum atau selepas makan?",
+     "reading": "",
+     "translation": {
+      "en": "Before or after meals?"
+     }
+    },
+    {
+     "text": "Ubat ini buat mengantuk tak?",
+     "reading": "",
+     "translation": {
+      "en": "Does this medicine make you drowsy?"
+     }
+    },
+    {
+     "text": "Ada alergi ubat?",
+     "reading": "",
+     "translation": {
+      "en": "Are you allergic to any medicine?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Ubat ini perlu preskripsi.",
+     "reading": "",
+     "translation": {
+      "en": "This medicine needs a prescription."
+     },
+     "hear": true
+    },
+    {
+     "text": "Makan ubat ini tiga kali sehari, selepas makan.",
+     "reading": "",
+     "translation": {
+      "en": "Take this medicine three times a day, after meals."
+     },
+     "hear": true
+    },
+    {
+     "text": "Makan dua biji setiap kali.",
+     "reading": "",
+     "translation": {
+      "en": "Take two tablets each time."
+     },
+     "hear": true
+    },
+    {
+     "text": "Minum banyak air.",
+     "reading": "",
+     "translation": {
+      "en": "Drink plenty of water."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "doctor",
+   "tip": {
+    "en": "Private clinics (klinik) see walk-in patients quickly; you pay at the counter, so ask for a receipt for your insurance. Dengue is common all year: see a doctor if you get a high fever."
+   },
+   "phrases": [
+    {
+     "text": "Saya perlu jumpa doktor.",
+     "reading": "",
+     "translation": {
+      "en": "I need to see a doctor."
+     }
+    },
+    {
+     "text": "Di mana klinik yang terdekat?",
+     "reading": "",
+     "translation": {
+      "en": "Where is the nearest clinic?"
+     }
+    },
+    {
+     "text": "Di mana hospital yang terdekat?",
+     "reading": "",
+     "translation": {
+      "en": "Where is the nearest hospital?"
+     }
+    },
+    {
+     "text": "Ada doktor yang boleh cakap bahasa Inggeris?",
+     "reading": "",
+     "translation": {
+      "en": "Is there a doctor who speaks English?"
+     }
+    },
+    {
+     "text": "Sakit di sini.",
+     "reading": "",
+     "translation": {
+      "en": "It hurts here."
+     }
+    },
+    {
+     "text": "Saya demam sejak semalam.",
+     "reading": "",
+     "translation": {
+      "en": "I've had a fever since yesterday."
+     }
+    },
+    {
+     "text": "Saya demam dan batuk.",
+     "reading": "",
+     "translation": {
+      "en": "I have a fever and a cough."
+     }
+    },
+    {
+     "text": "Perut saya sakit sejak semalam.",
+     "reading": "",
+     "translation": {
+      "en": "My stomach has hurt since yesterday."
+     }
+    },
+    {
+     "text": "Saya muntah dan cirit-birit.",
+     "reading": "",
+     "translation": {
+      "en": "I'm vomiting and I have diarrhoea."
+     }
+    },
+    {
+     "text": "Saya rasa pening.",
+     "reading": "",
+     "translation": {
+      "en": "I feel dizzy."
+     },
+     "note": {
+      "en": "Pening can also mean a headache; for a headache say 'Saya sakit kepala'."
+     }
+    },
+    {
+     "text": "Saya digigit nyamuk.",
+     "reading": "",
+     "translation": {
+      "en": "I was bitten by mosquitoes."
+     }
+    },
+    {
+     "text": "Saya ada alergi penisilin.",
+     "reading": "",
+     "translation": {
+      "en": "I'm allergic to penicillin."
+     }
+    },
+    {
+     "text": "Saya ada kencing manis.",
+     "reading": "",
+     "translation": {
+      "en": "I'm diabetic."
+     }
+    },
+    {
+     "text": "Saya ada asma.",
+     "reading": "",
+     "translation": {
+      "en": "I have asthma."
+     }
+    },
+    {
+     "text": "Saya sedang mengandung.",
+     "reading": "",
+     "translation": {
+      "en": "I'm pregnant."
+     }
+    },
+    {
+     "text": "Saya makan ubat ini setiap hari.",
+     "reading": "",
+     "translation": {
+      "en": "I take this medicine every day."
+     }
+    },
+    {
+     "text": "Saya ada insurans perjalanan.",
+     "reading": "",
+     "translation": {
+      "en": "I have travel insurance."
+     }
+    },
+    {
+     "text": "Boleh minta resit untuk insurans?",
+     "reading": "",
+     "translation": {
+      "en": "Could I have a receipt for my insurance?"
+     }
+    },
+    {
+     "text": "Sila duduk.",
+     "reading": "",
+     "translation": {
+      "en": "Please sit down."
+     },
+     "hear": true
+    },
+    {
+     "text": "Apa masalah puan?",
+     "reading": "",
+     "translation": {
+      "en": "What seems to be the problem, madam?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Sakit di mana?",
+     "reading": "",
+     "translation": {
+      "en": "Where does it hurt?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Sudah berapa lama?",
+     "reading": "",
+     "translation": {
+      "en": "How long has it been like this?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Saya ambil darah untuk ujian denggi.",
+     "reading": "",
+     "translation": {
+      "en": "I'll take some blood for a dengue test."
+     },
+     "hear": true
+    },
+    {
+     "text": "Sila bayar di kaunter.",
+     "reading": "",
+     "translation": {
+      "en": "Please pay at the counter."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "emergency",
+   "tip": {
+    "en": "The emergency number is 999 for police, ambulance and fire; from a mobile phone 112 also works. The fire brigade is called bomba. For a lost passport, get a police report first, then go to your embassy."
+   },
+   "phrases": [
+    {
+     "text": "Tolong!",
+     "reading": "",
+     "translation": {
+      "en": "Help!"
+     }
+    },
+    {
+     "text": "Tolong! Panggil polis!",
+     "reading": "",
+     "translation": {
+      "en": "Help! Call the police!"
+     }
+    },
+    {
+     "text": "Tolong panggil ambulans!",
+     "reading": "",
+     "translation": {
+      "en": "Please call an ambulance!"
+     }
+    },
+    {
+     "text": "Ada kemalangan, panggil ambulans!",
+     "reading": "",
+     "translation": {
+      "en": "There's been an accident, call an ambulance!"
+     }
+    },
+    {
+     "text": "Kebakaran! Panggil bomba!",
+     "reading": "",
+     "translation": {
+      "en": "Fire! Call the fire brigade!"
+     }
+    },
+    {
+     "text": "Kawan saya jatuh dan cedera.",
+     "reading": "",
+     "translation": {
+      "en": "My friend has fallen and is hurt."
+     }
+    },
+    {
+     "text": "Ada sesiapa boleh cakap bahasa Inggeris?",
+     "reading": "",
+     "translation": {
+      "en": "Does anyone here speak English?"
+     }
+    },
+    {
+     "text": "Di mana balai polis yang paling dekat?",
+     "reading": "",
+     "translation": {
+      "en": "Where is the nearest police station?"
+     }
+    },
+    {
+     "text": "Saya kehilangan pasport.",
+     "reading": "",
+     "translation": {
+      "en": "I've lost my passport."
+     }
+    },
+    {
+     "text": "Telefon saya hilang.",
+     "reading": "",
+     "translation": {
+      "en": "I've lost my phone."
+     }
+    },
+    {
+     "text": "Beg saya dicuri.",
+     "reading": "",
+     "translation": {
+      "en": "My bag has been stolen."
+     }
+    },
+    {
+     "text": "Beg tangan saya diragut!",
+     "reading": "",
+     "translation": {
+      "en": "My handbag was snatched!"
+     }
+    },
+    {
+     "text": "Dompet saya dicuri di pasar.",
+     "reading": "",
+     "translation": {
+      "en": "My wallet was stolen at the market."
+     }
+    },
+    {
+     "text": "Saya perlu buat laporan polis.",
+     "reading": "",
+     "translation": {
+      "en": "I need to make a police report."
+     }
+    },
+    {
+     "text": "Boleh minta salinan laporan untuk insurans?",
+     "reading": "",
+     "translation": {
+      "en": "Could I have a copy of the report for my insurance?"
+     }
+    },
+    {
+     "text": "Di mana kedutaan Jerman?",
+     "reading": "",
+     "translation": {
+      "en": "Where is the German embassy?"
+     },
+     "note": {
+      "en": "Commonwealth countries (the UK, Australia, Canada...) have a high commission: Suruhanjaya Tinggi."
+     }
+    },
+    {
+     "text": "Saya tertinggal beg dalam kereta api.",
+     "reading": "",
+     "translation": {
+      "en": "I left my bag on the train."
+     }
+    },
+    {
+     "text": "Bertenang, ya.",
+     "reading": "",
+     "translation": {
+      "en": "Stay calm."
+     },
+     "hear": true
+    },
+    {
+     "text": "Encik cedera?",
+     "reading": "",
+     "translation": {
+      "en": "Are you hurt, sir?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Bila dan di mana?",
+     "reading": "",
+     "translation": {
+      "en": "When and where?"
+     },
+     "hear": true
+    },
+    {
+     "text": "Apa yang ada dalam beg itu?",
+     "reading": "",
+     "translation": {
+      "en": "What was in the bag?"
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "phone",
+   "tip": {
+    "en": "A prepaid SIM must be registered with your passport; counters at the airport and in malls set it up for you. Top up (tambah nilai) at a convenience store or in the operator's app."
+   },
+   "phrases": [
+    {
+     "text": "Saya nak beli kad SIM prabayar.",
+     "reading": "",
+     "translation": {
+      "en": "I'd like to buy a prepaid SIM card."
+     }
+    },
+    {
+     "text": "Ada eSIM untuk pelancong?",
+     "reading": "",
+     "translation": {
+      "en": "Do you have an eSIM for tourists?"
+     }
+    },
+    {
+     "text": "Saya nak pakej data untuk dua minggu.",
+     "reading": "",
+     "translation": {
+      "en": "I'd like a data package for two weeks."
+     }
+    },
+    {
+     "text": "Pakej data ini berapa?",
+     "reading": "",
+     "translation": {
+      "en": "How much is this data package?"
+     }
+    },
+    {
+     "text": "Boleh tolong pasang kad SIM dalam telefon saya?",
+     "reading": "",
+     "translation": {
+      "en": "Could you put the SIM card in my phone for me?"
+     }
+    },
+    {
+     "text": "Macam mana nak tambah nilai?",
+     "reading": "",
+     "translation": {
+      "en": "How do I top up?"
+     }
+    },
+    {
+     "text": "Data internet saya tak berfungsi.",
+     "reading": "",
+     "translation": {
+      "en": "My mobile data isn't working."
+     }
+    },
+    {
+     "text": "Ada Wi-Fi di sini?",
+     "reading": "",
+     "translation": {
+      "en": "Is there Wi-Fi here?"
+     }
+    },
+    {
+     "text": "Kata laluan Wi-Fi apa?",
+     "reading": "",
+     "translation": {
+      "en": "What's the Wi-Fi password?"
+     }
+    },
+    {
+     "text": "Boleh saya cas telefon di sini?",
+     "reading": "",
+     "translation": {
+      "en": "Can I charge my phone here?"
+     }
+    },
+    {
+     "text": "Boleh saya pinjam pengecas?",
+     "reading": "",
+     "translation": {
+      "en": "Could I borrow a charger?"
+     }
+    },
+    {
+     "text": "Bateri telefon saya dah habis.",
+     "reading": "",
+     "translation": {
+      "en": "My phone battery is dead."
+     }
+    },
+    {
+     "text": "Tak ada isyarat di sini.",
+     "reading": "",
+     "translation": {
+      "en": "There's no signal here."
+     }
+    },
+    {
+     "text": "Maaf, talian tak jelas.",
+     "reading": "",
+     "translation": {
+      "en": "Sorry, the line isn't clear."
+     }
+    },
+    {
+     "text": "Tolong panggil teksi untuk saya.",
+     "reading": "",
+     "translation": {
+      "en": "Please call a taxi for me."
+     }
+    },
+    {
+     "text": "Saya perlu tengok pasport encik untuk daftar nombor ini.",
+     "reading": "",
+     "translation": {
+      "en": "I need to see your passport to register this number, sir."
+     },
+     "hear": true
+    },
+    {
+     "text": "Data tanpa had untuk tiga puluh hari.",
+     "reading": "",
+     "translation": {
+      "en": "Unlimited data for thirty days."
+     },
+     "hear": true
+    },
+    {
+     "text": "Dah siap.",
+     "reading": "",
+     "translation": {
+      "en": "It's done."
+     },
+     "hear": true
+    },
+    {
+     "text": "Ini nombor telefon encik.",
+     "reading": "",
+     "translation": {
+      "en": "Here is your phone number, sir."
+     },
+     "hear": true
+    }
+   ]
+  },
+  {
+   "id": "problems",
+   "tip": {
+    "en": "Stay calm and polite when something goes wrong: a raised voice makes everyone lose face and gets less done than a smile and 'Maaf, ada masalah sikit'."
+   },
+   "phrases": [
+    {
+     "text": "Maaf, ada masalah sikit.",
+     "reading": "",
+     "translation": {
+      "en": "Excuse me, there's a small problem."
+     }
+    },
+    {
+     "text": "Penerbangan saya lewat. Berapa lama lagi?",
+     "reading": "",
+     "translation": {
+      "en": "My flight is delayed. How much longer?"
+     }
+    },
+    {
+     "text": "Kereta api ke Ipoh dibatalkan?",
+     "reading": "",
+     "translation": {
+      "en": "Has the train to Ipoh been cancelled?"
+     }
+    },
+    {
+     "text": "Penerbangan saya sudah dibatalkan.",
+     "reading": "",
+     "translation": {
+      "en": "My flight has been cancelled."
+     }
+    },
+    {
+     "text": "Bas belum sampai.",
+     "reading": "",
+     "translation": {
+      "en": "The bus hasn't come yet."
+     }
+    },
+    {
+     "text": "Kami sudah tunggu satu jam.",
+     "reading": "",
+     "translation": {
+      "en": "We've already waited an hour."
+     }
+    },
+    {
+     "text": "Boleh saya tukar ke penerbangan esok?",
+     "reading": "",
+     "translation": {
+      "en": "Can I change to tomorrow's flight?"
+     }
+    },
+    {
+     "text": "Boleh saya tukar tempahan saya?",
+     "reading": "",
+     "translation": {
+      "en": "Can I change my booking?"
+     }
+    },
+    {
+     "text": "Saya nak batalkan tempahan saya.",
+     "reading": "",
+     "translation": {
+      "en": "I'd like to cancel my booking."
+     }
+    },
+    {
+     "text": "Boleh saya dapat bayaran balik?",
+     "reading": "",
+     "translation": {
+      "en": "Can I get a refund?"
+     }
+    },
+    {
+     "text": "Maaf, saya pesan teh, bukan kopi.",
+     "reading": "",
+     "translation": {
+      "en": "Sorry, I ordered tea, not coffee."
+     }
+    },
+    {
+     "text": "Saya tak pesan ini.",
+     "reading": "",
+     "translation": {
+      "en": "I didn't order this."
+     }
+    },
+    {
+     "text": "Makanan saya belum sampai.",
+     "reading": "",
+     "translation": {
+      "en": "My food hasn't come yet."
+     }
+    },
+    {
+     "text": "Maaf, bil ini salah.",
+     "reading": "",
+     "translation": {
+      "en": "Excuse me, this bill is wrong."
+     }
+    },
+    {
+     "text": "Boleh semak sekali lagi?",
+     "reading": "",
+     "translation": {
+      "en": "Could you check again?"
+     }
+    },
+    {
+     "text": "Bilik ini bising sangat. Boleh saya tukar bilik?",
+     "reading": "",
+     "translation": {
+      "en": "This room is very noisy. Could I change rooms?"
+     }
+    },
+    {
+     "text": "Baju ini koyak. Boleh tukar?",
+     "reading": "",
+     "translation": {
+      "en": "This shirt is torn. Can I exchange it?"
+     }
+    },
+    {
+     "text": "Boleh saya jumpa pengurus?",
+     "reading": "",
+     "translation": {
+      "en": "May I see the manager?"
+     }
+    },
+    {
+     "text": "Minta maaf, encik.",
+     "reading": "",
+     "translation": {
+      "en": "We're sorry, sir."
+     },
+     "hear": true
+    },
+    {
+     "text": "Saya faham, puan.",
+     "reading": "",
+     "translation": {
+      "en": "I understand, madam."
+     },
+     "hear": true
+    },
+    {
+     "text": "Kami belum dapat maklumat.",
+     "reading": "",
+     "translation": {
+      "en": "We don't have any information yet."
+     },
+     "hear": true
+    },
+    {
+     "text": "Penerbangan seterusnya pukul lapan malam.",
+     "reading": "",
+     "translation": {
+      "en": "The next flight is at eight in the evening."
+     },
+     "hear": true
+    },
+    {
+     "text": "Wang puan akan dipulangkan dalam tujuh hari.",
+     "reading": "",
+     "translation": {
+      "en": "Your money will be refunded within seven days, madam."
+     },
+     "hear": true
+    }
+   ]
+  }
+ ]
+}

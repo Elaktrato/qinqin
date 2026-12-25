@@ -15,6 +15,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **Phrasebook.** Courses has a **Phrasebook** for each study language: about 300 travel sentences in 14 situations
+  (from the pharmacy and the train station to allergies and emergencies), each with its reading, its meaning, audio
+  and a **Show this** button that fills the screen in large type for the person you talk to. It works offline once
+  opened, and **Keep audio offline** saves a situation's server-voice audio on the device. Written for qinqin and
+  reviewed by agents acting as native-speaker teachers (CC BY-SA 4.0); run `qinqin seed` once after the update
+  (Docker: `docker compose exec qinqin qinqin seed`) to install the phrasebooks.
 - **Printable study sheets.** Export on a deck page or in the card browser now also offers **Print or save as PDF**:
   a word list (with the meanings or the words left blank to test yourself on paper) or, for Chinese and Japanese, a
   writing sheet with each character's stroke order and practice boxes to trace and fill. The Android app prints
