@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {"word":"livre","key":"livre|noun","senses":[["Buch, das"]]},
+    {"word":"livre","key":"livre|noun|2","senses":[["eine alte, und danach eine fremde Währung"],["britische Einheit für Masse, die 453,5923696 g wiegt"],["inoffizielle französische Masseeinheit, die 500 g wiegt"],["alte französische Masseeinheit, die 489,5 g wiegt"]]},
+    {"word":"chien","key":"chien|noun","senses":[["Hund m; Haushund m; ein Säugetier der Familie der Hunde"],["Hahn m; eine Vorrichtung an Feuerwaffen zum Auslösen des Schusses"],["Beim Tarockspiel, Karten, die nach der Verteilung übrig sind."]]},
+    {"word":"char","key":"char|noun","senses":[["Fuder, Fuhre, Karren, Wagen, Fuhrwerk, Förderwagen, Hund, Hunt, Laufkatze"]]},
+    {"word":"courriel","key":"courriel|noun","senses":[["Austauschdienst von elektronischen Nachrichten; E-Mail"],["Nachricht, die per [1] verschickt worden ist; E-Mail"],["E-Mail-Adresse"]]},
+    {"word":"parler","key":"parler|verb","senses":[["sprechen, reden"]]},
+    {"word":"élève","key":"élève|noun","senses":[["der Schüler"],["die Schülerin"]]},
+    {"word":"septante","key":"septante|numeral","senses":[["sieben mal zehn, die Kardinalzahl zwischen 69 und 71"]]},
+    {"word":"pognon","key":"pognon|noun","senses":[["Geld"]]},
+    {"word":"ognon","key":"ognon|noun","senses":[["Schreibung der Reform von 1990 von oignon"]]},
+    {"word":"cuiller","key":"cuiller|noun","senses":[["andere Schreibung von cuillère"]]},
+    {"word":"fute","key":"fute|noun","senses":[["Hose, Buxe"]]},
+    {"word":"taco","key":"taco|noun","senses":[["Taco"]]}
+  ]
+}

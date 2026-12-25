@@ -1857,6 +1857,33 @@ kept)
 | `es-travel` | a specialised travel course beside `es-course` (bundled: `plugins/data/es-travel`, `REVIEW.md`): 12 units from the airport to complaints, with local tips for Spain, its own words looked up in the installed Spanish dictionary, sentences to build and dialogues with English and German translations; written for qinqin, reviewed by agents acting as native-speaker teachers of the Spanish of Spain and an adjudicator, not yet by a person | CC BY-SA 4.0 (qinqin contributors) | written for qinqin |
 | `es-culture` | a specialised culture course beside `es-course` (bundled: `plugins/data/es-culture`, `REVIEW.md`): 12 units on people, everyday life and the country of Spain, its own words looked up in the installed Spanish dictionary, sentences to build and reading texts with English and German translations; written for qinqin, reviewed by agents acting as native-speaker teachers of the Spanish of Spain and an adjudicator, not yet by a person | CC BY-SA 4.0 (qinqin contributors) | written for qinqin |
 
+## French
+
+French as a study language with English and German meanings, the French of **France** taught (standard French, the
+IPA of France); the words and senses of Quebec, Canada, Louisiana, Belgium, Switzerland and Africa are shown and
+labelled, never taught as the norm. The Spanish rules apply: one language pair per dictionary pack (fr→en or fr→de),
+shared data in language-only `fr-*` packs, every licence read again from the source's own page when the packs are built.
+The packs are built by `server/tools/romancepacks --language fr` (shared with Italian); nothing is pinned yet.
+
+**Sources surveyed (2026-12-25)**
+
+| Source | Use | Licence (as read; read again at build time) | Notes |
+|---|---|---|---|
+| English Wiktionary via kaikki.org (`kaikki.org/dictionary/French/`) | `fr-words`, `enwiktionary-fr-en`, `fr-forms` | CC BY-SA 4.0 / GFDL (we use CC BY-SA) | 593 MB, 404,127 lines, ≈107,000 entries that are no form page; senses labelled `Quebec`, `Canada`, `Louisiana`, `Belgium`, `Switzerland` and other regions; verb tables with the passé simple, both subjunctives and the auxiliary of the compound tenses (avoir + past participle); 306 pages of the 1990 reform's spellings (ognon) that name their headword only in the gloss |
+| German Wiktionary via kaikki.org (`kaikki.org/dewiktionary/Französisch/`) | `dewiktionary-fr-de` | CC BY-SA 4.0 / GFDL | 13,453 entries: German meanings are filled from the translation tables of German Wiktionary's German entries, as for Spanish |
+| FrequencyWords (`github.com/hermitdave/FrequencyWords`, `content/2018/fr/fr_full.txt`) | `fr-frequency`, `fr-levels` (planned) | MIT (code), CC BY-SA 4.0 (content) | OpenSubtitles 2018 |
+| Tatoeba (`fra`, `eng`, `deu`, links) | sentence packs (planned) | CC BY 2.0 FR (some CC0 1.0) | |
+| CEFR lists (France Éducation international, *Référentiels*; the FLELex lists) | not used | copyrighted or no open licence for redistribution | levels will be estimates, labelled as such |
+
+**Packs**
+
+| Pack | Kind | Licence | Built by |
+|---|---|---|---|
+| `fr-words` | words, IPA of France, grammar (gender, plural and feminine forms), conjugation tables with the auxiliary, variety and spelling labels; no meanings | CC BY-SA 4.0 | `server/tools/romancepacks --language fr` (the `romance-packs` workflow) |
+| `fr-forms` | form index: conjugated forms, agreeing past participles, plurals and feminines, contraction parts (du: de + le) | CC BY-SA 4.0 | `server/tools/romancepacks` |
+| `enwiktionary-fr-en` | English meanings | CC BY-SA 4.0 | `server/tools/romancepacks` |
+| `dewiktionary-fr-de` | German meanings (with the translation-table fill) | CC BY-SA 4.0 | `server/tools/romancepacks` |
+
 ## English
 
 English as a study language, British English taught (owner, 2026-12-24), with German and Croatian meanings and English
