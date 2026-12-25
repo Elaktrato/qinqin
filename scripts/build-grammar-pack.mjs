@@ -1258,7 +1258,7 @@ async function main(argv) {
 	const complete = args.includes('--complete');
 	if (args.some((a) => a !== '--check' && a !== '--complete')) {
 		fail(
-			'usage: node scripts/build-grammar-pack.mjs [--pack zh|ja|de|de-en|ru|ru-de|pt|pt-de|es|es-de|ko|ko-de|ms|lt|en-de|en-hr|it|it-de] [--check] [--complete] [--authored <dir>] [--out <dir>]'
+			'usage: node scripts/build-grammar-pack.mjs [--pack zh|ja|de|de-en|ru|ru-de|pt|pt-de|es|es-de|ko|ko-de|ms|lt|en-de|en-hr|it|it-de|fr|fr-de] [--check] [--complete] [--authored <dir>] [--out <dir>]'
 		);
 	}
 	const root = fileURLToPath(new URL('..', import.meta.url));
