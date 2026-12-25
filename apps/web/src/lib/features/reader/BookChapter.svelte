@@ -4,6 +4,7 @@
 	// inert) until the learner shows it; a graded text's own questions about the chapter follow the article.
 	import { tick, untrack } from 'svelte';
 	import { t } from '#lib/i18n/index.ts';
+	import { studyLang } from '#lib/i18n/lang.ts';
 	import type { Chapter } from '#lib/api/types.ts';
 	import { Button, IconButton } from '#lib/ui/index.ts';
 	import { gradedCatalogue } from '#lib/api/library.ts';
@@ -55,6 +56,7 @@
 		};
 	});
 	const questions = $derived(graded?.questions?.[content.n] ?? []);
+	const questionsLang = $derived(studyLang(graded?.language) ?? '');
 	let questionsHeading = $state<HTMLElement>();
 	let showTextButton = $state<HTMLElement>();
 	// A listen-first reading reached the chapter's end: on to the questions (or to Show the text without any).
@@ -167,7 +169,8 @@
 </article>
 {#if questions.length > 0}
 	{#key `${reader.book?.id}:${content.n}`}
-		<ChapterQuestions {questions} textLang={reader.textLang} bind:heading={questionsHeading} />
+		<!-- The questions are written in the file's script (simplified Chinese), whatever script the chapter shows. -->
+		<ChapterQuestions {questions} textLang={questionsLang} bind:heading={questionsHeading} />
 	{/key}
 {/if}
 {#if reader.book?.language && !reader.display.vertical}
