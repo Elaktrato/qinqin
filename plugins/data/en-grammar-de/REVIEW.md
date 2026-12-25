@@ -34,7 +34,7 @@ manifest's attribution and notice say so. Licence: CC BY-SA 4.0 (`LICENSE`).
 
 The blocking points of the late rounds were mostly `noOrder` flags (an example whose words also make a second
 correct order, such as a fronted time phrase or two sentences that read as naturally the other way round, is kept out
-of the word-order exercise; the code review of the pull request set 29 more such flags on two-sentence examples),
+of the word-order exercise; the code review of the pull request set 32 more such flags on two-sentence examples),
 a few wrong answers that were also correct (Have you just eaten?, he's grown a beard) and over-general rules (may
 only with I and we, the subject never left out, some and any never before a singular). The last rounds found no
 problem in most fragments. Fixes to the English examples went into `en-grammar-hr` too, and fixes that the

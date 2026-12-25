@@ -7104,7 +7104,7 @@
             "out",
             "on"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a2-phrasal-verbs-3",
@@ -7685,7 +7685,7 @@
             "clean one",
             "a clean it"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a2-one-ones-3",
@@ -7697,7 +7697,7 @@
             "it",
             "this"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a2-one-ones-4",
