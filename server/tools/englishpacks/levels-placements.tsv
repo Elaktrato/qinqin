@@ -375,6 +375,7 @@ sister	A1
 light	A2
 daughter	A1
 Mrs	A1
+Miss	A1
 somebody	A2
 dream	A2
 side	A2
@@ -826,6 +827,8 @@ experience	A2
 board	B1
 certain	B1
 tired	A1
+bored	A1
+interested	A1
 ice	A2
 form	A2
 afternoon	A1
@@ -1174,6 +1177,9 @@ due	B1
 plenty	B1
 art	A2
 excited	A2
+worried	A2
+surprised	A2
+pleased	A2
 page	A1
 excellent	A2
 military	B1
@@ -1201,6 +1207,7 @@ prefer	A2
 shirt	A1
 artist	A2
 pants	B1
+trousers	A1
 size	A2
 inspector	B2
 rose	B1
@@ -4634,6 +4641,7 @@ dread	B2
 peer	B2
 irrelevant	B2
 sixty	A1
+seventy	A1
 criticize	B1
 squash	B2
 refuge	B2
@@ -5981,6 +5989,7 @@ last-minute	B1
 pinpoint	B2
 bridesmaid	B2
 eighty	A1
+ninety	A1
 shaky	B2
 toothpaste	A2
 dominant	B2
@@ -6038,3 +6047,4 @@ intersection	B2
 ultrasound	B2
 vegan	B1
 adviser	B2
+embarrassed	B1

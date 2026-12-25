@@ -31,6 +31,8 @@ words most teachers would agree were placed wrongly:
 Afterwards the lower-case forms of capitalised words were corrected (*Greek*, *Indian*, *Christian* and *Ms*:
 FrequencyWords writes every word in lower case, so en-frequency gave *greek*'s count to the lower-case entry, another
 word), the abbreviations *dr.* and *ms.* dropped (*Dr* and *Ms* stay) and the eleven months the placing had dropped as
-names added at A1 beside *October*. The result is 6,036 words: ≈ A1 568, ≈ A2 1,051, ≈ B1 1,885, ≈ B2 2,532. A word can
-be a level off; corrections are welcome. Rebuild the pack after editing the placements
+names added at A1 beside *October*. A last check added core words the placing had missed, most of them outside the 8,000
+because their counts went to another entry: *Miss*, *seventy*, *ninety*, *bored*, *interested* and *trousers* at A1,
+*worried*, *surprised* and *pleased* at A2, *embarrassed* at B1. The result is 6,046 words: ≈ A1 574, ≈ A2 1,054, ≈ B1
+1,886, ≈ B2 2,532. A word can be a level off; corrections are welcome. Rebuild the pack after editing the placements
 (`docs/wiki/Data-and-licences.md`, `en-levels`).

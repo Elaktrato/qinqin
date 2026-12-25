@@ -570,6 +570,12 @@
 				{"form":"twenty-five","reading":""},
 				{"form":"nineteen","reading":""},
 				{"form":"eighty","reading":""},
+				{"form":"seventy","reading":""},
+				{"form":"ninety","reading":""},
+				{"form":"trousers","reading":""},
+				{"form":"bored","reading":""},
+				{"form":"interested","reading":""},
+				{"form":"Miss","reading":""},
 				{"form":"March","reading":""},
 				{"form":"May","reading":""}
 			]
@@ -1627,7 +1633,10 @@
 				{"form":"sandal","reading":""},
 				{"form":"geography","reading":""},
 				{"form":"toothpaste","reading":""},
-				{"form":"cappuccino","reading":""}
+				{"form":"cappuccino","reading":""},
+				{"form":"surprised","reading":""},
+				{"form":"worried","reading":""},
+				{"form":"pleased","reading":""}
 			]
 		},
 		{
@@ -3517,7 +3526,8 @@
 				{"form":"projector","reading":""},
 				{"form":"middle-aged","reading":""},
 				{"form":"revise","reading":""},
-				{"form":"vegan","reading":""}
+				{"form":"vegan","reading":""},
+				{"form":"embarrassed","reading":""}
 			]
 		},
 		{
