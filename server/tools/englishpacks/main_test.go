@@ -428,6 +428,148 @@ func TestSenseOrder(t *testing.T) {
 	if want := []string{"Mann", "Stein", "Gerede"}; !slices.Equal(got, want) {
 		t.Errorf("senseOrder = %v, want %v", got, want)
 	}
+	order := func(e kEntry) []string {
+		var out []string
+		for _, tr := range senseOrder(e) {
+			out = append(out, tr.Word)
+		}
+		return out
+	}
+	// son: the adopted son's table is the second sense's own, and the everyday table's label shares too few words with
+	// the first sense to stand there by itself; as the page-level label closest to the first sense, which has no table,
+	// it moves there. A label naming no word of the first sense stays last.
+	son := kEntry{
+		Senses: []kSense{
+			{Glosses: []string{"One's male offspring."}},
+			{Glosses: []string{"A male adopted person in relation to his adoptive parents."}, Translations: []kTranslation{{Code: "de", Word: "Adoptivsohn", Sense: "an adopted son"}}},
+		},
+		Translations: []kTranslation{
+			{Code: "de", Word: "Wortspiel", Sense: "pun"},
+			{Code: "de", Word: "Sohn", Sense: "a male person in relation to his parents"},
+		},
+	}
+	if got, want := order(son), []string{"Sohn", "Adoptivsohn", "Wortspiel"}; !slices.Equal(got, want) {
+		t.Errorf("son: senseOrder = %v, want %v", got, want)
+	}
+	for _, c := range []struct {
+		name string
+		e    kEntry
+		want []string
+	}{
+		{"a label already at the first sense: nothing moves", kEntry{
+			Senses:       []kSense{{Glosses: []string{"A female child."}}, {Glosses: []string{"A young woman."}, Translations: []kTranslation{{Code: "de", Word: "junge Frau"}}}},
+			Translations: []kTranslation{{Code: "de", Word: "Frau", Sense: "woman"}, {Code: "de", Word: "Mädchen", Sense: "female child"}},
+		}, []string{"Mädchen", "junge Frau", "Frau"}},
+		{"the first sense has its own table: nothing moves", kEntry{
+			Senses:       []kSense{{Glosses: []string{"A female child."}, Translations: []kTranslation{{Code: "de", Word: "Mädchen"}}}},
+			Translations: []kTranslation{{Code: "de", Word: "Kind", Sense: "child (colloquial)"}},
+		}, []string{"Mädchen", "Kind"}},
+		{"a tie: the first label in page order moves", kEntry{
+			Senses: []kSense{
+				{Glosses: []string{"A small, bright light."}},
+				{Glosses: []string{"A lamp post."}, Translations: []kTranslation{{Code: "de", Word: "Laterne"}}},
+			},
+			// both labels name too few of the first sense's words to be matched there, and each shares one word with it
+			Translations: []kTranslation{{Code: "de", Word: "Licht", Sense: "light source lamp"}, {Code: "de", Word: "Glanz", Sense: "bright shine glow"}},
+		}, []string{"Licht", "Laterne", "Glanz"}},
+		{"a table without a German or Croatian line neither wins nor blocks the move", kEntry{
+			Senses: []kSense{
+				{Glosses: []string{"One's male offspring."}},
+				{Glosses: []string{"A male adopted person in relation to his adoptive parents."}, Translations: []kTranslation{{Code: "de", Word: "Adoptivsohn"}}},
+			},
+			Translations: []kTranslation{{Code: "fr", Word: "rejeton", Sense: "offspring, scion"}, {Code: "de", Word: "Sohn", Sense: "a male person in relation to his parents"}},
+		}, []string{"Sohn", "rejeton", "Adoptivsohn"}},
+		{"a table without a German or Croatian line does not win the move", kEntry{
+			Senses: []kSense{
+				{Glosses: []string{"One's male offspring child."}},
+				{Glosses: []string{"A male adopted person in relation to his adoptive parents."}, Translations: []kTranslation{{Code: "de", Word: "Adoptivsohn"}}},
+			},
+			Translations: []kTranslation{{Code: "fr", Word: "fiston", Sense: "male offspring child kid boy lad sonny junior"}, {Code: "de", Word: "Sohn", Sense: "a male person in relation to his parents"}},
+		}, []string{"Sohn", "Adoptivsohn", "fiston"}},
+		{"a first sense with only a French table of its own takes the German one", kEntry{
+			Senses: []kSense{
+				{Glosses: []string{"One's male offspring."}, Translations: []kTranslation{{Code: "fr", Word: "fils"}}},
+				{Glosses: []string{"A male adopted person in relation to his adoptive parents."}, Translations: []kTranslation{{Code: "de", Word: "Adoptivsohn"}}},
+			},
+			Translations: []kTranslation{{Code: "de", Word: "Sohn", Sense: "a male person in relation to his parents"}},
+		}, []string{"fils", "Sohn", "Adoptivsohn"}},
+		{"a Croatian line makes a sense's own table", kEntry{
+			Senses:       []kSense{{Glosses: []string{"A female child."}, Translations: []kTranslation{{Code: "sh", Word: "djevojčica"}}}, {Glosses: []string{"A young woman."}}},
+			Translations: []kTranslation{{Code: "de", Word: "Kind", Sense: "(informal) a colloquial child"}, {Code: "de", Word: "Mädchen", Sense: "young woman"}},
+		}, []string{"djevojčica", "Mädchen", "Kind"}},
+		{"another label sharing a word does not displace the one at the first sense", kEntry{
+			Senses:       []kSense{{Glosses: []string{"A female child."}}, {Glosses: []string{"A young female adult."}, Translations: []kTranslation{{Code: "de", Word: "junge Frau"}}}},
+			Translations: []kTranslation{{Code: "de", Word: "Frau", Sense: "young female adult"}, {Code: "de", Word: "Mädchen", Sense: "female child"}},
+		}, []string{"Mädchen", "junge Frau", "Frau"}},
+		{"a label the match put at a later sense moves to the first", kEntry{
+			Senses: []kSense{
+				{Glosses: []string{"Of a green hue."}},
+				{Glosses: []string{"Having green as part of its colour; greenish."}},
+				{Glosses: []string{"(of fruit) Unripe."}, Translations: []kTranslation{{Code: "de", Word: "unreif"}}},
+			},
+			Translations: []kTranslation{{Code: "de", Word: "grün", Sense: "having green as its colour"}},
+		}, []string{"grün", "unreif"}},
+		{"a label that named no sense moves with one shared word", kEntry{
+			Senses: []kSense{
+				{Glosses: []string{"A seller of fresh fish."}},
+				{Glosses: []string{"A dog."}, Translations: []kTranslation{{Code: "de", Word: "Hund"}}},
+			},
+			Translations: []kTranslation{{Code: "de", Word: "Spieler", Sense: "(card games) fish who plays poorly"}},
+		}, []string{"Spieler", "Hund"}},
+		{"a dated first sense is not the first", kEntry{
+			Senses: []kSense{
+				{Glosses: []string{"A young unmarried male servant."}, Tags: []string{"obsolete"}},
+				{Glosses: []string{"A male child."}, Translations: []kTranslation{{Code: "de", Word: "Junge"}}},
+				{Glosses: []string{"A waiter or servant."}},
+			},
+			Translations: []kTranslation{{Code: "de", Word: "Kellner", Sense: "waiter or servant at table"}},
+		}, []string{"Junge", "Kellner"}},
+		{"a dated sense's table comes after the first sense's", kEntry{
+			Senses: []kSense{
+				{Glosses: []string{"A young unmarried male servant."}, Tags: []string{"obsolete"}, Translations: []kTranslation{{Code: "de", Word: "Knappe"}}},
+				{Glosses: []string{"A male child."}},
+			},
+			Translations: []kTranslation{{Code: "de", Word: "Junge", Sense: "male child, young male"}},
+		}, []string{"Junge", "Knappe"}},
+		{"a generic head noun is no shared word", kEntry{
+			Senses:       []kSense{{Glosses: []string{"A person who fishes."}}, {Glosses: []string{"(slang) A gullible person."}, Translations: []kTranslation{{Code: "de", Word: "Trottel"}}}},
+			Translations: []kTranslation{{Code: "de", Word: "Gimpel", Sense: "gullible person"}},
+		}, []string{"Trottel", "Gimpel"}},
+		{"the first sense is the first the words keep", kEntry{
+			Senses: []kSense{
+				{Glosses: []string{"plural of son"}, Tags: []string{"form-of"}},
+				{Glosses: []string{"One's male offspring."}},
+				{Glosses: []string{"A male adopted person in relation to his adoptive parents."}, Translations: []kTranslation{{Code: "de", Word: "Adoptivsohn"}}},
+			},
+			Translations: []kTranslation{{Code: "de", Word: "Sohn", Sense: "a male person in relation to his parents"}},
+		}, []string{"Sohn", "Adoptivsohn"}},
+	} {
+		if got := order(c.e); !slices.Equal(got, c.want) {
+			t.Errorf("%s: senseOrder = %v, want %v", c.name, got, c.want)
+		}
+	}
+	// Only a label loses its tail: a gloss keeps "see", and "see-through" is no cross-reference.
+	if w := labelWords("To look; see with the eyes."); !w["see"] || !w["eyes"] {
+		t.Errorf("a gloss keeps its words: %v", w)
+	}
+	if w := tableLabelWords("(see-through) transparent fabric"); !w["transparent"] || !w["through"] {
+		t.Errorf("see-through: %v", w)
+	}
+	if w := tableLabelWords("blue (dark; see also navy) colour"); !w["colour"] || w["navy"] {
+		t.Errorf("a see-also inside a bracket: %v", w)
+	}
+	if w := tableLabelWords("(see also navy) blue-coloured"); !w["blue"] || w["navy"] {
+		t.Errorf("a leading (see also ...): %v", w)
+	}
+	for _, label := range []string{"blue-coloured—see also navy", "blue-coloured, see also navy", "blue-coloured — See also navy blue", "blue-coloured – see also navy", "blue-coloured - see also navy", "blue-coloured (see also navy)", "blue-coloured; see also navy"} {
+		if w := tableLabelWords(label); w["see"] || w["navy"] || !w["blue"] || !w["coloured"] {
+			t.Errorf("%q: label words %v", label, w)
+		}
+	}
+	// blue: a label's "see also" names other entries, not the sense, so the label is matched without it.
+	if i, _ := labelSense([]kSense{{Glosses: []string{"Depressed, sad."}}, {Glosses: []string{"Of a blue hue."}}}, "blue-coloured — see also dark blue, light blue, navy blue, sky blue"); i != 1 {
+		t.Errorf("blue: label at sense %d, want 1", i)
+	}
 }
 
 func TestMarginal(t *testing.T) {

@@ -1,0 +1,2682 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Subjektpronomen: tu und Lei; das Weglassen des Pronomens",
+			"lesson": {
+				"id": "a1-subject-pronouns",
+				"level": "a1",
+				"title": "Subjektpronomen: io, tu, lui, lei, Lei und wann man sie weglässt",
+				"summary": "Das Italienische hat für jede Person ein Pronomen und zwei Arten, eine einzelne Person anzureden: tu (vertraut, du) und Lei (förmlich, Sie, mit der Verbform von lei). Mehrere Personen redest du mit voi an. Die Verbendung zeigt die Person schon, deshalb lässt man das Pronomen meist weg: sono di Roma.",
+				"pattern": [
+					"io, tu, lui / lei / Lei, noi, voi, loro",
+					"eine Person: tu (vertraut), Lei (förmlich, Verbform von lui / lei); mehrere Personen: voi",
+					"Sono inglese (nicht Io sono inglese, außer du betonst io)"
+				],
+				"body": [
+					"Die Subjektpronomen sind io (ich), tu (du), lui (er), lei (sie), noi (wir), voi (ihr) und loro (sie, Plural). Io wird kleingeschrieben, wie das deutsche ich. Loro gilt für Männer, Frauen und gemischte Gruppen: Anna e Marco? Loro sono a casa. Für es als Subjekt hat das Italienische kein Wort: Das Subjekt fällt einfach weg, also heißt Es ist schön È bello und Es regnet Piove. Deutschsprachige suchen oft nach einem Wort für es: Es gibt keins. In älteren Büchern und in förmlichen Texten begegnen dir egli und ella (er, sie) sowie esso, essa, essi, esse für Dinge; im Gespräch und in normalen Texten sagt man heute lui, lei und loro.",
+					"Bei einer einzelnen Person wählst du zwischen tu und Lei. Tu verwendest du bei Familie, Freunden, Kindern, jungen Leuten in deinem Alter, Mitschülern und an vielen Arbeitsplätzen auch bei Kollegen. Lei verwendest du bei Erwachsenen, die du nicht kennst, bei Verkäufern, Beamten, einer Ärztin, einem älteren Nachbarn, einer Universitätsprofessorin. Lei ist dasselbe Wort wie lei (sie) und hat dieselbe Verbform, egal, mit wem du sprichst: Come stai? (tu), aber Come sta? (Lei), auch zu einem Mann: Signor Rossi, Lei è di Milano? Das erinnert an das deutsche Sie, das ja die Form von sie (Plural) hat; das italienische Lei steht aber mit dem Verb im Singular: Lei è, nicht Lei sono. In Briefen und E-Mails schreibt man es oft mit großem L. Man sagt dare del tu (duzen) und dare del Lei (siezen), und meist schlägt die ältere Person oder der Chef den Wechsel vor: Ci diamo del tu? Italiener gehen schneller zum tu über als Deutsche zum Du. Mehrere Personen redest du auch förmlich mit voi an: Buongiorno, signori, che cosa prendete? Deutschsprachige greifen hier leicht zu Loro, weil Sie im Deutschen auch für mehrere Personen gilt; das förmliche Loro im Plural hält sich aber nur noch im sehr zeremoniellen Service. In Teilen Süditaliens verwenden ältere Menschen noch voi als Höflichkeitsform für eine einzelne Person; das ist regional, und du solltest es nicht nachahmen.",
+					"Weil jede Verbendung die Person zeigt, lässt man das Pronomen normalerweise weg: Sono inglese. Parlo un po' di italiano. Deutschsprachige setzen gern vor jedes Verb ein io, und das klingt nachdrücklich, als würdest du jedes Mal ich betonen. Ein Pronomen verwendest du für einen Gegensatz (Io sono di Roma, lui è di Napoli), zur Betonung, allein als Antwort (Chi parla tedesco? Io!), nach e in einer kurzen Frage (E tu?), nach anche (anch'io, ich auch) und nach dem Verb, wenn du betonst, wer etwas tut: Pago io (Ich zahle). Ich bin's heißt Sono io, und das Verb richtet sich nach io: È me ist falsch, auch wenn das englische It's me dazu verleitet."
+				],
+				"examples": [
+					{
+						"id": "a1-subject-pronouns-1",
+						"text": "Ciao, Marco! Io sto bene. E tu, come stai?",
+						"translation": "Hallo, Marco! Mir geht's gut. Und du, wie geht's dir?",
+						"focus": "tu",
+						"distractors": [
+							"ti",
+							"voi",
+							"Lei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-2",
+						"text": "Buongiorno, signora Bianchi. Lei come sta?",
+						"translation": "Guten Morgen, Frau Bianchi. Wie geht es Ihnen?",
+						"focus": "Lei",
+						"distractors": [
+							"tu",
+							"voi",
+							"loro"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-3",
+						"text": "Sono inglese, ma abito a Firenze.",
+						"translation": "Ich bin Engländer, aber ich wohne in Florenz.",
+						"focus": "Sono",
+						"distractors": [
+							"Sei",
+							"È",
+							"Siamo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-4",
+						"text": "— Chi parla tedesco? — Io!",
+						"translation": "„Wer spricht Deutsch?“ – „Ich!“",
+						"focus": "Io",
+						"distractors": [
+							"Me",
+							"Mi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-5",
+						"text": "Io sono di Roma. E Marco? Lui è di Napoli.",
+						"translation": "Ich bin aus Rom. Und Marco? Er ist aus Neapel.",
+						"focus": "Lui",
+						"distractors": [
+							"Lei",
+							"Loro",
+							"Lo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-6",
+						"text": "Ragazzi, voi siete di qui?",
+						"translation": "Leute, seid ihr von hier?",
+						"focus": "voi",
+						"distractors": [
+							"loro",
+							"tu",
+							"Lei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-7",
+						"text": "— Chi è? — Sono io, Paolo!",
+						"translation": "„Wer ist da?“ – „Ich bin's, Paolo!“",
+						"focus": "io",
+						"distractors": [
+							"me",
+							"mi",
+							"lui"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-8",
+						"text": "Anna e Luca? Loro abitano a Torino.",
+						"translation": "Anna und Luca? Sie wohnen in Turin.",
+						"focus": "Loro",
+						"distractors": [
+							"Voi",
+							"Lui",
+							"Gli"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Essere: wer und wo du bist",
+			"lesson": {
+				"id": "a1-essere",
+				"level": "a1",
+				"title": "Essere: wer und wo du bist (sono, sei, è, siamo, siete, sono)",
+				"summary": "Mit essere (sein) sagst du, wer du bist, woher du kommst und wie du bist: Sono Anna, sono di Torino, sono italiana. Nationalitäten schreibt man klein, und sie richten sich nach der Person. È (ist) hat einen Akzent; e ohne Akzent heißt und.",
+				"pattern": [
+					"io sono, tu sei, lui / lei / Lei è, noi siamo, voi siete, loro sono",
+					"Sono di Bristol. Sono inglese. Sono insegnante. Sono a casa.",
+					"è (ist) mit Akzent, e (und) ohne: Luca è alto e simpatico."
+				],
+				"body": [
+					"Essere ist unregelmäßig: sono (ich bin), sei (du bist), è (er, sie, es ist; auch Lei è, Sie sind), siamo (wir sind), siete (ihr seid), sono (sie sind). Sono heißt also ich bin und sie sind; der Zusammenhang oder das Subjekt zeigt, was gemeint ist: Sono stanco (Ich bin müde), I bambini sono stanchi (Die Kinder sind müde). È braucht seinen Akzent, denn e ohne Akzent heißt und. Großgeschrieben heißt es È, nicht E' mit Apostroph; das siehst du in nachlässigen Texten, solltest es aber nicht übernehmen.",
+					"Mit essere sagst du, wer du bist und woher du kommst. Bei einer Stadt heißt es essere di: Sono di Manchester, Siamo di Vienna. Bei einem Land nennst du meist die Nationalität, ein Adjektiv, das sich nach dir richtet: Ein Mann sagt Sono italiano, tedesco, americano, spagnolo; eine Frau sagt Sono italiana, tedesca, americana, spagnola. Nationalitäten auf -e haben eine Form für beide: inglese, francese, cinese, giapponese. Anders als im Deutschen, wo Sprachen und Nationalitätsnomen großgeschrieben werden (Englisch, Italiener), schreibt man Nationalitäten und Sprachen klein: un ragazzo inglese, parlo inglese. Beim Beruf lässt man den Artikel meist weg, wie im Deutschen: Sono insegnante (Ich bin Lehrer), Marta è medico; mit einem Adjektiv brauchst du ihn: È un bravo medico. Essere beschreibt auch Menschen und Dinge: La casa è grande, Gli esercizi sono facili.",
+					"Essere sagt auch, wo jemand oder etwas ist: Sono a casa, Marco è in ufficio, Dove sei? Deutschsprachige übertragen sein manchmal auf mehr Fälle, als das Italienische erlaubt. Beim Alter steht avere (Ho trent'anni, nie Sono trenta), und wie es jemandem geht, fragst du mit stare: Come stai? Come sei? fragt, wie jemand ist, nicht, wie es ihm geht. Wie immer lässt man das Pronomen weg (Sono di Bari), außer bei einem Gegensatz: Lei è di Bari, io sono di Lecce."
+				],
+				"examples": [
+					{
+						"id": "a1-essere-1",
+						"text": "Mi chiamo Giulia e sono di Perugia.",
+						"translation": "Ich heiße Giulia und bin aus Perugia.",
+						"focus": "sono",
+						"distractors": [
+							"sei",
+							"è",
+							"siamo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-essere-2",
+						"text": "Sarah è inglese.",
+						"translation": "Sarah ist Engländerin.",
+						"focus": "è",
+						"distractors": [
+							"e",
+							"sei",
+							"ha"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-essere-3",
+						"text": "Voi siete di Milano, ragazzi?",
+						"translation": "Seid ihr aus Mailand, Leute?",
+						"focus": "siete",
+						"distractors": [
+							"sono",
+							"siamo",
+							"sei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-essere-4",
+						"text": "Noi siamo americani, di Boston.",
+						"translation": "Wir sind Amerikaner, aus Boston.",
+						"focus": "siamo",
+						"distractors": [
+							"sono",
+							"siete",
+							"è"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-essere-5",
+						"text": "— Dove sei? — Sono in ufficio.",
+						"translation": "„Wo bist du?“ – „Ich bin im Büro.“",
+						"focus": "Sono",
+						"distractors": [
+							"Sei",
+							"È",
+							"Ho"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-essere-6",
+						"text": "Lei è di qui, signora?",
+						"translation": "Sind Sie von hier, Signora?",
+						"focus": "è",
+						"distractors": [
+							"sei",
+							"sono",
+							"e"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-essere-7",
+						"text": "Paolo e Marta sono medici.",
+						"translation": "Paolo und Marta sind Ärzte.",
+						"focus": "sono",
+						"distractors": [
+							"è",
+							"siamo",
+							"siete"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-essere-8",
+						"text": "È tardi, andiamo!",
+						"translation": "Es ist spät, gehen wir!",
+						"focus": "È",
+						"distractors": [
+							"E'",
+							"Sei",
+							"Ha"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"essere"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Genus der Nomen: -o, -a, -e und Ausnahmen",
+			"lesson": {
+				"id": "a1-gender-nouns",
+				"level": "a1",
+				"title": "Genus der Nomen: männlich auf -o, weiblich auf -a, beides auf -e, und die Ausnahmen (la mano, il problema)",
+				"summary": "Jedes italienische Nomen ist männlich oder weiblich; ein Neutrum gibt es nicht. Die meisten Nomen auf -o sind männlich, die meisten auf -a weiblich; Nomen auf -e können beides sein, also lerne jedes mit seinem Artikel: il pane, la notte. Einige häufige Wörter brechen die Regel: la mano, il problema.",
+				"pattern": [
+					"il libro, il ragazzo (-o: männlich); la casa, la ragazza (-a: weiblich)",
+					"-e: il pane, il fiore (männlich); la notte, la chiave (weiblich)",
+					"Ausnahmen: la mano, la foto, la radio; il problema, il programma, il cinema"
+				],
+				"body": [
+					"Das Italienische hat zwei Genera, männlich und weiblich, und jedes Nomen hat eins, auch Dinge und Begriffe. Meist verrät es die Endung: Nomen auf -o sind männlich (il libro, il tavolo, il vino), Nomen auf -a weiblich (la casa, la pizza, la lingua). Nomen auf -e können beides sein: il pane (Brot), il mare, il fiore (Blume), il nome, aber la notte (Nacht), la chiave (Schlüssel), la classe, la gente (Leute, im Italienischen ein Singular). Diese lernst du mit ihrem Artikel. Einige Endungen helfen: Nomen auf -ione sind fast immer weiblich, wie im Deutschen die auf -ion (la stazione, la lezione, la televisione), Nomen auf -ore sind männlich (il colore, il dottore, l'errore), und Nomen auf -tà und -tù sind weiblich (la città, l'università, la virtù).",
+					"Einige sehr häufige Wörter brechen die Regel. La mano (Hand) ist weiblich, obwohl es auf -o endet. La foto, la moto und l'auto sind Kurzformen von la fotografia, la motocicletta und l'automobile und bleiben deshalb weiblich; auch la radio ist weiblich. Vorsicht: Im Deutschen heißt es das Foto, das Auto, das Radio. Viele Nomen auf -a, die aus dem Griechischen kommen, sind männlich: il problema, il programma, il sistema, il tema, il clima; il cinema ist die Kurzform von il cinematografo, und il papà (Papa) ist aus naheliegenden Gründen männlich. Wörter aus anderen Sprachen sind meist männlich: il bar, lo sport, il computer, il weekend, il film.",
+					"Bei Personen folgt die Endung oft dem Geschlecht: il ragazzo, la ragazza; l'amico, l'amica; il signore, la signora. Manche Nomen haben nur eine Form, und nur der Artikel ändert sich: il cantante, la cantante; il turista, la turista (alle Nomen auf -ista); andere haben eine eigene weibliche Form: lo studente, la studentessa; il dottore, la dottoressa. Auf das deutsche Genus kannst du dich nicht verlassen: der Tisch ist il tavolo, aber die Sonne ist il sole, der Mond ist la luna, das Mädchen ist la ragazza, und jedes deutsche Neutrum muss eins der beiden Genera werden. Das Adjektiv richtet sich nach dem Nomen, deshalb zeigt sich das Genus im ganzen Satz: la mano fredda, il problema nuovo."
+				],
+				"examples": [
+					{
+						"id": "a1-gender-nouns-1",
+						"text": "Il libro è sul tavolo.",
+						"translation": "Das Buch liegt auf dem Tisch.",
+						"focus": "Il",
+						"distractors": [
+							"La",
+							"Lo",
+							"Le"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-2",
+						"text": "La stazione è nuova.",
+						"translation": "Der Bahnhof ist neu.",
+						"focus": "La",
+						"distractors": [
+							"Il",
+							"Lo",
+							"Gli"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-3",
+						"text": "Il problema è difficile.",
+						"translation": "Das Problem ist schwierig.",
+						"focus": "Il",
+						"distractors": [
+							"La",
+							"Lo",
+							"Le"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-4",
+						"text": "Mi fa male la mano destra.",
+						"translation": "Meine rechte Hand tut weh.",
+						"focus": "destra",
+						"distractors": [
+							"destro",
+							"destri"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-5",
+						"text": "Il pane è buono.",
+						"translation": "Das Brot ist gut.",
+						"focus": "buono",
+						"distractors": [
+							"buona",
+							"buoni"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-6",
+						"text": "La chiave è nella borsa.",
+						"translation": "Der Schlüssel ist in der Tasche.",
+						"focus": "La",
+						"distractors": [
+							"Il",
+							"Lo",
+							"Gli"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-7",
+						"text": "Roma è una città molto bella.",
+						"translation": "Rom ist eine sehr schöne Stadt.",
+						"focus": "bella",
+						"distractors": [
+							"bello",
+							"belli"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-8",
+						"text": "Il cinema è chiuso oggi.",
+						"translation": "Das Kino ist heute geschlossen.",
+						"focus": "chiuso",
+						"distractors": [
+							"chiusa",
+							"chiusi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Bestimmte Artikel: il, lo, l', la, i, gli, le",
+			"lesson": {
+				"id": "a1-definite-articles",
+				"level": "a1",
+				"title": "Bestimmte Artikel: il, lo, l', la, i, gli, le",
+				"summary": "Für der, die, das hat das Italienische sieben Formen: il, lo und l' bei männlichen Nomen, la und l' bei weiblichen und im Plural i, gli, le. Die Form hängt vom folgenden Laut ab: il libro, lo studente, l'amico. Oft steht er auch, wo das Deutsche keinen hat: il vino italiano.",
+				"pattern": [
+					"männlich: il libro, lo studente, lo zaino, l'amico; Plural i libri, gli studenti, gli amici",
+					"weiblich: la casa, l'amica; Plural le case, le amiche",
+					"lo / gli vor s + Konsonant, z, gn, ps, y; l' vor Vokal"
+				],
+				"body": [
+					"Bei männlichen Nomen ist il die normale Form (il libro, il treno, il caffè), und ihr Plural ist i (i libri, i treni). Lo steht vor s mit folgendem Konsonanten (lo studente, lo sport, lo zucchero), vor z (lo zaino, lo zio) und vor den selteneren gn, ps und y (lo gnocco, lo psicologo, lo yogurt). Vor einem Vokal wird lo zu l' (l'amico, l'albero). Der Plural von lo und l' ist gli: gli studenti, gli zii, gli amici. Bei weiblichen Nomen steht la vor einem Konsonanten (la casa, la scuola) und l' vor einem Vokal (l'amica, l'acqua); der Plural ist immer le, ohne Apostroph: le case, le amiche.",
+					"Der Artikel richtet sich nach dem Laut des Wortes direkt danach, nicht nach dem Nomen selbst. Es heißt also lo zio, aber il mio zio, gli amici, aber i miei amici, l'altro giorno, aber il giorno. Den Apostroph schreibst du ohne Leerzeichen danach: l'acqua, l'italiano. Als Deutschsprachiger musst du das deutsche Genus (der, die, das) vergessen und auf die Endung des italienischen Nomens schauen; dass ein Artikel mehrere Formen hat, kennst du dafür schon.",
+					"Das Italienische setzt den bestimmten Artikel an vielen Stellen, an denen das Deutsche keinen hat. Bei Dingen im Allgemeinen: Il vino italiano è famoso (Italienischer Wein ist berühmt), Gli italiani mangiano tardi (Italiener essen spät). Bei Titeln, wenn du über jemanden sprichst: Il signor Rossi abita qui, La dottoressa Neri è in ufficio; aber nicht, wenn du jemanden ansprichst: Buongiorno, signor Rossi. Bei Ländern und Regionen: l'Italia, la Germania, la Toscana, wo das Deutsche nur bei wenigen einen Artikel setzt (die Schweiz, die Toskana). Weitere solche Fälle lernst du bei den Possessivbegleitern (il mio libro) und bei der Uhrzeit (sono le tre)."
+				],
+				"examples": [
+					{
+						"id": "a1-definite-articles-1",
+						"text": "Lo studente è in classe.",
+						"translation": "Der Student ist im Unterricht.",
+						"focus": "Lo",
+						"distractors": [
+							"Il",
+							"La",
+							"Gli"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-2",
+						"text": "Gli amici di Marco sono simpatici.",
+						"translation": "Marcos Freunde sind nett.",
+						"focus": "Gli",
+						"distractors": [
+							"I",
+							"Le",
+							"Li"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-3",
+						"text": "L'acqua è fredda.",
+						"translation": "Das Wasser ist kalt.",
+						"focus": "L'acqua",
+						"distractors": [
+							"La acqua",
+							"Lo acqua",
+							"Il acqua"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-4",
+						"text": "Dove sono gli zaini?",
+						"translation": "Wo sind die Rucksäcke?",
+						"focus": "gli",
+						"distractors": [
+							"i",
+							"le",
+							"li"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-5",
+						"text": "Il vino italiano è famoso nel mondo.",
+						"translation": "Italienischer Wein ist auf der ganzen Welt berühmt.",
+						"focus": "Il",
+						"distractors": [
+							"Lo",
+							"La",
+							"I"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-6",
+						"text": "Le ragazze sono al bar.",
+						"translation": "Die Mädchen sind im Café.",
+						"focus": "Le",
+						"distractors": [
+							"La",
+							"Gli",
+							"I"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-7",
+						"text": "I libri sono sul tavolo.",
+						"translation": "Die Bücher liegen auf dem Tisch.",
+						"focus": "I",
+						"distractors": [
+							"Gli",
+							"Le",
+							"Li"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-8",
+						"text": "Gli spaghetti sono pronti!",
+						"translation": "Die Spaghetti sind fertig!",
+						"focus": "Gli",
+						"distractors": [
+							"I",
+							"Lo",
+							"Li"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Unbestimmte Artikel: un, uno, una, un'",
+			"lesson": {
+				"id": "a1-indefinite-articles",
+				"level": "a1",
+				"title": "Unbestimmte Artikel: un, uno, una, un'",
+				"summary": "Ein oder eine heißt bei männlichen Nomen un oder uno, bei weiblichen una oder un'. Uno steht dort, wo auch lo stünde (uno studente, uno zaino). Den Apostroph gibt es nur bei der weiblichen Form: un amico, aber un'amica.",
+				"pattern": [
+					"männlich: un libro, un amico; uno studente, uno zaino, uno psicologo",
+					"weiblich: una casa, una ragazza; un'amica, un'ora",
+					"un amico (kein Apostroph), un'amica (Apostroph)"
+				],
+				"body": [
+					"Bei männlichen Nomen heißt der unbestimmte Artikel un: un libro, un caffè, auch vor einem Vokal: un amico, un albero. Uno steht vor denselben Lauten, die lo verlangen: vor s mit folgendem Konsonanten (uno studente, uno spritz), vor z (uno zaino, uno zio) sowie vor gn, ps und y (uno psicologo, uno yogurt). Bei weiblichen Nomen heißt er una vor einem Konsonanten (una casa, una birra) und un' vor einem Vokal (un'amica, un'ora, un'arancia).",
+					"Der Apostroph ist die klassische Falle, und auch Italiener machen hier Fehler. Un ist ein vollständiges männliches Wort und bekommt deshalb nie einen Apostroph: un amico, un uomo, un albero. Un' ist una ohne das letzte a, steht also nur bei weiblichen Nomen: un'amica, un'idea. Wenn du un' vor einem Nomen siehst, ist das Nomen weiblich: un'insegnante ist eine Lehrerin, un insegnante ein Lehrer. Wie beim bestimmten Artikel entscheidet das nächste Wort: uno zaino, aber un grande zaino.",
+					"Un, uno und una sind auch die Zahl eins, wie das deutsche ein: Un caffè ist ein Kaffee und zugleich genau ein Kaffee: Un caffè e due cornetti, per favore. Allein heißt die Zahl uno: Quanti? Uno. Einen Plural von un gibt es nicht: Für einige verwendet das Italienische dei, degli, delle, die du später lernst, oder gar nichts: Ho amici a Roma (Ich habe Freunde in Rom). In Ausrufen mit che steht kein Artikel, auch wenn das deutsche was für ein dazu verleitet: Che bella giornata! (Was für ein schöner Tag!). Nach essere mit einem Beruf steht meist ebenfalls keiner: Sono insegnante."
+				],
+				"examples": [
+					{
+						"id": "a1-indefinite-articles-1",
+						"text": "Ho un amico a Napoli.",
+						"translation": "Ich habe einen Freund in Neapel.",
+						"focus": "un",
+						"distractors": [
+							"uno",
+							"una",
+							"un'"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-2",
+						"text": "Lavoro con un'amica.",
+						"translation": "Ich arbeite mit einer Freundin.",
+						"focus": "un'amica",
+						"distractors": [
+							"un amica",
+							"uno amica"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-3",
+						"text": "Prendo uno spritz e un panino.",
+						"translation": "Ich nehme einen Spritz und ein Panino.",
+						"focus": "uno",
+						"distractors": [
+							"un",
+							"una"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-4",
+						"text": "Mia sorella ha una casa al mare.",
+						"translation": "Meine Schwester hat ein Haus am Meer.",
+						"focus": "una",
+						"distractors": [
+							"un",
+							"uno",
+							"un'"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-5",
+						"text": "Vorrei un'informazione, per favore.",
+						"translation": "Ich hätte gern eine Auskunft, bitte.",
+						"focus": "un'informazione",
+						"distractors": [
+							"un informazione",
+							"uno informazione"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-6",
+						"text": "Aspetta un attimo!",
+						"translation": "Warte einen Moment!",
+						"focus": "un",
+						"distractors": [
+							"uno",
+							"un'",
+							"una"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-7",
+						"text": "Un caffè e un'aranciata, per favore.",
+						"translation": "Einen Kaffee und eine Orangenlimonade, bitte.",
+						"focus": "Un",
+						"distractors": [
+							"Uno",
+							"Una",
+							"Un'"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-8",
+						"text": "Abbiamo uno zio in America.",
+						"translation": "Wir haben einen Onkel in Amerika.",
+						"focus": "uno",
+						"distractors": [
+							"un",
+							"una"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Plural der Nomen",
+			"lesson": {
+				"id": "a1-plural-nouns",
+				"level": "a1",
+				"title": "Plural der Nomen: -o wird -i, -a wird -e, -e wird -i, und Nomen, die sich nie ändern (città, caffè, film)",
+				"summary": "Das Italienische bildet den Plural, indem es den letzten Vokal ändert, nie mit einem angehängten -s: libro, libri; casa, case; chiave, chiavi. Nomen, die auf einen betonten Vokal oder einen Konsonanten enden, und Kurzwörter bleiben gleich: la città, le città; il film, i film; la foto, le foto.",
+				"pattern": [
+					"il libro, i libri; la casa, le case; il fiore, i fiori; la chiave, le chiavi",
+					"männlich auf -a: il problema, i problemi",
+					"keine Änderung: la città, le città; il caffè, i caffè; il film, i film; la foto, le foto"
+				],
+				"body": [
+					"Das Italienische bildet den Plural, indem es den Endvokal ändert. Nomen auf -o bekommen -i (il libro, i libri), weibliche Nomen auf -a bekommen -e (la casa, le case), und Nomen auf -e bekommen -i, egal ob männlich oder weiblich (il fiore, i fiori; la chiave, le chiavi). Männliche Nomen auf -a bekommen -i: il problema, i problemi; il turista, i turisti, aber la turista, le turiste. Der Artikel ändert sich mit dem Nomen: il wird zu i, lo und l' zu gli, la und l' zu le.",
+					"Manche Nomen ändern sich nie, und nur der Artikel zeigt den Plural. Das sind Nomen, die auf einen betonten Vokal enden (la città, le città; il caffè, i caffè; l'università, le università), einsilbige Nomen (il re, i re), Kurzwörter (la foto, le foto; la moto, le moto; il cinema, i cinema), Nomen auf -i (la crisi, le crisi) und Wörter aus anderen Sprachen, die auf einen Konsonanten enden (il film, i film; il bar, i bar; lo sport, gli sport; il computer, i computer). Wer an das deutsche die Fotos oder das englische films denkt, hängt leicht ein -s an, aber i films oder due computers ist im Italienischen falsch.",
+					"Die Schreibung folgt dem Laut. Weibliche Nomen auf -ca und -ga behalten den harten Laut und bekommen ein h: l'amica, le amiche; la collega, le colleghe. Männliche Nomen auf -co und -go tun das oft auch (il gioco, i giochi; il lago, i laghi), viele aber nicht, und die musst du lernen: l'amico, gli amici; il medico, i medici. Einige häufige Nomen sind unregelmäßig: l'uomo, gli uomini; la mano, le mani; l'uovo, le uova (im Plural weiblich); il dito, le dita."
+				],
+				"examples": [
+					{
+						"id": "a1-plural-nouns-1",
+						"text": "Ho due fratelli e una sorella.",
+						"translation": "Ich habe zwei Brüder und eine Schwester.",
+						"focus": "fratelli",
+						"distractors": [
+							"fratello",
+							"fratelle"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-2",
+						"text": "Le chiavi sono sul tavolo.",
+						"translation": "Die Schlüssel liegen auf dem Tisch.",
+						"focus": "chiavi",
+						"distractors": [
+							"chiave",
+							"chiavie"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-3",
+						"text": "Le città italiane sono bellissime.",
+						"translation": "Italienische Städte sind wunderschön.",
+						"focus": "città",
+						"distractors": [
+							"citte",
+							"cittàs"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-4",
+						"text": "Stasera guardiamo due film.",
+						"translation": "Heute Abend schauen wir zwei Filme.",
+						"focus": "film",
+						"distractors": [
+							"films",
+							"filmi"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-5",
+						"text": "Abbiamo due problemi.",
+						"translation": "Wir haben zwei Probleme.",
+						"focus": "problemi",
+						"distractors": [
+							"probleme",
+							"problema"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-6",
+						"text": "Le mie amiche sono di Bari.",
+						"translation": "Meine Freundinnen sind aus Bari.",
+						"focus": "amiche",
+						"distractors": [
+							"amice",
+							"amica",
+							"amici"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-7",
+						"text": "Gli amici di Luca sono simpatici.",
+						"translation": "Lucas Freunde sind nett.",
+						"focus": "amici",
+						"distractors": [
+							"amichi",
+							"amico",
+							"amiche"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-8",
+						"text": "Ho le mani fredde.",
+						"translation": "Meine Hände sind kalt.",
+						"focus": "mani",
+						"distractors": [
+							"mane",
+							"mano"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Adjektive: Angleichung und Stellung",
+			"lesson": {
+				"id": "a1-adjectives",
+				"level": "a1",
+				"title": "Adjektive: Angleichung und Stellung (rosso, rossa, rossi, rosse; grande, grandi)",
+				"summary": "Italienische Adjektive richten sich in Genus und Numerus nach ihrem Nomen, auch nach essere: la casa è piccola. Adjektive auf -o haben vier Formen, Adjektive auf -e nur zwei. Die meisten Adjektive stehen nach dem Nomen (una macchina rossa); einige kurze, häufige stehen oft davor (una bella casa).",
+				"pattern": [
+					"rosso, rossa, rossi, rosse: un vestito rosso, una macchina rossa, i vestiti rossi, le macchine rosse",
+					"grande, grandi: un uomo grande, una casa grande, le case grandi",
+					"nach dem Nomen: un film italiano; oft davor: un bel film, una piccola casa"
+				],
+				"body": [
+					"Ein Adjektiv richtet sich in Genus und Numerus nach seinem Nomen. Adjektive auf -o haben vier Formen: rosso, rossa, rossi, rosse (un libro rosso, una borsa rossa, i libri rossi, le borse rosse). Adjektive auf -e haben zwei, eine für den Singular und eine für den Plural: grande, grandi (un parco grande, una piazza grande, i parchi grandi, le piazze grandi). Die Endungen von Adjektiv und Nomen passen also nicht immer zusammen: una casa grande, le chiavi nuove, il problema serio. Beschreibt ein Adjektiv eine gemischte Gruppe, steht es im männlichen Plural: Marco e Anna sono stanchi. Adjektive auf -co und -go verhalten sich wie Nomen: tedesco, tedeschi; simpatico, simpatici.",
+					"Die Angleichung gilt auch nach essere, wo sich das deutsche Adjektiv nicht verändert: Die Häuser sind klein heißt Le case sono piccole, und eine Frau sagt Sono stanca, ein Mann Sono stanco. Deutschsprachige vergessen die Endung hier besonders leicht. Nationalitäten und Farben sind Adjektive wie alle anderen: due ragazze inglesi, gli occhi verdi.",
+					"Die meisten Adjektive stehen nach dem Nomen, umgekehrt wie im Deutschen: una macchina rossa (ein rotes Auto), un ragazzo inglese, un esercizio difficile. Farben, Nationalitäten und Formen stehen immer danach, und in der Regel auch lange Adjektive. Einige kurze, sehr häufige Adjektive stehen oft vor dem Nomen: bello, buono, brutto, grande, piccolo, nuovo, vecchio, bravo (una bella giornata, un piccolo problema, un bravo insegnante). Vor dem Nomen wird buono zu buon (un buon vino), und bello verändert sich wie der Artikel (un bel film, un bell'albero, dei bei posti). Manche Adjektive ändern mit der Stellung ihre Bedeutung: un vecchio amico ist ein langjähriger Freund, un amico vecchio ein alter, betagter Freund; un grande uomo ist ein großer, bedeutender Mann, un uomo grande ein großer, kräftiger Mann. Im Zweifel stellst du das Adjektiv hinter das Nomen."
+				],
+				"examples": [
+					{
+						"id": "a1-adjectives-1",
+						"text": "Abito in una casa piccola.",
+						"translation": "Ich wohne in einem kleinen Haus.",
+						"focus": "piccola",
+						"distractors": [
+							"piccolo",
+							"piccole",
+							"piccoli"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-2",
+						"text": "Ho una macchina rossa.",
+						"translation": "Ich habe ein rotes Auto.",
+						"focus": "rossa",
+						"distractors": [
+							"rosso",
+							"rosse",
+							"rossi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-3",
+						"text": "Le ragazze sono inglesi.",
+						"translation": "Die Mädchen sind Engländerinnen.",
+						"focus": "inglesi",
+						"distractors": [
+							"inglese",
+							"inglesa",
+							"ingleses"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-4",
+						"text": "Marco e Anna sono stanchi.",
+						"translation": "Marco und Anna sind müde.",
+						"focus": "stanchi",
+						"distractors": [
+							"stanche",
+							"stanco",
+							"stanca"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-5",
+						"text": "È un film molto bello.",
+						"translation": "Das ist ein sehr guter Film.",
+						"focus": "bello",
+						"distractors": [
+							"bella",
+							"belli",
+							"bel"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-6",
+						"text": "Mio nonno ha gli occhi verdi.",
+						"translation": "Mein Großvater hat grüne Augen.",
+						"focus": "verdi",
+						"distractors": [
+							"verde",
+							"verdes",
+							"verdo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-7",
+						"text": "Questo è un buon vino.",
+						"translation": "Das ist ein guter Wein.",
+						"focus": "buon",
+						"distractors": [
+							"buono",
+							"buona",
+							"bene"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-8",
+						"text": "Ho molti amici tedeschi.",
+						"translation": "Ich habe viele deutsche Freunde.",
+						"focus": "tedeschi",
+						"distractors": [
+							"tedesci",
+							"tedesche",
+							"tedesco"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Avere: haben, Alter, Hunger und Kälte",
+			"lesson": {
+				"id": "a1-avere",
+				"level": "a1",
+				"title": "Avere: haben, Alter und avere fame, sete, freddo (ho, hai, ha, abbiamo, avete, hanno)",
+				"summary": "Mit avere (haben) sagst du, was du hast, aber auch dein Alter und wie du dich fühlst: Ho trent'anni, ho fame, ho freddo. Wo das Deutsche Ich bin 30 oder Mir ist kalt sagt, sagt das Italienische ich habe. Das h von ho, hai, ha, hanno ist stumm und unterscheidet sie nur von o, ai, a, anno.",
+				"pattern": [
+					"io ho, tu hai, lui / lei / Lei ha, noi abbiamo, voi avete, loro hanno",
+					"Quanti anni hai? Ho venticinque anni. (nicht Sono venticinque)",
+					"avere fame, sete, freddo, caldo, sonno, paura, fretta, ragione"
+				],
+				"body": [
+					"Avere ist unregelmäßig: ho (ich habe), hai (du hast), ha (er, sie hat; Lei ha, Sie haben), abbiamo, avete, hanno. Das h wird nie ausgesprochen: ho klingt wie o (oder), hai wie ai (zu den), ha wie a (zu, nach), hanno wie anno (Jahr). Es steht nur da, um die Wörter schriftlich zu unterscheiden, also vergiss es nicht. Mit avere sagst du, was du hast: Ho una sorella, Hai una penna?, Abbiamo una casa in campagna.",
+					"Das Alter hat man im Italienischen: Quanti anni hai? (Wie alt bist du?), Ho trent'anni (Ich bin dreißig), Mia figlia ha sei anni. Deutschsprachige sagen nach dem Muster von Ich bin dreißig gern Sono trenta, und das ist falsch; auch das Wort anni sagt man normalerweise mit. Schriftlich werden venti anni und trenta anni meist mit Apostroph verbunden: vent'anni, trent'anni.",
+					"Viele Gefühle und Zustände, die man im Deutschen oft mit sein oder mir ist ausdrückt, sind im Italienischen Nomen mit avere: avere fame (Hunger haben), sete (Durst haben), freddo (frieren), caldo (jemandem ist heiß), sonno (müde sein), paura (Angst haben), fretta (es eilig haben), ragione (recht haben), torto (unrecht haben). Weil fame, sete und paura Nomen sind, verstärkst du sie mit molta, nicht mit molto: Ho molta fame. Freddo und caldo bleiben männlich, egal, wer spricht: Eine Frau sagt Ho freddo, nicht Ho fredda. Halte drei Dinge auseinander: Ho freddo (mir ist kalt), Fa freddo (es ist kalt, vom Wetter) und È freddo (von einer Sache: Il caffè è freddo, der Kaffee ist kalt). Ich habe Hunger, Ich habe Durst und Ich habe Angst kennst du schon aus dem Deutschen, aber Mir ist kalt heißt Ho freddo, und Ich bin 30 heißt Ho 30 anni."
+				],
+				"examples": [
+					{
+						"id": "a1-avere-1",
+						"text": "Quanti anni hai?",
+						"translation": "Wie alt bist du?",
+						"focus": "hai",
+						"distractors": [
+							"ai",
+							"sei",
+							"è"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avere-2",
+						"text": "Ho ventotto anni.",
+						"translation": "Ich bin achtundzwanzig.",
+						"focus": "Ho",
+						"distractors": [
+							"Sono",
+							"O"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avere-3",
+						"text": "Ho fame! Quando mangiamo?",
+						"translation": "Ich habe Hunger! Wann essen wir?",
+						"focus": "Ho",
+						"distractors": [
+							"Sono",
+							"Mi",
+							"O"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avere-4",
+						"text": "Chiudo la finestra? Hai freddo?",
+						"translation": "Soll ich das Fenster zumachen? Ist dir kalt?",
+						"focus": "freddo",
+						"distractors": [
+							"fredda",
+							"freddi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avere-5",
+						"text": "Io e mia moglie abbiamo una casa in campagna.",
+						"translation": "Meine Frau und ich haben ein Haus auf dem Land.",
+						"focus": "abbiamo",
+						"distractors": [
+							"avete",
+							"hanno",
+							"ho"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avere-6",
+						"text": "I ragazzi hanno sonno.",
+						"translation": "Die Jungs sind müde.",
+						"focus": "hanno",
+						"distractors": [
+							"anno",
+							"ha",
+							"avete"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avere-7",
+						"text": "Signora, ha un documento, per favore?",
+						"translation": "Haben Sie einen Ausweis, bitte?",
+						"focus": "ha",
+						"distractors": [
+							"hai",
+							"a",
+							"ho"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avere-8",
+						"text": "Avete ragione, ragazzi.",
+						"translation": "Ihr habt recht, Leute.",
+						"focus": "Avete",
+						"distractors": [
+							"Siete",
+							"Hai",
+							"Avere"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"avere"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Präsens: Verben auf -are",
+			"lesson": {
+				"id": "a1-present-are",
+				"level": "a1",
+				"title": "Präsens: Verben auf -are (parlo, parli, parla, parliamo, parlate, parlano)",
+				"summary": "Verben auf -are, die größte Gruppe, lassen -are weg und hängen -o, -i, -a, -iamo, -ate, -ano an: parlo, parli, parla. Der presente (Präsens) deckt ich spreche, ich spreche gerade und oft auch ich werde sprechen ab. In parlano bleibt die Betonung dort, wo sie in parlo liegt: PAR-la-no.",
+				"pattern": [
+					"parlare: parlo, parli, parla, parliamo, parlate, parlano",
+					"cercare: cerco, cerchi, cerchiamo; mangiare: mangio, mangi, mangiamo",
+					"Che cosa fai? Guardo la TV. (ich sehe gerade fern)"
+				],
+				"body": [
+					"Die meisten italienischen Verben enden auf -are: parlare (sprechen), abitare (wohnen), lavorare, studiare, mangiare, guardare, ascoltare, aspettare, cercare, pagare, comprare, cominciare. Nimm -are weg und hänge die Endungen an: parlo, parli, parla, parliamo, parlate, parlano. Die dritte Person Plural behält die Betonung der ersten Person: PAR-lo, PAR-la-no, A-bi-to, A-bi-ta-no. ParLAno ist der häufigste Aussprachefehler von Deutsch- und Englischsprachigen. Die Endung zeigt die Person, deshalb lässt man das Subjektpronomen meist weg: Lavoro in banca, Abitiamo a Pisa.",
+					"Zwei Schreibregeln erhalten den Laut des Stamms. Verben auf -care und -gare bekommen vor i ein h, damit c und g hart bleiben: cerco, cerchi, cerchiamo; pago, paghi, paghiamo. Verben auf -iare verdoppeln das i nicht: studio, studi, studiamo (nicht studii, studiiamo); mangio, mangi, mangiamo; comincio, cominci, cominciamo. Nur die wenigen, die das i betonen, behalten bei tu beide: sciare, scio, scii; inviare, invio, invii.",
+					"Das italienische Präsens beschreibt wie das deutsche sowohl Gewohnheiten als auch das, was gerade geschieht: Lavoro a Milano (Ich arbeite in Mailand) und, wenn du fragst, was jemand gerade macht, Che cosa fai? Guardo un film (Ich schaue gerade einen Film). Es beschreibt auch geplante zukünftige Ereignisse, wie im Deutschen: Domani lavoro fino a tardi (Morgen arbeite ich bis spät). Aspettare (warten auf), ascoltare (zuhören, hören), guardare (anschauen) und cercare (suchen) haben ein direktes Objekt, ohne Präposition: Aspetto l'autobus, Ascolto la radio, Cerco le chiavi. Lass dich nicht vom deutschen warten auf leiten: Aspetto per l'autobus ist falsch."
+				],
+				"examples": [
+					{
+						"id": "a1-present-are-1",
+						"text": "Io parlo italiano e un po' di tedesco.",
+						"translation": "Ich spreche Italienisch und ein bisschen Deutsch.",
+						"focus": "parlo",
+						"distractors": [
+							"parla",
+							"parli",
+							"parlano"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-are-2",
+						"text": "Voi dove abitate?",
+						"translation": "Wo wohnt ihr?",
+						"focus": "abitate",
+						"distractors": [
+							"abitano",
+							"abitiamo",
+							"abiti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-are-3",
+						"text": "Marta lavora in banca.",
+						"translation": "Marta arbeitet in einer Bank.",
+						"focus": "lavora",
+						"distractors": [
+							"lavori",
+							"lavoro",
+							"lavorano"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-are-4",
+						"text": "Tu che cosa cerchi?",
+						"translation": "Was suchst du?",
+						"focus": "cerchi",
+						"distractors": [
+							"cerci",
+							"cerca",
+							"cerchii"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-are-5",
+						"text": "Noi mangiamo sempre alle otto.",
+						"translation": "Wir essen immer um acht.",
+						"focus": "mangiamo",
+						"distractors": [
+							"mangiiamo",
+							"mangiate",
+							"mangiano"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-are-6",
+						"text": "I ragazzi ascoltano la musica.",
+						"translation": "Die Jugendlichen hören Musik.",
+						"focus": "ascoltano",
+						"distractors": [
+							"ascoltono",
+							"ascolta",
+							"ascoltate"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-are-7",
+						"text": "Signor Neri, Lei fuma?",
+						"translation": "Herr Neri, rauchen Sie?",
+						"focus": "fuma",
+						"distractors": [
+							"fumi",
+							"fumo",
+							"fumate"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-are-8",
+						"text": "Domani io e Paolo lavoriamo fino a tardi.",
+						"translation": "Morgen arbeiten Paolo und ich bis spät.",
+						"focus": "lavoriamo",
+						"distractors": [
+							"lavorano",
+							"lavorate",
+							"lavoramo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Präsens: Verben auf -ere und -ire",
+			"lesson": {
+				"id": "a1-present-ere-ire",
+				"level": "a1",
+				"title": "Präsens: Verben auf -ere und -ire (prendo, prendi, prende; dormo, dormi, dorme)",
+				"summary": "Verben auf -ere und -ire haben die Endungen -o, -i, -e, -iamo, dann -ete oder -ite und -ono: prendo, prendete, prendono; dormo, dormite, dormono. Die beiden Gruppen unterscheiden sich nur in der voi-Form. Die Schreibung des Stamms bleibt gleich, auch wenn sich sein Laut ändert: leggo, leggi.",
+				"pattern": [
+					"prendere: prendo, prendi, prende, prendiamo, prendete, prendono",
+					"dormire: dormo, dormi, dorme, dormiamo, dormite, dormono",
+					"leggo (hartes g), leggi (weiches g); conosco (sk), conosci (sch)"
+				],
+				"body": [
+					"Verben auf -ere und -ire haben fast alle Endungen gemeinsam. Prendere (nehmen): prendo, prendi, prende, prendiamo, prendete, prendono. Dormire (schlafen): dormo, dormi, dorme, dormiamo, dormite, dormono. Nur voi unterscheidet die Gruppen: prendete, aber dormite. Vergleiche die Verben auf -are: lui parla, aber lui prende, loro parlano, aber loro prendono. Häufige Verben auf -ere sind vedere, leggere, scrivere, vivere, chiedere, chiudere, mettere, rispondere, credere, vendere; häufige Verben auf -ire dieser Art sind partire, aprire, sentire, offrire, seguire.",
+					"Wie bei den Verben auf -are wird die dritte Person Plural so betont wie die erste Person Singular: PREN-do, PREN-do-no; DOR-mo, DOR-mo-no; SCRI-vo, SCRI-vo-no. Viele Infinitive auf -ere werden ebenfalls auf dem Stamm betont: PREN-de-re, LEG-ge-re, SCRI-ve-re, aber ve-DE-re. Die Schreibung des Stamms ändert sich nie, also ändert sich sein Laut: c und g sind vor o hart und vor i und e weich. Leggo hat das g von gatto, leggi und legge das g von gelato (wie dsch); conosco hat sk, conosci und conosce das sch von scena; ebenso vinco und vinci.",
+					"Prendere ist ein sehr nützliches Verb: prendere un caffè (einen Kaffee trinken), prendere l'autobus (den Bus nehmen), prendere il sole (sich sonnen). Sentire heißt hören und fühlen: Senti la musica?, Non mi sento bene. Partire heißt abfahren, abreisen: Il treno parte alle nove. Wie bei jedem Verb beschreibt das Präsens auch, was gerade geschieht, und geplante zukünftige Ereignisse: Che cosa leggi? (Was liest du gerade?), Partiamo domani (Wir fahren morgen ab)."
+				],
+				"examples": [
+					{
+						"id": "a1-present-ere-ire-1",
+						"text": "Io prendo un caffè, e tu?",
+						"translation": "Ich nehme einen Kaffee, und du?",
+						"focus": "prendo",
+						"distractors": [
+							"prende",
+							"prendi",
+							"prendono"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ere-ire-2",
+						"text": "Voi leggete il giornale?",
+						"translation": "Lest ihr die Zeitung?",
+						"focus": "leggete",
+						"distractors": [
+							"leggite",
+							"leggono",
+							"leggiete"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ere-ire-3",
+						"text": "Il treno parte alle nove.",
+						"translation": "Der Zug fährt um neun ab.",
+						"focus": "parte",
+						"distractors": [
+							"parti",
+							"partono",
+							"parto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ere-ire-4",
+						"text": "I bambini dormono già.",
+						"translation": "Die Kinder schlafen schon.",
+						"focus": "dormono",
+						"distractors": [
+							"dormeno",
+							"dorme",
+							"dormite"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ere-ire-5",
+						"text": "Voi quando partite?",
+						"translation": "Wann fahrt ihr los?",
+						"focus": "partite",
+						"distractors": [
+							"partete",
+							"partono",
+							"parti"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ere-ire-6",
+						"text": "Mia madre scrive molte email.",
+						"translation": "Meine Mutter schreibt viele E-Mails.",
+						"focus": "scrive",
+						"distractors": [
+							"scrivi",
+							"scrivo",
+							"scrivono"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ere-ire-7",
+						"text": "Tu senti la musica?",
+						"translation": "Hörst du die Musik?",
+						"focus": "senti",
+						"distractors": [
+							"sente",
+							"sento",
+							"sentite"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ere-ire-8",
+						"text": "Noi viviamo a Genova.",
+						"translation": "Wir leben in Genua.",
+						"focus": "viviamo",
+						"distractors": [
+							"vivemo",
+							"vivete",
+							"vivono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Verben auf -ire mit -isc-",
+			"lesson": {
+				"id": "a1-present-isc",
+				"level": "a1",
+				"title": "Verben auf -ire mit -isc- (capisco, finisci, preferisce)",
+				"summary": "Viele Verben auf -ire fügen in vier Formen -isc- vor der Endung ein: capisco, capisci, capisce, capiscono, aber capiamo und capite. So funktionieren capire, finire, preferire und pulire, nicht aber dormire und partire. Eine Regel gibt es nicht: Lerne, welche Verben -isc- haben.",
+				"pattern": [
+					"capire: capisco, capisci, capisce, capiamo, capite, capiscono",
+					"genauso: finire, preferire, pulire, spedire; aber dormire: dormo, partire: parto",
+					"capisco, capiscono (sk); capisci, capisce (sch)"
+				],
+				"body": [
+					"Eine große Gruppe von Verben auf -ire schiebt im Singular und in der dritten Person Plural -isc- zwischen Stamm und Endung: capisco (ich verstehe), capisci, capisce, capiscono. Noi und voi haben kein -isc-: capiamo, capite, genau wie dormiamo, dormite. Wenn du die sechs Formen in zwei Spalten schreibst, bilden die Formen mit -isc- die Form eines Stiefels. Zu diesen Verben gehören capire, finire, preferire, pulire (putzen), spedire (schicken), costruire (bauen) und suggerire (vorschlagen). Am Infinitiv erkennst du es nicht: partire ergibt parto und dormire dormo, aber finire ergibt finisco. Gute Wörterbücher kennzeichnen die Verben mit -isc-; lerne sie, wenn sie dir begegnen.",
+					"Die Schreibung sc liest man vor o als sk und vor i und e als sch, deshalb ändert sich die Aussprache innerhalb des Verbs: capisco und capiscono mit sk, capisci und capisce mit dem sch von pesce. Die Betonung liegt auf dem i von -isc-: ca-PI-sco, ca-PI-sco-no, nicht ca-pi-SCO-no.",
+					"Diese Verben sind Alltagswörter. Non capisco (Ich verstehe nicht) ist der erste Satz, den viele Lernende brauchen; mit Lei fragst du Scusi, può ripetere? A che ora finisci? fragt, wann jemand fertig ist, und finire di + Infinitiv heißt mit etwas aufhören: Finisco di lavorare alle sei. Preferire steht mit einem Nomen oder einem Infinitiv: Preferisco il mare, Preferisco restare a casa. Deutschsprachige möchten oft io dazusetzen (Io non capisco), aber wie immer ist das bloße Verb normal, und io betont das ich."
+				],
+				"examples": [
+					{
+						"id": "a1-present-isc-1",
+						"text": "Scusi, non capisco.",
+						"translation": "Entschuldigung, ich verstehe nicht.",
+						"focus": "capisco",
+						"distractors": [
+							"capo",
+							"capio",
+							"capiscio"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-isc-2",
+						"text": "Tu a che ora finisci di lavorare?",
+						"translation": "Um wie viel Uhr hörst du mit der Arbeit auf?",
+						"focus": "finisci",
+						"distractors": [
+							"finisce",
+							"fini",
+							"finisco"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-isc-3",
+						"text": "Noi preferiamo il mare alla montagna.",
+						"translation": "Wir mögen das Meer lieber als die Berge.",
+						"focus": "preferiamo",
+						"distractors": [
+							"preferisciamo",
+							"preferiscono",
+							"preferite"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-isc-4",
+						"text": "I turisti non capiscono l'italiano.",
+						"translation": "Die Touristen verstehen kein Italienisch.",
+						"focus": "capiscono",
+						"distractors": [
+							"capono",
+							"capisce",
+							"capite"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-isc-5",
+						"text": "Voi capite tutto?",
+						"translation": "Versteht ihr alles?",
+						"focus": "capite",
+						"distractors": [
+							"capiscete",
+							"capiscite",
+							"capiscono"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-isc-6",
+						"text": "Carla pulisce la cucina.",
+						"translation": "Carla putzt die Küche.",
+						"focus": "pulisce",
+						"distractors": [
+							"pule",
+							"pulisci",
+							"puliscono"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-isc-7",
+						"text": "Il film finisce alle undici.",
+						"translation": "Der Film ist um elf zu Ende.",
+						"focus": "finisce",
+						"distractors": [
+							"fine",
+							"finisci",
+							"finiscono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-isc-8",
+						"text": "Signora, preferisce un tè o un caffè?",
+						"translation": "Möchten Sie lieber einen Tee oder einen Kaffee?",
+						"focus": "preferisce",
+						"distractors": [
+							"preferisci",
+							"prefere",
+							"preferiscono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"capire",
+					"finire",
+					"preferire"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Fragen und Fragewörter",
+			"lesson": {
+				"id": "a1-questions",
+				"level": "a1",
+				"title": "Fragen und Fragewörter (che cosa, chi, dove, quando, come, quanto, perché)",
+				"summary": "Eine Ja-Nein-Frage hat die Wortstellung eines Aussagesatzes und eine steigende Stimme: Parli inglese? Anders als im Deutschen wird nichts umgestellt. Fragewörter stehen am Anfang, und das Verb folgt direkt danach: Dove abita Marco? Eine Präposition steht davor: Di dove sei?",
+				"pattern": [
+					"Parli inglese? Marco è a casa? (steigende Intonation, gleiche Wortstellung)",
+					"che cosa / che / cosa, chi, dove, quando, come, quanto / quanta / quanti / quante, perché, quale",
+					"Fragewort + Verb + Subjekt: Dove abita Marco? Di dove sei? Con chi esci?"
+				],
+				"body": [
+					"Eine Ja-Nein-Frage bildet das Italienische allein mit der Intonation: Parli inglese? ist der Aussagesatz Parli inglese, nur mit steigender Stimme am Ende. Subjekt und Verb müssen nicht die Plätze tauschen wie im Deutschen. Ein Subjekt rückt oft ans Ende der Frage: È a casa Marco?, oder bleibt als Thema vorn: Marco è a casa? Beides ist normal.",
+					"Die Fragewörter sind che cosa, che oder cosa (was: alle drei sind korrekt), chi (wer), dove (wo), quando (wann), come (wie), quanto (wie viel, wie viele), perché (warum) und quale (welcher). Quanto richtet sich nach seinem Nomen: Quanto costa?, Quanta pasta?, Quanti anni hai?, Quante persone? Quale wird vor è zu qual, ohne Apostroph: Qual è il tuo numero? Dove wird vor è zu dov': Dov'è la stazione? Perché heißt auch weil, deshalb kann die Antwort es wiederholen: Perché studi l'italiano? Perché lavoro a Roma. Es wird mit einem Akut geschrieben, perché, nicht perchè. Mit Come? (Wie bitte?) bittest du auch darum, etwas zu wiederholen. Nach dem Namen fragst du Come ti chiami?, wörtlich Wie nennst du dich?, passend zum deutschen Wie heißt du?; Cosa ti chiami? ist falsch.",
+					"Nach einem Fragewort kommt das Verb, und ein Subjekt folgt dem Verb: Dove abita Marco?, Che cosa fa tuo fratello?, nicht Dove Marco abita? Eine Präposition steht immer vor dem Fragewort, wie im Deutschen (Mit wem?): Di dove sei? (Woher kommst du?), Con chi esci stasera? (Mit wem gehst du heute Abend aus?), A che ora parte il treno? (Um wie viel Uhr fährt der Zug?). Verwechsle nicht wer (chi) und wo (dove) und auch nicht was (che cosa) und welcher (quale)."
+				],
+				"examples": [
+					{
+						"id": "a1-questions-1",
+						"text": "— Di dove sei? — Sono di Lecce.",
+						"translation": "„Woher kommst du?“ – „Ich bin aus Lecce.“",
+						"focus": "dove",
+						"distractors": [
+							"quando",
+							"cosa",
+							"come"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-2",
+						"text": "Come ti chiami?",
+						"translation": "Wie heißt du?",
+						"focus": "Come",
+						"distractors": [
+							"Cosa",
+							"Chi",
+							"Che"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-3",
+						"text": "Quanti anni ha tua sorella?",
+						"translation": "Wie alt ist deine Schwester?",
+						"focus": "Quanti",
+						"distractors": [
+							"Quanto",
+							"Quante",
+							"Quanta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-4",
+						"text": "Che cosa fai stasera?",
+						"translation": "Was machst du heute Abend?",
+						"focus": "Che cosa",
+						"distractors": [
+							"Chi",
+							"Dove",
+							"Quando"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-5",
+						"text": "Dove abita Marco?",
+						"translation": "Wo wohnt Marco?",
+						"focus": "Dove",
+						"distractors": [
+							"Chi",
+							"Che",
+							"Quale"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-6",
+						"text": "— Perché studi l'italiano? — Per lavoro.",
+						"translation": "„Warum lernst du Italienisch?“ – „Für die Arbeit.“",
+						"focus": "Perché",
+						"distractors": [
+							"Per che",
+							"Perchè",
+							"Chi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-7",
+						"text": "Quanto costa questa borsa?",
+						"translation": "Wie viel kostet diese Tasche?",
+						"focus": "Quanto",
+						"distractors": [
+							"Quanta",
+							"Quale",
+							"Come"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-8",
+						"text": "Qual è il tuo numero di telefono?",
+						"translation": "Wie ist deine Telefonnummer?",
+						"focus": "Qual",
+						"distractors": [
+							"Quali",
+							"Chi",
+							"Quanto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Verneinung: non, non... mai, niente, nessuno",
+			"lesson": {
+				"id": "a1-negation",
+				"level": "a1",
+				"title": "Verneinung: non sowie non... mai, non... niente, non... nessuno",
+				"summary": "Um einen Satz zu verneinen, setzt du non direkt vor das Verb: Non parlo tedesco. No (nein) ist nur das Antwortwort. Stehen mai, niente und nessuno nach dem Verb, behält das Italienische das non trotzdem: Non mangio mai carne, Non vedo nessuno. Diese doppelte Verneinung ist korrektes Italienisch.",
+				"pattern": [
+					"non + Verb: Non parlo tedesco. Non lo so.",
+					"non + Verb + mai / niente / nessuno / più: Non c'è niente. Non vedo nessuno.",
+					"Verneinungswort zuerst, ohne non: Nessuno parla inglese qui."
+				],
+				"body": [
+					"Non steht direkt vor dem Verb: Non parlo tedesco, Marco non lavora oggi. Objektpronomen stehen zwischen non und dem Verb: Non lo so (Ich weiß es nicht), Non mi piace. No beantwortet eine Frage (No, grazie) und steht nie vor einem Verb: No parlo ist falsch, ein Fehler, den Englisch- und Spanischsprachige oft machen. Anders als das deutsche nicht, das oft hinter dem Verb oder am Satzende steht (Ich verstehe das nicht), steht non immer vor dem Verb: Non capisco.",
+					"Bei den Verneinungswörtern mai (nie), niente oder nulla (nichts), nessuno (niemand) und più (nicht mehr) setzt das Italienische non vor das Verb und das Verneinungswort dahinter: Non mangio mai carne (Ich esse nie Fleisch), Non c'è niente nel frigo, Non conosco nessuno, Paolo non lavora più qui. Im Deutschen genügt ein einziges Verneinungswort (Ich sehe niemanden); im Italienischen sind non... mai und non... niente der einzig richtige Weg, und Mangio mai carne ist falsch. Deutschsprachige müssen also das non dazusetzen: Non vedo nessuno.",
+					"Steht das Verneinungswort vor dem Verb, gibt es kein non: Nessuno parla inglese qui (Hier spricht niemand Englisch), Niente è impossibile. Vor einem Nomen ist nessuno ein Adjektiv, hat keinen Plural und verändert sich wie der Artikel un: nessun problema, nessuno studente, nessuna idea, wie in Non ho nessuna idea (Ich habe keine Ahnung). Mai, niente und nessuno können auch allein als Antwort stehen: Mai! Niente. Nessuno."
+				],
+				"examples": [
+					{
+						"id": "a1-negation-1",
+						"text": "Non parlo tedesco.",
+						"translation": "Ich spreche kein Deutsch.",
+						"focus": "Non",
+						"distractors": [
+							"No",
+							"Nessuno"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-2",
+						"text": "Non mangio mai carne.",
+						"translation": "Ich esse nie Fleisch.",
+						"focus": "mai",
+						"distractors": [
+							"no",
+							"nessuno"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-3",
+						"text": "Non c'è niente nel frigo.",
+						"translation": "Im Kühlschrank ist nichts.",
+						"focus": "niente",
+						"distractors": [
+							"nessun",
+							"no"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-4",
+						"text": "Nessuno parla inglese qui.",
+						"translation": "Hier spricht niemand Englisch.",
+						"focus": "Nessuno",
+						"distractors": [
+							"Non nessuno",
+							"Niente"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-5",
+						"text": "Non conosco nessuno a Milano.",
+						"translation": "Ich kenne niemanden in Mailand.",
+						"focus": "nessuno",
+						"distractors": [
+							"no",
+							"nessun"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-6",
+						"text": "Non lo so.",
+						"translation": "Ich weiß es nicht.",
+						"focus": "Non lo",
+						"distractors": [
+							"Lo non",
+							"No lo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-7",
+						"text": "Paolo non lavora più qui.",
+						"translation": "Paolo arbeitet nicht mehr hier.",
+						"focus": "non",
+						"distractors": [
+							"no",
+							"né"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-8",
+						"text": "Nessun problema!",
+						"translation": "Kein Problem!",
+						"focus": "Nessun",
+						"distractors": [
+							"Nessuno",
+							"Niente",
+							"Non"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Zahlen 0–100 und darüber",
+			"lesson": {
+				"id": "a1-numbers",
+				"level": "a1",
+				"title": "Zahlen: 0 bis 100 und darüber (ventuno, ventotto; cento, mille, duemila)",
+				"summary": "Bei den italienischen Zahlen stehen die Zehner vor den Einern, anders als im Deutschen: ventidue (22). Die Zehner verlieren vor uno und otto ihren letzten Vokal: ventuno, ventotto. Cento steht ohne un, mille wird im Plural zu -mila (duemila), und man schreibt alles in einem Wort.",
+				"pattern": [
+					"venti, ventuno, ventidue, ventitré... ventotto, ventinove, trenta",
+					"cento, duecento; mille, duemila; un milione, due milioni di",
+					"1.500 (millecinquecento), 2,5 (due virgola cinque), 3,50 € (tre euro e cinquanta)"
+				],
+				"body": [
+					"Von null bis zwanzig: zero, uno, due, tre, quattro, cinque, sei, sette, otto, nove, dieci, undici, dodici, tredici, quattordici, quindici, sedici, diciassette, diciotto, diciannove, venti. Die Zehner sind venti, trenta, quaranta, cinquanta, sessanta, settanta, ottanta, novanta, cento. Dazwischen kommt zuerst der Zehner, und der Einer wird angehängt: ventidue, trentacinque, quarantasette. Deutschsprachige müssen ihre Reihenfolge umdrehen: zweiundzwanzig ist ventidue, nie dueventi. Vor uno und otto, die mit einem Vokal beginnen, verliert der Zehner seinen letzten Vokal: ventuno, ventotto, trentuno, trentotto, novantotto. Zusammensetzungen auf -tre bekommen einen Akut: ventitré, trentatré.",
+					"Cento (100) und mille (1000) stehen ohne un, wie im Deutschen hundert Euro und tausend Leute: cento euro, mille persone. Cento verändert sich nicht (duecento, trecento), aber mille wird im Plural zu mila: duemila, tremila. Milione ist ein Nomen, hat also einen Plural und verlangt vor einem Nomen di: un milione di abitanti, tre milioni di euro. Zahlen schreibt man in einem Wort, wie lang sie auch sind, ganz wie im Deutschen: centocinquanta, duemilaventicinque (2025). Zwischen Hunderter und Einer steht kein e: centotré (103).",
+					"Schriftlich verwendet das Italienische wie das Deutsche einen Punkt für die Tausender und ein Komma für Dezimalstellen: 1.500 ist millecinquecento, 2,5 ist due virgola cinque. Euro verändert sich im Plural nicht: un euro, tre euro. Preise sagt man mit e: 3,50 € ist tre euro e cinquanta. Vor einem Nomen verändern sich uno und seine Zusammensetzungen wie der Artikel: un caffè, una birra, ventun anni oder ventuno anni. Telefonnummern liest man meist Ziffer für Ziffer oder in Zweiergruppen."
+				],
+				"examples": [
+					{
+						"id": "a1-numbers-1",
+						"text": "Mio nonno ha novantadue anni.",
+						"translation": "Mein Großvater ist zweiundneunzig.",
+						"focus": "novantadue",
+						"distractors": [
+							"duenovanta",
+							"novanta due"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-2",
+						"text": "Mia sorella ha ventotto anni.",
+						"translation": "Meine Schwester ist achtundzwanzig.",
+						"focus": "ventotto",
+						"distractors": [
+							"ventiotto",
+							"venti otto"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-3",
+						"text": "Il biglietto costa cento euro.",
+						"translation": "Das Ticket kostet hundert Euro.",
+						"focus": "cento",
+						"distractors": [
+							"un cento",
+							"centi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-4",
+						"text": "In questa scuola ci sono mille studenti.",
+						"translation": "An dieser Schule gibt es tausend Schüler.",
+						"focus": "mille",
+						"distractors": [
+							"un mille",
+							"mila",
+							"milli"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-5",
+						"text": "Roma ha quasi tre milioni di abitanti.",
+						"translation": "Rom hat fast drei Millionen Einwohner.",
+						"focus": "milioni",
+						"distractors": [
+							"milione",
+							"mila"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-6",
+						"text": "Sono tre euro e cinquanta.",
+						"translation": "Das macht drei Euro fünfzig.",
+						"focus": "euro",
+						"distractors": [
+							"euri",
+							"euros"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-7",
+						"text": "Abito al numero trentuno.",
+						"translation": "Ich wohne in Nummer einunddreißig.",
+						"focus": "trentuno",
+						"distractors": [
+							"trentauno",
+							"trenta uno"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-8",
+						"text": "L'appartamento costa duemila euro al mese.",
+						"translation": "Die Wohnung kostet zweitausend Euro im Monat.",
+						"focus": "duemila",
+						"distractors": [
+							"duemille",
+							"due mille"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "C'è und ci sono",
+			"lesson": {
+				"id": "a1-ce-ci-sono",
+				"level": "a1",
+				"title": "C'è und ci sono: es gibt, da ist, da sind",
+				"summary": "C'è (es gibt, da ist) steht mit einem Nomen im Singular, ci sono (es gibt, da sind) mit einem im Plural: C'è un bar, Ci sono due bar. Sie sagen, dass etwas existiert oder da ist. Um zu sagen, wo sich etwas Bekanntes befindet, nimmst du essere: Il bagno è in fondo.",
+				"pattern": [
+					"c'è + Singular: C'è una farmacia qui vicino?",
+					"ci sono + Plural: Ci sono molti turisti. Non ci sono problemi.",
+					"C'è un bagno? (gibt es eins?) / Dov'è il bagno? Il bagno è lì. (wo ist es?)"
+				],
+				"body": [
+					"C'è ist ci + è ohne das i; ci sono bleibt zwei Wörter, ohne Apostroph. C'è steht mit einem Subjekt im Singular (C'è un bar qui vicino), ci sono mit einem im Plural (Ci sono due bar). Anders als das deutsche es gibt, das immer im Singular steht, richtet sich die italienische Form nach dem Nomen: Es gibt zwei Bars heißt Ci sono due bar, nicht C'è due bar. Für eine Frage hebst du einfach die Stimme: C'è un bancomat? Für die Verneinung setzt du non davor: Non c'è latte, Non ci sono problemi. Suche kein Wort für das es in es gibt, und übersetze da oder dort nicht mit là: C'è un problema (Da gibt es ein Problem), nicht Là è un problema.",
+					"C'è und ci sono führen etwas Neues ein: Sie sagen, dass es existiert oder dass es da ist, und stehen deshalb meist mit un, una, Zahlen, molti oder ganz ohne Artikel: C'è una farmacia?, Ci sono tre camere, Oggi non c'è lezione. Wenn du die Sache schon kennst und sagst, wo sie ist, nimmst du essere mit dem bestimmten Artikel: Dov'è la farmacia? La farmacia è in piazza. Vergleiche C'è un bagno al piano terra? (Gibt es im Erdgeschoss ein Bad?) und Il bagno è in fondo a destra (Das Bad ist hinten rechts).",
+					"C'è sagt man auch, wenn Menschen an einem Ort sind: C'è Giulia? fragt am Telefon oder an der Tür, ob Giulia da ist; die Antwort kann No, non c'è lauten (Nein, sie ist nicht da). Chi c'è? heißt Wer ist da?, und Che cosa c'è? heißt Was ist los? Um auf etwas zu zeigen, verwendet das Italienische ecco, nicht c'è: Ecco il bagno (Hier ist das Bad). Umgangssprachlich hörst du in vielen Regionen c'ho für ho (ich habe); das ist familiär und wird im Standarditalienischen nicht geschrieben."
+				],
+				"examples": [
+					{
+						"id": "a1-ce-ci-sono-1",
+						"text": "Scusi, c'è una farmacia qui vicino?",
+						"translation": "Entschuldigung, gibt es hier in der Nähe eine Apotheke?",
+						"focus": "c'è",
+						"distractors": [
+							"è",
+							"ci sono",
+							"ci è"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ce-ci-sono-2",
+						"text": "Nel frigo ci sono due birre.",
+						"translation": "Im Kühlschrank sind zwei Bier.",
+						"focus": "ci sono",
+						"distractors": [
+							"c'è",
+							"c'sono",
+							"ce sono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ce-ci-sono-3",
+						"text": "Il bagno è in fondo a destra.",
+						"translation": "Das Bad ist hinten rechts.",
+						"focus": "è",
+						"distractors": [
+							"c'è",
+							"ci sono",
+							"ce"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ce-ci-sono-4",
+						"text": "Oggi non c'è lezione.",
+						"translation": "Heute ist kein Unterricht.",
+						"focus": "c'è",
+						"distractors": [
+							"ci sono",
+							"è",
+							"ce"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ce-ci-sono-5",
+						"text": "Ci sono molti turisti a Venezia.",
+						"translation": "In Venedig gibt es viele Touristen.",
+						"focus": "Ci sono",
+						"distractors": [
+							"C'è",
+							"Ce sono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ce-ci-sono-6",
+						"text": "Pronto, c'è Giulia?",
+						"translation": "Hallo, ist Giulia da?",
+						"focus": "c'è",
+						"distractors": [
+							"ci sono",
+							"ce",
+							"ci è"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ce-ci-sono-7",
+						"text": "Quante persone ci sono in classe?",
+						"translation": "Wie viele Leute sind in der Klasse?",
+						"focus": "ci sono",
+						"distractors": [
+							"c'è",
+							"ci è",
+							"ce"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ce-ci-sono-8",
+						"text": "Non ci sono problemi.",
+						"translation": "Es gibt keine Probleme.",
+						"focus": "ci sono",
+						"distractors": [
+							"c'è",
+							"c'sono",
+							"ce"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "Unregelmäßiges Präsens: andare, fare, stare, dare",
+			"lesson": {
+				"id": "a1-irregular-present-1",
+				"level": "a1",
+				"title": "Unregelmäßiges Präsens: andare, fare, stare, dare (vado, faccio, sto, do)",
+				"summary": "Vier sehr häufige Verben auf -are sind unregelmäßig: andare (vado, vai, va), fare (faccio, fai, fa), stare (sto, stai, sta) und dare (do, dai, dà). Nur dà (gibt) hat einen Akzent, wegen da (von). Mit fare sprichst du auch über das Wetter und deinen Beruf; stare sagt, wie es dir geht.",
+				"pattern": [
+					"andare: vado, vai, va, andiamo, andate, vanno; fare: faccio, fai, fa, facciamo, fate, fanno",
+					"stare: sto, stai, sta, stiamo, state, stanno; dare: do, dai, dà, diamo, date, danno",
+					"Come stai? Sto bene. Che lavoro fai? Fa freddo."
+				],
+				"body": [
+					"Andare (gehen, fahren): vado, vai, va, andiamo, andate, vanno. Fare (machen, tun): faccio, fai, fa, facciamo, fate, fanno. Stare (bleiben, sein): sto, stai, sta, stiamo, state, stanno. Dare (geben): do, dai, dà, diamo, date, danno. Noi und voi von andare sind regelmäßig, was Lernende überrascht: andiamo, andate. Nur dà hat einen Akzent, weil da die Präposition von ist; do, va, fa und sta haben keinen, fà und stà sind also Rechtschreibfehler. In der Toskana hörst du vo statt vado; das ist regional.",
+					"Andare steht mit a bei Städten und vor einem Infinitiv (Vado a Roma, Vado a dormire) und mit in bei Ländern und vielen Orten (Vado in Italia, in centro, in banca, in ufficio). Andare deckt gehen und fahren ab: Man fährt in treno, in macchina, in bici, aber geht a piedi (zu Fuß). Fare ist überall: Che lavoro fai? (Was machst du beruflich?, Antwort Faccio l'insegnante, mit Artikel, oder Sono insegnante), fare colazione (frühstücken), fare la spesa (Lebensmittel einkaufen), fare una doccia (duschen), fare una domanda (eine Frage stellen) und das Wetter: Fa caldo, Fa freddo, Fa bel tempo.",
+					"Stare heißt bleiben (Stasera sto a casa) und ist das Verb dafür, wie es dir geht: Come stai? Sto bene, grazie; mit Lei Come sta? Come sei? fragt dagegen, wie jemand ist, nicht, wie es ihm geht. Come va? (Wie läuft's?) ist eine freundliche Alternative. Dare heißt geben (Ti do il mio numero) und kommt in nützlichen Wendungen vor: dare una mano (helfen), dare un esame (eine Prüfung ablegen), dare del tu (duzen). Mit stare bildet man auch sto mangiando (ich esse gerade); das kommt in einer späteren Lektion."
+				],
+				"examples": [
+					{
+						"id": "a1-irregular-present-1-1",
+						"text": "Stasera io vado al cinema, e tu?",
+						"translation": "Heute Abend gehe ich ins Kino, und du?",
+						"focus": "vado",
+						"distractors": [
+							"ando",
+							"vai",
+							"va"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-1-2",
+						"text": "Tu che lavoro fai?",
+						"translation": "Was machst du beruflich?",
+						"focus": "fai",
+						"distractors": [
+							"fa",
+							"faci",
+							"fate"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-1-3",
+						"text": "Ciao Luca, come stai?",
+						"translation": "Hallo Luca, wie geht's dir?",
+						"focus": "stai",
+						"distractors": [
+							"stei",
+							"stà"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-1-4",
+						"text": "Oggi fa molto freddo.",
+						"translation": "Heute ist es sehr kalt.",
+						"focus": "fa",
+						"distractors": [
+							"ha",
+							"fà",
+							"sta"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-1-5",
+						"text": "Noi facciamo colazione al bar.",
+						"translation": "Wir frühstücken im Café.",
+						"focus": "facciamo",
+						"distractors": [
+							"faciamo",
+							"fammo",
+							"fanno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-1-6",
+						"text": "Mi dai il tuo numero?",
+						"translation": "Gibst du mir deine Nummer?",
+						"focus": "dai",
+						"distractors": [
+							"da",
+							"dari",
+							"do"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-1-7",
+						"text": "Il professore dà un libro a ogni studente.",
+						"translation": "Der Lehrer gibt jedem Schüler ein Buch.",
+						"focus": "dà",
+						"distractors": [
+							"da",
+							"dai",
+							"danno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-1-8",
+						"text": "Dove vanno i ragazzi?",
+						"translation": "Wohin gehen die Jungs?",
+						"focus": "vanno",
+						"distractors": [
+							"vano",
+							"andano",
+							"va"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"andare",
+					"fare",
+					"stare",
+					"dare"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Unregelmäßiges Präsens: venire, uscire, dire, bere",
+			"lesson": {
+				"id": "a1-irregular-present-2",
+				"level": "a1",
+				"title": "Unregelmäßiges Präsens: venire, uscire, dire, bere (vengo, esco, dico, bevo)",
+				"summary": "Venire (vengo, vieni, viene), uscire (esco, esci, esce), dire (dico, dici, dice) und bere (bevo, bevi, beve) sind unregelmäßig, folgen aber Mustern. Venire ist eine Bewegung zum Sprecher oder zum Angesprochenen hin: Vieni con noi? Uscire heißt ausgehen oder hinausgehen; dire heißt sagen.",
+				"pattern": [
+					"venire: vengo, vieni, viene, veniamo, venite, vengono; uscire: esco, esci, esce, usciamo, uscite, escono",
+					"dire: dico, dici, dice, diciamo, dite, dicono; bere: bevo, bevi, beve, beviamo, bevete, bevono",
+					"Vieni con noi? Vengo da Londra. Esco con gli amici."
+				],
+				"body": [
+					"Venire (kommen): vengo, vieni, viene, veniamo, venite, vengono; vor o erscheint ein g (vengo, vengono), in vieni und viene ein ie. Uscire (hinausgehen, ausgehen): esco, esci, esce, usciamo, uscite, escono; u wird überall dort zu e, wo der Stamm betont ist, deshalb behalten nur noi und voi das u des Infinitivs. Dire (sagen): dico, dici, dice, diciamo, dite, dicono, gebildet auf der Grundlage der alten Form dicere, mit dite bei voi. Bere (trinken): bevo, bevi, beve, beviamo, bevete, bevono, ein regelmäßiges Verb auf -ere mit dem Stamm bev- des alten bevere. Achte auf die Laute: dico und dicono mit hartem c, dici und dice mit weichem; esco und escono mit sk, esci und esce mit sch.",
+					"Venire ist eine Bewegung dorthin, wo der Sprecher oder der Angesprochene ist, oder sich ihnen anschließen: Vieni al cinema con noi? (Kommst du mit uns ins Kino?), Vengo anch'io! Irgendwo anders hingehen heißt andare: Vado al cinema. Hier hilft das Deutsche meist: venire entspricht kommen, andare gehen oder fahren. Wer sich jemandem anschließt (con noi, con me), nimmt venire. Venire da nennt die Herkunft: Vengo da Londra (Ich komme aus London), Da dove vieni? Uscire heißt ausgehen, am Abend oder aus einem Gebäude: Il sabato esco con gli amici, Esco di casa alle otto (beachte di casa), Esco dall'ufficio alle sei.",
+					"Dire heißt sagen, mit dem Gesagten als Objekt: Che cosa dici? (Was sagst du?), Come si dice «window» in italiano? (Wie sagt man window auf Italienisch?). Für eine Sprache sprechen oder mit jemandem reden nimmst du parlare: Parlo inglese, Parlo con Marco. Bere heißt trinken im Allgemeinen (Non bevo alcol); beim Bestellen sagen Italiener oft prendere: Prendo un'acqua frizzante. Typische Lernerformen wie veno, usco, dicete und beo sind falsch; lerne die sechs Formen jedes Verbs wie ein kleines Lied."
+				],
+				"examples": [
+					{
+						"id": "a1-irregular-present-2-1",
+						"text": "Stasera usciamo, vieni con noi?",
+						"translation": "Heute Abend gehen wir aus, kommst du mit?",
+						"focus": "vieni",
+						"distractors": [
+							"veni",
+							"vengi",
+							"vai"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-2-2",
+						"text": "Io vengo da Manchester, e tu?",
+						"translation": "Ich komme aus Manchester, und du?",
+						"focus": "vengo",
+						"distractors": [
+							"veno",
+							"vado",
+							"vieno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-2-3",
+						"text": "Il sabato esco con gli amici.",
+						"translation": "Samstags gehe ich mit meinen Freunden aus.",
+						"focus": "esco",
+						"distractors": [
+							"usco",
+							"uscio",
+							"escio"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-2-4",
+						"text": "Voi a che ora uscite dall'ufficio?",
+						"translation": "Um wie viel Uhr verlasst ihr das Büro?",
+						"focus": "uscite",
+						"distractors": [
+							"escite",
+							"escono",
+							"uscete"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-2-5",
+						"text": "Come si dice «window» in italiano?",
+						"translation": "Wie sagt man „window“ auf Italienisch?",
+						"focus": "dice",
+						"distractors": [
+							"dici",
+							"dire",
+							"dichi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-2-6",
+						"text": "Che cosa dite, ragazzi?",
+						"translation": "Was sagt ihr, Leute?",
+						"focus": "dite",
+						"distractors": [
+							"dicete",
+							"dicite"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-2-7",
+						"text": "Mio padre non beve vino.",
+						"translation": "Mein Vater trinkt keinen Wein.",
+						"focus": "beve",
+						"distractors": [
+							"bere",
+							"bevi",
+							"bevono"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-2-8",
+						"text": "— Che cosa bevete? — Due birre, grazie.",
+						"translation": "„Was trinkt ihr?“ – „Zwei Bier, danke.“",
+						"focus": "bevete",
+						"distractors": [
+							"bevite",
+							"beete",
+							"beviete"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"venire",
+					"uscire",
+					"dire",
+					"bere"
+				]
+			}
+		}
+	]
+}

@@ -90,7 +90,7 @@ are kept in the built files.
 
 Content written by the qinqin project is under
 [Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/).
-That covers the German course (`de-course`), the Spanish course (`es-course`), the Malay course (`ms-course`), the Lithuanian course (`lt-course`), the Korean course (`ko-course`), the grammar packs (`zh-grammar`, `ja-grammar`, `de-grammar-hr`, `de-grammar-en`, `ru-grammar`, `ru-grammar-de`, `pt-grammar`, `pt-grammar-de`, `es-grammar`, `es-grammar-de`, `ko-grammar`, `ko-grammar-de`, `ms-grammar`, `lt-grammar`, `en-grammar-de`, `en-grammar-hr`), the Russian theme decks (`ru-decks`: the choice of words, their order and the deck titles and notes; the words are named by their OpenRussian entry keys, and their stress and meanings are shown from the CC BY-SA dictionary packs), the Portuguese theme decks (`pt-decks`: the same; the words are named by their `pt-words` entry keys, and their pronunciation and meanings are shown from the CC BY-SA Wiktionary packs), the Spanish theme decks (`es-decks`: the same; the words are named by their `es-words` entry keys, and their pronunciation and meanings are shown from the CC BY-SA Wiktionary packs), the Korean theme decks (`ko-decks`: the same; the words are named by their `ko-words` entry keys, `krdict:<id>`, and their pronunciation and meanings are shown from the CC BY-SA 2.0 KR Basic Korean Dictionary packs), the Lithuanian theme decks (`lt-decks`: the same; the words are named by their `lt-words` or `lt-words-ai` entry keys, and their accents and meanings are shown from the dictionary packs), the Japanese lemmatizer rule table (`ja-lemma`)
+That covers the German course (`de-course`), the Spanish course (`es-course`), the Malay course (`ms-course`), the Lithuanian course (`lt-course`), the Korean course (`ko-course`), the grammar packs (`zh-grammar`, `ja-grammar`, `de-grammar-hr`, `de-grammar-en`, `ru-grammar`, `ru-grammar-de`, `pt-grammar`, `pt-grammar-de`, `es-grammar`, `es-grammar-de`, `ko-grammar`, `ko-grammar-de`, `ms-grammar`, `lt-grammar`, `en-grammar-de`, `en-grammar-hr`, `it-grammar`, `it-grammar-de`), the Russian theme decks (`ru-decks`: the choice of words, their order and the deck titles and notes; the words are named by their OpenRussian entry keys, and their stress and meanings are shown from the CC BY-SA dictionary packs), the Portuguese theme decks (`pt-decks`: the same; the words are named by their `pt-words` entry keys, and their pronunciation and meanings are shown from the CC BY-SA Wiktionary packs), the Spanish theme decks (`es-decks`: the same; the words are named by their `es-words` entry keys, and their pronunciation and meanings are shown from the CC BY-SA Wiktionary packs), the Korean theme decks (`ko-decks`: the same; the words are named by their `ko-words` entry keys, `krdict:<id>`, and their pronunciation and meanings are shown from the CC BY-SA 2.0 KR Basic Korean Dictionary packs), the Lithuanian theme decks (`lt-decks`: the same; the words are named by their `lt-words` or `lt-words-ai` entry keys, and their accents and meanings are shown from the dictionary packs), the Japanese lemmatizer rule table (`ja-lemma`)
 and the qinqin colour themes (`qinqin`, `qinqin-extras`), in the packs under `plugins/data/` and in the copies
 embedded in the server (`server/internal/lemma/tables/ja.json`, `server/internal/themes/builtin/qinqin*`). Each pack carries the full legal code in its `LICENSE` file; the lemma table
 has a `NOTICE` next to it.
@@ -419,6 +419,21 @@ The eight upstream packs are built by the `spanish-packs` workflow (`server/tool
 SHA-256) in `ATTRIBUTION.md`, and are remote packs pinned from the `data-2026-12-23` release. Like every BY-SA pack they
 are served by the running server and never compiled into the binary, the web build or the APK. They replace the
 hand-written CC0 demo dictionary `es-demo`, which is retired.
+
+### French data: CC BY-SA 4.0
+
+The packs for the French of France are recorded, with every source, in `docs/sources.md`, "French", and follow the
+Spanish rules above: one language pair per dictionary pack (fr→en or fr→de), the shared data in language-only packs
+with no meanings.
+
+| Packs | Licence | From |
+|---|---|---|
+| `fr-words`, `enwiktionary-fr-en`, `dewiktionary-fr-de`, `fr-forms` | CC BY-SA 4.0 | English and German Wiktionary, via kaikki.org |
+
+The four packs are built by the `romance-packs` workflow (`server/tools/romancepacks --language fr`), each with its
+licence as `LICENSE` and its credits and inputs (URL, size, SHA-256) in `ATTRIBUTION.md`, and are remote packs pinned
+from the `data-2026-12-25` release. Like every BY-SA pack they are served by the running server and never compiled into
+the binary, the web build or the APK.
 
 ### Malay data (#210): CC BY-SA 4.0, Tatoeba's CC BY 2.0 FR, and CC BY-SA 4.0 for what qinqin writes
 
