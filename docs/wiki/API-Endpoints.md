@@ -4899,7 +4899,7 @@ Uses [EntryBase](API-Types#entrybase).
 
 ### GET /api/entries/{id}/collocations
 
-Serves GET /api/entries/{id}/collocations: the words that go together with the entry's headword (eine Entscheidung treffen, 打电话), up to 40 phrases from the first installed collocation pack of its language that lists the headword (by spelling, else lower case), in the pack's order, with the total and the pack's credit. Signed-in only, like the word families. None is {"collocations":[],"total":0,"source":null}.
+Serves GET /api/entries/{id}/collocations: the words that go together with the entry's headword (eine Entscheidung treffen, 打电话), up to 40 phrases from the first installed collocation pack of its language that lists the headword (by spelling, else lower case except in German), in the pack's order, with the total and the pack's credit. Signed-in only, like the word families. None is {"collocations":[],"total":0,"source":null}.
 
 Who: Signed-in user · Token: — · Owner: server
 

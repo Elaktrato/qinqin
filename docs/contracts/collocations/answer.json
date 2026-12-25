@@ -14,10 +14,18 @@
   ["Frage", "eine offene Frage", "offene", "", ""],
   ["Hund", "bissiger Hund", "bissiger", "", ""],
   ["treffen", "eine Entscheidung treffen", "Entscheidung", "", ""],
-  ["essen", "zu Mittag essen", "Mittag", "", ""]
+  ["essen", "zu Mittag essen", "Mittag", "", ""],
+  ["Leben", "ein langes Leben", "langes", "", ""]
  ],
- "entries": ["Entscheidung", "Kaffee", "Frage", "Haus", "treffen", "essen", "Hund"],
+ "entries": ["Entscheidung", "Kaffee", "Frage", "Haus", "treffen", "essen", "Hund", "leben"],
  "cases": [
+  {
+   "name": "German keeps letter case: the verb leben does not get the phrases of the noun Leben",
+   "entry": "leben",
+   "collocations": [],
+   "total": 0,
+   "source": null
+  },
   {
    "name": "the phrases in the pack's order, with the total and the credit",
    "entry": "Entscheidung",

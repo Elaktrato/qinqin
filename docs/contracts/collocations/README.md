@@ -42,7 +42,8 @@ Each phrase is also listed under its partner when the partner is a word of the s
 ## How a word's phrases are found
 
 The installed packs of the entry's language (its primary subtag), by pack id: the first that lists the entry's
-headword exactly; else the first that lists its **key** (lower case, `ё` read as `е`). The phrases are that pack's rows
+headword exactly; else, except in German, the first that lists its **key** (lower case, `ё` read as `е`; German letter case tells
+words apart: *leben* never gets the phrases of *Leben*). The phrases are that pack's rows
 of the word, in file order.
 
 ## The answer

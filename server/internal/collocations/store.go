@@ -173,9 +173,14 @@ type Found struct {
 	Pack PackInfo
 }
 
+// caseMatters holds the languages whose letter case tells words apart, where the Key fallback would show one word's
+// phrases on another's page (German: leben / Leben, arm / Arm).
+var caseMatters = map[string]bool{"de": true}
+
 // Lookup finds the phrases of word in language (README "How a word's phrases are found"): in the first installed
 // pack of the language (by pack id) that lists the word by its exact spelling, else in the first that lists it by its
-// Key. A word no pack lists has none (Rows empty, ok false).
+// Key, except in a language whose letter case tells words apart (German leben and Leben). A word no pack lists has
+// none (Rows empty, ok false).
 func Lookup(ctx context.Context, sqlDB *sql.DB, language, word string) (Found, bool, error) {
 	if word == "" {
 		return Found{}, false, nil
@@ -192,6 +197,9 @@ func Lookup(ctx context.Context, sqlDB *sql.DB, language, word string) (Found, b
 		}
 	}
 	for _, byKey := range []bool{false, true} {
+		if byKey && caseMatters[language] {
+			break
+		}
 		for _, p := range mine {
 			col, val := "word", word
 			if byKey {
