@@ -97,6 +97,20 @@ export const TABLE_FAMILIES: Readonly<Record<string, { families: readonly Tense[
 		],
 		defaults: ['present', 'imperfect', 'future']
 	},
+	// French: the présent, imparfait and futur simple on at the start; the passé simple of books, the conditionnel and the
+	// subjonctif (présent, and the literary imparfait) to switch on.
+	fr: {
+		families: [
+			'present',
+			'imperfect',
+			'future',
+			'preterite',
+			'conditional',
+			'present-subjunctive',
+			'imperfect-subjunctive'
+		],
+		defaults: ['present', 'imperfect', 'future']
+	},
 	ru: { families: ['present', 'future', 'past'], defaults: ['present', 'future', 'past'] },
 	lt: {
 		families: ['present', 'past', 'future', 'past-frequentative', 'conditional'],

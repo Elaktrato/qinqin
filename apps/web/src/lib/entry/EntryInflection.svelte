@@ -111,6 +111,31 @@
 	// Italian names the imperative, the gerund and the participle with the same words (imperativo, gerundio,
 	// participio), so it takes the Spanish labels of those three.
 	const romanceNames = $derived(spanish || primary === 'it');
+	// French names its imperative, its participe présent (parlant, which the tables hold as the gerund) and its
+	// participe passé in its own words.
+	const french = $derived(primary === 'fr');
+	const imperativeLabel = (): string =>
+		french
+			? t('entry.inflection.imperativeFr')
+			: romanceNames
+				? t('entry.inflection.imperativeEs')
+				: portuguese
+					? t('entry.inflection.imperativePt')
+					: t('entry.inflection.imperative');
+	const gerundLabel = (): string =>
+		french
+			? t('entry.inflection.gerundFr')
+			: romanceNames
+				? t('entry.inflection.gerundEs')
+				: t('entry.inflection.gerund');
+	const participleLabel = (): string =>
+		french
+			? t('entry.inflection.participleFr')
+			: romanceNames
+				? t('entry.inflection.participleEs')
+				: portuguese
+					? t('entry.inflection.participlePt')
+					: t('entry.inflection.participle');
 	// Italian's negative imperative is non and the forms (non parlare): the tables list the forms alone.
 	const negation = $derived(negationOf(language));
 	const negated = (rows: readonly PersonForms[]): PersonForms[] =>
@@ -238,13 +263,7 @@
 					{#if c.imperative.length + c.negativeImperative.length + c.gerund.length + c.participle.length + c.auxiliary.length > 0}
 						<dl class="facts">
 							{#if c.imperative.length > 0}
-								<dt>
-									{romanceNames
-										? t('entry.inflection.imperativeEs')
-										: portuguese
-											? t('entry.inflection.imperativePt')
-											: t('entry.inflection.imperative')}
-								</dt>
+								<dt>{imperativeLabel()}</dt>
 								<dd>{@render imperative(c.imperative)}</dd>
 							{/if}
 							{#if c.negativeImperative.length > 0}
@@ -252,17 +271,11 @@
 								<dd>{@render imperative(negated(c.negativeImperative))}</dd>
 							{/if}
 							{#if c.gerund.length > 0}
-								<dt>{romanceNames ? t('entry.inflection.gerundEs') : t('entry.inflection.gerund')}</dt>
+								<dt>{gerundLabel()}</dt>
 								<dd>{@render forms(c.gerund)}</dd>
 							{/if}
 							{#if c.participle.length > 0}
-								<dt>
-									{romanceNames
-										? t('entry.inflection.participleEs')
-										: portuguese
-											? t('entry.inflection.participlePt')
-											: t('entry.inflection.participle')}
-								</dt>
+								<dt>{participleLabel()}</dt>
 								<dd>{@render forms(c.participle)}</dd>
 							{/if}
 							{#if c.auxiliary.length > 0}

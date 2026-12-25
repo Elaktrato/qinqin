@@ -31,6 +31,7 @@ export const pluralsDrill: DrillDef = {
 		const primary = primaryLanguage(language);
 		if (primary === 'es') return t('practice.plurals.descriptionEs');
 		if (primary === 'it') return t('practice.plurals.descriptionIt');
+		if (primary === 'fr') return t('practice.plurals.descriptionFr');
 		return primary === 'de' ? t('practice.plurals.descriptionDe') : t('practice.plurals.description');
 	},
 	appliesTo: drillAppliesTo(PLURALS_DRILL),

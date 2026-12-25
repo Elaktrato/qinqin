@@ -62,6 +62,22 @@
     "future"
    ]
   },
+  "fr": {
+   "families": [
+    "present",
+    "imperfect",
+    "future",
+    "preterite",
+    "conditional",
+    "present-subjunctive",
+    "imperfect-subjunctive"
+   ],
+   "defaults": [
+    "present",
+    "imperfect",
+    "future"
+   ]
+  },
   "ru": {
    "families": [
     "present",
