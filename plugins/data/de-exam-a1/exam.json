@@ -504,7 +504,7 @@
 			"id": "a1-context-0020",
 			"section": "vocab",
 			"type": "context",
-			"stem": "A: Wo ist die Toilette, bitte?\nB: Gehen Sie hier geradeaus und dann （　　）.",
+			"stem": "A: Wo ist die Toilette, bitte?\nB: Hier vorne, die zweite Tür （　　）.",
 			"choices": [
 				"früh",
 				"oft",
@@ -1416,7 +1416,7 @@
 			"answer": 2,
 			"explanation": {
 				"en": "Directions: \"immer geradeaus\" means straight on.",
-				"hr": "Za upute: „immer geradeaus” znači samo ravno."
+				"hr": "Kad se objašnjava put, „immer geradeaus” znači „samo ravno”."
 			},
 			"tests": {
 				"word": {
@@ -3948,7 +3948,7 @@
 			"passage": {
 				"texts": [
 					{
-						"text": "Liebe Oma,\nviele Grüße aus Split! Wir sind jetzt [1] Kroatien, und das Wetter ist super. Jeden Tag scheint die Sonne. Unser Hotel ist klein, [2] sehr schön. Am Morgen gehen wir schwimmen, und am Abend essen wir Fisch. Mein Bruder Felix [3] jeden Tag ein Eis. Gestern [4] wir ein Museum besucht. Am Samstag fahren wir wieder nach Hause. Ich rufe [5] am Sonntag an.\nDeine Anna"
+						"text": "Liebe Oma,\nviele Grüße aus Split! Wir sind jetzt [1] Kroatien, und das Wetter ist super. Jeden Tag scheint die Sonne. Unser Zimmer ist klein, [2] es hat einen Balkon. Am Morgen gehen wir schwimmen, und am Abend essen wir Fisch. Mein Bruder Felix [3] jeden Tag ein Eis. Gestern [4] wir ein Museum besucht. Am Samstag fahren wir wieder nach Hause. Ich rufe [5] am Sonntag an.\nDeine Anna"
 					}
 				]
 			},
@@ -3980,8 +3980,8 @@
 					],
 					"answer": 0,
 					"explanation": {
-						"en": "\"aber\" joins two contrasting ideas: small, but very nice.",
-						"hr": "\"aber\" povezuje suprotne misli: malen, ali vrlo lijep."
+						"en": "\"aber\" joins two contrasting ideas: small, but it has a balcony.",
+						"hr": "\"aber\" povezuje suprotne misli: malena je, ali ima balkon."
 					},
 					"tests": {
 						"grammar": "de-grammar-en:a1-und-aber-oder"
@@ -5206,7 +5206,7 @@
 						"hr": "Riječ se odnosi na \"eine Kollegin\", pa je \"sie\" uz \"spricht\"."
 					},
 					"tests": {
-						"grammar": "de-grammar-en:a1-sein"
+						"grammar": "de-grammar-en:a1-sie-sie-sie"
 					}
 				},
 				{
@@ -5826,14 +5826,14 @@
 			"passage": {
 				"texts": [
 					{
-						"text": "Liebe Mieterinnen und Mieter,\nam Mittwoch, 12. März, kommt von 8 bis 12 Uhr ein Techniker. Er repariert die Fenster in allen Wohnungen. Bitte bleiben Sie zu Hause oder geben Sie Ihren Schlüssel bei Familie Kaya im 2. Stock ab.\nIhre Hausverwaltung"
+						"text": "Liebe Mieterinnen und Mieter,\nam Donnerstag, 13. März, kommt von 13 bis 17 Uhr ein Techniker. Er repariert die Fenster in allen Wohnungen. Bitte bleiben Sie zu Hause oder geben Sie Ihren Schlüssel bei Familie Kaya im 2. Stock ab.\nIhre Hausverwaltung"
 					}
 				]
 			},
 			"questions": [
 				{
 					"id": "a1-short-text-0009-1",
-					"stem": "Was macht der Techniker am 12. März?",
+					"stem": "Was macht der Techniker am 13. März?",
 					"choices": [
 						"Er bringt neue Schlüssel.",
 						"Er repariert die Fenster.",
@@ -5980,14 +5980,14 @@
 			"passage": {
 				"texts": [
 					{
-						"text": "Hallo zusammen,\nam Sonntag kochen wir zusammen bei mir, ab 12 Uhr. Es gibt Suppe und Fisch. Bitte bringt einen Salat mit, Brot und Getränke habe ich schon. Schreibt mir bis Freitag: Kommt ihr?\nLuca"
+						"text": "Hallo zusammen,\nam Sonntag kochen wir zusammen bei mir, ab 12 Uhr. Es gibt Suppe und Fisch. Bitte bringt einen Salat mit, Brot und Getränke habe ich schon. Bitte antwortet mir bis Freitag.\nNina"
 					}
 				]
 			},
 			"questions": [
 				{
 					"id": "a1-short-text-0013-1",
-					"stem": "Was sollen Lucas Freunde mitbringen?",
+					"stem": "Was sollen Ninas Freunde mitbringen?",
 					"choices": [
 						"einen Kuchen",
 						"Brot",
@@ -5995,8 +5995,8 @@
 					],
 					"answer": 2,
 					"explanation": {
-						"en": "\"Bitte bringt einen Salat mit\" – Luca already has bread and drinks.",
-						"hr": "\"Bitte bringt einen Salat mit\" – kruh i piće Luca već ima."
+						"en": "\"Bitte bringt einen Salat mit\" – Nina already has bread and drinks.",
+						"hr": "\"Bitte bringt einen Salat mit\" – kruh i piće Nina već ima."
 					}
 				}
 			]
@@ -6372,37 +6372,37 @@
 			"passage": {
 				"texts": [
 					{
-						"text": "Liebe Eltern,\nam Dienstag fährt die Klasse 3b in den Zoo. Wir fahren um 8 Uhr mit dem Bus und sind um 14 Uhr wieder an der Schule. Bitte geben Sie Ihrem Kind etwas zu essen und zu trinken mit. Der Eintritt kostet 5 Euro.\nFrau Kovačević"
+						"text": "Liebe Eltern,\nin unserer Schule liegen viele Jacken, Mützen und Schuhe. Gehört etwas Ihrem Kind? Die Sachen sind in Raum 12 im Erdgeschoss. Sie können sie von Montag bis Donnerstag, 7:30 bis 9 Uhr, abholen, aber nur bis 20. Dezember.\nHerr Novaković, Hausmeister"
 					}
 				]
 			},
 			"questions": [
 				{
 					"id": "a1-short-text-0024-1",
-					"stem": "Wann ist die Klasse wieder an der Schule?",
+					"stem": "Wann kann man die Sachen abholen?",
 					"choices": [
-						"um 14 Uhr",
-						"um 12 Uhr",
-						"um 8 Uhr"
+						"von 7:30 bis 9 Uhr",
+						"von 9 bis 12 Uhr",
+						"ab 20 Uhr"
 					],
 					"answer": 0,
 					"explanation": {
-						"en": "\"… sind um 14 Uhr wieder an der Schule.\" 8:00 is when the bus leaves.",
-						"hr": "\"… sind um 14 Uhr wieder an der Schule.\" U 8 sati autobus polazi."
+						"en": "\"Sie können sie von Montag bis Donnerstag, 7:30 bis 9 Uhr, abholen.\" 20 is the date in December, not a time.",
+						"hr": "\"Sie können sie von Montag bis Donnerstag, 7:30 bis 9 Uhr, abholen.\" Broj 20 je datum u prosincu, a ne sat."
 					}
 				},
 				{
 					"id": "a1-short-text-0024-2",
-					"stem": "Was sollen die Kinder mitnehmen?",
+					"stem": "Die Eltern können die Sachen … abholen.",
 					"choices": [
-						"ihre Sportsachen",
-						"Bücher und Hefte",
-						"etwas zu essen und zu trinken"
+						"ab 20. Dezember",
+						"nur am Freitag",
+						"bis 20. Dezember"
 					],
 					"answer": 2,
 					"explanation": {
-						"en": "\"Bitte geben Sie Ihrem Kind etwas zu essen und zu trinken mit.\"",
-						"hr": "\"Bitte geben Sie Ihrem Kind etwas zu essen und zu trinken mit.\" – nešto za jelo i piće."
+						"en": "\"… aber nur bis 20. Dezember.\" The room is open Monday to Thursday, not on Friday.",
+						"hr": "\"… aber nur bis 20. Dezember.\" Stvari se mogu podići od ponedjeljka do četvrtka, a ne u petak."
 					}
 				}
 			]
@@ -6932,23 +6932,23 @@
 			"passage": {
 				"texts": [
 					{
-						"text": "Hallo ihr Lieben,\nviele Grüße aus Rimini! Das Wetter ist super, jeden Tag 30 Grad. Am Tag fahren wir viel Fahrrad und am Abend essen wir immer Pizza. Unsere Wohnung ist alt, aber sehr groß. Nächsten Sonntag sind wir wieder zu Hause.\nEure Sandra und Kai"
+						"text": "Hallo ihr Lieben,\nviele Grüße aus Salzburg! Es ist kalt, aber die Sonne scheint. Am Tag gehen wir viel spazieren und am Abend gehen wir oft ins Konzert. Unser Hotel ist modern und hat ein Schwimmbad. Nächsten Sonntag sind wir wieder zu Hause.\nEure Sandra und Kai"
 					}
 				]
 			},
 			"questions": [
 				{
 					"id": "a1-short-text-0042-1",
-					"stem": "Was machen Sandra und Kai jeden Abend?",
+					"stem": "Was machen Sandra und Kai am Abend?",
 					"choices": [
 						"Sie gehen tanzen.",
-						"Sie essen Pizza.",
-						"Sie fahren Fahrrad."
+						"Sie gehen ins Konzert.",
+						"Sie gehen spazieren."
 					],
 					"answer": 1,
 					"explanation": {
-						"en": "\"… am Abend essen wir immer Pizza.\" They ride their bikes during the day.",
-						"hr": "\"… am Abend essen wir immer Pizza.\" Biciklom se voze preko dana."
+						"en": "\"… am Abend gehen wir oft ins Konzert.\" They go for walks during the day.",
+						"hr": "\"… am Abend gehen wir oft ins Konzert.\" U šetnju idu preko dana."
 					}
 				}
 			]
@@ -7652,7 +7652,7 @@
 				},
 				{
 					"id": "a1-match-texts-0009-4",
-					"stem": "Sie studieren am Nachmittag und können nur früh am Morgen arbeiten.",
+					"stem": "Sie haben am Vormittag und am Nachmittag Kurse an der Uni. Sie können nur früh am Morgen arbeiten.",
 					"answer": 3,
 					"explanation": {
 						"en": "The supermarket job is from 6 to 9 in the morning (\"morgens\").",
@@ -7675,13 +7675,13 @@
 			"section": "reading",
 			"type": "match-texts",
 			"bank": [
-				"Kino Lichtspiele: Kinderfilm \"Der kleine Bär\"\nSamstag und Sonntag, 15 Uhr\nKinder 5 Euro, Erwachsene 8 Euro\nKarten an der Kasse oder online",
+				"Kino Lichtspiele: Kinderfilm „Der kleine Bär“\nSamstag und Sonntag, 15 Uhr\nKinder 5 Euro, Erwachsene 8 Euro\nKarten an der Kasse oder online",
 				"Kino im Stadtpark\nJeden Freitag im Juli und August, 21.30 Uhr\nWir zeigen die Filme draußen im Park.\nBitte eigene Stühle mitbringen! Eintritt 7 Euro",
 				"Jazz im Rathaus\nKonzert am Donnerstag, 20 Uhr\nKarten 15 Euro, Studenten 10 Euro\nKarten gibt es am Abend an der Kasse.",
 				"Stadtfest am Wochenende\nMusik, Essen und Spiele für Kinder\nSamstag 12–24 Uhr, Sonntag 11–20 Uhr\nMarktplatz, Eintritt frei",
-				"Stadttheater: \"Der Koffer\"\nEine lustige Komödie\nMittwoch und Samstag, 19.30 Uhr\nKarten ab 20 Euro, Tel. 0351 667788",
+				"Stadttheater: „Der Koffer“\nEine lustige Komödie\nMittwoch und Samstag, 19.30 Uhr\nKarten ab 20 Euro, Tel. 0351 667788",
 				"Kino Lichtspiele: Filme auf Englisch\nJeden Montag, 20 Uhr\nNeue Filme aus den USA und England\nTicket 6 Euro",
-				"Tanzen für Seniorinnen und Senioren\nSonntag, 15–18 Uhr, Café im Park\nMusik aus den 60er-Jahren\nKaffee und Kuchen sind im Preis von 9 Euro."
+				"Tanzen für Seniorinnen und Senioren\nSonntag, 15–18 Uhr, Café im Park\nMusik aus den 60er-Jahren\nEintritt 9 Euro, mit Kaffee und Kuchen"
 			],
 			"questions": [
 				{
@@ -7760,7 +7760,7 @@
 					"answer": 1,
 					"explanation": {
 						"en": "The play group is for babies up to one year, and \"Mama oder Papa kommt mit\".",
-						"hr": "Igraonica je za bebe do godine dana, a \"Mama oder Papa kommt mit\" (mama ili tata dolaze s njima)."
+						"hr": "Igraonica je za bebe do godine dana, a \"Mama oder Papa kommt mit\" (mama ili tata dolazi s djetetom)."
 					}
 				},
 				{
@@ -8282,13 +8282,13 @@
 					"stem": "Was macht der Kurs am 22. März?",
 					"choices": [
 						"Er lernt in Raum 9.",
-						"Er hat keinen Unterricht.",
+						"Er beginnt um 18 Uhr.",
 						"Er geht ins Museum."
 					],
 					"answer": 2,
 					"explanation": {
-						"en": "\"Am 22. März lernen wir nicht im Kurs: Wir gehen zusammen ins Museum.\"",
-						"hr": "\"Am 22. März lernen wir nicht im Kurs: Wir gehen zusammen ins Museum.\""
+						"en": "\"Am 22. März lernen wir nicht im Kurs: Wir gehen zusammen ins Museum.\" In March the course begins at 17:30, not at 18 Uhr.",
+						"hr": "\"Am 22. März lernen wir nicht im Kurs: Wir gehen zusammen ins Museum.\" U ožujku tečaj počinje u 17:30, a ne u 18 sati."
 					}
 				},
 				{
@@ -8314,7 +8314,7 @@
 			"passage": {
 				"texts": [
 					{
-						"text": "Liebe Eltern der Klasse 4a,\n\nam Mittwoch, 21. Mai, besuchen wir mit der Klasse einen Bauernhof in Grünbach. Wir treffen uns um 7:45 Uhr am Bahnhof, nicht an der Schule! Wir fahren eine Stunde mit dem Zug. Auf dem Bauernhof sehen die Kinder viele Tiere. Sie holen auch Eier und backen zusammen Brot.\n\nDas Mittagessen bekommen wir auf dem Bauernhof. Ihr Kind braucht also kein Essen, nur etwas zu trinken. Bitte geben Sie Ihrem Kind auch alte Schuhe mit, keine neuen Sportschuhe. Um 15 Uhr sind wir wieder am Bahnhof. Bitte holen Sie Ihr Kind dort ab.\n\nDie Fahrt und das Essen kosten zusammen 8 Euro. Bitte geben Sie das Geld bis Montag, 19. Mai, Herrn Šarić.\n\nMit freundlichen Grüßen\nDaniel Šarić, Klassenlehrer"
+						"text": "Liebe Eltern der Klasse 4a,\n\nam Mittwoch, 21. Mai, besuchen wir mit der Klasse einen Bauernhof in Grünbach. Wir treffen uns um 7:45 Uhr am Bahnhof, nicht an der Schule! Wir fahren eine Stunde mit dem Zug. Auf dem Bauernhof sehen die Kinder viele Tiere. Sie holen auch Eier und backen zusammen Brot.\n\nDas Mittagessen bekommen wir auf dem Bauernhof. Ihr Kind braucht also kein Essen, nur etwas zu trinken. Bitte geben Sie Ihrem Kind auch alte Schuhe mit, keine neuen Sportschuhe. Um 15 Uhr sind wir wieder am Bahnhof. Bitte holen Sie Ihr Kind dort ab.\n\nDie Fahrt und das Essen kosten zusammen 8 Euro. Bitte geben Sie mir das Geld bis Montag, 19. Mai.\n\nMit freundlichen Grüßen\nDaniel Šarić, Klassenlehrer"
 					}
 				]
 			},
@@ -8371,8 +8371,8 @@
 					],
 					"answer": 0,
 					"explanation": {
-						"en": "\"Bitte geben Sie das Geld bis Montag, 19. Mai, Herrn Šarić.\" Wednesday is the day of the trip.",
-						"hr": "\"Bitte geben Sie das Geld bis Montag, 19. Mai, Herrn Šarić.\" Srijeda je dan izleta."
+						"en": "\"Bitte geben Sie mir das Geld bis Montag, 19. Mai.\" Wednesday is the day of the trip.",
+						"hr": "\"Bitte geben Sie mir das Geld bis Montag, 19. Mai.\" Srijeda je dan izleta."
 					}
 				}
 			]
@@ -8524,7 +8524,7 @@
 			"passage": {
 				"texts": [
 					{
-						"text": "Hallo ihr Lieben,\n\nich habe endlich eine neue Wohnung, und das möchte ich mit euch feiern! Die Party ist am Freitag, 17. Oktober, und beginnt um 20 Uhr. Meine neue Adresse: Ahornweg 3 in Mannheim, 4. Stock links.\n\nEs gibt Essen und Getränke. Ich koche Ćevapi, das ist ein Essen aus Kroatien. Für die Leute ohne Fleisch mache ich eine Gemüsesuppe. Ich brauche keine Geschenke! Aber ich habe noch nicht genug Stühle. Könnt ihr bitte einen Stuhl mitbringen? Mein Nachbar Herr Brandt kommt auch, er spielt Gitarre. Um 23 Uhr müssen wir in der Wohnung ruhig sein. Dann gehen wir alle zusammen tanzen!\n\nBitte schreibt mir bis Donnerstag, 16. Oktober: Kommt ihr? Mein Handy: 0176 2345789.\n\nBis bald\nLuka"
+						"text": "Hallo ihr Lieben,\n\nam Freitag, 17. Oktober, habe ich Geburtstag, und das möchte ich mit euch feiern! Die Party beginnt um 20 Uhr. Meine Adresse: Ahornweg 3 in Mannheim, 4. Stock links.\n\nEs gibt Essen und Getränke. Ich koche Ćevapi, das ist ein Essen aus Kroatien. Für die Leute ohne Fleisch mache ich eine Gemüsesuppe. Ich brauche keine Geschenke! Aber ich habe noch nicht genug Stühle. Könnt ihr bitte einen Stuhl mitbringen? Mein Nachbar Herr Brandt kommt auch, er spielt Gitarre. Um 23 Uhr müssen wir in der Wohnung ruhig sein. Dann gehen wir alle zusammen tanzen!\n\nBitte schreibt mir bis Donnerstag, 16. Oktober: Kommt ihr? Mein Handy: 0176 2345789.\n\nBis bald\nLuka"
 					}
 				]
 			},
@@ -8537,10 +8537,10 @@
 						"Er hat eine neue Wohnung.",
 						"Er hat eine neue Arbeit."
 					],
-					"answer": 1,
+					"answer": 0,
 					"explanation": {
-						"en": "\"Ich habe endlich eine neue Wohnung, und das möchte ich mit euch feiern!\"",
-						"hr": "\"Ich habe endlich eine neue Wohnung, und das möchte ich mit euch feiern!\""
+						"en": "\"Am Freitag, 17. Oktober, habe ich Geburtstag, und das möchte ich mit euch feiern!\"",
+						"hr": "\"Am Freitag, 17. Oktober, habe ich Geburtstag, und das möchte ich mit euch feiern!\" (Luka slavi rođendan.)"
 					}
 				},
 				{
@@ -8804,7 +8804,7 @@
 			"passage": {
 				"texts": [
 					{
-						"text": "Liebe Anna,\n\nleider kann ich bis Donnerstag nicht ins Büro kommen. Mein Sohn Emir ist krank. Er hat Fieber und Halsschmerzen. Heute Morgen waren wir beim Arzt. Der Arzt sagt, Emir soll drei Tage im Bett bleiben. Ich muss also zu Hause bleiben. Am Freitag bin ich wieder da.\n\nKannst du mir bitte helfen? Um 10 Uhr ruft Frau Lange an. Bitte sag ihr, ich rufe sie am Freitag an. Und am Donnerstag um 14 Uhr haben wir einen Termin mit Herrn Weber. Kannst du ohne mich zu dem Termin gehen? Alle Informationen für Herrn Weber sind im Schrank in meinem Büro, oben rechts.\n\nMein Handy ist an. Du kannst mich gern anrufen, aber bitte nicht zwischen 13 und 15 Uhr. Dann schläft Emir.\n\nVielen Dank und liebe Grüße\nKerem"
+						"text": "Liebe Anna,\n\nleider kann ich bis Donnerstag nicht ins Büro kommen. Mein Sohn Emir ist krank. Er hat Fieber und Halsschmerzen. Gestern waren wir beim Arzt. Emir darf bis Donnerstag nicht in den Kindergarten gehen. Ich muss also zu Hause bleiben. Am Freitag bin ich wieder da.\n\nKannst du mir bitte helfen? Um 10 Uhr ruft Frau Lange an. Bitte sag ihr, ich rufe sie am Freitag an. Und am Donnerstag um 14 Uhr haben wir einen Termin mit Herrn Weber. Kannst du ohne mich zu dem Termin gehen? Alle Informationen für Herrn Weber sind im Schrank in meinem Büro, oben rechts.\n\nMein Handy ist an. Du kannst mich gern anrufen, aber bitte nicht zwischen 13 und 15 Uhr. Dann schläft Emir.\n\nVielen Dank und liebe Grüße\nKerem"
 					}
 				]
 			},
@@ -8819,8 +8819,8 @@
 					],
 					"answer": 1,
 					"explanation": {
-						"en": "\"Mein Sohn Emir ist krank.\" The doctor says Emir must stay in bed, so Kerem stays at home with him.",
-						"hr": "\"Mein Sohn Emir ist krank.\" Liječnik kaže da Emir mora ostati u krevetu, pa Kerem ostaje kod kuće s njim."
+						"en": "\"Mein Sohn Emir ist krank.\" Emir may not go to kindergarten until Thursday, so Kerem stays at home with him.",
+						"hr": "\"Mein Sohn Emir ist krank.\" Emir ne smije ići u vrtić do četvrtka, pa Kerem ostaje kod kuće s njim."
 					}
 				},
 				{

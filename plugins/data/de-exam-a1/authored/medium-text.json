@@ -184,13 +184,13 @@
 				"stem": "Was macht der Kurs am 22. März?",
 				"choices": [
 					"Er lernt in Raum 9.",
-					"Er hat keinen Unterricht.",
+					"Er beginnt um 18 Uhr.",
 					"Er geht ins Museum."
 				],
 				"answer": 2,
 				"explanation": {
-					"en": "\"Am 22. März lernen wir nicht im Kurs: Wir gehen zusammen ins Museum.\"",
-					"hr": "\"Am 22. März lernen wir nicht im Kurs: Wir gehen zusammen ins Museum.\""
+					"en": "\"Am 22. März lernen wir nicht im Kurs: Wir gehen zusammen ins Museum.\" In March the course begins at 17:30, not at 18 Uhr.",
+					"hr": "\"Am 22. März lernen wir nicht im Kurs: Wir gehen zusammen ins Museum.\" U ožujku tečaj počinje u 17:30, a ne u 18 sati."
 				}
 			},
 			{
@@ -216,7 +216,7 @@
 		"passage": {
 			"texts": [
 				{
-					"text": "Liebe Eltern der Klasse 4a,\n\nam Mittwoch, 21. Mai, besuchen wir mit der Klasse einen Bauernhof in Grünbach. Wir treffen uns um 7:45 Uhr am Bahnhof, nicht an der Schule! Wir fahren eine Stunde mit dem Zug. Auf dem Bauernhof sehen die Kinder viele Tiere. Sie holen auch Eier und backen zusammen Brot.\n\nDas Mittagessen bekommen wir auf dem Bauernhof. Ihr Kind braucht also kein Essen, nur etwas zu trinken. Bitte geben Sie Ihrem Kind auch alte Schuhe mit, keine neuen Sportschuhe. Um 15 Uhr sind wir wieder am Bahnhof. Bitte holen Sie Ihr Kind dort ab.\n\nDie Fahrt und das Essen kosten zusammen 8 Euro. Bitte geben Sie das Geld bis Montag, 19. Mai, Herrn Šarić.\n\nMit freundlichen Grüßen\nDaniel Šarić, Klassenlehrer"
+					"text": "Liebe Eltern der Klasse 4a,\n\nam Mittwoch, 21. Mai, besuchen wir mit der Klasse einen Bauernhof in Grünbach. Wir treffen uns um 7:45 Uhr am Bahnhof, nicht an der Schule! Wir fahren eine Stunde mit dem Zug. Auf dem Bauernhof sehen die Kinder viele Tiere. Sie holen auch Eier und backen zusammen Brot.\n\nDas Mittagessen bekommen wir auf dem Bauernhof. Ihr Kind braucht also kein Essen, nur etwas zu trinken. Bitte geben Sie Ihrem Kind auch alte Schuhe mit, keine neuen Sportschuhe. Um 15 Uhr sind wir wieder am Bahnhof. Bitte holen Sie Ihr Kind dort ab.\n\nDie Fahrt und das Essen kosten zusammen 8 Euro. Bitte geben Sie mir das Geld bis Montag, 19. Mai.\n\nMit freundlichen Grüßen\nDaniel Šarić, Klassenlehrer"
 				}
 			]
 		},
@@ -273,8 +273,8 @@
 				],
 				"answer": 0,
 				"explanation": {
-					"en": "\"Bitte geben Sie das Geld bis Montag, 19. Mai, Herrn Šarić.\" Wednesday is the day of the trip.",
-					"hr": "\"Bitte geben Sie das Geld bis Montag, 19. Mai, Herrn Šarić.\" Srijeda je dan izleta."
+					"en": "\"Bitte geben Sie mir das Geld bis Montag, 19. Mai.\" Wednesday is the day of the trip.",
+					"hr": "\"Bitte geben Sie mir das Geld bis Montag, 19. Mai.\" Srijeda je dan izleta."
 				}
 			}
 		]
@@ -426,7 +426,7 @@
 		"passage": {
 			"texts": [
 				{
-					"text": "Hallo ihr Lieben,\n\nich habe endlich eine neue Wohnung, und das möchte ich mit euch feiern! Die Party ist am Freitag, 17. Oktober, und beginnt um 20 Uhr. Meine neue Adresse: Ahornweg 3 in Mannheim, 4. Stock links.\n\nEs gibt Essen und Getränke. Ich koche Ćevapi, das ist ein Essen aus Kroatien. Für die Leute ohne Fleisch mache ich eine Gemüsesuppe. Ich brauche keine Geschenke! Aber ich habe noch nicht genug Stühle. Könnt ihr bitte einen Stuhl mitbringen? Mein Nachbar Herr Brandt kommt auch, er spielt Gitarre. Um 23 Uhr müssen wir in der Wohnung ruhig sein. Dann gehen wir alle zusammen tanzen!\n\nBitte schreibt mir bis Donnerstag, 16. Oktober: Kommt ihr? Mein Handy: 0176 2345789.\n\nBis bald\nLuka"
+					"text": "Hallo ihr Lieben,\n\nam Freitag, 17. Oktober, habe ich Geburtstag, und das möchte ich mit euch feiern! Die Party beginnt um 20 Uhr. Meine Adresse: Ahornweg 3 in Mannheim, 4. Stock links.\n\nEs gibt Essen und Getränke. Ich koche Ćevapi, das ist ein Essen aus Kroatien. Für die Leute ohne Fleisch mache ich eine Gemüsesuppe. Ich brauche keine Geschenke! Aber ich habe noch nicht genug Stühle. Könnt ihr bitte einen Stuhl mitbringen? Mein Nachbar Herr Brandt kommt auch, er spielt Gitarre. Um 23 Uhr müssen wir in der Wohnung ruhig sein. Dann gehen wir alle zusammen tanzen!\n\nBitte schreibt mir bis Donnerstag, 16. Oktober: Kommt ihr? Mein Handy: 0176 2345789.\n\nBis bald\nLuka"
 				}
 			]
 		},
@@ -439,10 +439,10 @@
 					"Er hat eine neue Wohnung.",
 					"Er hat eine neue Arbeit."
 				],
-				"answer": 1,
+				"answer": 0,
 				"explanation": {
-					"en": "\"Ich habe endlich eine neue Wohnung, und das möchte ich mit euch feiern!\"",
-					"hr": "\"Ich habe endlich eine neue Wohnung, und das möchte ich mit euch feiern!\""
+					"en": "\"Am Freitag, 17. Oktober, habe ich Geburtstag, und das möchte ich mit euch feiern!\"",
+					"hr": "\"Am Freitag, 17. Oktober, habe ich Geburtstag, und das möchte ich mit euch feiern!\" (Luka slavi rođendan.)"
 				}
 			},
 			{
@@ -706,7 +706,7 @@
 		"passage": {
 			"texts": [
 				{
-					"text": "Liebe Anna,\n\nleider kann ich bis Donnerstag nicht ins Büro kommen. Mein Sohn Emir ist krank. Er hat Fieber und Halsschmerzen. Heute Morgen waren wir beim Arzt. Der Arzt sagt, Emir soll drei Tage im Bett bleiben. Ich muss also zu Hause bleiben. Am Freitag bin ich wieder da.\n\nKannst du mir bitte helfen? Um 10 Uhr ruft Frau Lange an. Bitte sag ihr, ich rufe sie am Freitag an. Und am Donnerstag um 14 Uhr haben wir einen Termin mit Herrn Weber. Kannst du ohne mich zu dem Termin gehen? Alle Informationen für Herrn Weber sind im Schrank in meinem Büro, oben rechts.\n\nMein Handy ist an. Du kannst mich gern anrufen, aber bitte nicht zwischen 13 und 15 Uhr. Dann schläft Emir.\n\nVielen Dank und liebe Grüße\nKerem"
+					"text": "Liebe Anna,\n\nleider kann ich bis Donnerstag nicht ins Büro kommen. Mein Sohn Emir ist krank. Er hat Fieber und Halsschmerzen. Gestern waren wir beim Arzt. Emir darf bis Donnerstag nicht in den Kindergarten gehen. Ich muss also zu Hause bleiben. Am Freitag bin ich wieder da.\n\nKannst du mir bitte helfen? Um 10 Uhr ruft Frau Lange an. Bitte sag ihr, ich rufe sie am Freitag an. Und am Donnerstag um 14 Uhr haben wir einen Termin mit Herrn Weber. Kannst du ohne mich zu dem Termin gehen? Alle Informationen für Herrn Weber sind im Schrank in meinem Büro, oben rechts.\n\nMein Handy ist an. Du kannst mich gern anrufen, aber bitte nicht zwischen 13 und 15 Uhr. Dann schläft Emir.\n\nVielen Dank und liebe Grüße\nKerem"
 				}
 			]
 		},
@@ -721,8 +721,8 @@
 				],
 				"answer": 1,
 				"explanation": {
-					"en": "\"Mein Sohn Emir ist krank.\" The doctor says Emir must stay in bed, so Kerem stays at home with him.",
-					"hr": "\"Mein Sohn Emir ist krank.\" Liječnik kaže da Emir mora ostati u krevetu, pa Kerem ostaje kod kuće s njim."
+					"en": "\"Mein Sohn Emir ist krank.\" Emir may not go to kindergarten until Thursday, so Kerem stays at home with him.",
+					"hr": "\"Mein Sohn Emir ist krank.\" Emir ne smije ići u vrtić do četvrtka, pa Kerem ostaje kod kuće s njim."
 				}
 			},
 			{

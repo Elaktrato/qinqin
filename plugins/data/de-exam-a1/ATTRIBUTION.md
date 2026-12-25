@@ -25,5 +25,8 @@ speaking part. The app draws an exam from them in the layout of `paper.json` and
 
 ## State
 
-Written by an AI model and checked by AI agents acting as strict native-speaker teachers and as blind test takers.
+Version 1.0 holds 482 questions (96 word-in-context and 96 sentence-grammar questions, 16 grammar texts, 48
+short texts, 16 notice-matching sets and 16 longer texts), about 16 full exams with no question repeated. Three review
+rounds: blind solvers who did not see the answers matched the key on every question, and the items the teacher
+agents flagged were rewritten and checked again. Written by an AI model and checked by AI agents acting as strict native-speaker teachers and as blind test takers.
 Not reviewed by a native speaker.

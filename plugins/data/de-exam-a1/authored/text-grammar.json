@@ -6,7 +6,7 @@
 		"passage": {
 			"texts": [
 				{
-					"text": "Liebe Oma,\nviele Grüße aus Split! Wir sind jetzt [1] Kroatien, und das Wetter ist super. Jeden Tag scheint die Sonne. Unser Hotel ist klein, [2] sehr schön. Am Morgen gehen wir schwimmen, und am Abend essen wir Fisch. Mein Bruder Felix [3] jeden Tag ein Eis. Gestern [4] wir ein Museum besucht. Am Samstag fahren wir wieder nach Hause. Ich rufe [5] am Sonntag an.\nDeine Anna"
+					"text": "Liebe Oma,\nviele Grüße aus Split! Wir sind jetzt [1] Kroatien, und das Wetter ist super. Jeden Tag scheint die Sonne. Unser Zimmer ist klein, [2] es hat einen Balkon. Am Morgen gehen wir schwimmen, und am Abend essen wir Fisch. Mein Bruder Felix [3] jeden Tag ein Eis. Gestern [4] wir ein Museum besucht. Am Samstag fahren wir wieder nach Hause. Ich rufe [5] am Sonntag an.\nDeine Anna"
 				}
 			]
 		},
@@ -38,8 +38,8 @@
 				],
 				"answer": 0,
 				"explanation": {
-					"en": "\"aber\" joins two contrasting ideas: small, but very nice.",
-					"hr": "\"aber\" povezuje suprotne misli: malen, ali vrlo lijep."
+					"en": "\"aber\" joins two contrasting ideas: small, but it has a balcony.",
+					"hr": "\"aber\" povezuje suprotne misli: malena je, ali ima balkon."
 				},
 				"tests": {
 					"grammar": "de-grammar-en:a1-und-aber-oder"
@@ -1264,7 +1264,7 @@
 					"hr": "Riječ se odnosi na \"eine Kollegin\", pa je \"sie\" uz \"spricht\"."
 				},
 				"tests": {
-					"grammar": "de-grammar-en:a1-sein"
+					"grammar": "de-grammar-en:a1-sie-sie-sie"
 				}
 			},
 			{

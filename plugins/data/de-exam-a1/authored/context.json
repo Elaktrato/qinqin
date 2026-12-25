@@ -402,7 +402,7 @@
 		"id": "a1-context-0020",
 		"section": "vocab",
 		"type": "context",
-		"stem": "A: Wo ist die Toilette, bitte?\nB: Gehen Sie hier geradeaus und dann （　　）.",
+		"stem": "A: Wo ist die Toilette, bitte?\nB: Hier vorne, die zweite Tür （　　）.",
 		"choices": [
 			"früh",
 			"oft",
@@ -1314,7 +1314,7 @@
 		"answer": 2,
 		"explanation": {
 			"en": "Directions: \"immer geradeaus\" means straight on.",
-			"hr": "Za upute: „immer geradeaus” znači samo ravno."
+			"hr": "Kad se objašnjava put, „immer geradeaus” znači „samo ravno”."
 		},
 		"tests": {
 			"word": {

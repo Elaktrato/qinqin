@@ -300,14 +300,14 @@
 		"passage": {
 			"texts": [
 				{
-					"text": "Liebe Mieterinnen und Mieter,\nam Mittwoch, 12. März, kommt von 8 bis 12 Uhr ein Techniker. Er repariert die Fenster in allen Wohnungen. Bitte bleiben Sie zu Hause oder geben Sie Ihren Schlüssel bei Familie Kaya im 2. Stock ab.\nIhre Hausverwaltung"
+					"text": "Liebe Mieterinnen und Mieter,\nam Donnerstag, 13. März, kommt von 13 bis 17 Uhr ein Techniker. Er repariert die Fenster in allen Wohnungen. Bitte bleiben Sie zu Hause oder geben Sie Ihren Schlüssel bei Familie Kaya im 2. Stock ab.\nIhre Hausverwaltung"
 				}
 			]
 		},
 		"questions": [
 			{
 				"id": "a1-short-text-0009-1",
-				"stem": "Was macht der Techniker am 12. März?",
+				"stem": "Was macht der Techniker am 13. März?",
 				"choices": [
 					"Er bringt neue Schlüssel.",
 					"Er repariert die Fenster.",
@@ -454,14 +454,14 @@
 		"passage": {
 			"texts": [
 				{
-					"text": "Hallo zusammen,\nam Sonntag kochen wir zusammen bei mir, ab 12 Uhr. Es gibt Suppe und Fisch. Bitte bringt einen Salat mit, Brot und Getränke habe ich schon. Schreibt mir bis Freitag: Kommt ihr?\nLuca"
+					"text": "Hallo zusammen,\nam Sonntag kochen wir zusammen bei mir, ab 12 Uhr. Es gibt Suppe und Fisch. Bitte bringt einen Salat mit, Brot und Getränke habe ich schon. Bitte antwortet mir bis Freitag.\nNina"
 				}
 			]
 		},
 		"questions": [
 			{
 				"id": "a1-short-text-0013-1",
-				"stem": "Was sollen Lucas Freunde mitbringen?",
+				"stem": "Was sollen Ninas Freunde mitbringen?",
 				"choices": [
 					"einen Kuchen",
 					"Brot",
@@ -469,8 +469,8 @@
 				],
 				"answer": 2,
 				"explanation": {
-					"en": "\"Bitte bringt einen Salat mit\" – Luca already has bread and drinks.",
-					"hr": "\"Bitte bringt einen Salat mit\" – kruh i piće Luca već ima."
+					"en": "\"Bitte bringt einen Salat mit\" – Nina already has bread and drinks.",
+					"hr": "\"Bitte bringt einen Salat mit\" – kruh i piće Nina već ima."
 				}
 			}
 		]
@@ -846,37 +846,37 @@
 		"passage": {
 			"texts": [
 				{
-					"text": "Liebe Eltern,\nam Dienstag fährt die Klasse 3b in den Zoo. Wir fahren um 8 Uhr mit dem Bus und sind um 14 Uhr wieder an der Schule. Bitte geben Sie Ihrem Kind etwas zu essen und zu trinken mit. Der Eintritt kostet 5 Euro.\nFrau Kovačević"
+					"text": "Liebe Eltern,\nin unserer Schule liegen viele Jacken, Mützen und Schuhe. Gehört etwas Ihrem Kind? Die Sachen sind in Raum 12 im Erdgeschoss. Sie können sie von Montag bis Donnerstag, 7:30 bis 9 Uhr, abholen, aber nur bis 20. Dezember.\nHerr Novaković, Hausmeister"
 				}
 			]
 		},
 		"questions": [
 			{
 				"id": "a1-short-text-0024-1",
-				"stem": "Wann ist die Klasse wieder an der Schule?",
+				"stem": "Wann kann man die Sachen abholen?",
 				"choices": [
-					"um 14 Uhr",
-					"um 12 Uhr",
-					"um 8 Uhr"
+					"von 7:30 bis 9 Uhr",
+					"von 9 bis 12 Uhr",
+					"ab 20 Uhr"
 				],
 				"answer": 0,
 				"explanation": {
-					"en": "\"… sind um 14 Uhr wieder an der Schule.\" 8:00 is when the bus leaves.",
-					"hr": "\"… sind um 14 Uhr wieder an der Schule.\" U 8 sati autobus polazi."
+					"en": "\"Sie können sie von Montag bis Donnerstag, 7:30 bis 9 Uhr, abholen.\" 20 is the date in December, not a time.",
+					"hr": "\"Sie können sie von Montag bis Donnerstag, 7:30 bis 9 Uhr, abholen.\" Broj 20 je datum u prosincu, a ne sat."
 				}
 			},
 			{
 				"id": "a1-short-text-0024-2",
-				"stem": "Was sollen die Kinder mitnehmen?",
+				"stem": "Die Eltern können die Sachen … abholen.",
 				"choices": [
-					"ihre Sportsachen",
-					"Bücher und Hefte",
-					"etwas zu essen und zu trinken"
+					"ab 20. Dezember",
+					"nur am Freitag",
+					"bis 20. Dezember"
 				],
 				"answer": 2,
 				"explanation": {
-					"en": "\"Bitte geben Sie Ihrem Kind etwas zu essen und zu trinken mit.\"",
-					"hr": "\"Bitte geben Sie Ihrem Kind etwas zu essen und zu trinken mit.\" – nešto za jelo i piće."
+					"en": "\"… aber nur bis 20. Dezember.\" The room is open Monday to Thursday, not on Friday.",
+					"hr": "\"… aber nur bis 20. Dezember.\" Stvari se mogu podići od ponedjeljka do četvrtka, a ne u petak."
 				}
 			}
 		]
@@ -1406,23 +1406,23 @@
 		"passage": {
 			"texts": [
 				{
-					"text": "Hallo ihr Lieben,\nviele Grüße aus Rimini! Das Wetter ist super, jeden Tag 30 Grad. Am Tag fahren wir viel Fahrrad und am Abend essen wir immer Pizza. Unsere Wohnung ist alt, aber sehr groß. Nächsten Sonntag sind wir wieder zu Hause.\nEure Sandra und Kai"
+					"text": "Hallo ihr Lieben,\nviele Grüße aus Salzburg! Es ist kalt, aber die Sonne scheint. Am Tag gehen wir viel spazieren und am Abend gehen wir oft ins Konzert. Unser Hotel ist modern und hat ein Schwimmbad. Nächsten Sonntag sind wir wieder zu Hause.\nEure Sandra und Kai"
 				}
 			]
 		},
 		"questions": [
 			{
 				"id": "a1-short-text-0042-1",
-				"stem": "Was machen Sandra und Kai jeden Abend?",
+				"stem": "Was machen Sandra und Kai am Abend?",
 				"choices": [
 					"Sie gehen tanzen.",
-					"Sie essen Pizza.",
-					"Sie fahren Fahrrad."
+					"Sie gehen ins Konzert.",
+					"Sie gehen spazieren."
 				],
 				"answer": 1,
 				"explanation": {
-					"en": "\"… am Abend essen wir immer Pizza.\" They ride their bikes during the day.",
-					"hr": "\"… am Abend essen wir immer Pizza.\" Biciklom se voze preko dana."
+					"en": "\"… am Abend gehen wir oft ins Konzert.\" They go for walks during the day.",
+					"hr": "\"… am Abend gehen wir oft ins Konzert.\" U šetnju idu preko dana."
 				}
 			}
 		]

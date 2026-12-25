@@ -530,7 +530,7 @@
 			},
 			{
 				"id": "a1-match-texts-0009-4",
-				"stem": "Sie studieren am Nachmittag und können nur früh am Morgen arbeiten.",
+				"stem": "Sie haben am Vormittag und am Nachmittag Kurse an der Uni. Sie können nur früh am Morgen arbeiten.",
 				"answer": 3,
 				"explanation": {
 					"en": "The supermarket job is from 6 to 9 in the morning (\"morgens\").",
@@ -553,13 +553,13 @@
 		"section": "reading",
 		"type": "match-texts",
 		"bank": [
-			"Kino Lichtspiele: Kinderfilm \"Der kleine Bär\"\nSamstag und Sonntag, 15 Uhr\nKinder 5 Euro, Erwachsene 8 Euro\nKarten an der Kasse oder online",
+			"Kino Lichtspiele: Kinderfilm „Der kleine Bär“\nSamstag und Sonntag, 15 Uhr\nKinder 5 Euro, Erwachsene 8 Euro\nKarten an der Kasse oder online",
 			"Kino im Stadtpark\nJeden Freitag im Juli und August, 21.30 Uhr\nWir zeigen die Filme draußen im Park.\nBitte eigene Stühle mitbringen! Eintritt 7 Euro",
 			"Jazz im Rathaus\nKonzert am Donnerstag, 20 Uhr\nKarten 15 Euro, Studenten 10 Euro\nKarten gibt es am Abend an der Kasse.",
 			"Stadtfest am Wochenende\nMusik, Essen und Spiele für Kinder\nSamstag 12–24 Uhr, Sonntag 11–20 Uhr\nMarktplatz, Eintritt frei",
-			"Stadttheater: \"Der Koffer\"\nEine lustige Komödie\nMittwoch und Samstag, 19.30 Uhr\nKarten ab 20 Euro, Tel. 0351 667788",
+			"Stadttheater: „Der Koffer“\nEine lustige Komödie\nMittwoch und Samstag, 19.30 Uhr\nKarten ab 20 Euro, Tel. 0351 667788",
 			"Kino Lichtspiele: Filme auf Englisch\nJeden Montag, 20 Uhr\nNeue Filme aus den USA und England\nTicket 6 Euro",
-			"Tanzen für Seniorinnen und Senioren\nSonntag, 15–18 Uhr, Café im Park\nMusik aus den 60er-Jahren\nKaffee und Kuchen sind im Preis von 9 Euro."
+			"Tanzen für Seniorinnen und Senioren\nSonntag, 15–18 Uhr, Café im Park\nMusik aus den 60er-Jahren\nEintritt 9 Euro, mit Kaffee und Kuchen"
 		],
 		"questions": [
 			{
@@ -638,7 +638,7 @@
 				"answer": 1,
 				"explanation": {
 					"en": "The play group is for babies up to one year, and \"Mama oder Papa kommt mit\".",
-					"hr": "Igraonica je za bebe do godine dana, a \"Mama oder Papa kommt mit\" (mama ili tata dolaze s njima)."
+					"hr": "Igraonica je za bebe do godine dana, a \"Mama oder Papa kommt mit\" (mama ili tata dolazi s djetetom)."
 				}
 			},
 			{
