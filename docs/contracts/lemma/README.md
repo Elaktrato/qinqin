@@ -237,7 +237,7 @@ vowel with an apostrophe joined to the next word (*l'uomo*, *dell'acqua*, *c'è*
   matching run is skipped (no part: *xyzzy'acqua* gives only *acqua*). Since the French profile the word is also cut
   at each hyphen between two letters, the hyphen in neither piece, so the pronoun a question or an imperative joins
   with a hyphen is read on its own (*dit* + *il*, *qu'* + *est* + *ce*, *donne* + *moi*; *mange-t-il* gives *mange* and
-  *il*, the euphonic *t* matching no entry; *va-t'en* gives *va*, *t'* and *en*), while a word an entry writes with its hyphen stays one (*peut-être*,
+  *il*, the euphonic *t* between two hyphens being no piece, though fr-words has a *t*; *va-t'en* gives *va*, *t'* and *en*), while a word an entry writes with its hyphen stays one (*peut-être*,
   *a-t-il*). A run that ends the word in an apostrophe is
   also tried without it, so a closing quotation mark is dropped (*'parola'* finds *parola*). A word of more than
   **6** pieces is read whole only. A lookup answers the part under its offset; segmentation (`/api/segment`) gives

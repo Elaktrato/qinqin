@@ -151,12 +151,14 @@ const frWords = `{"entries": [
  {"written": "a", "kind": "word", "glosses": ["has"]},
  {"written": "peut-être", "kind": "word", "glosses": ["perhaps"]},
  {"written": "donne", "kind": "word", "glosses": ["give"]},
- {"written": "moi", "kind": "word", "glosses": ["me"]}
+ {"written": "moi", "kind": "word", "glosses": ["me"]},
+ {"written": "t", "kind": "word", "glosses": ["you (elided te)"]}
 ]}`
 
 // TestHyphenParts: in a language with elision a word with a hyphen no entry
 // matches whole is read as its pieces, the hyphen in neither (dit + il, qu' +
-// est + ce, a + il past the euphonic t no entry has); a word an entry has
+// est + ce, a + il past the euphonic t, which is no piece even though fr-words has
+// a t); a word an entry has
 // with its hyphen stays one (peut-être), and so does the longest run of
 // pieces an entry matches.
 func TestHyphenParts(t *testing.T) {

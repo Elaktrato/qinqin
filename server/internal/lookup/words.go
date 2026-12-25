@@ -291,17 +291,27 @@ func pieceBounds(runes []rune, start, end int) (starts, ends []int) {
 			ends, starts = append(ends, i), append(starts, i+1)
 		}
 	}
+	ends = append(ends, end)
+	// The euphonic t between two hyphens (French mange-t-il, a-t-on) is part
+	// of the joiner, no piece: fr-words' t (the elided te) is t', never t.
+	for k := len(starts) - 2; k > 0; k-- {
+		if ends[k]-starts[k] == 1 && (runes[starts[k]] == 't' || runes[starts[k]] == 'T') &&
+			joiner(runes[starts[k]-1]) && joiner(runes[ends[k]]) {
+			starts, ends = slices.Delete(starts, k, k+1), slices.Delete(ends, k, k+1)
+		}
+	}
 	if len(starts) == 1 {
 		return nil, nil
 	}
-	return starts, append(ends, end)
+	return starts, ends
 }
 
 // elidedParts reads the word [start, end) of a language with elision that
 // matches nothing whole as its pieces (lang.Profile.Elision, pieceBounds):
 // the apostrophe kept with the piece before it, as the dictionary writes an
 // elided word (l' + uomo, dell' + acqua, qu' + aujourd'hui), and a hyphen
-// between pieces left out (French dit + il, est + ce, a + t + il). From the
+// between pieces left out (French dit + il, est + ce; the euphonic t of
+// mange-t-il is no piece: mange + il). From the
 // first piece on, the longest run of pieces that an entry matches whole is a
 // part (aujourd'hui and peut-être stay one); a piece no run starting with it
 // matches is skipped. A run ending the word in an apostrophe that no entry
