@@ -11,8 +11,8 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   or spelling of North America only) joins `BR` and `pre1990` as a variety not taught: its row takes no place in a
   Top 500/1000/2000 deck. New case: the pack `us`.
 - A row whose best entry is of a variety not taught now takes the first other word entry written so (and read so)
-  whose variety is taught, by priority, then id, before it is skipped (*money*: the noun, not the US slang adjective
-  that sorts first). New case: the pack `mixed`.
+  whose variety is taught, by priority, then id, before it is skipped (in the fixture, *money*: the noun, not a US slang
+  adjective that sorts first). New case: the pack `mixed`.
 
 ## English entries: the US variety and the American IPA (contract 306)
 

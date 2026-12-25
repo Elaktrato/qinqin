@@ -158,8 +158,8 @@ func (s Store) Top(ctx context.Context, r Resolver, pack PackInfo, size int) ([]
 		if ok, err := s.taught(ctx, id); err != nil {
 			return nil, fmt.Errorf("top of frequency pack %s: %w", pack.PackID, err)
 		} else if !ok {
-			// The best entry is of a variety not taught, but another word entry written so may be taught (money:
-			// the US slang adjective sorts before the noun).
+			// The best entry is of a variety not taught, but another word entry written so may be taught (when a
+			// US slang adjective sorts before the noun of the same spelling).
 			if id, err = taughtTwin(ctx, r, language, tr.term, tr.reading); err != nil {
 				return nil, fmt.Errorf("top of frequency pack %s: %w", pack.PackID, err)
 			}
