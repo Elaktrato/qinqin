@@ -61,6 +61,7 @@ test-results/
 # The remote packs (#421): zips on `data-*` releases, pinned in plugins/data/remote-packs.tsv and unpacked here by
 # `make data`; never committed (scripts/remote-packs.test.mjs keeps this list equal to the pinned one).
 /plugins/data/cedict/
+/plugins/data/de-collocations/
 /plugins/data/de-families/
 /plugins/data/de-frequency/
 /plugins/data/de-hr-ai/
@@ -92,6 +93,7 @@ test-results/
 /plugins/data/es-words/
 /plugins/data/glyph-forms/
 /plugins/data/handedict/
+/plugins/data/ja-collocations/
 /plugins/data/ja-glosses-openjlpt/
 /plugins/data/ja-sentences-openjlpt/
 /plugins/data/ja-sentences-tatoeba/
@@ -143,6 +145,7 @@ test-results/
 /plugins/data/unidic-pitch/
 /plugins/data/unihan/
 /plugins/data/wiktionary-pitch/
+/plugins/data/zh-collocations/
 /plugins/data/zh-sentences-tatoeba/
 # Pack state of `go run ./tools/datapacks` (#421): which pinned zip each fetched pack came from.
 /plugins/data/.fetched/
