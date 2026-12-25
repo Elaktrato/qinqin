@@ -494,8 +494,9 @@ func hasWantedTable(s kSense) bool {
 }
 
 // seeAlso is the cross-reference in a table label ("blue-coloured — see also dark blue, light blue", "—see also",
-// "; see also", ", see also" to the end; "(see also ...)" to its bracket): its words name other entries, not the
-// sense. A hyphen counts only with a space after it, so "blue-coloured" stays whole.
+// "; see also", ", see also", up to the label's end or the first closing bracket; "(see also ...)" with its brackets):
+// its words name other entries, not the sense. A hyphen counts only with a space after it, so "blue-coloured" stays
+// whole.
 var seeAlso = regexp.MustCompile(`(?i)\s*(?:(?:[—–]\s*|-\s+|[;,]\s*)see\s+also\b[^)]*|\(\s*see\s+also\b[^)]*\)?)`)
 
 // labelWords are a text's lower-case words of three letters or more, without the commonest function words.
