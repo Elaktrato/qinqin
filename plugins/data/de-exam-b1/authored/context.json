@@ -1,0 +1,2018 @@
+[
+	{
+		"id": "b1-context-0001",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ich habe den Namen von Lenas Freund vergessen. Ich kann mich einfach nicht mehr （　　）.",
+		"choices": [
+			"beruhigen",
+			"entscheiden",
+			"erinnern"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Someone who forgot a name cannot remember it: \"sich erinnern\" (to remember). \"sich entscheiden\" means to decide.",
+			"hr": "Tko je zaboravio ime, ne može ga se sjetiti: „sich erinnern” (sjetiti se). „sich entscheiden” znači odlučiti se."
+		},
+		"tests": {
+			"word": {
+				"form": "erinnern"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0002",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Wer bringt die Getränke zur Party mit?\nB: Keine Sorge, ich （　　） mich darum.",
+		"choices": [
+			"bewerbe",
+			"kümmere",
+			"streite"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"sich um etwas kümmern\" means to take care of something. \"sich um etwas bewerben\" means to apply for something.",
+			"hr": "„sich um etwas kümmern” znači pobrinuti se za nešto. „sich um etwas bewerben” znači prijaviti se za nešto."
+		},
+		"tests": {
+			"word": {
+				"form": "kümmern"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0003",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Weißt du, wann der Supermarkt heute schließt?\nB: Keine （　　）. Schau doch mal im Internet nach.",
+		"choices": [
+			"Ahnung",
+			"Absicht",
+			"Meinung"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Keine Ahnung\" means \"no idea\", the usual answer when you do not know something. \"Absicht\" is an intention.",
+			"hr": "„Keine Ahnung” znači „nemam pojma”, uobičajen odgovor kad nešto ne znamo. „Absicht” je namjera."
+		},
+		"tests": {
+			"word": {
+				"form": "Ahnung"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0004",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Die Wohnung ist schön, aber mit 1.400 Euro im Monat ist sie （　　） teuer für uns.",
+		"choices": [
+			"kaum",
+			"ziemlich",
+			"niemals"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"ziemlich teuer\" means quite expensive, which fits \"aber\". \"kaum teuer\" (hardly expensive) does not fit the contrast.",
+			"hr": "„ziemlich teuer” znači prilično skupo, što odgovara riječi „aber”. „kaum teuer” (jedva skupo) ne odgovara suprotnosti."
+		},
+		"tests": {
+			"word": {
+				"form": "ziemlich"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0005",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Bei dem Gewinnspiel machen 10.000 Leute mit. Die （　　）, dass ich gewinne, ist sehr klein.",
+		"choices": [
+			"Chance",
+			"Lösung",
+			"Erfahrung"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"die Chance\" is the chance or probability of winning. \"Lösung\" is a solution, \"Erfahrung\" experience.",
+			"hr": "„die Chance” je šansa za pobjedu. „Lösung” je rješenje, a „Erfahrung” iskustvo."
+		},
+		"tests": {
+			"word": {
+				"form": "Chance"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0006",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Sag mir bitte （　　）, wie dir mein neuer Haarschnitt gefällt. Ich möchte die Wahrheit hören.",
+		"choices": [
+			"heimlich",
+			"zufällig",
+			"ehrlich"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Someone who wants the truth asks you to speak \"ehrlich\" (honestly). \"heimlich\" means secretly.",
+			"hr": "Tko želi čuti istinu, traži da govorimo „ehrlich” (iskreno). „heimlich” znači potajno."
+		},
+		"tests": {
+			"word": {
+				"form": "ehrlich"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0007",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ich （　　） dir, dass ich das nächste Mal pünktlich komme.",
+		"choices": [
+			"verspreche",
+			"erlaube",
+			"verbiete"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"versprechen\" means to promise. You do not \"allow\" (erlauben) or \"forbid\" (verbieten) someone that you yourself will be on time.",
+			"hr": "„versprechen” znači obećati. Drugome ne „dopuštamo” (erlauben) ni „zabranjujemo” (verbieten) da ćemo mi doći na vrijeme."
+		},
+		"tests": {
+			"word": {
+				"form": "versprechen"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0008",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Letzten Sommer haben wir drei Wochen bei unseren Großeltern in Split （　　）.",
+		"choices": [
+			"verschoben",
+			"verloren",
+			"verbracht"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Zeit verbringen\" means to spend time somewhere: \"drei Wochen verbracht\". \"verschieben\" means to postpone.",
+			"hr": "„Zeit verbringen” znači provesti vrijeme negdje: „drei Wochen verbracht”. „verschieben” znači odgoditi."
+		},
+		"tests": {
+			"word": {
+				"form": "verbringen"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0009",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mehmet hat zwei Jobangebote bekommen. Bis Freitag muss er eine （　　） treffen.",
+		"choices": [
+			"Erfahrung",
+			"Erinnerung",
+			"Entscheidung"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"eine Entscheidung treffen\" means to make a decision. \"Erinnerung\" is a memory.",
+			"hr": "„eine Entscheidung treffen” znači donijeti odluku. „Erinnerung” je sjećanje."
+		},
+		"tests": {
+			"word": {
+				"form": "Entscheidung"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0010",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Du musst kein Geschenk mitbringen, das ist wirklich nicht （　　）.",
+		"choices": [
+			"nötig",
+			"pünktlich",
+			"fertig"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"nicht nötig\" means not necessary, so you need not bring a present. \"pünktlich\" means on time.",
+			"hr": "„nicht nötig” znači nije potrebno, pa ne moraš donijeti poklon. „pünktlich” znači točno na vrijeme."
+		},
+		"tests": {
+			"word": {
+				"form": "nötig"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0011",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Erzähl es bitte niemandem, es ist ein （　　）!",
+		"choices": [
+			"Ergebnis",
+			"Geheimnis",
+			"Abenteuer"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Something you must not tell anyone is \"ein Geheimnis\" (a secret). \"Ergebnis\" is a result.",
+			"hr": "Ono što nikome ne smijemo reći je „ein Geheimnis” (tajna). „Ergebnis” je rezultat."
+		},
+		"tests": {
+			"word": {
+				"form": "Geheimnis"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0012",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ich kann ihr meine Schlüssel geben. Ich kenne sie seit 20 Jahren und （　　） ihr völlig.",
+		"choices": [
+			"begegne",
+			"vertraue",
+			"folge"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"jemandem vertrauen\" means to trust someone, which is why you give her your keys. \"begegnen\" means to meet by chance.",
+			"hr": "„jemandem vertrauen” znači vjerovati nekome, zato joj dajemo ključeve. „begegnen” znači slučajno sresti."
+		},
+		"tests": {
+			"word": {
+				"form": "vertrauen"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0013",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Das ist ein interessantes Angebot. Ich muss noch ein bisschen darüber （　　）.",
+		"choices": [
+			"lachen",
+			"schimpfen",
+			"nachdenken"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"über etwas nachdenken\" means to think something over before deciding. \"schimpfen\" means to complain angrily.",
+			"hr": "„über etwas nachdenken” znači razmisliti o nečemu prije odluke. „schimpfen” znači ljutito grditi."
+		},
+		"tests": {
+			"word": {
+				"form": "nachdenken"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0014",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Die Prüfung war schwer, aber Ana hat nicht （　　）. Sie hat weitergelernt und beim zweiten Mal bestanden.",
+		"choices": [
+			"aufgepasst",
+			"aufgegeben",
+			"aufgeräumt"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"nicht aufgeben\" means not to give up: Ana kept on learning. \"aufpassen\" means to pay attention.",
+			"hr": "„nicht aufgeben” znači ne odustati: Ana je nastavila učiti. „aufpassen” znači paziti."
+		},
+		"tests": {
+			"word": {
+				"form": "aufgeben"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0015",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Der Arzt hat meinen verletzten Fuß sofort （　　）.",
+		"choices": [
+			"bestellt",
+			"behandelt",
+			"beantragt"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A doctor \"behandelt\" (treats) an injured foot. \"beantragen\" means to apply for something, for example a passport.",
+			"hr": "Liječnik „behandelt” (liječi) ozlijeđeno stopalo. „beantragen” znači podnijeti zahtjev, npr. za putovnicu."
+		},
+		"tests": {
+			"word": {
+				"form": "behandeln"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0016",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Kannst du auf dem Weg nach Hause noch Brot und Milch （　　）?",
+		"choices": [
+			"besuchen",
+			"beweisen",
+			"besorgen"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"besorgen\" means to get or buy something you need. \"besuchen\" (to visit) is used for people or places.",
+			"hr": "„besorgen” znači nabaviti ili kupiti nešto potrebno. „besuchen” (posjetiti) koristi se za ljude ili mjesta."
+		},
+		"tests": {
+			"word": {
+				"form": "besorgen"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0017",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Bei uns gibt es keinen Bahnhof. Die einzige （　　）, in die Stadt zu kommen, ist der Bus.",
+		"choices": [
+			"Haltestelle",
+			"Verspätung",
+			"Möglichkeit"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"die einzige Möglichkeit\" means the only possibility or way. \"Haltestelle\" is a bus stop, not a way of getting somewhere.",
+			"hr": "„die einzige Möglichkeit” znači jedina mogućnost. „Haltestelle” je stanica, a ne način kako doći negdje."
+		},
+		"tests": {
+			"word": {
+				"form": "Möglichkeit"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0018",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mein （　　） für dieses Jahr: Ich möchte zehn Kilo abnehmen.",
+		"choices": [
+			"Ziel",
+			"Ergebnis",
+			"Geschenk"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "What you want to reach this year is your \"Ziel\" (goal). An \"Ergebnis\" (result) comes at the end, not as a wish.",
+			"hr": "Ono što želimo postići ove godine je „Ziel” (cilj). „Ergebnis” (rezultat) dolazi na kraju, a nije želja."
+		},
+		"tests": {
+			"word": {
+				"form": "Ziel"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0019",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Unsere Tochter hat ihr Abitur mit der Note 1,3 gemacht. Wir sind sehr （　　） auf sie.",
+		"choices": [
+			"sauer",
+			"eifersüchtig",
+			"stolz"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Parents of a daughter with a very good grade are \"stolz auf sie\" (proud of her). \"sauer auf\" means angry with.",
+			"hr": "Roditelji kćeri s vrlo dobrom ocjenom su „stolz auf sie” (ponosni na nju). „sauer auf” znači ljut na."
+		},
+		"tests": {
+			"word": {
+				"form": "stolz"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0020",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ich gehe heute früher aus dem Büro, ich muss noch ein paar Dinge auf der Post und bei der Bank （　　）.",
+		"choices": [
+			"erleben",
+			"erfinden",
+			"erledigen"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Dinge erledigen\" means to get things done, run errands. \"erleben\" means to experience.",
+			"hr": "„Dinge erledigen” znači obaviti poslove. „erleben” znači doživjeti."
+		},
+		"tests": {
+			"word": {
+				"form": "erledigen"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0021",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mein Computer startet nicht. Kannst du mir helfen, das Problem zu （　　）?",
+		"choices": [
+			"löschen",
+			"leisten",
+			"lösen"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"ein Problem lösen\" means to solve a problem. \"löschen\" (to delete) looks similar but is used for files or data.",
+			"hr": "„ein Problem lösen” znači riješiti problem. „löschen” (izbrisati) slično izgleda, ali se koristi za datoteke ili podatke."
+		},
+		"tests": {
+			"word": {
+				"form": "lösen"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0022",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Den neuen Film musst du （　　） sehen. Er ist fantastisch!",
+		"choices": [
+			"unbedingt",
+			"kaum",
+			"ungern"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"unbedingt\" means absolutely, by all means: the film is fantastic. \"ungern\" means reluctantly.",
+			"hr": "„unbedingt” znači svakako: film je fantastičan. „ungern” znači nerado."
+		},
+		"tests": {
+			"word": {
+				"form": "unbedingt"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0023",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Opa sitzt gern am Fenster und （　　） die Vögel im Garten.",
+		"choices": [
+			"verpackt",
+			"beobachtet",
+			"vermietet"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Sitting at the window, Grandpa \"beobachtet\" (watches) the birds. \"verpacken\" means to wrap up.",
+			"hr": "Sjedeći na prozoru, djed „beobachtet” (promatra) ptice. „verpacken” znači zapakirati."
+		},
+		"tests": {
+			"word": {
+				"form": "beobachten"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0024",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Nach der langen Woche （　　） ich die Ruhe am Sonntagmorgen.",
+		"choices": [
+			"vermeide",
+			"verbiete",
+			"genieße"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"genießen\" means to enjoy: after a long week you enjoy the quiet. \"vermeiden\" means to avoid.",
+			"hr": "„genießen” znači uživati: nakon dugog tjedna uživamo u miru. „vermeiden” znači izbjegavati."
+		},
+		"tests": {
+			"word": {
+				"form": "genießen"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0025",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Nach der Arbeit mache ich Yoga. Dabei kann ich mich gut （　　）.",
+		"choices": [
+			"entspannen",
+			"erkälten",
+			"verletzen"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Yoga helps you \"sich entspannen\" (relax). \"sich erkälten\" means to catch a cold.",
+			"hr": "Joga pomaže da se „entspannen” (opustimo). „sich erkälten” znači prehladiti se."
+		},
+		"tests": {
+			"word": {
+				"form": "entspannen"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0026",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Der Wetterdienst hat die Autofahrer （　　）: Morgen kommt ein starker Sturm.",
+		"choices": [
+			"gewarnt",
+			"gerettet",
+			"beruhigt"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "News of a strong storm is a warning: \"gewarnt\" (warned). \"beruhigt\" (calmed down) does not fit bad news.",
+			"hr": "Vijest o jakoj oluji je upozorenje: „gewarnt” (upozorio). „beruhigt” (smirio) ne odgovara lošoj vijesti."
+		},
+		"tests": {
+			"word": {
+				"form": "warnen"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0027",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Im Sommer solltest du deine Haut mit Sonnencreme （　　）.",
+		"choices": [
+			"verletzen",
+			"schützen",
+			"trocknen"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Sun cream is used to \"schützen\" (protect) the skin. \"verletzen\" means to hurt.",
+			"hr": "Krema za sunčanje služi da „schützen” (zaštitimo) kožu. „verletzen” znači ozlijediti."
+		},
+		"tests": {
+			"word": {
+				"form": "schützen"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0028",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Beim Aufräumen hat Paul im Keller alte Fotos von seinen Eltern （　　）.",
+		"choices": [
+			"entdeckt",
+			"erfunden",
+			"erlaubt"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "While tidying up, Paul \"entdeckt\" (discovers, finds) old photos. \"erfinden\" means to invent.",
+			"hr": "Pri pospremanju Paul „entdeckt” (otkriva, pronalazi) stare fotografije. „erfinden” znači izmisliti."
+		},
+		"tests": {
+			"word": {
+				"form": "entdecken"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0029",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Für die Stelle suchen wir eine Köchin mit mindestens drei Jahren （　　）.",
+		"choices": [
+			"Erlaubnis",
+			"Bewerbung",
+			"Erfahrung"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"drei Jahre Erfahrung\" means three years of experience. \"Bewerbung\" is the job application itself.",
+			"hr": "„drei Jahre Erfahrung” znači tri godine iskustva. „Bewerbung” je sama prijava za posao."
+		},
+		"tests": {
+			"word": {
+				"form": "Erfahrung"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0030",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ich war beruflich in Rom, aber leider hatte ich keine （　　）, das Kolosseum zu besuchen.",
+		"choices": [
+			"Ahnung",
+			"Gelegenheit",
+			"Meinung"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"keine Gelegenheit haben\" means to have no opportunity. \"keine Ahnung\" means no idea and does not fit here.",
+			"hr": "„keine Gelegenheit haben” znači nemati priliku. „keine Ahnung” znači nemati pojma i ne pristaje ovdje."
+		},
+		"tests": {
+			"word": {
+				"form": "Gelegenheit"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0031",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Meine Eltern （　　） mich während des Studiums mit 300 Euro im Monat.",
+		"choices": [
+			"unterrichten",
+			"unterstützen",
+			"unterbrechen"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"unterstützen\" means to support, here with money. \"unterrichten\" means to teach, \"unterbrechen\" to interrupt.",
+			"hr": "„unterstützen” znači podupirati, ovdje novcem. „unterrichten” znači podučavati, „unterbrechen” prekidati."
+		},
+		"tests": {
+			"word": {
+				"form": "unterstützen"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0032",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Im Großraumbüro ist es so laut, dass ich mich kaum （　　） kann.",
+		"choices": [
+			"entschuldigen",
+			"konzentrieren",
+			"verabschieden"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Noise makes it hard to \"sich konzentrieren\" (concentrate). \"sich verabschieden\" means to say goodbye.",
+			"hr": "Buka otežava da se „konzentrieren” (koncentriramo). „sich verabschieden” znači oprostiti se."
+		},
+		"tests": {
+			"word": {
+				"form": "konzentrieren"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0033",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Als Teamleiterin trägt Frau Kowalski die （　　） für zwölf Mitarbeiter.",
+		"choices": [
+			"Versicherung",
+			"Verabredung",
+			"Verantwortung"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"die Verantwortung tragen\" means to be responsible. \"Versicherung\" is insurance, \"Verabredung\" a date or appointment.",
+			"hr": "„die Verantwortung tragen” znači snositi odgovornost. „Versicherung” je osiguranje, „Verabredung” dogovoreni sastanak."
+		},
+		"tests": {
+			"word": {
+				"form": "Verantwortung"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0034",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Vielen Dank für deine Hilfe beim Umzug! Ich bin dir sehr （　　）.",
+		"choices": [
+			"dankbar",
+			"ähnlich",
+			"böse"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "After thanking someone you say \"Ich bin dir dankbar\" (I am grateful to you). \"böse\" (angry) does not fit thanks.",
+			"hr": "Nakon zahvale kažemo „Ich bin dir dankbar” (zahvalan sam ti). „böse” (ljut) ne odgovara zahvali."
+		},
+		"tests": {
+			"word": {
+				"form": "dankbar"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0035",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Am Anfang war das Leben in Hamburg schwer, aber inzwischen habe ich mich an das Wetter （　　）.",
+		"choices": [
+			"erinnert",
+			"gehalten",
+			"gewöhnt"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"sich an etwas gewöhnen\" means to get used to something. \"sich an etwas erinnern\" means to remember it.",
+			"hr": "„sich an etwas gewöhnen” znači naviknuti se na nešto. „sich an etwas erinnern” znači sjetiti se nečega."
+		},
+		"tests": {
+			"word": {
+				"form": "gewöhnen"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0036",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Die beiden Handys sehen gleich aus. Der einzige （　　） ist die Farbe.",
+		"choices": [
+			"Zufall",
+			"Unterschied",
+			"Vertrag"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Things that look the same differ only in one point: \"der einzige Unterschied\" (the only difference).",
+			"hr": "Stvari koje izgledaju jednako razlikuju se samo u jednom: „der einzige Unterschied” (jedina razlika)."
+		},
+		"tests": {
+			"word": {
+				"form": "Unterschied"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0037",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mein Sohn （　　） Briefmarken. Er hat schon über 2.000 Stück.",
+		"choices": [
+			"sammelt",
+			"zeichnet",
+			"verliert"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Owning over 2,000 stamps means he \"sammelt\" (collects) them. \"verlieren\" means to lose.",
+			"hr": "Tko ima više od 2.000 maraka, „sammelt” (skuplja) ih. „verlieren” znači izgubiti."
+		},
+		"tests": {
+			"word": {
+				"form": "sammeln"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0038",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Seit zwei Jahren ist Karim （　　） im Fußballverein unseres Dorfes.",
+		"choices": [
+			"Besitzer",
+			"Gastgeber",
+			"Mitglied"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You are \"Mitglied\" (a member) in a club. A \"Gastgeber\" is a host.",
+			"hr": "U klubu smo „Mitglied” (član). „Gastgeber” je domaćin."
+		},
+		"tests": {
+			"word": {
+				"form": "Mitglied"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0039",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ich habe meine Chefin mit einem falschen Namen angesprochen. Das war mir sehr （　　）.",
+		"choices": [
+			"gemütlich",
+			"nützlich",
+			"peinlich"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Using the wrong name for your boss is embarrassing: \"peinlich\". \"gemütlich\" means cosy.",
+			"hr": "Oslovljavanje šefice pogrešnim imenom je neugodno: „peinlich”. „gemütlich” znači ugodno, udobno."
+		},
+		"tests": {
+			"word": {
+				"form": "peinlich"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0040",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Paul wollte nicht （　　）, dass er die Vase kaputtgemacht hatte.",
+		"choices": [
+			"zugeben",
+			"erlauben",
+			"verbieten"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"zugeben\" means to admit a mistake. You cannot \"allow\" (erlauben) something that already happened.",
+			"hr": "„zugeben” znači priznati pogrešku. Ne možemo „dopustiti” (erlauben) nešto što se već dogodilo."
+		},
+		"tests": {
+			"word": {
+				"form": "zugeben"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0041",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Die Ärztin hat mich lange （　　）, aber sie hat nichts gefunden.",
+		"choices": [
+			"untersucht",
+			"unterrichtet",
+			"unterschrieben"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A doctor \"untersucht\" (examines) a patient. \"unterschreiben\" means to sign.",
+			"hr": "Liječnica „untersucht” (pregledava) pacijenta. „unterschreiben” znači potpisati."
+		},
+		"tests": {
+			"word": {
+				"form": "untersuchen"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0042",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Wohin fahren wir am Wochenende?\nB: Ich habe einen （　　）: Wir machen eine Radtour an den See.",
+		"choices": [
+			"Vertrag",
+			"Vorschlag",
+			"Bericht"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "B suggests a bike tour: \"einen Vorschlag haben\" (to have a suggestion). \"Vertrag\" is a contract.",
+			"hr": "B predlaže vožnju biciklom: „einen Vorschlag haben” (imati prijedlog). „Vertrag” je ugovor."
+		},
+		"tests": {
+			"word": {
+				"form": "Vorschlag"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0043",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Lukas hatte sich so auf das Konzert gefreut. Als es abgesagt wurde, war er sehr （　　）.",
+		"choices": [
+			"enttäuscht",
+			"begeistert",
+			"gespannt"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "When something you looked forward to is cancelled, you are \"enttäuscht\" (disappointed). \"begeistert\" means thrilled.",
+			"hr": "Kad se otkaže nešto čemu smo se veselili, „enttäuscht” smo (razočarani). „begeistert” znači oduševljen."
+		},
+		"tests": {
+			"word": {
+				"form": "enttäuscht"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0044",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Am ersten Sonntag im Monat ist der Eintritt ins Museum （　　）. Man muss nichts bezahlen.",
+		"choices": [
+			"umsonst",
+			"teuer",
+			"besetzt"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"umsonst\" means free of charge, as the next sentence says. \"teuer\" (expensive) is the opposite.",
+			"hr": "„umsonst” znači besplatno, kako kaže sljedeća rečenica. „teuer” (skupo) je suprotno."
+		},
+		"tests": {
+			"word": {
+				"form": "umsonst"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0045",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Er hat sich bei der Bank 20.000 Euro geliehen und hat jetzt hohe （　　）.",
+		"choices": [
+			"Schulden",
+			"Gewinne",
+			"Preise"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Borrowed money means \"Schulden\" (debts). \"Gewinne\" (profits) are the opposite.",
+			"hr": "Posuđeni novac znači „Schulden” (dugove). „Gewinne” (dobit) su suprotno."
+		},
+		"tests": {
+			"word": {
+				"form": "Schulden"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0046",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Meine Arbeit macht mir keinen Spaß mehr. Ich will zum Ende des Monats （　　）.",
+		"choices": [
+			"anfangen",
+			"verdienen",
+			"kündigen"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "If you no longer enjoy your job, you want to \"kündigen\" (quit). \"anfangen\" means to start.",
+			"hr": "Ako nam posao više nije zabavan, želimo „kündigen” (dati otkaz). „anfangen” znači početi."
+		},
+		"tests": {
+			"word": {
+				"form": "kündigen"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0047",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Die Reparatur dauert noch ein bisschen. Bitte haben Sie noch etwas （　　）.",
+		"choices": [
+			"Mut",
+			"Geduld",
+			"Glück"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "When you must wait, you need \"Geduld\" (patience). \"Mut\" means courage.",
+			"hr": "Kad moramo čekati, treba nam „Geduld” (strpljenje). „Mut” znači hrabrost."
+		},
+		"tests": {
+			"word": {
+				"form": "Geduld"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0048",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Bei dem Vorstellungsgespräch hat Frau Yilmaz einen sehr guten （　　） gemacht.",
+		"choices": [
+			"Ausdruck",
+			"Eindruck",
+			"Zustand"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"einen guten Eindruck machen\" means to make a good impression. \"Ausdruck\" is an expression.",
+			"hr": "„einen guten Eindruck machen” znači ostaviti dobar dojam. „Ausdruck” je izraz."
+		},
+		"tests": {
+			"word": {
+				"form": "Eindruck"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0049",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Unser Nachbar schaut immer aus dem Fenster und will alles über uns wissen. Er ist sehr （　　）.",
+		"choices": [
+			"neugierig",
+			"schüchtern",
+			"großzügig"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Someone who wants to know everything is \"neugierig\" (curious, nosy). \"großzügig\" means generous.",
+			"hr": "Tko želi sve znati je „neugierig” (znatiželjan). „großzügig” znači velikodušan."
+		},
+		"tests": {
+			"word": {
+				"form": "neugierig"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0050",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ich habe den Bus um eine Minute verpasst. Darüber habe ich mich sehr （　　）.",
+		"choices": [
+			"gefreut",
+			"geärgert",
+			"bedankt"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Missing the bus is annoying: \"sich über etwas ärgern\" (to be annoyed about it). \"sich freuen\" means to be glad.",
+			"hr": "Propustiti autobus je iritantno: „sich über etwas ärgern” (ljutiti se zbog nečega). „sich freuen” znači radovati se."
+		},
+		"tests": {
+			"word": {
+				"form": "ärgern"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0051",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ein großer （　　） von unserer Wohnung ist, dass der Bahnhof nur fünf Minuten entfernt ist.",
+		"choices": [
+			"Vorschlag",
+			"Vorteil",
+			"Zufall"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A station close by is a \"Vorteil\" (advantage). \"Vorschlag\" is a suggestion.",
+			"hr": "Blizina kolodvora je „Vorteil” (prednost). „Vorschlag” je prijedlog."
+		},
+		"tests": {
+			"word": {
+				"form": "Vorteil"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0052",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Wir haben uns beeilt und sind noch （　　） zum Flughafen gekommen. Das Flugzeug war noch da.",
+		"choices": [
+			"verspätet",
+			"rechtzeitig",
+			"umsonst"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The plane was still there, so they arrived \"rechtzeitig\" (in time). \"verspätet\" means late.",
+			"hr": "Avion je još bio tamo, pa su stigli „rechtzeitig” (na vrijeme). „verspätet” znači sa zakašnjenjem."
+		},
+		"tests": {
+			"word": {
+				"form": "rechtzeitig"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0053",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Diese Pizzeria ist sehr （　　）. Am Wochenende bekommt man ohne Reservierung keinen Tisch.",
+		"choices": [
+			"leer",
+			"ruhig",
+			"beliebt"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A restaurant where you need a reservation is \"beliebt\" (popular). \"leer\" (empty) is the opposite.",
+			"hr": "Restoran za koji treba rezervacija je „beliebt” (omiljen, popularan). „leer” (prazan) je suprotno."
+		},
+		"tests": {
+			"word": {
+				"form": "beliebt"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0054",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Bevor ich einen neuen Fernseher kaufe, （　　） ich die Preise im Internet.",
+		"choices": [
+			"verschenke",
+			"vergleiche",
+			"verdiene"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Before buying, you \"vergleichen\" (compare) prices. \"verschenken\" means to give away.",
+			"hr": "Prije kupnje „vergleichen” (uspoređujemo) cijene. „verschenken” znači pokloniti."
+		},
+		"tests": {
+			"word": {
+				"form": "vergleichen"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0055",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Das Essen war kalt, deshalb hat sich Herr Novak beim Kellner （　　）.",
+		"choices": [
+			"beschwert",
+			"bedankt",
+			"entschuldigt"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Cold food is a reason to complain: \"sich beschweren\". The guest would not thank (sich bedanken) or apologise.",
+			"hr": "Hladna hrana je razlog za pritužbu: „sich beschweren” (žaliti se). Gost se ne bi zahvalio ni ispričao."
+		},
+		"tests": {
+			"word": {
+				"form": "beschweren"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0056",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Bei dem Unfall wurde mein Auto beschädigt, aber die （　　） bezahlt die Reparatur.",
+		"choices": [
+			"Rechnung",
+			"Werkstatt",
+			"Versicherung"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "After an accident the \"Versicherung\" (insurance) pays. The \"Werkstatt\" (garage) does the repair, it does not pay for it.",
+			"hr": "Nakon nesreće plaća „Versicherung” (osiguranje). „Werkstatt” (radionica) popravlja auto, ali ga ne plaća."
+		},
+		"tests": {
+			"word": {
+				"form": "Versicherung"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0057",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Bevor wir einziehen, wollen wir die Wohnung （　　）: neue Farbe an den Wänden und ein neuer Boden.",
+		"choices": [
+			"reservieren",
+			"reduzieren",
+			"renovieren"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "New paint and a new floor mean to \"renovieren\" (renovate). \"reservieren\" means to book.",
+			"hr": "Nova boja i novi pod znače „renovieren” (renovirati). „reservieren” znači rezervirati."
+		},
+		"tests": {
+			"word": {
+				"form": "renovieren"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0058",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ich bin krank. Können wir unser Treffen auf nächste Woche （　　）?",
+		"choices": [
+			"verlängern",
+			"verschieben",
+			"verbinden"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"etwas auf nächste Woche verschieben\" means to postpone it. \"verlängern\" means to extend.",
+			"hr": "„etwas auf nächste Woche verschieben” znači odgoditi nešto za sljedeći tjedan. „verlängern” znači produžiti."
+		},
+		"tests": {
+			"word": {
+				"form": "verschieben"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0059",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Fahr doch mit dem Fahrrad! Das ist besser für die （　　） als das Auto.",
+		"choices": [
+			"Umgebung",
+			"Umwelt",
+			"Umleitung"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Cycling is better for the \"Umwelt\" (environment). \"Umgebung\" means the surroundings, \"Umleitung\" a diversion.",
+			"hr": "Bicikl je bolji za „Umwelt” (okoliš). „Umgebung” znači okolica, a „Umleitung” obilazni put."
+		},
+		"tests": {
+			"word": {
+				"form": "Umwelt"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0060",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ich wohne in einer WG. Meine （　　） heißt Zofia und studiert Medizin. Wir teilen uns Küche und Bad.",
+		"choices": [
+			"Mitbewohnerin",
+			"Vermieterin",
+			"Kollegin"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The person you share a kitchen and bathroom with in a flat-share is your \"Mitbewohnerin\" (flatmate). \"Vermieterin\" is the landlady.",
+			"hr": "Osoba s kojom dijelimo kuhinju i kupaonicu je „Mitbewohnerin” (cimerica). „Vermieterin” je stanodavka."
+		},
+		"tests": {
+			"word": {
+				"form": "Mitbewohnerin"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0061",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ich habe mich bei einer Bank beworben. Morgen habe ich ein （　　）.",
+		"choices": [
+			"Vorstellungsgespräch",
+			"Gehalt",
+			"Zeugnis"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "After applying you are invited to a \"Vorstellungsgespräch\" (job interview). \"Gehalt\" is the salary.",
+			"hr": "Nakon prijave slijedi „Vorstellungsgespräch” (razgovor za posao). „Gehalt” je plaća."
+		},
+		"tests": {
+			"word": {
+				"form": "Vorstellungsgespräch"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0062",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Beim Einzug müssen Sie eine （　　） von zwei Monatsmieten bezahlen. Sie bekommen sie beim Auszug zurück.",
+		"choices": [
+			"Rechnung",
+			"Kaution",
+			"Strafe"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Money you get back when you move out is the \"Kaution\" (deposit). A \"Strafe\" (fine) is not paid back.",
+			"hr": "Novac koji se vraća pri iseljenju je „Kaution” (polog, jamčevina). „Strafe” (kazna) se ne vraća."
+		},
+		"tests": {
+			"word": {
+				"form": "Kaution"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0063",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Das Medikament kann müde machen. Das ist eine bekannte （　　）.",
+		"choices": [
+			"Nebenwirkung",
+			"Krankheit",
+			"Untersuchung"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Tiredness caused by a medicine is a \"Nebenwirkung\" (side effect). \"Untersuchung\" is an examination.",
+			"hr": "Umor zbog lijeka je „Nebenwirkung” (nuspojava). „Untersuchung” je pregled."
+		},
+		"tests": {
+			"word": {
+				"form": "Nebenwirkung"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0064",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Tarik hat überhaupt nicht gelernt. Deshalb ist er bei der Führerscheinprüfung （　　）.",
+		"choices": [
+			"durchgefallen",
+			"aufgefallen",
+			"ausgefallen"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"bei einer Prüfung durchfallen\" means to fail an exam. \"auffallen\" means to be noticed, \"ausfallen\" to be cancelled.",
+			"hr": "„bei einer Prüfung durchfallen” znači pasti ispit. „auffallen” znači biti primijećen, „ausfallen” biti otkazan."
+		},
+		"tests": {
+			"word": {
+				"form": "durchfallen"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0065",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ich habe an der falschen Stelle geparkt und jetzt einen （　　） bekommen.",
+		"choices": [
+			"Strafzettel",
+			"Führerschein",
+			"Parkplatz"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Wrong parking gets you a \"Strafzettel\" (parking ticket). A \"Parkplatz\" is a parking space.",
+			"hr": "Zbog pogrešnog parkiranja dobiva se „Strafzettel” (kazna za parkiranje). „Parkplatz” je parkirno mjesto."
+		},
+		"tests": {
+			"word": {
+				"form": "Strafzettel"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0066",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Diese Woche bin ich jeden Tag erst um 20 Uhr nach Hause gekommen. Ich habe zehn （　　） gemacht.",
+		"choices": [
+			"Überstunden",
+			"Pausen",
+			"Ausflüge"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Working until late every day means \"Überstunden\" (overtime hours). \"Pausen\" are breaks.",
+			"hr": "Rad do kasno svaki dan znači „Überstunden” (prekovremeni sati). „Pausen” su stanke."
+		},
+		"tests": {
+			"word": {
+				"form": "Überstunde"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0067",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Im Haus wohnen viele ältere Leute. Bitte nehmen Sie nach 22 Uhr （　　） und machen Sie keinen Lärm.",
+		"choices": [
+			"Abschied",
+			"Rücksicht",
+			"Kontakt"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Rücksicht nehmen\" means to be considerate of others. \"Abschied nehmen\" means to say goodbye.",
+			"hr": "„Rücksicht nehmen” znači obzirno se ponašati prema drugima. „Abschied nehmen” znači oprostiti se."
+		},
+		"tests": {
+			"word": {
+				"form": "Rücksicht"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0068",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Die Brücke ist gesperrt, deshalb müssen wir einen （　　） von zehn Kilometern fahren.",
+		"choices": [
+			"Ausflug",
+			"Anschluss",
+			"Umweg"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "When a bridge is closed, you take a \"Umweg\" (detour). An \"Ausflug\" is a trip for fun.",
+			"hr": "Kad je most zatvoren, vozimo „Umweg” (zaobilazni put). „Ausflug” je izlet."
+		},
+		"tests": {
+			"word": {
+				"form": "Umweg"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0069",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Hier ist die Luft schlecht. Mach bitte mal das Fenster auf, wir müssen （　　）!",
+		"choices": [
+			"lüften",
+			"heizen",
+			"kochen"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Opening a window to let fresh air in is \"lüften\" (to air the room). \"heizen\" means to heat.",
+			"hr": "Otvoriti prozor da uđe svjež zrak je „lüften” (prozračiti). „heizen” znači grijati."
+		},
+		"tests": {
+			"word": {
+				"form": "lüften"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0070",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mein Wecker hat nicht geklingelt, deshalb habe ich （　　） und bin zu spät zur Arbeit gekommen.",
+		"choices": [
+			"übernachtet",
+			"gewartet",
+			"verschlafen"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"verschlafen\" means to oversleep. \"übernachten\" means to stay overnight somewhere.",
+			"hr": "„verschlafen” znači prespavati, uspavati se. „übernachten” znači prenoćiti negdje."
+		},
+		"tests": {
+			"word": {
+				"form": "verschlafen"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0071",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ich habe mit einem 50-Euro-Schein bezahlt, aber die Kassiererin hat mir zu wenig （　　） gegeben.",
+		"choices": [
+			"Trinkgeld",
+			"Taschengeld",
+			"Wechselgeld"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The money a cashier gives back is \"Wechselgeld\" (change). \"Trinkgeld\" is a tip, which the customer gives.",
+			"hr": "Novac koji blagajnica vraća je „Wechselgeld” (ostatak novca). „Trinkgeld” je napojnica, koju daje kupac."
+		},
+		"tests": {
+			"word": {
+				"form": "Wechselgeld"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0072",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Auf Milan kann man sich immer verlassen. Er ist sehr （　　）.",
+		"choices": [
+			"neugierig",
+			"zuverlässig",
+			"eifersüchtig"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Someone you can always rely on is \"zuverlässig\" (reliable). \"eifersüchtig\" means jealous.",
+			"hr": "Na koga se uvijek možemo osloniti je „zuverlässig” (pouzdan). „eifersüchtig” znači ljubomoran."
+		},
+		"tests": {
+			"word": {
+				"form": "zuverlässig"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0073",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Auf der Autobahn hatten wir eine （　　）. Der Motor ist einfach ausgegangen.",
+		"choices": [
+			"Pause",
+			"Panne",
+			"Kreuzung"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "When the engine stops, the car has a \"Panne\" (breakdown). A \"Pause\" is a break you choose to take.",
+			"hr": "Kad se motor ugasi, auto ima „Panne” (kvar). „Pause” je stanka koju sami odaberemo."
+		},
+		"tests": {
+			"word": {
+				"form": "Panne"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0074",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Seit letztem Jahr spielt Dario in einem （　　） Tischtennis. Das Training ist dienstags.",
+		"choices": [
+			"Vertrag",
+			"Verein",
+			"Verkehr"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You play a sport with training in a \"Verein\" (club). \"Verkehr\" means traffic.",
+			"hr": "Sport s treninzima igramo u „Verein” (klubu, udruzi). „Verkehr” znači promet."
+		},
+		"tests": {
+			"word": {
+				"form": "Verein"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0075",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Am Bahnhof habe ich die （　　） nicht verstanden. Fährt unser Zug jetzt von einem anderen Gleis?",
+		"choices": [
+			"Abfahrt",
+			"Fahrkarte",
+			"Durchsage"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Information you hear at the station is a \"Durchsage\" (announcement). \"Abfahrt\" is the departure.",
+			"hr": "Obavijest koju čujemo na kolodvoru je „Durchsage” (obavijest preko razglasa). „Abfahrt” je polazak."
+		},
+		"tests": {
+			"word": {
+				"form": "Durchsage"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0076",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ich bin zu schnell aufgestanden, jetzt ist mir （　　）.",
+		"choices": [
+			"langweilig",
+			"schwindelig",
+			"egal"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Standing up too fast makes you dizzy: \"mir ist schwindelig\". \"mir ist langweilig\" means I am bored.",
+			"hr": "Prebrzo ustajanje izaziva vrtoglavicu: „mir ist schwindelig” (vrti mi se). „mir ist langweilig” znači dosadno mi je."
+		},
+		"tests": {
+			"word": {
+				"form": "schwindelig"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0077",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Für den Kuchen fehlt mir noch eine （　　）: Ich habe keine Eier mehr.",
+		"choices": [
+			"Zutat",
+			"Portion",
+			"Speise"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Eggs for a cake are a \"Zutat\" (ingredient). A \"Portion\" is a serving.",
+			"hr": "Jaja za kolač su „Zutat” (sastojak). „Portion” je porcija."
+		},
+		"tests": {
+			"word": {
+				"form": "Zutat"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0078",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ich wollte ans Meer, mein Mann in die Berge. Unser （　　）: Wir fahren an einen See in den Alpen.",
+		"choices": [
+			"Abschied",
+			"Kompromiss",
+			"Unterschied"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A lake in the mountains is a \"Kompromiss\" between the two wishes. \"Unterschied\" is a difference.",
+			"hr": "Jezero u planinama je „Kompromiss” (kompromis) između dviju želja. „Unterschied” je razlika."
+		},
+		"tests": {
+			"word": {
+				"form": "Kompromiss"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0079",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Jeden Morgen trinke ich zuerst einen Kaffee auf dem Balkon. Das ist eine alte （　　） von mir.",
+		"choices": [
+			"Gelegenheit",
+			"Erinnerung",
+			"Gewohnheit"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Something you do every morning is a \"Gewohnheit\" (habit). \"Gelegenheit\" is an opportunity.",
+			"hr": "Ono što radimo svako jutro je „Gewohnheit” (navika). „Gelegenheit” je prilika."
+		},
+		"tests": {
+			"word": {
+				"form": "Gewohnheit"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0080",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Wir hatten nichts geplant. Wir sind ganz （　　） für ein Wochenende nach Prag gefahren.",
+		"choices": [
+			"pünktlich",
+			"gründlich",
+			"spontan"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A trip without a plan is \"spontan\" (spontaneous). \"gründlich\" means thoroughly.",
+			"hr": "Putovanje bez plana je „spontan” (spontano). „gründlich” znači temeljito."
+		},
+		"tests": {
+			"word": {
+				"form": "spontan"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0081",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Lesen Sie den Vertrag bitte （　　）, bevor Sie unterschreiben.",
+		"choices": [
+			"sorgfältig",
+			"zufällig",
+			"heimlich"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A contract should be read \"sorgfältig\" (carefully). \"zufällig\" means by chance.",
+			"hr": "Ugovor treba pročitati „sorgfältig” (pažljivo). „zufällig” znači slučajno."
+		},
+		"tests": {
+			"word": {
+				"form": "sorgfältig"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0082",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Er kommt immer zu spät und hat jedes Mal eine neue （　　）: mal ist es der Bus, mal der Wecker.",
+		"choices": [
+			"Ausnahme",
+			"Ausgabe",
+			"Ausrede"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A reason someone gives for being late is an \"Ausrede\" (excuse). \"Ausnahme\" is an exception.",
+			"hr": "Razlog koji netko navodi za kašnjenje je „Ausrede” (izgovor). „Ausnahme” je iznimka."
+		},
+		"tests": {
+			"word": {
+				"form": "Ausrede"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0083",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Kennst du ein gutes Restaurant in der Nähe?\nB: Meine （　　） ist das kleine Café am Markt. Dort ist das Essen super.",
+		"choices": [
+			"Empfehlung",
+			"Bestellung",
+			"Reservierung"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "B recommends a place: \"meine Empfehlung\" (my recommendation). \"Bestellung\" is an order.",
+			"hr": "B preporučuje mjesto: „meine Empfehlung” (moja preporuka). „Bestellung” je narudžba."
+		},
+		"tests": {
+			"word": {
+				"form": "Empfehlung"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0084",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Seit drei Monaten lerne ich Deutsch, und meine Lehrerin sagt, ich mache große （　　）.",
+		"choices": [
+			"Ausnahmen",
+			"Umwege",
+			"Fortschritte"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Fortschritte machen\" means to make progress. \"Ausnahmen\" are exceptions.",
+			"hr": "„Fortschritte machen” znači napredovati. „Ausnahmen” su iznimke."
+		},
+		"tests": {
+			"word": {
+				"form": "Fortschritt"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0085",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Frau Berger kann gerade nicht ans Telefon kommen, sie ist in einer （　　）.",
+		"choices": [
+			"Besprechung",
+			"Bewerbung",
+			"Bestellung"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "At work you cannot answer the phone during a \"Besprechung\" (meeting). \"Bewerbung\" is an application.",
+			"hr": "Na poslu se ne javljamo na telefon tijekom „Besprechung” (sastanka). „Bewerbung” je prijava za posao."
+		},
+		"tests": {
+			"word": {
+				"form": "Besprechung"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0086",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Der Arzt hat gesagt, ich soll weniger Zucker essen. Ich will ihn auf die Hälfte （　　）.",
+		"choices": [
+			"reparieren",
+			"renovieren",
+			"reduzieren"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Eating less sugar means to \"reduzieren\" (reduce) it. \"reparieren\" means to repair.",
+			"hr": "Jesti manje šećera znači „reduzieren” (smanjiti) ga. „reparieren” znači popraviti."
+		},
+		"tests": {
+			"word": {
+				"form": "reduzieren"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0087",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Wir wünschen Ihnen einen angenehmen （　　） in unserem Hotel!",
+		"choices": [
+			"Ausflug",
+			"Anschluss",
+			"Aufenthalt"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Time spent in a hotel is an \"Aufenthalt\" (stay). \"Anschluss\" is a connection, for example a train.",
+			"hr": "Vrijeme provedeno u hotelu je „Aufenthalt” (boravak). „Anschluss” je veza, npr. vlakom."
+		},
+		"tests": {
+			"word": {
+				"form": "Aufenthalt"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0088",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Bevor ich die Reise buche, will ich mich im Reisebüro nach den Preisen （　　）.",
+		"choices": [
+			"erkundigen",
+			"bedanken",
+			"verabschieden"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"sich nach etwas erkundigen\" means to ask about something, to inquire. \"sich bedanken\" means to say thank you.",
+			"hr": "„sich nach etwas erkundigen” znači raspitati se o nečemu. „sich bedanken” znači zahvaliti se."
+		},
+		"tests": {
+			"word": {
+				"form": "erkundigen"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0089",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Das neue Sofa ist bestellt. Die （　　） kommt am Dienstag zwischen 8 und 12 Uhr.",
+		"choices": [
+			"Rechnung",
+			"Lieferung",
+			"Reparatur"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "An ordered sofa comes by \"Lieferung\" (delivery) at a certain time. \"Reparatur\" means repair.",
+			"hr": "Naručeni kauč stiže „Lieferung” (dostavom) u određeno vrijeme. „Reparatur” znači popravak."
+		},
+		"tests": {
+			"word": {
+				"form": "Lieferung"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0090",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Vor dem Besuch meiner Schwiegereltern habe ich die ganze Wohnung （　　） geputzt.",
+		"choices": [
+			"zufällig",
+			"gründlich",
+			"kaum"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Before a visit you clean \"gründlich\" (thoroughly). \"kaum\" (hardly) does not fit \"die ganze Wohnung\".",
+			"hr": "Prije posjeta čistimo „gründlich” (temeljito). „kaum” (jedva) ne pristaje uz „die ganze Wohnung”."
+		},
+		"tests": {
+			"word": {
+				"form": "gründlich"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0091",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Unser Sohn ist sehr （　　）. Wenn Besuch kommt, versteckt er sich hinter mir.",
+		"choices": [
+			"schüchtern",
+			"frech",
+			"neugierig"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A child who hides from visitors is \"schüchtern\" (shy). \"frech\" means cheeky.",
+			"hr": "Dijete koje se skriva od gostiju je „schüchtern” (sramežljivo). „frech” znači drsko."
+		},
+		"tests": {
+			"word": {
+				"form": "schüchtern"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0092",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Der Kochkurs ist voll. Er hat schon zwölf （　　）.",
+		"choices": [
+			"Teilnehmer",
+			"Zuschauer",
+			"Besitzer"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "People who take part in a course are \"Teilnehmer\" (participants). \"Zuschauer\" are spectators.",
+			"hr": "Ljudi koji pohađaju tečaj su „Teilnehmer” (sudionici, polaznici). „Zuschauer” su gledatelji."
+		},
+		"tests": {
+			"word": {
+				"form": "Teilnehmer"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0093",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Heute fahren keine Busse und Bahnen, weil die Fahrer einen （　　） machen.",
+		"choices": [
+			"Witz",
+			"Streik",
+			"Umweg"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "When drivers stop working, they are on \"Streik\" (strike). \"einen Umweg machen\" means to take a detour.",
+			"hr": "Kad vozači prestanu raditi, to je „Streik” (štrajk). „einen Umweg machen” znači ići zaobilaznim putem."
+		},
+		"tests": {
+			"word": {
+				"form": "Streik"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0094",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Der Fahrkartenautomat ist （　　）. Kaufen Sie Ihre Fahrkarte bitte im Bus.",
+		"choices": [
+			"besetzt",
+			"defekt",
+			"geöffnet"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You buy the ticket elsewhere because the machine is \"defekt\" (out of order). \"besetzt\" means occupied.",
+			"hr": "Kartu kupujemo drugdje jer je automat „defekt” (pokvaren). „besetzt” znači zauzet."
+		},
+		"tests": {
+			"word": {
+				"form": "defekt"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0095",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Vor unserem Haus ist seit drei Wochen eine （　　）. Dort entsteht ein neues Bürogebäude, und morgens ist es sehr laut.",
+		"choices": [
+			"Haltestelle",
+			"Tankstelle",
+			"Baustelle"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A new office building is being built there, so it is a \"Baustelle\" (building site). A \"Haltestelle\" is a stop, a \"Tankstelle\" a petrol station.",
+			"hr": "Ondje se gradi nova poslovna zgrada, dakle to je „Baustelle” (gradilište). „Haltestelle” je stanica, a „Tankstelle” benzinska postaja."
+		},
+		"tests": {
+			"word": {
+				"form": "Baustelle"
+			}
+		}
+	},
+	{
+		"id": "b1-context-0096",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ich esse jeden Tag Nudeln. Heute koche ich zur （　　） mal Fisch.",
+		"choices": [
+			"Erinnerung",
+			"Vorsicht",
+			"Abwechslung"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"zur Abwechslung\" means for a change. \"zur Erinnerung\" means as a reminder.",
+			"hr": "„zur Abwechslung” znači za promjenu. „zur Erinnerung” znači za podsjetnik."
+		},
+		"tests": {
+			"word": {
+				"form": "Abwechslung"
+			}
+		}
+	}
+]

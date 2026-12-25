@@ -46,8 +46,7 @@ for (const dir of [
 	join(root, 'plugins/data/ja-exam-n4'),
 	join(root, 'plugins/data/ja-exam-n5'),
 	...['hsk1', 'hsk2', 'hsk3', 'hsk4', 'hsk5', 'hsk6'].map((l) => join(root, `plugins/data/zh-exam-${l}`)),
-	join(root, 'plugins/data/de-exam-a1'),
-	join(root, 'plugins/data/de-exam-a2'),
+	...['a1', 'a2', 'b1', 'b2'].map((l) => join(root, `plugins/data/de-exam-${l}`)),
 	join(root, 'plugins/data/ko-exam-topik1'),
 	join(root, 'plugins/data/ko-exam-topik2')
 ]) {

@@ -152,6 +152,8 @@ export const PROJECT_PACKS = [
 	'zh-exam-hsk6',
 	'de-exam-a1',
 	'de-exam-a2',
+	'de-exam-b1',
+	'de-exam-b2',
 	'ko-exam-topik1',
 	'ko-exam-topik2',
 	'ru-course',

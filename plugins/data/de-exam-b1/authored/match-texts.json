@@ -1,0 +1,978 @@
+[
+	{
+		"id": "b1-match-texts-0001",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Buchhaltung für Einsteiger\nSie lernen, wie man Rechnungen schreibt, Belege sortiert und Ausgaben ordnet. 10 Abende, dienstags 18–21 Uhr. Kursgebühr 240 Euro; die Agentur für Arbeit kann die Kosten übernehmen. Anmeldung bis 15. März bei der Volkshochschule.",
+			"Excel am Wochenende\nTabellen, Formeln und Diagramme an zwei Samstagen, jeweils 9–16 Uhr. Für Teilnehmende, die schon Grundkenntnisse am Computer haben. Ein Laptop wird gestellt. 180 Euro inklusive Mittagessen. Bildungszentrum Nord, Raum 4.",
+			"Rhetorik: Sicher vor Gruppen sprechen\nWie halte ich eine Präsentation, ohne nervös zu werden? Viele praktische Übungen mit Videoaufnahmen. Freitag 17–21 Uhr und Samstag 10–17 Uhr. Höchstens acht Personen, Kursgebühr 150 Euro.",
+			"Deutsch für den Beruf (B2)\nBewerbungen schreiben, Telefongespräche führen, im Team diskutieren. Online-Kurs, montags und donnerstags 19–20.30 Uhr. Sie brauchen nur einen Computer mit Kamera und Mikrofon. Der Einstufungstest vorher ist kostenlos.",
+			"Meisterkurs Elektrotechnik\nVorbereitung auf die Meisterprüfung in Teilzeit, zwei Jahre lang, abends und an jedem zweiten Samstag. Voraussetzung ist eine abgeschlossene Ausbildung als Elektriker. Eine Förderung durch das Aufstiegs-BAföG ist möglich.",
+			"Staplerführerschein in drei Tagen\nTheorie und Praxis auf dem Gabelstapler: Sie lernen, Waren sicher zu transportieren und in hohe Regale zu stellen. Montag bis Mittwoch, 7–15 Uhr. Nach der Prüfung erhalten Sie einen Ausweis, der in ganz Deutschland gilt. Mindestalter 18 Jahre, Kosten 320 Euro.",
+			"Erste Hilfe im Betrieb\nKurs für Mitarbeitende, die bei einem Unfall im Unternehmen helfen sollen. Ein Tag, 8.30–16.30 Uhr. Die Berufsgenossenschaft bezahlt den Kurs, wenn Ihr Arbeitgeber Sie anmeldet. Termine jeden Monat in der Kantstraße 3."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0001-1",
+				"stem": "Sie arbeiten in einem großen Lager und möchten lernen, ein Fahrzeug zu fahren, mit dem man schwere Sachen hochheben kann.",
+				"answer": 5,
+				"explanation": {
+					"en": "The course for the forklift licence teaches you to drive a forklift („Gabelstapler“), a vehicle that lifts goods onto high shelves.",
+					"hr": "Tečaj za dozvolu za upravljanje viličarom („Staplerführerschein”) uči vas voziti viličar („Gabelstapler”), vozilo koje podiže robu na visoke police."
+				}
+			},
+			{
+				"id": "b1-match-texts-0001-2",
+				"stem": "Ihre Firma möchte, dass Sie in Zukunft verletzten Kolleginnen und Kollegen helfen. Selbst bezahlen möchten Sie dafür nichts.",
+				"answer": 6,
+				"explanation": {
+					"en": "\"Erste Hilfe im Betrieb\" is for staff who help after an accident at work, and it is free if your employer registers you.",
+					"hr": "\"Erste Hilfe im Betrieb\" je za zaposlene koji pomažu nakon nesreće na poslu, a besplatan je ako vas prijavi poslodavac."
+				}
+			},
+			{
+				"id": "b1-match-texts-0001-3",
+				"stem": "Sie möchten lernen, Ihre Einnahmen und Kosten richtig aufzuschreiben. Zurzeit haben Sie keine Stelle, deshalb soll ein Amt den Kurs bezahlen.",
+				"answer": 0,
+				"explanation": {
+					"en": "The bookkeeping course is about recording expenses, and \"die Agentur für Arbeit kann die Kosten übernehmen\". The Excel course offers no such funding.",
+					"hr": "Tečaj knjigovodstva bavi se bilježenjem troškova, a \"die Agentur für Arbeit kann die Kosten übernehmen\". Tečaj Excela nema takvu potporu."
+				}
+			},
+			{
+				"id": "b1-match-texts-0001-4",
+				"stem": "Sie müssen bei der Arbeit oft vor Kunden Ihre Ideen vorstellen und haben dabei große Angst. Montag bis Freitag haben Sie erst ab 17 Uhr Zeit, am Wochenende den ganzen Tag.",
+				"answer": 2,
+				"explanation": {
+					"en": "The rhetoric course teaches you to present without nerves and runs on Friday from 17:00 and on Saturday, which fits your free time.",
+					"hr": "Tečaj retorike uči vas prezentirati bez treme i održava se u petak od 17 sati i u subotu, što odgovara vašem slobodnom vremenu."
+				}
+			},
+			{
+				"id": "b1-match-texts-0001-5",
+				"stem": "Sie möchten sich mit Ihren Kollegen auf Deutsch besser unterhalten können, aber wegen Ihrer kleinen Kinder können Sie abends nicht aus dem Haus.",
+				"answer": 3,
+				"explanation": {
+					"en": "\"Deutsch für den Beruf\" is an online course, so you can take part from home in the evening.",
+					"hr": "\"Deutsch für den Beruf\" je online tečaj, pa navečer možete sudjelovati od kuće."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0002",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Werbeagentur Pixelwerk\nPflichtpraktikum für Studierende im Bereich Grafik oder Marketing, mindestens drei Monate. Sie arbeiten an echten Projekten für unsere Kunden. Vergütung 1.000 Euro monatlich. Bewerbung nur per E-Mail mit Arbeitsproben.",
+			"Kindergarten Löwenzahn\nWir bieten Plätze für Schülerpraktika von zwei bis drei Wochen für Jugendliche ab der 8. Klasse. Arbeitszeit 8–13 Uhr. Bitte bringen Sie zum ersten Gespräch ein kurzes Schreiben Ihrer Schule mit.",
+			"Bio-Bauernhof Lindenhof\nMithelfen bei der Ernte, im Hofladen und im Stall mit Kühen und Ziegen. Zwischen Mai und September, mindestens einen Monat. Sie wohnen bei uns und bekommen Essen, aber kein Geld.",
+			"Autowerkstatt Brenner\nPraktikum vor der Ausbildung zum Kfz-Mechatroniker: vier Wochen in den Sommerferien, Montag bis Freitag 7.30–16 Uhr. Wer sich gut macht, bekommt bei uns im Herbst einen Ausbildungsplatz.",
+			"Stadtverwaltung Kirchheim\nPraktikum im Bürgerbüro für Studierende der Verwaltung oder der Rechtswissenschaft, acht Wochen, nur in Vollzeit. Kenntnisse in Türkisch oder Arabisch sind erwünscht. Wir zahlen monatlich 500 Euro.",
+			"Praktikum im Hotel Seeblick\nRezeption, Service und Küche kennenlernen. Dauer: sechs Monate, Beginn im April. Sie sollten Englisch sprechen und auch am Wochenende arbeiten können. Ein Zimmer im Personalhaus ist kostenlos, dazu 600 Euro im Monat.",
+			"Tierarztpraxis Dr. Okafor\nSie möchten später beruflich mit Tieren arbeiten? Bei uns können Sie zwei Wochen lang zuschauen und mithelfen, wenn wir Hunde, Katzen und Kaninchen behandeln. Auch für Erwachsene, die sich neu orientieren. Keine Bezahlung."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0002-1",
+				"stem": "Ihr Sohn ist 14 und soll für die Schule einige Wochen lang einen Beruf ausprobieren. Er beschäftigt sich gern mit kleinen Kindern.",
+				"answer": 1,
+				"explanation": {
+					"en": "Kindergarten Löwenzahn offers school internships of two to three weeks from year 8, and a 14-year-old is about in year 8.",
+					"hr": "Vrtić Löwenzahn nudi školsku praksu od dva do tri tjedna od 8. razreda, a četrnaestogodišnjak je otprilike u 8. razredu."
+				}
+			},
+			{
+				"id": "b1-match-texts-0002-2",
+				"stem": "Sie sind 42 Jahre alt, arbeiten im Büro und denken über einen anderen Beruf nach. Sie möchten kurz erleben, wie kranke Haustiere behandelt werden.",
+				"answer": 6,
+				"explanation": {
+					"en": "The vet practice lets adults watch for two weeks while pets are treated. The farm has animals too, but no treatment and at least a month.",
+					"hr": "Veterinarska ordinacija dopušta i odraslima da dva tjedna promatraju liječenje kućnih ljubimaca. Na farmi ima životinja, ali nema liječenja, a boravak traje najmanje mjesec dana."
+				}
+			},
+			{
+				"id": "b1-match-texts-0002-3",
+				"stem": "Sie studieren Design und müssen für Ihr Studium ein Praktikum machen. Dabei möchten Sie gut verdienen.",
+				"answer": 0,
+				"explanation": {
+					"en": "Pixelwerk offers a compulsory internship (\"Pflichtpraktikum\") for graphic design students and pays 1,000 euros a month.",
+					"hr": "Pixelwerk nudi obveznu praksu (\"Pflichtpraktikum\") za studente grafike i plaća 1.000 eura mjesečno."
+				}
+			},
+			{
+				"id": "b1-match-texts-0002-4",
+				"stem": "Sie haben gerade die Schule beendet, möchten Autos reparieren lernen und hoffen, danach im selben Betrieb bleiben zu können.",
+				"answer": 3,
+				"explanation": {
+					"en": "At the Brenner garage a good intern \"bekommt im Herbst einen Ausbildungsplatz\", so you can stay there.",
+					"hr": "U radionici Brenner dobar praktikant \"bekommt im Herbst einen Ausbildungsplatz\", pa tamo može ostati."
+				}
+			},
+			{
+				"id": "b1-match-texts-0002-5",
+				"stem": "Sie möchten ein halbes Jahr in der Gastronomie Erfahrungen sammeln. Eine Wohnung haben Sie dort nicht.",
+				"answer": 5,
+				"explanation": {
+					"en": "The hotel internship lasts six months and includes a free room. The farm also gives a room, but it is not in gastronomy.",
+					"hr": "Praksa u hotelu traje šest mjeseci i uključuje besplatnu sobu. I farma daje sobu, ali to nije ugostiteljstvo."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0003",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Tierheim Pfötchen\nUnsere Hunde freuen sich über lange Spaziergänge! Kommen Sie, wann Sie wollen, täglich zwischen 14 und 18 Uhr. Mindestalter 16 Jahre, Jüngere nur in Begleitung der Eltern. Vorher gibt es eine kurze Einführung.",
+			"Besuchsdienst im Seniorenheim Abendrot\nViele Bewohnerinnen und Bewohner bekommen selten Besuch. Wer hat Lust, mit ihnen zu spielen, zu erzählen oder spazieren zu gehen? Auch am Wochenende. Wir freuen uns besonders über Menschen, die Polnisch oder Russisch sprechen.",
+			"Lesepaten gesucht\nDie Grundschule am Park sucht Erwachsene, die einmal pro Woche mit einem Kind ein Buch lesen. Vormittags zwischen 8 und 12 Uhr, der genaue Zeitpunkt nach Absprache. Gute Deutschkenntnisse sind wichtig.",
+			"Naturschutzgruppe Auenland\nEinmal im Monat pflanzen wir Bäume, säubern Bachufer und bauen Nistkästen für Vögel. Treffpunkt: erster Sonntag im Monat, 10 Uhr, am Parkplatz Waldstraße. Arbeitskleidung bitte mitbringen, Werkzeug haben wir.",
+			"Kleiderkammer im Stadtteilhaus\nWir sortieren gespendete Kleidung und geben sie an Familien mit wenig Geld weiter. Wer hilft samstags von 9 bis 13 Uhr beim Sortieren und bei der Ausgabe? Besondere Kenntnisse sind nicht nötig, aber Freude am Umgang mit Menschen.",
+			"Fahrradwerkstatt für alle\nIm Jugendzentrum machen wir alte Räder wieder fit und verschenken sie danach an Familien. Wer sich mit Technik auskennt, kann mittwochs von 16 bis 19 Uhr mithelfen. Ersatzteile werden gespendet.",
+			"Hausaufgabenhilfe in der Stadtteilbibliothek\nSchülerinnen und Schüler der Klassen 5 bis 7 brauchen Unterstützung in Mathe und Englisch. Montags bis donnerstags von 14 bis 16 Uhr. Wir suchen geduldige Freiwillige, Erfahrung als Lehrerin oder Lehrer ist nicht nötig."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0003-1",
+				"stem": "Ihre Mutter kommt aus Krakau, und Sie sprechen ihre Sprache fließend. Sie möchten älteren Menschen Gesellschaft leisten.",
+				"answer": 1,
+				"explanation": {
+					"en": "The visiting service at the care home looks for volunteers who speak Polish, the language of Kraków.",
+					"hr": "Služba posjeta u domu za starije traži volontere koji govore poljski, jezik Krakova."
+				}
+			},
+			{
+				"id": "b1-match-texts-0003-2",
+				"stem": "Sie möchten Familien mit wenig Geld helfen und kennen sich mit Kleidung gut aus, weil Sie früher in einem Modegeschäft gearbeitet haben. Sie haben nur am Wochenende Zeit.",
+				"answer": 4,
+				"explanation": {
+					"en": "The „Kleiderkammer“ sorts donated clothes for families with little money and needs helpers on Saturdays.",
+					"hr": "„Kleiderkammer” razvrstava doniranu odjeću za obitelji s malo novca i treba pomagače subotom."
+				}
+			},
+			{
+				"id": "b1-match-texts-0003-3",
+				"stem": "Sie sind in Rente und haben morgens viel Zeit. Sie möchten, dass Kinder mehr Freude an Geschichten bekommen.",
+				"answer": 2,
+				"explanation": {
+					"en": "The primary school looks for adults who read with a child in the morning, between 8 and 12.",
+					"hr": "Osnovna škola traži odrasle koji ujutro, između 8 i 12 sati, čitaju s djetetom."
+				}
+			},
+			{
+				"id": "b1-match-texts-0003-4",
+				"stem": "Ihre Tochter ist 13 und möchte nachmittags Zeit mit Hunden verbringen. Sie würden sie begleiten.",
+				"answer": 0,
+				"explanation": {
+					"en": "At the animal shelter under-16s may walk the dogs \"in Begleitung der Eltern\", every afternoon from 14 to 18.",
+					"hr": "U skloništu za životinje mlađi od 16 godina smiju šetati pse \"in Begleitung der Eltern\", svako poslijepodne od 14 do 18 sati."
+				}
+			},
+			{
+				"id": "b1-match-texts-0003-5",
+				"stem": "Sie sind Ingenieur und schrauben gern an Maschinen. Unter der Woche haben Sie am späten Nachmittag Zeit.",
+				"answer": 5,
+				"explanation": {
+					"en": "The bike workshop needs people who know about technology, on Wednesdays from 16 to 19. The nature group builds things too, but only on Sundays.",
+					"hr": "Radionici za bicikle trebaju ljudi koji se razumiju u tehniku, srijedom od 16 do 19 sati. Skupina za zaštitu prirode također izrađuje stvari, ali samo nedjeljom."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0004",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Entspannt durch den Alltag\nAtemübungen und Meditation gegen Stress. Kurs am Sonntagvormittag im Gemeindehaus. Bitte bequeme Kleidung und eine Decke mitbringen. Keine Vorkenntnisse nötig, zehn Termine für 90 Euro.",
+			"Rückenfit im Büro\nEin Kurs der Krankenkasse für alle, die bei der Arbeit viel sitzen. Acht Termine, mittwochs 12.15–13 Uhr, direkt im Gewerbepark. Für Versicherte kostenlos, alle anderen zahlen 60 Euro.",
+			"Wassergymnastik für Schwangere\nSanfte Bewegung im warmen Wasser, gut für Rücken und Kreislauf. Dienstag und Freitag, jeweils 18 Uhr, Hallenbad Mitte. Bitte sprechen Sie vorher mit Ihrer Ärztin oder Ihrer Hebamme.",
+			"Endlich rauchfrei!\nIn sechs Wochen zum Nichtraucher: Die Gruppe trifft sich jeden Montag um 19 Uhr im Gesundheitszentrum. Die meisten Krankenkassen erstatten nach dem Kurs 80 Prozent der Kosten von 150 Euro.",
+			"Gesund kochen für Familien\nSchnelle Rezepte mit viel Gemüse, die auch Kindern schmecken. Samstags 10–13 Uhr in der Schulküche, Kinder ab 6 Jahren dürfen mitkochen. 25 Euro pro Familie, Zutaten inklusive.",
+			"Laufgruppe für Anfänger\nVom Spaziergang zum ersten 5-Kilometer-Lauf in zwölf Wochen. Treffpunkt dienstags um 7 Uhr am Eingang zum Stadtpark. Mitmachen ist kostenlos, bitte tragen Sie gute Schuhe.",
+			"Kostenloser Gesundheitscheck\nIn der Apotheke am Markt messen wir Blutdruck, Blutzucker und Cholesterin. Ohne Termin, jeden ersten Donnerstag im Monat von 9 bis 12 Uhr. Die Untersuchung dauert etwa zehn Minuten."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0004-1",
+				"stem": "Sie arbeiten im Büro und haben oft Schmerzen, weil Sie den ganzen Tag am Schreibtisch verbringen. Sie möchten in der Mittagspause etwas dagegen tun.",
+				"answer": 1,
+				"explanation": {
+					"en": "\"Rückenfit im Büro\" is for people who sit a lot and meets at lunchtime, 12.15–13.",
+					"hr": "\"Rückenfit im Büro\" je za ljude koji puno sjede, a održava se u podne, od 12.15 do 13 sati."
+				}
+			},
+			{
+				"id": "b1-match-texts-0004-2",
+				"stem": "Sie erwarten im Sommer ein Baby und möchten nach der Arbeit etwas für Ihren Körper tun.",
+				"answer": 2,
+				"explanation": {
+					"en": "The water gymnastics is for pregnant women (\"Schwangere\") at 18:00, after work. The running group meets at 7 in the morning.",
+					"hr": "Vodena gimnastika je za trudnice (\"Schwangere\") u 18 sati, nakon posla. Grupa za trčanje sastaje se u 7 ujutro."
+				}
+			},
+			{
+				"id": "b1-match-texts-0004-3",
+				"stem": "Ihr Mann möchte endlich keine Zigarette mehr anrühren, aber nicht alles selbst bezahlen.",
+				"answer": 3,
+				"explanation": {
+					"en": "\"Endlich rauchfrei!\" helps people stop smoking, and health insurers pay back 80 percent.",
+					"hr": "\"Endlich rauchfrei!\" pomaže ljudima da prestanu pušiti, a zdravstveno osiguranje vraća 80 posto troškova."
+				}
+			},
+			{
+				"id": "b1-match-texts-0004-4",
+				"stem": "Sie möchten Ihre Werte kontrollieren lassen, ohne vorher anzurufen und ohne etwas zu bezahlen. Vormittags haben Sie frei.",
+				"answer": 6,
+				"explanation": {
+					"en": "The free check at the pharmacy measures blood pressure and blood sugar, \"ohne Termin\", in the morning.",
+					"hr": "Besplatni pregled u ljekarni mjeri krvni tlak i šećer u krvi, \"ohne Termin\", ujutro."
+				}
+			},
+			{
+				"id": "b1-match-texts-0004-5",
+				"stem": "Sie sind oft nervös und möchten lernen, ruhiger zu werden. Von Montag bis Freitag haben Sie keine Zeit.",
+				"answer": 0,
+				"explanation": {
+					"en": "\"Entspannt durch den Alltag\" teaches breathing and meditation against stress on Sunday mornings.",
+					"hr": "„Entspannt durch den Alltag” uči vježbe disanja i meditaciju protiv stresa nedjeljom ujutro."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0005",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Kindertheater: Der Drache Fridolin\nEin lustiges Stück für Kinder von 4 bis 8 Jahren. Sonntag, 11 und 15 Uhr, im Stadttheater auf der kleinen Bühne. Kinder 5 Euro, Erwachsene 8 Euro. Karten gibt es nur an der Tageskasse.",
+			"Jazzabend im Keller 13\nDas Trio Blue Notes spielt bekannte Stücke und eigene Lieder. Donnerstag, 21 Uhr. Der Eintritt ist frei, um eine Spende wird gebeten. Nur für Gäste ab 18 Jahren.",
+			"Open-Air-Kino im Schlossgarten\nJeden Samstag im August zeigen wir Filmklassiker unter freiem Himmel. Beginn bei Sonnenuntergang, etwa 21 Uhr. Decken und Picknickkörbe sind erlaubt. Bei Regen fällt die Vorstellung leider aus.",
+			"Lesung im Literaturhaus\nDie Autorin Selin Aydın liest aus ihrem neuen Roman über eine Familie zwischen Izmir und Hamburg. Anschließend gibt es ein Gespräch mit dem Publikum. Freitag, 20 Uhr, Eintritt 8 Euro.",
+			"Poetry Slam im Jugendhaus\nJunge Leute tragen eigene Texte vor, und das Publikum wählt den Sieger. Wer selbst mitmachen will, meldet sich bis Mittwoch im Büro an. Samstag, 19 Uhr, Eintritt 3 Euro.",
+			"Ausstellung: Fotografien aus Lissabon\nDie Fotografin Marta Kowalczyk zeigt Bilder von Menschen und Straßen in Portugal. Bis 30. Juni im Kunstverein, Dienstag bis Sonntag 11–18 Uhr. Am Eröffnungsabend erzählt sie von ihren Reisen.",
+			"Klassik am Mittag\nStudierende der Musikhochschule spielen Werke von Mozart und Schubert. Jeden Dienstag 12.30–13 Uhr im Rathaussaal. Der Eintritt ist frei. Ideal für eine kurze Pause vom Büro."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0005-1",
+				"stem": "Sie sind 19, haben selbst Gedichte geschrieben und möchten sie gern einmal vor Zuschauern präsentieren.",
+				"answer": 4,
+				"explanation": {
+					"en": "At the poetry slam young people present their own texts, and you can register to take part.",
+					"hr": "Na poetry slamu mladi izvode vlastite tekstove, a možete se prijaviti za sudjelovanje."
+				}
+			},
+			{
+				"id": "b1-match-texts-0005-2",
+				"stem": "Sie möchten am Sonntag mit Ihrer fünfjährigen Nichte etwas Lustiges sehen, das extra für Kinder in ihrem Alter gemacht ist.",
+				"answer": 0,
+				"explanation": {
+					"en": "The children's play is on Sunday for children aged 4 to 8. The open-air cinema is on Saturdays.",
+					"hr": "Dječja predstava je u nedjelju za djecu od 4 do 8 godina. Kino na otvorenom je subotom."
+				}
+			},
+			{
+				"id": "b1-match-texts-0005-3",
+				"stem": "Sie arbeiten in der Innenstadt und möchten in Ihrer Mittagspause Musik hören, ohne dafür zu bezahlen.",
+				"answer": 6,
+				"explanation": {
+					"en": "\"Klassik am Mittag\" is free and takes place at lunchtime. The jazz evening is also free, but at 21:00.",
+					"hr": "\"Klassik am Mittag\" je besplatan i održava se u podne. Jazz večer je također besplatna, ali u 21 sat."
+				}
+			},
+			{
+				"id": "b1-match-texts-0005-4",
+				"stem": "Sie lesen viel und möchten eine Schriftstellerin persönlich erleben und ihr Fragen stellen.",
+				"answer": 3,
+				"explanation": {
+					"en": "At the reading, the author reads from her novel and then talks with the audience. The photographer is not a writer.",
+					"hr": "Na čitanju autorica čita iz svog romana, a zatim razgovara s publikom. Fotografkinja nije spisateljica."
+				}
+			},
+			{
+				"id": "b1-match-texts-0005-5",
+				"stem": "Sie möchten im Sommer mit Freunden draußen einen alten Film sehen und dabei etwas essen.",
+				"answer": 2,
+				"explanation": {
+					"en": "The open-air cinema shows classic films outside in August, and picnics are allowed.",
+					"hr": "Kino na otvorenom u kolovozu prikazuje klasične filmove vani, a piknik je dopušten."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0006",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Last Minute: Kreta\nEine Woche im All-inclusive-Hotel direkt am Meer, Abflug am kommenden Dienstag ab München. Nur noch fünf Plätze frei! 549 Euro pro Person, Kinder unter 12 Jahren zahlen die Hälfte.",
+			"Wandern in den Dolomiten\nGeführte Touren für geübte Wanderer, täglich bis zu acht Stunden unterwegs. Übernachtung in Berghütten im Mehrbettzimmer. Im Juli und August, zehn Tage für 980 Euro.",
+			"Tagesfahrt zur Landesgartenschau\nMit dem Bus nach Freiburg am 14. und 21. Juni. Abfahrt 7 Uhr am Busbahnhof, Rückkehr gegen 21 Uhr. 45 Euro pro Person inklusive Eintritt, Kinder bis 14 Jahre 25 Euro.",
+			"Sprachreise nach Málaga\nZwei Wochen Spanischkurs am Vormittag, nachmittags Ausflüge in die Umgebung. Unterkunft bei einer Gastfamilie. Für Erwachsene jeden Alters. 1.290 Euro inklusive Flug ab Frankfurt.",
+			"Familienurlaub an der Ostsee\nFerienhaus für bis zu sechs Personen, 200 Meter zum Strand, Garten mit Spielplatz. Haustiere sind erlaubt. Eine Woche ab 750 Euro für das ganze Haus. Freie Termine noch in den Herbstferien.",
+			"Radreise an der Donau\nSieben Tage, jeden Tag 40 bis 60 Kilometer. Ihr Gepäck wird von Hotel zu Hotel gebracht. Leihräder und E-Bikes sind vorhanden. Ab 699 Euro, Abfahrt jeden Samstag von Mai bis September.",
+			"Städtereise Wien\nDrei Nächte im Hotel mit Frühstück, Bahnfahrt hin und zurück und eine Stadtführung. Ab 389 Euro pro Person im Doppelzimmer. Termine von März bis Juni, Einzelzimmer gegen Aufpreis."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0006-1",
+				"stem": "Sie möchten sehr bald ans Meer fliegen und sich im Urlaub um nichts kümmern müssen. Sie reisen mit Ihrem achtjährigen Sohn.",
+				"answer": 0,
+				"explanation": {
+					"en": "The last-minute trip to Crete leaves next Tuesday, is all-inclusive by the sea, and children under 12 pay half.",
+					"hr": "Last minute putovanje na Kretu kreće sljedeći utorak, all-inclusive je uz more, a djeca mlađa od 12 godina plaćaju pola."
+				}
+			},
+			{
+				"id": "b1-match-texts-0006-2",
+				"stem": "Sie möchten Ihre Fremdsprachenkenntnisse verbessern und dabei Land und Leute kennenlernen.",
+				"answer": 3,
+				"explanation": {
+					"en": "The language trip to Málaga combines a Spanish course with excursions and a host family.",
+					"hr": "Jezično putovanje u Málagu spaja tečaj španjolskog s izletima i smještajem u obitelji."
+				}
+			},
+			{
+				"id": "b1-match-texts-0006-3",
+				"stem": "Sie möchten im Sommer jeden Tag eine Strecke mit dem Fahrrad zurücklegen, aber Ihre Koffer nicht selbst transportieren.",
+				"answer": 5,
+				"explanation": {
+					"en": "On the Danube cycling tour \"Ihr Gepäck wird von Hotel zu Hotel gebracht\".",
+					"hr": "Na biciklističkom putovanju uz Dunav \"Ihr Gepäck wird von Hotel zu Hotel gebracht\"."
+				}
+			},
+			{
+				"id": "b1-match-texts-0006-4",
+				"stem": "Sie haben einen Hund und zwei Kinder und suchen für den Oktober eine Unterkunft am Wasser.",
+				"answer": 4,
+				"explanation": {
+					"en": "The Baltic holiday house allows pets and still has dates in the autumn holidays.",
+					"hr": "U kući za odmor na Baltiku kućni ljubimci su dopušteni, a još ima slobodnih termina za jesenskih praznika."
+				}
+			},
+			{
+				"id": "b1-match-texts-0006-5",
+				"stem": "Sie möchten im Frühling ein paar Tage eine Hauptstadt besichtigen und dabei nicht fliegen.",
+				"answer": 6,
+				"explanation": {
+					"en": "The Vienna city break includes the train journey and runs from March to June.",
+					"hr": "Putovanje u Beč uključuje vožnju vlakom i nudi se od ožujka do lipnja."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0007",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Elektro Fischer\nNeue Steckdosen, Lampen anschließen, Herd installieren. Notdienst bei Stromausfall. Montag bis Freitag 7–17 Uhr, am Wochenende nur in Notfällen. Wir sind Mitglied der Handwerkskammer.",
+			"Fensterputz Blitzblank\nWir reinigen Fenster, Rahmen und Wintergärten in Wohnungen und Büros. Ab 3 Euro pro Fenster. Termine auch abends und samstags. Kostenvoranschlag per Messenger: Schicken Sie uns einfach ein Foto.",
+			"Haushaltshilfe Klara\nIch helfe älteren Menschen beim Einkaufen, Kochen und Aufräumen, zwei- bis dreimal pro Woche vormittags. Ich habe viele Jahre Erfahrung, eine Abrechnung mit der Pflegekasse ist möglich.",
+			"Gartenservice Grünfink\nRasen mähen, Hecken schneiden, Laub entfernen. Regelmäßige Pflege auch während Ihres Urlaubs. Wir nehmen alle Gartenabfälle mit. Nur im Stadtgebiet und in den Nachbarorten.",
+			"Schlüsseldienst Tag und Nacht\nTür zugefallen? Schlüssel verloren? Wir sind in 30 Minuten bei Ihnen, auch an Sonn- und Feiertagen. Festpreis tagsüber 89 Euro, nachts 129 Euro, ohne versteckte Kosten.",
+			"Malermeister Novak\nWände streichen, Tapeten entfernen, Fassaden renovieren. Wir arbeiten sauber und decken alle Möbel ab. Für Rentnerinnen und Rentner gibt es 10 Prozent Rabatt. Termine meistens innerhalb von zwei Wochen.",
+			"Umzüge Yilmaz & Sohn\nWir transportieren Ihre Möbel sicher, auch Klaviere. Eine kostenlose Besichtigung vor dem Umzug ist selbstverständlich. Auf Wunsch bauen wir Küchen ab und wieder auf. Montag bis Samstag, Tel. 0711 448 210."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0007-1",
+				"stem": "Sie kommen am Sonntagabend nach Hause und können nicht in Ihre Wohnung, weil der Schlüssel drinnen liegt.",
+				"answer": 4,
+				"explanation": {
+					"en": "The locksmith (\"Schlüsseldienst\") comes within 30 minutes, also on Sundays.",
+					"hr": "Bravar (\"Schlüsseldienst\") dolazi za 30 minuta, i nedjeljom."
+				}
+			},
+			{
+				"id": "b1-match-texts-0007-2",
+				"stem": "Sie sind 70 Jahre alt und möchten Ihr Wohnzimmer in einer neuen Farbe haben.",
+				"answer": 5,
+				"explanation": {
+					"en": "The painter paints walls and gives pensioners a 10 percent discount.",
+					"hr": "Ličilac boji zidove i umirovljenicima daje 10 posto popusta."
+				}
+			},
+			{
+				"id": "b1-match-texts-0007-3",
+				"stem": "Sie ziehen in eine andere Stadt und möchten Ihr altes Piano unbedingt mitnehmen.",
+				"answer": 6,
+				"explanation": {
+					"en": "Yilmaz & Sohn move furniture and say \"auch Klaviere\" (a piano is a \"Klavier\").",
+					"hr": "Yilmaz & Sohn sele namještaj i kažu \"auch Klaviere\" (klavir je \"Klavier\")."
+				}
+			},
+			{
+				"id": "b1-match-texts-0007-4",
+				"stem": "Ihre Großmutter schafft die Arbeit in ihrer Wohnung nicht mehr allein und braucht morgens Unterstützung.",
+				"answer": 2,
+				"explanation": {
+					"en": "Klara helps older people with shopping, cooking and tidying up in the mornings.",
+					"hr": "Klara ujutro pomaže starijim osobama u kupovini, kuhanju i pospremanju."
+				}
+			},
+			{
+				"id": "b1-match-texts-0007-5",
+				"stem": "Sie fahren drei Wochen weg und möchten, dass sich in dieser Zeit jemand um die Pflanzen hinter Ihrem Haus kümmert.",
+				"answer": 3,
+				"explanation": {
+					"en": "The garden service offers regular care \"während Ihres Urlaubs\".",
+					"hr": "Vrtna služba nudi redovito održavanje \"während Ihres Urlaubs\"."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0008",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Wohnen für Hilfe\nRentnerin bietet einer Studentin oder einem Studenten ein Zimmer im eigenen Haus. Statt Miete hilft man ihr ungefähr zehn Stunden pro Monat im Garten und beim Einkaufen. Nur Nebenkosten: 80 Euro.",
+			"WG-Zimmer frei\nIn unserer Zweier-WG in Altona wird zum 1. Mai ein Zimmer frei, 12 m², unmöbliert. Wir suchen eine Nichtraucherin oder einen Nichtraucher zwischen 20 und 30 Jahren. Warmmiete 480 Euro.",
+			"Wohnungstausch gesucht\nWir (Paar, über 60) haben eine große 4-Zimmer-Wohnung mit Garten und möchten sie gegen eine kleinere Wohnung im Erdgeschoss tauschen. Die Kinder sind ausgezogen, und die Treppen werden uns zu viel.",
+			"Seniorenwohnung im Erdgeschoss\n2 Zimmer, barrierefrei, Notruf im Bad. Ein Hausmeister wohnt im Haus, im Gemeinschaftsraum gibt es ein Café. Nur für Personen ab 65 Jahren. Miete 790 Euro inklusive Nebenkosten.",
+			"Zwischenmiete Juli bis September\nMein 1-Zimmer-Apartment im Zentrum ist während meines Auslandssemesters frei. Komplett eingerichtet, WLAN inklusive. 650 Euro im Monat. Ideal für Praktikanten oder Saisonkräfte.",
+			"3-Zimmer-Wohnung in Ottensen\n78 m², 2. Stock mit Aufzug, Balkon, neue Einbauküche. Ruhige Lage, Kita und Grundschule ganz in der Nähe. Kaltmiete 1.150 Euro plus Nebenkosten. Haustiere nach Absprache.",
+			"Penthouse mit Dachterrasse\n120 m², moderne Ausstattung, Tiefgarage, Blick über den Hafen. Nur an Personen mit festem Einkommen. 2.400 Euro kalt, drei Monatsmieten Kaution. Besichtigung nur mit Termin."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0008-1",
+				"stem": "Sie studieren, haben sehr wenig Geld und unterstützen gern andere Menschen im Alltag.",
+				"answer": 0,
+				"explanation": {
+					"en": "\"Wohnen für Hilfe\": a student pays no rent and helps the owner about ten hours a month instead.",
+					"hr": "\"Wohnen für Hilfe\": student ne plaća najam, nego umjesto toga pomaže vlasnici oko deset sati mjesečno."
+				}
+			},
+			{
+				"id": "b1-match-texts-0008-2",
+				"stem": "Sie sind 34 Jahre alt, arbeiten nur im Sommer für drei Monate in der Stadt und möchten keine eigenen Möbel mitbringen.",
+				"answer": 4,
+				"explanation": {
+					"en": "The sublet is furnished and free exactly from July to September. The room in the shared flat is unfurnished and only for people aged 20 to 30.",
+					"hr": "Podstanarski stan je namješten i slobodan točno od srpnja do rujna. Soba u zajedničkom stanu nije namještena i samo je za osobe od 20 do 30 godina."
+				}
+			},
+			{
+				"id": "b1-match-texts-0008-3",
+				"stem": "Sie wohnen mit drei Kindern in einer kleinen Wohnung im Erdgeschoss. Es ist viel zu eng, und die Kinder möchten draußen spielen.",
+				"answer": 2,
+				"explanation": {
+					"en": "The older couple want to swap their big flat with a garden for a smaller ground-floor flat, which is exactly what you have.",
+					"hr": "Stariji par želi zamijeniti svoj veliki stan s vrtom za manji stan u prizemlju, a upravo takav vi imate."
+				}
+			},
+			{
+				"id": "b1-match-texts-0008-4",
+				"stem": "Sie sind 72 Jahre alt und sitzen im Rollstuhl. Sie suchen eine kleine Wohnung, in der man leicht Kontakt zu Nachbarn findet.",
+				"answer": 3,
+				"explanation": {
+					"en": "The flat for seniors is \"barrierefrei\" (step-free) and has a common room with a café.",
+					"hr": "Stan za starije je \"barrierefrei\" (bez prepreka) i ima zajedničku prostoriju s kafićem."
+				}
+			},
+			{
+				"id": "b1-match-texts-0008-5",
+				"stem": "Sie suchen mit Ihrem Partner und Ihrer kleinen Tochter eine Wohnung mit genug Platz und einer Betreuung für Kleinkinder in der Nähe. Mehr als 1.500 Euro können Sie nicht bezahlen.",
+				"answer": 5,
+				"explanation": {
+					"en": "The flat in Ottensen has three rooms, a „Kita“ nearby, and the cold rent of 1,150 euros leaves room for the extra costs.",
+					"hr": "Stan u Ottensenu ima tri sobe, „Kita” (vrtić) u blizini, a najam bez režija od 1.150 eura ostavlja prostora za dodatne troškove."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0009",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Ruderverein Neckar 1890\nRudern lernen auf dem Fluss: Anfängerkurs im Mai, viermal am Samstagvormittag. Sie müssen schwimmen können. Danach können Sie Mitglied werden und die Boote des Vereins nutzen.",
+			"Kleingartenverein Sonnenhang\nGarten zu verpachten: 300 m² mit kleinem Haus und Obstbäumen. Die Mitglieder treffen sich regelmäßig zu gemeinsamen Arbeiten und Festen. Pacht und Beitrag zusammen ca. 350 Euro im Jahr.",
+			"Fotoclub Blende 8\nMonatliche Treffen mit Bildbesprechung, gemeinsame Ausflüge und eine Ausstellung pro Jahr. Für Fotografinnen und Fotografen mit Handy oder Kamera. Treffen jeden zweiten Montag im Monat, 19 Uhr.",
+			"Lauftreff des TSV Weststadt\nGemeinsam laufen in drei Gruppen je nach Tempo, dienstags und donnerstags um 18 Uhr am Sportplatz. Gäste können kostenlos mitlaufen, Mitglieder zahlen 5 Euro im Monat.",
+			"Schachclub Springer e. V.\nWir spielen jeden Freitag ab 19 Uhr im Bürgerhaus. Anfänger sind willkommen, erfahrene Mitglieder erklären die Regeln. Die Jugendgruppe ab 10 Jahren trifft sich am Mittwochnachmittag. Jahresbeitrag 40 Euro.",
+			"Shanty-Chor Möwe\nWir singen alte Seemannslieder und suchen neue Stimmen, besonders Bässe und Tenöre. Notenkenntnisse sind nicht nötig. Probe dienstags um 19.30 Uhr in der alten Fischhalle am Hafen. Zweimal im Jahr geben wir ein Konzert.",
+			"Theatergruppe Bühnenreif\nWir spielen jedes Jahr ein neues Stück und suchen Leute für die Bühne, aber auch für Kostüme, Licht und Technik. Proben sonntags 15–18 Uhr im Gemeindezentrum. Neue Gesichter sind herzlich willkommen."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0009-1",
+				"stem": "Ihr Sohn ist elf und interessiert sich für ein Brettspiel, bei dem man viel nachdenken muss.",
+				"answer": 4,
+				"explanation": {
+					"en": "The chess club has a youth group from age 10.",
+					"hr": "Šahovski klub ima omladinsku skupinu od 10 godina."
+				}
+			},
+			{
+				"id": "b1-match-texts-0009-2",
+				"stem": "Sie können gut nähen und möchten bei Aufführungen mithelfen, aber nicht selbst spielen.",
+				"answer": 6,
+				"explanation": {
+					"en": "The theatre group also looks for people for the costumes (\"Kostüme\").",
+					"hr": "Kazališna skupina traži i ljude za kostime (\"Kostüme\")."
+				}
+			},
+			{
+				"id": "b1-match-texts-0009-3",
+				"stem": "Sie wohnen in einer Wohnung ohne Balkon und würden gern eigenes Gemüse anbauen.",
+				"answer": 1,
+				"explanation": {
+					"en": "The allotment club rents out a garden of 300 m².",
+					"hr": "Udruga malih vrtova iznajmljuje vrt od 300 m²."
+				}
+			},
+			{
+				"id": "b1-match-texts-0009-4",
+				"stem": "Sie haben eine tiefe Stimme und möchten mit anderen Lieder über das Meer und die Seefahrt singen. Musik lesen können Sie nicht.",
+				"answer": 5,
+				"explanation": {
+					"en": "The shanty choir sings old sailors' songs, especially wants basses and tenors (low voices) and says „Notenkenntnisse sind nicht nötig“.",
+					"hr": "Shanty zbor pjeva stare mornarske pjesme, posebno traži basove i tenore (duboke glasove) i piše „Notenkenntnisse sind nicht nötig” (ne treba znati note)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0009-5",
+				"stem": "Sie möchten eine Sportart auf dem Wasser lernen. Am Wochenende haben Sie vormittags Zeit.",
+				"answer": 0,
+				"explanation": {
+					"en": "The rowing club offers a beginners' course on the river on Saturday mornings.",
+					"hr": "Veslački klub nudi tečaj za početnike na rijeci subotom ujutro."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0010",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Verkäufer/in in Teilzeit\nDie Bäckerei Kaya sucht Unterstützung im Verkauf, 20 Stunden pro Woche, Frühschicht ab 5.30 Uhr. Erfahrung ist nicht nötig, wir arbeiten Sie ein. Bewerben Sie sich gern persönlich in der Filiale Marktstraße.",
+			"Bürokaufmann/-frau\nIngenieurbüro sucht Mitarbeiter/in für Empfang, Telefon und Terminplanung. Vollzeit, Homeoffice an zwei Tagen pro Woche möglich. Wir erwarten eine abgeschlossene Ausbildung und gute Kenntnisse in Word und Excel.",
+			"Lagerhelfer/in für die Nacht\nOnline-Händler sucht Helferinnen und Helfer für die Nachtschicht, 22–6 Uhr, Montag bis Freitag. Zuschläge für Nachtarbeit. Gute körperliche Fitness nötig, Deutschkenntnisse auf A2-Niveau reichen.",
+			"Pflegefachkraft (m/w/d)\nAmbulanter Pflegedienst sucht eine ausgebildete Fachkraft in Voll- oder Teilzeit. Dienstwagen auch zur privaten Nutzung, flexible Arbeitszeiten, 30 Tage Urlaub. Bei der Anerkennung ausländischer Abschlüsse helfen wir.",
+			"Aushilfe im Kino\nFür Kasse und Snackbar suchen wir Studierende auf Minijob-Basis, vor allem abends und am Wochenende. Alle Mitarbeitenden haben freien Eintritt zu allen Vorstellungen. Mindestalter 18 Jahre.",
+			"Busfahrer/in gesucht\nDie Stadtwerke suchen Fahrerinnen und Fahrer für den Linienverkehr. Führerschein Klasse D erforderlich, Schichtdienst auch am Wochenende. Wir zahlen nach Tarif und bieten ein kostenloses Jobticket.",
+			"Koch/Köchin für Kantine\nBetriebskantine sucht einen Koch oder eine Köchin mit Ausbildung. Arbeitszeit Montag bis Freitag 6–14.30 Uhr, keine Abende, keine Wochenenden. Unbefristeter Vertrag und Essen im Haus kostenlos."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0010-1",
+				"stem": "Sie haben in Ihrem Heimatland als Krankenschwester gearbeitet und möchten in Deutschland wieder in Ihrem Beruf tätig sein.",
+				"answer": 3,
+				"explanation": {
+					"en": "The nursing service looks for a trained nurse and helps with the recognition of foreign qualifications.",
+					"hr": "Služba za njegu traži medicinsku sestru i pomaže pri priznavanju stranih diploma."
+				}
+			},
+			{
+				"id": "b1-match-texts-0010-2",
+				"stem": "Sie haben eine kaufmännische Ausbildung und möchten manchmal von zu Hause aus arbeiten.",
+				"answer": 1,
+				"explanation": {
+					"en": "The office job asks for a completed training and allows \"Homeoffice an zwei Tagen pro Woche\".",
+					"hr": "Uredski posao traži završeno obrazovanje i dopušta \"Homeoffice an zwei Tagen pro Woche\"."
+				}
+			},
+			{
+				"id": "b1-match-texts-0010-3",
+				"stem": "Sie haben in einem Restaurant gelernt, Speisen zuzubereiten. Jetzt haben Sie Kinder und möchten jeden Nachmittag frei haben.",
+				"answer": 6,
+				"explanation": {
+					"en": "The canteen needs a trained cook and work ends at 14:30, with no evenings or weekends.",
+					"hr": "Menza treba školovanog kuhara, a posao završava u 14.30, bez večeri i vikenda."
+				}
+			},
+			{
+				"id": "b1-match-texts-0010-4",
+				"stem": "Sie studieren und suchen einen Nebenjob für die Abendstunden. Sie sehen sehr gern Filme.",
+				"answer": 4,
+				"explanation": {
+					"en": "The cinema looks for students for evening work, and staff get free entry.",
+					"hr": "Kino traži studente za večernji rad, a zaposleni imaju besplatan ulaz."
+				}
+			},
+			{
+				"id": "b1-match-texts-0010-5",
+				"stem": "Sie studieren nicht, sprechen noch nicht sehr gut Deutsch und sind sportlich. Tagsüber können Sie nicht arbeiten, weil Sie dann Ihre Kinder betreuen.",
+				"answer": 2,
+				"explanation": {
+					"en": "The warehouse job is at night (22–6), needs fitness, and German at A2 is enough. The cinema job is only for students, and the bakery shift starts early in the morning.",
+					"hr": "Posao u skladištu je noću (22–6), traži kondiciju, a dovoljan je njemački na razini A2. Posao u kinu je samo za studente, a smjena u pekari počinje rano ujutro."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0011",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Verbraucherzentrale\nWir helfen bei Problemen mit Verträgen für Handy, Strom oder Internet und bei Ärger mit Online-Einkäufen. Eine Beratung am Telefon kostet 15 Euro, ein Termin vor Ort 30 Euro.",
+			"Berufsberatung für Erwachsene\nSie möchten den Job wechseln oder nach einer Familienpause zurück in den Beruf? Wir finden gemeinsam heraus, welche Weiterbildung zu Ihnen passt. Kostenlos, Termin nach Vereinbarung.",
+			"Energieberatung der Stadtwerke\nUnsere Fachleute kommen zu Ihnen nach Hause und zeigen Ihnen, wo Sie Heizkosten sparen können. Für Hausbesitzer und Mieter. Der Besuch kostet 40 Euro, die Sie bei einem neuen Vertrag zurückbekommen.",
+			"Mieterverein Südstadt\nÄrger mit der Nebenkostenabrechnung oder mit dem Vermieter? Unsere Juristen beraten Mitglieder persönlich. Mitgliedsbeitrag 7 Euro im Monat. Sprechstunde Montag und Mittwoch 16–19 Uhr.",
+			"Studienberatung der Universität\nWelches Fach passt zu mir? Wie bewerbe ich mich? Informationen für Schülerinnen und Schüler der Oberstufe. Jeden Donnerstag 14–16 Uhr im Raum A 104, ohne Anmeldung.",
+			"Migrationsberatung\nHilfe bei Formularen, Anträgen und Briefen von Behörden. Beratung auf Deutsch, Arabisch, Türkisch und Englisch. Offene Sprechstunde dienstags 9–12 Uhr, eine Anmeldung ist nicht nötig.",
+			"Erziehungsberatung\nIhr Kind hat Probleme in der Schule, oder es gibt zu Hause oft Streit? Unsere Psychologinnen beraten Eltern und Jugendliche vertraulich und kostenlos. Termine auch am Abend."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0011-1",
+				"stem": "Der Besitzer Ihrer Wohnung möchte für das letzte Jahr 600 Euro zusätzlich für Heizung und Wasser. Sie glauben, dass das nicht stimmt.",
+				"answer": 3,
+				"explanation": {
+					"en": "The tenants' association helps with disputes about the service-charge bill (\"Nebenkostenabrechnung\"). The energy advice only shows how to save.",
+					"hr": "Udruga stanara pomaže kod sporova oko obračuna režija (\"Nebenkostenabrechnung\"). Energetsko savjetovanje samo pokazuje kako uštedjeti."
+				}
+			},
+			{
+				"id": "b1-match-texts-0011-2",
+				"stem": "Sie haben im Internet Schuhe bestellt und bezahlt, aber sie sind nie angekommen. Der Shop antwortet nicht.",
+				"answer": 0,
+				"explanation": {
+					"en": "The consumer advice centre helps with problems with online purchases.",
+					"hr": "Savjetovalište za potrošače pomaže kod problema s kupnjom preko interneta."
+				}
+			},
+			{
+				"id": "b1-match-texts-0011-3",
+				"stem": "Sie waren fünf Jahre mit Ihren Kindern zu Hause und möchten jetzt wieder arbeiten, wissen aber nicht genau, in welchem Bereich.",
+				"answer": 1,
+				"explanation": {
+					"en": "The career advice is for people coming back \"nach einer Familienpause\".",
+					"hr": "Profesionalno savjetovanje je za ljude koji se vraćaju na posao \"nach einer Familienpause\"."
+				}
+			},
+			{
+				"id": "b1-match-texts-0011-4",
+				"stem": "Sie kommen aus Syrien und haben ein Schreiben vom Ausländeramt bekommen, das Sie nicht verstehen. Einen Termin möchten Sie nicht vereinbaren.",
+				"answer": 5,
+				"explanation": {
+					"en": "The migration advice helps with letters from authorities, also in Arabic, and needs no appointment.",
+					"hr": "Savjetovalište za migrante pomaže s dopisima nadležnih ureda, i na arapskom, a termin nije potreban."
+				}
+			},
+			{
+				"id": "b1-match-texts-0011-5",
+				"stem": "Sie und Ihr 15-jähriger Sohn verstehen sich schon lange nicht mehr gut. Sie suchen Hilfe, die nichts kostet.",
+				"answer": 6,
+				"explanation": {
+					"en": "The family counselling advises parents and teenagers for free. The university advice is only about studying.",
+					"hr": "Obiteljsko savjetovalište besplatno savjetuje roditelje i mlade. Savjetovanje na sveučilištu odnosi se samo na studij."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0012",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Saatgutbörse in der Bibliothek\nTauschen Sie Samen von Tomaten, Kräutern und Blumen aus dem eigenen Garten. Mit Vortrag: Wie gewinne ich Samen selbst? Sonntag, 3. März, 11–15 Uhr, Eintritt frei.",
+			"Foodsharing-Kühlschrank\nIm Hof der Bäckerei steht ein Kühlschrank, in den jeder übrige Lebensmittel legen oder aus dem sich jeder etwas nehmen darf. Bitte kein Fleisch und nichts, was schon abgelaufen ist. Rund um die Uhr geöffnet.",
+			"Nähtreff im Familienzentrum\nKnopf ab, Hose zu lang, Reißverschluss kaputt? Bei uns lernen Sie, Ihre Kleidung selbst zu reparieren. Nähmaschinen sind da. Jeden Dienstag 18–20 Uhr, 3 Euro pro Abend.",
+			"Unverpackt-Laden Füllgut\nNudeln, Reis, Öl und Putzmittel ohne Verpackung: Bringen Sie eigene Gläser und Dosen mit. Neu: Lieferung nach Hause mit dem Lastenrad. Montag bis Freitag 10–19 Uhr, Samstag 9–14 Uhr.",
+			"Kleidertauschparty\nBringen Sie bis zu zehn gut erhaltene Kleidungsstücke mit und nehmen Sie andere mit nach Hause. Nur Damen- und Herrenkleidung, keine Kindersachen. Freitag, 18 Uhr, im Café Fadenlauf.",
+			"Hofflohmarkt in der Weststadt\nAm Sonntag, 8–13 Uhr, verkaufen Familien in ihren Höfen Kinderkleidung, Spielzeug und Bücher, die nicht mehr gebraucht werden. Die Teilnahme ist kostenlos, bitte melden Sie sich beim Stadtteilbüro an.",
+			"Handy-Sammelaktion\nAlte Smartphones enthalten wertvolle Rohstoffe. Werfen Sie Ihr Gerät in die Sammelbox im Rathaus. Die Geräte werden recycelt, und der Erlös geht an Umweltprojekte in der Region."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0012-1",
+				"stem": "Ihre Kinder sind aus vielen Sachen herausgewachsen, und Sie möchten damit etwas Geld verdienen.",
+				"answer": 5,
+				"explanation": {
+					"en": "At the courtyard flea market families sell children's clothes and toys. The clothes swap takes no children's things and pays nothing.",
+					"hr": "Na buvljaku u dvorištima obitelji prodaju dječju odjeću i igračke. Na razmjeni odjeće nema dječjih stvari i ništa se ne zarađuje."
+				}
+			},
+			{
+				"id": "b1-match-texts-0012-2",
+				"stem": "Der Reißverschluss Ihrer Jacke ist kaputt. Sie möchten sie nicht wegwerfen, sondern mit Anleitung selbst wieder in Ordnung bringen.",
+				"answer": 2,
+				"explanation": {
+					"en": "At the sewing meet-up you learn to repair your own clothes, for example a broken zip.",
+					"hr": "Na susretu za šivanje naučite sami popravljati svoju odjeću, na primjer pokvareni patentni zatvarač."
+				}
+			},
+			{
+				"id": "b1-match-texts-0012-3",
+				"stem": "Sie haben im Garten mehr Zucchini geerntet, als Sie essen können, und möchten sie verschenken.",
+				"answer": 1,
+				"explanation": {
+					"en": "Anyone can put leftover food into the foodsharing fridge. The seed swap is only for seeds.",
+					"hr": "Svatko može staviti višak hrane u hladnjak za dijeljenje hrane. Razmjena sjemena je samo za sjeme."
+				}
+			},
+			{
+				"id": "b1-match-texts-0012-4",
+				"stem": "Sie möchten beim Einkaufen weniger Plastikmüll produzieren. Weil Sie kein Auto haben, sollen die Waren zu Ihnen gebracht werden.",
+				"answer": 3,
+				"explanation": {
+					"en": "The zero-waste shop sells without packaging and now delivers by cargo bike.",
+					"hr": "Trgovina bez ambalaže prodaje bez pakiranja i sada dostavlja teretnim biciklom."
+				}
+			},
+			{
+				"id": "b1-match-texts-0012-5",
+				"stem": "Sie haben ein Kleid, das Ihnen nicht mehr gefällt, und hätten gern etwas Neues zum Anziehen, ohne Geld auszugeben.",
+				"answer": 4,
+				"explanation": {
+					"en": "At the clothes swap party you bring clothes and take others home for free.",
+					"hr": "Na zabavi za razmjenu odjeće donesete odjeću i besplatno ponesete drugu."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0013",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Umzugstransporter mieten\nTransporter mit 12 m³ Ladefläche, fahrbar mit normalem Pkw-Führerschein. Pro Tag 79 Euro, 200 Kilometer inklusive. Umzugskartons und Decken können Sie dazu ausleihen.",
+			"Jobticket für Bahnpendler\nSie fahren regelmäßig mit dem Regionalzug zur Arbeit? Wenn Ihr Arbeitgeber mitmacht, zahlt er die Hälfte Ihrer Monatskarte. Den Antrag bekommen Sie in Ihrer Personalabteilung oder im Reisezentrum am Bahnhof.",
+			"Fahrradschule für Erwachsene\nSie haben als Kind nie Rad fahren gelernt? In kleinen Gruppen üben wir auf einem sicheren Platz, bis Sie sich in den Straßenverkehr trauen. Sechs Termine, sonntags 10 Uhr, 60 Euro.",
+			"Lastenrad-Verleih Packesel\nTransportieren Sie Einkäufe, Getränkekisten oder Kinder mit unseren Lastenrädern. Die Ausleihe ist für bis zu drei Tage kostenlos, Reservierung online. Abholung im Nachbarschaftszentrum.",
+			"E-Roller zum Ausleihen\nPer App entsperren und losfahren, ab 18 Jahren, kein Führerschein nötig. 1 Euro Startgebühr, dann 0,20 Euro pro Minute. Die Roller dürfen nur innerhalb des Stadtrings gefahren und abgestellt werden.",
+			"Monatskarte für Bus und Bahn\nUnbegrenzt fahren in allen Bussen und Straßenbahnen der Stadt. 49 Euro im Monat, im Jahresabo günstiger. Für Schüler und Azubis nur 30 Euro. Erhältlich im Kundenzentrum am Hauptbahnhof.",
+			"Carsharing StadtAuto\nÜber 200 Autos in der ganzen Stadt, rund um die Uhr per App buchbar. Keine Grundgebühr, Sie zahlen nur 0,35 Euro pro Minute. Benzin und Versicherung sind im Preis enthalten. Führerschein seit mindestens einem Jahr."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0013-1",
+				"stem": "Sie möchten am Wochenende viele schwere Sachen vom Supermarkt nach Hause bringen, ohne Auto und ohne etwas zu bezahlen.",
+				"answer": 3,
+				"explanation": {
+					"en": "The cargo bikes carry shopping and can be borrowed for free for up to three days.",
+					"hr": "Teretni bicikli prevoze kupljene stvari i mogu se besplatno posuditi do tri dana."
+				}
+			},
+			{
+				"id": "b1-match-texts-0013-2",
+				"stem": "Sie ziehen in eine neue Wohnung und möchten Ihre Möbel selbst dorthin bringen.",
+				"answer": 0,
+				"explanation": {
+					"en": "The van (\"Transporter\") can be driven with a normal car licence and comes with boxes for moving.",
+					"hr": "Kombi (\"Transporter\") se može voziti s običnom vozačkom dozvolom, a uz njega se mogu posuditi i kutije za selidbu."
+				}
+			},
+			{
+				"id": "b1-match-texts-0013-3",
+				"stem": "Sie sind 45 Jahre alt und haben Angst, sich auf ein Rad zu setzen, weil Sie es nie geübt haben.",
+				"answer": 2,
+				"explanation": {
+					"en": "The cycling school is for adults who never learned to ride as children.",
+					"hr": "Škola vožnje bicikla je za odrasle koji kao djeca nikada nisu naučili voziti."
+				}
+			},
+			{
+				"id": "b1-match-texts-0013-4",
+				"stem": "Sie fahren jeden Tag mit dem Zug in die Nachbarstadt zur Arbeit, und Ihre Firma möchte sich an den Kosten beteiligen.",
+				"answer": 1,
+				"explanation": {
+					"en": "With the „Jobticket“ the employer pays half of the monthly ticket for the regional train. The city pass is only for buses and trams in the city.",
+					"hr": "Uz „Jobticket” poslodavac plaća pola mjesečne karte za regionalni vlak. Gradska mjesečna karta vrijedi samo za autobuse i tramvaje u gradu."
+				}
+			},
+			{
+				"id": "b1-match-texts-0013-5",
+				"stem": "Sie brauchen manchmal spontan, auch spätabends, ein Auto für kurze Fahrten und möchten keine feste monatliche Gebühr bezahlen.",
+				"answer": 6,
+				"explanation": {
+					"en": "StadtAuto can be booked around the clock and has no basic fee (\"keine Grundgebühr\"). The van is rented by the day.",
+					"hr": "StadtAuto se može rezervirati u bilo koje doba i nema osnovne naknade (\"keine Grundgebühr\"). Kombi se iznajmljuje po danu."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0014",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Reiterferien auf dem Hof Wiesengrund\nEine Woche mit Übernachtung im Haus auf dem Hof: Ponys pflegen, reiten, abends am Lagerfeuer sitzen. Für Kinder ab 8 Jahren, auch ohne Erfahrung. 420 Euro inklusive Vollpension.",
+			"Fußballcamp in den Osterferien\nFür Mädchen und Jungen von 7 bis 13 Jahren, Montag bis Freitag 9–16 Uhr. Training mit Trainern aus der Regionalliga, Mittagessen und Trikot inklusive. Die ganze Woche kostet 149 Euro.",
+			"Kunstwerkstatt im Museum\nMalen, drucken und mit Ton arbeiten wie echte Künstler. Für Kinder von 5 bis 9 Jahren, in den Sommerferien jeden Dienstag und Donnerstag 10–12 Uhr. Pro Vormittag 6 Euro, ohne Anmeldung.",
+			"Sprachcamp Englisch\nZwei Wochen in den Sommerferien mit Lehrerinnen und Lehrern aus Großbritannien und Irland. Für Jugendliche von 13 bis 17 Jahren, Unterbringung im Mehrbettzimmer. 890 Euro, Geschwister erhalten 10 Prozent Rabatt.",
+			"Zirkuswoche im Jugendzentrum\nJonglieren, Akrobatik und Zaubern lernen. Am Freitag gibt es eine Vorstellung für Eltern und Freunde. Für Kinder von 6 bis 10 Jahren, täglich 10–15 Uhr in den Sommerferien. 80 Euro.",
+			"Waldtage für Kinder\nMit Förstern den Wald entdecken, Hütten bauen und Tierspuren suchen. Für Kinder von 6 bis 11 Jahren in den Pfingstferien, jeweils 8–13 Uhr. Kostenlos für Kinder aus der Stadt, Anmeldung nötig.",
+			"Programmieren für Jugendliche\nIn den Herbstferien bauen Jugendliche von 12 bis 16 Jahren eigene kleine Computerspiele. Laptops sind vorhanden. Drei Tage, jeweils 9–14 Uhr, 60 Euro. Vorkenntnisse sind nicht nötig."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0014-1",
+				"stem": "Ihre Tochter ist zehn und liebt Pferde. Sie darf in den Ferien gern auch einmal ein paar Nächte woanders schlafen.",
+				"answer": 0,
+				"explanation": {
+					"en": "The riding holiday includes ponies and staying overnight on the farm, from age 8.",
+					"hr": "Jahački praznici uključuju ponije i noćenje na imanju, od 8 godina."
+				}
+			},
+			{
+				"id": "b1-match-texts-0014-2",
+				"stem": "Ihr Sohn ist 14 und möchte in den Ferien lernen, wie man eigene Videospiele entwickelt.",
+				"answer": 6,
+				"explanation": {
+					"en": "In the programming course young people aged 12 to 16 build their own computer games.",
+					"hr": "Na tečaju programiranja mladi od 12 do 16 godina izrađuju vlastite računalne igre."
+				}
+			},
+			{
+				"id": "b1-match-texts-0014-3",
+				"stem": "Ihre Zwillinge sind sieben und möchten im Sommer Kunststücke lernen und sie dann vor Publikum zeigen.",
+				"answer": 4,
+				"explanation": {
+					"en": "In the circus week children aged 6 to 10 learn tricks and give a show on Friday.",
+					"hr": "U cirkuskom tjednu djeca od 6 do 10 godina uče trikove i u petak izvode predstavu."
+				}
+			},
+			{
+				"id": "b1-match-texts-0014-4",
+				"stem": "Ihr Sohn ist sechs Jahre alt und malt gern. Sie wissen noch nicht, an welchen Tagen Sie Zeit haben, deshalb möchten Sie ihn nicht vorher anmelden.",
+				"answer": 2,
+				"explanation": {
+					"en": "The art workshop is for ages 5 to 9 and needs no registration (\"ohne Anmeldung\"). The forest days need one.",
+					"hr": "Likovna radionica je za djecu od 5 do 9 godina i ne treba prijavu (\"ohne Anmeldung\"). Za dane u šumi treba se prijaviti."
+				}
+			},
+			{
+				"id": "b1-match-texts-0014-5",
+				"stem": "Ihre zwölfjährige Tochter möchte im Frühling eine Ferienwoche lang ganztags mit anderen Kindern Sport machen.",
+				"answer": 1,
+				"explanation": {
+					"en": "The football camp is in the Easter holidays (spring), all day from 9 to 16, for ages 7 to 13.",
+					"hr": "Nogometni kamp je za uskrsnih praznika (u proljeće), cijeli dan od 9 do 16 sati, za djecu od 7 do 13 godina."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0015",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Webseiten für Selbstständige\nSie haben einen kleinen Betrieb und noch keine Homepage? Wir gestalten Ihre Seite in zwei Wochen, mit Fotos und Texten. Ab 490 Euro, die Pflege danach kostet 15 Euro im Monat.",
+			"PC-Notdienst Bayram\nIhr Computer startet nicht mehr oder hat einen Virus? Wir kommen zu Ihnen nach Hause, auch abends. Anfahrt 20 Euro, jede Stunde Arbeit 45 Euro. Datenrettung auf Anfrage.",
+			"Gaming-Treff im Jugendhaus\nJeden Freitag von 17 bis 21 Uhr gibt es Konsolen, Turniere und Snacks für Jugendliche von 12 bis 18 Jahren. Der Eintritt ist frei, eigene Spiele dürfen mitgebracht werden.",
+			"Smartphone-Kurs für Senioren\nDie Kursleiterin Gisela Brand (72) zeigt Menschen ab 65, wie man Fotos verschickt, Videoanrufe macht und Apps installiert. Vier Mittwochnachmittage an der Volkshochschule, 25 Euro. Bitte bringen Sie Ihr eigenes Gerät mit.",
+			"Handy-Reparatur Express\nDisplay gebrochen? Akku schwach? Die Reparatur dauert oft nur 30 Minuten, Sie können im Laden warten. Gebrauchte Smartphones mit einem Jahr Garantie. Montag bis Samstag 10–19 Uhr, Bahnhofstraße 12.",
+			"Kurs: Sicher im Internet\nWie erkenne ich gefälschte E-Mails? Wie wähle ich gute Passwörter? Zwei Abende an der Volkshochschule, Dienstag und Donnerstag 18–20 Uhr, Kursgebühr 35 Euro.",
+			"Online-Banking verstehen\nDie Sparkasse zeigt ihren Kundinnen und Kunden in kleinen Gruppen, wie sie Überweisungen am Computer machen und ihr Konto prüfen. Für Kunden kostenlos. Termine nur am Vormittag."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0015-1",
+				"stem": "Ihr Großvater hat zum Geburtstag ein Telefon mit Touchscreen bekommen und möchte seine Enkel beim Telefonieren auch sehen.",
+				"answer": 3,
+				"explanation": {
+					"en": "The smartphone course for seniors teaches, among other things, how to make video calls („Videoanrufe“).",
+					"hr": "Tečaj pametnih telefona za starije uči, među ostalim, kako obavljati videopozive („Videoanrufe”)."
+				}
+			},
+			{
+				"id": "b1-match-texts-0015-2",
+				"stem": "Ihr Laptop geht nach der Arbeit plötzlich nicht mehr an, und Sie können nicht in ein Geschäft fahren.",
+				"answer": 1,
+				"explanation": {
+					"en": "The PC emergency service comes to your home, also in the evening.",
+					"hr": "Hitna služba za računala dolazi vam kući, i navečer."
+				}
+			},
+			{
+				"id": "b1-match-texts-0015-3",
+				"stem": "Sie haben eine seltsame Nachricht bekommen, angeblich von Ihrer Bank, und möchten solche Tricks in Zukunft erkennen.",
+				"answer": 5,
+				"explanation": {
+					"en": "\"Sicher im Internet\" teaches how to recognise fake e-mails. The bank course is only about using online banking.",
+					"hr": "\"Sicher im Internet\" uči kako prepoznati lažne e-poruke. Tečaj banke bavi se samo korištenjem internetskog bankarstva."
+				}
+			},
+			{
+				"id": "b1-match-texts-0015-4",
+				"stem": "Sie haben gerade einen Friseursalon eröffnet und möchten, dass neue Kunden Sie im Netz finden.",
+				"answer": 0,
+				"explanation": {
+					"en": "The web design service makes websites for small businesses without a homepage.",
+					"hr": "Usluga izrade web stranica radi stranice za male tvrtke koje još nemaju svoju stranicu."
+				}
+			},
+			{
+				"id": "b1-match-texts-0015-5",
+				"stem": "Das Glas Ihres Telefons ist zerbrochen, und Sie brauchen das Gerät noch heute zurück.",
+				"answer": 4,
+				"explanation": {
+					"en": "The express repair fixes broken displays, often in 30 minutes.",
+					"hr": "Brzi servis popravlja razbijene zaslone, često za 30 minuta."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-match-texts-0016",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Torten nach Wunsch\nDie Konditorei Sommer backt Geburtstags- und Hochzeitstorten in jeder Form, auch mit einem Foto darauf. Glutenfreie Rezepte sind möglich. Bitte bestellen Sie mindestens zehn Tage vorher.",
+			"Grillhütte am Waldsee\nÜberdachte Hütte mit großem Grill, Bänken und Toiletten, Platz für 50 Personen. Nur tagsüber bis 22 Uhr. Buchung beim Forstamt, 80 Euro pro Tag. Holzkohle bitte selbst mitbringen.",
+			"Partyraum im Keller\n60 m² mit Musikanlage, Kühlschrank und Tischen für 40 Personen. Musik ist bis 1 Uhr erlaubt, weil keine Nachbarn im Haus wohnen. Freitag bis Sonntag, 150 Euro pro Abend plus Reinigung.",
+			"Catering Bella Tavola\nItalienische Buffets für Feiern ab 20 Personen: Antipasti, warme Pasta, Desserts. Auf Wunsch vegetarisch oder vegan. Wir bringen Geschirr mit und holen es am nächsten Tag ab. Bitte mindestens eine Woche vorher bestellen.",
+			"Hüpfburg zu vermieten\nGroße Hüpfburg für Kindergeburtstage und Gartenfeste, Aufbau in 15 Minuten, Gebläse inklusive. 70 Euro am Tag. Abholung mit eigenem Auto ist möglich, Lieferung kostet 30 Euro extra.",
+			"DJ Marek\nMusik für Hochzeiten, Geburtstage und Firmenfeiern: Hits von den 70ern bis heute, auf Wunsch auch Lieder aus Osteuropa. Licht und Technik bringe ich mit. Preis nach Absprache, Anruf genügt.",
+			"Fotobox für Ihr Fest\nIhre Gäste machen selbst lustige Fotos mit Hüten und Brillen, die Bilder werden sofort gedruckt. Drei Stunden kosten 199 Euro, jede weitere Stunde 40 Euro. Alle Fotos finden Sie danach online."
+		],
+		"questions": [
+			{
+				"id": "b1-match-texts-0016-1",
+				"stem": "Sie feiern mit vielen Freunden Ihren 30. Geburtstag und möchten bis spät in die Nacht tanzen. Sie suchen noch einen Ort dafür.",
+				"answer": 2,
+				"explanation": {
+					"en": "The party room allows music until 1 a.m. The forest hut closes at 22:00.",
+					"hr": "Prostorija za zabave dopušta glazbu do 1 sat ujutro. Koliba u šumi zatvara se u 22 sata."
+				}
+			},
+			{
+				"id": "b1-match-texts-0016-2",
+				"stem": "Ihre Eltern feiern ein großes Fest und wünschen sich Musik zum Tanzen, auch Lieder aus ihrer Heimat Polen.",
+				"answer": 5,
+				"explanation": {
+					"en": "DJ Marek plays at parties and also \"Lieder aus Osteuropa\", which includes Poland.",
+					"hr": "DJ Marek svira na proslavama, a i \"Lieder aus Osteuropa\", što uključuje Poljsku."
+				}
+			},
+			{
+				"id": "b1-match-texts-0016-3",
+				"stem": "Sie möchten mit Ihren Kollegen draußen in der Natur Würstchen braten.",
+				"answer": 1,
+				"explanation": {
+					"en": "The forest hut at the lake has a big barbecue (\"Grill\").",
+					"hr": "Koliba uz jezero u šumi ima veliki roštilj (\"Grill\")."
+				}
+			},
+			{
+				"id": "b1-match-texts-0016-4",
+				"stem": "Ihre Gäste essen kein Fleisch, und Sie möchten für 30 Personen ein warmes Essen liefern lassen.",
+				"answer": 3,
+				"explanation": {
+					"en": "Bella Tavola delivers buffets from 20 people, also vegetarian, with warm pasta.",
+					"hr": "Bella Tavola dostavlja švedske stolove za najmanje 20 osoba, i vegetarijanske, s toplom tjesteninom."
+				}
+			},
+			{
+				"id": "b1-match-texts-0016-5",
+				"stem": "Ihre Tochter wird fünf und feiert im Garten. Die Kinder sollen sich dabei viel bewegen können.",
+				"answer": 4,
+				"explanation": {
+					"en": "The bouncy castle (\"Hüpfburg\") is for children's birthdays and garden parties.",
+					"hr": "Dvorac na napuhavanje (\"Hüpfburg\") je za dječje rođendane i vrtne zabave."
+				}
+			}
+		]
+	}
+]
