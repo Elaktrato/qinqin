@@ -8,6 +8,7 @@ describe('initialUploadLanguage', () => {
 		expect(initialUploadLanguage('de')).toBe('de');
 		expect(initialUploadLanguage('de-AT')).toBe('de');
 		expect(initialUploadLanguage('en-GB')).toBe('en');
+		expect(initialUploadLanguage('it')).toBe('it');
 	});
 
 	it('otherwise detects from the file', () => {

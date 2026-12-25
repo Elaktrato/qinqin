@@ -5,13 +5,24 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Graded readers: questions about each chapter (contract 308)
+## Graded readers: questions about each chapter (contract 310)
 
 - **`graded/README.md`**: a short text or a story chapter may carry `questions`: none or 2–5 multiple-choice
   questions `{question, meaning, options: [{text, meaning}], answer}` in the text's language and script with short
   English meanings, graded on the device. **`graded/format.json`**: cases for valid questions and every refusal.
   **`graded/catalogue.json`**: each entry gains **`questions`**, a list per chapter (empty where a chapter has none).
   The Reader shows them under the chapter and offers **Listen first** (the chapter read aloud with its text hidden).
+
+## Italian, and elided words in a lookup (contract 308)
+
+- **`languages/profiles.json`**: an **`it`** profile (Standard Italian: Latin script, read word by word, folding
+  `diacritics`, gender from the grammar attr, IPA, no compounds) and a new member **`elision`** on every profile, true
+  for Italian: the language writes a word cut short before a vowel with an apostrophe joined to the next word (l'uomo,
+  dell'acqua, c'è) or ends a word with one (po'). Resolve cases `it`, `it-CH`, `IT_it`.
+- **`lemma/README.md`** "Elided words": in such a language an apostrophe (`'` or `’`) after a letter belongs to the
+  word a lookup sends (the web's `lookupWindow`, the server's `WordSpan`), and a word no entry matches whole is read as
+  its pieces up to each apostrophe, the apostrophe kept with the piece before it as the dictionary writes it (`l'` +
+  `uomo`); segmentation gives each piece as a token. Elsewhere an apostrophe still ends a word.
 
 ## Starter decks skip English words of North America (contract 307)
 
