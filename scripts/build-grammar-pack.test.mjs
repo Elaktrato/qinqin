@@ -900,3 +900,12 @@ test('checkEnIpa takes the British IPA of the English dictionary', () => {
 	assert.match(checkEnIpa('/kɑɚ/'), /"ɚ" is not a symbol/);
 	assert.match(checkEnIpa('/cat/'), /"c" is not a symbol/);
 });
+
+test('the en-hr pack refuses other key words or another number of examples than en-grammar-de', async () => {
+	const words = new Map([...twinOf()].map(([id, l]) => [id, { ...l, words: ['London'] }]));
+	assert.match((await ruBuild(enFragment(), PACKS['en-hr'], { twinLessons: words })).error, /l1\.words: differs from en-grammar-de/);
+	const fewer = new Map([...twinOf()].map(([id, l]) => [id, { ...l, examples: l.examples.slice(1) }]));
+	assert.match((await ruBuild(enFragment(), PACKS['en-hr'], { twinLessons: fewer })).error, /l1: 4 examples, en-grammar-de has 3/);
+	const bare = new Map([['l1', { id: 'l1' }]]);
+	assert.match((await ruBuild(enFragment(), PACKS['en-hr'], { twinLessons: bare })).error, /are needed with their examples/);
+});
