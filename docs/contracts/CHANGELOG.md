@@ -5,6 +5,14 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Similar-words drill (contract 307)
+
+- **`drills/drills.json`** `registry` gains **`similar-words`** (Go `drills.IDs`, web `DRILL_IDS`): a sentence with a
+  gap and two to four words of a similar meaning (知道 · 认识, wissen · kennen); only one fits. Its item is a group id
+  of the language's similar-word data (`zhidao-renshi`), its mode `choose`, with `asked` and `given` (`drills/README.md`,
+  "Similar words"). **`events/activity.json`** gains the rule `drill.similar-words` (feature `practice`);
+  **`notebook/notebook.json`** puts it in the `words` group.
+
 ## English entries: the US variety and the American IPA (contract 306)
 
 - **`inflection/README.md`**: the entry attr `variety` gains `US` (en-words: a word or spelling of North America only;

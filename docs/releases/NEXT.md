@@ -15,6 +15,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **Similar words.** Words with a similar meaning that are easy to mix up, side by side: 知道 · 认识, 知る · 分かる,
+  wissen · kennen, ser · estar, say · tell and about a hundred more pairs in Chinese, Japanese, German (explained in
+  Croatian too), Spanish, Portuguese, Russian, Korean, English, Lithuanian and Malay. A new Practice drill asks which
+  word fits a sentence and then shows when to use which; pairs you get wrong come back sooner. A word's page shows its
+  comparison under Similar words. It needs no cards.
 - **English dictionary packs.** English can be installed as a study language with about 90,000 words: British spelling
   and Received Pronunciation IPA, American words and spellings labelled ("American spelling · in Britain: colour")
   with the American IPA beside the British one, English definitions, German and Croatian meanings, and a form index
