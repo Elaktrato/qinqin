@@ -2057,7 +2057,9 @@ IPA of France); the words and senses of Quebec, Canada, Louisiana, Belgium, Swit
 labelled, never taught as the norm. The Spanish rules apply: one language pair per dictionary pack (fr→en or fr→de),
 shared data in language-only `fr-*` packs, every licence read again from the source's own page when the packs are built.
 The packs are built by `server/tools/romancepacks --language fr`. The four Wiktionary packs are pinned on the
-`data-2026-12-25` release (romance-packs run 51785239145, kaikki extracts of 2026-12-25).
+`data-2026-12-25` release (romance-packs run 51785239145, kaikki extracts of 2026-12-25); `fr-frequency`, `fr-levels`
+and the two Tatoeba packs on the `data-2026-12-25.1` release (romance-packs run 51846181444, Tatoeba exports of
+2026-12-25).
 
 **Sources surveyed (2026-12-25)**
 

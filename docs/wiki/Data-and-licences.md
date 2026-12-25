@@ -813,7 +813,7 @@ go run ./tools/spanishpacks decks --words /tmp/es-packs/es-words --out ../plugin
 ```
 ## French
 
-French is being added as a study language, the French of France taught (Quebec, Belgian, Swiss and African words and
+French is a study language, the French of France taught (Quebec, Belgian, Swiss and African words and
 senses shown and labelled). Its Wiktionary packs (`fr-words`, `fr-forms`, `enwiktionary-fr-en`, `dewiktionary-fr-de`)
 are built by `server/tools/romancepacks`, the tool shared by the Romance languages (each language's settings are a
 `lang_<code>.go` file); they are pinned on the `data-2026-12-25` release, and `make data` fetches them. A word used
@@ -824,7 +824,7 @@ counts for the words of its pieces, the verb's first, and the *t* of *mange-t-il
 `fr-sentences-tatoeba-en` and `fr-sentences-tatoeba-de` from Tatoeba (CC BY 2.0 FR), filed under the `fr-words`
 entries by `server/tools/tatoeba french` (an elided word keeps its apostrophe; *aujourd'hui*, *quelqu'un* and the
 forms of hyphenated words such as *grands-mères* stay whole; *dit-il* is filed under *dit* and *il*). These four
-follow on a later data release. Sources: `docs/sources.md`, "French".
+are pinned on the `data-2026-12-25.1` release. Sources: `docs/sources.md`, "French".
 
 **Building them** (maintainers): label a pull request `romance-packs-fr` (or run the `romance-packs` workflow by hand
 with the language `fr` once it is on the default branch). It downloads the extracts named on
