@@ -47,6 +47,8 @@ func TestBundledGrammarTranslations(t *testing.T) {
 		"es-grammar":    {"en", ""},
 		"ms-grammar":    {"en", ""},
 		"lt-grammar":    {"en", ""},
+		"en-grammar-de": {"de", ""},
+		"en-grammar-hr": {"hr", "en-grammar-de"},
 		"zh-grammar":    {"en", ""},
 		"ja-grammar":    {"en", ""},
 	}

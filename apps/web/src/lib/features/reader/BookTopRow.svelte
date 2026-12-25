@@ -57,13 +57,16 @@
 				bind:element={reader.aloud.button}
 				onclick={() => reader.aloud.start(reader.aloud.selectionNow())}
 			/>
-			<!-- Listen first (stories read aloud): the chapter read from its start with its text hidden. -->
-			<IconButton
-				label={t('reader.listen.start')}
-				icon="eye-off"
-				placement="below-end"
-				onclick={() => reader.aloud.listen()}
-			/>
+			<!-- Listen first (stories read aloud): the chapter read from its start with its text hidden. Left out of a
+			     narrow phone's row, which holds four icons beside the title; there Hide the text in the read-aloud bar does it. -->
+			<span class="listen-button">
+				<IconButton
+					label={t('reader.listen.start')}
+					icon="eye-off"
+					placement="below-end"
+					onclick={() => reader.aloud.listen()}
+				/>
+			</span>
 		{/if}
 		<span class="page-rail-button">{@render railButton((el) => (reader.rail.pageButton = el))}</span>
 		{#if reader.book && reader.rail.mode === 'sheet' && reader.hasDisplay}
@@ -112,6 +115,16 @@
 		align-items: center;
 		margin-inline-start: auto;
 		color: var(--readable-muted);
+	}
+
+	.listen-button {
+		display: inline-flex;
+	}
+
+	@media (max-width: 399.98px) {
+		.listen-button {
+			display: none;
+		}
 	}
 
 	.rail-button {
