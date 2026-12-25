@@ -1,0 +1,49 @@
+# Words and listed forms that take no count in it-frequency, so they never enter the Top 500/1000/2000 decks (Italian
+# plan I3; the Portuguese rules of REVIEW.md). One line each: an it-words key or headword (every word written so), or
+# "list:" and a form as FrequencyWords writes it (the form counts for no word); a tab; the reason. A line that matches
+# nothing is listed in the build's REPORT-frequency.md.
+#
+list:oh	interjection, subtitle noise
+list:ah	interjection, subtitle noise
+list:eh	interjection, subtitle noise
+list:uh	interjection, subtitle noise
+list:hey	English interjection
+OK	English, written in capitals
+Sig.	an abbreviation
+ire	an archaic verb (to go): its forms are other words' (ito, iva, gia)
+cazzo	vulgar
+merda	vulgar
+culo	vulgar
+puttana	vulgar
+stronzo	vulgar
+scopare	vulgar sense first (to sweep is rarer in subtitles)
+fottere	vulgar
+S	a letter
+T	a letter
+C	a letter
+N	a letter
+D	a letter
+TO	an abbreviation (Torino)
+LN	an abbreviation
+IA	an abbreviation
+Tommy	a name
+Maria	a name
+Adam	a name
+okay	English
+revisione	subtitle credit lines
+traduzione	subtitle credit lines
+bob	a name
+jo	a name
+max	mostly a name
+baby	English
+lady	English
+city	English
+lord	English
+mister	English
+boy	English
+west	English
+x	a letter
+MM	an abbreviation
+Down	English
+C.	an abbreviation
+Sig.ra	an abbreviation

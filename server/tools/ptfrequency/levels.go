@@ -64,13 +64,13 @@ type levelsConfig struct {
 }
 
 const levelsUsage = `usage (from server/):
-  go run ./tools/ptfrequency levels [--language pt|es] --words <pt-words dir> --frequency <pt-frequency dir> --version <version> --out <dir> [--glosses <enwiktionary-pt-en dir>] [--placements <tsv>] [--brazilian <tsv>] [--keys <tsv>] [--b1 <words>] [--b2 <words>]`
+  go run ./tools/ptfrequency levels [--language pt|es|it] --words <pt-words dir> --frequency <pt-frequency dir> --version <version> --out <dir> [--glosses <enwiktionary-pt-en dir>] [--placements <tsv>] [--brazilian <tsv>] [--keys <tsv>] [--b1 <words>] [--b2 <words>]`
 
 func runLevels(args []string, out io.Writer) error {
 	fs := flag.NewFlagSet("levels", flag.ContinueOnError)
 	fs.SetOutput(out)
 	var c levelsConfig
-	fs.StringVar(&c.language, "language", "pt", "the language: pt (European Portuguese) or es (the Spanish of Spain, #207)")
+	fs.StringVar(&c.language, "language", "pt", "the language: pt (European Portuguese) es (the Spanish of Spain, #207) or it (standard Italian)")
 	fs.StringVar(&c.words, "words", "", "the words pack (pt-words, es-words: a directory with dictionary.json)")
 	fs.StringVar(&c.frequency, "frequency", "", "the frequency pack (pt-frequency, es-frequency: a directory with manifest.json and freq.csv), as this tool writes it")
 	fs.StringVar(&c.glosses, "glosses", "", "the English meanings pack (a directory with glosses.json): the fill passes over rude words; optional")
@@ -568,7 +568,9 @@ func levelsReport(c levelsConfig, ps []placement, st levelsStats) string {
 	fmt.Fprintf(&b, "- placed by hand: %d (A1 %d, A2 %d, B1 %d, B2 %d); kept out of every level: %s\n",
 		st.byHand[0]+st.byHand[1]+st.byHand[2]+st.byHand[3], st.byHand[0], st.byHand[1], st.byHand[2], st.byHand[3], list(st.kept))
 	fmt.Fprintf(&b, "- refused, %s in %s: %s\n", lg.untaughtWord, lg.wordsPack, all(st.refusedVariety))
-	fmt.Fprintf(&b, "- refused, a %s word of %s: %s\n", lg.otherWords, filepath.Base(c.brazilian), all(st.refusedBrazilian))
+	if c.brazilian != "" { // Italian names no list of the other variety's words
+		fmt.Fprintf(&b, "- refused, a %s word of %s: %s\n", lg.otherWords, filepath.Base(c.brazilian), all(st.refusedBrazilian))
+	}
 	fmt.Fprintf(&b, "- no word of %s: %s\n", lg.wordsPack, all(st.unknown))
 	fmt.Fprintf(&b, "- entries naming their word by key (%s): %d; its forms with no level: %s\n", filepath.Base(c.keys), st.keyed, all(st.unusedKeys))
 	b.WriteString("\n## Sets (the levels of each set's placed words)\n\n")

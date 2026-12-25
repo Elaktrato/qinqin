@@ -440,7 +440,7 @@ func (lx *lexicon) finish() {
 		g := lx.lang.nominalGrammar(l.pos, l.entry, senses)
 		l.attrs = map[string]string{"grammar": encodeTable(g)}
 		lx.st.tables.grammars++
-		l.forms = append(nominalForms(l.pos, g), beforeVowelForms(l.pos, l.entry)...)
+		l.forms = append(nominalForms(l.pos, g), lx.lang.beforeVowelForms(l.pos, l.entry)...)
 		if l.pos == "verb" && !l.fromGerman {
 			if c := lx.lang.conjugation(l.entry.Forms, &lx.st.tables); c != "" {
 				l.attrs["conjugation"] = c

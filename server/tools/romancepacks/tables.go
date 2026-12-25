@@ -122,10 +122,11 @@ type tableStats struct {
 	formTags                                                                                                         map[string]int
 }
 
-// formOK is a form's clean text, or "" when no table keeps it: also a transcription the source put among the forms
-// (parler's 1s "paʁl", asseoir's "/a.swa.je/"), by its IPA letters or its slash or bracket.
-func formOK(f kForm) string {
-	form := packkit.CleanText(f.Form)
+// formOK is a form's clean text as the language writes it (FormSpelling), or "" when no table keeps it: also a
+// transcription the source put among the forms (parler's 1s "paʁl", asseoir's "/a.swa.je/"), by its IPA letters or its
+// slash or bracket.
+func (lg *language) formOK(f kForm) string {
+	form := lg.spelling(packkit.CleanText(f.Form))
 	if form == "" || form == "-" || form == "—" || len(form) > maxWordBytes || strings.ContainsFunc(form, isIPALetter) ||
 		strings.HasPrefix(form, "/") || strings.HasPrefix(form, "[") {
 		return ""
@@ -136,6 +137,14 @@ func formOK(f kForm) string {
 		}
 	}
 	return form
+}
+
+// spelling is form as the language writes it (FormSpelling).
+func (lg *language) spelling(form string) string {
+	if lg.FormSpelling == nil {
+		return form
+	}
+	return lg.FormSpelling(form)
 }
 
 // firstTable is the forms of an entry's first conjugation table: a second inflection template (a verb's pronominal
@@ -178,7 +187,7 @@ var auxiliaryRe = regexp.MustCompile(`(\S+) \+ past participle$`) // the last wo
 // before it (French s'absenter: "m'absente", "nous absentons", "s'absentant"; s'en aller: "m'en vais"; y aller: "y
 // vais"), "" when no table keeps it.
 func (lg *language) verbForm(f kForm) string {
-	form := formOK(f)
+	form := lg.formOK(f)
 	for cut := true; cut; {
 		cut = false
 		for _, p := range lg.PronounPrefixes {
@@ -191,9 +200,17 @@ func (lg *language) verbForm(f kForm) string {
 	return form
 }
 
-// auxiliary is the auxiliary a compound infinitive row names (or the bare first auxiliary of a verb taking both), without a pronominal verb's pronoun; "" for another
-// form.
+// auxiliary is the auxiliary a compound infinitive row names (or the bare first auxiliary of a verb taking both),
+// without a pronominal verb's pronoun, or a form the table tags auxiliary itself (Italian: avére, èssere); "" for
+// another form.
 func (lg *language) auxiliary(f kForm) string {
+	if slices.Contains(f.Tags, "auxiliary") && !slices.Contains(f.Tags, "multiword-construction") {
+		form := lg.spelling(packkit.CleanText(f.Form))
+		if form == "" || form == "-" || form == "—" || strings.ContainsAny(form, " +") {
+			return ""
+		}
+		return form
+	}
 	if !slices.Contains(f.Tags, "infinitive") || !slices.Contains(f.Tags, "multiword-construction") {
 		return ""
 	}
@@ -391,12 +408,18 @@ func (lg *language) nominalGrammar(pos string, e kEntry, senses []sense) grammar
 	case "noun":
 		g.Gender = gender
 	case "adjective":
-		g.Uniform = both || adjectiveUniform(e)
+		g.Uniform = both || lg.adjectiveUniform(e)
 	}
 	if pos == "noun" || pos == "adjective" {
 		sf := newSlotForms()
+		// A masculine noun whose forms name a feminine plural but no feminine singular has that plural as its own
+		// (Italian uovo: uova, braccio: braccia); one with a feminine counterpart (French acteur: actrice, actrices) has
+		// the counterpart's plural.
+		femSingular := slices.ContainsFunc(e.Forms, func(f kForm) bool {
+			return slices.Contains(f.Tags, "feminine") && !slices.Contains(f.Tags, "plural") && !slices.Contains(f.Tags, "masculine") && lg.formOK(f) != ""
+		})
 		for _, f := range e.Forms {
-			form := formOK(f)
+			form := lg.formOK(f)
 			if form == "" || strings.Contains(form, " ") {
 				continue
 			}
@@ -411,7 +434,7 @@ func (lg *language) nominalGrammar(pos string, e kEntry, senses []sense) grammar
 			case pos == "noun" && gender == "f" && slices.Contains(f.Tags, "masculine") && !fem:
 				// A feminine noun's masculine forms are its counterpart's (actrice: acteur), not its plurals.
 				continue
-			case pl && fem && (pos == "adjective" || gender == "m"):
+			case pl && fem && (pos == "adjective" || gender == "m" && femSingular):
 				sf.add("femininePlural", form)
 			case pl:
 				sf.add("plural", form)
@@ -445,10 +468,10 @@ func (lg *language) nominalGrammar(pos string, e kEntry, senses []sense) grammar
 }
 
 // adjectiveUniform reports whether an adjective's forms name no feminine (facile, faciles): one form for both genders.
-func adjectiveUniform(e kEntry) bool {
+func (lg *language) adjectiveUniform(e kEntry) bool {
 	plural := false
 	for _, f := range e.Forms {
-		if formOK(f) == "" {
+		if lg.formOK(f) == "" {
 			continue
 		}
 		if slices.Contains(f.Tags, "feminine") && !slices.Contains(f.Tags, "masculine") {
