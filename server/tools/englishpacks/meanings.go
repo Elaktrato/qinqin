@@ -1,6 +1,7 @@
 package main
 
 import (
+	"regexp"
 	"slices"
 	"strings"
 	"unicode"
@@ -366,16 +367,38 @@ func (lx *lexicon) readGerman(e kEntry) {
 
 // senseOrder puts a page's translation tables in the order of its senses. A table wiktextract matched to a sense
 // stands at that sense; a page-level one stands after it at the sense its label names ("adult male human" at man's first
-// sense, before the board-game piece's table), and one whose label names no sense comes last.
+// sense, before the board-game piece's table), and one whose label names no sense comes last. The first sense is the
+// everyday one and nearly always has a table: when none stands there, the page-level table whose label shares the most
+// words with its gloss moves there (son's "a male person in relation to his parents" before the adopted son's table,
+// star's "celestial body" before the asterisk's), so a rare meaning does not come first.
 func senseOrder(e kEntry) []kTranslation {
 	type placed struct{ i, score int }
 	at := make([][]kTranslation, len(e.Senses)+1)
 	best := map[string]placed{}
+	var labels []string // the page-level labels in page order
 	for _, t := range e.Translations {
 		if _, ok := best[t.Sense]; !ok {
 			i, n := labelSense(e.Senses, t.Sense)
 			best[t.Sense] = placed{i, n}
+			labels = append(labels, t.Sense)
 		}
+	}
+	if len(e.Senses) > 0 && len(e.Senses[0].Translations) == 0 {
+		first, top := "", 0
+		for _, l := range labels {
+			if best[l].i == 0 {
+				first = ""
+				break
+			}
+			if n := sharedWords(glossOf(e.Senses[0]), l); n > top {
+				first, top = l, n
+			}
+		}
+		if first != "" {
+			best[first] = placed{0, best[first].score}
+		}
+	}
+	for _, t := range e.Translations {
 		at[best[t.Sense].i] = append(at[best[t.Sense].i], t)
 	}
 	// Two labels at one sense: the closer first (ask: "request an answer" before "make a request").
@@ -398,27 +421,36 @@ func senseOrder(e kEntry) []kTranslation {
 // labelSense is the index of the first sense whose gloss shares the most words with a table's label, at least half
 // of the label's words, and how many it shares; len(senses) when none does.
 func labelSense(senses []kSense, label string) (int, int) {
-	want := labelWords(label)
+	want := len(labelWords(label))
 	found, top := len(senses), 0
 	for i, s := range senses {
-		n := 0
-		have := labelWords(glossOf(s))
-		for w := range want {
-			if have[w] {
-				n++
-			}
-		}
-		if n > top && 2*n >= len(want) {
+		if n := sharedWords(glossOf(s), label); n > top && 2*n >= want {
 			found, top = i, n
 		}
 	}
 	return found, top
 }
 
+// sharedWords is how many words of a table's label a gloss has.
+func sharedWords(gloss, label string) int {
+	n := 0
+	have := labelWords(gloss)
+	for w := range labelWords(label) {
+		if have[w] {
+			n++
+		}
+	}
+	return n
+}
+
+// seeAlso is the cross-reference a table label can end with ("blue-coloured — see also dark blue, light blue"): its
+// words name other entries, not the sense.
+var seeAlso = regexp.MustCompile(`\s+—\s+see\b.*$`)
+
 // labelWords are a text's lower-case words of three letters or more, without the commonest function words.
 func labelWords(s string) map[string]bool {
 	out := map[string]bool{}
-	for _, w := range strings.FieldsFunc(strings.ToLower(s), func(r rune) bool { return !unicode.IsLetter(r) }) {
+	for _, w := range strings.FieldsFunc(strings.ToLower(seeAlso.ReplaceAllString(s, "")), func(r rune) bool { return !unicode.IsLetter(r) }) {
 		if len([]rune(w)) >= 3 && !slices.Contains([]string{"the", "and", "for", "with", "that", "which", "who", "one", "something", "someone", "from"}, w) {
 			out[w] = true
 		}

@@ -935,7 +935,9 @@ German or Croatian line:
   gloss language; a definition over 300 characters is shortened to its first sentences or clauses, at most 32 per
   word) and the German and Croatian meanings, keyed to the `en-words` entries. The German and Croatian
   words come from English Wiktionary's translation tables, by sense ("(to move) gehen, fahren"), in the order of the senses (a table Wiktionary keeps for the whole
-  page stands at the sense its label names: *man*'s "adult male human" first); a word with no German
+  page stands at the sense its label names, its "see also" left out: *man*'s "adult male human" first; when the first,
+  everyday sense has no table, the page's table whose label is closest to it stands there: *son*'s "a male person in
+  relation to his parents" before the adopted son's); a word with no German
   line there takes German Wiktionary's meanings. The Croatian lines are the Serbo-Croatian ones in Latin script,
   without the tone marks (*kȕća*: *kuća*) and without the lines marked Serbian, Bosnian or ekavian (*smjer*, not
   *smer*). The teacher review's meaning fixes go in `server/tools/englishpacks/gloss-overrides.tsv`, applied by the

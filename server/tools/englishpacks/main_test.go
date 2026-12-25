@@ -428,6 +428,30 @@ func TestSenseOrder(t *testing.T) {
 	if want := []string{"Mann", "Stein", "Gerede"}; !slices.Equal(got, want) {
 		t.Errorf("senseOrder = %v, want %v", got, want)
 	}
+	// son: the adopted son's table is the second sense's own, and the everyday table's label shares too few words with
+	// the first sense to stand there by itself; as the page-level label closest to the first sense, which has no table,
+	// it moves there. A label naming no word of the first sense stays last.
+	son := kEntry{
+		Senses: []kSense{
+			{Glosses: []string{"One's male offspring."}},
+			{Glosses: []string{"A male adopted person in relation to his adoptive parents."}, Translations: []kTranslation{{Code: "de", Word: "Adoptivsohn", Sense: "an adopted son"}}},
+		},
+		Translations: []kTranslation{
+			{Code: "de", Word: "Wortspiel", Sense: "pun"},
+			{Code: "de", Word: "Sohn", Sense: "a male person in relation to his parents"},
+		},
+	}
+	got = nil
+	for _, tr := range senseOrder(son) {
+		got = append(got, tr.Word)
+	}
+	if want := []string{"Sohn", "Adoptivsohn", "Wortspiel"}; !slices.Equal(got, want) {
+		t.Errorf("son: senseOrder = %v, want %v", got, want)
+	}
+	// blue: a label's "see also" names other entries, not the sense, so the label is matched without it.
+	if i, _ := labelSense([]kSense{{Glosses: []string{"Depressed, sad."}}, {Glosses: []string{"Of a blue hue."}}}, "blue-coloured — see also dark blue, light blue, navy blue, sky blue"); i != 1 {
+		t.Errorf("blue: label at sense %d, want 1", i)
+	}
 }
 
 func TestMarginal(t *testing.T) {
