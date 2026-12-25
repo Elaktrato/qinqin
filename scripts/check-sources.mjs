@@ -153,6 +153,7 @@ export const PROJECT_PACKS = [
 	'de-exam-a1',
 	'de-exam-a2',
 	'ko-exam-topik1',
+	'ko-exam-topik2',
 	'ru-course',
 	'de-course',
 	'pt-course',
@@ -650,6 +651,7 @@ export const KOREAN_PACKS = {
 	'ko-culture': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ko-decks': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ko-exam-topik1': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ko-exam-topik2': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'commons-audio-ko': { kind: 'local', gloss: 'en', licence: 'per file' },
 	'ko-sayings': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' }
 };
