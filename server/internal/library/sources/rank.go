@@ -86,8 +86,12 @@ func TopMatches[T any](items []T, limit int, rank func(T) int, id func(T) string
 		}
 		return strings.Compare(a.id, b.id)
 	})
-	out := make([]T, 0, min(limit, len(hits)))
-	for _, h := range hits[:min(limit, len(hits))] {
+	// The result is sized by the hits kept, never by the caller's limit.
+	if limit < len(hits) {
+		hits = hits[:max(limit, 0)]
+	}
+	out := make([]T, 0, len(hits))
+	for _, h := range hits {
 		out = append(out, h.item)
 	}
 	return out
