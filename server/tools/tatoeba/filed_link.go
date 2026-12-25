@@ -249,6 +249,11 @@ func splitWords(text string, l *filedLang) []wordToken {
 				w, j = read, end
 			}
 		}
+		if l.elision != nil && j < len(rs) && (rs[j] == '\'' || rs[j] == '’') {
+			if j+1 < len(rs) && isWord(rs[j+1]) || l.elision.finals[strings.ToLower(w)] {
+				w, j = w+"'", j+1
+			}
+		}
 		t := wordToken{text: w, key: lemmaforms.Key(l.code, w), initial: len(out) == 0, capital: unicode.IsUpper(rs[i]), letters: true, pause: pause}
 		t.start = t.initial || boundary && t.capital
 		boundary, pause = false, false
