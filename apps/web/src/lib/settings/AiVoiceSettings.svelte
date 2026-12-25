@@ -3,7 +3,7 @@
 	// a working key for that has voices), the voice, the model, the speed, a sample, what is sent and kept, and the
 	// learner's AI audio on the server with a button to clear it. Shown only with AI (the settings page checks aiReady)
 	// and a provider that can speak; one switched on earlier stays shown so it can be switched off (the settings page
-	// shows it then even without AI).
+	// shows it then with the AI switch on but no AI key; with the AI switch off it is hidden).
 	import { onMount } from 'svelte';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { clearSpeech, getAiProviders, getSpeechUsage, type ProviderInfo, type SpeechUsage } from '#lib/api/ai.ts';

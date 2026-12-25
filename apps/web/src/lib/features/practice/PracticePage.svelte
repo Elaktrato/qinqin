@@ -104,6 +104,9 @@
 		void rest;
 		void generation;
 		if (ws === null || translationView || examView) return;
+		// With the AI switch on, the drills hang on the AI status: wait for it, so a cold load does not load twice (once
+		// without the AI drills, again when the status says there is a key) and reset a round opened in between.
+		if (aiOn(session.features.list) && !session.ai.settled) return;
 		const mine = ++seq;
 		data = null;
 		error = '';

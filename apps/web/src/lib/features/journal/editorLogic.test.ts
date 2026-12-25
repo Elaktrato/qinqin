@@ -30,12 +30,11 @@ function ann(id: string): Annotation {
 }
 
 describe('aiButtonGate', () => {
-	it('with the AI switch off hides the control: no hint, no settings link, whatever the server says', () => {
+	it('with the AI switch off hides the control: no hint, whatever the server says', () => {
 		for (const available of [true, false, null])
 			expect(aiButtonGate({ available, chars: 10, forReview: true, off: true })).toEqual({
 				enabled: false,
 				hint: null,
-				settingsLink: false,
 				off: true
 			});
 	});
@@ -43,17 +42,15 @@ describe('aiButtonGate', () => {
 	it('enables Review when AI works and the text fits', () => {
 		expect(aiButtonGate({ available: true, chars: 100, forReview: true })).toEqual({
 			enabled: true,
-			hint: null,
-			settingsLink: false
+			hint: null
 		});
 	});
 
-	it('hides the control without an AI key, as with the switch off: no hint, no settings link', () => {
+	it('hides the control without an AI key, as with the switch off: no hint', () => {
 		for (const forReview of [true, false])
 			expect(aiButtonGate({ available: false, chars: 1, forReview })).toEqual({
 				enabled: false,
 				hint: null,
-				settingsLink: false,
 				off: true
 			});
 	});
@@ -63,7 +60,6 @@ describe('aiButtonGate', () => {
 		const review = aiButtonGate({ ...long, forReview: true });
 		expect(review.enabled).toBe(false);
 		expect(review.hint).toBe('Shorten the entry to 5,000 characters to review it');
-		expect(review.settingsLink).toBe(false);
 		expect(aiButtonGate({ ...long, forReview: false }).enabled).toBe(true);
 		expect(aiButtonGate({ available: true, chars: 5000, forReview: true }).enabled).toBe(true);
 	});

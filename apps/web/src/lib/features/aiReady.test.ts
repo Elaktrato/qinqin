@@ -58,6 +58,25 @@ describe('AiAvailability', () => {
 		expect(fetch).toHaveBeenCalledTimes(1);
 	});
 
+	it('whenSettled waits for a refresh that replaced the first load, not only for the load it found', async () => {
+		const answers: Array<(s: AiStatus) => void> = [];
+		const fetch = vi.fn(() => new Promise<AiStatus>((resolve) => answers.push(resolve)));
+		const ai = new AiAvailability({ status: fetch, alive: () => true, now: () => 0 });
+		const settled = ai.whenSettled();
+		void ai.refresh();
+		let done = false;
+		void settled.then(() => (done = true));
+		// The first load answers, but it was replaced: its answer is dropped and the status is still unknown.
+		answers[0](status(false));
+		await Promise.resolve();
+		await Promise.resolve();
+		expect(done).toBe(false);
+		expect(ai.settled).toBe(false);
+		answers[1](status(true));
+		expect(await settled).toBe(true);
+		expect(ai.settled).toBe(true);
+	});
+
 	it('counts a failed load as no AI, and asks again when the browser is back online', async () => {
 		const fetch = vi.fn<() => Promise<AiStatus>>().mockRejectedValueOnce(new TypeError('offline'));
 		fetch.mockResolvedValue(status(true));

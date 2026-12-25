@@ -220,4 +220,11 @@ describe('the AI voice on the Sound screen', () => {
 				.checked
 		).toBe(true);
 	});
+
+	it('is left out with the AI switch off, even while it is on', async () => {
+		ctx.session.features.set({ list: [{ id: 'ai', enabled: false }], status: 'ready' });
+		await openSound({ enabled: true, provider: 'openai' });
+		await screen.findByRole('heading', { name: 'Speaking' });
+		expect(screen.queryByRole('heading', { name: 'AI voice' })).toBeNull();
+	});
 });

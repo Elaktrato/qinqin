@@ -175,6 +175,27 @@ describe('the Practice list', () => {
 		expect(screen.getByRole('link', { name: /^Sample drill/ }).textContent).toMatch(/\d+ (due|new)/);
 	});
 
+	it('with the AI switch on waits for the AI status, then loads once (no second load when the key shows)', async () => {
+		vi.stubGlobal(
+			'fetch',
+			vi.fn(() => new Promise<Response>(() => {}))
+		);
+		try {
+			ctx.session.workspaces.set({ list: [], current: { id: 1, language: 'zh', name: 'zh' } as never });
+			ctx.session.features.set({ list: [{ id: 'ai', enabled: true }], status: 'ready' });
+			show('');
+			await Promise.resolve();
+			expect(ctx.session.ai.settled).toBe(false);
+			expect(loadStudyHistory).not.toHaveBeenCalled();
+			setAi(ctx.session, true);
+			await waitFor(() => expect(loadStudyHistory).toHaveBeenCalled());
+			await new Promise((resolve) => setTimeout(resolve, 0));
+			expect(loadStudyHistory).toHaveBeenCalledTimes(1);
+		} finally {
+			vi.unstubAllGlobals();
+		}
+	});
+
 	it('shows the load error', async () => {
 		vi.mocked(loadStudyHistory).mockRejectedValue(new Error('offline'));
 		show('');

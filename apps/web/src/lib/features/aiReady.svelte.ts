@@ -73,7 +73,12 @@ export class AiAvailability {
 	/** whenSettled resolves once the status is known (fetching it if no one has yet), with whether AI is available. */
 	async whenSettled(): Promise<boolean> {
 		this.#start();
-		if (!this.#value.settled && this.#pending !== null) await this.#pending;
+		// A refresh started meanwhile replaces the load awaited (whose answer is then dropped): await the newest one.
+		while (!this.#value.settled && this.#pending !== null) {
+			const pending = this.#pending;
+			await pending;
+			if (pending === this.#pending) break;
+		}
 		return this.available;
 	}
 

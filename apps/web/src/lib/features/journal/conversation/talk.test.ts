@@ -126,7 +126,6 @@ describe('turnGate', () => {
 		expect(turnGate({ ...ready, text: 'x', available: false })).toEqual({
 			enabled: false,
 			hint: null,
-			settingsLink: false,
 			off: true
 		});
 		expect(turnGate({ ...ready, text: 'x', available: null }).enabled).toBe(false);

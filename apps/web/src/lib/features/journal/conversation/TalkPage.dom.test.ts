@@ -24,7 +24,7 @@ afterEach(() => {
 	vi.clearAllMocks();
 });
 
-const gate = { enabled: true, hint: null, settingsLink: false };
+const gate = { enabled: true, hint: null };
 
 describe('TalkPage', () => {
 	it('starts a conversation with a topic and the level of the latest one', async () => {

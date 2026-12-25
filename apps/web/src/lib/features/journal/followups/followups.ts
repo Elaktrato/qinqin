@@ -117,32 +117,29 @@ export function askGate(input: {
 	documentQuestions: number;
 	busy: boolean;
 }): AiGate {
-	if (input.available === null) return { enabled: false, hint: null, settingsLink: false };
+	if (input.available === null) return { enabled: false, hint: null };
 	if (!input.available) return AI_OFF;
 	if (input.threadQuestions >= FOLLOWUP_LIMITS.questionsPerThread) {
 		return {
 			enabled: false,
-			hint: t('journal.followup.threadFull', { max: FOLLOWUP_LIMITS.questionsPerThread }),
-			settingsLink: false
+			hint: t('journal.followup.threadFull', { max: FOLLOWUP_LIMITS.questionsPerThread })
 		};
 	}
 	if (input.documentQuestions >= FOLLOWUP_LIMITS.questionsPerDocument) {
 		return {
 			enabled: false,
-			hint: t('journal.followup.documentFull', { max: FOLLOWUP_LIMITS.questionsPerDocument }),
-			settingsLink: false
+			hint: t('journal.followup.documentFull', { max: FOLLOWUP_LIMITS.questionsPerDocument })
 		};
 	}
 	const text = askableText(input.text);
 	if ([...text].length > FOLLOWUP_LIMITS.questionRunes) {
 		return {
 			enabled: false,
-			hint: t('journal.followup.tooLong', { max: formatNumber(FOLLOWUP_LIMITS.questionRunes) }),
-			settingsLink: false
+			hint: t('journal.followup.tooLong', { max: formatNumber(FOLLOWUP_LIMITS.questionRunes) })
 		};
 	}
-	if (input.busy || text === '') return { enabled: false, hint: null, settingsLink: false };
-	return { enabled: true, hint: null, settingsLink: false };
+	if (input.busy || text === '') return { enabled: false, hint: null };
+	return { enabled: true, hint: null };
 }
 
 /** isOlder: the message was about another version of the text (followups.json `older`). */

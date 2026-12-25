@@ -30,7 +30,7 @@ function correction(id: string, kind: 'mistake' | 'suggestion', index: number): 
 }
 
 const list = [correction('a', 'mistake', 0), correction('b', 'suggestion', 1), correction('c', 'mistake', 2)];
-const gate: AiGate = { enabled: true, hint: null, settingsLink: false };
+const gate: AiGate = { enabled: true, hint: null };
 const props = { corrections: list, studyLang: 'zh-Hans', explanationLang: 'en', onclose: vi.fn(), onopen: vi.fn() };
 
 afterEach(cleanup);

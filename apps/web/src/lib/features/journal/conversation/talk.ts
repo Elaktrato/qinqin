@@ -85,19 +85,18 @@ export function turnGate(input: {
 	busy: boolean;
 	text: string;
 }): AiGate {
-	if (input.available === null) return { enabled: false, hint: null, settingsLink: false };
+	if (input.available === null) return { enabled: false, hint: null };
 	if (!input.available) return AI_OFF;
-	if (input.full) return { enabled: false, hint: t('journal.talk.full'), settingsLink: false };
+	if (input.full) return { enabled: false, hint: t('journal.talk.full') };
 	const text = sendableText(input.text);
 	if ([...text].length > LIMITS.messageRunes) {
 		return {
 			enabled: false,
-			hint: t('journal.talk.tooLong', { max: formatNumber(LIMITS.messageRunes) }),
-			settingsLink: false
+			hint: t('journal.talk.tooLong', { max: formatNumber(LIMITS.messageRunes) })
 		};
 	}
-	if (input.busy || (input.opened && text === '')) return { enabled: false, hint: null, settingsLink: false };
-	return { enabled: true, hint: null, settingsLink: false };
+	if (input.busy || (input.opened && text === '')) return { enabled: false, hint: null };
+	return { enabled: true, hint: null };
 }
 
 /** levelLabel: the catalogue name of a level. */

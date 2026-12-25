@@ -37,7 +37,7 @@ const list = [
 	correction('d', 'suggestion', 'missing', 3)
 ];
 
-const gate: AiGate = { enabled: true, hint: null, settingsLink: false };
+const gate: AiGate = { enabled: true, hint: null };
 const ideas = { workspaceId: 1, gate, onstart: vi.fn(), studyLang: 'zh-Hans', explanationLang: 'en' };
 
 afterEach(cleanup);
@@ -122,7 +122,7 @@ describe('JournalMargin (#103)', () => {
 	});
 
 	it('a disabled Get ideas is described by the gate hint, with no link to the settings', () => {
-		const off: AiGate = { enabled: false, hint: 'Write something first', settingsLink: false };
+		const off: AiGate = { enabled: false, hint: 'Write something first' };
 		render(JournalMargin, {
 			props: { mode: 'ideas', corrections: [], openId: null, onopen: vi.fn(), ...ideas, gate: off },
 			context: ctx.context
