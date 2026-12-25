@@ -54,7 +54,8 @@ describe('starterProfile', () => {
 		expect(starterProfile('de')).toBe('de');
 		expect(starterProfile('es')).toBe('es');
 		expect(starterProfile('es-ES')).toBe('es');
-		expect(starterProfile('it')).toBeNull();
+		expect(starterProfile('it')).toBe('it');
+		expect(starterProfile('nl')).toBeNull();
 	});
 });
 
@@ -521,5 +522,19 @@ describe('English Starter fronts', () => {
 		expect(starterForcedHints('en', 1, word)).toEqual({ picture: 'always', reading: 'never' });
 		expect(starterForcedHints('en', 2, word)).toEqual({ picture: 'hint', reading: 'never' });
 		expect([1, 2, 3].map((s) => stageNote('en', s, word))).toEqual([null, 'pictureHint', 'normal']);
+	});
+});
+
+describe('Italian Starter fronts (Italian plan I7)', () => {
+	const entry = (written: string, gender: string) => ({
+		language: 'it',
+		written,
+		readings: [{ type: 'ipa', value: '/x/' }],
+		attrs: { grammar: JSON.stringify({ pos: 'noun', gender }) }
+	});
+	it('shows the noun with its article by its first sound, never the IPA', () => {
+		expect(starterFront('it', 1, { usuallyKana: false }, entry('zaino', 'm'))?.main).toBe('lo zaino');
+		expect(starterFront('it', 1, { usuallyKana: false }, entry('acqua', 'f'))?.main).toBe("l'acqua");
+		expect(starterFront('it', 3, { usuallyKana: false }, entry('gatto', 'm'))).toBeNull();
 	});
 });

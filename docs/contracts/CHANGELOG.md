@@ -5,13 +5,18 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Italian grammar drills (contract 324)
+## Italian grammar drills and Starter words (contract 324)
 
 - **`languages/profiles.json`**: `it` lists `grammarDrills` `genders`, `plurals` and `verb-forms`.
 - **`conjugation/tables.json`**: the `it` families (present, imperfect, future on at the start; preterite,
   conditional, present and imperfect subjunctive), so an Italian workspace gets the conjugation drill.
 - **`drills/README.md`** "Grammar drills": the Italian rules (articles by the noun's first sound, the plural
   candidates, invariable nouns, pronominal verbs left out).
+- **`starter/stages.json`**: `thresholds`, `finalStage` and `stages` gain `it` (Italian) with Russian's three stages;
+  the reading is a noun with its definite article by its first sound (`itArticles`: il gatto, lo zaino, l'acqua, gli
+  occhiali), never IPA. A new history covers it.
+- The server's Starter sets gain `starter-it` (150 words of standard Italian, each naming its `it-words` key, with an
+  English and a German review gloss).
 
 ## French hyphenated words and the œ ligature (contract 323)
 

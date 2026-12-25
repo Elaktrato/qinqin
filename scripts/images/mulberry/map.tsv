@@ -466,6 +466,54 @@ es	verano|noun	0	summer	100	manual	#207 Starter: summer
 es	verde|adjective	0	green	100	manual	#207 Starter: green
 es	vino|noun	0	wine	100	manual	pictures review: vino = wine
 es	yogur|noun	0	yogurt	100	manual	pictures review: yogur = yogurt
+it	arancia|noun	0	orange	100	manual	Italian Starter: orange
+it	bere|verb	0	drink_to	100	manual	Italian Starter: to drink
+it	bianco|adjective	0	white	100	manual	Italian Starter: white
+it	bicchiere|noun	0	glass_drinking	100	manual	Italian Starter: glass
+it	blu|adjective	0	blue_dark	100	manual	Italian Starter: blue
+it	caffè|noun	0	coffee	100	manual	Italian Starter: coffee
+it	camicia|noun	0	shirt	100	manual	Italian Starter: shirt
+it	cinque|numeral	0	five	100	manual	Italian Starter: five
+it	colazione|noun	0	breakfast_1	100	manual	Italian Starter: breakfast
+it	correre|verb	0	run_to	100	manual	Italian Starter: to run
+it	cucinare|verb	0	cook_to	100	manual	Italian Starter: to cook
+it	dieci|numeral	0	ten	100	manual	Italian Starter: ten
+it	due|numeral	0	two	100	manual	Italian Starter: two
+it	estate|noun	0	summer	100	manual	Italian Starter: summer
+it	figlia|noun	0	daughter	100	manual	Italian Starter: daughter
+it	figlio|noun	0	son	100	manual	Italian Starter: son
+it	fratello|noun	0	brother	100	manual	Italian Starter: brother
+it	frigorifero|noun	0	fridge	100	manual	Italian Starter: fridge
+it	giallo|adjective	0	yellow	100	manual	Italian Starter: yellow
+it	inverno|noun	0	winter	100	manual	Italian Starter: winter
+it	latte|noun	0	milk_bottle	100	manual	Italian Starter: milk
+it	madre|noun	0	mum_parent	100	manual	Italian Starter: mother
+it	marrone|adjective	0	brown	100	manual	Italian Starter: brown
+it	medico|noun	0	doctor_1a	100	manual	Italian Starter: doctor
+it	nero|adjective	0	black	100	manual	Italian Starter: black
+it	nonna|noun	0	grandmother	100	manual	Italian Starter: grandmother
+it	nonno|noun	0	grandfather	100	manual	Italian Starter: grandfather
+it	nove|numeral	0	nine	100	manual	Italian Starter: nine
+it	nuotare|verb	0	swim_to	100	manual	Italian Starter: to swim
+it	otto|numeral	0	eight	100	manual	Italian Starter: eight
+it	padre|noun	0	dad_parent	100	manual	Italian Starter: father
+it	pantaloni|noun	0	trousers	100	manual	Italian Starter: trousers
+it	quattro|numeral	0	four	100	manual	Italian Starter: four
+it	rosa|adjective	0	pink	100	manual	Italian Starter: pink
+it	rosso|adjective	0	red	100	manual	Italian Starter: red
+it	sei|numeral	0	six	100	manual	Italian Starter: six
+it	sentire|verb	0	hear_to	100	manual	Italian Starter: to hear
+it	sette|numeral	0	seven	100	manual	Italian Starter: seven
+it	soldi|noun	0	money	100	manual	Italian Starter: money
+it	sorella|noun	0	sister	100	manual	Italian Starter: sister
+it	tavolo|noun	0	table	100	manual	Italian Starter: table
+it	testa|noun	0	head	100	manual	Italian Starter: head
+it	tre|numeral	0	three	100	manual	Italian Starter: three
+it	tè|noun	0	teapot	100	manual	Italian Starter: tea
+it	uno|numeral	0	one	100	manual	Italian Starter: one
+it	verde|adjective	0	green	100	manual	Italian Starter: green
+it	zero|numeral	0	Zero	100	manual	Italian Starter: zero
+it	zuppa|noun	0	soup	100	manual	Italian Starter: soup
 ja	j:1001760	0	visitor_1a	100	manual	pictures review: お客さん = visitor
 ja	j:1001770	0	visitor_1a	100	manual	pictures review: お客様 = visitor
 ja	j:1001820	1	money	75	gloss	お金

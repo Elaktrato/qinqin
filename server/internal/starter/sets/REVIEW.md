@@ -645,3 +645,29 @@ glasses their Croatian ones that way.
 no IPA; two is /tu/, four is in brackets, hat /hat/, dress /dɹes/, city /sɪtɪ/); pejorative and colloquial meanings
 still after the first word of some meaning lines (pare under money); moon's first English
 definition is "any natural satellite of a planet".
+
+## Italian (2026-12-25)
+
+`starter-it.json`: 150 everyday words of standard Italian, each named by its `it-words` key (`gatto|noun`; the rice is
+`riso|noun|2`, `riso|noun` being laughter; pink is `rosa|adjective`) and written as the key gives it, with no reading
+(the Starter front shows a noun with its article by its first sound: il gatto, lo zaino, l'acqua; never IPA), and with
+an English and a German review gloss: Italian is learnt here with English (`enwiktionary-it-en`) or German
+(`dewiktionary-it-de`) meanings. No word is one `it-words` marks `regional` or `old`. Pictures: 102 OpenMoji and 48
+Mulberry rows, keyed by the same keys.
+
+**How it was made.** An agent acting as an Italian teacher of beginners drafted the list from the Spanish set's
+pictures (148 of 151 kept; carta, vestido and oír dropped for misleading first meanings). One agent then reviewed it as
+two teachers, of English-speaking adults in Florence and of German-speaking adults at a Volkshochschule, and decided
+together.
+
+**What the review changed.** Added sentire (to hear; the Spanish set's oír picture). donna and figlia (two female
+figures) and a run of six food words were spread out. Kept: anguria (cocomero is as standard in central and southern
+Italy, but its first meaning was odd), madre and padre beside figlio, figlia, nonno and nonna, estate and latte (false
+friends for English speakers, but the only words). Not added: vestito (its first German meaning is "der Anzug", a suit,
+next to a dress picture).
+
+**Meanings fixed in the packs.** The first meanings of tè (the plant), zuppa ("one of several types of soup"), torta,
+succo, uomo ("person"), topo ("mouse, rat"), insegnante (German "die Lehrerin" only), lettera (the letter of the
+alphabet, next to an envelope) and sentire ("to feel") became lines in `server/tools/romancepacks/gloss-overrides-it.tsv`.
+
+**Follow-ups.** topo's entry lists the feminine topa, whose first English meaning is vulgar.

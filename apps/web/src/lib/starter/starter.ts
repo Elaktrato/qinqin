@@ -14,13 +14,14 @@
 import { readingLang, studyLang } from '#lib/i18n/lang.ts';
 import { wordGrammarOf } from '#lib/entry/wordGrammar.ts';
 import { startsWithStressedA } from '#lib/features/practice/grammarData/romance.ts';
+import { italianDefinite, withArticle as joinArticle } from '#lib/features/practice/grammarData/italianArticles.ts';
 import { soundsAsWritten } from '#lib/languages/profiles.ts';
 import { primaryLanguage } from '#lib/languages/primary.ts';
 import { articlesOf } from '#lib/aids/genders.ts';
 import type { HintKind, HintMode } from '#lib/features/flashcards/face/hints.ts';
 import type { ReviewEvent, ReviewGrade } from '#lib/studycore/types.ts';
 
-export type StarterProfile = 'ja' | 'zh' | 'ru' | 'pt' | 'ms' | 'ko' | 'es' | 'lt' | 'de' | 'en';
+export type StarterProfile = 'ja' | 'zh' | 'ru' | 'pt' | 'ms' | 'ko' | 'es' | 'lt' | 'de' | 'en' | 'it';
 
 /** The workspace-settings key (docs/contracts/settings/workspace-settings.json). */
 export const STARTER_SETTINGS_KEY = 'starter';
@@ -49,7 +50,10 @@ export const STARTER_THRESHOLDS: Readonly<Record<StarterProfile, readonly number
 	// German: as Portuguese, the picture to let go of; a noun is learnt with its article (der Hund, die Katze, das Haus).
 	de: [0, 2, 4],
 	// English: as Malay, the picture to let go of; the word as it is written (IPA is never on a front).
-	en: [0, 2, 4]
+	en: [0, 2, 4],
+	// Italian (Italian plan I7): as Spanish, the picture to let go of; the noun with its article by its first sound (il
+	// gatto, lo zaino, l'acqua).
+	it: [0, 2, 4]
 };
 
 /** The language profile that has stages, or null (other languages get Starter mode when #199 defines theirs). */
@@ -260,7 +264,8 @@ const STAGES: Readonly<Record<StarterProfile, readonly StageSpec[]>> = {
 	es: RU_STAGES,
 	lt: RU_STAGES,
 	de: RU_STAGES,
-	en: RU_STAGES
+	en: RU_STAGES,
+	it: RU_STAGES
 };
 
 const KANA_NORMAL: StageSpec = { stage: 4, picture: 'normal', main: 'reading', annotation: 'none', forced: {} };
@@ -345,6 +350,20 @@ export function withArticle(entry: StarterEntryLike): string {
 }
 
 /**
+ * withItalianArticle: an Italian noun with its definite article by its first sound, from its `grammar` attr (it-words):
+ * il, lo, l', la, and i, gli, le for a plural-only noun (gli occhiali); l' joins the noun (l'acqua). A noun of common
+ * gender, one whose gender changes with its meaning and every other word stay bare.
+ */
+export function withItalianArticle(entry: StarterEntryLike): string {
+	const grammar = wordGrammarOf(entry.attrs);
+	if (grammar === null || grammar.pos !== 'noun' || (grammar.gender !== 'm' && grammar.gender !== 'f')) {
+		return entry.written;
+	}
+	const article = italianDefinite(entry.written, grammar.gender, grammar.number === 'plural-only');
+	return joinArticle(article, entry.written);
+}
+
+/**
  * withGermanArticle: a German noun with its definite article, the first one of its first `article` reading
  * ("die Katze, die Katzen" gives die Katze; "der/das Teller" der Teller); a word without the reading stays bare.
  */
@@ -376,6 +395,8 @@ function slotFor(
 	// German: a noun with the first article of its dictionary's article line (der Hund; der/das Teller gives der, the
 	// line's first gender being the standard one); any other word as it is written.
 	if (profile === 'de') return { text: withGermanArticle(entry), lang: written.lang };
+	// Italian: a noun with its definite article by its first sound (il gatto, lo zaino, l'acqua).
+	if (profile === 'it') return { text: withItalianArticle(entry), lang: written.lang };
 	// Malay and English: the word as it is written (Malay has no readings or articles; an English front never shows
 	// IPA, and English has no gendered article to learn with the noun).
 	if (profile === 'ms' || profile === 'en') return written;
