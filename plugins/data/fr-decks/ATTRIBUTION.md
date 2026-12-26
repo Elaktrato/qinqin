@@ -1,16 +1,17 @@
 # French theme decks (`fr-decks`)
 
 Eight ready-made decks for the French of France for Flashcards → Ready-made decks (the deck packs of R17, #726, as
-`it-decks` and `es-decks` use them): survival words and phrases (72 words), numbers and time (98), family (62), food,
-the café and the restaurant (88), tu, vous and politeness (49), getting around (81), false friends for English speakers
-(62) and false friends for German speakers (29); 541 deck words, some in two decks.
+`it-decks` and `es-decks` use them): survival words and phrases (74 words), numbers and time (99), family (62), food,
+the café and the restaurant (88), tu, vous and politeness (49), getting around (82), false friends for English speakers
+(63) and false friends for German speakers (27); 544 deck words, 535 different words (some sit in two decks on purpose).
 
 ## Authorship and licence
 
 - The choice of words, their order and the deck titles and notes (English and German) were written for qinqin: an AI
-  model (Claude, Anthropic) drafted the lists from `fr-words`.
-- **A first draft: not yet reviewed by agents acting as native-speaker teachers of French, and not yet by a person**
-  (`REVIEW.md`; `humanReviewed` false). Corrections are welcome.
+  model (Claude, Anthropic) drafted the lists from `fr-words`, then they were reviewed.
+- **Reviewed by agents acting as native-speaker teachers of French (three rounds: two teachers of English- and
+  German-speaking adults, then a strict reader of France French register), not yet by a person** (`REVIEW.md`;
+  `humanReviewed` false). Corrections are welcome.
 - Licence: CC BY-SA 4.0 (Creative Commons Attribution-ShareAlike 4.0 International), https://creativecommons.org/licenses/by-sa/4.0/,
   see `LICENSE`. Credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin.
 
@@ -22,7 +23,7 @@ the café and the restaurant (88), tu, vous and politeness (49), getting around 
   German Wiktionary via kaikki.org, CC BY-SA 4.0), as the meaning packs' keys are.
 - A learner sees a word's pronunciation (the IPA of France) and meanings from the installed packs: `fr-words`,
   `enwiktionary-fr-en` and `dewiktionary-fr-de` (Wiktionary contributors, CC BY-SA 4.0). Deck words whose first English
-  meaning is archaic, literary or missing (assiette, guichet, droite, essence, librairie, gentil …) have lines in
+  meaning is archaic, literary or missing (assiette, guichet, droite, essence, librairie, gentil, argent, hôtel …) have lines in
   `server/tools/romancepacks/gloss-overrides-fr.tsv`, which the next French data build applies. Wiktionary's text is
   never edited by hand.
 - Every word is a word of the French of France: no deck holds a word `fr-words` marks regional or old, nor another

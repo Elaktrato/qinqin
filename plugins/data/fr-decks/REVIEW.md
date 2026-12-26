@@ -1,26 +1,25 @@
 # French theme decks: review
 
-**State: first draft (2026-12-26), review rounds 1, 2 and 3 done (teacher agents, below; round 3 a strict reader of France French register).** An AI model drafted the eight decks of
-`server/tools/romancepacks/theme-decks-fr.json` from `fr-words` (the build pinned on 2026-12-25); every key was checked
-against that build by `go run ./tools/romancepacks decks --language fr --words …` (no missing, regional or old word, no
-other spelling).
+**State: reviewed by agents acting as native-speaker teachers of French, not yet by a person.** An AI model (Claude,
+Anthropic) drafted the eight decks of `server/tools/romancepacks/theme-decks-fr.json` from `fr-words` (the build pinned
+on 2026-12-25), then three agents acting as native teachers of French read them in three rounds (below). No person
+has reviewed them (`humanReviewed` false; the manifest notice says so). Every key was checked against that build by
+`go run ./tools/romancepacks decks --language fr --words …` (no missing, regional or old word, no other spelling). The
+draft and the review followed `it-decks` (`plugins/data/it-decks/REVIEW.md`).
 
-## The review still to do
+Sizes now: survival 74, numbers-time 99, family 62, food-cafe 88, address 49, getting-around 82, false-friends-en 63,
+false-friends-de 27: 544 deck words, 535 different words (entrée, car, essence, stage, agenda, gentil … sit in two
+decks on purpose).
 
-As `plugins/data/it-decks/REVIEW.md` did for Italian: two agents acting as native-speaker teachers of French (one
-strict on the standard French of France and its register; one who teaches English- and German-speaking adults and reads
-the English and German notes and the false friends), each reading every deck, then the fixes and a second round.
+## What the reviewers were asked
 
-Points for the reviewers:
-
-- Word choice and size: 541 deck words (numbers and time is the largest deck at 98, false friends for German speakers
-  the smallest at 29); some words sit in two decks on purpose (entrée, car, essence, stage, agenda, gentil).
+- Word choice and size, and the words that sit in two decks.
 - The homographs the decks pick: `crêpe|noun|2` (pancake, not the fabric), `chef|noun|2` (boss, chef), `mine|noun|2`
   (expression), `bise|noun|2` (the kiss, not the wind).
 - Register: mademoiselle (named as old-fashioned), copain/copine, apéritif, bisou.
-- The first meanings the cards show: the lines added to `gloss-overrides-fr.tsv` on 2026-12-26 (assiette, à point,
-  guichet, droite, essence, partir, librairie, formidable, gentil, divorcé, enceinte); the reviewers should read each
-  deck word's first English and German meaning and add lines where the card would teach the wrong word.
+- The first meanings the cards show: each deck word's first English and German meaning, with a line in
+  `gloss-overrides-fr.tsv` where the card would teach the wrong word. The lines wait for the next French data build,
+  which applies them; until then the installed packs show the old first meanings.
 - Notes: at most 600 bytes each (a format limit), so they name only the main traps.
 
 ## Round 1 (2026-12-26): a fresh teacher agent
@@ -156,3 +155,9 @@ family 62, food-cafe 88, address 49, getting-around 82, false-friends-en 63, fal
 - prochain shows "upcoming | nearby | next" and „baldig | nächst“: next / „nächst“ should come first.
 - Candidates left out because their first meaning would mislead without a line: argent ("silver" before money),
   hôtel ("mansion" before hotel), boisson (an obsolete sense first). argent and carte bancaire would suit survival.
+
+### After round 3
+
+- argent and hôtel are in survival now (survival 74, 544 deck words): the Starter words' lines already put money / „das Geld“ and hotel first
+  (German Wiktionary has Hotel first already). prochain has its line (next / „nächst“ first). boisson and carte
+  bancaire stay out. Like the other lines, these apply at the next French data build.

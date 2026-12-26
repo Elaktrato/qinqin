@@ -1,10 +1,11 @@
 # French course: review notes
 
-**State: first draft (2026-12-26), not yet reviewed.** `course.json` holds a start section "Sounds and spelling" of 8
-units, ≈ A1 11 units, ≈ A2 15 units and ≈ B1 14 units. An AI model (Claude, by Anthropic) drafted the skeleton and the
-start section's notes and checks; the 40 reading texts of ≈ A1–B1 are placeholders whose body names the setting and
-what the text is about (`"title": "TODO"`). The unit plan, with the text each unit needs, is kept beside the project
-files (`french/decks-course/course-plan.md`).
+`course.json` (a start section "Sounds and spelling" of 8 units, ≈ A1 11 units, ≈ A2 15 units, ≈ B1 14 units, 40
+reading texts set in France) was written for qinqin by an AI model (Claude, by Anthropic) acting as a native teacher of
+French as a foreign language, and **reviewed by agents acting as native-speaker teachers of French, not yet by a
+person** (two rounds below: in round 1 agents acting as native-speaker teachers read the start and ≈ A1, then ≈ A2
+and ≈ B1; in round 2 a strict native-speaker teacher read the whole course again); the manifest's attribution and notice say
+so, and `humanReviewed` is false. Licence: CC BY-SA 4.0 (`LICENSE`).
 
 ## How it was made
 
@@ -19,19 +20,40 @@ As the Italian course (`plugins/data/it-course`):
    its checks, in English and German.
 2. **The level sections.** Their units' themes (topic ids) and the placement of every `fr-grammar` lesson of the level,
    once each: ≈ A1 33 lessons in 11 units, ≈ A2 30 lessons in 15 units, ≈ B1 28 lessons in 14 units.
-3. **The reading texts: still to write**, one per unit of ≈ A1–B1, set in France, each in its unit's grammar and
-   themes, at most four new words on the real fill, with English and German translations.
+3. **One reading text per unit in ≈ A1–B1**, set in France (Lyon, Toulouse, Lille, Nantes, Marseille, Bordeaux,
+   Strasbourg, Colmar, Annecy, Chamonix, the Dordogne, Corsica, Brittany's legend of Ys …), each in its unit's grammar
+   and themes, at most four new words on the real fill, with English and German translations.
+4. **The skip list** (10 forms in the draft, 12 after the real fill; below).
+5. **The real fill**, run after each change until every text met the limit (below).
 
-## The review still to do
+## The skip list
 
-After the texts: two agents acting as native-speaker teachers of French (one strict on the standard French of France
-and the grammar explanations; one who teaches English- and German-speaking adults and checks the translations and the
-start-section notes) and an adjudicator, as for Italian. Points already open:
+≈ B1 of `fr-levels` is, like `it-levels`, partly the next most frequent words of the subtitle list, so it reads like
+film vocabulary (*tuer*, *arme*, *cadavre*); those crime and war words are still real B1 words and stay, as do the
+informal words a learner hears (*mec*, *pote*, *bosser*) and the loan words (*job*, *boss*, *coach*). The fill leaves
+out 12 forms:
 
-- The `skip` list is a first guess (ten vulgar or offensive words and English subtitle noise of ≈ B1); the real fill
-  will show more (names, forms whose entry is another word).
-- The ≈ B1 tail of `fr-levels` reads like film-subtitle vocabulary (*tuer*, *arme*, *cadavre*) and holds *sommer*
-  (from *nous sommes*); a follow-up for the levels data (`scripts/topics/fr/REVIEW.md`), the skip list meanwhile.
+- vulgar and offensive words (*abruti*, *crétin*, *débile*, *défoncer*, *péter*, *sucer*, *viol*, *violer*);
+- English subtitle noise (*bye*, *mile*);
+- forms whose dictionary entry is another word, added after the real fill: *sommer* (counted from *nous sommes*, the
+  card would teach "to sum up" or "to summon") and *mater* (in subtitles the slang "to ogle"; the card would teach "to
+  checkmate").
+
+A follow-up for the levels data (the subtitle tail of ≈ B1, `scripts/topics/fr/REVIEW.md`) would make most of the list
+unneeded.
+
+## The real fill
+
+The fill ran on a scratch database seeded from `plugins/data` and the French release packs of 2026-12-25 (`fr-words`,
+`fr-forms`, `fr-frequency`, `fr-levels`, `enwiktionary-fr-en`, `dewiktionary-fr-de`, the Tatoeba sentence packs), with
+the French topic labels, and `server/internal/courses/realdata_test.go` (`QINQIN_COURSE_DB=<db> go test
+./internal/courses/ -run 'TestBundledCoursesRealFill/fr-course'`).
+
+After round 2 and the skip list: 2835 candidates, all placed, none unplaced (≈ A1 595 words, 54–55 a unit; ≈ A2 952,
+63–64 a unit; ≈ B1 1288, 92 a unit), every grammar point installed, **every text within four new words**; most new
+words are names (*Lyon*, *Léa*, *Bordeaux*) or the word the text is about (*rugby*, *bourguignon*, *grève*,
+*horloge*). Some cards of the fill still show a misleading first meaning (*assiette*, *voiture*, *argent*, *hôtel*,
+*prochain*): their lines in `server/tools/romancepacks/gloss-overrides-fr.tsv` apply at the next French data build.
 
 ## Round 1 (start and ≈ A1)
 

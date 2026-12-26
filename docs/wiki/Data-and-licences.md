@@ -64,8 +64,8 @@ which the image downloads and checks when it is built):
 | Italienische Grammatik auf Deutsch (≈ A1–B1) (`it-grammar-de`) | The same Italian grammar points explained in German, for German speakers; reviewed by agents acting as native-speaker teachers and native German speakers, not yet by a person | CC BY-SA 4.0 |
 | Italian course (standard Italian, ≈ A1–B1) (`it-course`) | The course from the first sounds to ≈ B1, a start section on sounds and spelling and a reading text set in Italy in every unit of ≈ A1–B1, titles, notes and translations in English and German; its words come from the installed `it-levels`; written for qinqin by an AI model, reviewed by agents acting as native-speaker teachers of Italian, not yet by a person | CC BY-SA 4.0 |
 | Italian theme decks (`it-decks`) | Eight ready-made decks (survival words and phrases, numbers and time, family, food, drink and the bar, forms of address, getting around, false friends for English and for German speakers), chosen for qinqin from the Wiktionary-based `it-words`; their pronunciation and meanings come from the installed packs; drafted by an AI model, reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 |
-| French course (the French of France, ≈ A1–B1) (`fr-course`) | The course from the first sounds to ≈ B1, a start section on sounds and spelling, then units of ≈ A1–B1 whose words come from the installed `fr-levels`; titles and notes in English and German; a first draft by an AI model whose reading texts are still to be written, not yet reviewed by agents acting as teachers nor by a person | CC BY-SA 4.0 |
-| French theme decks (`fr-decks`) | Eight ready-made decks (survival words and phrases, numbers and time, family, food, the café and the restaurant, tu, vous and politeness, getting around, false friends for English and for German speakers), chosen for qinqin from the Wiktionary-based `fr-words`; their pronunciation and meanings come from the installed packs; a first draft by an AI model, not yet reviewed by agents acting as teachers nor by a person | CC BY-SA 4.0 |
+| French course (the French of France, ≈ A1–B1) (`fr-course`) | The course from the first sounds to ≈ B1, a start section on sounds and spelling, and a reading text set in France in every unit of ≈ A1–B1, titles, notes and translations in English and German; its words come from the installed `fr-levels`; written for qinqin by an AI model, reviewed by agents acting as native-speaker teachers of French, not yet by a person | CC BY-SA 4.0 |
+| French theme decks (`fr-decks`) | Eight ready-made decks (survival words and phrases, numbers and time, family, food, the café and the restaurant, tu, vous and politeness, getting around, false friends for English and for German speakers), chosen for qinqin from the Wiktionary-based `fr-words`; their pronunciation and meanings come from the installed packs; drafted by an AI model, reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 |
 | French grammar (≈ A1–B1) (`fr-grammar`) | Grammar lessons for the French of France ≈ A1 to B1 explained in English, with ten sounds-and-spelling lessons in IPA, written for qinqin by an AI model; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 |
 | Französische Grammatik auf Deutsch (≈ A1–B1) (`fr-grammar-de`) | The same French grammar points explained in German, for German speakers; reviewed by agents acting as native-speaker teachers and native German speakers, not yet by a person | CC BY-SA 4.0 |
 | Lithuanian theme decks (`lt-decks`) | Seven ready-made decks (survival words and phrases, numbers and time, family and people, food and drink, home and town, everyday verbs, describing words in pairs), chosen for qinqin from the Lithuanian dictionaries; their accents and meanings come from the installed Lithuanian packs; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 |
@@ -851,16 +851,18 @@ go run ./tools/romancepacks decks --language fr --words /tmp/fr-packs/fr-words -
 
 - `fr-course` (project, `course`; committed in `plugins/data/fr-course`, CC BY-SA 4.0): the French course
   ([Courses](Courses)): a sounds-and-spelling start that opens the ten `fr-grammar` sounds lessons, with first phrases
-  and numbers, then ≈ A1–B1 units filled from `fr-levels` and a skip list of 10 forms. A first draft: the reading texts
-  of ≈ A1–B1 are placeholders, and nothing is reviewed yet (`REVIEW.md`).
+  and numbers, then ≈ A1–B1 units filled from `fr-levels` with the French topic labels, a reading text set in France
+  in every unit of ≈ A1–B1 (at most four new words each on the real fill) and a skip list of 12 forms; written by an
+  AI model, reviewed by agents acting as native teachers of French, not yet by a person (`REVIEW.md`).
 - `fr-decks` (project, `decks`; committed in `plugins/data/fr-decks`, CC BY-SA 4.0): eight theme decks under
   Ready-made decks (survival words and phrases, numbers and time, family, food, the café and the restaurant, tu, vous
   and politeness, getting around, false friends for English and for German speakers), each word an `fr-words` key, as
   `it-decks` has them. `go run ./tools/romancepacks decks --language fr` writes its `decks.json` from
   `server/tools/romancepacks/theme-decks-fr.json` and stops on a missing key, a regional or obsolete word or another
-  spelling; the `romance-packs` workflow checks every key against the `fr-words` it builds. A first draft by an AI
-  model, not yet reviewed (`REVIEW.md` of the pack); its first meaning fixes are lines of
-  `server/tools/romancepacks/gloss-overrides-fr.tsv`, which the next French data build applies.
+  spelling; the `romance-packs` workflow checks every key against the `fr-words` it builds. Drafted by an AI model,
+  then reviewed by agents acting as native-speaker teachers of French, not yet by a person (`REVIEW.md` of the pack);
+  their meaning fixes are lines of `server/tools/romancepacks/gloss-overrides-fr.tsv`, which the next French data
+  build applies to the meaning packs (until then the cards show the installed packs' first meanings).
 
 ## Italian
 

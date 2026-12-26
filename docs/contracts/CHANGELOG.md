@@ -14,7 +14,7 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   the format.
 - **A bundled `fr-course`**: the course list (`GET /api/courses`) can now hold a French course, with a start section
   whose units open `fr-grammar`'s sounds lessons and level sections ≈ A1–B1 filled from `fr-levels`, `grammarLanguages`
-  naming `fr-grammar-de` and a `skip` list of 10 forms. The course format and the answers are unchanged.
+  naming `fr-grammar-de` and a `skip` list of 12 forms. The course format and the answers are unchanged.
 - **`topics/`** (`README.md`): French labels (`labels/fr.json`) are
   keyed to `fr-words` entries like the Italian ones and carry no reading; the course fill reads them for a French
   course.

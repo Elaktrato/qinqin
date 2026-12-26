@@ -56,7 +56,7 @@ var bundledCourseList = []bundledCourse{
 	{id: "it-course", language: "it", grammarPack: "it-grammar", wordScheme: "it-levels", written: []string{"a1", "a2", "b1"},
 		languages: []string{"en", "de"}, latin: true},
 	// The French of France: as Italian, a sounds-and-spelling start that opens fr-grammar's sounds lessons and a
-	// reading text in every unit of ≈ A1–B1 (placeholders in the first draft, plugins/data/fr-course/REVIEW.md).
+	// reading text set in France in every unit of ≈ A1–B1.
 	{id: "fr-course", language: "fr", grammarPack: "fr-grammar", wordScheme: "fr-levels", written: []string{"a1", "a2", "b1"},
 		languages: []string{"en", "de"}, latin: true},
 	// Malay (#210): English only, in Latin letters; the start section opens ms-grammar's sounds lessons.
