@@ -1,17 +1,23 @@
 // The shipped topic labels meet the coverage floors and are what their inputs build (#220):
 //   node --test scripts/topic-coverage.test.mjs
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { LANGS, batchFiles, build, inputs, root } from './build-topic-labels.mjs';
+import { LANGS, NOT_YET, batchFiles, build, inputs, root } from './build-topic-labels.mjs';
 import { report } from './topic-coverage.mjs';
 
 test('the labels files are what the committed batches and pictures build', () => {
 	const ins = inputs();
 	for (const lang of LANGS) {
-		const have = readFileSync(join(root, 'server/internal/topics/labels', `${lang}.json`), 'utf8');
-		assert.equal(build(lang, ins), have, `${lang}: run node scripts/build-topic-labels.mjs`);
+		const file = join(root, 'server/internal/topics/labels', `${lang}.json`);
+		const text = build(lang, ins);
+		// a language whose batches wait for their first answers (French, labelled by agents with run fr … --answers) has no file
+		if (text === NOT_YET) {
+			assert.ok(!existsSync(file), `${lang}: no answers yet, so no labels file: remove ${file}`);
+			continue;
+		}
+		assert.equal(text, readFileSync(file, 'utf8'), `${lang}: run node scripts/build-topic-labels.mjs`);
 	}
 });
 

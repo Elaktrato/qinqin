@@ -96,5 +96,14 @@
    { "id": "it-teacher-2", "kind": "agent", "stage": "review", "role": "A native speaker of Italian from Milan who lived in Germany, teaches Italian to German- and English-speaking adults at levels A1-B1 and writes graded readers; checks the English and German meanings a learner brings, false friends (camera, parenti, morbido) and the Italian." },
    { "id": "it-adjudicator", "kind": "agent", "stage": "adjudicate", "role": "A native speaker of Italian who heads the Italian as a foreign language department of an Italian university language centre and designs its A1-B1 curriculum; decides where the two teachers disagree." }
   ]
+ },
+ "fr": {
+  "attribution": "Topic labels for the words of the standard French of France, by qinqin contributors (https://github.com/Elaktrato/qinqin), CC BY-SA 4.0: topics suggested by an agent acting as a native-speaker teacher of French; reviewed by agents acting as native-speaker teachers of French, not yet by a person. Adapted from: English Wiktionary (Wiktionary contributors, https://en.wiktionary.org, CC BY-SA 4.0), whose French entries key the labels (the fr-words pack, <headword>|<part of speech>); FrequencyWords (Hermit Dave, https://github.com/hermitdave/FrequencyWords, from OpenSubtitles 2018, CC BY-SA 4.0), whose French list and the fr-levels placements chose the words. Licence: https://creativecommons.org/licenses/by-sa/4.0/",
+  "reviewers": [
+   { "id": "fr-labeller", "kind": "agent", "stage": "suggest", "role": "A native speaker of French from Lyon, a lexicographer who has taught French as a foreign language to adults for fifteen years (A1-B2, DELF preparation), who labels each French word with topics from the list, using its part of speech, teaching the standard French of France and giving Belgian, Swiss, Quebec and other regional-only meanings no topic." },
+   { "id": "fr-teacher-1", "kind": "agent", "stage": "review", "role": "A native speaker of French from Paris who has taught French as a foreign language to adults for fifteen years (A1-B2, DELF and TCF preparation), strict about standard French and its register (familier, soutenu, vulgaire), quick to flag regional, dated and literary words and meanings, and who builds theme-based units for learners at these levels." },
+   { "id": "fr-teacher-2", "kind": "agent", "stage": "review", "role": "A native speaker of French from Toulouse who teaches French to English- and German-speaking adults at levels A1-B1 and writes graded readers; checks the English and German meanings a learner brings, false friends (librairie, actuellement, sensible, le gymnase) and the French." },
+   { "id": "fr-adjudicator", "kind": "agent", "stage": "adjudicate", "role": "A native speaker of French who heads the French as a foreign language department of a French university language centre and designs its A1-B1 curriculum; decides where the two teachers disagree." }
+  ]
  }
 }

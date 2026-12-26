@@ -301,3 +301,28 @@ func TestItalianLabels(t *testing.T) {
 		}
 	}
 }
+
+// TestFrenchLabels: once the agents have labelled the French batches (scripts/topics/fr), the labels are keyed by the
+// fr-words entry ("<word>|<part of speech>", the entry the fr-levels form resolves to), carry no reading and label
+// whole words. Until then there is no labels/fr.json.
+func TestFrenchLabels(t *testing.T) {
+	f, err := topics.Load("fr")
+	if err != nil {
+		t.Fatalf("fr: %v", err)
+	}
+	if f == nil {
+		t.Skip("no French labels yet: scripts/topic-agents.mjs run fr <stage> --answers <dir>, then scripts/build-topic-labels.mjs")
+	}
+	for _, l := range f.Labels {
+		word, _, ok := strings.Cut(l.Key, "|")
+		if !ok || word != l.Form || l.Reading != "" || l.Sense != 0 {
+			t.Fatalf("label %+v: want the fr-words key of the form, no reading and no sense", l)
+		}
+	}
+	if got := f.TopicsForKey("pain|noun"); !slices.Contains(got, "food") {
+		t.Errorf("pain: %v, want food among its topics", got)
+	}
+	if got := f.TopicsFor("train", ""); !slices.Contains(got, "transport") {
+		t.Errorf("train by form: %v, want transport", got)
+	}
+}

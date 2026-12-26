@@ -1056,6 +1056,14 @@ Wiktionary (Wiktionary contributors) and OpenMoji, as each file's `attribution` 
   read the word and its part of speech; the batches keep only the words and the answers. No picture hints. Reviewers:
   `it-labeller`, two Italian teacher agents and an adjudicator (`scripts/topics/reviewers.json`;
   `scripts/topics/it/REVIEW.md`).
+- **French** (planned 2026-12-26): the 2,847 words of ≈ A1–≈ B1 of `fr-levels` (595, 952 and 1,300; the `fr-levels`
+  placements, `server/tools/ptfrequency/fr/levels-placements.tsv`, and FrequencyWords' French list, CC BY-SA 4.0; used
+  only to choose the words), each keyed by the `fr-words` entry its form resolves to (`<word>|<part of speech>`, the
+  row's own key where it names one; English Wiktionary via kaikki.org, CC BY-SA 4.0), in 19 batches
+  (`scripts/topics/fr/`), to be labelled as whole words for a course of the standard French of France. The agents read
+  the word and its part of speech; the batches keep only the words and the answers. No picture hints. Reviewers:
+  `fr-labeller`, two French teacher agents and an adjudicator (`scripts/topics/reviewers.json`). Until the agents have
+  answered, there is no `labels/fr.json` and a French course fills its units without topics.
 - **Korean** (#209, read 2026-12-23): the 11,613 beginner and intermediate entries of `ko-words` (the Basic Korean
   Dictionary's own learner levels, 한국어기초사전, NIKL, export of 2026-06-19, CC BY-SA 2.0 KR), each keyed by its
   entry key (`krdict:<id>`, `krdict:<id>/<written>` for a phrase, `krdict:<id>/<n>` past the 100-character key limit; homographs apart: 사과 the apple and the apology) and
